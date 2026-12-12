@@ -1018,11 +1018,44 @@ export default {
           why: '20 werkdagen zijn 160 uur, dus 8 uur werk is maar 5% van de tijd. De rest is wachten. Mensen toevoegen of de 8 uur inkorten verandert de doorlooptijd nauwelijks.',
         },
       ],
-      teach: ['In DMAIC telt Measure ook hoe werk stroomt, want de meeste projectdoelen zijn flowmaten: hoe lang, hoeveel, hoe vaak goed. Doorlooptijd is de verstreken tijd vanaf het moment dat een item binnenkomt tot het vertrekt. Bewerkingstijd, of aanraaktijd, is de tijd dat iemand er echt aan werkt. Voor een warmtepompaansluiting: 20 werkdagen doorlooptijd en 8 uur bewerkingstijd.', 'Op kantoor is de doorlooptijd vaak tien keer de bewerkingstijd of meer: 8 uur in 160 uur is een factor 20. Werk duurt niet lang, het ligt stil. Daarom verkort een snellere medewerker de doorlooptijd zelden, terwijl het wegnemen van een wachttijd dat wel doet.', 'Onderhanden werk (WIP) is het aantal items dat is gestart en nog niet klaar, zoals 120 openstaande aanvragen. Throughput is het aantal items dat per periode klaar komt, zoals 30 aanvragen per week. Ze hangen samen: meer WIP bij dezelfde throughput betekent langer wachten. De volgende les rekent het uit.', 'First pass yield (FPY) is het aandeel items dat een stap de eerste keer goed doorkomt, zonder herwerk of retour. Als 90 van de 100 aanvragen de controle meteen halen, is de FPY van die stap 90%. Het laat het verborgen werk zien van dingen twee keer doen.', 'Takttijd is het tempo dat de klant vraagt: de beschikbare werktijd gedeeld door het aantal gevraagde items. Met 480 minuten en 60 orders om te leveren is de takt 8 minuten. Je komt hem tegen in de module Engineering over flow; hier is hij een referentie: levert het proces in het tempo van de vraag?'],
-      example: {
-        kind: 'worked',
-        text: 'Warmtepompaanvragen bij de netbeheerder. Een aanvraag komt op een maandag binnen en de klant krijgt de aansluitdatum vier weken later: een doorlooptijd van 20 werkdagen. Het echte werk van een planner aan de aanvraag telt op tot 8 uur, dus de bewerkingstijd is 8 uur, 5% van de 160 uur.\n\nHet team heeft 120 openstaande aanvragen (onderhanden werk) en rondt er 30 per week af (throughput). Bij de volledigheidscontrole komen 18 van 20 aanvragen meteen door: een first pass yield van 90%. Vijf getallen, één beeld van de flow.',
-      },
+      parts: [
+        {
+          id: 'times',
+          title: 'Doorlooptijd en bewerkingstijd',
+          teach: ['Een warmtepompaanvraag komt op maandag binnen en de klant krijgt de aansluitdatum vier weken later. In DMAIC telt Measure ook hoe werk stroomt, want de meeste projectdoelen zijn flowmaten: hoe lang, hoeveel, hoe vaak goed. Doorlooptijd is de verstreken tijd vanaf het moment dat een item binnenkomt tot het vertrekt. Hier: 20 werkdagen. Bewerkingstijd, of aanraaktijd, is de tijd dat iemand er echt aan werkt. Hier: 8 uur.', 'Op kantoor is de doorlooptijd vaak tien keer de bewerkingstijd of meer: 8 uur in 160 uur is een factor 20. Het verschil is wachttijd: werk duurt niet lang, het ligt stil. Daarom verkort een snellere medewerker de doorlooptijd zelden, terwijl het wegnemen van een wachttijd dat wel doet.'],
+          why: ['Doorlooptijd telt alles wat verstrijkt, bewerkingstijd alleen het werk. Het verschil is dus de tijd dat niemand aan het item werkt, en dat is meestal wachten.', 'Sneller werken verkort alleen de uren dat iemand aan het item zit. Het wachten blijft even lang, en dat is het grootste deel van de tijd.'],
+          simpler: ['Denk aan een bruiloftsjurk bij de kleermaker. Het naaien kost een paar uur, maar de jurk is pas na weken klaar, omdat hij tussen de afspraken in een rij ligt. Het wachten is het grootste stuk.', 'Denk aan een taxi die in de file staat. Een snellere chauffeur brengt je niet eerder thuis, want het probleem is niet zijn rijden maar het stilstaan.'],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'wip',
+          title: 'Onderhanden werk en throughput',
+          teach: ['Het team heeft 120 openstaande aanvragen en rondt er 30 per week af. Onderhanden werk (work in progress, WIP) is het aantal items dat is gestart en nog niet klaar, zoals die 120 openstaande aanvragen. Throughput is het aantal items dat per periode klaar komt, zoals 30 aanvragen per week. Ze hangen samen: meer WIP bij dezelfde throughput betekent langer wachten.'],
+          why: ['Elk item moet door de rij. Staan er meer items in de rij en komen er per week evenveel uit, dan duurt het langer voordat een nieuw item aan de beurt is.'],
+          simpler: ['Denk aan een stuk snelweg. Staan er meer auto’s op en rijden er per minuut evenveel voorbij, dan doet elke auto er langer over om het stuk te halen.'],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'takt',
+          title: 'Takttijd: het tempo van de vraag',
+          teach: ['Takttijd is het tempo dat de klant vraagt: de beschikbare werktijd gedeeld door het aantal gevraagde items. Met 480 minuten en 60 orders om te leveren is de takt 8 minuten. Het is een referentie: levert het proces in het tempo van de vraag? Kost een order gemiddeld meer dan de takt, dan loopt de rij op.'],
+          why: ['De vraag bepaalt hoeveel er per dag klaar moet. De werktijd delen door dat aantal geeft de tijd die elk item mag kosten om bij te blijven.'],
+          simpler: ['Denk aan een restaurant dat elke avond een vast aantal gasten verwacht. De keuken heeft een vaste tijd en moet zo snel koken dat elke gast op tijd zijn bord krijgt. De takt is de tijd die de keuken per bord heeft.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'fpy',
+          title: 'First pass yield',
+          teach: ['First pass yield (FPY) is het aandeel items dat een stap de eerste keer goed doorkomt, zonder herwerk of retour. Als 90 van de 100 aanvragen de controle meteen halen, is de FPY van die stap 90%. Je rekent het uit door de items die meteen goed gingen te delen door alle items. Het laat het verborgen werk zien van dingen twee keer doen.'],
+          why: ['Een item dat terugkomt kost de stap twee keer. De FPY telt alleen wat de eerste keer lukt, en laat dus het herwerk zien dat bewerkingstijd en doorlooptijd verbergen.'],
+          simpler: ['Denk aan een drukker: van honderd posters moeten er tien opnieuw, omdat de kleur niet klopt. Hij werkte twee keer aan die tien. Alleen als je telt wat meteen goed was, zie je dat verborgen werk.'],
+          example: {
+            kind: 'worked',
+            text: 'Warmtepompaanvragen bij de netbeheerder. Een aanvraag komt op een maandag binnen en de klant krijgt de aansluitdatum vier weken later: een doorlooptijd van 20 werkdagen. Het echte werk van een planner aan de aanvraag telt op tot 8 uur, dus de bewerkingstijd is 8 uur, 5% van de 160 uur.\n\nHet team heeft 120 openstaande aanvragen (onderhanden werk) en rondt er 30 per week af (throughput). Bij de volledigheidscontrole komen 18 van 20 aanvragen meteen door: een first pass yield van 90%. Vijf getallen, één beeld van de flow.',
+          },
+          ask: ['r2'],
+        },
+      ],
       said: 'Wat je hoort in projecten: “Waarom dat allemaal tellen? Zeg me gewoon hoeveel dagen het duurt.”',
       recall: [
         {
@@ -1032,12 +1065,10 @@ export default {
           why: 'Throughput is wat er per periode klaar komt. 45 is het onderhanden werk, 5 weken is wat 45 ÷ 9 suggereert voor de doorlooptijd, en 9 van de 45 is helemaal geen maat.',
         },
         {
-          q: 'Een planner heeft 480 werkminuten per dag en klanten vragen 60 offertes per dag. Wat is de takttijd, in minuten per offerte?',
-          number: 8,
-          tolerance: 0.1,
-          unit: 'minuten',
-          why: 'Takt is beschikbare tijd gedeeld door vraag: 480 ÷ 60 = 8 minuten per offerte.',
-          hint: 'Deel de werktijd door het aantal gevraagde offertes.',
+          q: 'Een planner heeft 480 werkminuten per dag en klanten vragen 60 offertes per dag. Wat is de takttijd?',
+          options: ['0,125 minuten per offerte: 60 gedeeld door 480', '8 minuten per offerte: 480 gedeeld door 60', '420 minuten per offerte: 480 min 60', '60 offertes per dag: het tempo van de vraag'],
+          answer: '8 minuten per offerte: 480 gedeeld door 60',
+          why: 'Takt is de beschikbare tijd gedeeld door de vraag: 480 ÷ 60 = 8 minuten per offerte. De omgekeerde deling geeft offertes per minuut en de 60 per dag is de vraag zelf.',
         },
         {
           q: 'Van 50 aanvragen komen er 40 meteen door de volledigheidscontrole en gaan er 10 terug naar de klant. Wat is de first pass yield van de controle, in procent?',
@@ -1052,6 +1083,26 @@ export default {
           options: ['Het grootste deel van de 20 dagen is wachten, en sneller werken verkleint alleen de 8 uur', 'Snellere planners maken meer fouten, dus de first pass yield daalt', 'De doorlooptijd wordt bepaald door de wensen van de klant, niet door het team zelf of door zijn werkwijze', 'Het onderhanden werk stijgt als de planners sneller werken'],
           answer: 'Het grootste deel van de 20 dagen is wachten, en sneller werken verkleint alleen de 8 uur',
           why: 'Van 160 uur zijn er maar 8 werk, dus een planner die 25% minder tijd nodig heeft, bespaart 2 uur. De wachttijd tussen de stappen is waar de dagen zitten.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt twee tijden uit aan een sponsor. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Doorlooptijd', 'De verstreken tijd van binnenkomst tot vertrek'],
+            ['Bewerkingstijd', 'De tijd dat iemand echt aan het item werkt'],
+            ['Wachttijd', 'Het verschil tussen die twee: de tijd dat het item stilligt'],
+            ['Aanraaktijd', 'Een ander woord voor bewerkingstijd'],
+          ],
+          why: 'Doorlooptijd telt alles, bewerkingstijd (ook aanraaktijd genoemd) alleen het werk. Het verschil is wachttijd.',
+        },
+        {
+          q: 'Een team begint meer aanvragen aan en rondt per week evenveel af. Wat klopt? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het onderhanden werk stijgt', 'De throughput stijgt mee', 'De doorlooptijd stijgt', 'De throughput blijft gelijk', 'Een aanvraag wacht gemiddeld langer'],
+          answers: ['Het onderhanden werk stijgt', 'De doorlooptijd stijgt', 'De throughput blijft gelijk', 'Een aanvraag wacht gemiddeld langer'],
+          why: 'Meer gestarte aanvragen is meer onderhanden werk. Bij gelijke throughput betekent dat een langere doorlooptijd, dus een aanvraag wacht langer. De throughput stijgt niet mee.',
         },
       ],
       situation: {
@@ -1076,12 +1127,12 @@ export default {
           def: 'De tijd dat iemand echt aan een item werkt, ook aanraaktijd genoemd.',
         },
         {
-          term: 'Onderhanden werk (WIP)',
-          def: 'Het aantal items dat is gestart en nog niet klaar.',
+          term: 'Onderhanden werk',
+          def: 'Het aantal items dat is gestart en nog niet klaar is (WIP).',
         },
         {
           term: 'Throughput',
-          def: 'Het aantal items dat per periode klaar komt, zoals per week.',
+          def: 'Het aantal items dat per periode klaar komt, zoals 30 aanvragen per week.',
         },
         {
           term: 'First pass yield',
@@ -1105,11 +1156,44 @@ export default {
           why: 'Bij dezelfde throughput betekent een dubbele stapel dubbel zo lang wachten. Het tempo van het team is niet veranderd, dus een grotere stapel kan het niet korter maken.',
         },
       ],
-      teach: ['De wet van Little, naar John Little (1961): gemiddeld is doorlooptijd = onderhanden werk ÷ throughput. Met 120 openstaande aanvragen en 30 afgerond per week is de doorlooptijd 120 ÷ 30 = 4 weken. Het geldt voor elk stabiel proces: een werkplaats, een wachtrij, een kantoor, een Kanbanbord. Het zegt dat je, om de doorlooptijd bij dezelfde throughput te verkorten, het onderhanden werk moet verlagen.', 'De voorwaarden: het proces is stabiel, je gebruikt gemiddelden over dezelfde periode, en WIP en throughput tellen dezelfde items. Het is een verband tussen gemiddelden, geen belofte voor één aanvraag: de ene kan 2 weken duren en de andere 8. Ken je twee van de drie getallen, dan kun je het derde berekenen en als controle op je data gebruiken.', 'Procesefficiëntie (PCE) is bewerkingstijd ÷ doorlooptijd. Een aanvraag met 8 uur werk in 160 uur doorlooptijd heeft een PCE van 5%. Lean-literatuur noemt 25% of meer vaak goed voor een proces, en kantoren zitten meestal veel lager; zie het als gevoel, niet als doel. Voor een sponsor: “in maar 5% van de tijd gebeurt er werk”.', 'Het ketenrendement (rolled throughput yield, RTY) is het aandeel items dat alle stappen de eerste keer goed doorkomt: vermenigvuldig de first pass yields. Stappen van 95%, 90% en 98% geven 0,95 × 0,90 × 0,98 = 0,838, dus 83,8%: zo’n 16 van de 100 items heeft ergens herwerk nodig. Het is hetzelfde idee als het %C&A van de stappen op de kaart vermenigvuldigen.', 'Wat elk de sponsor vertelt. Little: de doorlooptijd volgt uit de stapel, dus verklein de stapel, geteld vanaf het moment dat de klant gaat wachten, anders verschuif je het wachten alleen naar de deur. PCE: hoeveel van de tijd werk is. RTY: hoeveel werk dubbel wordt gedaan. Kies er een of twee voor de nulmeting, niet alle drie, en meet ze achteraf met dezelfde definitie.'],
-      example: {
-        kind: 'worked',
-        text: 'Eén aanvraagtype bij de netbeheerder: 60 openstaande aanvragen en 20 afgerond per week. Volgens Little is de doorlooptijd 60 ÷ 20 = 3 weken, oftewel 15 werkdagen van 8 uur, 120 uur. Het werk aan één aanvraag telt op tot 6 uur, dus de PCE is 6 ÷ 120 = 5%.\n\nDrie stappen laten 95%, 90% en 98% van hun items de eerste keer door. Het RTY is 0,95 × 0,90 × 0,98 = 83,8%. Van elke 100 aanvragen gaan er zo’n 84 de eerste keer goed door en hebben er 16 ergens herwerk nodig. Drie zinnen voor de sponsor: 3 weken, 5% werk, 16% herwerk.',
-      },
+      parts: [
+        {
+          id: 'law',
+          title: 'De wet van Little',
+          teach: ['Een team heeft 120 openstaande aanvragen en rondt er 30 per week af. Hoe lang duurt een aanvraag gemiddeld? Dat zegt de wet van Little, naar John Little (1961): gemiddeld is doorlooptijd = onderhanden werk ÷ throughput. Met 120 openstaande aanvragen en 30 afgerond per week is de doorlooptijd 120 ÷ 30 = 4 weken. Het geldt voor elk stabiel proces: een werkplaats, een wachtrij, een kantoor, een Kanbanbord. Wil je de doorlooptijd verkorten bij dezelfde throughput, dan moet je het onderhanden werk verlagen.', 'De voorwaarden: het proces is stabiel, je gebruikt gemiddelden over dezelfde periode, en onderhanden werk en throughput tellen dezelfde items. Het is een verband tussen gemiddelden, geen belofte voor één aanvraag: de ene kan 2 weken duren en de andere 8. Ken je twee van de drie getallen, dan kun je het derde uitrekenen en als controle op je data gebruiken.'],
+          why: ['Een nieuw item schuift pas door als de items ervoor zijn afgerond. Hoe groter de rij en hoe trager het afronden, hoe langer het duurt voordat een nieuw item aan de beurt is.', 'De formule klopt alleen als er gemiddeld evenveel binnenkomt als vertrekt. Groeit of krimpt de stapel, dan zegt een gemiddelde niets meer over één aanvraag.'],
+          simpler: ['Denk aan een bad met een kraan en een afvoer. Hoe meer water erin staat en hoe langzamer het wegloopt, hoe langer een druppel in het bad blijft.', 'Denk aan de gemiddelde wachttijd bij de huisarts van een kwartier. De een wacht vijf minuten, de ander drie kwartier. Het gemiddelde klopt, maar zegt niet hoe lang jij wacht.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'pce',
+          title: 'Procesefficiëntie',
+          teach: ['Procesefficiëntie (PCE) is bewerkingstijd ÷ doorlooptijd. Gebruik dezelfde eenheid voor beide. Een aanvraag met 8 uur werk in 160 uur doorlooptijd heeft een PCE van 5%. Reken dagen om: 15 werkdagen van 8 uur is 120 uur. Lean-literatuur noemt 25% of meer vaak goed voor een proces, en kantoren zitten meestal veel lager. Zie dat als gevoel, niet als doel. Voor een sponsor: “in maar 5% van de tijd gebeurt er werk”.'],
+          why: ['Het percentage zegt hoeveel van de tijd dat een item onderweg is, er werk aan wordt gedaan. De rest is wachten, en daar zit dus de ruimte om te verbeteren.'],
+          simpler: ['Denk aan een reis van acht uur met een overstap, waarvan je maar één uur rijdt. Het meeste van de reis staat de trein stil of sta je op het perron. De efficiëntie is het stuk dat je echt rijdt.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'rty',
+          title: 'Ketenrendement',
+          teach: ['Het ketenrendement (rolled throughput yield, RTY) is het aandeel items dat alle stappen de eerste keer goed doorkomt: vermenigvuldig de first pass yields. Stappen van 95%, 90% en 98% geven 0,95 × 0,90 × 0,98 = 0,838, dus 83,8%: zo’n 16 van de 100 items heeft ergens herwerk nodig. Het is hetzelfde als het %C&A vermenigvuldigen dat je op een proceskaart onder elk vak zet.'],
+          why: ['Een item moet bij elke stap opnieuw slagen. De kans dat het alle stappen haalt is de kans van stap 1 maal die van stap 2 maal die van stap 3, en elke factor is kleiner dan 1.'],
+          simpler: ['Denk aan drie schakelaars achter elkaar die elk meestal werken. Het licht gaat alleen aan als alle drie werken. Hoe meer schakelaars, hoe vaker het licht uitblijft, ook al falen ze zelden.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'sponsor',
+          title: 'Drie zinnen voor de sponsor',
+          teach: ['Wat elk getal de sponsor vertelt. Little: de doorlooptijd volgt uit de stapel, dus verklein de stapel, geteld vanaf het moment dat de klant gaat wachten, anders verschuif je het wachten alleen naar de deur. PCE: hoeveel van de tijd werk is. RTY: hoeveel werk dubbel wordt gedaan. Kies er een of twee voor de nulmeting, niet alle drie, en meet ze achteraf met dezelfde definitie.'],
+          why: ['Elk getal beantwoordt een eigen vraag, en drie getallen tegelijk verdoezelen de boodschap. Met één of twee blijft de nulmeting leesbaar en kan iedereen hem later herhalen.'],
+          simpler: ['Denk aan het dashboard van een auto: snelheid, brandstof en olietemperatuur. Je kijkt niet naar alle drie tegelijk maar naar de meter die bij je vraag past: kom ik op tijd aan?'],
+          example: {
+            kind: 'worked',
+            text: 'Eén aanvraagtype bij de netbeheerder: 60 openstaande aanvragen en 20 afgerond per week. Volgens Little is de doorlooptijd 60 ÷ 20 = 3 weken, oftewel 15 werkdagen van 8 uur, 120 uur. Het werk aan één aanvraag telt op tot 6 uur, dus de PCE is 6 ÷ 120 = 5%.\n\nDrie stappen laten 95%, 90% en 98% van hun items de eerste keer door. Het RTY is 0,95 × 0,90 × 0,98 = 83,8%. Van elke 100 aanvragen gaan er zo’n 84 de eerste keer goed door en hebben er 16 ergens herwerk nodig. Drie zinnen voor de sponsor: 3 weken, 5% werk, 16% herwerk.',
+          },
+          ask: ['r1', 'c1'],
+        },
+      ],
       said: 'Wat je hoort in projecten: “We zijn de hele dag druk, hoe kan de stapel dan het probleem zijn?”',
       recall: [
         {
@@ -1127,18 +1211,35 @@ export default {
           why: 'Bij dezelfde throughput daalt de doorlooptijd alleen als de stapel daalt. Een grotere stapel of meer buffers verlengen het wachten, en een stap die 10% sneller is verkort de bewerkingstijd maar niet de stapel.',
         },
         {
-          q: 'Een aanvraag heeft 6 uur bewerkingstijd en een doorlooptijd van 15 werkdagen van 8 uur. Wat is de procesefficiëntie, in procent?',
-          number: 5,
-          tolerance: 0.1,
-          unit: '%',
-          why: '15 dagen × 8 uur = 120 uur; 6 ÷ 120 = 0,05, dus 5%.',
-          hint: 'Reken de doorlooptijd eerst om naar uren en deel dan.',
+          q: 'Een aanvraag heeft 6 uur bewerkingstijd en een doorlooptijd van 15 werkdagen van 8 uur. Wat is de procesefficiëntie?',
+          options: ['Zo’n 5%: 6 uur werk gedeeld door 120 uur doorlooptijd', 'Zo’n 95%: de doorlooptijd min de bewerkingstijd, als aandeel', 'Zo’n 40%: de bewerkingstijd gedeeld door 15 dagen', 'Zo’n 20%: de bewerkingstijd gedeeld door 30 uur doorlooptijd'],
+          answer: 'Zo’n 5%: 6 uur werk gedeeld door 120 uur doorlooptijd',
+          why: 'PCE is bewerkingstijd gedeeld door doorlooptijd in dezelfde eenheid: 15 dagen van 8 uur is 120 uur, en 6 ÷ 120 = 0,05, dus 5%. De 95% is het aandeel wachten.',
         },
         {
           q: 'Vier stappen hebben een first pass yield van 98%, 95%, 90% en 99%. Welke uitspraak over het ketenrendement klopt?',
           options: ['Ongeveer 95% van de items komt door, het gemiddelde van de vier stappen', 'Ongeveer 90% van de items komt door, het rendement van de zwakste stap', 'Ongeveer 83% van de items komt alle vier de stappen de eerste keer goed door', 'Ongeveer 99% van de items komt door, want de laatste stap controleert alles'],
           answer: 'Ongeveer 83% van de items komt alle vier de stappen de eerste keer goed door',
           why: 'Je vermenigvuldigt: 0,98 × 0,95 × 0,90 × 0,99 = 0,83. Een gemiddelde of de zwakste stap verbergt dat elke stap zijn deel verliest, en een laatste controle maakt eerder herwerk niet ongedaan.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt de wet van Little uit aan een teamleider. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Wet van Little', 'Doorlooptijd is onderhanden werk gedeeld door throughput'],
+            ['Onderhanden werk', 'Items die zijn gestart en nog niet klaar zijn'],
+            ['Throughput', 'Items die per periode klaar komen'],
+            ['Stabiel proces', 'Voorwaarde: gemiddelden over dezelfde periode, dezelfde items'],
+          ],
+          why: 'De wet verbindt doorlooptijd, onderhanden werk en throughput en geldt voor een stabiel proces met gemiddelden over dezelfde periode en dezelfde items.',
+        },
+        {
+          q: 'Je rekent een aanvraagtype door voor de sponsor. Zet de stappen in volgorde.',
+          kind: 'order',
+          items: ['Tel de openstaande aanvragen en de afgeronde per week', 'Deel openstaand door afgerond: de doorlooptijd', 'Deel de bewerkingstijd door de doorlooptijd: de procesefficiëntie', 'Vermenigvuldig de first pass yields: het ketenrendement'],
+          why: 'Eerst tel je openstaand en afgerond, dan volgt de doorlooptijd uit Little, dan heb je die nodig voor de procesefficiëntie, en het ketenrendement komt uit de stappen zelf.',
         },
       ],
       situation: {
@@ -1156,15 +1257,15 @@ export default {
       terms: [
         {
           term: 'Wet van Little',
-          def: 'Gemiddeld is de doorlooptijd gelijk aan onderhanden werk gedeeld door throughput, voor een stabiel proces.',
+          def: 'Gemiddeld is de doorlooptijd gelijk aan onderhanden werk gedeeld door throughput.',
         },
         {
           term: 'Procesefficiëntie',
-          def: 'Bewerkingstijd gedeeld door doorlooptijd: het aandeel van de tijd waarin echt gewerkt wordt (PCE).',
+          def: 'Bewerkingstijd gedeeld door doorlooptijd: het deel van de tijd dat er echt aan het item gewerkt wordt (PCE).',
         },
         {
           term: 'Ketenrendement',
-          def: 'Het product van de first pass yields van alle stappen: het aandeel items dat de eerste keer goed doorkomt (RTY).',
+          def: 'Het aandeel items dat alle stappen de eerste keer goed doorkomt: het product van de first pass yields (RTY).',
         },
       ],
     },
@@ -1180,20 +1281,52 @@ export default {
           why: 'Een tegenmaat bewaakt wat slechter kan worden door de verandering. Een tweede hoofdmaat verwatert het doel, een grotere steekproef laat geen kwaliteit zien, en doelen per stap laten elke stap voor zichzelf optimaliseren.',
         },
       ],
-      teach: ['Eén hoofdmaat. Die komt uit wat de klant vraagt, de eis die kritisch voor kwaliteit (CTQ) is, uit Define, en het is het ene getal waarop het project wordt beoordeeld: bijvoorbeeld het aandeel offertes dat binnen 10 werkdagen is verstuurd. Weersta vijf hoofdmaten; een project dat alles verbetert bewijst niets.', 'Voeg tegenmaten toe. Langley en collega’s en Provost en Murray onderscheiden drie soorten: de uitkomstmaat is wat de klant voelt, zoals het aandeel offertes dat binnen 10 werkdagen is verstuurd. Een procesmaat laat zien of de stappen lopen zoals gepland, bijvoorbeeld % compleet en juist bij de controle. Een tegenmaat is wat slechter kan worden door de verandering, zoals het aandeel offertes dat na verzending is herzien. Kies er een of twee en geef ze een nulmeting in hetzelfde plan.', 'Gemiddelde of percentiel? Een klant voelt de langzame staart: een klant die 23 dagen wacht heeft niets aan een gemiddelde van 9. Rapporteer het 85e percentiel naast het gemiddelde, de waarde die 85% van de items niet overschrijdt. Met 20 offertes gesorteerd van laag naar hoog is het 85e percentiel de 17e waarde (0,85 × 20 = 17, de nearest-rank-methode).', 'Uitzonderingen. Rapporteert de klant al een maat op een andere manier, zoals een gemiddelde per maand, vervang die dan niet stilletjes. Toon beide voor de nulmetingsperiode en spreek vóór de fasepoort af op welke het project wordt beoordeeld. De maat aan het eind veranderen is de snelste manier om een resultaat kwijt te raken.'],
-      pictures: [
+      parts: [
         {
-          id: 'pm.measure.metrics.set',
-          after: 1,
-          alt: 'Tabel met drie soorten maat en een voorbeeld van elk: uitkomst, proces en tegenmaat, voor het offerteproject.',
+          id: 'primary',
+          title: 'Eén hoofdmaat',
+          teach: ['Het project wil de offertes sneller maken. Aan welk getal beoordeel je of dat lukt? Kies één hoofdmaat. Die komt uit wat de klant vraagt, de eis die kritisch voor kwaliteit (critical to quality, CTQ) is, uit Define. Vraagt de klant een offerte binnen 10 werkdagen, dan is de hoofdmaat het aandeel offertes dat binnen 10 werkdagen is verstuurd. Weersta vijf hoofdmaten: een project dat alles verbetert bewijst niets.'],
+          why: ['Wie vijf getallen verbetert, kan altijd een getal aanwijzen dat goed ging en de rest vergeten. Eén getal dat uit de klanteis komt, laat zich niet wegpraten.'],
+          simpler: ['Denk aan een examen met één cijfer dat telt: slagen of zakken. Mag een leerling uit vijf cijfers kiezen, dan wijst hij het beste aan. Eén maat dwingt tot eerlijk meten.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'balancing',
+          title: 'Uitkomst, proces en tegenmaat',
+          teach: ['Voeg tegenmaten toe. Er zijn drie soorten maten: de uitkomstmaat is wat de klant voelt, zoals het aandeel offertes dat binnen 10 werkdagen is verstuurd. Een procesmaat laat zien of de stappen lopen zoals gepland, bijvoorbeeld % compleet en juist bij de controle. Een tegenmaat is wat slechter kan worden door de verandering, zoals het aandeel offertes dat na verzending is herzien. Kies er een of twee en geef ze een nulmeting in hetzelfde plan.'],
+          why: ['Een verbetering op de ene plek kan elders iets kosten: sneller een offerte maken kan betekenen dat je minder controleert. Een tegenmaat meet dat mogelijke verlies, zodat winst en verlies samen zichtbaar zijn.'],
+          simpler: ['Denk aan een auto die zuiniger wordt gemaakt met lichtere onderdelen. Het verbruik is je doel, maar je let ook op de veiligheid, want die kan eronder lijden. De veiligheidsmeting is de tegenmaat.'],
+          pictures: [
+            {
+              id: 'pm.measure.metrics.set',
+              alt: 'Tabel met drie soorten maat en een voorbeeld van elk: uitkomst, proces en tegenmaat, voor het offerteproject.',
+            },
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'percentile',
+          title: 'Gemiddelde of percentiel',
+          teach: ['Een klant voelt de langzame staart: een klant die 23 dagen wacht heeft niets aan een gemiddelde van 9. Rapporteer het 85e percentiel naast het gemiddelde, de waarde die 85% van de items niet overschrijdt. Met 20 offertes gesorteerd van laag naar hoog is het 85e percentiel de 17e waarde (0,85 × 20 = 17, de nearest-rank-methode). De positie is dus 0,85 maal het aantal items.'],
+          why: ['Een gemiddelde verdunt de lange wachttijden tussen de korte. Een percentiel kijkt naar de slechtste ervaringen, en juist die bepalen of een klant tevreden is.'],
+          simpler: ['Denk aan een bus die gemiddeld vijf minuten te laat is. Meestal is hij op tijd, maar eens per week komt hij een uur te laat. Een reiziger onthoudt die ene keer; het gemiddelde zegt dat je het nauwelijks merkte.'],
+          example: {
+            kind: 'faded',
+            text: 'De doorlooptijden van 20 offertes in de nulmeting, in werkdagen en gesorteerd: 3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 14, 17, 19, 23. Het gemiddelde is 9,05 en de mediaan 7,5. De belofte in de offertebrief is 10 werkdagen. De sponsor wil rapporteren: “Gemiddeld 9 dagen, dus we zitten binnen de belofte.”',
+            ask: 'Wat rapporteer je als nulmeting, en welke tegenmaat voeg je toe?',
+            reveal: 'Het gemiddelde verbergt de staart. Binnen de belofte: 15 van de 20 offertes zitten op 10 dagen of minder, dus 75%. Het 85e percentiel is de 17e waarde, 14 dagen. Rapporteer het aandeel binnen 10 dagen als hoofdmaat (75%), met het gemiddelde van 9 en het 85e percentiel van 14 ernaast.\n\nVoeg een tegenmaat toe: het aandeel offertes dat na verzending is herzien, en de overuren van de planners. Spreek beide af met de sponsor vóór de fasepoort, zodat een snellere offerte niet met meer herzieningen kan worden gekocht.',
+          },
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'existing',
+          title: 'Een maat die al bestaat',
+          teach: ['Rapporteert de klant al een maat op een andere manier, zoals een gemiddelde per maand, vervang die dan niet stilletjes. Toon beide voor de nulmetingsperiode en spreek vóór de fasepoort af op welke het project wordt beoordeeld. De maat aan het eind veranderen is de snelste manier om een resultaat kwijt te raken.'],
+          why: ['Een maat bepaalt wat als winst telt. Verandert hij na de start, dan kan niemand meer zeggen of het resultaat uit de verbetering kwam of uit de andere meetlat.'],
+          simpler: ['Denk aan een hardloopwedstrijd waarin de organisator halverwege besluit dat de finish verder weg ligt. Iedereen heeft dan een andere race gelopen. Spreek vooraf af waar de finish ligt.'],
+          ask: ['r3'],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'De doorlooptijden van 20 offertes in de nulmeting, in werkdagen en gesorteerd: 3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 14, 17, 19, 23. Het gemiddelde is 9,05 en de mediaan 7,5. De belofte in de offertebrief is 10 werkdagen. De sponsor wil rapporteren: “Gemiddeld 9 dagen, dus we zitten binnen de belofte.”',
-        ask: 'Wat rapporteer je als nulmeting, en welke tegenmaat voeg je toe?',
-        reveal: 'Het gemiddelde verbergt de staart. Binnen de belofte: 15 van de 20 offertes zitten op 10 dagen of minder, dus 75%. Het 85e percentiel is de 17e waarde, 14 dagen. Rapporteer het aandeel binnen 10 dagen als hoofdmaat (75%), met het gemiddelde van 9 en het 85e percentiel van 14 ernaast.\n\nVoeg een tegenmaat toe: het aandeel offertes dat na verzending is herzien, en de overuren van de planners. Spreek beide af met de sponsor vóór de fasepoort, zodat een snellere offerte niet met meer herzieningen kan worden gekocht.',
-      },
       said: 'Wat je hoort in projecten: “Het gemiddelde is negen dagen. Dat is binnen de belofte, dus wat is het probleem?”',
       recall: [
         {
@@ -1225,6 +1358,26 @@ export default {
           why: 'Beide tonen met een afgesproken keuze voorkomt een geschil aan het eind. Het gemiddelde van de toezichthouder ligt dichtbij en wint als de sponsor bevestigt dat het de contractuele maat is die niet te veranderen is.',
         },
       ],
+      practice: [
+        {
+          q: 'Je stelt de maten van het offerteproject vast. Koppel elke maat aan zijn soort.',
+          kind: 'match',
+          pairs: [
+            ['Het aandeel offertes binnen 10 werkdagen verstuurd', 'Uitkomstmaat: wat de klant voelt'],
+            ['% compleet en juist bij de controle', 'Procesmaat: lopen de stappen zoals gepland'],
+            ['Het aandeel offertes dat na verzending is herzien', 'Tegenmaat: wat slechter kan worden'],
+            ['De eis kritisch voor kwaliteit', 'Waar de hoofdmaat uit voortkomt'],
+          ],
+          why: 'De uitkomstmaat is wat de klant voelt, de procesmaat laat de stappen zien en de tegenmaat vangt wat slechter kan worden. De hoofdmaat komt uit de klanteis die kritisch voor kwaliteit is.',
+        },
+        {
+          q: 'Je rapporteert de nulmeting van 20 offertes aan de sponsor. Wat hoort erbij? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het gemiddelde als enige getal, want dat is het eenvoudigst', 'Het aandeel offertes dat binnen de belofte valt', 'Het snelste item als bewijs dat het kan', 'Het 85e percentiel naast het gemiddelde'],
+          answers: ['Het aandeel offertes dat binnen de belofte valt', 'Het 85e percentiel naast het gemiddelde'],
+          why: 'Het aandeel binnen de belofte en het 85e percentiel naast het gemiddelde tonen de staart die de klant voelt. Een gemiddelde als enig getal of het snelste item verbergt die staart.',
+        },
+      ],
       situation: {
         scene: 'Bij de fasepoort wil de sponsor rapporteren “gemiddeld 9 dagen, binnen de belofte van 10”. Je weet dat 5 van de 20 offertes in de nulmeting langer dan 10 dagen duurden.',
         ask: 'Wat zeg je?',
@@ -1243,8 +1396,8 @@ export default {
           def: 'De ene maat waarop het project wordt beoordeeld, gekoppeld aan de klanteis.',
         },
         {
-          term: 'Kritisch voor kwaliteit (CTQ)',
-          def: 'Een meetbare eis van de klant, waaruit de hoofdmaat volgt.',
+          term: 'Kritisch voor kwaliteit',
+          def: 'Een meetbare eis van de klant (CTQ), waaruit de hoofdmaat volgt.',
         },
         {
           term: 'Tegenmaat',
@@ -1268,13 +1421,38 @@ export default {
           why: 'De controller beheert de cijfers en tekent voor wat als besparing telt. Het team en de lijnmanager kennen het proces maar zijn niet neutraal over de waarde, en een sponsor alleen nodigt uit tot een geschil aan het eind.',
         },
       ],
-      teach: ['Een flowwinst is niet vanzelf geld. Een senior spreekt aan het begin met de controller af hoe het geld wordt en welke getallen tellen. Anders is de eindclaim een discussie over definities. De gebruikelijke routes: werkkapitaal dat uit voorraad vrijkomt, capaciteit voor extra output, minder overuren of tijdelijk personeel, en een klantbelofte die je kunt waarmaken.', 'Onderhanden werk legt geld vast. Bij constante throughput zegt de wet van Little dat een kortere doorlooptijd het onderhanden werk met hetzelfde aandeel verkleint, en de voorraad die je niet meer houdt is eenmalig vrijgekomen geld. Het is een eenmalige vrijval plus de jaarlijkse kapitaalkosten daarover; het is geen jaarlijkse besparing. Tel de twee apart, zoals de module Afsluiten doet voor claims.', 'Capaciteit en overuren: een kortere doorlooptijd bij dezelfde vraag betekent vaak minder achter dingen aan zitten, minder statusvragen en minder herwerk. Die uren zijn alleen geld als overwerk of inhuur verandert, of als extra output verkocht kan worden. Spreek vooraf af welke van deze effecten de klant als besparing accepteert, en wie de waarde van een uur tekent.', 'De klantbelofte: een doorlooptijd die je kunt waarmaken, getoond door het 85e percentiel, is meer waard dan een sneller gemiddelde. Spreek af wat de belofte is, bijvoorbeeld 95% binnen 10 dagen, en wat een misser kost. Check ook dat jouw maat niet botst met de eigen KPI van een afdeling: een planningsteam dat op bezetting wordt beoordeeld, verzet zich tegen een plan dat de stapel verlaagt door mensen stil te laten staan. De module Als je vastzit heeft een les over territoriumstrijd.', 'Vragen aan finance en sponsor: “Welke van deze effecten accepteer je als besparing?”, “Tegen welk tarief waardeer je vastgelegd kapitaal?”, “Wie tekent de waarde van de voorraad?” en “Welke KPI van welke afdeling kan dit getal schaden?” Schrijf de antwoorden op de pagina voor de fasepoort naast de nulmeting, getekend door de controller.'],
-      example: {
-        kind: 'faded',
-        text: 'Een inpaklijn maakt 150 kratten per dag. Het onderhanden werk telt 600 kratten van elk 85 euro aan materiaal en tot nu toe gedaan werk, dus de doorlooptijd is 600 ÷ 150 = 4 dagen. Het project mikt op 2,5 dagen bij dezelfde output. De controller waardeert vastgelegd kapitaal op 8% per jaar. De sponsor wil rapporteren: “51.000 euro ligt vast, het project bespaart 19.125 euro per jaar.”',
-        ask: 'Wat spreek je af met de controller, en hoe formuleer je de claim opnieuw?',
-        reveal: 'Bij 150 kratten per dag betekent een doorlooptijd van 2,5 dagen 150 × 2,5 = 375 kratten onderhanden werk, dus 600 − 375 = 225 kratten minder, en 225 × 85 = 19.125 euro eenmalig vrijgekomen geld. Het jaarlijkse effect zijn de kosten van dat kapitaal: 19.125 × 0,08 = 1.530 euro per jaar.\n\nDe claim is twee regels: eenmalig 19.125 euro minder voorraad, en ongeveer 1.530 euro per jaar aan kapitaalkosten, niet 19.125 per jaar. Spreek deze twee regels, de waardering van 85 euro en het tarief van 8% af met de controller voordat de nulmeting wordt bevroren. Vraag de productiemanager of zijn bezettings-KPI de lagere voorraad zou straffen, en spreek zo nodig een aangepaste af.',
-      },
+      parts: [
+        {
+          id: 'inventory',
+          title: 'Van tijd naar geld',
+          teach: ['Een inpaklijn brengt de doorlooptijd van 4 naar 2,5 dagen. Is dat geld waard? Niet vanzelf. Spreek aan het begin met de controller (de financiële man of vrouw van de klant) af hoe het geld wordt en welke getallen tellen; anders is de eindclaim een discussie over definities. Routes: werkkapitaal (het geld dat vastzit in voorraad en lopend werk), capaciteit voor extra output, minder overuren of tijdelijk personeel, en een klantbelofte die je kunt waarmaken.', 'Onderhanden werk legt geld vast. Bij constante throughput zegt de wet van Little dat een kortere doorlooptijd het onderhanden werk met hetzelfde aandeel verkleint, en de voorraad die je niet meer houdt is eenmalig vrijgekomen geld. Je meldt twee dingen: een eenmalige vrijval en de jaarlijkse kapitaalkosten daarover (de rente die dat vastgelegde geld kost). Het is geen jaarlijkse besparing.'],
+          why: ['Het geld zit in gestarte, onafgemaakte items. Is de doorlooptijd korter bij dezelfde output, dan staan er op elk moment minder items in het proces en komt dat vastgelegde geld vrij.', 'Je kunt de voorraad maar één keer verkleinen. Daarna blijft alleen de rente over die je niet meer betaalt, dus het jaarlijkse effect is veel kleiner dan het eenmalige bedrag.'],
+          simpler: ['Denk aan een bakker met een volle vriezer vol deegballen. Bakt hij sneller, dan hoeft de vriezer niet zo vol: het geld van het ingevroren deeg komt terug.', 'Denk aan een lening die je aflost. Het geld dat je ineens terugkrijgt, is één keer. Wat je daarna elk jaar scheelt, is alleen de rente die je niet meer betaalt.'],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'capacity',
+          title: 'Capaciteit en KPI’s',
+          teach: ['Een kortere doorlooptijd bij dezelfde vraag betekent vaak minder achter dingen aan zitten, minder statusvragen en minder herwerk. Die uren zijn alleen geld als overwerk of inhuur verandert, of als extra output verkocht kan worden. Spreek vooraf af welke van deze effecten de klant als besparing accepteert, en wie de waarde van een uur tekent.', 'Check ook dat jouw maat niet botst met de eigen KPI (kernprestatie-indicator) van een afdeling. Een planningsteam dat wordt beoordeeld op bezetting, het percentage bezette uren, verzet zich tegen een plan dat de stapel verlaagt door mensen af en toe stil te laten staan. Praat vóór de nulmeting bevriest met de manager van het team en de controller over een aangepaste KPI voor de projectperiode.'],
+          why: ['Een uur dat vrijkomt is pas geld als iemand er minder voor betaalt of er iets mee verdient. Anders wordt het uur ergens anders in de dag opgevuld.', 'Mensen sturen op waar ze op worden beoordeeld. Wordt een team beloond voor bezette uren, dan heeft het geen reden een plan te steunen dat uren laat vrijvallen.'],
+          simpler: ['Denk aan een kassamedewerker die door een slimmer rooster een kwartier per dag vrij krijgt. Dat kwartier is pas geld als er minder uren worden ingekocht of er iets extra wordt verkocht. Anders vult de dag zich gewoon.', 'Denk aan een verkoper die op omzet wordt beoordeeld. Hij steunt geen plan dat de kwaliteit verbetert maar minder verkoopt. Mensen sturen op wat ze meten.'],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'promise',
+          title: 'Belofte en vragen aan finance',
+          teach: ['Een doorlooptijd die je kunt waarmaken, getoond door het 85e percentiel, is meer waard dan een sneller gemiddelde. Spreek af wat de klantbelofte is, bijvoorbeeld 95% binnen 10 dagen, en wat een misser kost. Is het 85e percentiel 14 dagen, dan zit hooguit 85% binnen 10 dagen: de belofte wordt gemist, ook als het gemiddelde 9 dagen is.', 'Vragen aan finance en sponsor: “Welke van deze effecten accepteer je als besparing?”, “Tegen welk tarief waardeer je vastgelegd kapitaal?”, “Wie tekent de waarde van de voorraad?” en “Welke KPI van welke afdeling kan dit getal schaden?” Schrijf de antwoorden op de pagina voor de fasepoort naast de nulmeting, getekend door de controller.'],
+          why: ['Een klant ervaart elke aanvraag apart, niet het gemiddelde. De belofte telt voor het aandeel aanvragen dat op tijd komt, en dat laat een percentiel zien.', 'Een getal dat de controller niet vooraf heeft getekend, kan hij achteraf bestrijden. Met de antwoorden op één pagina staan de afspraken er al als het resultaat komt.'],
+          simpler: ['Denk aan een bezorgdienst die belooft dat negen van de tien pakketten de volgende dag aankomen. Dat het gemiddelde pakket in anderhalve dag komt, helpt de klant niet die zijn pakket te laat krijgt.', 'Denk aan een aannemer en een klant die vooraf op papier zetten wat meerwerk kost en wie het tekent. Als het later gebeurt, hoeft niemand te ruziën over wat is afgesproken.'],
+          example: {
+            kind: 'faded',
+            text: 'Een inpaklijn maakt 150 kratten per dag. Het onderhanden werk telt 600 kratten van elk 85 euro aan materiaal en tot nu toe gedaan werk, dus de doorlooptijd is 600 ÷ 150 = 4 dagen. Het project mikt op 2,5 dagen bij dezelfde output. De controller waardeert vastgelegd kapitaal op 8% per jaar. De sponsor wil rapporteren: “51.000 euro ligt vast, het project bespaart 19.125 euro per jaar.”',
+            ask: 'Wat spreek je af met de controller, en hoe formuleer je de claim opnieuw?',
+            reveal: 'Bij 150 kratten per dag betekent een doorlooptijd van 2,5 dagen 150 × 2,5 = 375 kratten onderhanden werk, dus 600 − 375 = 225 kratten minder, en 225 × 85 = 19.125 euro eenmalig vrijgekomen geld. Het jaarlijkse effect zijn de kosten van dat kapitaal: 19.125 × 0,08 = 1.530 euro per jaar.\n\nDe claim is twee regels: eenmalig 19.125 euro minder voorraad, en ongeveer 1.530 euro per jaar aan kapitaalkosten, niet 19.125 per jaar. Spreek deze twee regels, de waardering van 85 euro en het tarief van 8% af met de controller voordat de nulmeting wordt bevroren. Vraag de productiemanager of zijn bezettings-KPI de lagere voorraad zou straffen, en spreek zo nodig een aangepaste af.',
+          },
+          ask: ['r3'],
+        },
+      ],
       said: 'Wat je hoort in projecten: “Voorraad is geld. Verlaag het en het geld is van ons.”',
       recall: [
         {
@@ -1306,6 +1484,26 @@ export default {
           why: 'Als 85% van de items binnen 14 dagen klaar is, is hooguit 85% binnen 10 dagen klaar. Het gemiddelde verbergt dit, en die 85% is een percentage items binnen 14 dagen, niet binnen de belofte.',
         },
       ],
+      practice: [
+        {
+          q: 'Je legt de controller uit hoe een kortere doorlooptijd geld wordt. Koppel elke route aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Werkkapitaal uit voorraad', 'Een eenmalige vrijval van vastgelegd geld'],
+            ['Kapitaalkosten', 'Het jaarlijkse bedrag dat het vastgelegde geld kost'],
+            ['Minder overuren', 'Alleen geld als overwerk of inhuur echt verandert'],
+            ['Klantbelofte', 'Bijvoorbeeld 95% binnen 10 dagen, met wat een misser kost'],
+          ],
+          why: 'Voorraad levert eenmalig geld op en de kapitaalkosten zijn het jaarlijkse effect. Uren zijn alleen geld als overwerk of inhuur verandert en een belofte moet je kunnen waarmaken.',
+        },
+        {
+          q: 'Voordat de nulmeting wordt bevroren, maak je afspraken met finance. Welke horen daarbij? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Dat de eenmalige vrijval als jaarlijkse besparing wordt gemeld', 'Welke effecten de controller als besparing accepteert', 'Wie de waarde van een uur of van de voorraad tekent', 'Dat het gemiddelde genoeg zegt over de belofte', 'Of de KPI van een afdeling het plan zou schaden'],
+          answers: ['Welke effecten de controller als besparing accepteert', 'Wie de waarde van een uur of van de voorraad tekent', 'Of de KPI van een afdeling het plan zou schaden'],
+          why: 'Je spreekt af welke effecten tellen, wie de waarde tekent en welke KPI het plan kan schaden. Een eenmalige vrijval als jaarlijkse besparing melden is fout en een gemiddelde zegt weinig over een belofte.',
+        },
+      ],
       situation: {
         scene: 'De controller zegt: “Ik teken geen besparing op voorraad. Voorraad is geld, geen winst, en de vorige keer dat een project het claimde, veranderde er niets in de boeken.” Je sponsor wil het voorraadeffect in de businesscase.',
         ask: 'Wat zeg je?',
@@ -1321,15 +1519,15 @@ export default {
       terms: [
         {
           term: 'Eenmalige vrijval',
-          def: 'Geld dat eenmalig vrijkomt doordat er minder voorraad wordt gehouden, in tegenstelling tot een besparing die elk jaar terugkomt.',
+          def: 'Geld dat eenmalig vrijkomt doordat er minder voorraad of onderhanden werk vastligt.',
         },
         {
           term: 'Kapitaalkosten',
-          def: 'De jaarlijkse kosten van het geld dat in voorraad vastzit, tegen een tarief dat de controller goedkeurt.',
+          def: 'De jaarlijkse kosten van vastgelegd geld, de rente die je betaalt of misloopt.',
         },
         {
           term: 'Klantbelofte',
-          def: 'De doorlooptijd waaraan je je committeert, zoals 95% binnen 10 dagen, en de prijs van een misser.',
+          def: 'Wat je de klant toezegt, zoals 95% binnen 10 dagen, en wat een misser kost.',
         },
       ],
     },

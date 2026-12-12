@@ -1018,11 +1018,44 @@ export default {
           why: '20 working days are 160 hours, so 8 hours of work is only 5% of the time. The rest is waiting. Adding people or trimming the 8 hours would hardly move the lead time.',
         },
       ],
-      teach: ['In DMAIC, Measure also counts how work flows, because most project goals are flow measures: how long, how many, how often right. Lead time is the elapsed time from the moment an item enters until it leaves. Process time, or touch time, is the time somebody really works on it. For a heat-pump connection: 20 working days of lead time and 8 hours of process time.', 'In an office the lead time is often ten times the process time or more: 8 hours in 160 hours is a factor of 20. Work does not take long, it lies still. That is why a faster worker rarely shortens the lead time, while removing a wait does.', 'Work in progress (WIP) is the number of items started and not yet finished, such as 120 open requests. Throughput is the number of items finished per period, such as 30 requests a week. They are linked: more WIP at the same throughput means longer waiting. The next lesson calculates it.', 'First pass yield (FPY) is the share of items that goes through a step right the first time, without rework or return. If 90 of 100 requests pass the check at once, the FPY of that step is 90%. It shows the hidden work of doing things twice.', 'Takt time is the pace the customer asks for: the available working time divided by the number of items demanded. With 480 minutes and 60 orders to ship, takt is 8 minutes. You will meet it in the Engineering module on flow; here it is a reference: does the process deliver at the pace of demand?'],
-      example: {
-        kind: 'worked',
-        text: 'Heat-pump connection requests at the grid operator. A request enters on a Monday and the customer gets the connection date four weeks later: a lead time of 20 working days. A planner’s real work on the request adds up to 8 hours, so the process time is 8 hours, 5% of the 160 hours.\n\nThe team has 120 open requests (work in progress) and finishes 30 a week (throughput). At the completeness check, 18 of 20 requests pass at once: a first pass yield of 90%. Five numbers, one picture of the flow.',
-      },
+      parts: [
+        {
+          id: 'times',
+          title: 'Lead time and process time',
+          teach: ['A heat-pump request comes in on a Monday and the customer gets the connection date four weeks later. In DMAIC, Measure also counts how work flows, because most project goals are flow measures: how long, how many, how often right. Lead time is the elapsed time from the moment an item enters until it leaves. Here: 20 working days. Process time, or touch time, is the time someone really works on it. Here: 8 hours.', 'In an office the lead time is often ten times the process time or more: 8 hours in 160 hours is a factor of 20. The difference is waiting time: the work does not take long, it lies still. That is why a faster employee rarely shortens the lead time, while removing a wait does.'],
+          why: ['Lead time counts everything that passes, process time only the work. The difference is therefore the time nobody works on the item, and that is mostly waiting.', 'Working faster shortens only the hours someone spends on the item. The waiting stays just as long, and that is most of the time.'],
+          simpler: ['Think of a wedding dress at the tailor. The sewing takes a few hours, but the dress is only ready after weeks, because it lies in a queue between appointments. The waiting is the biggest part.', 'Think of a taxi stuck in a jam. A faster driver does not get you home sooner, because the problem is not the driving but the standing still.'],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'wip',
+          title: 'Work in progress and throughput',
+          teach: ['The team has 120 open requests and finishes 30 a week. Work in progress (WIP) is the number of items started and not yet finished, such as those 120 open requests. Throughput is the number of items finished per period, such as 30 requests a week. They are linked: more WIP at the same throughput means longer waiting.'],
+          why: ['Every item has to go through the queue. If there are more items in the queue and the same number come out each week, it takes longer before a new item gets its turn.'],
+          simpler: ['Think of a stretch of motorway. If more cars are on it and the same number pass per minute, every car takes longer to get through the stretch.'],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'takt',
+          title: 'Takt time: the pace of demand',
+          teach: ['Takt time is the pace the customer asks for: the available working time divided by the number of items demanded. With 480 minutes and 60 orders to ship, takt is 8 minutes. It is a reference: does the process deliver at the pace of demand? If an order takes more than takt on average, the queue grows.'],
+          why: ['Demand decides how many must be finished per day. Dividing the working time by that number gives the time each item may take to keep up.'],
+          simpler: ['Think of a restaurant that expects a fixed number of guests every evening. The kitchen has a fixed time and must cook fast enough for every guest to get their plate on time. Takt is the time the kitchen has per plate.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'fpy',
+          title: 'First pass yield',
+          teach: ['First pass yield (FPY) is the share of items that get through a step right the first time, without rework or return. If 90 of 100 requests pass the check at once, the FPY of that step is 90%. You work it out by dividing the items that went right at once by all items. It shows the hidden work of doing things twice.'],
+          why: ['An item that comes back costs the step twice. The FPY counts only what works the first time, and so shows the rework that process time and lead time hide.'],
+          simpler: ['Think of a printer: of a hundred posters, ten have to be redone because the colour is wrong. They worked twice on those ten. Only if you count what was right at once do you see that hidden work.'],
+          example: {
+            kind: 'worked',
+            text: 'Heat-pump connection requests at the grid operator. A request enters on a Monday and the customer gets the connection date four weeks later: a lead time of 20 working days. A planner’s real work on the request adds up to 8 hours, so the process time is 8 hours, 5% of the 160 hours.\n\nThe team has 120 open requests (work in progress) and finishes 30 a week (throughput). At the completeness check, 18 of 20 requests pass at once: a first pass yield of 90%. Five numbers, one picture of the flow.',
+          },
+          ask: ['r2'],
+        },
+      ],
       said: 'What you hear on projects: “Why count all that? Just tell me how many days it takes.”',
       recall: [
         {
@@ -1032,12 +1065,10 @@ export default {
           why: 'Throughput is what is finished per period. 45 is the work in progress, 5 weeks is what 45 ÷ 9 suggests for the lead time, and 9 of 45 is no measure at all.',
         },
         {
-          q: 'A planner has 480 working minutes a day and customers ask for 60 quotes a day. What is the takt time, in minutes per quote?',
-          number: 8,
-          tolerance: 0.1,
-          unit: 'minutes',
-          why: 'Takt is available time divided by demand: 480 ÷ 60 = 8 minutes per quote.',
-          hint: 'Divide the working time by the number of quotes demanded.',
+          q: 'A planner has 480 working minutes a day and customers ask for 60 quotes a day. What is the takt time?',
+          options: ['0.125 minutes per quote: 60 divided by 480', '8 minutes per quote: 480 divided by 60', '420 minutes per quote: 480 minus 60', '60 quotes a day: the pace of demand'],
+          answer: '8 minutes per quote: 480 divided by 60',
+          why: 'Takt is the available time divided by demand: 480 ÷ 60 = 8 minutes per quote. The reverse division gives quotes per minute and the 60 a day is the demand itself.',
         },
         {
           q: 'Out of 50 requests, 40 pass the completeness check at once and 10 go back to the customer. What is the first pass yield of the check, in percent?',
@@ -1052,6 +1083,26 @@ export default {
           options: ['Most of the 20 days is waiting, and faster work only shrinks the 8 hours', 'Faster planners make more mistakes, so the first pass yield falls and rework grows', 'The lead time is set by the customer’s wishes, not by the team', 'Work in progress will rise when the planners work faster'],
           answer: 'Most of the 20 days is waiting, and faster work only shrinks the 8 hours',
           why: 'Of 160 hours only 8 are work, so a planner who needs 25% less time saves 2 hours. The wait between the steps is where the days sit.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You explain two times to a sponsor. Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Lead time', 'The elapsed time from coming in to leaving'],
+            ['Process time', 'The time someone really works on the item'],
+            ['Waiting time', 'The difference between those two: the time the item lies still'],
+            ['Touch time', 'Another word for process time'],
+          ],
+          why: 'Lead time counts everything, process time (also called touch time) only the work. The difference is waiting time.',
+        },
+        {
+          q: 'A team starts more requests and finishes the same number per week. What is true? Select all that apply.',
+          kind: 'all',
+          options: ['The work in progress goes up', 'The throughput goes up with it', 'The lead time goes up', 'The throughput stays the same', 'A request waits longer on average'],
+          answers: ['The work in progress goes up', 'The lead time goes up', 'The throughput stays the same', 'A request waits longer on average'],
+          why: 'More started requests is more work in progress. At the same throughput that means a longer lead time, so a request waits longer. The throughput does not go up with it.',
         },
       ],
       situation: {
@@ -1073,19 +1124,19 @@ export default {
         },
         {
           term: 'Process time',
-          def: 'The time somebody really works on an item, also called touch time.',
+          def: 'The time someone really works on an item, also called touch time.',
         },
         {
-          term: 'Work in progress (WIP)',
-          def: 'The number of items started and not yet finished.',
+          term: 'Work in progress',
+          def: 'The number of items that have started and are not yet finished (WIP).',
         },
         {
           term: 'Throughput',
-          def: 'The number of items finished per period, such as per week.',
+          def: 'The number of items finished per period, such as 30 requests a week.',
         },
         {
           term: 'First pass yield',
-          def: 'The share of items that goes through a step right the first time, without rework or return (FPY).',
+          def: 'The share of items that get through a step right the first time, without rework or return (FPY).',
         },
         {
           term: 'Takt time',
@@ -1105,11 +1156,44 @@ export default {
           why: 'With the same throughput, twice the pile means twice the waiting. The speed of the team has not changed, so a bigger pile cannot make it shorter.',
         },
       ],
-      teach: ['Little’s law, after John Little (1961): on average, lead time = work in progress ÷ throughput. With 120 open requests and 30 finished per week, the lead time is 120 ÷ 30 = 4 weeks. It holds for any stable process: a shop, a queue, an office, a Kanban board. It says that to shorten the lead time at the same throughput you must reduce the work in progress.', 'The conditions: the process is stable, you use averages over the same period, and WIP and throughput count the same items. It is a relation between averages, not a promise for one request: one may take 2 weeks and another 8. If you know two of the three numbers, you can compute the third and use it as a check on your data.', 'Process cycle efficiency (PCE) is process time ÷ lead time. A request with 8 hours of work in 160 hours of lead time has a PCE of 5%. Texts on Lean often call 25% or more good for a process, and offices are usually far below that; treat it as a feeling, not a target. For a sponsor: “work happens in only 5% of the time”.', 'Rolled throughput yield (RTY) is the share of items that goes through all steps right the first time: multiply the first pass yields. Steps of 95%, 90% and 98% give 0.95 × 0.90 × 0.98 = 0.838, so 83.8%: about 16 in 100 items need rework somewhere. It is the same idea as multiplying the %C&A of the steps on the map.', 'What each tells the sponsor. Little’s law: lead time follows from the pile, so cut the pile, counted from where the customer starts waiting, or you only move the wait to the door. PCE: how much of the time is work. RTY: how much work is done twice. Choose one or two for the baseline, not all three, and measure them with the same definition afterwards.'],
-      example: {
-        kind: 'worked',
-        text: 'One request type at the grid operator: 60 open requests and 20 finished a week. By Little’s law the lead time is 60 ÷ 20 = 3 weeks, or 15 working days of 8 hours, 120 hours. The work on one request adds up to 6 hours, so the PCE is 6 ÷ 120 = 5%.\n\nThree steps pass 95%, 90% and 98% of their items first time. The RTY is 0.95 × 0.90 × 0.98 = 83.8%. Of every 100 requests, about 84 go through right the first time and 16 need rework somewhere. Three sentences for the sponsor: 3 weeks, 5% work, 16% rework.',
-      },
+      parts: [
+        {
+          id: 'law',
+          title: 'Little’s law',
+          teach: ['A team has 120 open requests and finishes 30 a week. How long does a request take on average? Little’s law, after John Little (1961), says: on average lead time = work in progress ÷ throughput. With 120 open requests and 30 finished per week, the lead time is 120 ÷ 30 = 4 weeks. It holds for any stable process: a workshop, a queue, an office, a Kanban board. To shorten the lead time at the same throughput, you must lower the work in progress.', 'The conditions: the process is stable, you use averages over the same period, and work in progress and throughput count the same items. It is a relation between averages, not a promise for one request: one may take 2 weeks and another 8. If you know two of the three numbers, you can work out the third and use it as a check on your data.'],
+          why: ['A new item only moves on once the items ahead of it are finished. The bigger the queue and the slower the finishing, the longer it takes before a new item gets its turn.', 'The formula only holds if on average as much comes in as leaves. If the pile grows or shrinks, an average says nothing more about one request.'],
+          simpler: ['Think of a bath with a tap and a drain. The more water is in it and the slower it drains, the longer a drop stays in the bath.', 'Think of an average waiting time at the doctor of a quarter of an hour. One person waits five minutes, another three quarters. The average is right, but it does not say how long you wait.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'pce',
+          title: 'Process cycle efficiency',
+          teach: ['Process cycle efficiency (PCE) is process time ÷ lead time. Use the same unit for both. A request with 8 hours of work in 160 hours of lead time has a PCE of 5%. Convert days: 15 working days of 8 hours is 120 hours. Lean literature often calls 25% or more good for a process, and offices are usually much lower. Treat that as a feeling, not a goal. For a sponsor: “work happens in only 5% of the time”.'],
+          why: ['The percentage says how much of the time an item is on its way that work is being done on it. The rest is waiting, and that is where the room to improve is.'],
+          simpler: ['Think of a trip of eight hours with a change, of which you only ride for one hour. For most of the trip the train stands still or you stand on the platform. The efficiency is the part you actually ride.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'rty',
+          title: 'Rolled throughput yield',
+          teach: ['The rolled throughput yield (RTY) is the share of items that get through all steps right the first time: multiply the first pass yields. Steps of 95%, 90% and 98% give 0.95 × 0.90 × 0.98 = 0.838, so 83.8%: about 16 in 100 items need rework somewhere. It is the same as multiplying the %C&A you put under each box on a process map.'],
+          why: ['An item has to succeed again at every step. The chance it passes all steps is the chance of step 1 times that of step 2 times that of step 3, and each factor is smaller than 1.'],
+          simpler: ['Think of three switches in a row that each usually work. The light only comes on if all three work. The more switches, the more often the light fails to come on, even though each rarely fails.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'sponsor',
+          title: 'Three sentences for the sponsor',
+          teach: ['What each number tells the sponsor. Little: the lead time follows from the pile, so shrink the pile, counted from the moment the customer starts to wait, otherwise you only move the waiting to the door. PCE: how much of the time is work. RTY: how much work is done twice. Choose one or two for the baseline, not all three, and measure them afterwards with the same definition.'],
+          why: ['Each number answers a question of its own, and three numbers at once blur the message. With one or two the baseline stays readable and anyone can repeat it later.'],
+          simpler: ['Think of the dashboard of a car: speed, fuel and oil temperature. You do not look at all three at once but at the gauge that fits your question: will I arrive on time?'],
+          example: {
+            kind: 'worked',
+            text: 'One request type at the grid operator: 60 open requests and 20 finished a week. By Little’s law the lead time is 60 ÷ 20 = 3 weeks, or 15 working days of 8 hours, 120 hours. The work on one request adds up to 6 hours, so the PCE is 6 ÷ 120 = 5%.\n\nThree steps pass 95%, 90% and 98% of their items first time. The RTY is 0.95 × 0.90 × 0.98 = 83.8%. Of every 100 requests, about 84 go through right the first time and 16 need rework somewhere. Three sentences for the sponsor: 3 weeks, 5% work, 16% rework.',
+          },
+          ask: ['r1', 'c1'],
+        },
+      ],
       said: 'What you hear on projects: “We are busy all day, so how can the pile be the problem?”',
       recall: [
         {
@@ -1127,18 +1211,35 @@ export default {
           why: 'At the same throughput, lead time falls only when the pile falls. A bigger pile or more buffers lengthen the wait, and a 10% faster step shortens the process time but not the pile.',
         },
         {
-          q: 'A request has 6 hours of process time and a lead time of 15 working days of 8 hours. What is the process cycle efficiency, in percent?',
-          number: 5,
-          tolerance: 0.1,
-          unit: '%',
-          why: '15 days × 8 hours = 120 hours; 6 ÷ 120 = 0.05, so 5%.',
-          hint: 'Turn the lead time into hours first, then divide.',
+          q: 'A request has 6 hours of process time and a lead time of 15 working days of 8 hours. What is the process cycle efficiency?',
+          options: ['About 5%: 6 hours of work divided by 120 hours of lead time', 'About 95%: the lead time minus the process time, as a share', 'About 40%: the process time divided by 15 days', 'About 20%: the process time divided by 30 hours of lead time'],
+          answer: 'About 5%: 6 hours of work divided by 120 hours of lead time',
+          why: 'PCE is process time divided by lead time in the same unit: 15 days of 8 hours is 120 hours, and 6 ÷ 120 = 0.05, so 5%. The 95% is the share of waiting.',
         },
         {
           q: 'Four steps have a first pass yield of 98%, 95%, 90% and 99%. Which statement about the rolled throughput yield is right?',
           options: ['About 95% of the items go through, the average of the four steps', 'About 90% of the items go through, the yield of the weakest step', 'About 83% of the items go through all four steps right the first time', 'About 99% of the items go through, because the last step checks everything'],
           answer: 'About 83% of the items go through all four steps right the first time',
           why: 'You multiply: 0.98 × 0.95 × 0.90 × 0.99 = 0.83. An average or the weakest step hides that each step loses its share, and a last check does not undo earlier rework.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You explain Little’s law to a team leader. Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Little’s law', 'Lead time is work in progress divided by throughput'],
+            ['Work in progress', 'Items that have started and are not finished'],
+            ['Throughput', 'Items finished per period'],
+            ['Stable process', 'Condition: averages over the same period, the same items'],
+          ],
+          why: 'The law links lead time, work in progress and throughput and holds for a stable process with averages over the same period and the same items.',
+        },
+        {
+          q: 'You work through a request type for the sponsor. Put the steps in order.',
+          kind: 'order',
+          items: ['Count the open requests and the ones finished per week', 'Divide open by finished: the lead time', 'Divide the process time by the lead time: the process cycle efficiency', 'Multiply the first pass yields: the rolled throughput yield'],
+          why: 'First you count open and finished, then the lead time follows from Little, then you need that for the process cycle efficiency, and the rolled throughput yield comes from the steps themselves.',
         },
       ],
       situation: {
@@ -1156,15 +1257,15 @@ export default {
       terms: [
         {
           term: 'Little’s law',
-          def: 'On average, lead time equals work in progress divided by throughput, for a stable process.',
+          def: 'On average the lead time equals work in progress divided by throughput.',
         },
         {
           term: 'Process cycle efficiency',
-          def: 'Process time divided by lead time: the share of the time in which work really happens (PCE).',
+          def: 'Process time divided by lead time: the share of the time that work is really done on the item (PCE).',
         },
         {
           term: 'Rolled throughput yield',
-          def: 'The product of the first pass yields of all steps: the share of items that goes through right the first time (RTY).',
+          def: 'The share of items that get through all steps right the first time: the product of the first pass yields (RTY).',
         },
       ],
     },
@@ -1180,20 +1281,52 @@ export default {
           why: 'A balancing measure watches what could get worse because of the change. A second primary metric dilutes the goal, a bigger sample does not show quality, and targets on every step push each step to optimise on its own.',
         },
       ],
-      teach: ['One primary metric. It comes from what the customer asks, the critical to quality (CTQ) requirement from Define, and it is the one number the project is judged on: for example the share of quotes sent within 10 working days. Resist five main metrics; a project that improves everything proves nothing.', 'Add balancing measures. Langley and colleagues and Provost and Murray separate three kinds: the outcome measure is what the customer feels, such as the share of quotes sent within 10 working days. A process measure shows whether the steps run as planned, for example % complete and accurate at the check. A balancing measure is what could get worse because of the change, such as the share of quotes revised after sending. Choose one or two and give them a baseline in the same plan.', 'Average or percentile? A customer feels the slow tail: a customer who waits 23 days is not helped by an average of 9. Report the 85th percentile next to the average, the value that 85% of the items do not exceed. With 20 quotes sorted from low to high, the 85th percentile is the 17th value (0.85 × 20 = 17, the nearest-rank method).', 'Exceptions. If the client already reports a metric in another way, such as an average per month, do not replace it silently. Show both for the baseline period and agree before the tollgate which one the project is judged on. Changing the metric at the end is the fastest way to lose a result.'],
-      pictures: [
+      parts: [
         {
-          id: 'pm.measure.metrics.set',
-          after: 1,
-          alt: 'Table of three kinds of measure with an example each: outcome, process and balancing, for the quote project.',
+          id: 'primary',
+          title: 'One primary metric',
+          teach: ['The project wants to make quotes faster. By which number do you judge whether that works? Choose one primary metric. It comes from what the customer asks for, the requirement that is critical to quality (CTQ), from Define. If the customer asks for a quote within 10 working days, the primary metric is the share of quotes sent within 10 working days. Resist five primary metrics: a project that improves everything proves nothing.'],
+          why: ['Whoever improves five numbers can always point at one that went well and forget the rest. One number that comes from the customer requirement cannot be talked away.'],
+          simpler: ['Think of an exam with one grade that counts: pass or fail. If a pupil may choose from five grades, they point at the best one. One metric forces honest measuring.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'balancing',
+          title: 'Outcome, process and balancing measure',
+          teach: ['Add balancing measures. There are three kinds of measure: the outcome measure is what the customer feels, such as the share of quotes sent within 10 working days. A process measure shows whether the steps run as planned, for example % complete and accurate at the check. A balancing measure is what could get worse because of the change, such as the share of quotes revised after sending. Choose one or two and give them a baseline in the same plan.'],
+          why: ['An improvement in one place can cost something elsewhere: making a quote faster may mean checking less. A balancing measure captures that possible loss, so gain and loss are visible together.'],
+          simpler: ['Think of a car made more economical with lighter parts. Fuel use is your goal, but you also watch safety, because it may suffer. The safety check is the balancing measure.'],
+          pictures: [
+            {
+              id: 'pm.measure.metrics.set',
+              alt: 'Table with three kinds of measure and an example of each: outcome, process and balancing, for the quote project.',
+            },
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'percentile',
+          title: 'Average or percentile',
+          teach: ['A customer feels the slow tail: a customer who waits 23 days gets nothing from an average of 9. Report the 85th percentile next to the average, the value that 85% of the items do not exceed. With 20 quotes sorted from low to high, the 85th percentile is the 17th value (0.85 × 20 = 17, the nearest-rank method). The position is therefore 0.85 times the number of items.'],
+          why: ['An average dilutes the long waits among the short ones. A percentile looks at the worst experiences, and those decide whether a customer is satisfied.'],
+          simpler: ['Think of a bus that is on average five minutes late. Usually it is on time, but once a week it comes an hour late. A traveller remembers that one time; the average says you hardly noticed.'],
+          example: {
+            kind: 'faded',
+            text: 'The lead times of 20 quotes in the baseline, in working days and sorted: 3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 14, 17, 19, 23. The average is 9.05 and the median 7.5. The promise in the quote letter is 10 working days. The sponsor wants to report: “Average 9 days, so we are within the promise.”',
+            ask: 'What do you report as the baseline, and which balancing measure do you add?',
+            reveal: 'The average hides the tail. Within the promise: 15 of 20 quotes are at 10 days or less, so 75%. The 85th percentile is the 17th value, 14 days. Report the share within 10 days as the primary metric (75%), with the average of 9 and the 85th percentile of 14 beside it.\n\nAdd a balancing measure: the share of quotes revised after sending, and the planners’ overtime hours. Agree both with the sponsor before the tollgate, so a faster quote cannot be bought with more revisions.',
+          },
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'existing',
+          title: 'A measure that already exists',
+          teach: ['If the customer already reports a measure in another way, such as an average per month, do not quietly replace it. Show both for the baseline period and agree before the tollgate which one the project is judged on. Changing the measure at the end is the fastest way to lose a result.'],
+          why: ['A measure decides what counts as gain. If it changes after the start, nobody can say whether the result came from the improvement or from the other yardstick.'],
+          simpler: ['Think of a running race in which the organiser decides halfway that the finish is further away. Everyone has then run a different race. Agree beforehand where the finish is.'],
+          ask: ['r3'],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The lead times of 20 quotes in the baseline, in working days and sorted: 3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 14, 17, 19, 23. The average is 9.05 and the median 7.5. The promise in the quote letter is 10 working days. The sponsor wants to report: “Average 9 days, so we are within the promise.”',
-        ask: 'What do you report as the baseline, and which balancing measure do you add?',
-        reveal: 'The average hides the tail. Within the promise: 15 of 20 quotes are at 10 days or less, so 75%. The 85th percentile is the 17th value, 14 days. Report the share within 10 days as the primary metric (75%), with the average of 9 and the 85th percentile of 14 beside it.\n\nAdd a balancing measure: the share of quotes revised after sending, and the planners’ overtime hours. Agree both with the sponsor before the tollgate, so a faster quote cannot be bought with more revisions.',
-      },
       said: 'What you hear on projects: “The average is nine days. That is within the promise, so what is the problem?”',
       recall: [
         {
@@ -1225,6 +1358,26 @@ export default {
           why: 'Showing both with an agreed choice avoids a dispute at the end. The regulator’s average is close and wins when the sponsor confirms that it is the contractual figure and cannot be changed.',
         },
       ],
+      practice: [
+        {
+          q: 'You settle the measures of the quote project. Match each measure to its kind.',
+          kind: 'match',
+          pairs: [
+            ['The share of quotes sent within 10 working days', 'Outcome measure: what the customer feels'],
+            ['% complete and accurate at the check', 'Process measure: do the steps run as planned'],
+            ['The share of quotes revised after sending', 'Balancing measure: what could get worse'],
+            ['The requirement critical to quality', 'Where the primary metric comes from'],
+          ],
+          why: 'The outcome measure is what the customer feels, the process measure shows the steps and the balancing measure catches what could get worse. The primary metric comes from the requirement critical to quality.',
+        },
+        {
+          q: 'You report the baseline of 20 quotes to the sponsor. What belongs in it? Select all that apply.',
+          kind: 'all',
+          options: ['The average as the single number, because it is the simplest', 'The share of quotes that falls within the promise', 'The fastest item as proof it can be done', 'The 85th percentile next to the average'],
+          answers: ['The share of quotes that falls within the promise', 'The 85th percentile next to the average'],
+          why: 'The share within the promise and the 85th percentile next to the average show the tail the customer feels. An average as the single number or the fastest item hides that tail.',
+        },
+      ],
       situation: {
         scene: 'At the tollgate the sponsor wants to report “average 9 days, within the promise of 10”. You know that 5 of the 20 quotes in the baseline took longer than 10 days.',
         ask: 'What do you say?',
@@ -1243,8 +1396,8 @@ export default {
           def: 'The one measure the project is judged on, tied to the customer requirement.',
         },
         {
-          term: 'Critical to quality (CTQ)',
-          def: 'A requirement of the customer that can be measured, from which the primary metric follows.',
+          term: 'Critical to quality',
+          def: 'A measurable customer requirement (CTQ) from which the primary metric follows.',
         },
         {
           term: 'Balancing measure',
@@ -1252,7 +1405,7 @@ export default {
         },
         {
           term: 'Percentile',
-          def: 'The value that a given share of the items does not exceed, such as the 85th percentile of lead time.',
+          def: 'The value that a given share of the items does not exceed, such as the 85th percentile of the lead time.',
         },
       ],
     },
@@ -1268,13 +1421,38 @@ export default {
           why: 'The controller owns the numbers and signs what counts as a saving. The team and the line manager know the process but are not neutral about the value, and a sponsor alone invites a dispute at the end.',
         },
       ],
-      teach: ['A flow gain is not money by itself. A senior agrees at the start, with the controller, how it will become money and which numbers count. Otherwise the final claim is a discussion about definitions. The usual routes: working capital freed from stock, capacity for extra output, less overtime or temporary staff, and a customer promise you can keep.', 'Work in progress ties up cash. At constant throughput Little’s law says that cutting the lead time cuts the work in progress by the same share, and the stock you no longer hold is cash freed once. It is a one-off release plus the yearly cost of capital on it; it is not a yearly saving. Count the two separately, as the Close module does for claims.', 'Capacity and overtime: a shorter lead time at the same demand often means less chasing, fewer status questions and less rework. Those hours are money only if overtime or hiring changes, or if extra output can be sold. Agree up front which of these effects the client will accept as a saving, and who signs the value of an hour.', 'The customer promise: a lead time you can keep, shown by the 85th percentile, is worth more than a faster average. Agree what the promise is, for example 95% within 10 days, and what a miss costs. Check also that your measure does not clash with a department’s own KPI: a planning team judged on utilisation will resist a plan that lowers the pile by leaving people idle. The Stuck module has a lesson on turf.', 'Questions for finance and sponsor: “Which of these effects will you accept as a saving?”, “At what rate do you value tied-up capital?”, “Who signs the value of the stock?” and “Which department’s KPI could this number hurt?” Write the answers on the tollgate page next to the baseline, signed by the controller.'],
-      example: {
-        kind: 'faded',
-        text: 'A packing line makes 150 crates a day. Work in progress holds 600 crates worth 85 euro each in material and work done so far, so the lead time is 600 ÷ 150 = 4 days. The project aims for 2.5 days at the same output. The controller values tied-up capital at 8% a year. The sponsor wants to report: “51,000 euro is tied up, the project saves 19,125 euro a year.”',
-        ask: 'What do you agree with the controller, and how do you restate the claim?',
-        reveal: 'At 150 crates a day, a lead time of 2.5 days means 150 × 2.5 = 375 crates of work in progress, so 600 − 375 = 225 fewer crates, and 225 × 85 = 19,125 euro of cash freed once. The yearly effect is the cost of that capital: 19,125 × 0.08 = 1,530 euro a year.\n\nThe claim is two lines: a one-off 19,125 euro less stock, and about 1,530 euro a year in capital cost, not 19,125 a year. Agree these two lines, the 85 euro valuation and the 8% rate with the controller before the baseline is frozen. Ask the production manager whether his utilisation KPI would punish the lower stock, and agree an adjusted one if so.',
-      },
+      parts: [
+        {
+          id: 'inventory',
+          title: 'From time to money',
+          teach: ['A packing line brings the lead time from 4 to 2.5 days. Is that worth money? Not automatically. At the start, agree with the controller (the client’s finance person) how it becomes money and which numbers count; otherwise the final claim is a discussion about definitions. Routes: working capital (the money tied up in stock and work in progress), capacity for extra output, fewer overtime hours or temporary staff, and a customer promise you can keep.', 'Work in progress ties up money. At constant throughput Little’s law says that cutting the lead time cuts the work in progress by the same share, and the stock you no longer hold is cash freed once. You report two things: a one-off release and the yearly cost of capital on it (the interest that tied-up money costs). It is not a yearly saving.'],
+          why: ['The money sits in started, unfinished items. If the lead time is shorter at the same output, fewer items are in the process at any moment and that tied-up money is released.', 'You can reduce the stock only once. After that only the interest you no longer pay remains, so the yearly effect is much smaller than the one-off amount.'],
+          simpler: ['Think of a baker with a freezer full of dough balls. If they bake faster, the freezer need not be so full: the money in the frozen dough comes back.', 'Think of a loan you pay off. The money you get back at once is a one-off. What you save each year after that is only the interest you no longer pay.'],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'capacity',
+          title: 'Capacity and KPIs',
+          teach: ['A shorter lead time at the same demand often means less chasing, fewer status questions and less rework. Those hours are only money if overtime or hiring changes, or if extra output can be sold. Agree beforehand which of these effects the client accepts as a saving, and who signs the value of an hour.', 'Also check that your measure does not clash with a department’s own KPI (key performance indicator). A planning team judged on utilisation, the percentage of busy hours, resists a plan that lowers the pile by sometimes letting people stand idle. Before the baseline is frozen, talk with the team manager and the controller about an adjusted KPI for the project period.'],
+          why: ['An hour that is freed is only money if someone pays less for it or earns something with it. Otherwise the hour is filled elsewhere in the day.', 'People steer by what they are judged on. If a team is rewarded for busy hours, it has no reason to support a plan that frees hours.'],
+          simpler: ['Think of a till operator who gets a quarter of an hour free per day thanks to a smarter rota. That quarter is only money if fewer hours are bought or something extra is sold. Otherwise the day simply fills up.', 'Think of a salesperson judged on turnover. They will not back a plan that improves quality but sells less. People steer by what is measured.'],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'promise',
+          title: 'Promise and questions for finance',
+          teach: ['A lead time you can keep, shown by the 85th percentile, is worth more than a faster average. Agree what the customer promise is, for example 95% within 10 days, and what a miss costs. If the 85th percentile is 14 days, at most 85% is within 10 days: the promise is missed, even if the average is 9 days.', 'Questions for finance and sponsor: “Which of these effects will you accept as a saving?”, “At what rate do you value tied-up capital?”, “Who signs the value of the stock?” and “Which department’s KPI could this number hurt?” Write the answers on the tollgate page next to the baseline, signed by the controller.'],
+          why: ['A customer experiences each request on its own, not the average. The promise counts for the share of requests that arrive on time, and a percentile shows that.', 'A number the controller did not sign beforehand can be contested afterwards. With the answers on one page, the agreements are already there when the result comes.'],
+          simpler: ['Think of a delivery service that promises nine out of ten parcels arrive the next day. That the average parcel takes a day and a half does not help the customer who gets theirs late.', 'Think of a builder and a client who write down beforehand what extra work costs and who signs it. If it happens later, nobody has to quarrel about what was agreed.'],
+          example: {
+            kind: 'faded',
+            text: 'A packing line makes 150 crates a day. Work in progress holds 600 crates worth 85 euro each in material and work done so far, so the lead time is 600 ÷ 150 = 4 days. The project aims for 2.5 days at the same output. The controller values tied-up capital at 8% a year. The sponsor wants to report: “51,000 euro is tied up, the project saves 19,125 euro a year.”',
+            ask: 'What do you agree with the controller, and how do you restate the claim?',
+            reveal: 'At 150 crates a day, a lead time of 2.5 days means 150 × 2.5 = 375 crates of work in progress, so 600 − 375 = 225 fewer crates, and 225 × 85 = 19,125 euro of cash freed once. The yearly effect is the cost of that capital: 19,125 × 0.08 = 1,530 euro a year.\n\nThe claim is two lines: a one-off 19,125 euro less stock, and about 1,530 euro a year in capital cost, not 19,125 a year. Agree these two lines, the 85 euro valuation and the 8% rate with the controller before the baseline is frozen. Ask the production manager whether his utilisation KPI would punish the lower stock, and agree an adjusted one if so.',
+          },
+          ask: ['r3'],
+        },
+      ],
       said: 'What you hear on projects: “Stock is cash. Cut it and the money is ours.”',
       recall: [
         {
@@ -1306,6 +1484,26 @@ export default {
           why: 'If 85% of the items are done within 14 days, at most 85% are done within 10. The average hides this, and the 85% is a percentage of items within 14 days, not within the promise.',
         },
       ],
+      practice: [
+        {
+          q: 'You explain to the controller how a shorter lead time becomes money. Match each route to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Working capital from stock', 'A one-off release of tied-up money'],
+            ['Cost of capital', 'The yearly amount the tied-up money costs'],
+            ['Fewer overtime hours', 'Only money if overtime or hiring really changes'],
+            ['Customer promise', 'For example 95% within 10 days, with what a miss costs'],
+          ],
+          why: 'Stock gives one-off money and the cost of capital is the yearly effect. Hours are only money if overtime or hiring changes, and a promise must be one you can keep.',
+        },
+        {
+          q: 'Before the baseline is frozen, you make agreements with finance. Which belong there? Select all that apply.',
+          kind: 'all',
+          options: ['That the one-off release is reported as a yearly saving', 'Which effects the controller accepts as a saving', 'Who signs the value of an hour or of the stock', 'That the average says enough about the promise', 'Whether a department’s KPI would hurt the plan'],
+          answers: ['Which effects the controller accepts as a saving', 'Who signs the value of an hour or of the stock', 'Whether a department’s KPI would hurt the plan'],
+          why: 'You agree which effects count, who signs the value and which KPI could hurt the plan. Reporting a one-off release as a yearly saving is wrong and an average says little about a promise.',
+        },
+      ],
       situation: {
         scene: 'The controller says: “I will not sign a saving for stock. Stock is cash, not profit, and last time a project claimed it, nothing changed in the books.” Your sponsor wants the stock effect in the business case.',
         ask: 'What do you say?',
@@ -1321,15 +1519,15 @@ export default {
       terms: [
         {
           term: 'One-off release',
-          def: 'Cash freed once because less stock is held, as opposed to a saving that returns every year.',
+          def: 'Money that is freed once because less stock or work in progress is tied up.',
         },
         {
           term: 'Cost of capital',
-          def: 'The yearly cost of the money tied up in stock, at a rate the controller agrees.',
+          def: 'The yearly cost of tied-up money, the interest you pay or forgo.',
         },
         {
           term: 'Customer promise',
-          def: 'The lead time you commit to, such as 95% within 10 days, and the price of missing it.',
+          def: 'What you commit to the customer, such as 95% within 10 days, and what a miss costs.',
         },
       ],
     },
