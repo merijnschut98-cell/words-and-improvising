@@ -1,0 +1,209 @@
+WEBVTT
+
+1
+00:00:00.836 --> 00:00:04.133
+A cap cools in the mould, and water carries the heat away.
+
+2
+00:00:05.146 --> 00:00:06.737
+What decides how fast that goes?
+
+3
+00:00:07.537 --> 00:00:09.406
+And what can the setter change about it?
+
+4
+00:00:10.770 --> 00:00:13.335
+A part may leave the mould as soon as its thickest
+
+5
+00:00:13.382 --> 00:00:16.238
+section is stiff enough to be pushed out without bending.
+
+6
+00:00:16.920 --> 00:00:20.241
+The temperature at which that is true is the ejection temperature,
+
+7
+00:00:20.357 --> 00:00:22.435
+also called the demoulding temperature.
+
+8
+00:00:23.150 --> 00:00:26.157
+The material supplier gives that value in the datasheet.
+
+9
+00:00:27.235 --> 00:00:30.184
+Three things decide how fast the part gets there.
+
+10
+00:00:30.843 --> 00:00:33.119
+The wall thickness, which counts squared.
+
+11
+00:00:33.830 --> 00:00:36.581
+The mould temperature, how warm the steel is kept.
+
+12
+00:00:37.353 --> 00:00:39.594
+And how well the water carries the heat away.
+
+13
+00:00:40.323 --> 00:00:42.169
+The setter controls the last two.
+
+14
+00:00:43.455 --> 00:00:46.555
+You set the mould temperature on a temperature control unit.
+
+15
+00:00:47.317 --> 00:00:50.614
+That is a cabinet beside the press that heats or cools water,
+
+16
+00:00:50.766 --> 00:00:53.494
+or oil, and pumps it through the cooling channels.
+
+17
+00:00:54.528 --> 00:00:57.234
+Colder steel cools faster, but not for free.
+
+18
+00:00:57.867 --> 00:01:02.301
+Too cold gives a dull surface, visible flow lines and frozen-in stress.
+
+19
+00:01:03.394 --> 00:01:05.925
+Semi-crystalline plastics such as PA then
+
+20
+00:01:05.960 --> 00:01:08.363
+cannot form all their crystals in the mould,
+
+21
+00:01:08.560 --> 00:01:09.802
+and shrink days later.
+
+22
+00:01:10.515 --> 00:01:15.032
+That is why the datasheet gives a mould temperature, 80 degrees for PA6,
+
+23
+00:01:15.147 --> 00:01:15.994
+for example.
+
+24
+00:01:17.247 --> 00:01:20.242
+The water must flow hard enough for turbulent flow.
+
+25
+00:01:20.908 --> 00:01:23.056
+Swirling instead of sliding in layers,
+
+26
+00:01:23.195 --> 00:01:25.970
+because swirling water carries heat away far better.
+
+27
+00:01:26.992 --> 00:01:29.720
+Limescale in the channels acts as insulation.
+
+28
+00:01:31.034 --> 00:01:31.800
+A good check.
+
+29
+00:01:32.507 --> 00:01:35.862
+The water comes out only a few degrees warmer than it went in.
+
+30
+00:01:36.529 --> 00:01:38.781
+A large difference means too little flow.
+
+31
+00:01:39.761 --> 00:01:42.257
+Hot spots are places the water does not reach,
+
+32
+00:01:42.373 --> 00:01:44.591
+such as a long core with no channel in it.
+
+33
+00:01:45.365 --> 00:01:47.211
+They set the cycle of the whole part.
+
+34
+00:01:48.621 --> 00:01:51.732
+Setters often add seconds of cooling time to be safe.
+
+35
+00:01:52.434 --> 00:01:55.232
+The proper way to find the real minimum is different.
+
+36
+00:01:56.004 --> 00:01:59.673
+Lower the cooling time in small steps, for example a second.
+
+37
+00:02:00.425 --> 00:02:03.595
+At each step measure the critical dimension or the warpage,
+
+38
+00:02:03.792 --> 00:02:05.893
+after the parts are at room temperature.
+
+39
+00:02:06.912 --> 00:02:07.748
+An example.
+
+40
+00:02:08.446 --> 00:02:13.485
+A 4-cavity mould runs a cycle of 24 seconds with 14 seconds of cooling.
+
+41
+00:02:14.176 --> 00:02:20.446
+That is 3,600 divided by 24, times 4, so 600 parts per hour.
+
+42
+00:02:21.438 --> 00:02:24.294
+The setter lowers the cooling in steps of a second and
+
+43
+00:02:24.352 --> 00:02:28.184
+measures the critical length of each step after 24 hours.
+
+44
+00:02:28.940 --> 00:02:31.204
+At 11 seconds all parts are good.
+
+45
+00:02:31.987 --> 00:02:35.040
+At 10 seconds the length falls outside the tolerance.
+
+46
+00:02:36.403 --> 00:02:40.570
+The last step at which everything is within tolerance, plus a small margin,
+
+47
+00:02:40.722 --> 00:02:41.628
+becomes the setting.
+
+48
+00:02:42.341 --> 00:02:46.451
+Record it with the reason, so nobody adds the seconds back without data.
+
+49
+00:02:47.486 --> 00:02:49.854
+She sets 11.5 seconds.
+
+50
+00:02:50.641 --> 00:02:56.759
+That takes 2.5 seconds off the 24, so the cycle becomes 21.5 seconds.
+
+51
+00:02:57.841 --> 00:03:03.170
+Output becomes 3,600 divided by 21.5, times 4.
+
+52
+00:03:03.851 --> 00:03:09.506
+That is about 670 parts per hour, about 12 percent more on the same press and mould.

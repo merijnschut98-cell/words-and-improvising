@@ -3,9 +3,6 @@
   "films": [
     "eng.joining.arc",
     "eng.joining.metallurgy",
-    "eng.moulding.cavities",
-    "eng.moulding.cooling",
-    "eng.moulding.cycle",
     "eng.transformers.principle"
   ]
 }
