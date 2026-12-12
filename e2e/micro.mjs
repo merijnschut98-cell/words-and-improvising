@@ -113,39 +113,58 @@ const reducedSection = async ({ browser, server, out }) => {
 };
 
 // The why (design 2026-12-12-why-design.md): the real eng.gridbasics.voltage lesson, opened at its band part (the
-// first part is recorded as done). The why is visible before the explanation, and "Waarom precies" unfolds with aria.
-const whySection = async ({ browser, server, out }) => {
+// first part is recorded as done). The why is visible before the explanation, and "Waarom precies" unfolds with aria,
+// by tap and by keyboard; no horizontal scroll with the depth open; under reduced motion the panel does not animate.
+const whySection = (width, { scheme = 'light', reduced = false } = {}) => async ({ browser, server, out }) => {
   const errors = [];
-  const check = (ok, msg) => { if (!ok) errors.push(msg); };
+  const tag = `[why ${width}${scheme === 'dark' ? ' dark' : ''}${reduced ? ' reduced' : ''}]`;
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag} ${msg}`); };
   const LESSON = 'eng.gridbasics.voltage';
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
+  const ctx = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block', colorScheme: scheme, reducedMotion: reduced ? 'reduce' : 'no-preference' });
   await ctx.addInitScript(`try { localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'eng' }, settings: { lang: 'nl' }, courses: { eng: { lessons: { '${LESSON}': { opened: 1, parts: { drop: { ts: 100, ok: true } } } } } } })); } catch {}`);
   const page = await ctx.newPage();
-  page.on('pageerror', (e) => errors.push(`[why] ${e.message}`));
+  page.on('pageerror', (e) => errors.push(`${tag} ${e.message}`));
   await page.goto(server.base);
   await page.waitForFunction(() => window.__app);
   await page.evaluate((id) => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.gridbasics', lessonId: id }), LESSON);
   await page.locator('.part-bar').waitFor();
   await page.locator('.teach-card').waitFor();
   const why = page.locator('.teach-card .why');
-  check(await why.count() === 1 && await why.isVisible(), 'why: the why is visible on the voltage band part');
-  check((await page.locator('.why-label').textContent()).trim() === 'Waarom', 'why: the label says Waarom');
+  check(await why.count() === 1 && await why.isVisible(), 'the why is visible on the voltage band part');
+  check((await page.locator('.why-label').textContent()).trim() === 'Waarom', 'the label says Waarom');
   const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); return kids.indexOf('why') < kids.indexOf('teach-text'); });
-  check(order, 'why: the why stands before the explanation');
+  check(order, 'the why stands before the explanation');
   const btn = page.locator('.why-btn');
-  check(await btn.count() === 1, 'why: the band part has a "Waarom precies" button');
+  check(await btn.count() === 1, 'the band part has a "Waarom precies" button');
   const panelId = await btn.getAttribute('aria-controls');
   const panel = page.locator(`[id="${panelId}"]`);
   const box = await btn.boundingBox();
-  check(box && box.height >= 44, `why: the button is a 44 px target (${box && box.height})`);
-  check(await btn.getAttribute('aria-expanded') === 'false' && !(await panel.isVisible()), 'why: the depth is closed at first');
+  check(box && box.height >= 44, `the button is a 44 px target (${box && box.height})`);
+  check(await btn.getAttribute('aria-expanded') === 'false' && !(await panel.isVisible()), 'the depth is closed at first');
+  await noOverflow(page, 'voltage band, closed', check);
+  // the unfold adds height below the why only: the explanation moves down, nothing moves sideways
+  const textX = async () => (await page.locator('.teach-card .teach-text').first().boundingBox()).x;
+  const x0 = await textX();
   await btn.click();
-  check(await btn.getAttribute('aria-expanded') === 'true' && await panel.isVisible(), 'why: a tap unfolds the depth');
-  await noOverflow(page, 'why: voltage band, unfolded', check);
+  check(await btn.getAttribute('aria-expanded') === 'true' && await panel.isVisible(), 'a tap unfolds the depth');
+  check(await textX() === x0, 'the explanation does not shift sideways when the depth opens');
+  await noOverflow(page, 'voltage band, unfolded', check);
+  if (reduced) {
+    const running = await page.evaluate((id) => document.getElementById(id).getAnimations().length, panelId);
+    check(running === 0, `reduced motion: the panel does not animate (${running} running)`);
+  }
   await page.waitForTimeout(400);
-  await page.screenshot({ path: `${out}/why-voltage-band-390.png`, fullPage: true });
+  const name = `why-voltage-band-${width}${scheme === 'dark' ? '-dark' : ''}${reduced ? '-reduced' : ''}.png`;
+  await page.screenshot({ path: `${out}/${name}`, fullPage: true });
   await btn.click();
-  check(await btn.getAttribute('aria-expanded') === 'false' && !(await panel.isVisible()), 'why: a second tap folds it again');
+  check(await btn.getAttribute('aria-expanded') === 'false' && !(await panel.isVisible()), 'a second tap folds it again');
+  // keyboard: Enter opens, focus stays on the button, Space closes
+  await btn.focus();
+  await page.keyboard.press('Enter');
+  check(await btn.getAttribute('aria-expanded') === 'true' && await panel.isVisible(), 'Enter unfolds the depth');
+  check(await page.evaluate(() => document.activeElement && document.activeElement.classList.contains('why-btn')), 'focus stays on the button');
+  await page.keyboard.press('Space');
+  check(await btn.getAttribute('aria-expanded') === 'false' && !(await panel.isVisible()), 'Space folds it again');
   await ctx.close();
   return errors;
 };
@@ -154,7 +173,8 @@ const whySection = async ({ browser, server, out }) => {
 export const microSections = [
   ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
   { name: 'micro lessons: reduced motion shows the finish moment settled', run: reducedSection },
-  { name: 'the why: visible on the voltage band part at 390 px, the unfold toggles', run: whySection },
+  ...[320, 390].map((w) => ({ name: `the why at ${w} px: visible on the voltage band part, unfolds by tap and keyboard, no horizontal scroll`, run: whySection(w) })),
+  { name: 'the why in dark mode with reduced motion: the depth opens without animating', run: whySection(390, { scheme: 'dark', reduced: true }) },
 ];
 
 // Run on its own: node e2e/micro.mjs [outDir]

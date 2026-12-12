@@ -102,6 +102,9 @@ test('the ratchet: a listed lesson that is now complete fails, an unlisted incom
 test('the real content matches tests/fixtures/why-pending.json, and the power topic of eng.gridbasics has left it', async () => {
   const pending = JSON.parse(fs.readFileSync(WHY_FILE, 'utf8')).lessons;
   assert.deepEqual(pending, [...new Set(pending)].sort(), 'sorted, no duplicates');
+  // The list only shrinks: 112 split lessons were on it when the power topic of eng.gridbasics left it (12 Dec). A newly
+  // split lesson gets its why in the same commit, so it is never added; lower this number when lessons leave.
+  assert.ok(pending.length <= 112, `the why ratchet only shrinks (${pending.length} > 112)`);
   const found = new Map();
   const split = new Set();
   for (const m of MODULES.filter((x) => !x.coming)) {

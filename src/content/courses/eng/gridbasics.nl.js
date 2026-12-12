@@ -23,9 +23,6 @@ export default {
           why: [
             'Deze drie woorden komen in elk gesprek over het net terug. Met het waterbeeld heb je er meteen een plaatje bij.',
           ],
-          whyMore: [
-            'Spanning, stroom en vermogen hangen aan elkaar: weet je er twee, dan ligt de derde vast. Zo ziet een engineer aan een aansluiting meteen hoeveel een huis kan trekken.',
-          ],
           ask: ['r4', 'c0'],
         },
         {
@@ -51,7 +48,7 @@ export default {
           ],
           why: [
             'Het hele net is gebouwd rond één eigenschap van wisselstroom. Die verklaart waarom er hoge en lage spanningen in het net zijn.',
-            'Hoge spanning houdt het verlies onderweg klein. Daarom staan er netstations tussen de centrale en je stopcontact.',
+            'Hierdoor snap je waarom er hoogspanningsmasten door het land lopen, terwijl je stopcontact maar 230 V geeft.',
           ],
           ask: ['r3'],
         },
@@ -62,7 +59,7 @@ export default {
             'Het grootste deel van het net is driefasig. Er lopen drie spanningvoerende draden, de fasen, plus een terugleider, de nul. Elke fase is wisselstroom, maar de drie bereiken hun hoogste punt om de beurt, steeds een derde trilling na elkaar.\n\nTussen een fase en de nul staat 230 V: dat is je stopcontact. Tussen twee fasen staat 400 V. Zware apparaten zoals een warmtepomp of een laadpaal gebruiken alle drie de fasen. Zo krijgen ze veel vermogen, zonder dat één draad te veel stroom hoeft te dragen.',
           ],
           why: [
-            'Met drie fasen krijgen zware apparaten veel vermogen zonder dikke draden. Het verklaart ook waarom je zowel 230 als 400 V hoort.',
+            'Bij een warmtepomp of laadpaal gaat het gesprek al snel over drie fasen. Het verklaart ook waarom je zowel 230 als 400 V hoort.',
           ],
           ask: ['r2'],
         },
@@ -74,8 +71,8 @@ export default {
             'Waar komt die stroom vandaan? Onder de stoep ligt een kabel die tientallen huizen voedt: de laagspanningskabel, kortweg LS-kabel. Die begint in het netstation, een huisje in de wijk met een transformator erin.\n\nDie transformator zet de middenspanning (MS) van zo’n 10.000 V omlaag naar de spanning van je huis. Engineers zeggen kortweg LS en MS.',
           ],
           why: [
-            'Deze aansluiting bepaalt hoeveel een huis tegelijk mag trekken. Daardoor valt het hele huis uit als er te veel tegelijk aan staat.',
-            'Alle huizen in een straat delen één kabel vanuit één netstation. Daarom raakt het probleem van één woning vaak de hele straat.',
+            'Wie een warmtepomp of laadpaal neemt, loopt als eerste tegen deze grens in de meterkast aan.',
+            'Naast je huis heeft ook de straat een grens. Zelfs als elke meterkast ruimte heeft, kan de gedeelde kabel vol zitten.',
           ],
           ask: ['r1'],
         },
@@ -226,7 +223,7 @@ export default {
             'De capaciteit van netcomponenten geef je op in kVA, schijnbaar vermogen (apparent power): wat de kabel of transformator echt moet dragen, inclusief een deel dat alleen heen en weer stroomt (door motoren en elektronica) en geen nuttig werk doet. kW is het nuttige deel.\n\nDe verhouding kW / kVA heet de arbeidsfactor (cos φ), voor woningen meestal 0,9 tot 1. Een transformator van 400 kVA kan zo’n 360 tot 400 kW leveren.',
           ],
           why: [
-            'Op de plaat van een transformator staat kVA, niet kW. Dat verschil laat zien wat de kabel echt moet dragen.',
+            'Netbeheerders geven de ruimte van een kabel of transformator in kVA. Wie dan in kW denkt, schat die ruimte iets te ruim in.',
           ],
           ask: ['r4'],
         },
@@ -238,9 +235,6 @@ export default {
           ],
           why: [
             'Niet elk huis piekt tegelijk, en daarop is het net gebouwd. Gelijktijdigheid is het getal waar elk gesprek over capaciteit mee begint.',
-          ],
-          whyMore: [
-            'Rekent een planner met 1,5 kVA per woning in plaats van 17, dan kost de straat een fractie. Klopt dat getal niet meer, dan raakt de kabel overbelast.',
           ],
           ask: ['r1', 'c1'],
         },
@@ -461,8 +455,8 @@ export default {
             'Wie de regels kent, weet wanneer een klacht een echte overtreding is en wanneer niet.',
           ],
           whyMore: [
-            'Een dikkere kabel, een andere transformatorstand, minder teruglevering: elke maatregel tegen spanningsproblemen is bedoeld om binnen deze band te blijven. Daarom maakt een engineer zich bij 250 V al zorgen, terwijl er nog niets kapot is.',
-            'De ruimte van 207 tot 253 V wordt door het hele net gedeeld. Een korte straat bij het netstation zit dus ruim, terwijl een lange op het randje zit. Daarom beoordeelt een engineer elke straat apart.',
+            'Een dikkere kabel, een andere instelling van de transformator, minder teruglevering: elke maatregel tegen spanningsproblemen is bedoeld om binnen deze band te blijven. Daarom maakt een engineer zich bij 250 V al zorgen, terwijl er nog niets kapot is.',
+            null,
           ],
           ask: ['r1'],
         },
@@ -488,7 +482,7 @@ export default {
           ],
           why: [
             'Met de vier maatregelen in je hoofd kun je vragen welke de goedkoopste is die werkt.',
-            'De klant zelf is ook een knop, en soms de goedkoopste. Daarom loont het eerst te vragen wat er in de straat speelt.',
+            'Soms ligt de goedkoopste oplossing niet in het net maar bij de bewoners. Daarom loont het eerst te vragen wat er in de straat speelt.',
           ],
           ask: ['r3', 'r5'],
         },
@@ -500,7 +494,7 @@ export default {
             'Hoe weet je het? Door te meten. Netbeheerders hangen kleine meetkastjes in netstations die per kabel de spanning vastleggen. Ook slimme meters bij woningen kunnen melden dat de spanning te hoog is, maar niet elke netbeheerder gebruikt die meldingen al.\n\nOveral meten is duur. Daarom beginnen ze vaak in de straten waar de klachten vandaan komen.',
           ],
           why: [
-            'Wie alleen naar de stroom kijkt, mist een kabel die al vol zit. Deze vraag voorkomt dat.',
+            'Klagen bewoners over uitvallende zonnepanelen, dan helpt dit onderscheid je de goede vraag aan een engineer te stellen.',
             'Zonder meting is het gissen welke straat een maatregel nodig heeft, en gissen kost graafwerk.',
           ],
           example: {
@@ -664,7 +658,7 @@ export default {
             'Waarom zo’n reeks meer zegt dan de piek: je ziet wanneer de piek valt, hoe lang hij duurt en hoe vaak hij terugkomt. Een station dat één koude avond per jaar even te vol zit, heeft een ander probleem dan een station dat elke werkdag om 18:00 uur te vol zit.',
           ],
           why: [
-            'Een reeks metingen laat zien wat één getal niet laat zien. Daarom begint elk gesprek over een vol station bij kwartierwaarden.',
+            'Eén piekgetal zegt weinig over een vol station. Pas met metingen door het hele jaar zie je wat er echt speelt.',
             'Het verschil tussen één koude avond en elke werkdag bepaalt of je een nieuw station nodig hebt of iets goedkopers.',
           ],
           ask: ['r0'],
@@ -680,10 +674,6 @@ export default {
             'Met deze kromme stel je een planner een concrete vraag in plaats van alleen ‘zit het vol?’.',
             'Is het probleem maar een paar uur groot, dan zijn er goedkopere oplossingen dan een zwaarder station. De kromme laat dat zien.',
           ],
-          whyMore: [
-            null,
-            'Een Pareto-patroon betekent dat een klein deel van de uren het meeste probleem veroorzaakt. Wie dat herkent, ziet dat een paar uur verschuiven vaak meer oplevert dan het hele station vervangen.',
-          ],
           ask: ['r2', 'r4'],
         },
         {
@@ -695,7 +685,7 @@ export default {
           ],
           why: [
             'Uren en MWh vertalen een piek naar een probleem waar je iets mee kunt. Zo schat je of verschuiven genoeg is.',
-            'Een oplossing moet bij de vorm van de piek passen. Anders koop je een batterij die de verkeerde uren mist.',
+            'Een oplossing moet bij de vorm van de piek passen. Anders koop je een batterij die te vroeg leeg is.',
           ],
           ask: ['r1'],
         },

@@ -23,9 +23,6 @@ export default {
           why: [
             'These three words come back in every conversation about the grid. The water picture gives you something to see for each one.',
           ],
-          whyMore: [
-            'Voltage, current and power are tied together: know two and the third follows. That is how an engineer reads a connection and sees at once how much a home can draw.',
-          ],
           ask: ['r4', 'c0'],
         },
         {
@@ -51,7 +48,7 @@ export default {
           ],
           why: [
             'The whole grid is built around one property of alternating current. It explains why the grid has both high and low voltages.',
-            'High voltage keeps the loss on the way small. That is why there are substations between the power station and your socket.',
+            'This is why high-voltage pylons cross the country, while your socket gives only 230 V.',
           ],
           ask: ['r3'],
         },
@@ -62,7 +59,7 @@ export default {
             'Most of the grid is three-phase: three live wires, the phases, plus a return wire, the neutral. Each phase carries AC, but the three reach their highest point in turn, each a third of a cycle after the other.\n\nBetween a phase and the neutral there is 230 V: that is your socket. Between two phases there is 400 V. Heavy appliances such as a heat pump or a car charger use all three phases. So they get a lot of power without one wire carrying too much current.',
           ],
           why: [
-            'Three phases give heavy appliances plenty of power without thick wires. It also explains why you hear both 230 and 400 V.',
+            'With a heat pump or charge point the talk soon turns to three phases. It also explains why you hear both 230 and 400 V.',
           ],
           ask: ['r2'],
         },
@@ -74,8 +71,8 @@ export default {
             'Where does that power come from? Under the pavement runs a cable that feeds dozens of homes: the low-voltage cable, LV cable for short. It starts in the distribution substation, a small building in the neighbourhood with a transformer inside.\n\nThat transformer steps the medium voltage (MV) of about 10,000 V down to the voltage of your home. Engineers just say LV and MV.',
           ],
           why: [
-            'This connection sets how much a home may draw at once. So the house goes dark when too much is on together.',
-            'All the homes in a street share one cable from one distribution substation. That is why one home’s problem often reaches the whole street.',
+            'Anyone who adds a heat pump or charge point runs into this limit in the meter cupboard first.',
+            'Besides your home, the street has a limit too. Even when every meter cupboard has room, the shared cable can be full.',
           ],
           ask: ['r1'],
         },
@@ -226,7 +223,7 @@ export default {
             'Grid equipment is rated in kVA, apparent power: what a cable or transformer actually has to carry, including a part that only flows back and forth (caused by motors and electronics) and does no useful work. kW is the useful part.\n\nThe ratio kW / kVA is the power factor, usually 0.9 to 1 for homes. A 400 kVA transformer can deliver about 360 to 400 kW.',
           ],
           why: [
-            'The label on a transformer says kVA, not kW. That difference shows what the cable really has to carry.',
+            'Grid operators state the room in a cable or transformer in kVA. Thinking in kW then makes that room look a bit larger.',
           ],
           ask: ['r4'],
         },
@@ -238,9 +235,6 @@ export default {
           ],
           why: [
             'Not every home peaks at once, and the grid is built on that. Simultaneity is the number every capacity conversation starts from.',
-          ],
-          whyMore: [
-            'If a planner uses 1.5 kVA per home instead of 17, the street costs a fraction. If that number stops being true, the cable gets overloaded.',
           ],
           ask: ['r1', 'c1'],
         },
@@ -462,7 +456,7 @@ export default {
           ],
           whyMore: [
             'A thicker cable, a different transformer setting, less feed-in: every measure against voltage problems is meant to stay inside this band. That is why an engineer worries at 250 V, while nothing is broken yet.',
-            'The room from 207 to 253 V is shared by the whole grid, so a short street near the substation sits comfortably while a long one sits on the edge. That is why an engineer judges every street on its own.',
+            null,
           ],
           ask: ['r1'],
         },
@@ -488,7 +482,7 @@ export default {
           ],
           why: [
             'With the four measures in your head you can ask which is the cheapest one that works.',
-            'The customer is a lever too, and sometimes the cheapest. So it pays to ask first what is going on in the street.',
+            'Sometimes the cheapest fix lies with the residents, not in the grid. So it pays to ask first what is going on in the street.',
           ],
           ask: ['r3', 'r5'],
         },
@@ -500,7 +494,7 @@ export default {
             'How do you know? By measuring. Grid operators hang small meters in distribution substations that log the voltage per cable. Smart meters at homes can also report that the voltage is too high, but not every operator uses those reports yet.\n\nMeasuring everywhere is expensive. So they often start in the streets the complaints come from.',
           ],
           why: [
-            'Anyone who only looks at current misses a cable that is already full. This question prevents that.',
+            'When residents complain that their solar panels keep tripping, this distinction helps you ask an engineer the right question.',
             'Without a measurement it is guesswork which street needs a measure, and guessing costs digging.',
           ],
           example: {
@@ -664,7 +658,7 @@ export default {
             'Why such a series says more than the peak: you see when the peak falls, how long it lasts and how often it returns. A station that is briefly too full on one cold evening a year has a different problem from one that is too full every weekday at 18:00.',
           ],
           why: [
-            'A series of measurements shows what a single number cannot. That is why every conversation about a full substation starts with quarter-hour values.',
+            'A single peak figure says little about a full substation. Only measurements across the whole year show what is really going on.',
             'The difference between one cold evening and every working day decides whether you need a new substation or something cheaper.',
           ],
           ask: ['r0'],
@@ -680,10 +674,6 @@ export default {
             'With this curve you ask a planner a concrete question instead of just ‘is it full?’.',
             'If the problem is only a few hours large, there are cheaper fixes than a heavier substation. The curve shows that.',
           ],
-          whyMore: [
-            null,
-            'A Pareto pattern means a small share of the hours causes most of the problem. Anyone who spots it sees that shifting a few hours often gains more than replacing the whole substation.',
-          ],
           ask: ['r2', 'r4'],
         },
         {
@@ -695,7 +685,7 @@ export default {
           ],
           why: [
             'Hours and MWh turn a peak into a problem you can do something about. They let you estimate whether shifting is enough.',
-            'A fix has to match the shape of the peak. Otherwise you buy a battery that misses the wrong hours.',
+            'A fix has to match the shape of the peak. Otherwise you buy a battery that runs empty too soon.',
           ],
           ask: ['r1'],
         },
