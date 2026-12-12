@@ -837,6 +837,27 @@
       "dutch",
       "two",
       "profile"
+    ],
+    "pm.portfolio.programme": [
+      "seams",
+      "dependencies",
+      "board"
+    ],
+    "pm.portfolio.msp": [
+      "roles",
+      "vision",
+      "tranches",
+      "benefits"
+    ],
+    "pm.portfolio.dependencies": [
+      "register",
+      "merge",
+      "interfaces"
+    ],
+    "pm.portfolio.tranches": [
+      "saturation",
+      "review",
+      "closure"
     ]
   }
 }

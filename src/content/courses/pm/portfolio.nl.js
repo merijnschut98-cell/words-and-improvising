@@ -14,17 +14,63 @@ export default {
           why: 'Een gedeeld budget of een gedeelde sponsor is administratie. Een programma bestaat omdat het doel de projecten samen nodig heeft.',
         },
       ],
-      teach: [
-        'Een project levert een output: een gereedheidscheck, een omgebouwde lijn, een nieuwe planningstool. Een programma is een groep projecten die je samen stuurt omdat ze één uitkomst leveren die geen van hen alleen haalt: bijvoorbeeld afgezegde netklussen van 14% naar 8%, met een gereedheidscheck, een nieuw materiaalproces én een aanpassing in de planningstool.\n\nDe test: kun je één project schrappen en blijft het doel overeind, dan hoort het in het portfolio, de hele lijst projecten die om hetzelfde geld en dezelfde mensen strijden, niet in dit programma.',
-        'Een afhankelijkheid is iets wat het ene project op een datum van het andere nodig heeft: B heeft in week 10 de datadefinitie van A nodig; C heeft in Q2 dezelfde twee planners nodig als B. Houd één lijst bij met eigenaar, datum en wat er gebeurt als het uitloopt.\n\nDe rekensom is hard: vier onafhankelijke projecten die elk 90% kans hebben om op tijd te leveren, halen het samen maar in 66% van de gevallen (0,9 × 0,9 × 0,9 × 0,9 = 0,66). Gedeelde mensen maken het erger.',
-        'De programmaraad: de sponsor, de projecteigenaren, de lijnmanager die eigenaar is van de uitkomst, en finance als er geld tussen projecten schuift. De raad komt maandelijks bij elkaar en beslist over de naden: volgorde, gedeelde mensen, scope (wat wel en niet in een project zit) die van het ene naar het andere project gaat.\n\nProjectbesluiten blijven in de stuurgroepen van de projecten. Besteedt de raad zijn uur aan het testplan van één project, dan is het een stuurgroep met te veel mensen.',
-        'Let op het watermeloeneffect (watermelon reporting): groen aan de buitenkant, rood vanbinnen. Elk project meldt groen op zijn eigen plan terwijl het gezamenlijke doel niet beweegt, omdat niemand over de naden rapporteert.\n\nDe oplossing: rapporteer elke maand het uitkomstgetal zelf, naast de projectstatussen. Experts zijn het oneens over hoeveel macht een programmaleider nodig heeft: sommigen zeggen zeggenschap over de projectbudgetten, anderen vinden een helder doel en een sterke raad genoeg.',
-        'Als programmaleider ben je eigenaar van het verhaal van de uitkomst, de lijst met afhankelijkheden en het ritme. Je draait de projecten niet zelf.\n\nEen goede test voor jezelf: kun je in twee minuten, met getallen, uitleggen hoe de projecten samen het doel halen? Lukt dat niet, dan lukt het de raad ook niet, en dan gaan ze elk project apart sturen. De scherpe vraag voor elk programma: welk getal beweegt, hoeveel, en welk project beweegt welk deel?',
+      parts: [
+        {
+          id: 'seams',
+          title: 'Programma of project',
+          teach: [
+            'Een netbeheerder zegt 14% van zijn geplande klussen af en wil naar 8%. Dat lukt niet met één project. Er is een gereedheidscheck nodig (controleren of mensen en materiaal klaar staan vóór de klus), een nieuw proces voor materiaalpakketten en een aanpassing in de planningstool.\n\nZo’n groep projecten die je samen stuurt, omdat ze samen één uitkomst leveren die geen van hen alleen haalt, heet een programma. Een los project levert alleen zijn eigen output: iets wat klaar is, zoals de check zelf.',
+            'Hoe weet je welke projecten in dit programma horen? Schrap in gedachten één project. Blijft het doel overeind, dan hoort het er niet in. Het staat dan in het portfolio: de hele lijst projecten van een organisatie, die om hetzelfde geld en dezelfde mensen strijden.\n\nProgramma’s gaan meestal mis op de naden tussen projecten. Wat het ene project van het andere nodig heeft, stuurt niemand zelf.',
+          ],
+          why: [
+            'Elk project kan op zijn eigen plan slagen en toch het doel missen. Alleen als iemand het geheel stuurt, telt wat de projecten samen doen.',
+            'Een project stuurt alleen op zijn eigen plan. Wat tussen twee projecten heen en weer gaat, valt buiten alle plannen, dus daar kijkt niemand tenzij het programma dat doet.',
+          ],
+          simpler: [
+            'Denk aan een orkest. Elke muzikant speelt zijn partij goed, maar het publiek hoort pas muziek als alles samenklinkt. Een programma is de dirigent: niet elke partij speelt hij zelf, maar hij zorgt dat het geheel klopt.',
+            'Denk aan een maaltijd koken. De pasta, de saus en de salade horen bij dezelfde maaltijd: laat je er één weg, dan klopt het gerecht niet. Het afwasmiddel staat wel op de boodschappenlijst van de hele week, maar hoort niet bij deze maaltijd.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'dependencies',
+          title: 'Afhankelijkheden',
+          teach: [
+            'Een afhankelijkheid is iets wat het ene project op een bepaalde datum van het andere nodig heeft. Bijvoorbeeld: B heeft in week 10 de datadefinitie van A nodig. Of: B en C hebben in het tweede kwartaal dezelfde twee planners nodig.\n\nHoud één lijst bij. Elke regel heeft een eigenaar, een datum en wat er gebeurt als het uitloopt. Zonder die drie is een afhankelijkheid alleen een observatie.',
+            'Afhankelijkheden stapelen risico op. Vier onafhankelijke projecten hebben elk 90% kans om op tijd te leveren. Dat klinkt veilig. Maar alle vier moeten het halen, dus je vermenigvuldigt: 0,9 × 0,9 × 0,9 × 0,9 = 0,66. De kans dat alles op tijd is, is dus maar 66%.\n\nDelen projecten dezelfde mensen, dan is het nog erger: dan zijn ze niet onafhankelijk meer.',
+          ],
+          why: [
+            'Een afhankelijkheid breekt pas als de gever te laat is. Met een eigenaar weet iemand dat hij erop wordt aangesproken, en met het gevolg zie je hoe erg uitloop is.',
+            'Een kans van 90% betekent dat het één keer op de tien misgaat. Met vier projecten krijg je vier van die kansen, en één misser is genoeg om het geheel te laten uitlopen.',
+          ],
+          simpler: [
+            'Denk aan een estafette. De loper die de stok doorgeeft moet weten wie op hem wacht en waar de overdracht is. Staat nergens wie dat doet, dan merkt niemand dat de stok valt, tot de volgende loper stilstaat.',
+            'Denk aan een ketting met vier schakels die elk bijna nooit breken. De ketting breekt toch vrij snel, want één gebroken schakel is genoeg. Hoe meer schakels die allemaal moeten houden, hoe groter de kans dat er één het begeeft.',
+          ],
+          ask: ['r3', 'r2'],
+        },
+        {
+          id: 'board',
+          title: 'Programmaraad en rapportage',
+          teach: [
+            'De programmaraad is de groep die het programma stuurt: de sponsor (de manager die het programma wil en betaalt), de projecteigenaren, de lijnmanager die eigenaar is van de uitkomst, en finance als er geld tussen projecten schuift. Hij komt maandelijks bij elkaar en beslist alleen over de naden: volgorde, gedeelde mensen en scope (wat wel en niet in een project zit) die naar een ander project verhuist.\n\nHet testplan van één project hoort in de stuurgroep van dat project.',
+            'Let op het watermeloeneffect (watermelon reporting): groen aan de buitenkant, rood vanbinnen. Elk project meldt groen op zijn eigen plan, terwijl het getal van het doel niet beweegt, want niemand rapporteert over de naden.\n\nDe oplossing: rapporteer elke maand het uitkomstgetal zelf, bijvoorbeeld de afzeggingen, naast de projectstatussen. De programmaleider is eigenaar van dat verhaal en van de lijst afhankelijkheden. Hij draait de projecten niet zelf.',
+          ],
+          why: [
+            'Elk project kent zijn eigen details het best, dus dat besluit hoort daar. Een besluit dat twee projecten raakt kan geen van beide alleen nemen, en daar is de raad voor.',
+            'Een statuskleur meet of een project zijn plan volgt, niet of het doel dichterbij komt. Alleen het uitkomstgetal zelf laat zien of de projecten samen werken.',
+          ],
+          simpler: [
+            'Denk aan een buurtvereniging. Elke straat regelt zijn eigen vuilnisbakken. Gaat het over de weg die twee straten delen, dan moeten beide straten aan tafel. Vergadert de vereniging over dingen waar één straat over gaat, dan verspilt ze haar tijd.',
+            'Denk aan een groep wandelaars die elk trots hun eigen route volgen. Ze lopen allemaal prima, maar niemand kijkt of ze naar dezelfde top gaan. Pas als je kijkt waar ze samen uitkomen, zie je of de tocht werkt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Vantage wordt binnengehaald door een regiodirecteur bij een netbeheerder. In haar regio zijn los van elkaar drie projecten gestart: een gereedheidscheck voor geplande klussen (team A), een nieuw proces voor materiaalpakketten (team B) en een upgrade van de planningstool (IT). Alle drie staan op groen. De afzeggingen zitten nog steeds op 14%; haar doel is 8%. De gereedheidscheck leest materiaaldata die team B aan het herontwerpen is, en de IT-release in Q3 verandert het veld dat de check gebruikt.\n\nWat je doet: je maakt er een programma van met één getal, afzeggingen van 14% naar 8%. Je zet de afhankelijkheden op één A4: de definitie van de materiaaldata, de wijziging in het toolveld, en de planners die alle drie de teams nodig hebben. Team B wordt eigenaar van de materiaaldefinitie en bevriest die in week 6; IT test de Q3-release tegen de gereedheidscheck vóór de livegang (go-live), de dag dat het in gebruik gaat. Een maandelijkse programmaraad met haar, de drie projecteigenaren en de planningsmanager kijkt naar het uitkomstgetal, met een schatting van wat elk project bijdraagt.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Vantage wordt binnengehaald door een regiodirecteur bij een netbeheerder. In haar regio zijn los van elkaar drie projecten gestart: een gereedheidscheck voor geplande klussen (team A), een nieuw proces voor materiaalpakketten (team B) en een upgrade van de planningstool (IT). Alle drie staan op groen. De afzeggingen zitten nog steeds op 14%; haar doel is 8%. De gereedheidscheck leest materiaaldata die team B aan het herontwerpen is, en de IT-release in Q3 verandert het veld dat de check gebruikt.\n\nWat je doet: je maakt er een programma van met één getal, afzeggingen van 14% naar 8%. Je zet de afhankelijkheden op één A4: de definitie van de materiaaldata, de wijziging in het toolveld, en de planners die alle drie de teams nodig hebben. Team B wordt eigenaar van de materiaaldefinitie en bevriest die in week 6; IT test de Q3-release tegen de gereedheidscheck vóór de livegang (go-live), de dag dat het in gebruik gaat. Een maandelijkse programmaraad met haar, de drie projecteigenaren en de planningsmanager kijkt naar het uitkomstgetal, met een schatting van wat elk project bijdraagt.',
-      },
       said: 'Wat je hoort in projecten: “Alle projecten staan op groen, dus waarom beweegt dat getal niet?”',
       recall: [
         {
@@ -52,6 +98,21 @@ export default {
           options: ['Een eigenaar, een datum, en wat er gebeurt als het uitloopt', 'Vooral de punten op het kritieke pad (de keten taken die de einddatum bepaalt)', 'Een risicoscore volgens de standaardmatrix van het programma', 'De namen van beide teams en hun projectleiders'],
           answer: 'Een eigenaar, een datum, en wat er gebeurt als het uitloopt',
           why: 'Zonder eigenaar en gevolg is een afhankelijkheid alleen een observatie.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een fabriek wil dat 92% van de orders op tijd bij de klant komt; nu is dat 82%. Er lopen vijf projecten. Welke horen in een programma voor dit doel? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een nieuw proces dat materiaal op tijd klaarzet voor de productie', 'Een aanpassing in de planningstool, zodat orders eerder zichtbaar zijn', 'Een project dat het energieverbruik van de persen verlaagt', 'Een training voor ploegleiders om afwijkingen in de projecten meteen te melden', 'Een nieuw verlofsysteem voor de planners'],
+          answers: ['Een nieuw proces dat materiaal op tijd klaarzet voor de productie', 'Een aanpassing in de planningstool, zodat orders eerder zichtbaar zijn', 'Een training voor ploegleiders om afwijkingen in de projecten meteen te melden'],
+          why: 'Schrap je een van deze drie, dan haal je het doel niet meer. Energiebesparing en een verlofsysteem kunnen de moeite waard zijn, maar ze raken het doel niet: ze staan in het portfolio, niet in dit programma.',
+        },
+        {
+          q: 'Een directeur begint aan een programma en vraagt je wat de belangrijkste woorden betekenen. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [['Programma', 'Projecten die je samen stuurt voor één uitkomst'], ['Portfolio', 'Alle projecten die om hetzelfde geld en dezelfde mensen strijden'], ['Afhankelijkheid', 'Wat het ene project op een datum van het andere nodig heeft'], ['Watermeloeneffect', 'Groen aan de buitenkant, rood vanbinnen']],
+          why: 'Een programma stuurt projecten voor één uitkomst en een portfolio is de hele lijst die om dezelfde middelen strijdt. Een afhankelijkheid is een overdracht op een datum, en bij het watermeloeneffect staan alle projecten op groen terwijl het doel niet beweegt.',
         },
       ],
       situation: {
@@ -97,17 +158,80 @@ export default {
           why: 'MSP legt de eindverantwoordelijkheid bij één senior persoon uit de business, omdat baten pas ontstaan als de business anders gaat werken.',
         },
       ],
-      teach: [
-        'MSP, Managing Successful Programmes, is de Britse programmamethode uit dezelfde familie als PRINCE2, de projectmethode; de huidige versie is de 5e editie (2020). PRINCE2 stuurt één project. MSP stuurt een set projecten plus de verandering in de business die hun output omzet in baten.\n\nGebruik het als een verandering te groot of te onzeker is voor één project, zoals een ERP-programma: een nieuw bedrijfsbreed systeem voor orders, voorraad, inkoop en financiën, uitgerold over meerdere fabrieken.',
-        'Het begint met een visie (vision statement): een kort beeld van de toekomst, geschreven voor de mensen op de vloer, niet voor de directie. Bijvoorbeeld: “In 2028 wordt elke order in één systeem gepland en ziet de planner de voorraad live.”\n\nHet doelbedrijfsmodel (target operating model), in oudere edities de blauwdruk (blueprint), beschrijft die toekomst in detail, bijvoorbeeld processen, organisatie, techniek, informatie en data, cultuur. Het gat tussen vandaag en dat model is wat het programma moet leveren.',
-        'Een tranche is een blok projecten dat eindigt in een stap die de business kan gebruiken, gevolgd door een review waarin de raad beslist of je doorgaat.\n\nERP-voorbeeld: tranche 1, financiën en inkoop live in fabriek A; tranche 2, planning en productie in fabriek A; tranche 3, de andere twee fabrieken. Elke tranche levert baten voordat de volgende start, dus het programma betaalt zichzelf deels terug en kan gestopt worden met waarde in handen.',
-        'Drie rollen doen er het meest toe. De Senior Responsible Owner (SRO) is een senior manager uit de business, eindverantwoordelijk voor het programma en de baten. De programmamanager stuurt de projecten, de planning, het budget en de afhankelijkheden. De business change manager komt uit de lijn en bereidt de business voor: training, nieuwe procedures, en zorgen dat de nieuwe manier ook gebruikt wordt.\n\nTypische valkuil: geen business change manager, dus IT levert het systeem en de fabriek houdt haar spreadsheets.',
-        'Waar experts over twisten: MSP is grondig en documentzwaar, en critici zeggen dat het beter past bij de overheid dan bij een fabriek van 300 mensen. Veel praktijkmensen gebruiken de ideeën (visie, tranches, de drie rollen) zonder al het papierwerk.\n\nZo zie je dat het werkt: een raad die over baten en gereedheid praat, niet alleen over de planning. Scherpe vraag bij elk programma: “Wie is de SRO, en hoeveel van haar tijd geeft ze er echt aan?”',
+      parts: [
+        {
+          id: 'roles',
+          title: 'Wat is MSP, wie doet wat',
+          teach: [
+            'MSP (Managing Successful Programmes) is een Britse methode om een programma te sturen: een set projecten plus de verandering in de business die hun resultaat omzet in baten, de meetbare winst voor de organisatie. Gebruik het als een verandering te groot of te onzeker is voor één project. Een voorbeeld is een ERP-programma: een nieuw bedrijfsbreed systeem voor orders, voorraad, inkoop en financiën, uitgerold over meerdere fabrieken.',
+            'Drie rollen doen er het meest toe. De Senior Responsible Owner (SRO) is een senior manager uit de business, eindverantwoordelijk voor het programma en de baten. De programmamanager stuurt de projecten, de planning, het budget en de afhankelijkheden. De business change manager komt uit de lijn (de managers die de dagelijkse operatie draaien) en bereidt de business voor: training, nieuwe procedures, en zorgen dat de nieuwe manier ook gebruikt wordt.\n\nValkuil: geen business change manager. IT levert het systeem en de fabriek houdt haar spreadsheets.',
+          ],
+          why: [
+            'Een systeem installeren verandert niets aan de winst; pas als mensen anders gaan werken, komt er geld binnen. MSP neemt die verandering daarom mee in het programma, niet alleen de techniek.',
+            'Baten ontstaan bij de mensen die anders gaan werken, niet bij de bouwers van het systeem. Daarom hoort de verantwoordelijkheid bij de business, en heeft elke fabriek iemand die de verandering daar draagt.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe keuken kopen. De keuken zelf kost geld en bespaart niets. Pas als je er echt in gaat koken in plaats van af te halen, win je tijd en geld. MSP stuurt dat koken mee, niet alleen de installatie.',
+            'Denk aan de verbouwing van een huis. De eigenaar bepaalt wat het huis moet opleveren, de bouwleider zorgt dat het gebouwd wordt, en iemand anders zorgt dat het gezin er ook echt gaat wonen. Dat zijn drie verschillende klussen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'vision',
+          title: 'Visie en doelbedrijfsmodel',
+          teach: [
+            'Het begint met een visie (vision statement): een kort beeld van de toekomst, geschreven voor de mensen op de vloer, niet voor de directie. Bijvoorbeeld: “In 2028 wordt elke order in één systeem gepland en ziet de planner de voorraad live.”',
+            'Het doelbedrijfsmodel (target operating model) beschrijft die toekomst in detail: hoe processen, organisatie, techniek, data en cultuur eruitzien. In oudere MSP-edities heet het de blauwdruk (blueprint). Het gat tussen vandaag en dit model is wat het programma moet leveren.',
+          ],
+          why: [
+            'Mensen die elke dag aan de machine staan doen mee als ze zich in de toekomst herkennen. Een visie in directietaal blijft op de directiekamer.',
+            'Een visie zegt waar je naartoe wilt, maar niet wat anders moet. Pas met een beschrijving van de nieuwe manier van werken zie je wat het programma moet bouwen en veranderen.',
+          ],
+          simpler: [
+            'Denk aan een foto van je droomhuis op de koelkast. Die vertel je in één zin aan de kinderen, en iedereen snapt waar het heen gaat en wil meedoen. Een bouwtekening zouden ze niet lezen.',
+            'Denk aan een plattegrond van het nieuwe huis naast een foto van het oude. Het verschil tussen de twee laat zien wat er verbouwd moet worden: welke muren weg, welke leidingen nieuw. Dat verschil is het werk van het programma.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'tranches',
+          title: 'Tranches',
+          teach: [
+            'Een tranche is een blok projecten dat eindigt in een stap die de business kan gebruiken. Daarna volgt een review waarin de raad beslist of je doorgaat. Bij het ERP-programma: tranche 1, financiën en inkoop live in fabriek A; tranche 2, planning en productie in fabriek A; tranche 3, de andere twee fabrieken.',
+            'Elke tranche levert baten voordat de volgende start. Daardoor betaalt het programma zichzelf deels terug, en kun je stoppen met waarde in handen.',
+          ],
+          why: [
+            'Een groot programma in één keer opleveren betekent jaren zonder resultaat en één groot risico. Kleinere stappen geven eerder iets bruikbaars en een moment om te beslissen of het nog klopt.',
+            'Een stap die al werkt levert al op terwijl de rest nog gebouwd wordt. Gaat het later mis, dan houd je wat al waarde heeft in plaats van een half werk.',
+          ],
+          simpler: [
+            'Denk aan een tocht door de bergen met overnachtingen. Elke etappe eindigt bij een hut waar je kunt rusten en beslissen: doorlopen, de route aanpassen of omkeren. Zo’n etappe is een tranche.',
+            'Denk aan een restaurant dat eerst alleen het terras opent. Het terras verdient al geld terwijl de binnenkant nog verbouwd wordt. Gaat het later mis, dan blijft het terras gewoon draaien.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'benefits',
+          title: 'Baten per tranche',
+          teach: [
+            'Baten tel je vanaf de livegang (go-live): de dag dat een tranche in gebruik gaat. Levert tranche 1 € 300k per jaar, dan is dat € 25k per maand. Gaat hij in maand 9 live en loopt het programma tot maand 24, dan zijn dat 15 maanden: € 375k binnen voordat het programma klaar is.',
+            'MSP is grondig en documentzwaar. Critici zeggen dat het beter past bij de overheid dan bij een fabriek van 300 mensen. Veel praktijkmensen gebruiken de ideeën (visie, tranches, de drie rollen) zonder al het papierwerk.\n\nScherpe vraag bij elk programma: “Wie is de SRO, en hoeveel van haar tijd geeft ze er echt aan?”',
+          ],
+          why: [
+            'Een systeem levert pas geld op als mensen ermee werken, dus de teller start bij livegang, niet bij de start van het project. Eerdere livegang betekent meer maanden met baten.',
+            'Een methode kost tijd in papier. Die tijd verdient zich alleen terug als het programma groot of onzeker genoeg is; bij een kleine verandering weegt het papier zwaarder dan de winst.',
+          ],
+          simpler: [
+            'Denk aan een zonnepaneel op je dak. Het levert pas stroom vanaf de dag dat het aanstaat, niet vanaf de dag dat je het kocht. Hoe eerder het aan gaat, hoe meer maanden het opbrengt.',
+            'Denk aan een uitgebreide handleiding voor een groot meubel. Daar helpt hij. Voor een klein kastje kost het lezen meer tijd dan het zelf uitproberen. Zo is het met MSP voor kleine veranderingen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een maker van metalen onderdelen met drie fabrieken start een ERP-programma: budget € 2,4 miljoen, 24 maanden. Merijn helpt het op te zetten.\n\nVisie, in één zin voor de vloer: “Elke order gepland in één systeem, met live voorraad, in alle drie de fabrieken.” Doelbedrijfsmodel: wekelijks plannen in het systeem, inkopers die bestellen op systeemvoorstellen, één artikelstam (item master: de centrale lijst van alle onderdelen en materialen). Tranches: 1, financiën en inkoop in fabriek A (maand 1–9, € 900k); 2, planning en productie in fabriek A (maand 10–16); 3, fabriek B en C (maand 17–24).\n\nRollen: de COO is SRO, een ervaren IT-projectdirecteur is programmamanager, en per fabriek is de operationeel manager business change manager. Tranche 1 levert naar verwachting € 300k per jaar vanaf maand 9, door minder handmatige factuurcontrole en minder spoedorders. Tot maand 24 is dat 15 maanden × € 25k = € 375k, al verdiend voordat het programma klaar is.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een maker van metalen onderdelen met drie fabrieken start een ERP-programma: budget € 2,4 miljoen, 24 maanden. Merijn helpt het op te zetten.\n\nVisie, in één zin voor de vloer: “Elke order gepland in één systeem, met live voorraad, in alle drie de fabrieken.” Doelbedrijfsmodel: wekelijks plannen in het systeem, inkopers die bestellen op systeemvoorstellen, één artikelstam (item master: de centrale lijst van alle onderdelen en materialen). Tranches: 1, financiën en inkoop in fabriek A (maand 1–9, € 900k); 2, planning en productie in fabriek A (maand 10–16); 3, fabriek B en C (maand 17–24).\n\nRollen: de COO is SRO, een ervaren IT-projectdirecteur is programmamanager, en per fabriek is de operationeel manager business change manager. Tranche 1 levert naar verwachting € 300k per jaar vanaf maand 9, door minder handmatige factuurcontrole en minder spoedorders. Tot maand 24 is dat 15 maanden × € 25k = € 375k, al verdiend voordat het programma klaar is.',
-      },
       said: 'Wat je hoort in programma’s: “Het systeem is live. Waarom werkt iedereen nog in zijn eigen spreadsheet?”',
       recall: [
         {
@@ -135,6 +259,21 @@ export default {
           options: ['Hoe de business straks werkt: processen, mensen, systemen, data', 'De volgorde, data en mijlpalen van de projecten in het programma', 'Het budget per tranche en de managers die de onderdelen goedkeuren', 'De risico’s van het programma, met per risico een eigenaar en aanpak'],
           answer: 'Hoe de business straks werkt: processen, mensen, systemen, data',
           why: 'Het is het gedetailleerde beeld van de toekomst; het gat met vandaag bepaalt het programma.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een ERP-programma loopt over drie fabrieken. Wat hoort bij een goed ontworpen tranche? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Hij loopt door tot het hele programma klaar is', 'Hij eindigt in een stap die de business kan gebruiken', 'Hij bevat de projecten van het hele programma, zodat één review volstaat', 'Er volgt een review waarin de raad beslist of je doorgaat', 'Hij levert pas baten als het hele programma klaar is'],
+          answers: ['Hij eindigt in een stap die de business kan gebruiken', 'Er volgt een review waarin de raad beslist of je doorgaat'],
+          why: 'Een tranche eindigt in een bruikbare stap en een review, zodat je kunt beslissen met waarde in handen. Alles in één blok stoppen of pas aan het eind baten leveren haalt het doel van tranches weg.',
+        },
+        {
+          q: 'Een directeur vraagt je wat de onderdelen van een MSP-programma zijn. Koppel elke term aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [['Visie', 'Kort beeld van de toekomst, geschreven voor de mensen op de vloer'], ['Doelbedrijfsmodel', 'Gedetailleerde beschrijving van hoe de business straks werkt'], ['SRO', 'Senior manager uit de business, eindverantwoordelijk voor de baten'], ['Tranche', 'Blok projecten dat eindigt in een bruikbare stap en een review']],
+          why: 'De visie zegt waar je heen wilt en het doelbedrijfsmodel hoe het er dan uitziet. De SRO is eindverantwoordelijk uit de business, en een tranche is een blok met een bruikbaar eindpunt.',
         },
       ],
       situation: {
@@ -181,19 +320,65 @@ export default {
           why: '0,8 × 0,8 × 0,8 = 0,51. Als paden samenkomen, maakt één laat pad het samenkomstpunt laat.',
         },
       ],
-      teach: [
-        'Op programmaniveau is een simpele lijst niet genoeg. Een afhankelijkhedenregister (dependency register) legt elke afhankelijkheid vast met gever, ontvanger, wat er precies overgaat, wanneer, en een status waar beide kanten het over eens zijn.\n\nSorteer ze op soort: een product (B heeft de output van A nodig), een gedeelde mens of machine (dezelfde engineer of testopstelling), een technische koppeling, of een externe afhankelijkheid (external dependency) van een leverancier, een vergunning of de netbeheerder. Externe kun je niet sturen; je kunt ze alleen vroeg volgen en je met tijd indekken.',
-        'Een koppelvlak (interface) is waar het werk van twee projecten in elkaar moet passen: de datavelden tussen het ERP-systeem en het MES (de software die orders op de vloer aanstuurt), of de transportband tussen een nieuwe machine en de bestaande lijn.\n\nGeef elk koppelvlak één eigenaar en een schriftelijke afspraak: wat er overgaat, in welk formaat, en hoe en wanneer het getest wordt. Veel verrassingen bij een livegang zitten in koppelvlakken waar niemand eigenaar van was.',
-        'Als meerdere paden in één mijlpaal samenkomen, is die mijlpaal te laat zodra één pad te laat is. Analisten van planningsrisico’s noemen dit samenloopeffect (merge bias): een planning die per pad de meest waarschijnlijke datum toont, verstopt het.\n\nGedeelde mensen maken het erger, op een verborgen manier. Hebben twee paden dezelfde engineer in dezelfde weken nodig, dan zijn het geen twee onafhankelijke paden maar één wachtrij, en klopt de planning al voordat hij begint niet.',
-        'Houd een integrale planning (integrated plan) bij: één niveau boven de projecten, met alleen de belangrijkste mijlpalen en de afhankelijkheden ertussen. Sommige praktijkmensen houden die op een paar dozijn regels, zodat de raad hem kan lezen. Vraag elke maand welke afhankelijkheden de komende zes weken rood worden.\n\nJe opties: ontkoppelen (een tijdelijke koppeling, of een teststub (test stub): een nepversie van de andere kant om mee te testen), een buffer vóór het samenkomstpunt, de volgorde veranderen, of de afhankelijkheid binnen één project halen.',
-        'Waar experts over twisten: sommigen willen elke taak in één grote planningstool; anderen zeggen dat zo’n planning onleesbaar wordt en kiezen een muur met mijlpalen met de teams eromheen.\n\nZo zie je dat afhankelijkheden gestuurd worden: gevers die vroeg waarschuwen, omdat ze weten wie op hen wacht. Scherpe vraag bij elke programmaplanning: “Bij welke mijlpaal komen de meeste pijlen binnen, en wat beschermt hem?”',
+      parts: [
+        {
+          id: 'register',
+          title: 'Het afhankelijkhedenregister',
+          teach: [
+            'Op programmaniveau is een simpele lijst niet genoeg. Een afhankelijkhedenregister (dependency register) legt elke afhankelijkheid vast: wie levert (de gever), wie wacht erop (de ontvanger), wat er precies overgaat, wanneer, en een status waar beide kanten het over eens zijn.',
+            'Sorteer afhankelijkheden op soort: een product (B heeft de output van A nodig), een gedeelde mens of machine, een technische koppeling, of een externe afhankelijkheid (external dependency): iets van buiten het programma, zoals een leverancier, een vergunning of de netbeheerder.\n\nExterne kun je niet sturen. Je kunt ze alleen vroeg volgen en je met extra tijd indekken.',
+          ],
+          why: [
+            'Met alleen een lijst weet je niet wie er wacht en hoe erg het is als het uitloopt. Gever én ontvanger op één regel dwingt tot een afspraak waar beide kanten achter staan.',
+            'Binnen je programma kun je mensen aanspreken en plannen verschuiven. Een externe partij heeft eigen prioriteiten en jij geen zeggenschap, dus het enige wat je kunt doen is eerder weten en meer tijd inbouwen.',
+          ],
+          simpler: [
+            'Denk aan een pakketbon. Daarop staat wie verstuurt, wie ontvangt, wat erin zit en wanneer het komt, en beide kanten kunnen ernaar kijken. Alleen een lijstje met pakketten zegt niets over wie wacht.',
+            'Denk aan het weer bij een buitenfeest. Je kunt het niet sturen. Je kunt wel vooraf de voorspelling volgen en een tent reserveren. Zo ga je om met een externe afhankelijkheid: volgen en ruimte inbouwen.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'merge',
+          title: 'Samenkomende paden',
+          teach: [
+            'Komen meerdere paden samen in één mijlpaal (een belangrijk tussenmoment in de planning), dan is die te laat zodra één pad te laat is. Drie paden met elk 80% kans halen de datum samen in zo’n 50% van de gevallen: 0,8 × 0,8 × 0,8 = 0,51. Dit heet het samenloopeffect (merge bias). Je rekent het uit door alle kansen te vermenigvuldigen. Een planning die per pad de meest waarschijnlijke datum toont, verstopt het.',
+            'Gedeelde mensen maken het erger, op een verborgen manier. Hebben twee paden dezelfde engineer in dezelfde weken nodig, dan zijn het geen twee onafhankelijke paden. Eén persoon kan niet op twee plekken tegelijk werken, dus het is één wachtrij. Plan ze na elkaar, of zoek een tweede engineer. Anders klopt de planning al voordat hij begint niet.',
+          ],
+          why: [
+            'Elk pad heeft een kleine kans op vertraging. Bij een samenkomst telt elke vertraging mee en niets compenseert, want een pad dat vroeg klaar is helpt niet.',
+            'De onafhankelijkheid waar de rekensom op rust, bestaat niet als twee paden op dezelfde persoon wachten. Een uur van die persoon kun je maar één keer uitgeven.',
+          ],
+          simpler: [
+            'Denk aan een diner waarbij vier gerechten tegelijk op tafel moeten komen. Eén gerecht dat te laat klaar is, vertraagt het hele diner. Dat een ander gerecht al klaar is, helpt niet. Hoe meer gerechten, hoe groter de kans dat het ergens misgaat.',
+            'Denk aan een bakker die twee bestellingen tegelijk moet bakken in één oven. Het zijn twee bestellingen op papier, maar de oven kan maar één ding per keer. Het is één wachtrij, hoe de planning er ook uitziet.',
+          ],
+          ask: ['r1', 'r2', 'c0'],
+        },
+        {
+          id: 'interfaces',
+          title: 'Koppelvlakken en de planning',
+          teach: [
+            'Een koppelvlak (interface) is waar het werk van twee projecten in elkaar moet passen: de datavelden tussen het ERP-systeem en het MES (de software die productieorders op de vloer aanstuurt), of de transportband tussen een nieuwe machine en een bestaande lijn.\n\nGeef elk koppelvlak één eigenaar en een schriftelijke afspraak: wat er overgaat, in welk formaat, en hoe en wanneer het getest wordt.',
+            'Houd een integrale planning (integrated plan) bij: één planning boven de projecten, met alleen de belangrijkste mijlpalen en de afhankelijkheden ertussen. Houd hem klein genoeg dat de raad hem kan lezen en vraag elke maand welke afhankelijkheden de komende zes weken rood worden.\n\nOpties bij een risico: ontkoppelen (een tijdelijke koppeling, of een teststub (test stub): een nepversie van de andere kant om mee te testen), een buffer vóór het samenkomstpunt, de volgorde veranderen, of de afhankelijkheid binnen één project halen.',
+          ],
+          why: [
+            'Als beide kanten alleen hun eigen deel bouwen, valt het gat ertussen buiten ieders opdracht. Verrassingen bij een livegang zitten daarom bijna altijd in koppelvlakken waar niemand eigenaar van was.',
+            'Op projectniveau zie je alleen je eigen pijlen. Pas op een planning boven de projecten zie je waar meerdere pijlen samenkomen en waar één uitloop door het hele programma loopt.',
+          ],
+          simpler: [
+            'Denk aan twee aannemers die een brug van beide oevers bouwen. Elk bouwt zijn helft precies naar tekening, maar als niemand afspreekt op welke hoogte ze elkaar ontmoeten, passen de helften in het midden niet. Die afspraak over het midden is het koppelvlak.',
+            'Denk aan een metrokaart. Je ziet niet elke straat, alleen de stations en waar lijnen elkaar raken. Zo zie je meteen waar overgestapt wordt. Een integrale planning laat zo alleen zien waar projecten elkaar raken.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een verpakkingsfabriek draait een capexprogramma (capex: geld voor bezittingen die jaren meegaan) voor een nieuwe drukpers. De opstart staat gepland in week 34.\n\nDe leverancier levert de pers in week 30. Een aannemer is in week 28 klaar met de verbouwing. De netbeheerder belooft de zwaardere aansluiting in week 26, met vier weken speling naar beide kanten. Operators worden in week 31–33 getraind door de leverancier, met dezelfde twee onderhoudsmonteurs die ook de pers moeten aansluiten.',
+            ask: 'Waar zit het risico, en wat zou jij doen?',
+            reveal: 'Vier paden komen samen bij de opstart, en de netaansluiting is extern en onzeker: in het late geval valt hij in week 30, met bijna geen speling meer. De monteurs zijn één wachtrij voor aansluiten en trainen, dus die paden zijn niet onafhankelijk.\n\nGeef de netaansluiting een koppelvlakeigenaar die de netbeheerder elke twee weken belt, en vraag wat een tijdelijke aansluiting kost. Haal een deel van de training naar vóór de levering of vraag een tweede monteur van de leverancier. Zet een buffer van een week of twee vóór de opstart, en rapporteer het samenkomstpunt maandelijks in de programmaraad.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een verpakkingsfabriek draait een capexprogramma (capex: geld voor bezittingen die jaren meegaan) voor een nieuwe drukpers. De opstart staat gepland in week 34.\n\nDe leverancier levert de pers in week 30. Een aannemer is in week 28 klaar met de verbouwing. De netbeheerder belooft de zwaardere aansluiting in week 26, met vier weken speling naar beide kanten. Operators worden in week 31–33 getraind door de leverancier, met dezelfde twee onderhoudsmonteurs die ook de pers moeten aansluiten.',
-        ask: 'Waar zit het risico, en wat zou jij doen?',
-        reveal: 'Vier paden komen samen bij de opstart, en de netaansluiting is extern en onzeker: in het late geval valt hij in week 30, met bijna geen speling meer. De monteurs zijn één wachtrij voor aansluiten en trainen, dus die paden zijn niet onafhankelijk.\n\nGeef de netaansluiting een koppelvlakeigenaar die de netbeheerder elke twee weken belt, en vraag wat een tijdelijke aansluiting kost. Haal een deel van de training naar vóór de levering of vraag een tweede monteur van de leverancier. Zet een buffer van een week of twee vóór de opstart, en rapporteer het samenkomstpunt maandelijks in de programmaraad.',
-      },
       said: 'Wat je hoort in programma’s: “Ons deel was op tijd. Wij zaten op hen te wachten.”',
       recall: [
         {
@@ -221,6 +406,21 @@ export default {
           options: ['De namen van de projectleiders aan beide kanten en hun vervangers', 'Het budget dat de projecten reserveren voor problemen met de koppeling', 'De volledige programmaplanning met de mijlpalen van beide projecten', 'Wat er overgaat, in welk formaat, en hoe en wanneer het getest wordt'],
           answer: 'Wat er overgaat, in welk formaat, en hoe en wanneer het getest wordt',
           why: 'Een koppelvlak gaat mis op details: inhoud, formaat en testen. De afspraak legt die vast.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Drie paden komen samen in één opstartdatum. Wat maakt de kans kleiner dat die datum gehaald wordt? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Eén pad is een week eerder klaar dan nodig', 'Er komt een vierde pad bij dat ook op tijd moet zijn', 'De planning toont per pad de meest waarschijnlijke datum', 'Twee paden wachten op dezelfde engineer in dezelfde weken', 'Eén pad heeft nog maar 70% kans in plaats van 90%'],
+          answers: ['Er komt een vierde pad bij dat ook op tijd moet zijn', 'Twee paden wachten op dezelfde engineer in dezelfde weken', 'Eén pad heeft nog maar 70% kans in plaats van 90%'],
+          why: 'Elke extra kans die moet slagen en elke lagere kans verkleint het product, en gedeelde mensen maken van twee paden één wachtrij. Een pad dat vroeg klaar is helpt niet, en de planning zelf verandert de kans niet: ze verstopt hem alleen.',
+        },
+        {
+          q: 'Je moet een koppeling tussen twee projecten onder controle krijgen. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: ['Geef het koppelvlak één eigenaar', 'Leg schriftelijk vast wat er overgaat en in welk formaat', 'Spreek af hoe en wanneer het getest wordt', 'Zet de testdatum als mijlpaal in de integrale planning'],
+          why: 'Eerst iemand die erop aanspreekbaar is, dan wat er overgaat, dan hoe je het test, en pas dan kan de testdatum als mijlpaal in de planning die de raad volgt.',
         },
       ],
       situation: {
@@ -266,19 +466,65 @@ export default {
           why: 'Elk plan ziet er op zich goed uit, maar dezelfde mensen dragen ze allemaal terwijl ze ook nog produceren.',
         },
       ],
-      teach: [
-        'Elk projectplan ziet er op zich goed uit, maar de som landt op dezelfde mensen: ploegleiders, planners, operators. Veranderverzadiging (change saturation), een term die het adviesbureau Prosci populair maakte, is meer verandering op een groep dan die kan opnemen terwijl de productie doorloopt.\n\nSignalen: mensen die trainingen missen, de oude manier die terugkruipt, “alwéér een project?”. Teken een heatmap van de veranderimpact: groepen verticaal, maanden horizontaal, en per verandering een score voor hoe hard die aankomt.',
-        'Ontwerp tranches met die grens in gedachten. Elke tranche moet een nieuw vermogen (capability) leveren: iets nieuws wat de business kan, zoals plannen in één systeem. Ze moet binnen wat de zwaarst getroffen groep aankan blijven, en vroeg baten opleveren.\n\nDe transitie is de periode waarin de business van de oude naar de nieuwe manier overstapt: ondersteuning op de vloer, oud en nieuw een tijdje naast elkaar, en goed meten. De business change manager leidt die.',
-        'Bij de tranche-review (end-of-tranche review) kijken de SRO en de raad: zijn de vermogens geleverd, worden ze gebruikt, komen de baten op gang, klopt de businesscase nog, en is de volgende tranche nog de juiste? De keuzes: doorgaan, aanpassen, pauzeren of stoppen.\n\nEen programma dat deze review overslaat, gaat drijven. Tranches worden datums in een planning in plaats van besluiten.',
-        'Afsluiting van het programma (programme closure) komt als de visie ver genoeg gehaald is, of als de resterende baten de kosten niet meer waard zijn. Dan sluit je het formeel af en geef je het volgen van de resterende baten aan de lijn.\n\nWaar experts over twisten: sommige organisaties houden een programma jaren open als budgetparaplu. MSP houdt vol dat een programma tijdelijk is; een blijvend programma is eigenlijk een deel van de lijn of het portfolio.',
-        'De mensenkant: een SRO vragen af te remmen is lastig als de directie vaste datums beloofd zijn. Kom met de heatmap en twee opties met hun gevolgen, niet met een mening.\n\nZo hoor je dat verzadiging nadert: “de training doen we na de zomer”, “de ploegleiders weten het, ze zaten bij de kick-off”. Scherpe vraag vóór elke tranche: “Welke groep wordt volgend kwartaal het hardst geraakt, en heeft iemand het hun gevraagd?”',
+      parts: [
+        {
+          id: 'saturation',
+          title: 'Veranderverzadiging',
+          teach: [
+            'Elk projectplan ziet er op zich goed uit, maar de som landt op dezelfde mensen: ploegleiders, planners, operators. Veranderverzadiging (change saturation) is meer verandering op een groep dan die kan opnemen terwijl de productie doorloopt. Je ziet het aan mensen die trainingen missen, aan de oude manier die terugkruipt, aan “alwéér een project?”.',
+            'Maak een heatmap van de veranderimpact: groepen onder elkaar, maanden naast elkaar, en per verandering een score van 0 tot 3 voor hoe hard die een groep raakt. Tel de scores per groep per kwartaal op. Komt een groep boven de grens uit die je met de fabriek hebt afgesproken, bijvoorbeeld 5, dan is dat kwartaal te vol.',
+          ],
+          why: [
+            'Een plan telt alleen wat zijn eigen project vraagt. De mensen die alles dragen zien de som, en een mens heeft maar zoveel uren en aandacht naast zijn gewone werk.',
+            'Een score maakt de last van verschillende projecten vergelijkbaar en optelbaar. Zo wordt “het voelt te vol” een getal waar je de plantmanager mee aan tafel krijgt.',
+          ],
+          simpler: [
+            'Denk aan een jongleur die er steeds een bal bij krijgt. Eén bal gaat prima, twee ook, maar bij te veel valt alles. Elke bal is op zich licht, maar de jongleur draagt ze allemaal. Zo is het met ploegleiders en projecten.',
+            'Denk aan een weegschaal die per bord op tafel laat zien hoe zwaar het is. Zo zie je welk bord overvol is voordat het valt, zonder dat iemand hoeft te zeggen dat het zwaar voelt.',
+          ],
+          ask: ['r0', 'r2', 'c0'],
+        },
+        {
+          id: 'review',
+          title: 'Tranches ontwerpen en beoordelen',
+          teach: [
+            'Ontwerp tranches met die grens in gedachten. Elke tranche levert een nieuw vermogen (capability): iets nieuws wat de business kan, zoals plannen in één systeem. Hij blijft binnen wat de zwaarst getroffen groep aankan en levert vroeg baten op.\n\nDaarna volgt de transitie: de periode waarin de business overstapt van de oude naar de nieuwe manier, met ondersteuning op de vloer en oud en nieuw een tijdje naast elkaar. De business change manager leidt die.',
+            'Bij de tranche-review (end-of-tranche review) kijken de SRO (de eindverantwoordelijke uit de business) en de raad: zijn de vermogens geleverd, worden ze gebruikt, komen de baten op gang, klopt de businesscase nog, en is de volgende tranche nog de juiste? De keuzes: doorgaan, aanpassen, pauzeren of stoppen.\n\nEen programma dat deze review overslaat, gaat drijven. Tranches worden datums in een planning in plaats van besluiten.',
+          ],
+          why: [
+            'Een tranche die meer vraagt dan de drukste groep aankan, blijft niet hangen: mensen vallen terug op het oude. Een nieuw vermogen dat niet in gebruik komt, levert geen baten.',
+            'Pas na de livegang zie je of mensen het gebruiken en of de baten komen. Zonder een vast beslismoment gaat het plan gewoon door op de aannames van vorig jaar.',
+          ],
+          simpler: [
+            'Denk aan een nieuw dieet. Verander je in één week alles, dan houd je het niet vol. Verander je steeds één gewoonte, met steun, dan blijft het hangen. Een tranche is zo’n stap, binnen wat de zwakste schakel aankan.',
+            'Denk aan een routeplanner die je bij elke pauze vraagt: kloppen de tijden nog, rijden we nog goed, is de bestemming nog hetzelfde? Zonder die vraag rij je door op de eerste route, ook als de weg is afgesloten.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'closure',
+          title: 'Afsluiten en de mensenkant',
+          teach: [
+            'Afsluiting van het programma (programme closure): je sluit een programma af als de visie ver genoeg gehaald is, of als de resterende baten de kosten niet meer waard zijn. Dan sluit je het formeel af en geef je het volgen van de resterende baten aan de lijn (de managers die de dagelijkse operatie draaien).\n\nExperts twisten: sommige organisaties houden een programma jaren open als budgetparaplu. MSP houdt vol dat een programma tijdelijk is; een blijvend programma is eigenlijk een deel van de lijn.',
+            'De mensenkant: een SRO vragen af te remmen is lastig als de directie vaste datums beloofd zijn. Kom met de heatmap en twee opties met hun gevolgen, niet met een mening.\n\nZo hoor je dat verzadiging nadert: “de training doen we na de zomer”, “de ploegleiders weten het, ze zaten bij de kick-off”. Scherpe vraag vóór elke tranche: “Welke groep wordt volgend kwartaal het hardst geraakt, en heeft iemand het hun gevraagd?”',
+          ],
+          why: [
+            'Een programma heeft een eigen team en overleg die geld kosten. Na het doel levert dat niets meer op, dus doorgaan betekent betalen voor besturen zonder iets te sturen.',
+            'Een besluit dat een groep moet afremmen botst met een belofte aan boven. Cijfers en opties geven de SRO iets om mee terug te gaan, een mening geeft alleen discussie.',
+          ],
+          simpler: [
+            'Denk aan een bouwkeet die na de oplevering blijft staan. Het project is klaar, maar het kost nog steeds huur en iemand moet de koffie zetten. Tijdelijk betekent: opruimen en de rest overdragen aan wie het gebouw gaat gebruiken.',
+            'Denk aan iemand die zijn baas moet vertellen dat een afspraak niet lukt. Met alleen een mening wordt het een ruzie. Met een grafiek en twee keuzes kan de baas zelf kiezen. Zo help je de SRO.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Fabriek A van een ERP-programma staat op het punt tranche 2 te starten: planning en productie in het systeem, livegang gepland in april. Dezelfde fabriek heeft een omstelproject dat in april en mei nieuwe standaarden uitrolt, een 5S-uitrol (de werkplek sorteren en ordenen) in mei, en een nieuwe lockoutprocedure (machines vergrendelen bij onderhoud) in juni.\n\nDe heatmap, met een score van 0–3 voor hoe hard een verandering een groep raakt: ploegleiders krijgen 3 van de ERP, 2 van het omstellen, 2 van 5S en 1 van de lockout, allemaal in het tweede kwartaal. Planners krijgen 3 van alleen de ERP.',
+            ask: 'Wat zou jij de SRO voorstellen?',
+            reveal: 'Ploegleiders scoren 8 in één kwartaal; spreek met de plantmanager af wat ze aankunnen, zeg 5. De lockoutprocedure is een veiligheidsplicht, die blijft. Schuif 5S naar het derde kwartaal en laat het omstelproject zijn standaarden vóór april op één lijn afronden. Dan is ERP plus omstellen plus lockout 6, nog steeds hoog, dus zet de eerste twee weken van de transitie extra ondersteuning op de vloer.\n\nPlan de tranche-review in juli, met criteria: het aandeel orders dat in het systeem gepland wordt, de planningsdiscipline, en de openstaande issues. Beslis pas dan over tranche 3.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Fabriek A van een ERP-programma staat op het punt tranche 2 te starten: planning en productie in het systeem, livegang gepland in april. Dezelfde fabriek heeft een omstelproject dat in april en mei nieuwe standaarden uitrolt, een 5S-uitrol (de werkplek sorteren en ordenen) in mei, en een nieuwe lockoutprocedure (machines vergrendelen bij onderhoud) in juni.\n\nDe heatmap, met een score van 0–3 voor hoe hard een verandering een groep raakt: ploegleiders krijgen 3 van de ERP, 2 van het omstellen, 2 van 5S en 1 van de lockout, allemaal in het tweede kwartaal. Planners krijgen 3 van alleen de ERP.',
-        ask: 'Wat zou jij de SRO voorstellen?',
-        reveal: 'Ploegleiders scoren 8 in één kwartaal; spreek met de plantmanager af wat ze aankunnen, zeg 5. De lockoutprocedure is een veiligheidsplicht, die blijft. Schuif 5S naar het derde kwartaal en laat het omstelproject zijn standaarden vóór april op één lijn afronden. Dan is ERP plus omstellen plus lockout 6, nog steeds hoog, dus zet de eerste twee weken van de transitie extra ondersteuning op de vloer.\n\nPlan de tranche-review in juli, met criteria: het aandeel orders dat in het systeem gepland wordt, de planningsdiscipline, en de openstaande issues. Beslis pas dan over tranche 3.',
-      },
       said: 'Wat je hoort op de vloer: “Welk project was dit ook alweer?”',
       recall: [
         {
@@ -306,6 +552,21 @@ export default {
           options: ['Pas als de projecten uit het oorspronkelijke plan hun output hebben geleverd', 'Als het budget op is, wat er op dat moment ook bereikt is', 'Als de visie ver genoeg gehaald is, of de rest het niet meer waard is', 'Niet echt: het blijft de paraplu voor toekomstige veranderingen'],
           answer: 'Als de visie ver genoeg gehaald is, of de rest het niet meer waard is',
           why: 'Een programma is tijdelijk; het stopt als het doel bereikt is of de kosten niet meer waard is.',
+        },
+      ],
+      practice: [
+        {
+          q: 'In een fabriek landen in één kwartaal drie veranderingen op dezelfde ploegleiders. Welke signalen wijzen op veranderverzadiging? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een leverancier levert een week te laat', 'Ploegleiders missen trainingen omdat de productie voorgaat', 'De oude manier van werken kruipt terug', 'Een van de projecten loopt over zijn budget', 'Op de vloer klinkt: “alwéér een project?”'],
+          answers: ['Ploegleiders missen trainingen omdat de productie voorgaat', 'De oude manier van werken kruipt terug', 'Op de vloer klinkt: “alwéér een project?”'],
+          why: 'Verzadiging zie je aan wat een groep niet meer opneemt: gemiste trainingen, terugval en vermoeidheid. Een late leverancier en een budgetoverschrijding zijn projectproblemen, geen teken dat de groep vol zit.',
+        },
+        {
+          q: 'Een SRO wil weten hoe je van een tranche tot een besluit komt. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: ['Bekijk met een heatmap wat de zwaarst getroffen groep aankan', 'Ontwerp de tranche zo dat hij daarbinnen blijft en een nieuw vermogen levert', 'Zet de transitie op, met ondersteuning op de vloer en oud en nieuw naast elkaar', 'Laat de raad bij de tranche-review beslissen: doorgaan, aanpassen, pauzeren of stoppen'],
+          why: 'Eerst de grens van de groep, dan een tranche daarbinnen, dan de overstap met steun, en pas na het gebruik beslist de raad over het vervolg.',
         },
       ],
       situation: {

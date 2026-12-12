@@ -14,17 +14,63 @@ export default {
           why: 'A shared budget or sponsor is administration. A programme exists because the goal needs the projects together.',
         },
       ],
-      teach: [
-        'A project delivers an output: a readiness check, a rebuilt line, a new planning tool. A programme is a group of projects run together because they deliver one outcome none of them reaches alone: for example, cancelled grid jobs down from 14% to 8%, which needs a readiness check, a new materials process and a planning-tool change.\n\nTest: if you can drop one project and the goal still holds, it belongs in the portfolio, the full list of projects competing for the same money and people, not in this programme.',
-        'A dependency is something one project needs from another by a date: B needs A’s data definition by week 10; C needs the same two planners as B in Q2. Keep one list with owner, date and what happens if it slips.\n\nThe maths is harsh: four independent projects that are each 90% likely to deliver on time give only a 66% chance that all four do (0.9 × 0.9 × 0.9 × 0.9 = 0.66). Shared people make it worse.',
-        'The programme board: the sponsor, the project owners, the line manager who owns the outcome, and finance if money moves between projects. It meets monthly and decides on the seams: sequencing, shared people, moving scope (what is in or out of a project) between projects.\n\nProject decisions stay in the project steering groups. If the board spends its hour on one project’s test plan, it is a steering group with too many people.',
-        'Watch for watermelon reporting: green on the outside, red inside. Each project reports green against its own plan while the shared goal doesn’t move, because nobody reports on the seams.\n\nThe fix: report the outcome number itself every month, next to the project statuses. Experts disagree on how much power a programme lead needs: some say control of the project budgets, others say a clear outcome and a strong board are enough.',
-        'As programme lead you own the outcome story, the dependency list and the rhythm. You do not run the projects.\n\nA useful test of yourself: can you explain in two minutes, with numbers, how the projects add up to the goal? If you can’t, the board can’t either, and they will start managing each project separately. The sharp question for any programme: which number moves, by how much, and which project moves which part?',
+      parts: [
+        {
+          id: 'seams',
+          title: 'Programme or project',
+          teach: [
+            'A grid operator sees 14% of its planned jobs cancelled and wants to get to 8%. One project cannot do that. It takes a readiness check (checking that people and materials are ready before the job), a new process for materials kits and a change in the planning tool.\n\nA group of projects you steer together, because together they deliver one outcome none of them reaches alone, is called a programme. A single project only delivers its own output: something finished, like the check itself.',
+            'How do you know which projects belong in this programme? Drop one project in your mind. If the goal still stands, it does not belong. It sits in the portfolio instead: the full list of an organisation’s projects, competing for the same money and people.\n\nProgrammes mostly go wrong at the seams between projects. What one project needs from another is steered by nobody.',
+          ],
+          why: [
+            'Each project can succeed on its own plan and still miss the goal. Only when someone steers the whole does what the projects do together count.',
+            'A project steers only on its own plan. What passes between two projects falls outside every plan, so nobody looks there unless the programme does.',
+          ],
+          simpler: [
+            'Think of an orchestra. Every musician plays their part well, but the audience only hears music when it all sounds together. A programme is the conductor: not playing every part, but making sure the whole comes out right.',
+            'Think of cooking a meal. The pasta, the sauce and the salad belong to the same dinner: leave one out and the dish is wrong. The washing-up liquid is on the shopping list for the whole week, but does not belong to this dinner.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'dependencies',
+          title: 'Dependencies',
+          teach: [
+            'A dependency is something one project needs from another by a certain date. For example: B needs A’s data definition by week 10. Or: B and C need the same two planners in the second quarter.\n\nKeep one list. Every line has an owner, a date and what happens if it slips. Without those three, a dependency is only an observation.',
+            'Dependencies stack up risk. Four independent projects each have a 90% chance of delivering on time. That sounds safe. But all four must make it, so you multiply: 0.9 × 0.9 × 0.9 × 0.9 = 0.66. The chance that everything is on time is only 66%.\n\nIf projects share people it is worse still: they are no longer independent.',
+          ],
+          why: [
+            'A dependency only breaks when the giver is late. With an owner, someone knows they will be held to it, and with the consequence you see how bad a slip is.',
+            'A 90% chance means it goes wrong one time in ten. With four projects you get four of those chances, and one miss is enough to make the whole thing slip.',
+          ],
+          simpler: [
+            'Think of a relay race. The runner handing over the baton must know who is waiting and where the handover is. If nobody is named, nobody notices the baton drop until the next runner is standing still.',
+            'Think of a chain with four links that each almost never break. The chain still breaks fairly often, because one broken link is enough. The more links that must all hold, the greater the chance one gives way.',
+          ],
+          ask: ['r3', 'r2'],
+        },
+        {
+          id: 'board',
+          title: 'Programme board and reporting',
+          teach: [
+            'The programme board is the group that steers the programme: the sponsor (the manager who wants and pays for the programme), the project owners, the line manager who owns the outcome, and finance if money moves between projects. It meets monthly and decides only on the seams: sequencing, shared people, and scope (what is in or out of a project) that moves to another project.\n\nOne project’s test plan belongs in that project’s steering group.',
+            'Watch for watermelon reporting: green on the outside, red inside. Each project reports green against its own plan while the number for the goal does not move, because nobody reports on the seams.\n\nThe fix: report the outcome number itself every month, for example the cancellations, next to the project statuses. The programme lead owns that story and the list of dependencies. They do not run the projects.',
+          ],
+          why: [
+            'Each project knows its own details best, so those decisions belong there. A decision that touches two projects cannot be made by either alone, and that is what the board is for.',
+            'A status colour measures whether a project follows its plan, not whether the goal is getting closer. Only the outcome number itself shows whether the projects work together.',
+          ],
+          simpler: [
+            'Think of a neighbourhood association. Each street arranges its own bins. If it is about the road two streets share, both streets must be at the table. If the association discusses things only one street decides, it wastes its time.',
+            'Think of a group of hikers who each proudly follow their own route. They all walk fine, but nobody checks whether they are heading for the same summit. Only when you look at where they end up together do you see whether the trip works.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Vantage is brought in by a regional director at a grid operator. Three projects started separately in her region: a readiness check for planned jobs (team A), a new materials-kit process (team B) and a planning-tool upgrade (IT). All three report green. Cancellations are still at 14%; her target is 8%. The readiness check reads material data that team B is redesigning, and the IT release in Q3 changes the field the readiness check uses.\n\nWhat you do: make it a programme with one number, cancellations from 14% to 8%. Put the dependencies on one page: the material-data definition, the tool field change, and the planners all three teams need. Team B owns the material-data definition and freezes it by week 6; IT tests its Q3 release against the readiness check before go-live, the day it goes into use. A monthly programme board with her, the three project owners and the planning manager reports the outcome number, with an estimate of what each project contributes.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Vantage is brought in by a regional director at a grid operator. Three projects started separately in her region: a readiness check for planned jobs (team A), a new materials-kit process (team B) and a planning-tool upgrade (IT). All three report green. Cancellations are still at 14%; her target is 8%. The readiness check reads material data that team B is redesigning, and the IT release in Q3 changes the field the readiness check uses.\n\nWhat you do: make it a programme with one number, cancellations from 14% to 8%. Put the dependencies on one page: the material-data definition, the tool field change, and the planners all three teams need. Team B owns the material-data definition and freezes it by week 6; IT tests its Q3 release against the readiness check before go-live, the day it goes into use. A monthly programme board with her, the three project owners and the planning manager reports the outcome number, with an estimate of what each project contributes.',
-      },
       said: 'What you hear in projects: “Every project is green, so why isn’t the number moving?”',
       recall: [
         {
@@ -52,6 +98,21 @@ export default {
           options: ['An owner, a date, and what happens if it slips', 'Mainly the items on the critical path (the chain of tasks that sets the end date)', 'A risk score from the programme’s standard matrix', 'The names of both teams and their project leads'],
           answer: 'An owner, a date, and what happens if it slips',
           why: 'Without an owner and a consequence, a dependency is just an observation.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A grid operator wants 92% of orders on time and has five projects running. Which belong in a programme for this goal? Select all that apply.',
+          kind: 'all',
+          options: ['A new process that has materials ready for production in time', 'A change in the planning tool, so orders show up earlier', 'A project that lowers the energy use of the presses', 'A training for shift leaders to report deviations in the projects at once', 'A new leave system for the planners'],
+          answers: ['A new process that has materials ready for production in time', 'A change in the planning tool, so orders show up earlier', 'A training for shift leaders to report deviations in the projects at once'],
+          why: 'Drop any of these three and the goal is no longer reached. Energy savings and a leave system can be worth doing, but they do not touch the goal: they sit in the portfolio, not in this programme.',
+        },
+        {
+          q: 'A director starts a programme and asks you what the key words mean. Match each term to its description.',
+          kind: 'match',
+          pairs: [['Programme', 'Projects steered together for one outcome'], ['Portfolio', 'All projects competing for the same money and people'], ['Dependency', 'What one project needs from another by a date'], ['Watermelon reporting', 'Green on the outside, red inside']],
+          why: 'A programme steers projects for one outcome and a portfolio is the whole list competing for the same resources. A dependency is a handover on a date, and with watermelon reporting every project is green while the goal does not move.',
         },
       ],
       situation: {
@@ -97,17 +158,80 @@ export default {
           why: 'MSP puts accountability with one senior person from the business, because benefits only appear when the business changes how it works.',
         },
       ],
-      teach: [
-        'MSP, Managing Successful Programmes, is the British programme method from the same family as PRINCE2, the project method; the current version is the 5th edition (2020). PRINCE2 runs one project. MSP runs a set of projects plus the change in the business that turns their outputs into benefits.\n\nUse it when a change is too big or too uncertain for one project, such as an ERP programme: a new company-wide system for orders, stock, purchasing and finance, rolled out over several plants.',
-        'It starts with a vision statement: a short picture of the future, written for the people on the floor, not for the board. For example: “In 2028 every order is planned in one system and the planner sees live stock.”\n\nThe target operating model, called the blueprint in older editions, describes that future in detail, for example processes, organisation, technology, information and data, culture. The gap between today and that model is what the programme must deliver.',
-        'A tranche is a block of projects that ends in a step change the business can use, followed by a review where the board decides whether to go on.\n\nERP example: tranche 1, finance and purchasing live in plant A; tranche 2, planning and production in plant A; tranche 3, the other two plants. Each tranche brings benefits before the next starts, so the programme partly pays for itself and can be stopped with value in hand.',
-        'Three roles matter most. The Senior Responsible Owner (SRO) is a senior business manager accountable for the programme and its benefits. The programme manager runs the projects, the plan, the budget and the dependencies. The business change manager comes from the line and prepares the business: training, new procedures, and making sure the new way is used.\n\nThe typical failure: no business change manager, so IT delivers the system and the plant keeps its spreadsheets.',
-        'What experts argue about: MSP is thorough and heavy on documents, and critics say it fits government better than a plant of 300 people. Many practitioners use the ideas (vision, tranches, the three roles) without all the paperwork.\n\nWhat you see when it works: a board that talks about benefits and readiness, not only about the plan. A sharp question for any programme: “Who is the SRO, and how much of her time does she actually give it?”',
+      parts: [
+        {
+          id: 'roles',
+          title: 'What MSP is, who does what',
+          teach: [
+            'MSP (Managing Successful Programmes) is a British method for steering a programme: a set of projects plus the change in the business that turns their results into benefits, the measurable gain for the organisation. Use it when a change is too big or too uncertain for one project. An example is an ERP programme: a new company-wide system for orders, stock, purchasing and finance, rolled out across several factories.',
+            'Three roles matter most. The Senior Responsible Owner (SRO) is a senior business manager, ultimately accountable for the programme and the benefits. The programme manager steers the projects, the plan, the budget and the dependencies. The business change manager comes from the line (the managers who run daily operations) and prepares the business: training, new procedures, and making sure the new way is actually used.\n\nThe classic trap: no business change manager. IT delivers the system and the factory keeps its spreadsheets.',
+          ],
+          why: [
+            'Installing a system changes nothing about profit; money only comes in once people work differently. MSP therefore includes that change in the programme, not just the technology.',
+            'Benefits arise with the people who start working differently, not with the builders of the system. That is why responsibility sits with the business, and each factory has someone who carries the change there.',
+          ],
+          simpler: [
+            'Think of buying a new kitchen. The kitchen itself costs money and saves nothing. Only when you actually cook in it instead of ordering takeaway do you save time and money. MSP steers that cooking too, not just the installation.',
+            'Think of renovating a house. The owner decides what the house must deliver, the site manager makes sure it gets built, and someone else makes sure the family actually moves in and lives there. Those are three different jobs.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'vision',
+          title: 'Vision and target operating model',
+          teach: [
+            'It starts with a vision (vision statement): a short picture of the future, written for the people on the shop floor, not for the board. For example: “In 2028 every order is planned in one system and the planner sees stock live.”',
+            'The target operating model describes that future in detail: what processes, organisation, technology, data and culture look like. In older MSP editions it is called the blueprint. The gap between today and this model is what the programme must deliver.',
+          ],
+          why: [
+            'People who stand at the machine every day join in when they recognise themselves in the future. A vision in board language stays in the boardroom.',
+            'A vision says where you want to go, but not what must change. Only with a description of the new way of working do you see what the programme has to build and change.',
+          ],
+          simpler: [
+            'Think of a photo of your dream house on the fridge. You can tell it to the children in one sentence, and everyone understands where it is heading and wants to join in. They would not read a building plan.',
+            'Think of a floor plan of the new house next to a photo of the old one. The difference shows what must be rebuilt: which walls go, which pipes are new. That difference is the work of the programme.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'tranches',
+          title: 'Tranches',
+          teach: [
+            'A tranche is a block of projects that ends in a step the business can use. A review follows, in which the board decides whether to continue. In the ERP programme: tranche 1, finance and purchasing live in factory A; tranche 2, planning and production in factory A; tranche 3, the other two factories.',
+            'Each tranche delivers benefits before the next one starts. That way the programme partly pays for itself, and you can stop with value in hand.',
+          ],
+          why: [
+            'Delivering a big programme in one go means years without results and one big risk. Smaller steps give something usable sooner and a moment to decide whether it still makes sense.',
+            'A step that already works pays off while the rest is still being built. If it goes wrong later, you keep what already has value instead of a half-finished job.',
+          ],
+          simpler: [
+            'Think of a mountain trek with overnight stops. Each stage ends at a hut where you can rest and decide: carry on, adjust the route or turn back. Such a stage is a tranche.',
+            'Think of a restaurant that first opens only its terrace. The terrace earns money while the inside is still being rebuilt. If things go wrong later, the terrace simply keeps running.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'benefits',
+          title: 'Benefits per tranche',
+          teach: [
+            'You count benefits from go-live: the day a tranche goes into use. If tranche 1 delivers €300k a year, that is €25k a month. If it goes live in month 9 and the programme runs to month 24, that is 15 months: €375k in before the programme is finished.',
+            'MSP is thorough and paper-heavy. Critics say it suits government better than a factory of 300 people. Many practitioners use the ideas (vision, tranches, the three roles) without all the paperwork.\n\nA sharp question for any programme: “Who is the SRO, and how much of her time does she really give it?”',
+          ],
+          why: [
+            'A system only earns money when people work with it, so the counter starts at go-live, not at project start. An earlier go-live means more months of benefits.',
+            'A method costs time in paperwork. That time only pays back if the programme is big or uncertain enough; for a small change the paperwork outweighs the gain.',
+          ],
+          simpler: [
+            'Think of a solar panel on your roof. It only produces power from the day it is switched on, not from the day you bought it. The sooner it goes on, the more months it pays.',
+            'Think of a thick manual for a large piece of furniture. There it helps. For a small cabinet, reading it takes longer than just trying. That is how MSP is for small changes.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A metal parts manufacturer with three plants starts an ERP programme: budget €2.4M, 24 months. Merijn helps set it up.\n\nVision statement, one sentence for the shop floor: “Every order planned in one system, with live stock, in all three plants.” Target operating model: weekly planning in the system, buyers ordering on system proposals, one item master (the central list of all parts and materials). Tranches: 1, finance and purchasing in plant A (months 1–9, €900k); 2, planning and production in plant A (months 10–16); 3, plants B and C (months 17–24).\n\nRoles: the COO is SRO, an experienced IT project director is programme manager, and in each plant the operations manager is business change manager. Tranche 1 is expected to save €300k a year from month 9 on, through less manual invoice checking and fewer rush orders. By month 24 that is 15 months × €25k = €375k already earned, before the programme ends.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A metal parts manufacturer with three plants starts an ERP programme: budget €2.4M, 24 months. Merijn helps set it up.\n\nVision statement, one sentence for the shop floor: “Every order planned in one system, with live stock, in all three plants.” Target operating model: weekly planning in the system, buyers ordering on system proposals, one item master (the central list of all parts and materials). Tranches: 1, finance and purchasing in plant A (months 1–9, €900k); 2, planning and production in plant A (months 10–16); 3, plants B and C (months 17–24).\n\nRoles: the COO is SRO, an experienced IT project director is programme manager, and in each plant the operations manager is business change manager. Tranche 1 is expected to save €300k a year from month 9 on, through less manual invoice checking and fewer rush orders. By month 24 that is 15 months × €25k = €375k already earned, before the programme ends.',
-      },
       said: 'What you hear in programmes: “The system is live. Why is everyone still working in their own spreadsheets?”',
       recall: [
         {
@@ -135,6 +259,21 @@ export default {
           options: ['How the business will work afterwards: processes, people, systems, data', 'The order, dates and milestones of the projects, tranche by tranche', 'The budget per tranche and the managers who approve the parts', 'The risks of the programme, with an owner and a response per risk'],
           answer: 'How the business will work afterwards: processes, people, systems, data',
           why: 'It is the detailed picture of the future state; the gap with today defines the programme.',
+        },
+      ],
+      practice: [
+        {
+          q: 'An ERP programme runs across three factories. What belongs in a well-designed tranche? Select all that apply.',
+          kind: 'all',
+          options: ['It runs on until the whole programme is finished', 'It ends in a step the business can use', 'It holds the projects of the whole programme, so one review is enough', 'A review follows in which the board decides whether to continue', 'It delivers benefits once the whole programme is finished'],
+          answers: ['It ends in a step the business can use', 'A review follows in which the board decides whether to continue'],
+          why: 'A tranche ends in a usable step and a review, so you can decide with value in hand. Putting everything in one block or delivering benefits only at the end removes the point of tranches.',
+        },
+        {
+          q: 'A director asks you what the parts of an MSP programme are. Match each term to its description.',
+          kind: 'match',
+          pairs: [['Vision', 'Short picture of the future, written for the people on the shop floor'], ['Target operating model', 'Detailed description of how the business will work'], ['SRO', 'Senior business manager, accountable for the benefits'], ['Tranche', 'Block of projects ending in a usable step and a review']],
+          why: 'The vision says where you want to go and the target operating model what it looks like then. The SRO is the accountable business owner, and a tranche is a block with a usable end point.',
         },
       ],
       situation: {
@@ -181,19 +320,65 @@ export default {
           why: '0.8 × 0.8 × 0.8 = 0.51. When paths merge, any single late path makes the merge point late.',
         },
       ],
-      teach: [
-        'At programme scale a simple list is not enough. A dependency register records every dependency with the giver, the receiver, exactly what passes, by when, and a status both sides agree on.\n\nSort them by type: a deliverable (B needs A’s output), a shared resource (the same engineer or test rig), a technical interface, or an external dependency on a supplier, a permit or the grid operator. External ones you cannot steer; you can only watch them early and protect yourself with time.',
-        'An interface is where the work of two projects must fit together: the data fields between the ERP system and the MES (the software that steers orders on the shop floor), or the conveyor between a new machine and the existing line.\n\nGive every interface one owner and a written agreement: what passes, in which format, and how and when it is tested. Many go-live surprises sit in interfaces nobody owned.',
-        'When several paths come together in one milestone, the milestone is late if any one path is late. Schedule-risk analysts call this merge bias: a plan that shows each path’s most likely date hides it.\n\nShared people make it worse in a hidden way. If two paths need the same engineer in the same weeks, they are not two independent paths but one queue, and the plan is wrong before it starts.',
-        'Keep an integrated plan: one level above the projects, showing only the key milestones and the dependencies between them. Some practitioners keep it to a few dozen lines, so the board can read it. Each month, ask which dependencies turn red in the next six weeks.\n\nYour options: decouple (a temporary interface, or a test stub: a stand-in that mimics the other side for testing), put a buffer before the merge point, change the sequence, or move the dependency into one project.',
-        'What experts argue about: some want every task in one big scheduling tool; others say such a schedule becomes unreadable and prefer a wall of milestones with the teams around it.\n\nWhat you see when dependencies are managed: givers who warn early, because they know who waits for them. A sharp question for any programme plan: “Which milestone has the most arrows coming in, and what protects it?”',
+      parts: [
+        {
+          id: 'register',
+          title: 'The dependency register',
+          teach: [
+            'At programme level a simple list is not enough. A dependency register records every dependency: who delivers (the giver), who waits for it (the receiver), exactly what passes over, when, and a status both sides agree on.',
+            'Sort dependencies by kind: a product (B needs A’s output), a shared person or machine, a technical link, or an external dependency: something from outside the programme, like a supplier, a permit or the grid operator.\n\nYou cannot steer external ones. You can only follow them early and cover yourself with extra time.',
+          ],
+          why: [
+            'With just a list you do not know who is waiting or how bad a slip is. Giver and receiver on one line forces an agreement both sides stand behind.',
+            'Inside your programme you can call people to account and move plans. An external party has its own priorities and you have no say, so all you can do is know earlier and build in more time.',
+          ],
+          simpler: [
+            'Think of a parcel slip. It shows who sends, who receives, what is inside and when it arrives, and both sides can check it. A mere list of parcels says nothing about who is waiting.',
+            'Think of the weather at an outdoor party. You cannot steer it. You can follow the forecast beforehand and book a tent. That is how you handle an external dependency: follow it and build in room.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'merge',
+          title: 'Converging paths',
+          teach: [
+            'When several paths converge on one milestone (an important checkpoint in the plan), it is late as soon as one path is late. Three paths of 80% each make the date together in only about 50% of cases: 0.8 × 0.8 × 0.8 = 0.51. This is called merge bias. You work it out by multiplying all the chances. A plan that shows each path’s most likely date hides it.',
+            'Shared people make it worse, in a hidden way. If two paths need the same engineer in the same weeks, they are not two independent paths. One person cannot work in two places at once, so it is one queue. Plan them one after the other, or find a second engineer. Otherwise the plan is already wrong before it starts.',
+          ],
+          why: [
+            'Each path has a small chance of delay. At a merge every delay counts and nothing compensates, because a path that finishes early does not help.',
+            'The independence the sum rests on does not exist when two paths wait for the same person. One hour of that person can only be spent once.',
+          ],
+          simpler: [
+            'Think of a dinner where four dishes must reach the table together. One dish that is late delays the whole dinner. That another dish is already done does not help. The more dishes, the greater the chance something goes wrong.',
+            'Think of a baker who has to bake two orders at the same time in one oven. They are two orders on paper, but the oven can do only one thing at a time. It is one queue, whatever the plan looks like.',
+          ],
+          ask: ['r1', 'r2', 'c0'],
+        },
+        {
+          id: 'interfaces',
+          title: 'Interfaces and the plan',
+          teach: [
+            'An interface is where the work of two projects must fit together: the data fields between the ERP system and the MES (the software that drives production orders on the floor), or the conveyor between a new machine and an existing line.\n\nGive every interface one owner and a written agreement: what passes over, in which format, and how and when it is tested.',
+            'Keep an integrated plan: one plan above the projects, with only the key milestones and the dependencies between them. Keep it small enough for the board to read and ask each month which dependencies will turn red in the next six weeks.\n\nOptions for a risk: decouple (a temporary link, or a test stub: a fake version of the other side to test against), a buffer before the merge point, change the order, or bring the dependency inside one project.',
+          ],
+          why: [
+            'If both sides build only their own part, the gap between them falls outside everyone’s brief. Surprises at go-live therefore nearly always sit in interfaces nobody owned.',
+            'At project level you see only your own arrows. Only on a plan above the projects do you see where several arrows meet and where one slip runs through the whole programme.',
+          ],
+          simpler: [
+            'Think of two contractors building a bridge from opposite banks. Each builds their half exactly to plan, but if nobody agrees at what height they meet, the halves do not fit in the middle. That agreement about the middle is the interface.',
+            'Think of a metro map. You do not see every street, only the stations and where lines meet. That shows at once where passengers change. An integrated plan likewise shows only where projects touch each other.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A packaging plant runs a capex programme (capex: money for assets used for years) for a new printing press. Start-up is planned for week 34.\n\nThe press supplier delivers in week 30. A contractor finishes the building changes in week 28. The grid operator promises the heavier power connection in week 26, give or take four weeks. Operators are trained in weeks 31–33 by the supplier, using the same two maintenance technicians who also have to connect the press.',
+            ask: 'Where is the risk, and what would you do?',
+            reveal: 'Four paths merge at start-up, and the power connection is external and uncertain: in its late case it lands in week 30, leaving almost no slack. The technicians are one queue for both connecting and training, so those paths are not independent.\n\nGive the power connection an interface owner who calls the grid operator every two weeks, and ask what a temporary connection would cost. Move part of the training before delivery or bring in a second technician from the supplier. Put a buffer of a week or two before start-up, and report the merge point monthly at the programme board.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A packaging plant runs a capex programme (capex: money for assets used for years) for a new printing press. Start-up is planned for week 34.\n\nThe press supplier delivers in week 30. A contractor finishes the building changes in week 28. The grid operator promises the heavier power connection in week 26, give or take four weeks. Operators are trained in weeks 31–33 by the supplier, using the same two maintenance technicians who also have to connect the press.',
-        ask: 'Where is the risk, and what would you do?',
-        reveal: 'Four paths merge at start-up, and the power connection is external and uncertain: in its late case it lands in week 30, leaving almost no slack. The technicians are one queue for both connecting and training, so those paths are not independent.\n\nGive the power connection an interface owner who calls the grid operator every two weeks, and ask what a temporary connection would cost. Move part of the training before delivery or bring in a second technician from the supplier. Put a buffer of a week or two before start-up, and report the merge point monthly at the programme board.',
-      },
       said: 'What you hear in programmes: “Our part was on time. We were waiting for them.”',
       recall: [
         {
@@ -221,6 +406,21 @@ export default {
           options: ['The names of the project leads on both sides and their deputies', 'The budget the projects reserve for fixing interface problems', 'The full programme plan with the milestones of both projects', 'What passes, in which format, and how and when it is tested'],
           answer: 'What passes, in which format, and how and when it is tested',
           why: 'An interface fails on details: content, format and testing. The agreement pins those down.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Three paths converge on one start-up date. What lowers the chance that the date is met? Select all that apply.',
+          kind: 'all',
+          options: ['One path finishes a week earlier than needed', 'A fourth path is added that must also be on time', 'The plan shows a most likely date per path', 'Two paths wait for the same engineer in the same weeks', 'One path has a 70% chance instead of 90%'],
+          answers: ['A fourth path is added that must also be on time', 'Two paths wait for the same engineer in the same weeks', 'One path has a 70% chance instead of 90%'],
+          why: 'Every extra chance that must come off and every lower chance shrinks the product, and shared people turn two paths into one queue. A path finishing early does not help, and the plan itself does not change the chance: it only hides it.',
+        },
+        {
+          q: 'You need to get a link between two projects under control. Put the steps in a sensible order.',
+          kind: 'order',
+          items: ['Give the interface one owner', 'Write down what passes over and in which format', 'Agree how and when it is tested', 'Put the test date in the integrated plan as a milestone'],
+          why: 'First someone who can be held to it, then what passes over, then how you test it, and only then can the test date go in the plan as a milestone the board follows.',
         },
       ],
       situation: {
@@ -266,19 +466,65 @@ export default {
           why: 'Each plan looks fine on its own, but the same people carry all of them while still running production.',
         },
       ],
-      teach: [
-        'Each project plan looks fine on its own, but the sum lands on the same people: shift supervisors, planners, operators. Change saturation, a term made popular by the change consultancy Prosci, is more change hitting a group than it can absorb while still running production.\n\nSigns: people missing training, the old way creeping back, “another project?”. Draw a change impact heatmap: groups down, months across, and a score per change for how hard it hits.',
-        'Design tranches with that limit in mind. Each tranche should deliver a capability: a new ability the business can use, such as planning in one system. It should stay within what the hardest-hit group can absorb, and bring benefits early.\n\nThe transition is the period in which the business switches from the old to the new way: support on the floor, old and new side by side for a while, and close measuring. The business change manager leads it.',
-        'At the end-of-tranche review, the SRO and the board check: were the capabilities delivered, are they used, are the benefits starting, does the business case still hold, and is the next tranche still the right one? The choices: continue, change, pause or stop.\n\nA programme that skips this review drifts. Tranches become dates in a plan instead of decisions.',
-        'Programme closure comes when the vision is reached far enough, or when the remaining benefits no longer justify the cost. Then you close it formally and hand the tracking of the remaining benefits to the line.\n\nWhat experts argue about: some organisations keep a programme open for years as a budget umbrella. MSP insists a programme is temporary; a permanent one is really part of the line or the portfolio.',
-        'The people side: asking an SRO to slow down is hard when the board was promised dates. Bring the heatmap and two options with their consequences, not an opinion.\n\nWhat you hear when saturation is near: “we’ll do the training after the summer”, “the supervisors know, they were in the kick-off”. A sharp question before each tranche: “Which group gets hit hardest next quarter, and has anyone asked them?”',
+      parts: [
+        {
+          id: 'saturation',
+          title: 'Change saturation',
+          teach: [
+            'Each project plan looks fine on its own, but the sum lands on the same people: shift leaders, planners, operators. Change saturation is more change on a group than it can absorb while production keeps running. You see it in people missing training, the old way creeping back, “another project?”.',
+            'Make a heatmap of change impact: groups down the side, months across, and per change a score from 0 to 3 for how hard it hits a group. Add up the scores per group per quarter. If a group goes over the limit you agreed with the factory, say 5, that quarter is too full.',
+          ],
+          why: [
+            'A plan counts only what its own project asks. The people who carry it all see the sum, and a person has only so many hours and so much attention beside their normal work.',
+            'A score makes the load of different projects comparable and addable. “It feels too full” becomes a number you can take to the plant manager.',
+          ],
+          simpler: [
+            'Think of a juggler who keeps being handed another ball. One ball is fine, two too, but with too many everything falls. Each ball is light on its own, but the juggler carries them all. That is how it is for shift leaders and projects.',
+            'Think of scales that show how heavy each plate on the table is. You see which plate is overloaded before it falls, without anyone having to say it feels heavy.',
+          ],
+          ask: ['r0', 'r2', 'c0'],
+        },
+        {
+          id: 'review',
+          title: 'Designing and reviewing tranches',
+          teach: [
+            'Design tranches with that limit in mind. Each tranche delivers a new capability: something new the business can do, like planning in one system. It stays within what the hardest-hit group can handle and delivers benefits early.\n\nThen comes the transition: the period in which the business moves from the old way to the new, with support on the floor and old and new side by side for a while. The business change manager leads it.',
+            'At the end-of-tranche review the SRO (the accountable business owner) and the board look: are the capabilities delivered, are they used, are the benefits starting, does the business case still hold, and is the next tranche still the right one? The choices: continue, adjust, pause or stop.\n\nA programme that skips this review drifts. Tranches become dates in a plan instead of decisions.',
+          ],
+          why: [
+            'A tranche that asks more than the busiest group can handle does not stick: people fall back on the old way. A new capability that does not come into use delivers no benefits.',
+            'Only after go-live do you see whether people use it and whether the benefits come. Without a fixed decision moment, the plan simply carries on with last year’s assumptions.',
+          ],
+          simpler: [
+            'Think of a new diet. Change everything in one week and you will not keep it up. Change one habit at a time, with support, and it sticks. A tranche is such a step, within what the weakest link can handle.',
+            'Think of a route planner that asks you at every stop: do the times still hold, are we still on course, is the destination still the same? Without that question you drive on along the first route, even if the road is closed.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'closure',
+          title: 'Closing and the people side',
+          teach: [
+            'Programme closure: you close a programme when the vision is achieved far enough, or when the remaining benefits are no longer worth the cost. Then you close it formally and hand the tracking of the remaining benefits to the line (the managers who run daily operations).\n\nExperts disagree: some organisations keep a programme open for years as a budget umbrella. MSP insists a programme is temporary; a permanent programme is really part of the line.',
+            'The people side: asking an SRO to slow down is hard when the board has been promised fixed dates. Bring the heatmap and two options with their consequences, not an opinion.\n\nThis is how you hear saturation coming: “we’ll do the training after summer”, “the shift leaders know, they were at the kick-off”. A sharp question before each tranche: “Which group is hit hardest next quarter, and has anyone asked them?”',
+          ],
+          why: [
+            'A programme has its own team and meetings that cost money. After the goal they achieve nothing more, so carrying on means paying for steering with nothing left to steer.',
+            'A decision to slow a group down clashes with a promise made upstairs. Numbers and options give the SRO something to take back; an opinion only gives an argument.',
+          ],
+          simpler: [
+            'Think of a site cabin that stays after the building is handed over. The project is done, but it still costs rent and someone still makes the coffee. Temporary means: clear up and hand the rest to whoever will use the building.',
+            'Think of someone who must tell their boss that a promise cannot be kept. With just an opinion it becomes an argument. With a chart and two choices the boss can choose. That is how you help the SRO.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Plant A of an ERP programme is about to start tranche 2: planning and production in the system, go-live planned for April. The same plant has a changeover-reduction project rolling out new standards in April and May, a 5S roll-out (sorting and organising the workplace) planned for May, and a new lockout procedure for maintenance in June.\n\nThe heatmap, scored 0–3 for how hard each change hits a group: shift supervisors get 3 from the ERP, 2 from changeovers, 2 from 5S and 1 from lockout, all in the second quarter. Planners get 3 from the ERP alone.',
+            ask: 'What would you propose to the SRO?',
+            reveal: 'Supervisors score 8 in one quarter; agree with the plant manager what they can carry, say 5. The lockout procedure is a safety duty, so it stays. Move 5S to the third quarter and let the changeover project finish its standards on one line before April. Then ERP plus changeovers plus lockout is 6, still high, so add floor support in the first two weeks of the transition.\n\nAgree the end-of-tranche review for July with criteria: share of orders planned in the system, schedule adherence, and the open issues. Only then decide on tranche 3.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Plant A of an ERP programme is about to start tranche 2: planning and production in the system, go-live planned for April. The same plant has a changeover-reduction project rolling out new standards in April and May, a 5S roll-out (sorting and organising the workplace) planned for May, and a new lockout procedure for maintenance in June.\n\nThe heatmap, scored 0–3 for how hard each change hits a group: shift supervisors get 3 from the ERP, 2 from changeovers, 2 from 5S and 1 from lockout, all in the second quarter. Planners get 3 from the ERP alone.',
-        ask: 'What would you propose to the SRO?',
-        reveal: 'Supervisors score 8 in one quarter; agree with the plant manager what they can carry, say 5. The lockout procedure is a safety duty, so it stays. Move 5S to the third quarter and let the changeover project finish its standards on one line before April. Then ERP plus changeovers plus lockout is 6, still high, so add floor support in the first two weeks of the transition.\n\nAgree the end-of-tranche review for July with criteria: share of orders planned in the system, schedule adherence, and the open issues. Only then decide on tranche 3.',
-      },
       said: 'What you hear on the shop floor: “Which project is this one again?”',
       recall: [
         {
@@ -306,6 +552,21 @@ export default {
           options: ['Not before the projects in the original plan have delivered their outputs', 'When the budget runs out, whatever has been achieved by that point', 'When the vision is reached far enough, or the rest no longer pays', 'Not really: it stays as the umbrella for future change in the business'],
           answer: 'When the vision is reached far enough, or the rest no longer pays',
           why: 'A programme is temporary; it ends when its purpose is met or no longer worth the cost.',
+        },
+      ],
+      practice: [
+        {
+          q: 'In a factory three changes land on the same shift leaders in one quarter. Which signals point to change saturation? Select all that apply.',
+          kind: 'all',
+          options: ['A supplier delivers a week late', 'Shift leaders miss training because production comes first', 'The old way of working creeps back', 'One of the projects runs over its budget', 'On the floor you hear: “another project?”'],
+          answers: ['Shift leaders miss training because production comes first', 'The old way of working creeps back', 'On the floor you hear: “another project?”'],
+          why: 'You see saturation in what a group stops absorbing: missed training, falling back and fatigue. A late supplier and a budget overrun are project problems, not a sign that the group is full.',
+        },
+        {
+          q: 'An SRO wants to know how you get from a tranche to a decision. Put the steps in a sensible order.',
+          kind: 'order',
+          items: ['Use a heatmap to see what the hardest-hit group can handle', 'Design the tranche to stay within that and deliver a new capability', 'Set up the transition, with support on the floor and old and new side by side', 'Let the board decide at the end-of-tranche review: continue, adjust, pause or stop'],
+          why: 'First the group’s limit, then a tranche within it, then the move over with support, and only after use does the board decide on what follows.',
         },
       ],
       situation: {

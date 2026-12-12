@@ -5,7 +5,7 @@ export default {
       id: 'b1',
       topic: 'programmes',
       level: 1,
-      source: { lesson: 'pm.portfolio.programme', quote: 'Test: if you can drop one project and the goal still holds, it belongs in the portfolio' },
+      source: { lesson: 'pm.portfolio.programme', quote: 'Drop one project in your mind. If the goal still stands, it does not belong.' },
       kind: 'all',
       q: 'A hospital sets one goal: cut the wait for an outpatient appointment from 6 weeks to 3. Five projects are proposed. Which of them belong in a programme for this goal? Select all that apply.',
       options: [
@@ -26,7 +26,7 @@ export default {
       id: 'b2',
       topic: 'programmes',
       level: 1,
-      source: { lesson: 'pm.portfolio.programme', quote: 'It meets monthly and decides on the seams: sequencing, shared people, moving scope' },
+      source: { lesson: 'pm.portfolio.programme', quote: 'It meets monthly and decides only on the seams: sequencing, shared people, and scope' },
       kind: 'match',
       q: 'A programme in a retail chain is under way. Match each issue to the place where it is decided.',
       pairs: [
@@ -40,7 +40,7 @@ export default {
       id: 'b3',
       topic: 'programmes',
       level: 1,
-      source: { lesson: 'pm.portfolio.programme', quote: 'The fix: report the outcome number itself every month, next to the project statuses.' },
+      source: { lesson: 'pm.portfolio.programme', quote: 'The fix: report the outcome number itself every month, for example the cancellations, next to the project statuses.' },
       kind: 'mc',
       q: 'At the monthly report of a bank’s mortgage programme, all three projects show green. The one figure the programme exists for, the share of applications processed within 5 days, has stayed at 61% for four months. What do you change first?',
       options: [
@@ -56,7 +56,7 @@ export default {
       id: 'b4',
       topic: 'programmes',
       level: 2,
-      source: { lesson: 'pm.portfolio.msp', quote: 'It starts with a vision statement: a short picture of the future, written for the people on the floor, not for the board.' },
+      source: { lesson: 'pm.portfolio.msp', quote: 'It starts with a vision (vision statement): a short picture of the future, written for the people on the shop floor, not for the board.' },
       kind: 'best',
       q: 'A distribution company starts a programme to put its three warehouses on one planning system. The programme manager drafts four vision statements. Which is the best?',
       options: [
@@ -73,7 +73,7 @@ export default {
       id: 'b5',
       topic: 'programmes',
       level: 2,
-      source: { lesson: 'pm.portfolio.msp', quote: 'Use it when a change is too big or too uncertain for one project, such as an ERP programme' },
+      source: { lesson: 'pm.portfolio.msp', quote: 'Use it when a change is too big or too uncertain for one project.' },
       kind: 'mc',
       q: 'Which of these changes calls for a programme run with MSP, rather than a single project?',
       options: [
@@ -89,7 +89,7 @@ export default {
       id: 'b6',
       topic: 'programmes',
       level: 2,
-      source: { lesson: 'pm.portfolio.msp', quote: 'A tranche is a block of projects that ends in a step change the business can use' },
+      source: { lesson: 'pm.portfolio.msp', quote: 'A tranche is a block of projects that ends in a step the business can use.' },
       kind: 'best',
       q: 'A telecom firm moves 600 call-centre agents in three cities to a new customer system. Which tranche plan is best?',
       options: [
@@ -106,7 +106,7 @@ export default {
       id: 'b7',
       topic: 'programmes',
       level: 3,
-      source: { lesson: 'pm.portfolio.dependencies', quote: 'Keep an integrated plan: one level above the projects, showing only the key milestones and the dependencies between them.' },
+      source: { lesson: 'pm.portfolio.dependencies', quote: 'Keep an integrated plan: one plan above the projects, with only the key milestones and the dependencies between them.' },
       kind: 'all',
       q: 'A programme with four projects keeps one integrated plan above the projects, which its board must be able to read in ten minutes. Which lines belong on it? Select all that apply.',
       options: [
@@ -126,7 +126,7 @@ export default {
       id: 'b8',
       topic: 'programmes',
       level: 3,
-      source: { lesson: 'pm.portfolio.dependencies', quote: 'decouple (a temporary interface, or a test stub: a stand-in that mimics the other side for testing)' },
+      source: { lesson: 'pm.portfolio.dependencies', quote: 'decouple (a temporary link, or a test stub: a fake version of the other side to test against)' },
       kind: 'best',
       q: 'A new warehouse system must be tested against a carrier’s booking system, but the carrier’s test environment only opens in the third quarter, after your planned go-live. Which approach is best?',
       options: [
@@ -143,7 +143,7 @@ export default {
       id: 'b9',
       topic: 'programmes',
       level: 4,
-      source: { lesson: 'pm.portfolio.tranches', quote: 'It should stay within what the hardest-hit group can absorb, and bring benefits early.' },
+      source: { lesson: 'pm.portfolio.tranches', quote: 'It stays within what the hardest-hit group can handle and delivers benefits early.' },
       kind: 'best',
       q: 'At a bank the branch managers are to absorb a new core system in March (heatmap score 4), a new complaints process in April (2), a rebrand in May (2) and a mandatory compliance training (2), all in one quarter. The agreed limit for branch managers is 6 points, and the sponsor does not want to move the system date. Which proposal is best?',
       options: [
@@ -160,7 +160,7 @@ export default {
       id: 'b10',
       topic: 'programmes',
       level: 4,
-      source: { lesson: 'pm.portfolio.tranches', quote: 'were the capabilities delivered, are they used, are the benefits starting, does the business case still hold' },
+      source: { lesson: 'pm.portfolio.tranches', quote: 'are the capabilities delivered, are they used, are the benefits starting, does the business case still hold' },
       kind: 'mc',
       q: 'Tranche 2 of a programme at an insurer has delivered new claims screens. Six weeks after go-live, 30% of the claim handlers use them; the others keep their own spreadsheets. No benefit has started and the business case still holds. Tranche 3, a roll-out to two more offices, is due to start next month. What should the board decide at the end-of-tranche review?',
       options: [

@@ -5,7 +5,7 @@ export default {
       id: 'b1',
       topic: 'programmes',
       level: 1,
-      source: { lesson: 'pm.portfolio.programme', quote: 'De test: kun je één project schrappen en blijft het doel overeind, dan hoort het in het portfolio' },
+      source: { lesson: 'pm.portfolio.programme', quote: 'Schrap in gedachten één project. Blijft het doel overeind, dan hoort het er niet in.' },
       kind: 'all',
       q: 'Een ziekenhuis stelt één doel: de wachttijd voor een poli-afspraak gaat van 6 naar 3 weken. Er liggen vijf projecten. Welke horen in een programma voor dit doel? Selecteer alles wat past.',
       options: [
@@ -26,7 +26,7 @@ export default {
       id: 'b2',
       topic: 'programmes',
       level: 1,
-      source: { lesson: 'pm.portfolio.programme', quote: 'De raad komt maandelijks bij elkaar en beslist over de naden: volgorde, gedeelde mensen' },
+      source: { lesson: 'pm.portfolio.programme', quote: 'Hij komt maandelijks bij elkaar en beslist alleen over de naden: volgorde, gedeelde mensen en scope' },
       kind: 'match',
       q: 'In een winkelketen loopt een programma. Koppel elk vraagstuk aan de plek waar het besloten wordt.',
       pairs: [
@@ -40,7 +40,7 @@ export default {
       id: 'b3',
       topic: 'programmes',
       level: 1,
-      source: { lesson: 'pm.portfolio.programme', quote: 'De oplossing: rapporteer elke maand het uitkomstgetal zelf, naast de projectstatussen.' },
+      source: { lesson: 'pm.portfolio.programme', quote: 'De oplossing: rapporteer elke maand het uitkomstgetal zelf, bijvoorbeeld de afzeggingen, naast de projectstatussen.' },
       kind: 'mc',
       q: 'In het maandrapport van een hypotheekprogramma bij een bank staan de drie projecten op groen. Het ene getal waar het programma voor bestaat, het aandeel aanvragen dat binnen 5 dagen is afgehandeld, staat al vier maanden op 61%. Wat verander je als eerste?',
       options: [
@@ -73,7 +73,7 @@ export default {
       id: 'b5',
       topic: 'programmes',
       level: 2,
-      source: { lesson: 'pm.portfolio.msp', quote: 'Gebruik het als een verandering te groot of te onzeker is voor één project, zoals een ERP-programma' },
+      source: { lesson: 'pm.portfolio.msp', quote: 'Gebruik het als een verandering te groot of te onzeker is voor één project.' },
       kind: 'mc',
       q: 'Welke van deze veranderingen vraagt om een programma met MSP in plaats van één project?',
       options: [
@@ -106,7 +106,7 @@ export default {
       id: 'b7',
       topic: 'programmes',
       level: 3,
-      source: { lesson: 'pm.portfolio.dependencies', quote: 'Houd een integrale planning (integrated plan) bij: één niveau boven de projecten, met alleen de belangrijkste mijlpalen en de afhankelijkheden ertussen.' },
+      source: { lesson: 'pm.portfolio.dependencies', quote: 'Houd een integrale planning (integrated plan) bij: één planning boven de projecten, met alleen de belangrijkste mijlpalen en de afhankelijkheden ertussen.' },
       kind: 'all',
       q: 'Een programma met vier projecten houdt één integrale planning boven de projecten bij, die de raad in tien minuten moet kunnen lezen. Welke regels horen erop? Selecteer alles wat past.',
       options: [
@@ -143,7 +143,7 @@ export default {
       id: 'b9',
       topic: 'programmes',
       level: 4,
-      source: { lesson: 'pm.portfolio.tranches', quote: 'Ze moet binnen wat de zwaarst getroffen groep aankan blijven, en vroeg baten opleveren.' },
+      source: { lesson: 'pm.portfolio.tranches', quote: 'Hij blijft binnen wat de zwaarst getroffen groep aankan en levert vroeg baten op.' },
       kind: 'best',
       q: 'Bij een bank moeten de filiaalmanagers in één kwartaal een nieuw kernsysteem opnemen in maart (heatmapscore 4), een nieuw klachtenproces in april (2), een rebranding in mei (2) en een verplichte compliancetraining (2). De afgesproken grens voor filiaalmanagers is 6 punten en de sponsor wil de datum van het systeem niet verschuiven. Welk voorstel is het beste?',
       options: [
