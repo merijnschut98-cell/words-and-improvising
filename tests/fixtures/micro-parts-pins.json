@@ -1729,6 +1729,106 @@
       "copy",
       "model",
       "ready"
+    ],
+    "pm.close.results": [
+      "baseline",
+      "noise",
+      "money",
+      "honest"
+    ],
+    "pm.close.runchart": [
+      "median",
+      "shift",
+      "trend",
+      "limits"
+    ],
+    "pm.close.attribution": [
+      "confounder",
+      "did",
+      "parallel",
+      "normalise",
+      "credit"
+    ],
+    "pm.close.claim": [
+      "annualise",
+      "oneoff",
+      "net",
+      "range",
+      "verdict"
+    ],
+    "pm.close.acceptance": [
+      "criteria",
+      "signoff",
+      "open",
+      "outcome"
+    ],
+    "pm.close.closeout": [
+      "checklist",
+      "invoice",
+      "archive",
+      "lastday"
+    ],
+    "pm.close.stop": [
+      "closing",
+      "safe",
+      "sunk",
+      "money"
+    ],
+    "pm.close.registers": [
+      "lists",
+      "risks",
+      "decisions",
+      "closure"
+    ],
+    "pm.close.retro": [
+      "format",
+      "safety",
+      "action",
+      "blame"
+    ],
+    "pm.close.yourself": [
+      "reflect",
+      "feedback",
+      "casus",
+      "growth"
+    ],
+    "pm.close.formats": [
+      "phases",
+      "checkin",
+      "choose",
+      "close",
+      "tension"
+    ],
+    "pm.close.lessonbank": [
+      "record",
+      "build",
+      "loops",
+      "stories"
+    ],
+    "pm.close.report": [
+      "page",
+      "pyramid",
+      "next",
+      "room"
+    ],
+    "pm.close.followup": [
+      "grow",
+      "contact",
+      "proposal",
+      "trust"
+    ],
+    "pm.close.evaluation": [
+      "talk",
+      "nps",
+      "limits",
+      "loop"
+    ],
+    "pm.close.exit": [
+      "choice",
+      "process",
+      "dependency",
+      "conflict",
+      "extend"
     ]
   }
 }
