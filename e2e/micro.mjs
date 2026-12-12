@@ -112,10 +112,49 @@ const reducedSection = async ({ browser, server, out }) => {
   return errors;
 };
 
+// The why (design 2026-12-12-why-design.md): the real eng.gridbasics.voltage lesson, opened at its band part (the
+// first part is recorded as done). The why is visible before the explanation, and "Waarom precies" unfolds with aria.
+const whySection = async ({ browser, server, out }) => {
+  const errors = [];
+  const check = (ok, msg) => { if (!ok) errors.push(msg); };
+  const LESSON = 'eng.gridbasics.voltage';
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
+  await ctx.addInitScript(`try { localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'eng' }, settings: { lang: 'nl' }, courses: { eng: { lessons: { '${LESSON}': { opened: 1, parts: { drop: { ts: 100, ok: true } } } } } } })); } catch {}`);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`[why] ${e.message}`));
+  await page.goto(server.base);
+  await page.waitForFunction(() => window.__app);
+  await page.evaluate((id) => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.gridbasics', lessonId: id }), LESSON);
+  await page.locator('.part-bar').waitFor();
+  await page.locator('.teach-card').waitFor();
+  const why = page.locator('.teach-card .why');
+  check(await why.count() === 1 && await why.isVisible(), 'why: the why is visible on the voltage band part');
+  check((await page.locator('.why-label').textContent()).trim() === 'Waarom', 'why: the label says Waarom');
+  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); return kids.indexOf('why') < kids.indexOf('teach-text'); });
+  check(order, 'why: the why stands before the explanation');
+  const btn = page.locator('.why-btn');
+  check(await btn.count() === 1, 'why: the band part has a "Waarom precies" button');
+  const panelId = await btn.getAttribute('aria-controls');
+  const panel = page.locator(`[id="${panelId}"]`);
+  const box = await btn.boundingBox();
+  check(box && box.height >= 44, `why: the button is a 44 px target (${box && box.height})`);
+  check(await btn.getAttribute('aria-expanded') === 'false' && !(await panel.isVisible()), 'why: the depth is closed at first');
+  await btn.click();
+  check(await btn.getAttribute('aria-expanded') === 'true' && await panel.isVisible(), 'why: a tap unfolds the depth');
+  await noOverflow(page, 'why: voltage band, unfolded', check);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${out}/why-voltage-band-390.png`, fullPage: true });
+  await btn.click();
+  check(await btn.getAttribute('aria-expanded') === 'false' && !(await panel.isVisible()), 'why: a second tap folds it again');
+  await ctx.close();
+  return errors;
+};
+
 // Each section returns its list of errors; smoke.mjs turns every section into one step.
 export const microSections = [
   ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
   { name: 'micro lessons: reduced motion shows the finish moment settled', run: reducedSection },
+  { name: 'the why: visible on the voltage band part at 390 px, the unfold toggles', run: whySection },
 ];
 
 // Run on its own: node e2e/micro.mjs [outDir]

@@ -191,7 +191,8 @@ const SAME_FORMULA = /zelfde formule|same formula/i;
 export function danglingRefs(l, lang) {
   const hits = [];
   const flat = flatLesson(l);
-  for (const s of new Set(strings({ ...flat, parts: undefined }))) {
+  const whys = (l.parts || []).flatMap((p) => [...((p && p.why) || []), ...((p && p.whyMore) || [])]).filter((x) => typeof x === 'string');
+  for (const s of new Set([...strings({ ...flat, parts: undefined }), ...whys])) {
     for (const re of DANGLING[lang] || []) {
       const m = re.exec(s);
       if (!m) continue;
@@ -284,8 +285,62 @@ export function checkVoiceModule(en, nl, meta) {
   return errs;
 }
 
+// ---- The why (design 2026-12-12-why-design.md, sections 5 and 6) ----
+// Every teach block of a split lesson opens with a why: `why[k]`, one or two sentences of 6 to 25 words, and
+// optionally `whyMore[k]` (null or up to 50 words) behind "Waarom precies". They sit next to `teach` as parallel
+// arrays, so the teach strings stay as film fingerprints and bank quotes pin them.
+export const WHY_FILE = 'tests/fixtures/why-pending.json';
+const WHY_MIN_WORDS = 6;
+const WHY_MAX_WORDS = 25;
+const WHY_MORE_MAX_WORDS = 50;
+const sentences = (s) => String(s).trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+const plain = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim();
+// required: false for a lesson still on the ratchet list; a why that is there is always checked.
+export function checkWhy(p, w, errs, required = true) {
+  const teach = Array.isArray(p.teach) ? p.teach : [];
+  const has = p.why !== undefined;
+  if (!teach.length) {
+    if (has || p.whyMore !== undefined) errs.push(`${w}: a part with no teach blocks has no why (the example asks its own question)`);
+    return;
+  }
+  if (!has) {
+    if (required) errs.push(`${w}: why missing; every teach block opens with its why`);
+  } else if (!Array.isArray(p.why) || p.why.length !== teach.length) errs.push(`${w}: why needs ${teach.length} entries, one per teach block`);
+  else {
+    p.why.forEach((x, k) => {
+      if (!str(x)) { errs.push(`${w}: why ${k} empty`); return; }
+      const n = words(x);
+      if (n < WHY_MIN_WORDS || n > WHY_MAX_WORDS) errs.push(`${w}: why ${k} has ${n} words (${WHY_MIN_WORDS}–${WHY_MAX_WORDS})`);
+      const ss = sentences(x);
+      if (ss.length > 2) errs.push(`${w}: why ${k} has ${ss.length} sentences (at most 2)`);
+      if (!/[.?]$/.test(x.trim())) errs.push(`${w}: why ${k} must end with . or ?`);
+      const first = sentences(String(teach[k]).split(/\n\s*\n/)[0])[0];
+      if (first && ss.some((y) => plain(y) === plain(first))) errs.push(`${w}: why ${k} repeats the first sentence of its block; say why it matters instead`);
+    });
+  }
+  if (p.whyMore !== undefined) {
+    if (!Array.isArray(p.whyMore) || p.whyMore.length !== teach.length) errs.push(`${w}: whyMore needs ${teach.length} entries, one per teach block (null where there is none)`);
+    else p.whyMore.forEach((x, k) => {
+      if (x === null) return;
+      if (!str(x)) errs.push(`${w}: whyMore ${k} must be null or a text`);
+      else if (words(x) > WHY_MORE_MAX_WORDS) errs.push(`${w}: whyMore ${k} has ${words(x)} words (max ${WHY_MORE_MAX_WORDS})`);
+      else if (!(Array.isArray(p.why) && str(p.why[k]))) errs.push(`${w}: whyMore ${k} needs a why next to it`);
+    });
+  }
+}
+// Does every part of a split lesson that has teach blocks have its why? (An unsplit lesson gets its why when it is split.)
+export function whyComplete(l) {
+  if (!l || !Array.isArray(l.parts)) return true;
+  return l.parts.every((p) => !p || !Array.isArray(p.teach) || !p.teach.length || (Array.isArray(p.why) && p.why.length === p.teach.length && p.why.every(str)));
+}
+// found: Map lessonId → message for each split lesson without its full why; pending: the ratchet list. It only shrinks.
+export function whyProblems(found, pending) {
+  return ratchetProblems(WHY_FILE, 'lessons', pending, found, 'it now has every why');
+}
+
 // One split lesson, raw (as written, with `parts`). meta.parts of the index must list the same ids in the same order.
-export function checkParts(l, meta, lang, errs) {
+// whyPending: the lessons still on tests/fixtures/why-pending.json; given, a lesson not on it must have every why.
+export function checkParts(l, meta, lang, errs, whyPending = undefined) {
   const at = `${lang} ${l.id}`;
   const parts = l.parts;
   if (!Array.isArray(parts)) { errs.push(`${at}: parts must be an array`); return; }
@@ -325,6 +380,7 @@ export function checkParts(l, meta, lang, errs) {
       else films += 1;
     }
     if ('voice' in p) checkVoice(p.voice, w, errs);
+    checkWhy(p, w, errs, Array.isArray(whyPending) && !whyPending.includes(l.id));
     const ask = p.ask;
     if (!Array.isArray(ask) || ask.length < 1 || ask.length > 3) { errs.push(`${w}: ask needs 1 to 3 questions`); return; }
     let hasRecall = false;
@@ -654,7 +710,7 @@ export function selectAllOrderProblems(moduleId, files, banks, pending = []) {
   return ratchetProblems(SELECTALL_FILE, 'items', mine, selectAllOrderFindings(moduleId, files, banks), 'it no longer has its right options first');
 }
 
-export function validateModule(en, nl, meta) {
+export function validateModule(en, nl, meta, opts = {}) {
   const errs = [];
   const topical = Array.isArray(meta.topics);
   if (topical) errs.push(...checkTopics(meta));
@@ -671,7 +727,7 @@ export function validateModule(en, nl, meta) {
     if (ids.join() !== meta.lessons.filter((id) => ids.includes(id)).join()) errs.push(`${lang}: lessons out of index order`);
     for (const l of lessons) {
       if (!l || !meta.lessons.includes(l.id)) continue;
-      if (Array.isArray(l.parts)) checkParts(l, meta, lang, errs); // micro lessons: the parts first, then today's checks on the flattened lesson
+      if (Array.isArray(l.parts)) checkParts(l, meta, lang, errs, opts.whyPending); // micro lessons: the parts first, then today's checks on the flattened lesson
       else if (meta.parts && meta.parts[l.id]) errs.push(`${lang} ${l.id}: the index lists parts for it but the lesson has none`);
       checkLesson(flatLesson(l), meta, lang, errs, tiers.get(l.id) ?? meta.level);
     }
@@ -701,8 +757,8 @@ export function validateModule(en, nl, meta) {
     if ((a.practice || []).length !== (b.practice || []).length) errs.push(`${id}: practice counts differ between en and nl`);
     // Micro lessons: the same parts (ids, order, what each asks, where the film plays) in both languages.
     if (Array.isArray(a.parts) || Array.isArray(b.parts)) {
-      const shape = (l) => JSON.stringify((l.parts || []).map((p) => [p && p.id, p && p.ask, !!(p && p.film), !!(p && p.example), ((p && p.teach) || []).length]));
-      if (shape(a) !== shape(b)) errs.push(`${id}: parts differ between en and nl (ids, order, ask, film, example and number of teach blocks must match)`);
+      const shape = (l) => JSON.stringify((l.parts || []).map((p) => [p && p.id, p && p.ask, !!(p && p.film), !!(p && p.example), ((p && p.teach) || []).length, ((p && p.teach) || []).map((_, k) => [!!(p.why && p.why[k]), !!(p.whyMore && p.whyMore[k])])]));
+      if (shape(a) !== shape(b)) errs.push(`${id}: parts differ between en and nl (ids, order, ask, film, example, number of teach blocks, and where a why and a whyMore are must match)`);
     }
     (a.practice || []).forEach((qa, i) => {
       const qb = (b.practice || [])[i];
@@ -884,6 +940,8 @@ export async function runAll() {
   };
   const nlLessons = [];
   const dangling = new Map(); // clarity standard, rule 3
+  const whyPending = JSON.parse(fs.readFileSync(new URL(WHY_FILE, root), 'utf8')).lessons;
+  const whyFound = new Map(); // split lessons without their full why
   report('fields', checkFields(FIELDS, MODULES));
   for (const subject of SUBJECTS) {
     const map = mapFor(subject);
@@ -896,7 +954,7 @@ export async function runAll() {
     const [en, nl] = [await loadModule(m.subject, m.id, 'en'), await loadModule(m.subject, m.id, 'nl')];
     // The files as written (loadModule derives a split lesson's flat fields, which would hide a stray copy).
     const raw = async (lang) => (await import(`./${m.subject}/${m.id.split('.')[1]}.${lang}.js`)).default;
-    const errs = [...checkIntro(m), ...checkComing(m), ...validateModule(await raw('en'), await raw('nl'), m)]; // validateModule includes checkTopics
+    const errs = [...checkIntro(m), ...checkComing(m), ...validateModule(await raw('en'), await raw('nl'), m, { whyPending })]; // validateModule includes checkTopics
     errs.push(...checkModulePictures(en, nl, fs.existsSync(new URL(`src/content/courses/pictures/${m.id}.js`, root)) ? await loadPictures(m.id) : null, m.id)); // v18 G1
     for (const lang of [en, nl]) {
       for (const l of lang.lessons.filter((x) => x.figure)) {
@@ -914,12 +972,14 @@ export async function runAll() {
     }
     nlLessons.push(...nl.lessons);
     for (const [lang, file] of [['en', en], ['nl', nl]]) for (const l of file.lessons) {
+      if (Array.isArray(l.parts) && !whyComplete(l)) whyFound.set(l.id, `${l.id}: every part with teach blocks needs its why`);
       const hits = danglingRefs(l, lang);
       if (hits.length) dangling.set(`${lang} ${l.id}`, `${lang} ${l.id}: "${hits.join('", "')}" points at text the learner was not shown; name the thing itself`);
     }
     report(`module ${m.id}`, errs);
   }
   report('dangling references', danglingProblems(dangling, JSON.parse(fs.readFileSync(new URL(DANGLING_FILE, root), 'utf8')).lessons));
+  report('why', whyProblems(whyFound, whyPending));
   report('film split', filmOwnProblems(nlLessons, JSON.parse(fs.readFileSync(new URL(SPLIT_FILE, root), 'utf8'))));
   for (const subject of SUBJECTS) {
     const openers = (await import(`./openers.${subject}.js`)).default;
