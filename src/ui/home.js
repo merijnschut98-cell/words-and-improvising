@@ -161,8 +161,8 @@ function situationFinder(app) {
       }, ico(DRILL_ICON[d]), ' ', t(`drill_${d}`)))))));
 }
 
-// The optional 4-week programme, an action card: a line and one button. The week's drills are the
-// next-round card's business (it picks from them), so they are not listed again here.
+// The optional 4-week programme, an action card: a line and one button. While it runs, the week's
+// drills sit on the card as quiet buttons, so the learner can pick one (Merijn, 12 Dec).
 function programmeCard(app) {
   const t = app.t;
   const s = app.state;
@@ -192,6 +192,8 @@ function programmeCard(app) {
     h('h3', { class: 'action-title' }, t('progTitle')),
     h('p', { class: 'action-line muted' }, t('progWeek', week, t(`progTheme_${theme.id}`))),
     baselineDue(s, today) && s.programme.baseline.lang !== app.lang ? h('p', { class: 'note' }, t('progOtherLang')) : null,
+    h('div', { class: 'finder-drills prog-drills' }, theme.drills.map((d) => h('button', { class: 'btn btn-quiet small', onclick: () => app.startDrill(d) },
+      ico(DRILL_ICON[d]), ' ', t(`drill_${d}`)))),
     h('button', { class: 'btn btn-ghost prog-stop', onclick: () => { app.setState(stopProgramme(app.state)); app.go('home'); } }, t('progStop')));
 }
 

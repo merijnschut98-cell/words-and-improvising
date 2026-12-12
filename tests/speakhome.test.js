@@ -117,3 +117,13 @@ test('styles: both card types are defined, the old quick button treatment is gon
   assert.match(css, /\.action-card/);
   assert.doesNotMatch(css, /\.quick-btn \{ width: 100%; \}/);
 });
+
+test('a running programme lists the week\'s drills as buttons on its card (Merijn, 12 Dec)', () => {
+  const started = []; const app = mkApp({ ...returning(), programme: { start: TODAY, baseline: { drill: 'minute', promptId: 'x', lang: 'nl' } } });
+  app.startDrill = (d) => started.push(d);
+  const card = render(app).querySelector('.programme-card');
+  const btns = card.querySelectorAll('.prog-drills .btn');
+  assert.equal(btns.length, 3);
+  btns[0].click();
+  assert.deepEqual(started, ['frame']);
+});
