@@ -990,7 +990,7 @@ export default {
             'Die transformator zet 150 kV om naar bijvoorbeeld 20 kV. Zit hij vol, dan kan er aan de MS-kant niets meer bij, hoe dik de kabels ook zijn.\n\nLoopt een project vast, dan is de nuttige vraag: zit de grens aan de HS-kant van TenneT of aan onze MS-kant, en wie moet er in actie komen?',
           ],
           why: [
-            'De grens tussen de beheerders ligt waar de spanning verandert, want daar eindigt het ene niveau en begint het andere. In het onderstation hangt de hoogspanning van TenneT aan de ene kant, de middenspanning van de regio aan de andere.',
+            'Elke beheerder beheert zijn eigen spanningsniveau, en de transformator is waar het ene niveau in het andere overgaat. Daarom loopt de grens door het onderstation: TenneT’s hoogspanning aan de ene kant, de middenspanning van de regio aan de andere.',
             'Een transformator kan maar een maximaal vermogen doorgeven, anders wordt hij te warm. Alle kabels erachter delen dat ene plafond, dus dikkere kabels maken geen ruimte als de transformator vol zit.',
           ],
           simpler: [
@@ -1122,7 +1122,7 @@ export default {
             'De stroom komt van TenneT binnen in een onderstation: een omheind terrein waar grote transformatoren de spanning van 150 of 110 kV omlaag zetten naar 10 of 20 kV. Vanaf de MS-rail (busbar), een dikke koperen staaf waar alle kabels op aansluiten, vertrekken MS-kabels alle kanten op.\n\nIn het onderstation komen het landelijke en het regionale net samen, en daar ligt vaak de capaciteit voor een hele stad of regio vast.',
           ],
           why: [
-            'Het net vertakt van weinig grote verbindingen naar veel kleine. Eén transformator voedt via de MS-rail veel kabels tegelijk, dus zijn capaciteit begrenst alles wat erachter hangt.',
+            'Het net vertakt van weinig grote verbindingen naar veel kleine. Eén transformator voedt via de MS-rail (de dikke koperen rail waar alle MS-kabels aan hangen) veel kabels tegelijk, dus zijn capaciteit begrenst alles wat erachter hangt.',
           ],
           simpler: [
             'Zie het als een groot verdeelcentrum voor pakketten: de vrachtwagens van de snelweg (hoogspanning) komen binnen en de pakketten gaan op kleinere bestelwagens naar alle wijken. In het onderstation zetten grote transformatoren de spanning omlaag. De MS-rail is de dikke staaf waar alle uitgaande kabels aan hangen. Hier ligt vaak de capaciteit van een hele stad vast.',
@@ -1343,7 +1343,7 @@ export default {
             'Ook inertie (inertia) helpt. Generatoren zijn zware draaiende massa’s, zoals een zwaar vliegwiel dat niet meteen stilstaat. Valt er productie weg, dan remt die massa de daling van de frequentie af. Zo winnen de reserves een paar seconden.\n\nZon en wind hangen via omvormers aan het net en draaien niet mee. Hoe meer zon en wind, hoe minder inertie, en hoe sneller de frequentie na een klap verandert. Netbeheerders zoeken daar nog oplossingen voor, zoals batterijen die razendsnel bijspringen.',
           ],
           why: [
-            'Reserves zijn berekend op het grootste verlies dat je redelijkerwijs verwacht. Gaat het toch verder mis, dan schakel je liever een stuk verbruik af dan dat centrales zichzelf uitschakelen en het verlies zich opstapelt.',
+            'Reserves zijn berekend op het grootste verlies dat je redelijkerwijs verwacht. Gaat het toch verder mis, dan schakel je liever een stuk verbruik af dan dat de frequentie zo ver zakt dat centrales zichzelf loskoppelen en het tekort groter wordt.',
             'Een draaiende massa wil blijven draaien, zoals een vliegwiel. Valt er productie weg, dan levert die massa tijdelijk energie en daalt het toerental langzaam. Een omvormer is elektronica zonder draaiende massa, dus hij remt niets af.',
           ],
           simpler: [
@@ -1521,7 +1521,7 @@ export default {
             'Laadstroom neemt ruimte in de kabel in zonder iets nuttigs te vervoeren, en groeit met de lengte. Boven ruwweg 80 tot 100 km zeekabel blijft er te weinig ruimte over voor het eigenlijke transport.\n\nGelijkstroom staat constant onder druk en heeft dit probleem niet, maar vraagt dure converterstations aan beide kanten. Vuistregel: wisselstroom dichtbij, gelijkstroom ver weg. Dat geldt ook voor lange verbindingen met het buitenland.',
           ],
           why: [
-            'Een zeekabel heeft een geleider met isolatie, omringd door zeewater, net als twee platen van een condensator. Bij wisselspanning wordt die condensator steeds opgeladen en ontladen, en die lading is stroom die door de kabel pendelt.',
+            'Een zeekabel is een geleider in isolatie binnen een geaarde metalen mantel, als twee platen van een condensator. Bij wisselspanning wordt die condensator steeds opgeladen en ontladen, en die lading is stroom die door de kabel pendelt.',
             'Bij gelijkspanning wordt de kabel één keer opgeladen en loopt er daarna alleen nuttige stroom. Bij wisselspanning blijft de laadstroom pendelen, en een langere kabel bevat meer lading, dus hij groeit met de lengte.',
           ],
           whyMore: [
@@ -1698,8 +1698,8 @@ export default {
             text: 'Een klantminuut is één klant die één minuut zonder stroom zit; zo tel je storingen bij elkaar op. Deel je het totaal van een jaar door het aantal klanten, dan krijg je de uitvalminuten per klant.\n\nEén grote MS-storing waarbij 3.000 klanten 90 minuten zonder stroom zitten, is al 270.000 klantminuten. Daarom telt het zo om de meeste klanten snel terug te schakelen via een andere route, nog voordat de kabel gerepareerd is.',
           },
           why: [
-            'In de straten ligt het meeste kabel, vlak onder de grond waar graafwerk zit. Het hoogspanningsnet is gebouwd met N-1, dus een storing daar zet niet zomaar een straat uit.',
-            'Een gemiddelde per klant telt de uitvalminuten van alle storingen bij elkaar en deelt ze door het aantal klanten. Zo zie je met één getal hoe lang het net uitvalt, en kun je jaren en netbeheerders vergelijken.',
+            'In de straten ligt het meeste kabel, vlak onder de grond waar graafwerk zit. Het hoogspanningsnet is zo gebouwd dat één uitval niemand van stroom afsnijdt, dus een storing daar zet zelden een straat uit.',
+            'Een gemiddelde per klant telt de minuten dat elke klant zonder stroom zat bij elkaar en deelt ze door het aantal klanten. Zo zie je met één getal hoe lang het net uitvalt, en kun je jaren en netbeheerders vergelijken.',
           ],
           simpler: [
             'Storingen komen meestal uit de wijk, niet uit het landelijke net: een graafmachine die een kabel raakt, een oude verbinding tussen twee kabelstukken die begeeft, een zekering die doorslaat. Dat is een lek in de straatleiding, niet in de hoofdleiding. MS-kabels lopen tussen de netstations, LS-kabels naar de huizen.',
@@ -1732,7 +1732,7 @@ export default {
             'TenneT, het bedrijf dat het landelijke hoogspanningsnet beheert, is helemaal van de Staat.\n\nReken op politieke aandacht: tarieven, wachtrijen en investeringstempo zijn landelijk nieuws.',
           ],
           why: [
-            'Een net is een monopolie dat iedereen nodig heeft, dus houd je de eigenaar in publieke handen. Investeren in de transitie kost miljarden en een provincie of gemeente heeft zo’n bedrag niet zomaar, daarom brengt de Staat kapitaal in.',
+            'Een net is een monopolie dat iedereen nodig heeft, dus houdt de wet de eigenaar publiek, zodat niemand het uitknijpt voor winst. De transitie-miljarden kunnen provincies en gemeenten niet alleen ophoesten, daarom brengt de Staat kapitaal in.',
             'Het net is een voorziening waar iedereen op rekent. Tarieven, wachtrijen en tempo raken zo veel mensen tegelijk dat ze meteen politiek worden, ook omdat de eigenaar de overheid zelf is.',
           ],
           simpler: [
@@ -1910,7 +1910,7 @@ export default {
           ],
           why: [
             'Een aansluiting is een fysieke verbinding die je één keer maakt. Transport is een doorlopende dienst die capaciteit van het net vraagt, en dat heeft een grens. Het eerste kun je vrij toezeggen, het tweede alleen zolang er ruimte is.',
-            'Wordt een kabel te vol, dan raakt hij te warm of valt de spanning buiten de band. Daarom mag de netbeheerder transport beperken als er geen ruimte is, ook al moet hij de aansluiting leveren.',
+            'Wordt een kabel te vol, dan raakt hij te warm of valt de spanning bij de klant te laag. Daarom mag de netbeheerder transport beperken als er geen ruimte is, ook al moet hij de aansluiting leveren.',
           ],
           simpler: [
             'Denk aan een parkeergarage met een toegangspas. De pas laat je de poort door: dat is de aansluiting. Of er ook een plek vrij is, hangt af van hoe vol de garage zit: dat is het transport. Twee plichten, twee vragen: kom je binnen, en kun je ook echt parkeren?',
@@ -2105,7 +2105,7 @@ export default {
           ],
           why: [
             'Een recht op transport kan de netbeheerder alleen waarmaken als de ruimte in de piek echt vrij is. Wie ruimte vastlegt maar niet gebruikt, houdt hem bezet, en voor een ander is die ruimte dan dicht.',
-            'Is ruimte schaars, dan is vastgelegd maar ongebruikt vermogen verspild. Door het terug te kunnen nemen komt het vrij voor wie wacht. Vitale functies zoals ziekenhuizen zijn uitgezonderd, omdat een tekort daar ernstig is.',
+            'Is ruimte schaars, dan is vastgelegd maar ongebruikt vermogen verspild. Door het terug te kunnen nemen komt het vrij voor wie wacht. Vitale functies zoals ziekenhuizen kunnen worden uitgezonderd: inkrimpen kan essentiële diensten direct in gevaar brengen.',
           ],
           simpler: [
             'Een gereserveerd tafeltje dat nooit gebruikt wordt, blijft bezet terwijl anderen buiten wachten. In een vol gebied komt een verzoek om meer GTV op de wachtrij, ook als de kabel het fysiek aankan, want de netbeheerder moet het recht in de piek kunnen waarmaken. Wie zijn GTV niet gebruikt, houdt dus ruimte bezet.',
@@ -2561,7 +2561,7 @@ export default {
             'Waar experts over discussiëren: wie de schaarse capaciteit het eerst krijgt. Sinds 2024 mogen netbeheerders van de ACM maatschappelijke projecten voorrang geven, in plaats van wie het eerst komt: eerst projecten die congestie verlichten, dan veiligheid (zoals ziekenhuizen), dan basisbehoeften (zoals wonen en onderwijs). De rechter vernietigde dat eerste kader in maart 2025; het nieuwe houdt dezelfde volgorde en geldt sinds juli 2026 ook voor kleine aansluitingen. Wie verderop staat, wacht langer.',
           ],
           why: [
-            'Is ruimte schaars, dan moet je kiezen wie hem krijgt, en wie het eerst komt is willekeurig. Voorrang voor projecten die congestie verlichten maakt direct meer ruimte vrij, en daarna volgt wat de maatschappij het hardst nodig heeft.',
+            'Is ruimte schaars, dan moet je kiezen wie hem krijgt, en wie het eerst komt negeert waarvoor de ruimte dient. Voorrang voor projecten die congestie verlichten maakt ruimte vrij, daarna volgt wat de maatschappij het hardst nodig heeft.',
           ],
           simpler: [
             'Bij een drukke afrit gaat de ambulance voor. Zo mogen netbeheerders van de ACM sinds 2024 maatschappelijke projecten voorrang geven: eerst projecten die congestie verlichten, dan veiligheid, dan wonen en onderwijs. De rechter vernietigde het eerste kader in maart 2025; het nieuwe houdt die volgorde en geldt ook voor kleine aansluitingen. Wie verderop staat, wacht langer.',
@@ -2964,7 +2964,7 @@ export default {
             'Twee zonneparken delen is minder slim, want die leveren op hetzelfde moment en vullen de kabel samen om twaalf uur ’s middags. Een centrale die dag en nacht draait is ook een slechte partner: die gebruikt de kabel altijd.\n\nVoor flexibele contracten met de netbeheerder zelf, zoals een contract met tijden waarop de capaciteit beperkt is, is er een andere les: Netplanning en de energietransitie.',
           ],
           why: [
-            'Een kabel kan maar een maximum dragen, en een opwekker gebruikt hem alleen als hij produceert. Zon en wind produceren op andere tijdstippen, dus de kabel is leeg als de ander hem nodig heeft. Samen gebruik je hem vaker.',
+            'Een kabel draagt maar een maximum, en een opwekker vult hem alleen als hij produceert. Zon en wind produceren op andere tijdstippen, dus als de een stilvalt, is de kabel vrij voor de ander. Samen gebruiken ze hem meer.',
             'Twee opwekkers met dezelfde piek vullen de kabel tegelijk en moeten dus afremmen. Een opwekker die altijd draait laat geen ruimte over. Alleen als de pieken verschillen, past de ene in de dalen van de ander.',
           ],
           simpler: [

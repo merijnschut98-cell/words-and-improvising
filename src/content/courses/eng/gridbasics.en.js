@@ -973,8 +973,8 @@ export default {
             'Enexis runs large parts of the north, east and south. Liander mainly Gelderland, North Holland, Flevoland and Friesland. Stedin mainly South Holland, Utrecht and Zeeland.\n\nThe energy supplier, which you pay your bill to, does not run the grid. It only sells the electricity.',
           ],
           why: [
-            'Only one set of cables fits in a street. Competition would mean double cables, so each area has one operator, and that operator ends up with a monopoly.',
-            'The supplier and the grid operator do different things: one sells electricity, the other carries it. All suppliers use the same cables, so those cables belong to a party that does not sell electricity itself.',
+            'Only one set of cables fits in a street. Competition would mean double cables, so each area has one operator, and that operator ends up as a monopoly.',
+            'The supplier and the grid operator do different things: one sells electricity, the other carries it. All suppliers use the same cables, so those cables belong to a party that does not sell electricity itself, so no supplier is favoured.',
           ],
           simpler: [
             'It is like road management: each region has one road manager and you cannot pick another, because there is only one road. In the same way Enexis, Liander and Stedin each run their own area without a competitor. That is why it is called a monopoly.',
@@ -990,7 +990,7 @@ export default {
             'That transformer steps 150 kV down to, say, 20 kV. When it is full, nothing more fits on the MV side, however thick the cables are.\n\nWhen a project stalls, the useful question is: is the limit on TenneT’s HV side or on our MV side, and who has to act?',
           ],
           why: [
-            'The border between the operators lies where the voltage changes, because one level ends and the next begins there. In the substation, TenneT’s high voltage sits on one side and the region’s medium voltage on the other.',
+            'Each operator runs its own voltage level, and the transformer is where one level turns into the other. So the border runs through the substation: TenneT’s high voltage on one side, the region’s medium voltage on the other.',
             'A transformer can only pass a maximum amount of power, or it gets too hot. All the cables behind it share that one ceiling, so thicker cables make no room when the transformer is full.',
           ],
           simpler: [
@@ -1122,7 +1122,7 @@ export default {
             'Power arrives from TenneT at a substation: a fenced site where large transformers step the voltage down from 150 or 110 kV to 10 or 20 kV. From its MV busbar, a thick copper bar that all cables connect to, MV cables leave in many directions.\n\nThe substation is where the national and regional grids meet, and where the capacity for a whole town or region is often decided.',
           ],
           why: [
-            'The grid branches from a few large connections into many small ones. One transformer feeds many cables at once through the MS busbar, so its capacity limits everything behind it.',
+            'The grid branches from a few large connections into many small ones. One transformer feeds many cables at once through the MV busbar, so its capacity limits everything behind it.',
           ],
           simpler: [
             'See it as a large parcel distribution centre: the lorries from the motorway (high voltage) arrive and the parcels leave on smaller vans to all neighbourhoods. In the substation large transformers bring the voltage down. The MV busbar is the thick bar that all outgoing cables hang on. The capacity of a whole city is often fixed here.',
@@ -1285,7 +1285,7 @@ export default {
           ],
           why: [
             'A cable is not a tank. Electricity that is generated has to be used somewhere at the same moment, because nothing in the grid can hold it. So production and use must match every second.',
-            'Generators turn in step with the grid. If use takes more energy out than the plants supply, the shortfall comes out of the generators’ spinning motion. They slow down and the frequency drops.',
+            'Generators turn in step with the grid. If users draw more energy than the plants supply, the shortfall comes out of the generators’ spinning motion. They slow down and the frequency drops.',
           ],
           whyMore: [
             null,
@@ -1343,7 +1343,7 @@ export default {
             'Inertia helps too. Generators are heavy spinning masses, like a heavy flywheel that does not stop at once. When production drops out, that mass slows the fall of the frequency. That buys the reserves a few seconds.\n\nSolar and wind connect through inverters and do not spin along. The more solar and wind, the less inertia, and the faster the frequency changes after a hit. Grid operators are still looking for answers, such as batteries that step in extremely fast.',
           ],
           why: [
-            'Reserves are sized for the largest loss you can reasonably expect. If things still go further wrong, you would rather switch off some use than have power plants trip themselves and the loss pile up.',
+            'Reserves are sized for the largest loss you can reasonably expect. If things still go further wrong, you would rather switch off some use than let the frequency fall so far that power plants disconnect themselves and the shortage grows.',
             'A spinning mass wants to keep spinning, like a flywheel. If production drops out, that mass briefly supplies energy and its speed falls slowly. An inverter is electronics with no spinning mass, so it brakes nothing.',
           ],
           simpler: [
@@ -1521,7 +1521,7 @@ export default {
             'Charging current takes up room in the cable without carrying anything useful, and grows with length. Beyond roughly 80 to 100 km of sea cable, too little room is left for the actual transport.\n\nDirect current stays under steady pressure and does not have this problem, but it needs expensive converter stations at both ends. Rule of thumb: AC nearby, direct current far away. That also goes for long connections abroad.',
           ],
           why: [
-            'A sea cable has a conductor with insulation, surrounded by seawater, like the two plates of a capacitor. With alternating voltage that capacitor is charged and discharged again and again, and that charge is current shuttling through the cable.',
+            'A sea cable is a conductor in insulation inside an earthed metal sheath, like a capacitor’s two plates. With alternating voltage that capacitor is charged and discharged again and again, and that charge is current shuttling through the cable.',
             'With direct voltage the cable is charged once and after that only useful current flows. With alternating voltage the charging current keeps shuttling, and a longer cable holds more charge, so it grows with length.',
           ],
           whyMore: [
@@ -1677,7 +1677,7 @@ export default {
             'Every two years it publishes an investment plan: what it will build in the coming years and why.\n\nIt does not sell energy: energy suppliers such as Eneco or Vattenfall do that, and you choose your own. You do not choose your grid operator.',
           ],
           why: [
-            'Connecting, transport, maintenance and repairs all hang on the same cables, so one party that knows the whole grid keeps it safe. And because he only manages cables and sells no electricity, he treats every supplier the same.',
+            'Connecting, transport, maintenance and repairs all hang on the same cables, so one party that knows the whole grid keeps it safe. And because it only manages cables and sells no electricity, it treats every supplier the same.',
             'You plan a cable years ahead, because building takes long. The investment plan shows what the operator expects and why it needs money. You choose a supplier because they compete, not the grid operator: there is one grid.',
           ],
           simpler: [
@@ -1698,8 +1698,8 @@ export default {
             text: 'A customer minute is one customer without power for one minute; that is how outages are added up. Divide the year’s total by the number of customers and you get the outage minutes per customer.\n\nOne big MV fault that cuts 3,000 customers for 90 minutes adds 270,000 customer minutes on its own. That is why restoring most customers quickly, by switching them to another route, matters even before the cable is repaired.',
           },
           why: [
-            'Most of the cable lies in the streets, just under the ground where digging happens. The high-voltage grid is built with N-1, so a fault there does not simply switch off a street.',
-            'An average per customer adds up the outage minutes of all faults and divides them by the number of customers. That gives one number for how long the grid is down, so you can compare years and grid operators.',
+            'Most of the cable lies in the streets, just under the ground where digging happens. The high-voltage grid is built so that one failure does not cut anyone off, so a fault there seldom switches off a street.',
+            'An average per customer adds up the minutes each customer was without power and divides by the number of customers. That gives one number for how long the grid is down, so you can compare years and grid operators.',
           ],
           simpler: [
             'Outages mostly come from the neighbourhood, not the national grid: an excavator hits a cable, an old joint between two cable pieces gives way, a fuse blows. It is a leak in the street pipe, not the main pipe. MV cables run between the substations, LV cables to the homes.',
@@ -1715,7 +1715,7 @@ export default {
             'The regulator is the ACM (Authority for Consumers and Markets), a government body. It does three things: it sets how much money an operator may collect through tariffs, it fixes the rules for connection and transport in codes, and it checks quality.\n\nThe law underneath is, since 1 January 2026, the Energy Act, which replaced the Electricity Act of 1998.',
           ],
           why: [
-            'A monopolist has no competitor forcing him to keep prices low. The regulator takes over that role: it decides how much the grid operator may collect, so a customer with no choice still pays a fair tariff.',
+            'A monopoly has no competitor forcing it to keep prices low. The regulator takes over that role: it decides how much the grid operator may collect, so a customer with no choice still pays a fair tariff.',
             'The ACM has three tools and each closes a different gap. The money sets what it may cost, the codes fix what customers can expect, and the checks show whether it really happens that way.',
           ],
           simpler: [
@@ -1732,7 +1732,7 @@ export default {
             'TenneT, the company that runs the national high-voltage grid, is fully owned by the Dutch state.\n\nExpect political attention: tariffs, waiting lists and investment speed are national news.',
           ],
           why: [
-            'A grid is a monopoly everyone needs, so you keep its owner in public hands. Investing in the transition costs billions that a province or municipality does not simply have, which is why the State adds capital.',
+            'The law keeps a monopoly everyone needs in public hands, so no private owner can squeeze it for profit. But the billions the transition costs are more than provinces and municipalities can raise alone, so the State adds capital.',
             'The grid is a service everyone relies on. Tariffs, queues and pace affect so many people at once that they become political straight away, also because the owner is the government itself.',
           ],
           simpler: [
@@ -1910,7 +1910,7 @@ export default {
           ],
           why: [
             'A connection is a physical link you make once. Transport is an ongoing service that draws on the grid’s capacity, and that grid has a limit. So you can promise the first freely, the second only while there is room.',
-            'If a cable gets too full, it overheats or the voltage leaves the band. That is why the grid operator may limit transport when there is no room, even though he must provide the connection.',
+            'If a cable gets too full, it overheats or the voltage at the customer drops too low. That is why the grid operator may limit transport when there is no room, even though he must provide the connection.',
           ],
           simpler: [
             'Think of a car park with an access pass. The pass lets you through the gate: that is the connection. Whether a space is free depends on how full the car park is: that is the transport. Two duties, two questions: do you get in, and can you actually park?',
@@ -1926,8 +1926,8 @@ export default {
             'That is why grid operators and energy companies that once belonged together split up, such as Stedin and Eneco, and Liander and Nuon.\n\nThe ACM supervises and can impose fines. A customer with a dispute can turn to the ACM.',
           ],
           why: [
-            'Whoever runs the grid is the only one who sees who uses what and who wants to connect where. If he is also a supplier, he could use that advantage. Splitting the roles removes the temptation to favour anyone.',
-            'A split on paper only works if breaking it costs something. That is why the ACM checks and can impose fines, and why a customer can turn to it if he thinks he was treated unfairly.',
+            'Whoever runs the grid is the only one who sees who uses what and who wants to connect where. If it is also a supplier, it could use that advantage. Splitting the roles removes the temptation to favour anyone.',
+            'A split on paper only works if breaking it costs something. That is why the ACM checks and can impose fines, and why a customer can turn to it if it thinks it was treated unfairly.',
           ],
           simpler: [
             'A referee cannot belong to one of the teams. In the same way a grid operator may not be in the same group as a supplier or producer: he runs the grid for all suppliers and could otherwise favour his own side. This is called unbundling.',
@@ -2083,7 +2083,7 @@ export default {
           ],
           why: [
             'The cost of the grid lies in the capacity it keeps available, not in how much passes through. The connection size sets that capacity, so you pay a fixed amount by size, regardless of the kWh.',
-            'A large customer can take up a lot of capacity with one peak, and the grid has to carry it. So he pays for his highest quarter-hour, not the average, which hides the room he needs at the worst moment.',
+            'A large customer can take up a lot of capacity with one peak, and the grid has to carry it. So it pays for its highest quarter-hour, not the average, which hides the room it needs at the worst moment.',
           ],
           simpler: [
             'A gym subscription: you pay a fixed amount a year for the size of your membership, not per visit. Small users, up to 3 × 80 A, pay a fixed capacity tariff that depends only on the size of the connection. An ordinary home connection of 3 × 25 A pays the same, however many kWh pass through it.',
@@ -2099,8 +2099,8 @@ export default {
             'That is why operators in congested areas may take back unused capacity: use it or lose it (UIOLI).\n\nA customer who used at most half its CTC over twelve months, or left 1 MW or more unused, can get a lower CTC after a conversation (1 MW is 1,000 kW). Hospitals and other vital functions are exempt. The rule also covers customers connected for years, not only new ones.',
           ],
           why: [
-            'The grid operator can only honour a right to transport if the room is really free at the peak. Whoever reserves room but does not use it keeps it occupied, and for someone else that room is closed.',
-            'When room is scarce, reserved but unused power is wasted. Being able to take it back frees it for those waiting. Vital functions such as hospitals are exempt, because a shortfall there is serious.',
+            'The grid operator can only honour a right to transport if the room is really free at the peak. Whoever reserves room but does not use it keeps it occupied, and that room is closed to others.',
+            'When room is scarce, reserved but unused power is wasted. Being able to take it back frees it for those waiting. Vital functions such as hospitals can be exempt, because cutting their capacity could directly endanger essential services.',
           ],
           simpler: [
             'A reserved table that is never used stays occupied while others wait outside. In a full area a request for more CTC goes on the waiting list, even if the cable can physically handle it, because the grid operator must be able to honour the right at the peak. Whoever does not use his CTC therefore keeps room occupied.',
@@ -2139,8 +2139,8 @@ export default {
             'Two typical mistakes cost money. A CTC that has been too high for years costs money every year and lengthens the waiting list. A high kWmax from one morning when everything switched on at once you fix for free, by staggering the start-up.\n\nA sharp question: “What is our CTC, what was our highest quarter-hour value, and why do they differ?”',
           ],
           why: [
-            'You pay a fixed GTV for the room you hold, not for the moment you use it. The scarcity only sits in the busy hours, so a discount for use outside those hours has a reason.',
-            'A GTV that is too high costs money every year because you pay for reserved room, even when it is empty. A high kWmax comes from one quarter-hour. Spread out the start-up and it disappears.',
+            'You pay a fixed CTC for the room you hold, not for the moment you use it. The scarcity only sits in the busy hours, so a discount for use outside those hours has a reason.',
+            'A CTC that is too high costs money every year because you pay for reserved room, even when it is empty. A high kWmax comes from one quarter-hour. Spread out the start-up and it disappears.',
           ],
           simpler: [
             'A parking pass costs the same whether you park at rush hour or at night. A fixed CTC costs the same whether you use it at the peak or at night. There are now contracts with a discount for use outside busy hours, but the tariff structure is still moving.',
@@ -2556,7 +2556,7 @@ export default {
             'What experts argue about: who gets scarce capacity first. Since 2024 the ACM has let grid operators put social projects ahead of first come, first served: first projects that relieve congestion, then safety (such as hospitals), then basic needs (such as housing and education). A court annulled that first framework in March 2025; the new one keeps the same order and, since July 2026, also covers small connections. Others wait longer.',
           ],
           why: [
-            'When room is scarce, you have to choose who gets it, and first come first served is arbitrary. Priority for projects that relieve congestion frees up more room at once, and after that comes what society needs most.',
+            'When room is scarce, someone has to choose, and first come, first served ignores what the room is for. Priority for projects that relieve congestion frees up more room at once, and after that comes what society needs most.',
           ],
           simpler: [
             'At a busy exit the ambulance goes first. Since 2024 grid operators may, with the ACM’s approval, give priority to social projects: first those that relieve congestion, then safety, then housing and education. A court annulled the first framework in March 2025; the new one keeps that order and also covers small connections. Whoever is further down waits longer.',
@@ -2766,7 +2766,7 @@ export default {
           },
           why: [
             'The limit can lie with the regional grid operator or with TenneT, and what you do differs by side. A request that is too big “to be safe” holds unused room and makes the queue longer than needed.',
-            'Promised capacity counts towards the expected peak, even if nobody uses it. So an area can be red while the grid is only half full. GOTORK removes that unused promise, so the sum gets smaller.',
+            'Promised capacity counts towards the expected peak, even if nobody uses it. So an area can be red while the grid is only half full. Use it or lose it takes back that unused promise, so the sum gets smaller.',
           ],
           simpler: [
             'You see the same three things again and again: customers who do not know whether the problem is with the regional grid operator or with TenneT, requests that are too large to be safe, and queues nobody explains well. Like a route app saying it is busy without saying where. TenneT runs the national high-voltage grid.',
@@ -2905,7 +2905,7 @@ export default {
           ],
           why: [
             'Quarter-hour values show when demand sticks out above the rest. A peak often arises because everything starts up at once, not because of the total, and you can change that without touching the grid.',
-            'A lower peak means asking the grid for less power. The bill follows the highest quarter-hour and the GTV is the room you have to be able to use, so one lower peak helps with both.',
+            'A lower peak means asking the grid for less power. The bill follows the highest quarter-hour and the CTC is the room you have to be able to use, so one lower peak helps with both.',
           ],
           simpler: [
             'A waiting customer starts with his own profile, like checking your bank account before you start to economise. The meter records every quarter of an hour how much power you ask for. Put that in a chart and you often see the peak comes on a few mornings, because all machines start at once.',
@@ -2943,7 +2943,7 @@ export default {
           ],
           why: [
             'Peaks do not coincide if companies work at different times. A cable must carry the sum of the simultaneous demand, not the sum of all maxima. Pooling makes that sum lower than adding up separate requests.',
-            'A shared contract lets companies divide room among themselves and shift in time, because they share one ceiling. Since their peaks do not coincide, that ceiling is lower than the sum of separate GTVs.',
+            'A shared contract lets companies divide room among themselves and shift in time, because they share one ceiling. Since their peaks do not coincide, that ceiling is lower than the sum of separate CTCs.',
           ],
           simpler: [
             'An energy hub is like a car-sharing car: companies share one vehicle because they need it at different times. A bakery runs at night, a cold store by day, a charging hub in the evening. One’s peak falls in another’s trough, so together they never ask for everything at once.',
@@ -2959,7 +2959,7 @@ export default {
             'Two solar parks sharing is less clever, because they deliver at the same moment and fill the cable together at noon. A plant that runs day and night is a poor partner too: it uses the cable all the time.\n\nFlexible contracts with the operator itself, such as a contract with times when capacity is limited, are covered in another lesson: Grid planning and the transition.',
           ],
           why: [
-            'A cable can only carry a maximum, and a generator only uses it when it produces. Sun and wind produce at different times, so the cable is empty when the other needs it. Together you use it more often.',
+            'A cable carries a maximum, and a generator only fills it when it produces. Sun and wind produce at different times, so when one is quiet the cable is free for the other. Together they use it more.',
             'Two generators with the same peak fill the cable at once and so have to hold back. A generator that always runs leaves no room. Only if the peaks differ does one fit into the other’s valleys.',
           ],
           simpler: [
@@ -2983,7 +2983,7 @@ export default {
           },
           why: [
             'An option is only worth something if it works in the cold week when the grid is busiest. With shared agreements the result depends on several parties: who measures, who controls and who is liable decides whether it holds.',
-            'Any power a customer shifts away himself, the grid operator does not have to build. So the benefit is mutual, and who gains most differs from case to case.',
+            'Any power a customer shifts away itself is power the grid operator does not have to build for. So the benefit is mutual, and who gains most differs from case to case.',
           ],
           simpler: [
             'An agreement only works if everyone keeps to it, even in a cold week. In practice these options get stuck on organisation more often than on technology, like a carpool that falls apart over who drives: who is liable if one company leaves the hub, who measures, who controls?',
