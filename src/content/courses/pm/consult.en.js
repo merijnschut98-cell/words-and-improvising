@@ -617,7 +617,7 @@ export default {
           id: 'terms',
           title: 'Terms that protect you',
           teach: [
-            'Then the terms. A payment schedule, partly up front and partly per milestone (an agreed stage of the work), protects a one-person firm from months of unpaid work. Without agreement the statutory payment term between businesses is 30 days (article 6:119a of the Dutch Civil Code). Since 1 July 2023 a large company must pay a small supplier, such as a freelancer, within 30 days; a longer agreed term is void.\n\nAlso add a cancellation clause and a cap on what the client can claim from you after a mistake.',
+            'Then the terms. A payment schedule, partly up front and partly per milestone (an agreed stage of the work), protects a one-person firm from months of unpaid work. Without agreement the statutory payment term between businesses is 30 days (article 6:119a of the Dutch Civil Code). Since 1 July 2022 (for contracts made before that, since 1 July 2023) a large company must pay a small supplier, such as a freelancer, within 30 days; a longer agreed term is void.\n\nAlso add a cancellation clause and a cap on what the client can claim from you after a mistake.',
           ],
           why: [
             'A one-person firm has little buffer, so every month of unpaid work squeezes the cash. Paying per milestone keeps the risk small for both sides.',
