@@ -1282,6 +1282,28 @@
       "eac",
       "assumption",
       "report"
+    ],
+    "pm.run.scope": [
+      "creep",
+      "goal",
+      "price",
+      "plating"
+    ],
+    "pm.run.change": [
+      "process",
+      "mandate",
+      "triage"
+    ],
+    "pm.run.replan": [
+      "baseline",
+      "reserves",
+      "levers"
+    ],
+    "pm.run.rescope": [
+      "case",
+      "sunk",
+      "kill",
+      "ask"
     ]
   }
 }

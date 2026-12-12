@@ -837,17 +837,80 @@ export default {
           why: 'Een klein verzoek dat niemand formeel afspreekt is scope creep. Een wijzigingsverzoek is schriftelijk met impact en de sponsor beslist; gold plating is wat het team zelf toevoegt.',
         },
       ],
-      teach: [
-        'Scope is wat het project wel en niet oplevert. Scope creep is die scope die ongemerkt groeit zonder dat iemand het formeel afspreekt. Het komt als “als je toch bezig bent, kun je ook even naar lijn 4 kijken?” of “kun je aanschuiven bij het overleg over het nieuwe ERP?”, het bedrijfsbrede systeem voor orders, voorraad en planning. Elk verzoek is klein en redelijk.\n\nSignalen: nieuwe mensen bij je overleggen, een doelzin die verschuift, en jij die ’s avonds doorwerkt terwijl de planning zegt dat je op koers ligt.',
-        'De doelzin is één regel die zegt wat het project moet bereiken, bijvoorbeeld “afgezegde klussen in de week voor uitvoering van 18% naar onder de 8% voor juni”. Toets elk verzoek daaraan.\n\nMaak daarna elk verzoek zichtbaar: wat er gevraagd wordt, door wie, waarom, en wat het doet met tijd, kosten, risico en het doel. Kleine dingen gaan op een lijst die je wekelijks doorloopt. Grotere worden een wijzigingsverzoek: een schriftelijk verzoek met de impact, waar de sponsor over beslist.',
-        'Zeg “ja, en dit kost het”. “We kunnen lijn 4 erbij nemen. Dat is ongeveer drie weken extra, of de ploegoverdracht valt af. Wat heeft je voorkeur?”\n\nJe zegt geen nee; je laat de afweging zien: wat je opgeeft om iets anders te krijgen. De meeste verzoeken krimpen of verdwijnen zodra ze een prijs hebben. Beslis nooit alleen over scope; het is niet jouw project, het is het hunne.',
-        'De mensenkant: als junior voelt het riskant om een senior klant tegen te spreken. Je spreekt hem ook niet tegen; je vraagt de sponsor om te kiezen.\n\nSoms is de wijziging terecht, omdat het oorspronkelijke doel niet klopte. Pas de scope dan officieel aan, met een nieuwe doelzin en planning, in plaats van hem te laten wegdrijven. Formele projecten hebben daarvoor een wijzigingscommissie (change control board); in de meeste verbeterprojecten doet de stuurgroep dat.',
-        'Let ook op je eigen kant. Gold plating is dat het team extra’s toevoegt waar niemand om vroeg: een mooier dashboard, nog één analyse. Het voelt als service, maar het eet dezelfde uren op als scope creep.\n\nExperts verschillen over hoe streng je moet zijn. Sommigen tellen elk uur; anderen houden een kleine reserve voor gunsten die goodwill opleveren, vaak zo’n 10% van het budget: een vuistregel, geen norm. Vraag in elk geval wekelijks: “Dient alles waar we deze week aan werkten de doelzin?”',
+      parts: [
+        {
+          id: 'creep',
+          title: 'Scope die ongemerkt groeit',
+          teach: [
+            'Scope is wat het project wel en niet oplevert. Scope creep is die scope die ongemerkt groeit zonder dat iemand het formeel afspreekt. Het komt als “als je toch bezig bent, kun je ook even naar lijn 4 kijken?” of “kun je aanschuiven bij het overleg over het nieuwe ERP?”, het bedrijfsbrede systeem voor orders, voorraad en planning. Elk verzoek is klein en redelijk.',
+            'Signalen: nieuwe mensen bij je overleggen, een doelzin die verschuift, en jij die ’s avonds doorwerkt terwijl de planning zegt dat je op koers ligt.',
+          ],
+          why: [
+            'Elk verzoek afzonderlijk is klein genoeg om ja op te zeggen, en niemand telt ze bij elkaar op. Zo groeit het werk in kleine stappen die niemand als een besluit voelt.',
+            'Nieuwe mensen brengen nieuwe wensen mee, en een verschuivend doel laat zien dat het project verandert. Dat jij ’s avonds doorwerkt, betekent dat het werk groeit terwijl de planning stilstaat.',
+          ],
+          simpler: [
+            'Denk aan een bord dat steeds een scheppeltje extra krijgt van de gastheer. Geen scheppeltje is een probleem, maar na een paar rondes is het bord vol en past er niets meer bij. Niemand heeft besloten dat het vol zou raken.',
+            'Denk aan een rugzak voor een dagwandeling. Als je halverwege merkt dat hij zwaarder wordt en je heupen pijn doen, terwijl je niets hebt ingepakt dat je kunt aanwijzen, heeft iemand er onderweg steentjes ingestopt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'goal',
+          title: 'De doelzin als toets',
+          teach: [
+            'De doelzin is één regel die zegt wat het project moet bereiken, bijvoorbeeld “afgezegde klussen in de week voor uitvoering van 18% naar onder de 8% voor juni”. Toets elk verzoek daaraan: dient het de doelzin?',
+            'Maak daarna elk verzoek zichtbaar: wat er gevraagd wordt, door wie, waarom, en wat het doet met tijd, kosten, risico en het doel. Kleine dingen gaan op een lijst die je wekelijks doorloopt. Grotere worden een wijzigingsverzoek: een schriftelijk verzoek met de impact, waar de sponsor over beslist. De sponsor is de manager die het project betaalt.',
+          ],
+          why: [
+            'Een project heeft één doel, en werk dat daar niet aan bijdraagt kost uren zonder opbrengst. Een scherpe doelzin geeft je een toets die niet van je gevoel afhangt.',
+            'Een verzoek dat onzichtbaar blijft, wordt nooit afgewogen en groeit stilletjes. Op papier kun je het naast de planning leggen en ziet de sponsor wat het kost.',
+          ],
+          simpler: [
+            'Denk aan een boodschappenbriefje. Staat erop wat je voor het avondeten nodig hebt, dan zie je meteen dat een bak ijs er niet bij hoort. Zonder briefje koop je alles wat je tegenkomt. De doelzin is dat briefje.',
+            'Denk aan een restaurant waar extra wensen op een bonnetje komen. Kleine wensen handelt de ober af, voor een grote wens loopt hij naar de chef. Zo weet de keuken wat het kost en loopt de bestelling niet vast.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'price',
+          title: '“Ja, en dit kost het”',
+          teach: [
+            'Zeg “ja, en dit kost het”. “We kunnen lijn 4 erbij nemen. Dat is ongeveer drie weken extra, of de ploegoverdracht valt af. Wat heeft je voorkeur?”\n\nJe zegt geen nee; je laat de afweging zien: wat je opgeeft om iets anders te krijgen. De meeste verzoeken krimpen of verdwijnen zodra ze een prijs hebben.',
+            'Beslis nooit alleen over scope; het is niet jouw project, het is het hunne. Als junior voelt het riskant om een senior klant tegen te spreken. Je spreekt hem ook niet tegen; je vraagt de sponsor om te kiezen.\n\nSoms is de wijziging terecht, omdat het oorspronkelijke doel niet klopte. Pas de scope dan officieel aan, met een nieuwe doelzin en planning. In de meeste verbeterprojecten doet de stuurgroep dat.',
+          ],
+          why: [
+            'Een prijs dwingt de vrager na te denken of het hem dat waard is. Een nee roept verzet op, en een ja zonder prijs maakt jou verantwoordelijk voor het gat in de planning.',
+            'Scope is een afweging tussen doel, tijd en geld, en alleen de sponsor kan zo’n keuze maken. De consultant ziet het project; de sponsor draagt de gevolgen.',
+          ],
+          simpler: [
+            'Denk aan een aannemer die op een extra raam niet nee zegt, maar de prijs en de extra weken noemt. Veel klanten laten het raam dan zitten. De aannemer heeft niets geweigerd, alleen het verschil zichtbaar gemaakt.',
+            'Denk aan een kok die gevraagd wordt een gerecht toe te voegen aan het menu. Hij beslist dat niet alleen: de eigenaar van het restaurant kiest, want die betaalt en draagt de gevolgen als het misgaat.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je project bij een kabelfabrikant om de weekplanning te verbeteren is begroot op 40 consultantdagen, de tijd van de consultant die de klant betaalt.\n\nIn week 5 heb je ja gezegd tegen vijf kleine verzoeken: een rapportage voor verkoop, een check op voorraadniveaus, een sessie met het nieuwe ERP-team en twee extra analyses. Elk ongeveer 2 dagen. Samen: 10 dagen, 25% extra, en de planning staat nog op groen.\n\nJe zet de lijst met de impact op papier en legt hem bij de sponsor: “Deze vijf kwamen binnen. Samen kosten ze 10 dagen. Optie A: we houden ze en de einddatum schuift twee weken. Optie B: de voorraadcheck en de ERP-sessie vallen af.” Hij kiest B en vertelt het verkoop zelf.',
+          },
+          ask: ['r2', 'r0', 'c1'],
+        },
+        {
+          id: 'plating',
+          title: 'Gold plating en de weekvraag',
+          teach: [
+            'Let ook op je eigen kant. Gold plating is dat het team extra’s toevoegt waar niemand om vroeg: een mooier dashboard, nog één analyse. Het voelt als service, maar het eet dezelfde uren op als scope creep.',
+            'Experts verschillen over hoe streng je moet zijn. Sommigen tellen elk uur; anderen houden een kleine reserve voor gunsten die goodwill opleveren, vaak zo’n 10% van het budget: een vuistregel, geen norm. Vraag in elk geval wekelijks: “Dient alles waar we deze week aan werkten de doelzin?”',
+          ],
+          why: [
+            'Extra werk voelt als service omdat de klant het ziet, maar de uren komen van het werk dat wel gevraagd was. Zo schuift de planning op zonder dat iemand heeft gekozen.',
+            'Een kleine reserve voor gunsten houdt de relatie goed zonder het project uit te hollen. Een vaste weekvraag houdt afwijkingen klein voordat ze zich opstapelen.',
+          ],
+          simpler: [
+            'Denk aan een kapper die er gratis een extra masker bij geeft. De klant is blij, maar die minuten komen van de volgende klant, die nu moet wachten. Niemand heeft dat besloten, het schuift gewoon op.',
+            'Denk aan een gezin dat elke week kijkt of de boodschappen nog bij het weekmenu passen. Eén ijsje extra is geen ramp, maar elke week een extra en het budget is op. De weekvraag houdt dat klein.',
+          ],
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Je project bij een kabelfabrikant om de weekplanning te verbeteren is begroot op 40 consultantdagen, de tijd van de consultant die de klant betaalt.\n\nIn week 5 heb je ja gezegd tegen vijf kleine verzoeken: een rapportage voor verkoop, een check op voorraadniveaus, een sessie met het nieuwe ERP-team en twee extra analyses. Elk ongeveer 2 dagen. Samen: 10 dagen, 25% extra, en de planning staat nog op groen.\n\nJe zet de lijst met de impact op papier en legt hem bij de sponsor: “Deze vijf kwamen binnen. Samen kosten ze 10 dagen. Optie A: we houden ze en de einddatum schuift twee weken. Optie B: de voorraadcheck en de ERP-sessie vallen af.” Hij kiest B en vertelt het verkoop zelf.',
-      },
       said: 'Wat je hoort in projecten: “Het is maar één klein dingetje extra. Je bent hier toch al?”',
       recall: [
         {
@@ -875,6 +938,41 @@ export default {
           options: ['De sponsor stelt in de stuurgroep kritische vragen over de voortgang', 'Het team bespreekt de risico’s wekelijks in het teamoverleg', 'Een leverancier levert een week later dan afgesproken', 'Nieuwe mensen aan tafel en een doelzin die verschuift'],
           answer: 'Nieuwe mensen aan tafel en een doelzin die verschuift',
           why: 'Nieuwe stakeholders brengen nieuwe wensen en een verschuivend doel laat zien dat het project verandert. Kritische vragen of wekelijkse risico’s horen bij een gezond project, en een late levering is een issue, geen groei van de scope.',
+        },
+        {
+          q: 'Je team bouwt een extra rapportage in het dashboard omdat het mooi is. Niemand vroeg erom. Wat is dit?',
+          options: [
+            'Scope creep: de klant voegt ongemerkt werk toe',
+            'Een wijzigingsverzoek dat de sponsor moet goedkeuren',
+            'Een terechte verbetering: extra service verhoogt de tevredenheid',
+            'Gold plating: het team voegt zelf extra’s toe, en dat eet dezelfde uren op',
+          ],
+          answer: 'Gold plating: het team voegt zelf extra’s toe, en dat eet dezelfde uren op',
+          why: 'Gold plating is werk dat het team zelf toevoegt zonder dat iemand erom vroeg. Het kost dezelfde uren als scope creep, ook al voelt het als service.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt een nieuwe collega de begrippen rond scope uit. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Scope creep', 'Scope die ongemerkt groeit zonder dat iemand het afspreekt'],
+            ['Gold plating', 'Extra’s die het team zelf toevoegt zonder dat iemand erom vroeg'],
+            ['Wijzigingsverzoek', 'Een schriftelijk verzoek met de impact, waar de sponsor over beslist'],
+            ['Doelzin', 'Eén regel die zegt wat het project moet bereiken'],
+          ],
+          why: 'Scope creep en gold plating zijn twee kanten van ongemerkte groei; het wijzigingsverzoek en de doelzin zijn je middelen ertegen.',
+        },
+        {
+          q: 'Een klant vraagt of lijn 4 er ook bij kan. Zet je reactie op een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Toets het verzoek aan de doelzin',
+            'Maak zichtbaar wat het kost aan tijd, kosten, risico en doel',
+            'Zeg “ja, en dit kost het” en laat de afweging zien',
+            'Laat de sponsor kiezen',
+          ],
+          why: 'Eerst de toets aan het doel, dan de prijs, dan de afweging naar de klant, en tot slot kiest de sponsor.',
         },
       ],
       situation: {
@@ -921,18 +1019,69 @@ export default {
           why: 'Kleine wijzigingen tellen op. Wat afzonderlijk binnen het mandaat valt, kan samen een besluit van de sponsor vragen.',
         },
       ],
-      teach: [
-        'In de les over scope creep leerde je wijzigingen zichtbaar maken, en in Intake een wijzigingsverzoek schrijven. Op dit niveau richt je daar een vast proces voor in: wijzigingsbeheer (change control). Vijf stappen: vastleggen, de impact analyseren, beslissen, uitvoeren en communiceren.\n\nElk verzoek krijgt een regel in de wijzigingslog: nummer, datum, wie vraagt het, wat en waarom, de impact, het besluit en wie besliste. Eén tabblad naast de besluitenlijst is genoeg.',
-        'De impactanalyse kijkt verder dan tijd en geld. Vraag per verzoek: wat doet het met de planning, het budget, de kwaliteit, de risico’s en de baten, de opbrengst waarvoor het project bestaat?\n\nVraag ook: wie merkt het nog meer? Een extra lijn in een pilot raakt ook de planner, het onderhoud en de leverancier van de sensoren. Schat het in met de mensen die het werk doen, niet alleen achter je laptop.',
-        'Niet elke wijziging hoeft naar de stuurgroep. Spreek een mandaat (delegated authority) af: wie mag tot welke grens zelf beslissen. Bijvoorbeeld: de projectleider tot twee dagen werk en geen gevolg voor de einddatum; de sponsor tot 10% van het budget; daarboven de stuurgroep.\n\nTel goedgekeurde wijzigingen op. Drie keer “klein” kan samen boven de grens van de sponsor uitkomen.',
-        'Triage is het snel sorteren van verzoeken voordat je er veel tijd in steekt: direct ja (klein, binnen mandaat, past bij de doelzin), analyseren, of direct nee (buiten het doel). Doe het wekelijks met de projectleider, in een kwartier.\n\nZo blijft het proces licht. Een wijzigingsproces dat drie weken per verzoek kost, wordt omzeild via de gang.',
-        'Wat misgaat: een log die alleen de grote verzoeken bevat, terwijl de kleine via de achterdeur binnenkomen. Of goedgekeurde wijzigingen die nooit in de planning terechtkomen, zodat de planning niet meer klopt met wat er gebeurt.\n\nIn agile projecten loopt dit anders: nieuwe wensen gaan op de backlog en de product owner kiest wat eraf gaat (zie de module Agile en Scrum). Een scherpe vraag: “Wat valt er af als dit erbij komt?”',
+      parts: [
+        {
+          id: 'process',
+          title: 'Een vast proces voor wijzigingen',
+          teach: [
+            'Eén verzoek onthoud je, twintig niet. Daarom richt je een vast proces in: wijzigingsbeheer (change control), een vaste route voor elk verzoek om het plan te veranderen. Vijf stappen: vastleggen, de impact analyseren, beslissen, uitvoeren en communiceren.\n\nElk verzoek krijgt een regel in de wijzigingslog: nummer, datum, wie vraagt het, wat en waarom, de impact, het besluit en wie besliste. Eén tabblad naast de besluitenlijst is genoeg.',
+            'De impactanalyse kijkt verder dan tijd en geld. Vraag per verzoek: wat doet het met de planning, het budget, de kwaliteit, de risico’s en de baten, de opbrengst waarvoor het project bestaat?\n\nVraag ook: wie merkt het nog meer? Een extra lijn in een pilot raakt ook de planner, het onderhoud en de leverancier van de sensoren. Schat het in met de mensen die het werk doen, niet alleen achter je laptop.',
+          ],
+          why: [
+            'Verzoeken die via de gang en de mail binnenkomen raken zoek en worden twee keer beslist of nooit. Eén vaste plek zorgt dat elk verzoek dezelfde route volgt en terug te vinden is.',
+            'Een wijziging raakt zelden alleen het onderdeel dat je ziet. Wie alleen naar geld kijkt, mist de gevolgen voor planning, kwaliteit en mensen, die later als nieuw probleem terugkomen.',
+          ],
+          simpler: [
+            'Denk aan een postkamer. Zonder vakjes belandt elke brief op een hoop en weet niemand wat is beantwoord. Met een vast vakje per stap ziet iedereen waar een brief is en wie hem moet openen.',
+            'Denk aan een extra kamer aanbouwen. Het kost geld, maar het raakt ook de tuin, de buren, de verwarming en je uitzicht. Wie alleen de bouwkosten telt, krijgt later nog rekeningen.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.change.steps',
+              alt: 'Stroomschema van de vijf stappen van wijzigingsbeheer: vastleggen, de impact analyseren, beslissen, uitvoeren en communiceren.',
+            },
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'mandate',
+          title: 'Wie mag wat beslissen',
+          teach: [
+            'Niet elke wijziging hoeft naar de stuurgroep. Spreek een mandaat (delegated authority) af: wie mag tot welke grens zelf beslissen. Bijvoorbeeld: de projectleider tot twee dagen werk en geen gevolg voor de einddatum; de sponsor, de manager die het project betaalt, tot 10% van het budget; daarboven de stuurgroep.',
+            'Tel goedgekeurde wijzigingen op. Drie keer “klein” kan samen boven de grens van de sponsor uitkomen. Drie goedgekeurde wijzigingen van 2, 3 en 4 dagen zijn samen 9 dagen: ruim boven de twee dagen die de projectleider zelf mocht beslissen.',
+          ],
+          why: [
+            'Beslissen kost tijd van senior mensen. Een grens per persoon houdt kleine besluiten bij wie het werk kent en bewaart de tijd van de sponsor voor wat echt telt.',
+            'Elke wijziging afzonderlijk blijft binnen de grens, maar de gevolgen tellen op. Wie alleen per stuk kijkt, ziet pas te laat dat het totaal groter is dan wat iemand mocht beslissen.',
+          ],
+          simpler: [
+            'Denk aan een gezin: de kinderen geven zelf een tientje uit, de ouders beslissen over honderd euro, en voor een nieuwe auto zit het hele gezin aan tafel. Zo hoeft niet elk snoepje een gesprek te zijn.',
+            'Denk aan pinbetalingen: een koffie is elke keer klein, maar aan het eind van de maand staat er een flink bedrag. Je ziet het pas als je alle kleine bedragen bij elkaar optelt.',
+          ],
+          ask: ['r2', 'r0'],
+        },
+        {
+          id: 'triage',
+          title: 'Snel sorteren en licht houden',
+          teach: [
+            'Triage is het snel sorteren van verzoeken voordat je er veel tijd in steekt: direct ja (klein, binnen mandaat, past bij de doelzin), analyseren (groter of onzeker: eerst de impact bekijken) of direct nee (buiten het doel). Doe het wekelijks met de projectleider, in een kwartier.',
+            'Zo blijft het proces licht. Een wijzigingsproces dat drie weken per verzoek kost, wordt omzeild via de gang.\n\nWat misgaat: een log met alleen de grote verzoeken, terwijl de kleine via de achterdeur binnenkomen. Of goedgekeurde wijzigingen die nooit in de planning terechtkomen. Een scherpe vraag: “Wat valt er af als dit erbij komt?”',
+          ],
+          why: [
+            'Veel verzoeken zijn simpel te beslissen en een zware analyse zou ze onnodig vertragen. Snel sorteren laat de analysetijd naar de verzoeken gaan die het verdienen.',
+            'Mensen kiezen de route met de minste moeite. Is het proces te traag, dan gaan ze eromheen, en dan klopt de log niet meer met wat er werkelijk gebeurt.',
+          ],
+          simpler: [
+            'Denk aan een eerstehulppost: een schaafwond krijgt direct een pleister, een gebroken been wordt eerst bekeken, en wie niet bij de post hoort, wordt doorverwezen. Zo zit niemand te lang in de wachtkamer.',
+            'Denk aan een lift die altijd te langzaam is: mensen nemen de trap. Een procedure die te lang duurt wordt net zo omzeild. Daarom houd je het licht en leg je de kleine verzoeken ook vast.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je bent junior Lean-consultant bij een metaalbedrijf, in een 5S-project (een methode om werkplekken op orde te brengen) met een budget van 60 consultantdagen. Mandaat: de projectleider tot 5 dagen per wijziging, de sponsor tot 10 dagen in totaal, daarboven de stuurgroep.\n\nIn maand twee komen drie verzoeken binnen. Je zet ze in de log en doet triage met de projectleider. Extra afdeling magazijn: 5 dagen. Fotoborden per werkplek: 3 dagen. Een audit-app: buiten het doel, nee.\n\nJe telt op: 5 + 3 = 8 dagen, onder de 10 van de sponsor, maar een eerdere wijziging van 4 dagen brengt het totaal op 12. Je legt het pakket bij de sponsor neer, met wat er dan schuift.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      pictures: [{ id: 'pm.run.change.steps', after: 0, alt: 'Stroomschema van de vijf stappen van wijzigingsbeheer: vastleggen, de impact analyseren, beslissen, uitvoeren en communiceren.' }],
-      example: {
-        kind: 'worked',
-        text: 'Je bent junior Lean-consultant bij een metaalbedrijf, in een 5S-project (een methode om werkplekken op orde te brengen) met een budget van 60 consultantdagen. Mandaat: de projectleider tot 5 dagen per wijziging, de sponsor tot 10 dagen in totaal, daarboven de stuurgroep.\n\nIn maand twee komen drie verzoeken binnen. Je zet ze in de log en doet triage met de projectleider. Extra afdeling magazijn: 5 dagen. Fotoborden per werkplek: 3 dagen. Een audit-app: buiten het doel, nee.\n\nJe telt op: 5 + 3 = 8 dagen, onder de 10 van de sponsor, maar een eerdere wijziging van 4 dagen brengt het totaal op 12. Je legt het pakket bij de sponsor neer, met wat er dan schuift.',
-      },
       said: 'Wat je hoort in projecten: “Dat was toch allang afgesproken? Dat heb ik in de kantine al tegen je gezegd.”',
       recall: [
         {
@@ -960,6 +1109,31 @@ export default {
           options: ['De verzoeken bundelen voor de volgende stuurgroep, zodat die ze samen beoordeelt', 'Van de verzoeken die binnenkomen meteen een volledige impactanalyse maken', 'De verzoeken van klanten voorrang geven boven die van het team', 'De verzoeken snel sorteren in direct ja, eerst analyseren of direct nee'],
           answer: 'De verzoeken snel sorteren in direct ja, eerst analyseren of direct nee',
           why: 'Triage sorteert snel, zodat analysetijd naar de verzoeken gaat die het verdienen. Bundelen laat verzoeken wekenlang liggen en een volledige analyse van alles maakt het proces zwaar.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een verzoek komt binnen en jij volgt het proces voor wijzigingsbeheer. Zet de vijf stappen op volgorde.',
+          kind: 'order',
+          items: [
+            'Leg het verzoek vast in de wijzigingslog',
+            'Analyseer de impact op planning, budget, kwaliteit, risico en baten',
+            'Laat degene met het mandaat beslissen',
+            'Voer de goedgekeurde wijziging uit',
+            'Vertel de betrokkenen wat er besloten is en wat het betekent',
+          ],
+          why: 'Eerst vastleggen, dan de impact, dan het besluit, dan uitvoeren, en tot slot communiceren.',
+        },
+        {
+          q: 'Je doet de wekelijkse triage van wijzigingsverzoeken. Koppel elke uitkomst aan wanneer die past.',
+          kind: 'match',
+          pairs: [
+            ['Direct ja', 'Klein, binnen het mandaat en past bij de doelzin'],
+            ['Analyseren', 'Groter of onzeker: eerst de impact bekijken'],
+            ['Direct nee', 'Het verzoek valt buiten het doel van het project'],
+            ['Wijzigingslog', 'Eén lijst met elk verzoek, de impact en het besluit'],
+          ],
+          why: 'Triage sorteert snel in ja, analyseren of nee; de log bewaart wat er van elk verzoek werd.',
         },
       ],
       situation: {
@@ -1005,20 +1179,71 @@ export default {
           why: 'Overlappen (fast-tracken) kost vooral risico, niet geld. Extra mensen (crashen) kost geld, en versnellen buiten het kritieke pad verandert de einddatum niet.',
         },
       ],
-      teach: [
-        'Het basisplan (baseline plan) is de goedgekeurde scope, planning en budget samen: de scopebasislijn en de basisplanning uit de module Plannen, plus het budget. Daartegen meet je de voortgang. Let op: dat is iets anders dan de nulmeting (baseline), het gemeten startpunt van het proces.\n\nHet basisplan verander je niet stilletjes. Je meet ertegen, je meldt afwijkingen, en alleen een goedgekeurde wijziging leidt tot een nieuw basisplan. Bewaar het oude, zodat je laat zien hoe het project veranderde.',
-        'Een goed budget heeft twee reserves (PMI, PMBOK); hoe je ze bepaalt staat in Plannen (Risico’s in geld en reserves). De risicoreserve (contingency reserve) is voor bekende risico’s die misschien niet gebeuren, zoals een late leverancier. Die zit in de kostenbasislijn (cost baseline), het budget waarop de projectleider stuurt, en hij beheert hem.\n\nDe managementreserve (management reserve) is voor wat niemand zag aankomen. Die valt buiten de kostenbasislijn; gebruiken vraagt een besluit van de sponsor. Bronnen verschillen in de details; spreek bij de start af welke reserve waar zit.',
-        'Volg hoe snel de risicoreserve opraakt. Is halverwege het werk al 60% verbruikt, dan is de rest waarschijnlijk te krap. Dat is een vroeg signaal, ook als het project nog groen staat.\n\nLoopt de planning uit, dan heb je de twee hefbomen uit Plannen (Versnellen en de planning bewaken) om tijd terug te winnen op het kritieke pad, de keten van taken die de einddatum bepaalt.',
-        'Crashen (crashing) is extra mensen, overwerk of geld inzetten op taken van het kritieke pad: het kost geld, vaak uit de reserve. Fast-tracken (fast-tracking) is taken die na elkaar stonden deels tegelijk doen: het kost weinig geld, maar meer risico dat je werk moet overdoen. Beide helpen alleen op het kritieke pad.\n\nEn denk aan de wet van Brooks (1975): extra mensen op een laat project maken het vaak later, omdat inwerken tijd kost.',
-        'Wanneer maak je een nieuw basisplan? Als de afwijking structureel is en de stuurgroep een nieuwe koers kiest, bijvoorbeeld na een uitzonderingsrapport. Niet elke maand om de kleuren groen te houden; dan meet je niks meer.\n\nExperts verschillen over hoe vaak dat mag. Een vuistregel uit de praktijk: hooguit bij elke fasegrens of na een groot besluit. Een scherpe vraag: “Tegen welk plan meten we nu, en wie heeft het goedgekeurd?”',
+      parts: [
+        {
+          id: 'baseline',
+          title: 'Het basisplan en wanneer een nieuw',
+          teach: [
+            'Het basisplan (baseline plan) is de goedgekeurde scope, planning en budget samen. Daartegen meet je de voortgang. Let op: dat is iets anders dan de nulmeting (baseline), het gemeten startpunt van het proces.\n\nHet basisplan verander je niet stilletjes. Je meet ertegen, je meldt afwijkingen, en alleen een goedgekeurde wijziging leidt tot een nieuw basisplan. Bewaar het oude, zodat je laat zien hoe het project veranderde.',
+            'Wanneer maak je een nieuw basisplan? Als de afwijking structureel is en de stuurgroep een nieuwe koers kiest, bijvoorbeeld na een uitzonderingsrapport: het rapport waarmee je de stuurgroep om een besluit vraagt als een grens dreigt te worden overschreden. Niet elke maand om de kleuren groen te houden; dan meet je niks meer.\n\nEen scherpe vraag: “Tegen welk plan meten we nu, en wie heeft het goedgekeurd?”',
+          ],
+          why: [
+            'Een meetlat die meebeweegt met wat je meet, laat nooit een afwijking zien. Pas als het plan vastligt, kun je zien hoeveel het project ervan afwijkt.',
+            'Een structurele afwijking blijft, dus het oude plan beschrijft de werkelijkheid niet meer en een nieuwe koers heeft een nieuwe maatstaf nodig. Bij een tijdelijke dip hoort het plan niet te veranderen, want die herstelt zich vanzelf.',
+          ],
+          simpler: [
+            'Denk aan een weegschaal waarvan je de nulstand steeds verschuift zodat je op je streefgewicht uitkomt. Je ziet nooit meer dat je aankomt. Houd de nulstand vast en schrijf op wanneer je hem bewust verandert.',
+            'Denk aan een reisroute. Is een brug definitief afgesloten, dan kies je een nieuwe route en gebruik je die voortaan. Staat er alleen een kort werkverkeer, dan houd je de oude route en wacht je. Het hangt af van hoe lang het blijft.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'reserves',
+          title: 'Twee reserves',
+          teach: [
+            'Een goed budget heeft twee reserves (PMI, PMBOK). De risicoreserve (contingency reserve) is voor bekende risico’s die misschien niet gebeuren, zoals een late leverancier. Die zit in de kostenbasislijn (cost baseline), het budget waarop de projectleider stuurt, en hij beheert hem.',
+            'De managementreserve (management reserve) is voor wat niemand zag aankomen. Die valt buiten de kostenbasislijn; gebruiken vraagt een besluit van de sponsor. Bronnen verschillen in de details; spreek bij de start af welke reserve waar zit.\n\nVolg hoe snel de risicoreserve opraakt. Is halverwege het werk al 60% verbruikt, dan is de rest waarschijnlijk te krap.',
+          ],
+          why: [
+            'Bekende risico’s zijn klein en vaak genoeg om in het budget van de projectleider te passen, zodat hij ze zelf kan opvangen. Daarom zit die reserve binnen zijn grens.',
+            'Het onvoorziene is groot en onzeker, dus het besluit erover hoort bij iemand met meer geld en overzicht dan de projectleider. De verbruikssnelheid van de risicoreserve laat vroeg zien of het budget klopt.',
+          ],
+          simpler: [
+            'Denk aan een huishoudpot voor kleine tegenvallers, zoals een kapotte band of een extra verjaardagscadeau. Je weet dat er iets komt en je mag er zelf uit putten zonder te vragen.',
+            'Denk aan een noodfonds bij de bank dat je niet zomaar aanraakt. Voor een lekkend dak heb je de ouders of een lening nodig. En als je potje voor kleine dingen al halverwege het jaar leeg is, weet je dat het te krap bemeten was.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.replan.reserves',
+              alt: 'Boom van de twee reserves: risicoreserve voor bekende risico’s binnen de basislijn, beheerd door de projectleider; managementreserve voor het onvoorziene, erbuiten, beslist door de sponsor.',
+            },
+          ],
+          ask: ['r2', 'r0'],
+        },
+        {
+          id: 'levers',
+          title: 'Tijd terugwinnen',
+          teach: [
+            'Loopt de planning uit, dan win je tijd terug op het kritieke pad: de keten van taken die de einddatum bepaalt. Wat buiten dat pad vertraagt of versnelt, verandert de einddatum niet.',
+            'Crashen (crashing) is extra mensen, overwerk of geld inzetten op taken van het kritieke pad: het kost geld, vaak uit de reserve. Fast-tracken (fast-tracking) is taken die na elkaar stonden deels tegelijk doen: het kost weinig geld, maar meer risico dat je werk moet overdoen.\n\nEn denk aan de wet van Brooks (1975): extra mensen op een laat project maken het vaak later, omdat inwerken tijd kost.',
+          ],
+          why: [
+            'De einddatum is de som van de taken die op elkaar wachten. Een taak met speling mag later klaar zijn zonder dat het eind opschuift, dus versnellen levert daar niets op.',
+            'Crashen koopt tijd met geld, fast-tracken met risico, omdat taken die op elkaar wachtten nu zonder elkaars uitkomst starten. Nieuwe mensen moeten eerst ingewerkt worden, en dat kost de tijd van de mensen die al werken.',
+          ],
+          simpler: [
+            'Denk aan een etentje waarbij de soep het langst duurt. Sla sneller snijden helpt niet, want je kunt pas eten als de soep klaar is. Wie sneller wil zijn, moet de soep versnellen, niet de sla.',
+            'Denk aan een verhuizing die uitloopt. Extra verhuizers inhuren kost geld, en je moet ze eerst uitleggen waar alles heen moet. Alvast de keuken inpakken terwijl de kamer nog gesleept wordt gaat sneller, maar je moet soms dozen herpakken.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant bij een frisdrankfabriek, in een project om een tweede vullijn te verbeteren. Budget 200.000 euro, waarvan 30.000 risicoreserve. Het werk is voor 50% af. Er is 18.000 euro van de risicoreserve verbruikt aan twee late leveringen. Daarnaast loopt de planning twee weken achter op het kritieke pad: eerst de nieuwe sensoren installeren (3 weken), dan de operators trainen (2 weken). De projectleider stelt voor om twee extra monteurs in te huren.',
+            ask: 'Hoeveel van de risicoreserve is verbruikt, wat zegt dat, en welke optie stel jij voor om tijd te winnen?',
+            reveal: '18.000 / 30.000 = 60% verbruikt bij 50% van het werk: de reserve raakt sneller op dan het werk vordert. Meld dat nu in de status.\n\nVoor de tijd: kijk eerst naar fast-tracken. De training kan deels starten op de sensoren die al hangen, met minder geld en een klein risico op een herhaalsessie. Crashen met twee monteurs kost geld uit een reserve die al krap is, en inwerken kost ook tijd. Leg beide opties met kosten en risico bij de sponsor.',
+          },
+          ask: ['r1', 'c1'],
+        },
       ],
-      pictures: [{ id: 'pm.run.replan.reserves', after: 1, alt: 'Boom van de twee reserves: risicoreserve voor bekende risico’s binnen de basislijn, beheerd door de projectleider; managementreserve voor het onvoorziene, erbuiten, beslist door de sponsor.' }],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant bij een frisdrankfabriek, in een project om een tweede vullijn te verbeteren. Budget 200.000 euro, waarvan 30.000 risicoreserve. Het werk is voor 50% af. Er is 18.000 euro van de risicoreserve verbruikt aan twee late leveringen. Daarnaast loopt de planning twee weken achter op het kritieke pad: eerst de nieuwe sensoren installeren (3 weken), dan de operators trainen (2 weken). De projectleider stelt voor om twee extra monteurs in te huren.',
-        ask: 'Hoeveel van de risicoreserve is verbruikt, wat zegt dat, en welke optie stel jij voor om tijd te winnen?',
-        reveal: '18.000 / 30.000 = 60% verbruikt bij 50% van het werk: de reserve raakt sneller op dan het werk vordert. Meld dat nu in de status.\n\nVoor de tijd: kijk eerst naar fast-tracken. De training kan deels starten op de sensoren die al hangen, met minder geld en een klein risico op een herhaalsessie. Crashen met twee monteurs kost geld uit een reserve die al krap is, en inwerken kost ook tijd. Leg beide opties met kosten en risico bij de sponsor.',
-      },
       said: 'Wat je hoort in projecten: “We passen de planning gewoon even aan, dan staan we weer op groen.”',
       recall: [
         {
@@ -1046,6 +1271,34 @@ export default {
           options: ['Het plan maandelijks bijstellen, zodat de kleuren groen blijven', 'Een nieuw basisplan laten goedkeuren en het oude plan bewaren', 'Het oude plan laten staan en de prognose aanpassen', 'Het oude plan vervangen en weggooien: het nieuwe is de enige waarheid'],
           answer: 'Een nieuw basisplan laten goedkeuren en het oude plan bewaren',
           why: 'Bij een structurele koerswijziging hoort een goedgekeurd nieuw basisplan, met het oude bewaard om te laten zien hoe het project veranderde. Maandelijks bijstellen om groen te blijven betekent dat je niets meer meet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een project loopt achter en de stuurgroep overweegt een nieuw basisplan. Welke situaties rechtvaardigen dat? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De afwijking is structureel en de stuurgroep kiest na een uitzonderingsrapport een nieuwe koers',
+            'De projectleider wil dat de kleuren in het rapport weer groen worden',
+            'Het project is een nieuwe koers ingeslagen die de stuurgroep heeft goedgekeurd',
+            'Een leverancier is een week te laat, maar het team haalt dat in zonder besluit',
+          ],
+          answers: [
+            'De afwijking is structureel en de stuurgroep kiest na een uitzonderingsrapport een nieuwe koers',
+            'Het project is een nieuwe koers ingeslagen die de stuurgroep heeft goedgekeurd',
+          ],
+          why: 'Een nieuw basisplan hoort bij een structurele afwijking met een goedgekeurde nieuwe koers. Groen willen zien of een kleine vertraging die het team inhaalt rechtvaardigt het niet.',
+        },
+        {
+          q: 'Je legt uit hoe je het kritieke pad kunt versnellen en wat de reserves doen. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Risicoreserve', 'Voor bekende risico’s, binnen de kostenbasislijn, beheerd door de projectleider'],
+            ['Managementreserve', 'Voor het onvoorziene, buiten de kostenbasislijn, besluit van de sponsor'],
+            ['Crashen', 'Extra mensen, overwerk of geld op taken van het kritieke pad'],
+            ['Fast-tracken', 'Taken deels tegelijk doen, met meer risico op overdoen'],
+          ],
+          why: 'De twee reserves verschillen in wie erover beslist; crashen kost geld en fast-tracken kost risico.',
         },
       ],
       situation: {
@@ -1092,19 +1345,79 @@ export default {
           why: 'Wat al is uitgegeven komt niet terug. Alleen toekomstige kosten en opbrengsten veranderen door je besluit.',
         },
       ],
-      teach: [
-        'Soms klopt niet alleen de planning niet meer, maar ook het doel. De markt verandert, een nieuwe directeur kiest anders, of de verwachte besparing blijkt veel kleiner. Dan is de vraag niet meer “hoe maken we het af?” maar “moeten we het nog afmaken, en in welke vorm?”\n\nPRINCE2 noemt dit doorlopende rechtvaardiging (continued business justification): het project moet op elk moment de moeite waard blijven, niet alleen bij de start. Na Analyse mag in DMAIC de scope veranderen als de oorzaak elders blijkt, aan de fasepoort en niet ongemerkt.',
-        'Twee valkuilen houden slechte projecten in leven. Verzonken kosten (sunk costs) zijn kosten die al gemaakt zijn en niet terugkomen. Arkes en Blumer (1985) lieten zien dat mensen die al geïnvesteerd hebben, de kans op succes hoger inschatten.\n\nEscalatie van commitment (escalation of commitment) is het steeds meer investeren in een gekozen koers omdat je die zelf koos (Staw, 1976). “We kunnen nu niet stoppen, we zitten er al zo diep in.”',
-        'Bescherm je ertegen met stopcriteria (kill criteria): bij de start afgesproken voorwaarden waaronder het project stopt of herzien wordt. Bijvoorbeeld: “Als de pilot na acht weken minder dan 5% stilstand wegneemt, herzien we de aanpak.” Vooraf afspreken is makkelijker dan midden in het project.\n\nToets het besluit aan de businesscase (business case): de onderbouwing van kosten, opbrengsten en risico’s. Werk die bij met alleen toekomstige kosten en opbrengsten.',
-        'Er zijn meestal meer opties dan doorgaan of stoppen. Verklein de scope tot het deel met de meeste waarde. Pauzeer tot een voorwaarde vervuld is. Of stuur bij naar een ander doel dat wel waarde heeft.\n\nStoppen is geen falen als je het goed doet: leg vast wat je geleerd hebt, draag over wat bruikbaar is, en bedank het team zichtbaar. Een herstart van een vastgelopen project vind je in de module Als je vastzit.',
-        'Wat misgaat: niemand durft het te zeggen, omdat de sponsor het project zelf heeft bedacht. Als buitenstaander kun jij de vraag stellen, zorgvuldig en eerst onder vier ogen.\n\nExperts verschillen over wie het besluit moet voorbereiden. Sommigen laten een onafhankelijke reviewer kijken, omdat het eigen team te betrokken is. Een scherpe vraag: “Als we vandaag zouden moeten kiezen of we dit project starten, met wat we nu weten, zouden we het dan doen?”',
+      parts: [
+        {
+          id: 'case',
+          title: 'Blijft het project de moeite waard?',
+          teach: [
+            'Soms klopt niet alleen de planning niet meer, maar ook het doel. De markt verandert, een nieuwe directeur kiest anders, of de verwachte besparing blijkt veel kleiner. Dan is de vraag niet meer “hoe maken we het af?” maar “moeten we het nog afmaken, en in welke vorm?”\n\nPRINCE2 noemt dit doorlopende rechtvaardiging (continued business justification): het project moet op elk moment de moeite waard blijven, niet alleen bij de start.',
+            'Toets het besluit aan de businesscase (business case): de onderbouwing van kosten, opbrengsten en risico’s. Werk die bij met alleen toekomstige kosten en opbrengsten. Kost afmaken nog 20.000 euro en levert het daarna 30.000 op, dan is doorgaan 10.000 waard, wat er ook al is uitgegeven.\n\nIn DMAIC mag de scope na Analyse veranderen als de oorzaak elders blijkt, aan de fasepoort en niet ongemerkt.',
+          ],
+          why: [
+            'Een besluit om te starten rust op verwachte kosten en opbrengsten. Veranderen die, dan verandert de afweging, ook als het plan nog klopt.',
+            'Een besluit verandert alleen wat nog komt. Wat al is uitgegeven, ligt vast ongeacht of je doorgaat of stopt, dus het kan het verschil tussen de twee keuzes niet maken.',
+          ],
+          simpler: [
+            'Denk aan een huis dat je wilt verbouwen. Staat halverwege vast dat de buurman een flat voor je uitzicht bouwt, dan vraag je je af of de dure serre nog zin heeft. Het bouwplan klopt, maar de reden is weg.',
+            'Denk aan een kaartje voor een concert dat je al hebt gekocht. Of je gaat of niet, het geld is weg. Je vraagt alleen: is de avond mij nog iets waard, nu het regent en ik moet rijden? Alleen wat nog komt telt.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'sunk',
+          title: 'Verzonken kosten en escalatie',
+          teach: [
+            'Twee valkuilen houden slechte projecten in leven. Verzonken kosten (sunk costs) zijn kosten die al gemaakt zijn en niet terugkomen. Arkes en Blumer (1985) lieten zien dat mensen die al geïnvesteerd hebben, de kans op succes hoger inschatten.',
+            'Escalatie van commitment (escalation of commitment) is het steeds meer investeren in een gekozen koers omdat je die zelf koos (Staw, 1976). “We kunnen nu niet stoppen, we zitten er al zo diep in.”',
+          ],
+          why: [
+            'Stoppen maakt de eerdere uitgave tot een verlies, en dat voelt pijnlijker dan een nieuwe uitgave. Daarom wil een brein het bedrag terugverdienen in plaats van opnieuw te rekenen.',
+            'Wie een koers koos, voelt zijn eigen oordeel op het spel staan. Meer investeren lijkt dan verstandiger dan toegeven dat de keuze verkeerd was.',
+          ],
+          simpler: [
+            'Denk aan een lege bioscoopzaal waar de film slecht is. Je blijft zitten omdat je betaald hebt. Maar of je blijft of weggaat, het geld is weg: alleen de vraag of je de rest van de film nog iets vindt, hoort bij het besluit.',
+            'Denk aan iemand die in een casino na elk verlies nog één keer inzet, om zijn verlies terug te winnen. Hij zet steeds meer in op dezelfde plek, omdat stoppen voelt als toegeven dat de eerste inzet fout was.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'kill',
+          title: 'Stopcriteria en andere opties',
+          teach: [
+            'Bescherm je met stopcriteria (kill criteria): bij de start afgesproken voorwaarden waaronder het project stopt of herzien wordt. Bijvoorbeeld: “Als de pilot na acht weken minder dan 5% stilstand wegneemt, herzien we de aanpak.” Vooraf afspreken is makkelijker dan midden in het project.',
+            'Er zijn meestal meer opties dan doorgaan of stoppen. Verklein de scope tot het deel met de meeste waarde. Pauzeer tot een voorwaarde vervuld is. Of stuur bij naar een ander doel dat wel waarde heeft.\n\nStoppen is geen falen als je het goed doet: leg vast wat je geleerd hebt, draag over wat bruikbaar is, en bedank het team zichtbaar.',
+          ],
+          why: [
+            'Vooraf heeft nog niemand geld of reputatie in de koers gestoken, dus is het oordeel nuchter. Midden in het project voelt elke grens als een aanval op wie de koers koos.',
+            'Een project is een bundel onderdelen, en niet elk onderdeel verliest evenveel waarde. Door te kiezen wat wel loont, houd je het deel dat nog opbrengt en laat je het deel los dat dat niet meer doet.',
+          ],
+          simpler: [
+            'Denk aan een bergwandeling waarbij je afspreekt: om twee uur keren we om, wat er ook gebeurt. Het is veel makkelijker dat thuis aan tafel te beslissen dan met moeite bovenop een helling, vlak onder de top.',
+            'Denk aan een tuin die te groot is geworden. Je hoeft niet alles te laten staan of alles te slopen. Je houdt het stuk waar je plezier van hebt en laat de rest rustig overgroeien. Zo verklein je de tuin.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'ask',
+          title: 'De vraag durven stellen',
+          teach: [
+            'Wat misgaat: niemand durft het te zeggen, omdat de sponsor het project zelf heeft bedacht. Als buitenstaander kun jij de vraag stellen, zorgvuldig en eerst onder vier ogen.\n\nExperts verschillen over wie het besluit moet voorbereiden. Sommigen laten een onafhankelijke reviewer kijken, omdat het eigen team te betrokken is. Een scherpe vraag: “Als we vandaag zouden moeten kiezen of we dit project starten, met wat we nu weten, zouden we het dan doen?”',
+          ],
+          why: [
+            'Iemand die het project bedacht heeft er zijn gezicht in zitten, en zijn team durft hem niet tegen te spreken. Een buitenstaander heeft minder te verliezen en kan de vraag stellen zonder dat iemand zijn gezicht hoeft te verliezen.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe collega die zonder oordeel vraagt: waarom doen we het eigenlijk zo? Iedereen die het sinds jaren zo doet, voelt zich bijna gedwongen het te verdedigen. Een nieuwkomer kan zulke vragen stellen waar de rest niet over durft te beginnen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant bij een groothandel in bouwmaterialen, in een project om het magazijn opnieuw in te delen. Er is 150.000 euro uitgegeven. Afmaken kost nog 90.000 euro. De verwachte besparing was 120.000 euro per jaar, maar omdat de grootste klant vertrekt, is dat nu 70.000 euro per jaar. De businesscase rekent met twee jaar. De sponsor zegt: “We hebben al 150.000 uitgegeven, we gaan dit gewoon afmaken.”',
+            ask: 'Is doorgaan nog de moeite waard, en hoe breng je het bij de sponsor?',
+            reveal: 'Alleen de toekomst telt: 70.000 × 2 = 140.000 euro opbrengst tegen 90.000 euro kosten, dus doorgaan levert nog 50.000 euro op. De 150.000 doet niet mee.\n\nDoorgaan is dus verdedigbaar, maar om de goede reden. Zeg onder vier ogen: “Ik denk dat afmaken klopt, maar niet vanwege wat al uitgegeven is. Met de nieuwe cijfers levert het nog 50.000 op. Zullen we ook kijken of een kleinere versie meer oplevert?”',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant bij een groothandel in bouwmaterialen, in een project om het magazijn opnieuw in te delen. Er is 150.000 euro uitgegeven. Afmaken kost nog 90.000 euro. De verwachte besparing was 120.000 euro per jaar, maar omdat de grootste klant vertrekt, is dat nu 70.000 euro per jaar. De businesscase rekent met twee jaar. De sponsor zegt: “We hebben al 150.000 uitgegeven, we gaan dit gewoon afmaken.”',
-        ask: 'Is doorgaan nog de moeite waard, en hoe breng je het bij de sponsor?',
-        reveal: 'Alleen de toekomst telt: 70.000 × 2 = 140.000 euro opbrengst tegen 90.000 euro kosten, dus doorgaan levert nog 50.000 euro op. De 150.000 doet niet mee.\n\nDoorgaan is dus verdedigbaar, maar om de goede reden. Zeg onder vier ogen: “Ik denk dat afmaken klopt, maar niet vanwege wat al uitgegeven is. Met de nieuwe cijfers levert het nog 50.000 op. Zullen we ook kijken of een kleinere versie meer oplevert?”',
-      },
       said: 'Wat je hoort in projecten: “We zitten er nu al zo diep in, stoppen is geen optie meer.”',
       recall: [
         {
@@ -1132,6 +1445,34 @@ export default {
           options: ['“Zouden we dit project vandaag starten, met wat we nu weten?”', '“Hoeveel hebben we al uitgegeven ten opzichte van de begroting?”', '“Kunnen we het project nog redden door het team uit te breiden?”', '“Wie heeft dit project bedacht en wie moet het afmaken?”'],
           answer: '“Zouden we dit project vandaag starten, met wat we nu weten?”',
           why: 'Die vraag kijkt alleen naar de toekomst, zonder het gewicht van eerdere keuzes. De uitgaven of het team uitbreiden houden de focus op het verleden of op doorgaan.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een sponsor twijfelt of een project nog moet doorgaan. Welke van deze bedragen tellen mee in dat besluit? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Wat afmaken nog gaat kosten',
+            'Wat er tot nu toe is uitgegeven',
+            'De verwachte opbrengst nadat het project is afgerond',
+            'De uren die het team er al in heeft gestoken',
+          ],
+          answers: [
+            'Wat afmaken nog gaat kosten',
+            'De verwachte opbrengst nadat het project is afgerond',
+          ],
+          why: 'Alleen wat nog komt verandert door het besluit. Wat al is uitgegeven, in geld of uren, is verzonken en hoort er niet in.',
+        },
+        {
+          q: 'Je bespreekt een vastgelopen project met een collega. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Verzonken kosten', 'Kosten die al gemaakt zijn en niet terugkomen'],
+            ['Escalatie van commitment', 'Steeds meer investeren omdat je de koers zelf koos'],
+            ['Stopcriteria', 'Vooraf afgesproken voorwaarden waaronder het project stopt of herzien wordt'],
+            ['Doorlopende rechtvaardiging', 'Het project moet op elk moment de moeite waard blijven'],
+          ],
+          why: 'De eerste twee zijn valkuilen die slechte projecten in leven houden; stopcriteria en doorlopende rechtvaardiging zijn je beschermers ertegen.',
         },
       ],
       situation: {

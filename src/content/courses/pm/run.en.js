@@ -837,17 +837,80 @@ export default {
           why: 'A small request nobody formally agrees is scope creep. A change request is written with its impact and the sponsor decides; gold plating is what the team adds on its own.',
         },
       ],
-      teach: [
-        'Scope is what the project will and won’t deliver. Scope creep is that scope growing bit by bit without anyone formally agreeing. It comes as “while you’re at it, can you also look at line 4?” or “could you join the meeting about the new ERP?”, the company-wide system for orders, stock and planning. Each request is small and reasonable.\n\nSigns: new people at your meetings, the goal sentence shifting, and you working evenings while the plan says you’re on track.',
-        'The goal sentence is one line that says what the project must achieve, for example “cut jobs cancelled in the week before they are due from 18% to under 8% by June”. Test every request against it.\n\nThen make each request visible: what is asked, by whom, why, and the impact on time, cost, risk and the goal. Small things go on a list you review weekly. Bigger ones become a change request: a written request with its impact, which the sponsor decides on.',
-        'Say “yes, and here is the cost”. “We can add line 4. That’s about three weeks extra, or we drop the shift handover. Which do you prefer?”\n\nYou’re not saying no; you’re showing the trade-off: what you give up to get something else. Most requests shrink or disappear once they have a price. Never decide alone on scope; it’s not your project, it’s theirs.',
-        'The people side: as a junior it feels risky to push back on a senior client. You don’t push back; you ask the sponsor to choose.\n\nSometimes the change is right, because the original goal was wrong. Then change the scope officially, with a new goal sentence and plan, rather than letting it drift. Formal projects have a change control board for this; in most improvement projects the steering group plays that role.',
-        'Watch your own side too. Gold plating is the team adding extras nobody asked for: a nicer dashboard, one more analysis. It feels like service, but it eats the same hours as creep.\n\nExperts argue about how strict to be. Some count every hour; others keep a small reserve for favours that build goodwill, often around 10% of the budget: a rule of thumb, not a standard. Either way, ask weekly: “Does everything we worked on this week serve the goal sentence?”',
+      parts: [
+        {
+          id: 'creep',
+          title: 'Scope that grows unnoticed',
+          teach: [
+            'Scope is what the project does and does not deliver. Scope creep is that scope growing unnoticed, without anyone formally agreeing to it. It comes as “since you’re at it, could you also look at line 4?” or “could you join the meeting about the new ERP?”, the company-wide system for orders, stock and planning. Each request is small and reasonable.',
+            'Signs: new people at your meetings, a goal sentence that shifts, and you working in the evening while the plan says you are on track.',
+          ],
+          why: [
+            'Each request on its own is small enough to say yes to, and nobody adds them up. So the work grows in small steps that nobody feels as a decision.',
+            'New people bring new wishes, and a shifting goal shows the project is changing. You working in the evening means the work grows while the plan stands still.',
+          ],
+          simpler: [
+            'Think of a plate that gets one more small spoonful from the host again and again. No spoonful is a problem, but after a few rounds the plate is full and nothing else fits. Nobody decided it should get full.',
+            'Think of a daypack on a hike. If halfway you notice it gets heavier and your hips hurt, while you cannot point to anything you packed, someone has been slipping stones in along the way.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'goal',
+          title: 'The goal sentence as a test',
+          teach: [
+            'The goal sentence is one line that says what the project must achieve, for example “jobs cancelled in the week before execution from 18% to under 8% before June”. Test every request against it: does it serve the goal sentence?',
+            'Then make every request visible: what is asked, by whom, why, and what it does to time, cost, risk and the goal. Small things go on a list you go through weekly. Bigger ones become a change request: a written request with its impact, decided by the sponsor. The sponsor is the manager who pays for the project.',
+          ],
+          why: [
+            'A project has one goal, and work that does not contribute to it costs hours without return. A sharp goal sentence gives you a test that does not depend on your feeling.',
+            'A request that stays invisible is never weighed and grows quietly. On paper you can lay it next to the plan and the sponsor sees what it costs.',
+          ],
+          simpler: [
+            'Think of a shopping list. If it says what you need for dinner, you see at once that a tub of ice cream does not belong. Without a list you buy everything you come across. The goal sentence is that list.',
+            'Think of a restaurant where extra requests go on a slip. Small ones the waiter handles, for a big one he goes to the chef. That way the kitchen knows the cost and the order does not jam.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'price',
+          title: '“Yes, and this is the cost”',
+          teach: [
+            'Say “yes, and this is the cost”. “We can add line 4. That is about three weeks extra, or the shift handover drops out. Which do you prefer?”\n\nYou do not say no; you show the trade-off: what you give up to get something else. Most requests shrink or disappear once they have a price.',
+            'Never decide on scope alone; it is not your project, it is theirs. As a junior it feels risky to contradict a senior client. You do not contradict them; you ask the sponsor to choose.\n\nSometimes the change is justified, because the original goal was wrong. Then change the scope officially, with a new goal sentence and plan. In most improvement projects the steering group does that.',
+          ],
+          why: [
+            'A price forces the asker to think about whether it is worth it. A no provokes resistance, and a yes without a price makes you responsible for the gap in the plan.',
+            'Scope is a trade-off between goal, time and money, and only the sponsor can make such a choice. The consultant sees the project; the sponsor bears the consequences.',
+          ],
+          simpler: [
+            'Think of a builder who does not say no to an extra window, but names the price and the extra weeks. Many clients then drop the window. The builder refused nothing, only made the difference visible.',
+            'Think of a cook asked to add a dish to the menu. They do not decide alone: the owner of the restaurant chooses, because the owner pays and bears the consequences if it goes wrong.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Your project at a cable manufacturer is planned at 40 consultant days, the consultant time the client pays for, to improve the weekly planning.\n\nBy week 5 you have said yes to five small requests: a report for sales, a check on stock levels, a session with the new ERP team, and two extra analyses. Each was about 2 days. Together: 10 days, 25% extra, and the plan still shows green.\n\nYou write the list down with the impact, and bring it to the sponsor: “These five came in. Together they cost 10 days. Option A: we keep them and move the end date by two weeks. Option B: we drop the stock check and ERP session.” He chooses B and tells sales himself.',
+          },
+          ask: ['r2', 'r0', 'c1'],
+        },
+        {
+          id: 'plating',
+          title: 'Gold plating and the weekly question',
+          teach: [
+            'Watch your own side too. Gold plating is the team adding extras nobody asked for: a nicer dashboard, one more analysis. It feels like service, but it eats the same hours as scope creep.',
+            'Experts differ on how strict to be. Some count every hour; others keep a small reserve for favours that earn goodwill, often some 10% of the budget: a rule of thumb, not a norm. In any case ask weekly: “Did everything we worked on this week serve the goal sentence?”',
+          ],
+          why: [
+            'Extra work feels like service because the client sees it, but the hours come from the work that was asked for. So the plan slips without anyone having chosen.',
+            'A small reserve for favours keeps the relationship good without hollowing out the project. A fixed weekly question keeps deviations small before they pile up.',
+          ],
+          simpler: [
+            'Think of a hairdresser who throws in a free extra treatment. The client is happy, but those minutes come from the next client, who now has to wait. Nobody decided that, it simply slides.',
+            'Think of a family that checks every week whether the groceries still fit the weekly menu. One extra ice cream is no disaster, but one extra every week and the budget is gone. The weekly question keeps that small.',
+          ],
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Your project at a cable manufacturer is planned at 40 consultant days, the consultant time the client pays for, to improve the weekly planning.\n\nBy week 5 you have said yes to five small requests: a report for sales, a check on stock levels, a session with the new ERP team, and two extra analyses. Each was about 2 days. Together: 10 days, 25% extra, and the plan still shows green.\n\nYou write the list down with the impact, and bring it to the sponsor: “These five came in. Together they cost 10 days. Option A: we keep them and move the end date by two weeks. Option B: we drop the stock check and ERP session.” He chooses B and tells sales himself.',
-      },
       said: 'What you hear in projects: “It’s just one small extra thing. You’re here anyway, right?”',
       recall: [
         {
@@ -875,6 +938,41 @@ export default {
           options: ['The sponsor asks critical questions about progress', 'The team discusses the risks weekly in the team meeting', 'A supplier delivers a week later than agreed', 'New people join your meetings and the goal sentence shifts'],
           answer: 'New people join your meetings and the goal sentence shifts',
           why: 'New stakeholders bring new wishes, and a shifting goal shows the project is changing. Critical questions or weekly risks belong to a healthy project, and a late delivery is an issue, not growth of the scope.',
+        },
+        {
+          q: 'Your team builds an extra report into the dashboard because it looks good. Nobody asked for it. What is this?',
+          options: [
+            'Scope creep: the client adds work unnoticed',
+            'A change request the sponsor has to approve',
+            'A justified improvement: extra service raises satisfaction',
+            'Gold plating: the team adds extras itself, and that eats the same hours',
+          ],
+          answer: 'Gold plating: the team adds extras itself, and that eats the same hours',
+          why: 'Gold plating is work the team adds itself without anyone asking. It costs the same hours as scope creep, even though it feels like service.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You explain the terms around scope to a new colleague. Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Scope creep', 'Scope that grows unnoticed without anyone agreeing to it'],
+            ['Gold plating', 'Extras the team adds itself without anyone asking'],
+            ['Change request', 'A written request with its impact, decided by the sponsor'],
+            ['Goal sentence', 'One line that says what the project must achieve'],
+          ],
+          why: 'Scope creep and gold plating are two sides of unnoticed growth; the change request and the goal sentence are your tools against it.',
+        },
+        {
+          q: 'A client asks whether line 4 can be included as well. Put your response in a sensible order.',
+          kind: 'order',
+          items: [
+            'Test the request against the goal sentence',
+            'Make visible what it costs in time, cost, risk and goal',
+            'Say “yes, and this is the cost” and show the trade-off',
+            'Let the sponsor choose',
+          ],
+          why: 'First the test against the goal, then the price, then the trade-off to the client, and finally the sponsor chooses.',
         },
       ],
       situation: {
@@ -921,18 +1019,69 @@ export default {
           why: 'Small changes add up. What falls within the authority separately may together need a decision from the sponsor.',
         },
       ],
-      teach: [
-        'In the lesson on scope creep you learned to make changes visible, and in Intake to write a change request. At this level you set up a fixed process for it: change control. Five steps: capture, analyse the impact, decide, implement and communicate.\n\nEvery request gets a line in the change log: number, date, who asks, what and why, the impact, the decision and who decided. One tab next to the decision log is enough.',
-        'The impact analysis looks beyond time and money. Ask for each request: what does it do to the schedule, the budget, the quality, the risks and the benefits, the gains the project exists for?\n\nAlso ask: who else will notice? An extra line in a pilot also affects the planner, maintenance and the sensor supplier. Estimate it with the people who do the work, not just behind your laptop.',
-        'Not every change needs to go to the steering group. Agree delegated authority: who may decide alone, up to which limit. For example: the project manager up to two days of work with no effect on the end date; the sponsor up to 10% of the budget; above that the steering group.\n\nAdd up approved changes. Three times “small” can together come out above the sponsor’s limit.',
-        'Triage is quickly sorting requests before you spend much time on them: yes straight away (small, within authority, fits the goal sentence), analyse, or no straight away (outside the goal). Do it weekly with the project manager, in fifteen minutes.\n\nThat keeps the process light. A change process that takes three weeks per request gets bypassed in the corridor.',
-        'What goes wrong: a log that only holds the big requests, while the small ones come in through the back door. Or approved changes that never reach the schedule, so the plan no longer matches what is happening.\n\nIn agile projects this works differently: new wishes go on the backlog and the product owner chooses what drops off (see the Agile and Scrum module). A sharp question: “What drops off if this comes in?”',
+      parts: [
+        {
+          id: 'process',
+          title: 'A fixed process for changes',
+          teach: [
+            'One request you remember, twenty you do not. So you set up a fixed process: change control, a fixed route for every request to change the plan. Five steps: capture, analyse the impact, decide, implement and communicate.\n\nEvery request gets a line in the change log: number, date, who asks, what and why, the impact, the decision and who decided. One tab next to the decision log is enough.',
+            'The impact analysis looks beyond time and money. For each request ask: what does it do to the plan, the budget, the quality, the risks and the benefits, the return the project exists for?\n\nAlso ask: who else notices? An extra line in a pilot also affects the planner, maintenance and the supplier of the sensors. Estimate it with the people who do the work, not only behind your laptop.',
+          ],
+          why: [
+            'Requests that arrive in the corridor and by mail get lost and are decided twice or never. One fixed place makes every request follow the same route and be findable.',
+            'A change rarely affects only the part you see. Whoever looks only at money misses the consequences for plan, quality and people, which come back later as a new problem.',
+          ],
+          simpler: [
+            'Think of a mail room. Without pigeonholes every letter ends up in a heap and nobody knows what has been answered. With a fixed slot per step everyone sees where a letter is and who has to open it.',
+            'Think of building an extra room. It costs money, but it also affects the garden, the neighbours, the heating and your view. Whoever counts only the building cost gets more bills later.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.change.steps',
+              alt: 'Flow of the five steps of change control: capture, analyse the impact, decide, implement and communicate.',
+            },
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'mandate',
+          title: 'Who may decide what',
+          teach: [
+            'Not every change has to go to the steering group. Agree a mandate (delegated authority): who may decide alone up to what limit. For example: the project manager up to two days of work and no effect on the end date; the sponsor, the manager who pays for the project, up to 10% of the budget; above that the steering group.',
+            'Add up approved changes. Three times “small” can together exceed the sponsor’s limit. Three approved changes of 2, 3 and 4 days make 9 days together: well above the two days the project manager could decide alone.',
+          ],
+          why: [
+            'Deciding costs senior people’s time. A limit per person keeps small decisions with those who know the work and saves the sponsor’s time for what really counts.',
+            'Each change alone stays within the limit, but the consequences add up. Whoever looks only piece by piece sees too late that the total is bigger than anyone was allowed to decide.',
+          ],
+          simpler: [
+            'Think of a family: the children spend a tenner themselves, the parents decide on a hundred euros, and for a new car the whole family sits down. That way not every sweet needs a conversation.',
+            'Think of card payments: a coffee is small every time, but at the end of the month the bill is sizeable. You only see it when you add up all the small amounts.',
+          ],
+          ask: ['r2', 'r0'],
+        },
+        {
+          id: 'triage',
+          title: 'Sort fast and keep it light',
+          teach: [
+            'Triage is sorting requests quickly before you put much time into them: yes straight away (small, within mandate, fits the goal sentence), analyse (bigger or uncertain: look at the impact first) or no straight away (outside the goal). Do it weekly with the project manager, in a quarter of an hour.',
+            'That keeps the process light. A change process that takes three weeks per request gets bypassed through the corridor.\n\nWhat goes wrong: a log with only the big requests, while the small ones come in through the back door. Or approved changes that never reach the plan. A sharp question: “What drops out if this comes in?”',
+          ],
+          why: [
+            'Many requests are simple to decide and a heavy analysis would slow them needlessly. Sorting quickly sends the analysis time to the requests that deserve it.',
+            'People choose the route of least effort. If the process is too slow they go around it, and then the log no longer matches what really happens.',
+          ],
+          simpler: [
+            'Think of a first-aid post: a graze gets a plaster at once, a broken leg is examined first, and whoever does not belong is redirected. So nobody sits in the waiting room for long.',
+            'Think of a lift that is too slow: people take the stairs. A procedure that takes too long is bypassed in the same way. So you keep it light and log the small requests too.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'You are a junior Lean consultant at a metalworking company, on a 5S project (a method for putting workplaces in order) with a budget of 60 consultant days. Delegated authority: the project manager up to 5 days per change, the sponsor up to 10 days in total, above that the steering group.\n\nIn month two three requests come in. You put them in the log and do triage with the project manager. An extra warehouse area: 5 days. Photo boards for each workplace: 3 days. An audit app: outside the goal, no.\n\nYou add up: 5 + 3 = 8 days, under the sponsor’s 10, but an earlier change of 4 days brings the total to 12. You take the package to the sponsor, with what moves as a result.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      pictures: [{ id: 'pm.run.change.steps', after: 0, alt: 'Flow of the five steps of change control: capture, analyse the impact, decide, implement and communicate.' }],
-      example: {
-        kind: 'worked',
-        text: 'You are a junior Lean consultant at a metalworking company, on a 5S project (a method for putting workplaces in order) with a budget of 60 consultant days. Delegated authority: the project manager up to 5 days per change, the sponsor up to 10 days in total, above that the steering group.\n\nIn month two three requests come in. You put them in the log and do triage with the project manager. An extra warehouse area: 5 days. Photo boards for each workplace: 3 days. An audit app: outside the goal, no.\n\nYou add up: 5 + 3 = 8 days, under the sponsor’s 10, but an earlier change of 4 days brings the total to 12. You take the package to the sponsor, with what moves as a result.',
-      },
       said: 'What you hear in projects: “But that was agreed ages ago? I told you in the canteen.”',
       recall: [
         {
@@ -960,6 +1109,31 @@ export default {
           options: ['Bundling the requests for the next steering group, so it reviews them together', 'Making a full impact analysis of the requests as they come in', 'Giving client requests priority over those of the team', 'Sorting the requests quickly into yes straight away, analyse first or no straight away'],
           answer: 'Sorting the requests quickly into yes straight away, analyse first or no straight away',
           why: 'Triage sorts quickly, so analysis time goes to the requests that deserve it. Bundling leaves requests waiting for weeks, and a full analysis of everything makes the process heavy.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A request comes in and you follow the change control process. Put the five steps in order.',
+          kind: 'order',
+          items: [
+            'Capture the request in the change log',
+            'Analyse the impact on plan, budget, quality, risk and benefits',
+            'Let the person with the mandate decide',
+            'Implement the approved change',
+            'Tell those involved what was decided and what it means',
+          ],
+          why: 'First capture, then the impact, then the decision, then implement, and finally communicate.',
+        },
+        {
+          q: 'You do the weekly triage of change requests. Match each outcome to when it fits.',
+          kind: 'match',
+          pairs: [
+            ['Yes straight away', 'Small, within the mandate and fits the goal sentence'],
+            ['Analyse', 'Bigger or uncertain: look at the impact first'],
+            ['No straight away', 'The request falls outside the goal of the project'],
+            ['Change log', 'One list with every request, its impact and the decision'],
+          ],
+          why: 'Triage sorts quickly into yes, analyse or no; the log keeps what became of each request.',
         },
       ],
       situation: {
@@ -1005,20 +1179,71 @@ export default {
           why: 'Overlapping (fast-tracking) costs mostly risk, not money. Extra people (crashing) cost money, and speeding up outside the critical path does not change the end date.',
         },
       ],
-      teach: [
-        'The baseline plan is the approved scope, schedule and budget together: the scope baseline and the schedule baseline from the Plan module, plus the budget. You measure progress against it. Note: this is not the baseline in the sense of the measured starting point of the process.\n\nYou don’t change the baseline plan quietly. You measure against it, you report deviations, and only an approved change leads to a new baseline plan. Keep the old one, so you can show how the project changed.',
-        'A good budget has two reserves (PMI, PMBOK Guide); how to size them is in Plan (Risks in money and reserves). The contingency reserve is for known risks that may not happen, such as a late supplier. It sits inside the cost baseline, the budget the project manager steers on, and he manages it.\n\nThe management reserve is for what nobody saw coming. It sits outside the cost baseline; using it needs a decision from the sponsor. Sources differ in the details; agree at the start which reserve sits where.',
-        'Track how fast the contingency reserve is used up. If 60% is used when half the work is done, the rest is probably too tight. That is an early signal, even if the project is still green.\n\nIf the schedule slips, you have the two levers from Plan (Speeding up and tracking the schedule) to win back time on the critical path, the chain of tasks that sets the end date.',
-        'Crashing means putting extra people, overtime or money on critical-path tasks: it costs money, often from the reserve. Fast-tracking means doing tasks that were planned in sequence partly at the same time: it costs little money, but more risk of rework. Both only help on the critical path.\n\nAnd remember Brooks (1975): adding people to a late project often makes it later, because bringing them up to speed takes time.',
-        'When do you make a new baseline plan? When the deviation is structural and the steering group chooses a new course, for example after an exception report. Not every month to keep the colours green; then you measure nothing any more.\n\nExperts differ on how often that is acceptable. A rule of thumb from practice: at most at each stage boundary or after a major decision. A sharp question: “Which plan are we measuring against now, and who approved it?”',
+      parts: [
+        {
+          id: 'baseline',
+          title: 'The baseline, and when to renew',
+          teach: [
+            'The baseline plan is the approved scope, schedule and budget together. You measure progress against it. Note: this is something different from the baseline measurement, the measured starting point of the process.\n\nYou do not change the baseline plan quietly. You measure against it, you report deviations, and only an approved change leads to a new baseline plan. Keep the old one, so you can show how the project changed.',
+            'When do you make a new baseline plan? When the deviation is structural and the steering group chooses a new course, for example after an exception report: the report with which you ask the steering group for a decision when a limit is about to be exceeded. Not every month to keep the colours green; then you measure nothing any more.\n\nA sharp question: “Which plan are we measuring against now, and who approved it?”',
+          ],
+          why: [
+            'A ruler that moves with what you measure never shows a deviation. Only when the plan stays fixed can you see how much the project deviates from it.',
+            'A structural deviation stays, so the old plan no longer describes reality and a new course needs a new yardstick. For a temporary dip the plan should not change, because it recovers by itself.',
+          ],
+          simpler: [
+            'Think of a scale whose zero you keep shifting so you land on your target weight. You never see yourself gaining. Hold the zero fixed and write down when you change it on purpose.',
+            'Think of a route. If a bridge is closed for good, you choose a new route and use it from now on. If there is only short roadwork, you keep the old route and wait. It depends on how long it lasts.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'reserves',
+          title: 'Two reserves',
+          teach: [
+            'A good budget has two reserves (PMI, PMBOK). The contingency reserve is for known risks that may not happen, such as a late supplier. It sits in the cost baseline, the budget the project manager steers on, and they manage it.',
+            'The management reserve is for what nobody saw coming. It lies outside the cost baseline; using it needs a decision from the sponsor. Sources differ in the details; agree at the start which reserve sits where.\n\nWatch how fast the contingency reserve runs out. If 60% is used when half the work is done, the rest is probably too tight.',
+          ],
+          why: [
+            'Known risks are small and common enough to fit in the project manager’s budget, so they can absorb them themselves. That is why this reserve sits within their limit.',
+            'The unforeseen is big and uncertain, so the decision about it belongs to someone with more money and overview than the project manager. How fast the contingency reserve is used shows early whether the budget is right.',
+          ],
+          simpler: [
+            'Think of a household pot for small setbacks, like a flat tyre or an extra birthday present. You know something will come and you may dip into it without asking.',
+            'Think of an emergency fund at the bank that you do not simply touch. For a leaking roof you need your parents or a loan. And if your pot for small things is empty by mid-year, you know it was set too tight.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.replan.reserves',
+              alt: 'Tree of the two reserves: contingency reserve for known risks inside the baseline, managed by the project manager; management reserve for the unforeseen, outside it, decided by the sponsor.',
+            },
+          ],
+          ask: ['r2', 'r0'],
+        },
+        {
+          id: 'levers',
+          title: 'Winning time back',
+          teach: [
+            'If the schedule slips, you win time back on the critical path: the chain of tasks that determines the end date. What slows or speeds up outside that path does not change the end date.',
+            'Crashing means putting extra people, overtime or money on critical-path tasks: it costs money, often from the reserve. Fast-tracking is doing tasks that were in sequence partly at the same time: it costs little money, but more risk that you have to redo work.\n\nAnd remember Brooks’s law (1975): extra people on a late project often make it later, because bringing them up to speed takes time.',
+          ],
+          why: [
+            'The end date is the sum of the tasks that wait for each other. A task with slack may finish later without the end moving, so speeding it up gains nothing.',
+            'Crashing buys time with money, fast-tracking with risk, because tasks that waited for each other now start without each other’s result. New people have to be brought up to speed first, which costs the time of those already working.',
+          ],
+          simpler: [
+            'Think of a dinner where the soup takes longest. Chopping the salad faster does not help, as you can only eat when the soup is ready. To be faster, speed up the soup, not the salad.',
+            'Think of a house move that runs late. Hiring extra movers costs money, and you first have to explain where everything goes. Packing the kitchen while the living room is still being moved is faster, but sometimes you must repack boxes.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'You are a junior Lean consultant at a soft-drinks plant, on a project to improve a second filling line. Budget 200,000 euros, of which 30,000 is contingency reserve. The work is 50% done. 18,000 euros of contingency has been used on two late deliveries. On top of that the schedule is two weeks behind on the critical path: first install the new sensors (3 weeks), then train the operators (2 weeks). The project manager proposes hiring two extra technicians.',
+            ask: 'How much of the contingency reserve is used, what does that tell you, and which option do you propose to win back time?',
+            reveal: '18,000 / 30,000 = 60% used at 50% of the work: the reserve is running out faster than the work progresses. Report that now in the status.\n\nFor the time: look at fast-tracking first. Training can partly start on the sensors already installed, for less money and a small risk of a repeat session. Crashing with two technicians costs money from a reserve that is already tight, and bringing them up to speed takes time too. Put both options with cost and risk to the sponsor.',
+          },
+          ask: ['r1', 'c1'],
+        },
       ],
-      pictures: [{ id: 'pm.run.replan.reserves', after: 1, alt: 'Tree of the two reserves: contingency for known risks inside the baseline, managed by the project manager; management reserve for the unforeseen, outside it, decided by the sponsor.' }],
-      example: {
-        kind: 'faded',
-        text: 'You are a junior Lean consultant at a soft-drinks plant, on a project to improve a second filling line. Budget 200,000 euros, of which 30,000 is contingency reserve. The work is 50% done. 18,000 euros of contingency has been used on two late deliveries. On top of that the schedule is two weeks behind on the critical path: first install the new sensors (3 weeks), then train the operators (2 weeks). The project manager proposes hiring two extra technicians.',
-        ask: 'How much of the contingency reserve is used, what does that tell you, and which option do you propose to win back time?',
-        reveal: '18,000 / 30,000 = 60% used at 50% of the work: the reserve is running out faster than the work progresses. Report that now in the status.\n\nFor the time: look at fast-tracking first. Training can partly start on the sensors already installed, for less money and a small risk of a repeat session. Crashing with two technicians costs money from a reserve that is already tight, and bringing them up to speed takes time too. Put both options with cost and risk to the sponsor.',
-      },
       said: 'What you hear in projects: “We’ll just adjust the plan a bit, then we’re back on green.”',
       recall: [
         {
@@ -1046,6 +1271,34 @@ export default {
           options: ['Adjust the plan month by month, so the colours stay green', 'Get a new baseline plan approved and keep the old one', 'Leave the old baseline as it is and update the forecast', 'Replace the old baseline and discard it, the new one is the truth'],
           answer: 'Get a new baseline plan approved and keep the old one',
           why: 'A structural change of course calls for an approved new baseline plan, with the old one kept to show how the project changed. Adjusting monthly to stay green means you no longer measure anything.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A project is behind and the steering group considers a new baseline plan. Which situations justify it? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The deviation is structural and the steering group chooses a new course after an exception report',
+            'The project manager wants the colours in the report to turn green again',
+            'The project has taken a new course that the steering group has approved',
+            'A supplier is a week late, but the team makes it up without a decision',
+          ],
+          answers: [
+            'The deviation is structural and the steering group chooses a new course after an exception report',
+            'The project has taken a new course that the steering group has approved',
+          ],
+          why: 'A new baseline plan belongs to a structural deviation with an approved new course. Wanting green or a small delay the team makes up does not justify it.',
+        },
+        {
+          q: 'You explain how to speed up the critical path and what the reserves do. Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Contingency reserve', 'For known risks, inside the cost baseline, managed by the project manager'],
+            ['Management reserve', 'For the unforeseen, outside the cost baseline, decided by the sponsor'],
+            ['Crashing', 'Extra people, overtime or money on critical-path tasks'],
+            ['Fast-tracking', 'Doing tasks partly at the same time, with more risk of rework'],
+          ],
+          why: 'The two reserves differ in who decides about them; crashing costs money and fast-tracking costs risk.',
         },
       ],
       situation: {
@@ -1092,19 +1345,79 @@ export default {
           why: 'What has been spent does not come back. Only future costs and returns change with your decision.',
         },
       ],
-      teach: [
-        'Sometimes it is not only the schedule that no longer fits, but the goal itself. The market changes, a new director chooses differently, or the expected savings turn out much smaller. Then the question is no longer “how do we finish it?” but “should we still finish it, and in what form?”\n\nPRINCE2 calls this continued business justification: the project must stay worthwhile at every moment, not just at the start. After Analyse, DMAIC lets the scope change if the cause lies elsewhere, at the tollgate, not unnoticed.',
-        'Two traps keep bad projects alive. Sunk costs are costs already incurred that will not come back. Arkes and Blumer (1985) showed that people who have already invested rate the chance of success higher.\n\nEscalation of commitment is investing more and more in a chosen course because you chose it yourself (Staw, 1976). “We can’t stop now, we’re in too deep.”',
-        'Protect yourself with kill criteria: conditions agreed at the start under which the project stops or is reviewed. For example: “If the pilot removes less than 5% of downtime after eight weeks, we review the approach.” Agreeing in advance is easier than in the middle of the project.\n\nTest the decision against the business case: the reasoning on costs, returns and risks. Update it using only future costs and returns.',
-        'There are usually more options than continue or stop. Shrink the scope to the part with the most value. Pause until a condition is met. Or steer towards another goal that does have value.\n\nStopping is not failure if you do it well: record what you learned, hand over what is usable, and thank the team visibly. Restarting a stuck project is covered in the When you’re stuck module.',
-        'What goes wrong: nobody dares to say it, because the sponsor came up with the project. As an outsider you can ask the question, carefully and first in private.\n\nExperts differ on who should prepare the decision. Some bring in an independent reviewer, because the project’s own team is too involved. A sharp question: “If we had to decide today whether to start this project, knowing what we know now, would we?”',
+      parts: [
+        {
+          id: 'case',
+          title: 'Is the project still worth it?',
+          teach: [
+            'Sometimes not only the plan no longer holds, but the goal too. The market changes, a new director chooses differently, or the expected saving turns out much smaller. Then the question is no longer “how do we finish it?” but “should we still finish it, and in what form?”\n\nPRINCE2 calls this continued business justification: the project must stay worth it at every moment, not only at the start.',
+            'Test the decision against the business case: the justification of costs, returns and risks. Update it using only future costs and returns. If finishing costs another 20,000 euros and then returns 30,000, continuing is worth 10,000, whatever has already been spent.\n\nIn DMAIC the scope may change after Analyse if the cause turns out to lie elsewhere, at the tollgate and not unnoticed.',
+          ],
+          why: [
+            'A decision to start rests on expected costs and returns. If those change, the trade-off changes, even if the plan still holds.',
+            'A decision only changes what is still to come. What has already been spent is fixed whether you continue or stop, so it cannot make the difference between the two choices.',
+          ],
+          simpler: [
+            'Think of a house you are renovating. If halfway it is clear the neighbour is building a block in front of your view, you wonder whether the expensive conservatory still makes sense. The building plan holds, but the reason is gone.',
+            'Think of a concert ticket you have already bought. Whether you go or not, the money is gone. You only ask: is the evening still worth it to me, now it rains and I have to drive? Only what is still to come counts.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'sunk',
+          title: 'Sunk costs and escalation',
+          teach: [
+            'Two traps keep bad projects alive. Sunk costs are costs that have already been incurred and will not come back. Arkes and Blumer (1985) showed that people who have already invested rate the chance of success higher.',
+            'Escalation of commitment is investing more and more in a chosen course because you chose it yourself (Staw, 1976). “We can’t stop now, we’re in so deep already.”',
+          ],
+          why: [
+            'Stopping turns the earlier spending into a loss, and that feels more painful than new spending. So a mind wants to earn the amount back instead of calculating anew.',
+            'Whoever chose a course feels their own judgement at stake. Investing more then seems wiser than admitting the choice was wrong.',
+          ],
+          simpler: [
+            'Think of an empty cinema showing a bad film. You stay because you paid. But whether you stay or leave, the money is gone: only the question whether you value the rest of the film belongs in the decision.',
+            'Think of someone in a casino who stakes once more after each loss, to win it back. They bet more and more on the same spot, because stopping feels like admitting the first bet was wrong.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'kill',
+          title: 'Kill criteria and other options',
+          teach: [
+            'Protect yourself with kill criteria: conditions agreed at the start under which the project stops or is reviewed. For example: “If after eight weeks the pilot removes less than 5% downtime, we review the approach.” Agreeing beforehand is easier than in the middle of the project.',
+            'There are usually more options than going on or stopping. Shrink the scope to the part with the most value. Pause until a condition is met. Or steer towards another goal that does have value.\n\nStopping is not failing if you do it well: record what you learned, hand over what is usable, and thank the team visibly.',
+          ],
+          why: [
+            'Beforehand nobody has put money or reputation into the course yet, so the judgement is sober. In the middle of the project every limit feels like an attack on whoever chose the course.',
+            'A project is a bundle of parts, and not every part loses equal value. By choosing what still pays off you keep the part that still returns and let go of the part that no longer does.',
+          ],
+          simpler: [
+            'Think of a mountain hike where you agree: at two o’clock we turn around, whatever happens. It is much easier to decide that at home at the table than struggling on a slope just below the summit.',
+            'Think of a garden that has grown too big. You need not keep everything or tear it all out. You keep the patch you enjoy and let the rest quietly overgrow. That is how you shrink the garden.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'ask',
+          title: 'Daring to ask the question',
+          teach: [
+            'What goes wrong: nobody dares to say it, because the sponsor came up with the project. As an outsider you can ask the question, carefully and first in private.\n\nExperts differ on who should prepare the decision. Some bring in an independent reviewer, because the team itself is too involved. A sharp question: “If we had to choose today whether to start this project, with what we know now, would we do it?”',
+          ],
+          why: [
+            'Someone who thought up the project has their face in it, and their team dares not contradict them. An outsider has less to lose and can ask the question without anyone having to lose face.',
+          ],
+          simpler: [
+            'Think of a new colleague who asks without judgement: why do we actually do it this way? Everyone who has done it that way for years feels almost forced to defend it. A newcomer can ask the questions the rest dare not start.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'You are a junior Lean consultant at a building-materials wholesaler, on a project to redesign the warehouse. 150,000 euros have been spent. Finishing costs another 90,000 euros. The expected saving was 120,000 euros a year, but because the largest customer is leaving it is now 70,000 euros a year. The business case counts two years. The sponsor says: “We’ve already spent 150,000, we’re just going to finish this.”',
+            ask: 'Is continuing still worthwhile, and how do you raise it with the sponsor?',
+            reveal: 'Only the future counts: 70,000 × 2 = 140,000 euros return against 90,000 euros cost, so continuing still yields 50,000 euros. The 150,000 doesn’t count.\n\nSo continuing is defensible, but for the right reason. Say in private: “I think finishing is right, but not because of what is already spent. With the new numbers it still yields 50,000. Shall we also check whether a smaller version yields more?”',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'You are a junior Lean consultant at a building-materials wholesaler, on a project to redesign the warehouse. 150,000 euros have been spent. Finishing costs another 90,000 euros. The expected saving was 120,000 euros a year, but because the largest customer is leaving it is now 70,000 euros a year. The business case counts two years. The sponsor says: “We’ve already spent 150,000, we’re just going to finish this.”',
-        ask: 'Is continuing still worthwhile, and how do you raise it with the sponsor?',
-        reveal: 'Only the future counts: 70,000 × 2 = 140,000 euros return against 90,000 euros cost, so continuing still yields 50,000 euros. The 150,000 doesn’t count.\n\nSo continuing is defensible, but for the right reason. Say in private: “I think finishing is right, but not because of what is already spent. With the new numbers it still yields 50,000. Shall we also check whether a smaller version yields more?”',
-      },
       said: 'What you hear in projects: “We’re in so deep now, stopping isn’t an option any more.”',
       recall: [
         {
@@ -1132,6 +1445,34 @@ export default {
           options: ['“Would we start this project today, knowing what we know now?”', '“How much have we already spent, compared with the budget?”', '“Could we still save the project by expanding the team?”', '“Who thought of this project and who has to finish it?”'],
           answer: '“Would we start this project today, knowing what we know now?”',
           why: 'That question looks only at the future, without the weight of earlier choices. The spending or expanding the team keep the focus on the past or on carrying on.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A sponsor doubts whether a project should continue. Which of these amounts count in that decision? Select all that apply.',
+          kind: 'all',
+          options: [
+            'What finishing will still cost',
+            'What has been spent so far',
+            'The expected return once the project is finished',
+            'The hours the team has already put in',
+          ],
+          answers: [
+            'What finishing will still cost',
+            'The expected return once the project is finished',
+          ],
+          why: 'Only what is still to come changes through the decision. What has already been spent, in money or hours, is sunk and does not belong in it.',
+        },
+        {
+          q: 'You discuss a stalled project with a colleague. Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Sunk costs', 'Costs that have already been incurred and will not come back'],
+            ['Escalation of commitment', 'Investing more and more because you chose the course yourself'],
+            ['Kill criteria', 'Conditions agreed beforehand under which the project stops or is reviewed'],
+            ['Continued justification', 'The project must stay worth it at every moment'],
+          ],
+          why: 'The first two are traps that keep bad projects alive; kill criteria and continued justification are your protection against them.',
         },
       ],
       situation: {
