@@ -2071,17 +2071,91 @@ export default {
           "why": "Lessen veranderen alleen iets als ze acties worden waar iemand eigenaar van is. Een verslag zonder eigenaar belandt in de la."
         }
       ],
-      "teach": [
-        "Een terugblik (retrospective, vaak “retro”) is een gestructureerde blik terug: wat herhalen we, wat veranderen we? Simpel format: teken een tijdlijn van het project op de muur en laat iedereen hoogte- en dieptepunten aangeven. Dan drie vragen: wat ging goed, wat niet, en wat doen we de volgende keer anders?\n\nTrek 60 tot 90 minuten uit, met het klantteam, niet alleen de consultants. Veel bedrijven noemen het een evaluatie of “lessons learned”. In DMAIC hoort de terugblik bij het eind van Control; een korte per fasepoort helpt ook.",
-        "Psychologische veiligheid komt eerst: het gedeelde gevoel dat je iets kunt zeggen zonder gestraft of uitgelachen te worden. Mensen vertellen alleen wat er echt gebeurde als het veilig voelt.\n\nBegin als leider bij jezelf: noem één ding dat jij anders zou doen. Laat mensen eerst op post-its schrijven en dan praten, zodat de stille stemmen meetellen. Praat over wat er gebeurde en waarom, niet over wie faalde. Maakt de sponsor mensen stil, doe dan een aparte sessie zonder hem.",
-        "Maak van elke les een actie. “De communicatie kan beter” verandert niks. “Volgend project: de ploegleiders horen een week eerder over veranderingen dan de operators; eigenaar: de operations manager” wel.\n\nKies er twee of drie, geen twintig, elk met een eigenaar en een moment waarop hij gebruikt wordt, zoals de volgende kick-off. Check later of dat ook gebeurde; anders belandt de lijst in de la met oude lessons learned.",
-        "Waar experts over discussiëren. Norm Kerths “prime directive” (2001) vraagt iedereen aan te nemen dat mensen hun best deden met wat ze toen wisten. Critici zeggen dat je daarmee echte problemen kunt toedekken, zoals een manager die nooit besliste.\n\nTweede discussie: moet de begeleider (facilitator), degene die de sessie leidt, neutraal zijn? Bij een gespannen project zeggen de meesten ja: vraag een collega van buiten het project, dan kun jij zelf meedoen.",
-        "De mensenkant: een terugblik kan omslaan in schuldigen zoeken. Gaat het die kant op, stuur dan terug: “Laten we kijken naar wat het moeilijk maakte, niet naar wie.”\n\nWeet je niet hoe je een gespannen moment aanpakt, pauzeer dan en vraag de groep: “Wat hebben we nodig om hier veilig over te praten?” Een scherpe slotvraag: “Wat is het ene ding van vandaag dat jij echt anders gaat doen?”"
+      "parts": [
+        {
+          "id": "format",
+          "title": "Een simpele terugblik",
+          "teach": [
+            "Een terugblik (retrospective, vaak “retro”) is een gestructureerde blik terug: wat herhalen we, wat veranderen we? Simpel format: teken een tijdlijn van het project op de muur en laat iedereen hoogte- en dieptepunten aangeven. Dan drie vragen: wat ging goed, wat niet, en wat doen we de volgende keer anders?",
+            "Trek 60 tot 90 minuten uit, met het klantteam, niet alleen de consultants. Veel bedrijven noemen het een evaluatie of “lessons learned”. In DMAIC hoort de terugblik bij het eind van Control; een korte per fasepoort helpt ook."
+          ],
+          "why": [
+            "Iedereen ziet het project vanuit zijn eigen hoek. Een tijdlijn op de muur zet die hoeken naast elkaar, zodat een gedeeld verhaal ontstaat in plaats van losse herinneringen.",
+            "De mensen van de klant hebben het project van binnen meegemaakt en moeten straks met het resultaat verder. Zonder hen leer je alleen wat het bureau vond."
+          ],
+          "simpler": [
+            "Denk aan een groep wandelaars die na een lange tocht samen de route op een kaart natekent. Ze wijzen aan waar het mooi was en waar het zwaar werd, en kiezen dan wat ze een volgende keer anders doen.",
+            "Denk aan een voetbalteam dat na het seizoen de nabespreking doet met spelers én trainers. Laat je alleen de trainer praten, dan krijg je een scheef beeld van wat er op het veld gebeurde."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "safety",
+          "title": "Veiligheid eerst",
+          "teach": [
+            "Psychologische veiligheid komt eerst: het gedeelde gevoel dat je iets kunt zeggen zonder gestraft of uitgelachen te worden. Mensen vertellen alleen wat er echt gebeurde als het veilig voelt. Begin als leider bij jezelf: noem één ding dat jij anders zou doen.",
+            "Laat mensen eerst op post-its schrijven en dan praten, zodat de stille stemmen meetellen. Praat over wat er gebeurde en waarom, niet over wie faalde. Maakt de sponsor mensen stil, doe dan een aparte sessie zonder hem."
+          ],
+          "why": [
+            "Wie bang is voor een reactie, zwijgt of vertelt de nette versie. Noemt de leider eerst een eigen fout, dan ziet de groep dat dit ongestraft kan en durven anderen het ook.",
+            "Wie het eerst praat, stuurt de rest. Eerst schrijven haalt ieders mening op voordat de groep naar één verhaal trekt, en een baas in de kamer laat mensen hun woorden wegen."
+          ],
+          "simpler": [
+            "Denk aan een klas waar de leraar zelf vertelt welke fout hij vorig jaar maakte. Daarna steken leerlingen sneller hun vinger op met wat zij niet snapten, want het is veilig om het te zeggen.",
+            "Denk aan een vergadering waar de voorzitter eerst iedereen een briefje laat invullen over een voorstel. Zo spreekt niet alleen de luidste. Zit de baas erbij en wordt iedereen stil, dan praat je beter zonder hem."
+          ],
+          "ask": [
+            "r1",
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "action",
+          "title": "Van les naar actie",
+          "teach": [
+            "Maak van elke les een actie. “De communicatie kan beter” verandert niks. “Volgend project: de ploegleiders horen een week eerder over veranderingen dan de operators; eigenaar: de operations manager” wel.",
+            "Kies er twee of drie, geen twintig, elk met een eigenaar en een moment waarop hij gebruikt wordt, zoals de volgende kick-off. Check later of dat ook gebeurde; anders belandt de lijst in de la met oude lessons learned."
+          ],
+          "why": [
+            "Een les zonder eigenaar en moment is een wens: niemand weet wie het moet doen, dus gebeurt het niet. Een actie zegt wie wat wanneer doet.",
+            "Met een lange lijst begint niemand echt, en niemand houdt hem bij. Een korte lijst die je later nakijkt wordt gedaan; een lange belandt in de la."
+          ],
+          "simpler": [
+            "Denk aan goede voornemens. “Ik ga gezonder eten” gebeurt niet. “Elke woensdag kook ik groenten, en mijn partner houdt het bij” wel.",
+            "Denk aan een boodschappenlijstje. Met een paar dingen erop kom je thuis met wat je nodig had. Met een lijst van een hele pagina vergeet je de helft en leg je het briefje weg."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Aan het eind van een project bij een netbeheerder houd je een terugblik van 75 minuten met zes mensen van de klant en je collega. Op de tijdlijn is het dieptepunt duidelijk: week 6 tot 9, toen de systeemtoegang te laat was.\n\nJe begint: “Eén ding dat ik anders zou doen: ik had het toegangsprobleem in week 3 moeten escaleren, bij de sponsor neerleggen, niet in week 6.” Daarna schrijft iedereen op post-its.\n\nThema’s: de pilot, de kleine eerste proef, werkte omdat twee planners hem mee ontwierpen; de buitendienst hoorde het te laat. Acties: bij de volgende uitrol zitten de teamleiders van de buitendienst vanaf week 1 in het ontwerp (eigenaar: hoofd uitvoering); IT-toegang wordt in de eerste week van elk project aangevraagd (eigenaar: de PMO-lead, die het projectbureau leidt)."
+          },
+          "ask": [
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "blame",
+          "title": "Schuld en neutraliteit",
+          "teach": [
+            "Waar experts over discussiëren. Norm Kerths “prime directive” (2001) vraagt iedereen aan te nemen dat mensen hun best deden met wat ze toen wisten. Critici zeggen dat je daarmee echte problemen kunt toedekken, zoals een manager die nooit besliste. Tweede discussie: moet de begeleider (facilitator), degene die de sessie leidt, neutraal zijn? Bij een gespannen project zeggen de meesten ja: vraag een collega van buiten het project, dan kun jij zelf meedoen.",
+            "De mensenkant: een terugblik kan omslaan in schuldigen zoeken. Gaat het die kant op, stuur dan terug: “Laten we kijken naar wat het moeilijk maakte, niet naar wie.” Weet je niet hoe je een gespannen moment aanpakt, pauzeer dan en vraag de groep: “Wat hebben we nodig om hier veilig over te praten?” Een scherpe slotvraag: “Wat is het ene ding van vandaag dat jij echt anders gaat doen?”"
+          ],
+          "why": [
+            "De prime directive neemt de angst weg dat een fout je persoonlijk wordt aangerekend, dus mensen praten eerlijker. Het onderzoek en de praktijk zijn verdeeld: de kritiek is dat een echt probleem zo ook buiten beeld kan blijven.",
+            "Een groep die zich aangevallen voelt, gaat zich verdedigen. Kijk je naar wat het moeilijk maakte, dan blijft de aandacht bij oorzaken die je kunt veranderen."
+          ],
+          "simpler": [
+            "Denk aan de nabespreking na een bijna-ongeluk in de luchtvaart. Je neemt aan dat de piloot zijn best deed en kijkt naar het systeem. Soms zit het probleem wel bij één persoon, en dat zie je zo niet.",
+            "Denk aan twee huisgenoten die ruzie krijgen over wie de afwas liet staan. Vraag je wie het deed, dan verdedigen ze zich. Vraag je wat het moeilijk maakte, dan zoeken ze samen een oplossing."
+          ],
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Aan het eind van een project bij een netbeheerder houd je een terugblik van 75 minuten met zes mensen van de klant en je collega. Op de tijdlijn is het dieptepunt duidelijk: week 6 tot 9, toen de systeemtoegang te laat was.\n\nJe begint: “Eén ding dat ik anders zou doen: ik had het toegangsprobleem in week 3 moeten escaleren, bij de sponsor neerleggen, niet in week 6.” Daarna schrijft iedereen op post-its.\n\nThema’s: de pilot, de kleine eerste proef, werkte omdat twee planners hem mee ontwierpen; de buitendienst hoorde het te laat. Acties: bij de volgende uitrol zitten de teamleiders van de buitendienst vanaf week 1 in het ontwerp (eigenaar: hoofd uitvoering); IT-toegang wordt in de eerste week van elk project aangevraagd (eigenaar: de PMO-lead, die het projectbureau leidt)."
-      },
       "said": "Wat je hoort in projecten: “Lessons learned? Die hebben we vorige keer ook opgeschreven. Er gebeurt nooit iets mee.”",
       "recall": [
         {
@@ -2127,6 +2201,46 @@ export default {
           ],
           "answer": "“Laten we kijken naar wat het moeilijk maakte, niet naar wie het deed.”",
           "why": "Het stuurt terug naar oorzaken, en daar zit het leren. Wie noemen maakt de volgende spreker voorzichtig."
+        },
+        {
+          "q": "Je organiseert de terugblik aan het eind van een project. Wie nodig je uit?",
+          "options": [
+            "Het klantteam samen met de consultants",
+            "De consultants onderling, zodat ze openlijk kunnen praten",
+            "De sponsor en de directie, zodat de besluiten meteen kloppen",
+            "De ploegleiders van de klant, zonder de consultants"
+          ],
+          "answer": "Het klantteam samen met de consultants",
+          "why": "De mensen van de klant hebben het project van binnen meegemaakt en moeten met het resultaat verder. Zonder hen leer je maar de helft."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Zet de onderdelen van een terugblik in de juiste volgorde.",
+          "kind": "order",
+          "items": [
+            "Een tijdlijn van het project tekenen en hoogte- en dieptepunten laten aangeven",
+            "De drie vragen stellen: wat ging goed, wat niet, wat doen we anders",
+            "De lessen omzetten in twee of drie acties, met eigenaar en moment",
+            "Later nagaan of de acties zijn gebruikt"
+          ],
+          "why": "Eerst haal je de feiten op, dan trek je lessen, dan maak je daar acties van en pas daarna kun je nakijken of ze zijn gedaan."
+        },
+        {
+          "q": "Welke acties zijn goed geformuleerd? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "De communicatie moet de volgende keer beter",
+            "IT-toegang wordt in week 1 van een project aangevraagd; eigenaar: de PMO-lead",
+            "De teamleiders van de buitendienst zitten vanaf week 1 in het ontwerp; eigenaar: hoofd uitvoering",
+            "Er moet meer aandacht komen voor de planners",
+            "We zouden dit eigenlijk vaker moeten doen"
+          ],
+          "answers": [
+            "IT-toegang wordt in week 1 van een project aangevraagd; eigenaar: de PMO-lead",
+            "De teamleiders van de buitendienst zitten vanaf week 1 in het ontwerp; eigenaar: hoofd uitvoering"
+          ],
+          "why": "Een goede actie is concreet en heeft een eigenaar en een moment. De andere drie zijn wensen die niemand hoeft op te pakken."
         }
       ],
       "situation": {
@@ -2192,17 +2306,88 @@ export default {
           "why": "Een concrete vraag krijgt een concreet antwoord; een algemene krijgt “prima”."
         }
       ],
-      "teach": [
-        "Reflectie betekent terugkijken op je eigen aandeel, niet op het project. Neem na elk project een uur voor jezelf. Drie vragen: wat ging goed dankzij wat ik deed, wat zou ik anders doen, en wat heb ik geleerd over klanten, methodes of mezelf?\n\nSchrijf het op. Over twee jaar vertelt het patroon over projecten heen je meer dan één project ooit kan.",
-        "Haal feedback op bij de klant en een collega. Stel een concrete feedbackvraag, persoonlijk of telefonisch, niet via een formulier: “Wat is één ding dat ik moet blijven doen? Eén ding dat ik anders moet doen?”\n\nLuister, bedank, en verdedig je niet. Verrast iets je, vraag dan om een voorbeeld: “Wanneer zag je dat?” Feedback die schuurt is vaak de nuttigste.",
-        "Bouw je eigen verzameling op: per project één casus (case history) op één A4. Situatie, wat je deed, het resultaat in cijfers, wat je leerde. Laat vertrouwelijke klantdata weg.\n\nGebruik het in je ontwikkelgesprek, het vaste gesprek met je manager over hoe je groeit; ter voorbereiding op de volgende klant; en om geloofwaardige verhalen te vertellen: “Bij een netbeheerder brachten we de afzeggingen in de laatste week van 18 naar 7% door…” Met concrete casussen bouw je als consultant vertrouwen op.",
-        "Waar experts over discussiëren. Kolbs leercyclus (1984) zegt dat je pas van ervaring leert als je reflecteert, een conclusie trekt en het de volgende keer uitprobeert; zonder die laatste stap is reflecteren alleen herinneren. Marshall Goldsmith kiest liever “feedforward”: ideeën voor de toekomst in plaats van een oordeel over het verleden, want het verleden ga je verdedigen.\n\nHoe dan ook: je blinde vlek, wat anderen in jou zien en jij niet, zie je alleen via anderen.",
-        "De mensenkant: om feedback vragen voelt ongemakkelijk, zeker als het project zwaar was. Doe het toch; klanten waarderen het.\n\nWeet je niet waar je aan moet werken, vraag dan een senior collega die je aan het werk zag: “Wat zou mij effectiever maken bij een klant?” Typische fout: alleen reflecteren na slechte projecten. Goede projecten verbergen ook lessen. Een scherpe vraag aan jezelf: “Wat heb ik in dit project vermeden?”"
+      "parts": [
+        {
+          "id": "reflect",
+          "title": "Terugkijken op jezelf",
+          "teach": [
+            "Reflectie betekent terugkijken op je eigen aandeel, niet op het project. Neem na elk project een uur voor jezelf. Drie vragen: wat ging goed dankzij wat ik deed, wat zou ik anders doen, en wat heb ik geleerd over klanten, methodes of mezelf? Schrijf het op. Over twee jaar vertelt het patroon over projecten heen je meer dan één project ooit kan."
+          ],
+          "why": [
+            "Wat je niet opschrijft, vergeet je of kleur je achteraf. Een lijst per project laat zien wat steeds terugkomt, en dat zie je in één project niet."
+          ],
+          "simpler": [
+            "Denk aan een hardloper die na elke training in een schrift noteert hoe het ging. Na een jaar ziet die dat hij altijd te snel begint. Dat patroon zie je niet na één rondje."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "feedback",
+          "title": "Feedback ophalen",
+          "teach": [
+            "Haal feedback op bij de klant en een collega. Stel een concrete feedbackvraag, persoonlijk of telefonisch, niet via een formulier: “Wat is één ding dat ik moet blijven doen? Eén ding dat ik anders moet doen?”",
+            "Luister, bedank, en verdedig je niet. Verrast iets je, vraag dan om een voorbeeld: “Wanneer zag je dat?” Feedback die schuurt is vaak de nuttigste."
+          ],
+          "why": [
+            "In een direct gesprek ziet iemand je reactie en krijgt hij ruimte voor een eerlijk, concreet antwoord. Een formulier of een zaal nodigt uit tot beleefde algemeenheden.",
+            "Verdedigen laat de ander merken dat feedback gedoe kost, en dan houdt hij op. Een vraag om een voorbeeld laat zien dat je het wilt begrijpen, en levert meer op."
+          ],
+          "simpler": [
+            "Denk aan een kapper die na het knippen vraagt: “Zit het zoals je wilt, of moet de zijkant korter?” Een concrete vraag in persoon levert een eerlijk antwoord. Een lijst met tien vragen krijgt beleefde antwoorden.",
+            "Denk aan een kok die hoort dat de soep te zout is. Zegt hij “maar het recept klopt”, dan zegt de gast de volgende keer niets meer. Vraagt hij “bij welke hap merkte je het?”, dan weet hij wat hij moet doen."
+          ],
+          "ask": [
+            "r3",
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "casus",
+          "title": "Je eigen casussen",
+          "teach": [
+            "Bouw je eigen verzameling op: per project één casus (case history) op één A4. Situatie, wat je deed, het resultaat in cijfers, wat je leerde. Laat vertrouwelijke klantdata weg.",
+            "Gebruik het in je ontwikkelgesprek, het vaste gesprek met je manager over hoe je groeit; ter voorbereiding op de volgende klant; en om geloofwaardige verhalen te vertellen: “Bij een netbeheerder brachten we de afzeggingen in de laatste week van 18 naar 7% door…” Met concrete casussen bouw je als consultant vertrouwen op."
+          ],
+          "why": [
+            "Een verhaal met situatie, aanpak en cijfers kun je navertellen en terugvinden, en je leert er iets van. Vertrouwelijke data laat je weg omdat het de afspraak met de klant schendt.",
+            "Een casus met cijfers laat zien dat je iets kunt, zonder dat je erover opschept. Een concreet verhaal blijft hangen waar een algemene bewering verdwijnt."
+          ],
+          "simpler": [
+            "Denk aan een kok die van elk gerecht dat hij maakte een kaartje bewaart: wat, hoe, en wat de gasten ervan vonden. Zo hoeft hij nooit opnieuw te bedenken hoe hij het deed.",
+            "Denk aan een kleermaker die vertelt: “Vorige week verwerkte ik hetzelfde probleem aan een jas, zo.” Dat overtuigt meer dan “ik ben goed met jassen”."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Na een project bij een metaalbedrijf neem je een uur. Ging goed: het koffiegesprek met de sceptische insteller, die de machines klaarmaakt, kreeg hem mee.\n\nAnders: vanaf week 2 wachtte ik drie weken met het escaleren van de IT-vertraging, omdat ik niet wilde overkomen alsof ik het niet aankon. Geleerd: senior klanten horen slecht nieuws liever vroeg.\n\nJe belt de plantmanager: “Eén ding dat ik de volgende keer anders moet doen?” Hij zegt: “Kom eerder naar me toe als iets vastzit. Ik hoor het liever in week 2.” Dezelfde boodschap.\n\nJe casus-A4: “Metaalbedrijf, weekplanning, leverbetrouwbaarheid 78 naar 91%; les: escaleren in week 2, niet in week 5.”"
+          },
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "growth",
+          "title": "Leren en blinde vlekken",
+          "teach": [
+            "Waar experts over discussiëren. Kolbs leercyclus (1984) zegt dat je pas van ervaring leert als je reflecteert, een conclusie trekt en het de volgende keer uitprobeert; zonder die laatste stap is reflecteren alleen herinneren. Marshall Goldsmith kiest liever “feedforward”: ideeën voor de toekomst in plaats van een oordeel over het verleden, want het verleden ga je verdedigen. Hoe dan ook: je blinde vlek, wat anderen in jou zien en jij niet, zie je alleen via anderen.",
+            "De mensenkant: om feedback vragen voelt ongemakkelijk, zeker als het project zwaar was. Doe het toch; klanten waarderen het. Weet je niet waar je aan moet werken, vraag dan een senior collega die je aan het werk zag: “Wat zou mij effectiever maken bij een klant?” Typische fout: alleen reflecteren na slechte projecten. Goede projecten verbergen ook lessen. Een scherpe vraag aan jezelf: “Wat heb ik in dit project vermeden?”"
+          ],
+          "why": [
+            "Terugkijken geeft een les, maar pas een ander gedrag de volgende keer maakt dat je er echt van leert. Kolb en Goldsmith verschillen: de een kijkt naar ervaring, de ander naar wat je nu kunt veranderen.",
+            "Je ziet je eigen gedrag van binnenuit. Wat anderen opvalt, kun je alleen horen als je het vraagt, en dat vraagt moed omdat het ongemakkelijk voelt."
+          ],
+          "simpler": [
+            "Denk aan iemand die na een wedstrijd de video terugkijkt maar nooit iets anders probeert. Hij weet het wel, maar verandert niets. Pas als hij de volgende keer iets anders speelt, leert hij.",
+            "Denk aan de achterkant van je eigen hoofd. Je kunt hem niet zien zonder spiegel of een ander die het zegt. Zo zie je ook je blinde vlek alleen via een ander."
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Na een project bij een metaalbedrijf neem je een uur. Ging goed: het koffiegesprek met de sceptische insteller, die de machines klaarmaakt, kreeg hem mee.\n\nAnders: vanaf week 2 wachtte ik drie weken met het escaleren van de IT-vertraging, omdat ik niet wilde overkomen alsof ik het niet aankon. Geleerd: senior klanten horen slecht nieuws liever vroeg.\n\nJe belt de plantmanager: “Eén ding dat ik de volgende keer anders moet doen?” Hij zegt: “Kom eerder naar me toe als iets vastzit. Ik hoor het liever in week 2.” Dezelfde boodschap.\n\nJe casus-A4: “Metaalbedrijf, weekplanning, leverbetrouwbaarheid 78 naar 91%; les: escaleren in week 2, niet in week 5.”"
-      },
       "said": "Wat je hoort in projecten: “Je deed het prima. Misschien de volgende keer wat zelfverzekerder.” Zulke vage feedback vraagt om een doorvraag: “Wanneer kwam ik onzeker over?”",
       "recall": [
         {
@@ -2248,6 +2433,49 @@ export default {
           ],
           "answer": "Persoonlijk of telefonisch, met één concrete vraag",
           "why": "In een direct gesprek geven mensen eerlijkere en concretere feedback dan in een formulier of voor een zaal."
+        },
+        {
+          "q": "Kolb zegt dat je pas van ervaring leert als je reflecteert én nog een stap zet. Welke stap?",
+          "options": [
+            "Een conclusie trekken en het de volgende keer uitproberen",
+            "De ervaring navertellen aan collega’s tijdens de lunch",
+            "Het project laten beoordelen door een onafhankelijke partij",
+            "De reflectie op papier zetten en in het archief bewaren"
+          ],
+          "answer": "Een conclusie trekken en het de volgende keer uitproberen",
+          "why": "Zonder die laatste stap is reflecteren alleen herinneren. Pas een ander gedrag de volgende keer maakt het leren."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Zet de stappen na een project in de juiste volgorde.",
+          "kind": "order",
+          "items": [
+            "Een uur reflecteren op je eigen aandeel, met de drie vragen",
+            "Feedback vragen bij de klant en een collega, persoonlijk of telefonisch",
+            "Een casus-A4 schrijven met situatie, aanpak, resultaat en les",
+            "De casus gebruiken in je ontwikkelgesprek en voor de volgende klant"
+          ],
+          "why": "Eerst kijk je zelf terug, dan haal je het beeld van anderen op, dan leg je het vast in een casus en daarna gebruik je die."
+        },
+        {
+          "q": "Koppel elke situatie aan de beste reactie.",
+          "kind": "match",
+          "pairs": [
+            [
+              "De klant geeft feedback die schuurt",
+              "Luisteren, bedanken en je niet verdedigen"
+            ],
+            [
+              "De feedback verrast je",
+              "Vragen om een voorbeeld: “Wanneer zag je dat?”"
+            ],
+            [
+              "Je wilt feedback ophalen na het project",
+              "Persoonlijk of telefonisch, met een concrete vraag"
+            ]
+          ],
+          "why": "Verdedigen stopt de feedback, een vraag om een voorbeeld haalt meer op, en een persoonlijk gesprek met een concrete vraag geeft eerlijker antwoorden dan een formulier."
         }
       ],
       "situation": {
@@ -2313,26 +2541,108 @@ export default {
           "why": "Verhalen ophalen vult makkelijk de hele tijd; dan eindigt de sessie zonder afspraken. Verdeel de tijd vooraf zodat er ruimte blijft voor het deel waar het om gaat: besluiten."
         }
       ],
-      "teach": [
-        "Een goede terugblik heeft een vaste opbouw. Esther Derby en Diana Larsen beschreven in Agile Retrospectives (2006) vijf fases: de toon zetten (set the stage), gegevens verzamelen, inzichten zoeken, besluiten wat je gaat doen, en afsluiten. Het boek komt van softwareteams die elke sprint een terugblik houden (zie de module Agile en Scrum); de opbouw werkt ook aan het eind van een project.\n\nVerdeel de tijd vooraf. Voor 90 minuten bijvoorbeeld: 10, 25, 25, 20 en 10. Zo blijft er tijd over voor het deel waar het om gaat: besluiten.",
-        "De toon zet je met een check-in: een kort rondje waarin iedereen in één woord of zin zegt hoe hij erbij zit. Wie in de eerste vijf minuten iets zegt, praat later makkelijker mee.\n\nVoor het verzamelen kies je een format dat bij de groep past. De tijdlijn werkt bij lange projecten. Bij korte projecten werkt de 4L (4Ls) goed: wat vond je goed (liked), wat leerde je (learned), wat miste je (lacked), waar verlangde je naar (longed for). Het format wordt toegeschreven aan Mary Gorman en Ellen Gottesdiener.",
-        "Bij inzichten zoeken vraag je steeds “waarom?” en groepeer je de post-its in thema’s. Daarna kies je wat je aanpakt met stippenstemmen (dot voting): iedereen krijgt drie stippen en plakt ze bij de thema’s die hij het belangrijkst vindt. Zo kiest de groep, niet de luidste stem.\n\nBesluit over twee of drie acties, elk met een eigenaar en een moment.",
-        "Sluit af met ROTI, return on time invested: iedereen geeft met zijn vingers een score van 0 tot 4 voor wat de sessie waard was voor de tijd. 0 is verspilde tijd, 2 is quitte, 4 is veel meer waard dan de tijd. Sommige teams gebruiken 1 tot 5.\n\nVraag wie laag scoorde wat hij miste. Zo verbeter je ook je volgende terugblik. De korte evaluatie met vier vragen, de after-action review, staat in de module Landen.",
-        "Waar experts over discussiëren: elke keer een nieuw format houdt de energie vast, zeggen sommigen; anderen zien het als speelgoed dat afleidt van de inhoud. Een vast skelet met een wisselend format is een gangbaar midden.\n\nPas het aan op spanning. Is er onrust tussen groepen, laat dan eerst anoniem schrijven, en houd de sponsor tot het besluitdeel buiten de zaal. Een scherpe vraag bij het ontwerpen: “Welk gesprek moet hier gevoerd worden dat anders niet gebeurt?”"
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.close.formats.phases",
-          "after": 0,
-          "alt": "Stroomschema van de vijf fases van een terugblik van 90 minuten met hun minuten: de toon zetten 10, gegevens verzamelen 25, inzichten zoeken 25, besluiten 20, afsluiten 10."
+          "id": "phases",
+          "title": "De vijf fases",
+          "teach": [
+            "Een goede terugblik heeft een vaste opbouw. Esther Derby en Diana Larsen beschreven in Agile Retrospectives (2006) vijf fases: de toon zetten (set the stage), gegevens verzamelen, inzichten zoeken, besluiten wat je gaat doen, en afsluiten. Het boek komt van softwareteams die in korte werkrondes werken en na elke ronde een terugblik houden; de opbouw werkt ook aan het eind van een project. Verdeel de tijd vooraf. Voor 90 minuten bijvoorbeeld: 10, 25, 25, 20 en 10. Zo blijft er tijd over voor het deel waar het om gaat: besluiten."
+          ],
+          "why": [
+            "Wie meteen besluit, kiest op het eerste verhaal. Een vaste volgorde laat eerst iedereen aan boord komen, dan feiten, dan begrip. De vooraf verdeelde tijd houdt ruimte vrij voor het besluit."
+          ],
+          "simpler": [
+            "Denk aan een kookworkshop met een vaste gang: eerst even kennismaken, dan de ingrediënten neerleggen, dan uitzoeken wat samen past, dan beslissen wat er op tafel komt en dan opruimen. Met tijd per stap blijft er ruimte voor het koken zelf."
+          ],
+          "pictures": [
+            {
+              "id": "pm.close.formats.phases",
+              "alt": "Stroomschema van de vijf fases van een terugblik van 90 minuten met hun minuten: de toon zetten 10, gegevens verzamelen 25, inzichten zoeken 25, besluiten 20, afsluiten 10."
+            }
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "checkin",
+          "title": "Check-in en 4L",
+          "teach": [
+            "De toon zet je met een check-in: een kort rondje waarin iedereen in één woord of zin zegt hoe hij erbij zit. Wie in de eerste vijf minuten iets zegt, praat later makkelijker mee.",
+            "Voor het verzamelen kies je een format dat bij de groep past. De tijdlijn werkt bij lange projecten. Bij korte projecten werkt de 4L (4Ls) goed: wat vond je goed (liked), wat leerde je (learned), wat miste je (lacked), waar verlangde je naar (longed for). Het format wordt toegeschreven aan Mary Gorman en Ellen Gottesdiener."
+          ],
+          "why": [
+            "Wie in de eerste minuten iets zegt, heeft de drempel al genomen. Daardoor is praten later minder spannend.",
+            "De vier vragen halen op wat mensen goed vonden én wat ze misten. Zo verzamel je niet alleen het negatieve, en kun je aan de lange of korte vorm van het project kiezen wat past."
+          ],
+          "simpler": [
+            "Denk aan een etentje waar iedereen bij binnenkomst één woord zegt over zijn dag. Daarna is niemand nog een vreemde, en praat het makkelijker.",
+            "Denk aan een nagesprek na een toneelavond. Je vraagt wat men mooi vond, wat men leerde, wat er ontbrak en waar men meer van had gewild. Zo krijg je meer dan alleen kritiek."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "choose",
+          "title": "Inzichten en stippenstemmen",
+          "teach": [
+            "Bij inzichten zoeken vraag je steeds “waarom?” en groepeer je de post-its in thema’s. Daarna kies je wat je aanpakt met stippenstemmen (dot voting): iedereen krijgt drie stippen en plakt ze bij de thema’s die hij het belangrijkst vindt. Zo kiest de groep, niet de luidste stem. Besluit over twee of drie acties, elk met een eigenaar en een moment."
+          ],
+          "why": [
+            "Vraag je steeds waarom, dan kom je van wat er gebeurde bij wat het veroorzaakte. Bij stippen heeft iedereen evenveel stemmen, dus telt de luide stem niet zwaarder dan de stille."
+          ],
+          "simpler": [
+            "Denk aan kinderen die met een paar stickers mogen kiezen welk uitje ze het leukst vinden. Ieder plakt evenveel, dus de stem van het luidste kind telt niet zwaarder."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "close",
+          "title": "Afsluiten met ROTI",
+          "teach": [
+            "Sluit af met ROTI, return on time invested: iedereen geeft met zijn vingers een score van 0 tot 4 voor wat de sessie waard was voor de tijd. 0 is verspilde tijd, 2 is quitte, 4 is veel meer waard dan de tijd. Sommige teams gebruiken 1 tot 5. Vraag wie laag scoorde wat hij miste. Zo verbeter je ook je volgende terugblik. Een verwante vorm is de after-action review, een korte evaluatie vlak na een gebeurtenis."
+          ],
+          "why": [
+            "Met vingers geeft iedereen tegelijk een score, zonder dat de eerste spreker het stuurt. Wie laag scoorde en vertelt wat hij miste, geeft je de verbeterpunten voor de volgende keer."
+          ],
+          "simpler": [
+            "Denk aan een restaurantgast die bij het weggaan een cijfer geeft voor de maaltijd. De kok die doorvraagt bij een laag cijfer leert meer dan de kok die alleen het gemiddelde noteert."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "tension",
+          "title": "Aanpassen op spanning",
+          "teach": [
+            "Waar experts over discussiëren: elke keer een nieuw format houdt de energie vast, zeggen sommigen; anderen zien het als speelgoed dat afleidt van de inhoud. Een vast skelet met een wisselend format is een gangbaar midden.",
+            "Pas het aan op spanning. Is er onrust tussen groepen, laat dan eerst anoniem schrijven, en houd de sponsor tot het besluitdeel buiten de zaal. Een scherpe vraag bij het ontwerpen: “Welk gesprek moet hier gevoerd worden dat anders niet gebeurt?”"
+          ],
+          "why": [
+            "Een nieuw format houdt aandacht vast, maar leidt af van de inhoud. Omdat het onderzoek hierover verdeeld is, kiezen veel mensen een vast skelet met een wisselend format.",
+            "Anoniem schrijven haalt meningen op van mensen die zich niet durven uit te spreken in het bijzijn van de andere groep. Zonder de sponsor tot het besluit praten ze vrijer."
+          ],
+          "simpler": [
+            "Denk aan een restaurant dat elke week een andere kaart maakt: de gasten blijven nieuwsgierig, maar de kok moet steeds opnieuw leren. Met een vast menu en wisselende gerechten krijg je beide.",
+            "Denk aan een buurtvergadering waar twee straten ruzie hebben. Laat je mensen eerst anoniem briefjes inleveren, dan zeggen ze wat ze echt vinden. De wethouder komt pas erbij als er gekozen wordt."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Bij een verpakkingsbedrijf sluit je een project af waarin de dag- en de nachtploeg een nieuwe omstelstandaard invoerden. Je hebt 90 minuten met twaalf mensen: zes van elke ploeg, plus de teamleider. Er is spanning: de dagploeg vindt dat de nacht de standaard niet volgt.",
+            "ask": "Hoe ontwerp je de 90 minuten, fase voor fase?",
+            "reveal": "Toon zetten, 10 minuten: check-in met één woord, en de afspraak dat het over het proces gaat, niet over wie. Verzamelen, 25 minuten: 4L op post-its, eerst ieder voor zich en zonder naam, gemengd opgehangen in plaats van per ploeg.\n\nInzichten, 25 minuten: thema’s maken in gemengde duo’s van dag en nacht. Besluiten, 20 minuten: stippenstemmen, drie stippen per persoon, en twee acties met een eigenaar. Afsluiten, 10 minuten: ROTI en vragen wat de laagste scores misten."
+          },
+          "ask": [
+            "r4",
+            "c1"
+          ]
         }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Bij een verpakkingsbedrijf sluit je een project af waarin de dag- en de nachtploeg een nieuwe omstelstandaard invoerden. Je hebt 90 minuten met twaalf mensen: zes van elke ploeg, plus de teamleider. Er is spanning: de dagploeg vindt dat de nacht de standaard niet volgt.",
-        "ask": "Hoe ontwerp je de 90 minuten, fase voor fase?",
-        "reveal": "Toon zetten, 10 minuten: check-in met één woord, en de afspraak dat het over het proces gaat, niet over wie. Verzamelen, 25 minuten: 4L op post-its, eerst ieder voor zich en zonder naam, gemengd opgehangen in plaats van per ploeg.\n\nInzichten, 25 minuten: thema’s maken in gemengde duo’s van dag en nacht. Besluiten, 20 minuten: stippenstemmen, drie stippen per persoon, en twee acties met een eigenaar. Afsluiten, 10 minuten: ROTI en vragen wat de laagste scores misten."
-      },
       "said": "Wat je hoort in projecten: “Weer een retro met post-its? Kunnen we niet gewoon even rondgaan wat er beter kan?”",
       "recall": [
         {
@@ -2375,6 +2685,58 @@ export default {
           ],
           "answer": "Wat vond je goed, wat leerde je, wat miste je en waar verlangde je naar",
           "why": "In het Engels: liked, learned, lacked, longed for. Het format haalt op wat je wilt houden en wat je volgende keer wilt."
+        },
+        {
+          "q": "De dag- en de nachtploeg wantrouwen elkaar en jij leidt de terugblik. Wat doe je bij het verzamelen van gegevens?",
+          "options": [
+            "Eerst anoniem laten schrijven en de briefjes gemengd ophangen",
+            "Iedere ploeg apart laten presenteren, zodat de ander het hoort",
+            "De teamleider de situatie laten samenvatten voor de groep",
+            "Het verzamelen overslaan en direct stippenstemmen laten doen"
+          ],
+          "answer": "Eerst anoniem laten schrijven en de briefjes gemengd ophangen",
+          "why": "Anoniem schrijven haalt de echte meningen op en gemengd ophangen maakt er één beeld van in plaats van twee kampen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk onderdeel van een terugblik aan de fase waarin je het gebruikt.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Check-in met één woord",
+              "De toon zetten"
+            ],
+            [
+              "4L op post-its",
+              "Gegevens verzamelen"
+            ],
+            [
+              "Stippenstemmen op thema’s",
+              "Besluiten wat je gaat doen"
+            ],
+            [
+              "ROTI met vingers",
+              "Afsluiten"
+            ]
+          ],
+          "why": "Elke fase heeft een eigen doel: sfeer, feiten, kiezen en afronden. De check-in hoort bij de toon, de 4L bij de feiten, de stippen bij het kiezen en ROTI bij het afronden."
+        },
+        {
+          "q": "Er is onrust tussen twee groepen in de terugblik. Wat doe je? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "De luidste voorstellen als eerste laten bespreken",
+            "Eerst anoniem laten schrijven",
+            "Iedere groep een eigen hoek geven, zodat ze elkaar niet storen",
+            "De sponsor tot het besluitdeel buiten de zaal houden",
+            "Het format laten zoals het is en op het beste hopen"
+          ],
+          "answers": [
+            "Eerst anoniem laten schrijven",
+            "De sponsor tot het besluitdeel buiten de zaal houden"
+          ],
+          "why": "Anoniem schrijven en de sponsor buiten de zaal maken praten veiliger. De andere opties versterken de kampen of laten de spanning liggen."
         }
       ],
       "situation": {
@@ -2440,19 +2802,89 @@ export default {
           "why": "Een les die in het werk zelf zit, wordt toegepast zonder dat iemand hem hoeft op te zoeken."
         }
       ],
-      "teach": [
-        "Vrijwel elk bureau legt lessen vast; veel minder bureaus passen ze toe. Terry Williams (2008) onderzocht hoe organisaties leren van projecten. Kort gezegd: vastleggen lukt meestal, maar het verspreiden en inbouwen in de praktijk blijft het zwakke punt.\n\nPRINCE2 vraagt aan het eind een lessenrapport (lessons report): wat het project leerde, voor wie het nuttig is. En bij de start van het volgende project hoort de stap “eerdere lessen ophalen”. Dat is de verbinding die meestal ontbreekt.",
-        "Een kennisbank (knowledge base) vol lessen werkt zelden als niemand hem bijhoudt. Lessen zijn vaag, staan op projectnaam in plaats van op onderwerp, en niemand zoekt erin onder tijdsdruk.\n\nWat beter werkt: de les inbouwen in de standaardaanpak (standard approach), de vaste werkwijze van het bureau: het kick-off-sjabloon, de afsluitchecklist, de standaardplanning. “IT-toegang aanvragen in week 1” hoort als regel in het startsjabloon, niet als zin in een rapport.",
-        "Chris Argyris en Donald Schön (1978) onderscheiden twee soorten leren. Bij enkele-lusleren (single-loop learning) verbeter je de uitvoering: volgende keer de toegang eerder aanvragen. Bij dubbele-lusleren (double-loop learning) bevraag je de aanname erachter: waarom beginnen we altijd met een waardestroomkaart (value stream map), ook bij een kleine klant met één lijn?\n\nDe tweede soort is lastiger, want hij raakt aan hoe het bureau altijd werkt. Juist daar zit vaak de grootste winst.",
-        "Verhalen reizen beter dan regels. Een collega onthoudt “bij de netbeheerder lag het project drie weken stil op een pasje” sneller dan “regel toegang tijdig”. Vertel zo’n verhaal kort bij de volgende kick-off.\n\nDit gaat over lessen voor jouw manier van projecten doen. Een verbetering op de werkvloer naar andere lijnen van de klant verspreiden heet yokoten; dat staat in de module Landen.",
-        "Waar experts over discussiëren: een database of mensen? Velen zeggen dat lessen vooral via mensen reizen, in een praktijkgemeenschap (community of practice): collega’s met hetzelfde vak die regelmatig ervaringen delen. Anderen vinden dat te vrijblijvend zonder vastgelegde standaard.\n\nTypische fout: twintig lessen per project, geen enkele met een eigenaar. Kies er drie. Een scherpe vraag aan je manager: “Welke les van vorig jaar staat nu in onze standaardaanpak?”"
+      "parts": [
+        {
+          "id": "record",
+          "title": "Lessen vastleggen en ophalen",
+          "teach": [
+            "Vrijwel elk bureau legt lessen vast; veel minder bureaus passen ze toe. Terry Williams (2008) onderzocht hoe organisaties leren van projecten. Kort gezegd: vastleggen lukt meestal, maar het verspreiden en inbouwen in de praktijk blijft het zwakke punt.",
+            "PRINCE2 vraagt aan het eind een lessenrapport (lessons report): wat het project leerde, voor wie het nuttig is. En bij de start van het volgende project hoort de stap “eerdere lessen ophalen”. Dat is de verbinding die meestal ontbreekt."
+          ],
+          "why": [
+            "Opschrijven kost een middag en voelt af. Toepassen vraagt dat iemand het later zoekt, leest en erop handelt, en dat gebeurt zonder vaste stap niet.",
+            "Een rapport aan het eind helpt alleen als het bij de start van het volgende project wordt gelezen. Die stap staat nergens ingepland, dus de lessen blijven liggen."
+          ],
+          "simpler": [
+            "Denk aan een school die na elk schooljaar een verslag schrijft over wat beter kon. Dat verslag ligt in een kast tot iemand er bij de planning van het nieuwe jaar in kijkt.",
+            "Denk aan een reisgids waarin vorige reizigers hun tips schreven. Hij helpt pas als de volgende reiziger hem voor vertrek openslaat."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "build",
+          "title": "Inbouwen in de werkwijze",
+          "teach": [
+            "Een kennisbank (knowledge base) vol lessen werkt zelden als niemand hem bijhoudt. Lessen zijn vaag, staan op projectnaam in plaats van op onderwerp, en niemand zoekt erin onder tijdsdruk. Wat beter werkt: de les inbouwen in de standaardaanpak (standard approach), de vaste werkwijze van het bureau: het kick-off-sjabloon, de afsluitchecklist, de standaardplanning. “IT-toegang aanvragen in week 1” hoort als regel in het startsjabloon, niet als zin in een rapport.",
+            "Waar experts over discussiëren: een database of mensen? Velen zeggen dat lessen vooral via mensen reizen, in een praktijkgemeenschap (community of practice): collega’s met hetzelfde vak die regelmatig ervaringen delen. Anderen vinden dat te vrijblijvend zonder vastgelegde standaard."
+          ],
+          "why": [
+            "Mensen zoeken niet onder tijdsdruk, ze volgen hun vaste werkwijze. Zit de les daarin, dan wordt hij gebruikt zonder dat iemand eraan hoeft te denken.",
+            "Mensen onthouden een verhaal van een collega beter dan een regel in een systeem. Maar zonder vastgelegde standaard verdwijnt wat is gedeeld, en daar wordt over gediscussieerd."
+          ],
+          "simpler": [
+            "Denk aan een bakker die na een mislukt brood de tip “goed kneden” op een briefje legt. Hij bakt veiliger als de tip in het recept zelf staat dat hij elke dag volgt.",
+            "Denk aan een vakgroep die elke maand koffiedrinkt en ervaringen deelt. Dat werkt omdat mensen verhalen onthouden, maar zonder vaste afspraken verdwijnt wat ze bespraken."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "loops",
+          "title": "Enkele en dubbele lus",
+          "teach": [
+            "Chris Argyris en Donald Schön (1978) onderscheiden twee soorten leren. Bij enkele-lusleren (single-loop learning) verbeter je de uitvoering: volgende keer de toegang eerder aanvragen. Bij dubbele-lusleren (double-loop learning) bevraag je de aanname erachter: waarom beginnen we altijd met een waardestroomkaart (value stream map), ook bij een kleine klant met één lijn? De tweede soort is lastiger, want hij raakt aan hoe het bureau altijd werkt. Juist daar zit vaak de grootste winst."
+          ],
+          "why": [
+            "Enkele-lusleren herstelt een fout binnen de bestaande aanpak. Dubbele-lusleren vraagt of de aanpak zelf klopt, en dat raakt gewoonten en identiteit, dus het schuurt."
+          ],
+          "simpler": [
+            "Denk aan een thermostaat. Enkele lus: hij zet de verwarming hoger als het koud is. Dubbele lus: iemand vraagt of de ingestelde temperatuur zelf wel klopt."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "stories",
+          "title": "Verhalen en kiezen",
+          "teach": [
+            "Verhalen reizen beter dan regels. Een collega onthoudt “bij de netbeheerder lag het project drie weken stil op een pasje” sneller dan “regel toegang tijdig”. Vertel zo’n verhaal kort bij de volgende kick-off. Dit gaat over lessen voor jouw eigen manier van projecten doen, niet over een verbetering op de werkvloer die je naar andere lijnen van de klant verspreidt.",
+            "Typische fout: twintig lessen per project, geen enkele met een eigenaar. Kies er drie. Een scherpe vraag aan je manager: “Welke les van vorig jaar staat nu in onze standaardaanpak?”"
+          ],
+          "why": [
+            "Een verhaal heeft een persoon, een moment en een gevolg, en dat blijft hangen. Een regel zonder beeld verdwijnt uit het geheugen.",
+            "Met twintig lessen weet niemand waar te beginnen en heeft niemand er een in zijn verantwoordelijkheid. Drie lessen met een eigenaar komen echt in het werk terecht."
+          ],
+          "simpler": [
+            "Denk aan een brandweerman die vertelt hoe een collega bijna werd opgesloten omdat hij zijn masker niet controleerde. Dat verhaal blijft hangen. De regel “controleer je masker” lees je sneller over.",
+            "Denk aan een huiseigenaar met een lange klussenlijst die niets afrondt. Kiest hij een paar klussen en vraagt hij een vriend erbij, dan zijn ze binnen een maand klaar."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Na een planningsproject bij een netbeheerder heeft je team vijftien lessen op post-its. Drie springen eruit: (a) de systeemtoegang kwam pas in week 6; (b) de pilot werkte omdat twee planners hem mee ontwierpen; (c) jullie begonnen met een volledige waardestroomkaart van zes weken, terwijl het probleem na twee weken al duidelijk was.\n\nJe bureau heeft een kick-off-sjabloon, een standaardplanning en een maandelijkse kennissessie.",
+            "ask": "Hoe zorg je dat deze drie lessen in het volgende project echt gebruikt worden?",
+            "reveal": "(a) Wordt een regel in het kick-off-sjabloon: “toegang aanvragen in week 1, eigenaar projectleider”. Enkele-lusleren, en je vraagt de eigenaar van het sjabloon het toe te voegen.\n\n(b) Wordt een stap in de standaardplanning: “twee gebruikers in het pilotontwerp”, plus het verhaal in de kennissessie. (c) Is dubbele-lusleren: bespreek met je manager of de volledige kaart altijd nodig is, of dat een korte versie eerst kan. De andere twaalf lessen gaan in het lessenrapport, zonder actie."
+          },
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Na een planningsproject bij een netbeheerder heeft je team vijftien lessen op post-its. Drie springen eruit: (a) de systeemtoegang kwam pas in week 6; (b) de pilot werkte omdat twee planners hem mee ontwierpen; (c) jullie begonnen met een volledige waardestroomkaart van zes weken, terwijl het probleem na twee weken al duidelijk was.\n\nJe bureau heeft een kick-off-sjabloon, een standaardplanning en een maandelijkse kennissessie.",
-        "ask": "Hoe zorg je dat deze drie lessen in het volgende project echt gebruikt worden?",
-        "reveal": "(a) Wordt een regel in het kick-off-sjabloon: “toegang aanvragen in week 1, eigenaar projectleider”. Enkele-lusleren, en je vraagt de eigenaar van het sjabloon het toe te voegen.\n\n(b) Wordt een stap in de standaardplanning: “twee gebruikers in het pilotontwerp”, plus het verhaal in de kennissessie. (c) Is dubbele-lusleren: bespreek met je manager of de volledige kaart altijd nodig is, of dat een korte versie eerst kan. De andere twaalf lessen gaan in het lessenrapport, zonder actie."
-      },
       "said": "Wat je hoort in projecten: “Lessons learned? Die staan ergens op SharePoint. Weet iemand waar?”",
       "recall": [
         {
@@ -2500,6 +2932,47 @@ export default {
           "answer": "Er drie kiezen, elk met een eigenaar en een plek in het sjabloon of de planning",
           "close": "Er zes kiezen, elk met een eigenaar, en de rest in het lessenrapport zetten",
           "why": "Drie lessen die in het werk landen veranderen meer dan vijftien die in een rapport blijven staan. Zes met een eigenaar kan ook als de eigenaren er echt tijd voor hebben; dan wint die optie, maar elke les erbij maakt het opvolgen zwaarder."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Welke reacties op een geleerde les zijn dubbele-lusleren? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "De toegang bij de volgende klant een week eerder aanvragen",
+            "Bevragen of een volledige waardestroomkaart bij een kleine klant met één lijn echt nodig is",
+            "Een fout in het planningsrekenblad herstellen voordat de stuurgroep die ziet",
+            "Vragen waarom het bureau bij ieder project met dezelfde stap begint",
+            "De kick-off-regel over toegang netter formuleren"
+          ],
+          "answers": [
+            "Bevragen of een volledige waardestroomkaart bij een kleine klant met één lijn echt nodig is",
+            "Vragen waarom het bureau bij ieder project met dezelfde stap begint"
+          ],
+          "why": "Dubbele-lusleren bevraagt de aanname achter de manier van werken. De andere opties verbeteren alleen de uitvoering."
+        },
+        {
+          "q": "Koppel elke les aan waar hij hoort.",
+          "kind": "match",
+          "pairs": [
+            [
+              "IT-toegang aanvragen in week 1",
+              "Een regel in het kick-off-sjabloon"
+            ],
+            [
+              "Twee gebruikers in het pilotontwerp",
+              "Een stap in de standaardplanning"
+            ],
+            [
+              "Drie weken stilstand door een pasje",
+              "Een kort verhaal bij de volgende kick-off"
+            ],
+            [
+              "Twaalf lessen zonder actie",
+              "Het lessenrapport"
+            ]
+          ],
+          "why": "Een les die gedrag moet veranderen hoort in het sjabloon of de planning, een verhaal reist via mensen en wat geen actie krijgt, gaat in het rapport."
         }
       ],
       "situation": {

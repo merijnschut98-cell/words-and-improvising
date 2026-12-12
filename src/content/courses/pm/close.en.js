@@ -2071,17 +2071,91 @@ export default {
           "why": "Lessons only change something when they become actions someone owns. A write-up without an owner ends up in the drawer."
         }
       ],
-      "teach": [
-        "A retrospective is a structured look back: what do we repeat, what do we change? A simple format: draw a timeline of the project on the wall and let everyone mark highs and lows. Then three questions: what went well, what didn’t, and what would we do differently next time?\n\nPlan 60 to 90 minutes, with the client team, not just the consultants. Many companies call it an evaluation or “lessons learned”. In DMAIC the retrospective belongs at the end of Control; a short one at each tollgate helps too.",
-        "Psychological safety comes first: the shared sense that you can speak up without being punished or laughed at. People only say what really happened if it feels safe.\n\nStart with yourself as lead: name one thing you would do differently. Have people write on sticky notes before they talk, so quiet voices count. Talk about what happened and why, not who failed. If the sponsor’s presence will silence people, run a separate session without him.",
-        "Turn each lesson into an action. “Communication could be better” changes nothing. “Next project: the shift leads hear about changes a week before the operators; owner: the operations manager” does.\n\nPick two or three, not twenty, each with an owner and a moment it will be used, such as the next kick-off. Then check later whether it was used; otherwise the list joins the drawer of old lessons learned.",
-        "What experts argue about. Norm Kerth’s “prime directive” (2001) asks everyone to assume people did the best they could with what they knew at the time. Critics say it can paper over real problems, such as a manager who never decided.\n\nA second debate: must the facilitator, the person who runs the session, be neutral? For a tense project most say yes: ask a colleague from outside the project, so you can take part yourself.",
-        "The people side: retrospectives can become blame sessions. When it heads that way, steer back: “Let’s look at what made it hard, not who.”\n\nWhen you don’t know how to handle a tense moment, pause and ask the group: “What do we need to talk about this safely?” A sharp closing question: “What is the one thing from today you will actually do differently?”"
+      "parts": [
+        {
+          "id": "format",
+          "title": "A simple retrospective",
+          "teach": [
+            "A retrospective, often called a “retro”, is a structured look back: what do we repeat, what do we change? A simple format: draw a timeline of the project on the wall and let everyone mark highs and lows. Then three questions: what went well, what didn’t, and what would we do differently next time?",
+            "Plan 60 to 90 minutes, with the client team, not just the consultants. Many companies call it an evaluation or “lessons learned”. In DMAIC the retrospective belongs at the end of Control; a short one at each tollgate helps too."
+          ],
+          "why": [
+            "Everyone sees the project from their own corner. A timeline on the wall puts those corners side by side, so a shared story appears instead of loose memories.",
+            "The client’s people lived the project from the inside and must carry on with the result. Without them you only learn what the firm thought."
+          ],
+          "simpler": [
+            "Think of a group of hikers who, after a long walk, trace the route together on a map. They point out where it was lovely and where it got hard, and then choose what to do differently next time.",
+            "Think of a football team that reviews the season with players and coaches. If only the coach speaks, you get a skewed picture of what happened on the pitch."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "safety",
+          "title": "Safety first",
+          "teach": [
+            "Psychological safety comes first: the shared sense that you can speak up without being punished or laughed at. People only say what really happened if it feels safe. Start with yourself as lead: name one thing you would do differently.",
+            "Have people write on sticky notes before they talk, so quiet voices count. Talk about what happened and why, not who failed. If the sponsor’s presence will silence people, run a separate session without the sponsor."
+          ],
+          "why": [
+            "Someone who fears a reaction stays silent or tells the polite version. When the leader names their own mistake first, the group sees it goes unpunished and others dare too.",
+            "Whoever speaks first steers the rest. Writing first collects everyone’s view before the group pulls toward one story, and a boss in the room makes people weigh their words."
+          ],
+          "simpler": [
+            "Think of a classroom where the teacher tells which mistake they made last year. After that, pupils raise a hand sooner with what they did not understand, because it is safe to say.",
+            "Think of a meeting where the chair first has everyone fill in a slip about a proposal. That way not just the loudest voice speaks. If the boss is there and everyone goes quiet, you talk better without them."
+          ],
+          "ask": [
+            "r1",
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "action",
+          "title": "From lesson to action",
+          "teach": [
+            "Turn each lesson into an action. “Communication could be better” changes nothing. “Next project: the shift leads hear about changes a week before the operators; owner: the operations manager” does.",
+            "Pick two or three, not twenty, each with an owner and a moment it will be used, such as the next kick-off. Then check later whether it was used; otherwise the list joins the drawer of old lessons learned."
+          ],
+          "why": [
+            "A lesson without an owner and a moment is a wish: nobody knows who must do it, so it does not happen. An action says who does what and when.",
+            "With a long list nobody really starts, and nobody tracks it. A short list you check later gets done; a long one ends up in the drawer."
+          ],
+          "simpler": [
+            "Think of good resolutions. “I will eat healthier” does not happen. “Every Wednesday I cook vegetables, and my partner keeps track” does.",
+            "Think of a shopping list. With a few things on it you come home with what you needed. With a list of a whole page you forget half and put the note away."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "At the end of a project at a grid operator, you run a 75-minute retro with six client people and your colleague. On the timeline, the low is clear: weeks 6 to 9, when system access was late.\n\nYou start: “One thing I’d do differently: I should have escalated the access issue, taken it to the sponsor, in week 3, not week 6.” Then everyone writes on sticky notes.\n\nThemes: the pilot, the small first trial, worked because two planners helped design it; the field crews heard about it too late. Actions: for the next rollout, field team leaders are in the design from week 1 (owner: head of execution); IT access is requested in the first week of any project (owner: the PMO lead, who runs the project office)."
+          },
+          "ask": [
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "blame",
+          "title": "Blame and neutrality",
+          "teach": [
+            "What experts argue about. Norm Kerth’s “prime directive” (2001) asks everyone to assume people did the best they could with what they knew at the time. Critics say it can paper over real problems, such as a manager who never decided. A second debate: must the facilitator, the person who runs the session, be neutral? For a tense project most say yes: ask a colleague from outside the project, so you can take part yourself.",
+            "The people side: retrospectives can become blame sessions. When it heads that way, steer back: “Let’s look at what made it hard, not who.” When you don’t know how to handle a tense moment, pause and ask the group: “What do we need to talk about this safely?” A sharp closing question: “What is the one thing from today you will actually do differently?”"
+          ],
+          "why": [
+            "The prime directive removes the fear that a mistake is held against you personally, so people talk more honestly. Experts disagree: the criticism is that a real problem can then stay out of view.",
+            "A group that feels attacked starts defending. When you look at what made it hard, attention stays on causes you can change."
+          ],
+          "simpler": [
+            "Think of the review after a near miss in aviation. You assume the pilot did their best and look at the system. Sometimes the problem does lie with one person, and you miss that this way.",
+            "Think of two flatmates who fall out over who left the dishes. Ask who did it and they defend themselves. Ask what made it hard and they look for a fix together."
+          ],
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "At the end of a project at a grid operator, you run a 75-minute retro with six client people and your colleague. On the timeline, the low is clear: weeks 6 to 9, when system access was late.\n\nYou start: “One thing I’d do differently: I should have escalated the access issue, taken it to the sponsor, in week 3, not week 6.” Then everyone writes on sticky notes.\n\nThemes: the pilot, the small first trial, worked because two planners helped design it; the field crews heard about it too late. Actions: for the next rollout, field team leaders are in the design from week 1 (owner: head of execution); IT access is requested in the first week of any project (owner: the PMO lead, who runs the project office)."
-      },
       "said": "What you hear in projects: “Lessons learned? We wrote those last time too. Nothing ever happens with them.”",
       "recall": [
         {
@@ -2127,6 +2201,46 @@ export default {
           ],
           "answer": "“Let’s look at what made it hard, not at who did it.”",
           "why": "It steers back to causes, and that is where the learning is. Naming someone makes the next speaker careful."
+        },
+        {
+          "q": "You organise the retrospective at the end of a project. Who do you invite?",
+          "options": [
+            "The client team together with the consultants",
+            "The consultants among themselves, so they can speak openly",
+            "The sponsor and the directors, so the decisions are right at once",
+            "The client’s shift leads, without the consultants"
+          ],
+          "answer": "The client team together with the consultants",
+          "why": "The client’s people lived the project from the inside and must carry on with the result. Without them you learn half of it."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Put the parts of a retrospective in the right order.",
+          "kind": "order",
+          "items": [
+            "Draw a timeline of the project and let people mark highs and lows",
+            "Ask the three questions: what went well, what didn’t, what do we do differently",
+            "Turn the lessons into two or three actions, with owner and moment",
+            "Check later whether the actions were used"
+          ],
+          "why": "First you collect the facts, then you draw lessons, then you turn them into actions and only after that can you check whether they were done."
+        },
+        {
+          "q": "Which actions are well formulated? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Communication must be better next time",
+            "IT access is requested in week 1 of any project; owner: the PMO lead",
+            "Field team leaders are in the design from week 1; owner: head of execution",
+            "There should be more attention for the planners",
+            "We really ought to do this more often"
+          ],
+          "answers": [
+            "IT access is requested in week 1 of any project; owner: the PMO lead",
+            "Field team leaders are in the design from week 1; owner: head of execution"
+          ],
+          "why": "A good action is concrete and has an owner and a moment. The other three are wishes that nobody has to pick up."
         }
       ],
       "situation": {
@@ -2192,17 +2306,88 @@ export default {
           "why": "A concrete question gets a concrete answer; a general one gets “fine”."
         }
       ],
-      "teach": [
-        "Reflection means looking back on your own part, not the project’s. After each project, take an hour for yourself. Three questions: what went well because of what I did, what would I do differently, and what did I learn about clients, methods or myself?\n\nWrite it down. Two years from now, the pattern across projects will tell you more than any single one.",
-        "Collect feedback from the client and a colleague. Ask a specific feedback question, in person or by phone, not in a form: “What’s one thing I should keep doing? One thing I should do differently?”\n\nListen, thank them, and don’t defend. If something surprises you, ask for an example: “When did you see that?” Feedback that stings is often the most useful.",
-        "Build your case history: one page per project. Situation, what you did, the result in numbers, what you learned. Leave out confidential client data.\n\nUse it in your development talk, the regular conversation with your manager about how you grow; to prepare for the next client; and to tell credible stories: “At a grid operator we cut last-week cancellations from 18 to 7% by…” Concrete cases are how consultants build trust.",
-        "What experts argue about. Kolb’s learning cycle (1984) says you learn from experience only when you reflect, draw a conclusion and try it out next time; without that last step, reflection is just remembering. Marshall Goldsmith prefers “feedforward”: ideas for the future instead of judgement on the past, because people defend the past.\n\nEither way, your blind spot, what others see in you and you don’t, only shows through other people.",
-        "The people side: asking for feedback feels awkward, especially when the project was hard. Do it anyway; clients respect it.\n\nWhen you don’t know what to work on, ask a senior colleague who saw you work: “What would make me more effective at a client?” Typical failure: reflecting only after bad projects. Good projects hide lessons too. A sharp question for yourself: “What did I avoid on this project?”"
+      "parts": [
+        {
+          "id": "reflect",
+          "title": "Looking back at yourself",
+          "teach": [
+            "Reflection means looking back at your own share, not at the project. Take an hour for yourself after each project. Three questions: what went well because of what I did, what would I do differently, and what did I learn about clients, methods or myself? Write it down. In two years the pattern across projects tells you more than any single project can."
+          ],
+          "why": [
+            "What you do not write down you forget or colour afterwards. A list per project shows what keeps coming back, and you cannot see that in one project."
+          ],
+          "simpler": [
+            "Think of a runner who notes in a notebook how each training went. After a year they see they always start too fast. You do not see that pattern after one lap."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "feedback",
+          "title": "Asking for feedback",
+          "teach": [
+            "Get feedback from the client and from a colleague. Ask a concrete feedback question, in person or by phone, not through a form: “What is one thing I should keep doing? One thing I should do differently?”",
+            "Listen, thank them, and don’t defend. If something surprises you, ask for an example: “When did you see that?” Feedback that rubs is often the most useful."
+          ],
+          "why": [
+            "In a direct conversation the other person sees your reaction and has room for an honest, concrete answer. A form or a room invites polite generalities.",
+            "Defending tells the other person that feedback costs trouble, and they stop. Asking for an example shows you want to understand, and brings in more."
+          ],
+          "simpler": [
+            "Think of a hairdresser who asks after the cut: “Is it how you want it, or should the side be shorter?” A concrete question in person brings an honest answer. A list of ten questions brings polite replies.",
+            "Think of a cook who hears the soup is too salty. If they say “but the recipe is right”, the guest says nothing next time. If they ask “at which spoonful did you notice?”, they know what to fix."
+          ],
+          "ask": [
+            "r3",
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "casus",
+          "title": "Your own case histories",
+          "teach": [
+            "Build your own collection: one case history per project on one A4. Situation, what you did, the result in numbers, what you learned. Leave out confidential client data.",
+            "Use it in your development talk, the regular conversation with your manager about how you grow; to prepare for the next client; and to tell credible stories: “At a grid operator we brought last-week cancellations down from 18 to 7%…” With concrete case histories you build trust as a consultant."
+          ],
+          "why": [
+            "A story with situation, approach and numbers can be retold and found again, and you learn from it. Confidential data stays out because it breaks the agreement with the client.",
+            "A case with numbers shows that you can do something, without boasting. A concrete story sticks where a general claim fades."
+          ],
+          "simpler": [
+            "Think of a cook who keeps a card for every dish they made: what, how, and what the guests thought. That way they never have to work out again how they did it.",
+            "Think of a tailor who says: “Last week I solved the same problem on a coat, like this.” That convinces more than “I am good with coats”."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "After a project at a metalworking company you take an hour. Went well: the coffee conversation with the sceptical setter, who prepares the machines, brought them along.\n\nDifferently: from week 2 I waited three weeks to escalate the IT delay, because I did not want to look as if I could not cope. Learned: senior clients prefer to hear bad news early.\n\nYou call the plant manager: “One thing I should do differently next time?” They say: “Come to me sooner when something is stuck. I would rather hear it in week 2.” The same message.\n\nYour case A4: “Metalworking company, weekly planning, on-time delivery 78 to 91%; lesson: escalate in week 2, not week 5.”"
+          },
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "growth",
+          "title": "Learning and blind spots",
+          "teach": [
+            "What experts argue about. Kolb’s learning cycle (1984) says you only learn from experience if you reflect, draw a conclusion and try it next time; without that last step, reflecting is just remembering. Marshall Goldsmith prefers “feedforward”: ideas for the future instead of a judgement of the past, because you will defend the past. Either way: your blind spot, what others see in you and you do not, you can only see through others.",
+            "The people side: asking for feedback feels awkward, especially if the project was hard. Do it anyway; clients appreciate it. If you do not know what to work on, ask a senior colleague who saw you work: “What would make me more effective with a client?” Typical mistake: reflecting only after bad projects. Good projects hide lessons too. A sharp question to yourself: “What did I avoid in this project?”"
+          ],
+          "why": [
+            "Looking back gives a lesson, but only different behaviour next time means you really learned. Kolb and Goldsmith differ: one looks at experience, the other at what you can change now.",
+            "You see your own behaviour from the inside. What others notice you can only hear if you ask, and that takes courage because it feels awkward."
+          ],
+          "simpler": [
+            "Think of someone who watches the video after a match but never tries anything different. They know it, but nothing changes. Only when they play differently next time do they learn.",
+            "Think of the back of your own head. You cannot see it without a mirror or someone who tells you. That is how you see your blind spot too: through another person."
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "After a project at a metal works you take an hour. Went well: the coffee talk with the sceptical setter, who sets up the machines, turned him around.\n\nDifferently: from week 2 I waited three weeks to escalate the IT delay, because I didn’t want to look like I couldn’t handle it. Learned: senior clients prefer early bad news.\n\nYou call the plant manager: “One thing I should do differently next time?” He says: “Come to me sooner when things are stuck. I’d rather hear it in week 2.” Same message.\n\nYour case page: “Metal works, weekly planning, on-time delivery 78 to 91%; lesson: escalate in week 2, not week 5.”"
-      },
       "said": "What you hear in projects: “You did fine. Maybe a bit more confident next time.” Vague feedback like this needs a follow-up question: “When did I seem unsure?”",
       "recall": [
         {
@@ -2248,6 +2433,49 @@ export default {
           ],
           "answer": "In person or by phone, with one concrete question",
           "why": "In a direct conversation people give more honest and more concrete feedback than in a form or in front of a room."
+        },
+        {
+          "q": "Kolb says you only learn from experience if you reflect and take one more step. Which step?",
+          "options": [
+            "Draw a conclusion and try it next time",
+            "Retell the experience to colleagues over lunch",
+            "Have the project judged by an independent party",
+            "Put the reflection on paper and keep it in the archive"
+          ],
+          "answer": "Draw a conclusion and try it next time",
+          "why": "Without that last step, reflecting is just remembering. Only different behaviour next time makes it learning."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Put the steps after a project in the right order.",
+          "kind": "order",
+          "items": [
+            "Reflect for an hour on your own share, with the three questions",
+            "Ask the client and a colleague for feedback, in person or by phone",
+            "Write a case A4 with situation, approach, result and lesson",
+            "Use the case in your development talk and for the next client"
+          ],
+          "why": "First you look back yourself, then you collect the view of others, then you record it in a case and after that you use it."
+        },
+        {
+          "q": "Match each situation to the best response.",
+          "kind": "match",
+          "pairs": [
+            [
+              "The client gives feedback that rubs",
+              "Listen, thank them and do not defend"
+            ],
+            [
+              "The feedback surprises you",
+              "Ask for an example: “When did you see that?”"
+            ],
+            [
+              "You want feedback after the project",
+              "In person or by phone, with a concrete question"
+            ]
+          ],
+          "why": "Defending stops the feedback, asking for an example brings in more, and a personal conversation with a concrete question gives more honest answers than a form."
         }
       ],
       "situation": {
@@ -2313,26 +2541,108 @@ export default {
           "why": "Collecting stories easily fills the whole time; then the session ends without agreements. Divide the time beforehand so room remains for the part that matters: deciding."
         }
       ],
-      "teach": [
-        "A good retrospective has a fixed structure. Esther Derby and Diana Larsen described five phases in Agile Retrospectives (2006): set the stage, gather data, generate insights, decide what to do, and close the retrospective. The book comes from software teams that hold a retrospective every sprint (see the Agile and Scrum module); the structure works just as well at the end of a project.\n\nSplit the time in advance. For 90 minutes, for example: 10, 25, 25, 20 and 10. That leaves time for the part that matters: deciding.",
-        "You set the stage with a check-in: a short round where everyone says in one word or sentence how they are. Whoever speaks in the first five minutes joins in more easily later.\n\nFor gathering data, pick a format that fits the group. The timeline works for long projects. For short projects the 4Ls work well: what you liked, what you learned, what you lacked, what you longed for. The format is credited to Mary Gorman and Ellen Gottesdiener.",
-        "When generating insights you keep asking “why?” and group the sticky notes into themes. Then you choose what to tackle with dot voting: everyone gets three dots and sticks them on the themes they find most important. That way the group chooses, not the loudest voice.\n\nDecide on two or three actions, each with an owner and a moment.",
-        "Close with ROTI, return on time invested: everyone shows with their fingers a score from 0 to 4 for what the session was worth for the time. 0 is wasted time, 2 is break-even, 4 is worth much more than the time. Some teams use 1 to 5.\n\nAsk those who scored low what they missed. That improves your next retrospective too. The short four-question review, the after-action review, is covered in the Land module.",
-        "What experts argue about: a new format every time keeps the energy up, some say; others see it as a toy that distracts from the content. A fixed skeleton with a changing format is a common middle way.\n\nAdapt to tension. If there is friction between groups, have people write anonymously first, and keep the sponsor out of the room until the decision part. A sharp question when designing: “Which conversation needs to happen here that otherwise won’t?”"
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.close.formats.phases",
-          "after": 0,
-          "alt": "Flow of the five phases of a 90-minute retrospective with their minutes: set the stage 10, gather data 25, generate insights 25, decide 20, close 10."
+          "id": "phases",
+          "title": "The five phases",
+          "teach": [
+            "A good retrospective has a fixed structure. Esther Derby and Diana Larsen described five phases in Agile Retrospectives (2006): set the stage, gather data, generate insights, decide what to do, and close the retrospective. The book comes from software teams that work in short rounds and hold a retrospective after each round; the structure also works at the end of a project. Divide the time up front. For 90 minutes, for example: 10, 25, 25, 20 and 10. That leaves time for the part that matters: deciding."
+          ],
+          "why": [
+            "Whoever decides at once chooses on the first story. A fixed order lets everyone come on board first, then facts, then understanding. The time divided up front keeps room free for the decision."
+          ],
+          "simpler": [
+            "Think of a cooking workshop with a fixed course: first get acquainted, then lay out the ingredients, then work out what goes together, then decide what goes on the table and then clear up. With time per step there is room left for the cooking itself."
+          ],
+          "pictures": [
+            {
+              "id": "pm.close.formats.phases",
+              "alt": "Flow diagram of the five phases of a 90-minute retrospective with their minutes: set the stage 10, gather data 25, generate insights 25, decide what to do 20, close 10."
+            }
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "checkin",
+          "title": "Check-in and 4L",
+          "teach": [
+            "You set the stage with a check-in: a short round in which everyone says in one word or sentence how they are doing. Whoever speaks in the first five minutes joins in more easily later.",
+            "For gathering you choose a format that suits the group. The timeline works for long projects. For short projects the 4Ls work well: what you liked, what you learned, what you lacked, what you longed for. The format is attributed to Mary Gorman and Ellen Gottesdiener."
+          ],
+          "why": [
+            "Whoever speaks in the first minutes has already crossed the threshold. That makes talking later less tense.",
+            "The four questions collect what people liked and what they missed. That way you do not gather only the negative, and you can pick the form that fits the project."
+          ],
+          "simpler": [
+            "Think of a dinner where everyone says one word about their day on arrival. After that nobody is a stranger, and talk flows more easily.",
+            "Think of a talk after a theatre evening. You ask what people found lovely, what they learned, what was missing and what they wanted more of. That gives you more than just criticism."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "choose",
+          "title": "Insights and dot voting",
+          "teach": [
+            "In generating insights you keep asking “why?” and group the sticky notes into themes. Then you choose what to tackle with dot voting: everyone gets three dots and sticks them on the themes they find most important. That way the group chooses, not the loudest voice. Decide on two or three actions, each with an owner and a moment."
+          ],
+          "why": [
+            "Keep asking why and you move from what happened to what caused it. With dots everyone has the same number of votes, so the loud voice counts no more than the quiet one."
+          ],
+          "simpler": [
+            "Think of children who may use a few stickers to choose which outing they like best. Each sticks the same amount, so the loudest child’s vote does not weigh more."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "close",
+          "title": "Closing with ROTI",
+          "teach": [
+            "Close with ROTI, return on time invested: everyone shows with their fingers a score from 0 to 4 for what the session was worth for the time. 0 is wasted time, 2 is break-even, 4 is worth much more than the time. Some teams use 1 to 5. Ask anyone who scored low what they missed. That also improves your next retrospective. A related form is the after-action review, a short evaluation straight after an event."
+          ],
+          "why": [
+            "With fingers everyone gives a score at the same time, without the first speaker steering it. Someone who scored low and says what they missed gives you the improvement points for next time."
+          ],
+          "simpler": [
+            "Think of a restaurant guest who gives a grade for the meal on the way out. The cook who asks follow-up questions about a low grade learns more than the cook who only notes the average."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "tension",
+          "title": "Adapting to tension",
+          "teach": [
+            "What experts argue about: a new format every time keeps the energy up, some say; others see it as a toy that distracts from the content. A fixed skeleton with a changing format is a common middle.",
+            "Adapt it to tension. If there is friction between groups, have people write anonymously first, and keep the sponsor out of the room until the decision part. A sharp question when designing: “What conversation has to happen here that otherwise won’t?”"
+          ],
+          "why": [
+            "A new format holds attention but distracts from the content. Because the evidence on this is divided, many people choose a fixed skeleton with a changing format.",
+            "Writing anonymously collects views from people who dare not speak in front of the other group. With the sponsor out until the decision, they talk more freely."
+          ],
+          "simpler": [
+            "Think of a restaurant that changes its whole menu every week: guests stay curious, but the cook has to learn again and again. With a fixed menu and changing dishes you get both.",
+            "Think of a neighbourhood meeting where two streets are quarrelling. If you first let people hand in slips anonymously, they say what they really think. The councillor joins only when it is time to choose."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "At a packaging company you close a project in which the day and night shifts introduced a new changeover standard. You have 90 minutes with twelve people: six from each shift, plus the team leader. There is tension: the day shift thinks the night shift does not follow the standard.",
+            "ask": "How do you design the 90 minutes, phase by phase?",
+            "reveal": "Set the stage, 10 minutes: a one-word check-in, and the agreement that it is about the process, not about who. Gather, 25 minutes: 4Ls on sticky notes, first each on their own and without a name, hung mixed rather than by shift.\n\nInsights, 25 minutes: make themes in mixed pairs of day and night. Decide, 20 minutes: dot voting, three dots per person, and two actions with an owner. Close, 10 minutes: ROTI and ask what the lowest scores missed."
+          },
+          "ask": [
+            "r4",
+            "c1"
+          ]
         }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "At a packaging company you are closing a project in which the day and night shifts introduced a new changeover standard. You have 90 minutes with twelve people: six from each shift, plus the team leader. There is tension: the day shift thinks the night shift does not follow the standard.",
-        "ask": "How do you design the 90 minutes, phase by phase?",
-        "reveal": "Set the stage, 10 minutes: one-word check-in, and the agreement that this is about the process, not about who. Gather data, 25 minutes: 4Ls on sticky notes, each person alone and without names first, hung up mixed rather than per shift.\n\nInsights, 25 minutes: build themes in mixed day-and-night pairs. Decide, 20 minutes: dot voting, three dots each, and two actions with an owner. Close, 10 minutes: ROTI, and ask what the lowest scores missed."
-      },
       "said": "What you hear on projects: “Another retro with sticky notes? Can’t we just go round and say what could be better?”",
       "recall": [
         {
@@ -2375,6 +2685,58 @@ export default {
           ],
           "answer": "What did you like, what did you learn, what was lacking and what did you long for",
           "why": "Liked, learned, lacked, longed for. The format collects what you want to keep and what you want next time."
+        },
+        {
+          "q": "The day and night shifts distrust each other and you lead the retrospective. What do you do when gathering data?",
+          "options": [
+            "Have people write anonymously first and hang the notes mixed together",
+            "Have the two shifts present separately, so the other hears it",
+            "Have the team leader summarise the situation for the group",
+            "Skip the gathering and go straight to dot voting"
+          ],
+          "answer": "Have people write anonymously first and hang the notes mixed together",
+          "why": "Anonymous writing collects the real views and hanging them mixed makes one picture instead of two camps."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each part of a retrospective to the phase in which you use it.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Check-in with one word",
+              "Set the stage"
+            ],
+            [
+              "4Ls on sticky notes",
+              "Gather data"
+            ],
+            [
+              "Dot voting on themes",
+              "Decide what to do"
+            ],
+            [
+              "ROTI with fingers",
+              "Close"
+            ]
+          ],
+          "why": "Each phase has its own purpose: atmosphere, facts, choosing and rounding off. The check-in belongs to the stage, the 4Ls to the facts, the dots to choosing and ROTI to rounding off."
+        },
+        {
+          "q": "There is friction between two groups in the retrospective. What do you do? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Let the loudest proposals be discussed first",
+            "Have people write anonymously first",
+            "Give both groups their own corner, so the groups avoid friction",
+            "Keep the sponsor out of the room until the decision part",
+            "Leave the format as it is and hope for the best"
+          ],
+          "answers": [
+            "Have people write anonymously first",
+            "Keep the sponsor out of the room until the decision part"
+          ],
+          "why": "Writing anonymously and keeping the sponsor out make talking safer. The other options strengthen the camps or leave the tension alone."
         }
       ],
       "situation": {
@@ -2440,19 +2802,89 @@ export default {
           "why": "A lesson that sits in the work itself is applied without anyone having to look it up."
         }
       ],
-      "teach": [
-        "Almost every firm records lessons; far fewer apply them. Terry Williams (2008) studied how organisations learn from projects. In short: recording usually works, but spreading lessons and building them into practice remain the weak point.\n\nPRINCE2 asks for a lessons report at the end: what the project learned, and who it is useful for. And at the start of the next project there is the step “capture previous lessons”. That is the link that is usually missing.",
-        "A knowledge base full of lessons rarely works if nobody maintains it. Lessons are vague, filed by project name instead of by topic, and nobody searches it under time pressure.\n\nWhat works better: build the lesson into the standard approach, the firm’s fixed way of working: the kick-off template, the close-out checklist, the standard plan. “Request IT access in week 1” belongs as a line in the start-up template, not as a sentence in a report.",
-        "Chris Argyris and Donald Schön (1978) distinguish two kinds of learning. In single-loop learning you improve the execution: request access earlier next time. In double-loop learning you question the assumption behind it: why do we always start with a value stream map, even for a small client with one line?\n\nThe second kind is harder, because it touches how the firm has always worked. That is often exactly where the biggest gain lies.",
-        "Stories travel better than rules. A colleague remembers “at the grid operator the project stalled for three weeks over a badge” sooner than “arrange access in good time”. Tell such a story briefly at the next kick-off.\n\nThis is about lessons for your way of running projects. Spreading a shop-floor improvement to the client’s other lines is called yokoten; that is covered in the Land module.",
-        "What experts argue about: a database or people? Many say lessons travel mainly through people, in a community of practice: colleagues in the same trade who regularly share experiences. Others find that too non-committal without a recorded standard.\n\nTypical mistake: twenty lessons per project, not one with an owner. Pick three. A sharp question for your manager: “Which lesson from last year is now in our standard approach?”"
+      "parts": [
+        {
+          "id": "record",
+          "title": "Recording and retrieving lessons",
+          "teach": [
+            "Almost every firm records lessons; far fewer apply them. Terry Williams (2008) studied how organisations learn from projects. In short: capturing usually works, but spreading the lessons and building them into practice stays the weak point.",
+            "PRINCE2 asks for a lessons report at the end: what the project learned, for whom it is useful. And at the start of the next project there is the step “retrieve earlier lessons”. That is the link that is usually missing."
+          ],
+          "why": [
+            "Writing it down takes an afternoon and feels finished. Applying it needs someone to look it up, read it and act on it later, and without a fixed step that does not happen.",
+            "A report at the end only helps if it is read at the start of the next project. That step is planned nowhere, so the lessons stay where they lie."
+          ],
+          "simpler": [
+            "Think of a school that writes a report after each school year on what could be better. The report sits in a cupboard until someone looks in it when planning the new year.",
+            "Think of a travel guide in which earlier travellers wrote their tips. It only helps if the next traveller opens it before leaving."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "build",
+          "title": "Building it into the work",
+          "teach": [
+            "A knowledge base full of lessons rarely works if nobody maintains it. Lessons are vague, filed by project name instead of by topic, and nobody searches them under time pressure. What works better: building the lesson into the standard approach, the firm’s fixed way of working: the kick-off template, the close-out checklist, the standard plan. “Request IT access in week 1” belongs as a rule in the start template, not as a sentence in a report.",
+            "What experts argue about: a database or people? Many say lessons travel mainly through people, in a community of practice: colleagues in the same trade who regularly share experiences. Others find that too non-committal without a written standard."
+          ],
+          "why": [
+            "People do not search under time pressure, they follow their fixed way of working. If the lesson sits in it, it gets used without anyone having to think of it.",
+            "People remember a colleague’s story better than a rule in a system. But without a written standard what was shared fades, and that is what the debate is about."
+          ],
+          "simpler": [
+            "Think of a baker who, after a failed loaf, puts the tip “knead well” on a note. They bake more safely when the tip is in the recipe itself, which they follow every day.",
+            "Think of a trade group that has coffee each month and shares experiences. That works because people remember stories, but without fixed agreements what they discussed fades."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "loops",
+          "title": "Single and double loop",
+          "teach": [
+            "Chris Argyris and Donald Schön (1978) distinguish two kinds of learning. In single-loop learning you improve the execution: request access earlier next time. In double-loop learning you question the assumption behind it: why do we always start with a value stream map, even for a small client with one line? The second kind is harder, because it touches how the firm has always worked. That is often where the biggest gain is."
+          ],
+          "why": [
+            "Single-loop learning repairs a mistake inside the existing approach. Double-loop learning asks whether the approach itself is right, and that touches habits and identity, so it rubs."
+          ],
+          "simpler": [
+            "Think of a thermostat. Single loop: it turns the heating up when it is cold. Double loop: someone asks whether the set temperature itself is right."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "stories",
+          "title": "Stories and choosing",
+          "teach": [
+            "Stories travel better than rules. A colleague remembers “at the grid operator the project stood still for three weeks over a badge” faster than “arrange access in time”. Tell such a story briefly at the next kick-off. This is about lessons for your own way of doing projects, not about an improvement on the shop floor that you spread to other lines of the client.",
+            "Typical mistake: twenty lessons per project, none with an owner. Pick three. A sharp question to your manager: “Which lesson from last year is now in our standard approach?”"
+          ],
+          "why": [
+            "A story has a person, a moment and a consequence, and that sticks. A rule without a picture drops out of memory.",
+            "With twenty lessons nobody knows where to start and nobody has one in their responsibility. Three lessons with an owner really end up in the work."
+          ],
+          "simpler": [
+            "Think of a firefighter who tells how a colleague was nearly trapped because he did not check his mask. That story sticks. The rule “check your mask” is easier to read past.",
+            "Think of a homeowner with a long list of jobs who finishes none. If they pick a few and ask a friend to help, they are done within a month."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "After a planning project at a grid operator your team has fifteen lessons on sticky notes. Three stand out: (a) system access came only in week 6; (b) the pilot worked because two planners helped design it; (c) you started with a full value stream map of six weeks, while the problem was already clear after two weeks.\n\nYour firm has a kick-off template, a standard plan and a monthly knowledge session.",
+            "ask": "How do you make sure these three lessons are really used in the next project?",
+            "reveal": "(a) Becomes a rule in the kick-off template: “request access in week 1, owner project lead”. Single-loop learning, and you ask the template’s owner to add it.\n\n(b) Becomes a step in the standard plan: “two users in the pilot design”, plus the story in the knowledge session. (c) Is double-loop learning: discuss with your manager whether the full map is always needed, or whether a short version can come first. The other twelve lessons go into the lessons report, without an action."
+          },
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "After a planning project at a grid operator your team has fifteen lessons on sticky notes. Three stand out: (a) system access only came in week 6; (b) the pilot worked because two planners helped design it; (c) you started with a full six-week value stream map, while the problem was clear after two weeks.\n\nYour firm has a kick-off template, a standard plan and a monthly knowledge session.",
-        "ask": "How do you make sure these three lessons are really used in the next project?",
-        "reveal": "(a) Becomes a line in the kick-off template: “request access in week 1, owner: project manager”. Single-loop learning, and you ask the template’s owner to add it.\n\n(b) Becomes a step in the standard plan: “two users in the pilot design”, plus the story at the knowledge session. (c) Is double-loop learning: discuss with your manager whether the full map is always needed, or whether a short version can come first. The other twelve lessons go into the lessons report, without action."
-      },
       "said": "What you hear on projects: “Lessons learned? They’re somewhere on SharePoint. Does anyone know where?”",
       "recall": [
         {
@@ -2500,6 +2932,47 @@ export default {
           "answer": "Pick three, each with an owner and a place in the template or the plan",
           "close": "Pick six, each with an owner, and put the rest in the lessons report",
           "why": "Three lessons that land in the work change more than fifteen that stay in a report. Six with an owner can also work if the owners really have time for it; then that option wins, but every lesson added makes follow-up heavier."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Which responses to a lesson learned are double-loop learning? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Request access a week earlier at the next client",
+            "Question whether a full value stream map is really needed for a small client with one line",
+            "Fix an error in the planning spreadsheet before the steering group sees it",
+            "Ask why the firm starts new projects with the same step",
+            "Word the kick-off rule on access more neatly"
+          ],
+          "answers": [
+            "Question whether a full value stream map is really needed for a small client with one line",
+            "Ask why the firm starts new projects with the same step"
+          ],
+          "why": "Double-loop learning questions the assumption behind the way of working. The other options only improve the execution."
+        },
+        {
+          "q": "Match each lesson to where it belongs.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Request IT access in week 1",
+              "A rule in the kick-off template"
+            ],
+            [
+              "Two users in the pilot design",
+              "A step in the standard plan"
+            ],
+            [
+              "Three weeks of standstill over a badge",
+              "A short story at the next kick-off"
+            ],
+            [
+              "Twelve lessons without an action",
+              "The lessons report"
+            ]
+          ],
+          "why": "A lesson that must change behaviour belongs in the template or the plan, a story travels through people and whatever gets no action goes in the report."
         }
       ],
       "situation": {

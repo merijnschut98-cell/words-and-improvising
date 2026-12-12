@@ -233,7 +233,7 @@ export default {
       id: 'b22',
       topic: 'learn',
       level: 1,
-      source: { lesson: 'pm.close.retro', quote: 'If the sponsor’s presence will silence people, run a separate session without him.' },
+      source: { lesson: 'pm.close.retro', quote: 'If the sponsor’s presence will silence people, run a separate session without the sponsor.' },
       q: 'In a retrospective nobody says anything while the sponsor is there, who sometimes silences people. What do you do?',
       options: ['Ask the sponsor to give his opinion first to break the ice', 'Run a separate session with the team, without the sponsor', 'Address the quiet participants one by one by name', 'Cancel the session and collect the lessons by e-mail'],
       answer: 'Run a separate session with the team, without the sponsor',

@@ -1491,6 +1491,31 @@
       "risks",
       "decisions",
       "closure"
+    ],
+    "pm.close.retro": [
+      "format",
+      "safety",
+      "action",
+      "blame"
+    ],
+    "pm.close.yourself": [
+      "reflect",
+      "feedback",
+      "casus",
+      "growth"
+    ],
+    "pm.close.formats": [
+      "phases",
+      "checkin",
+      "choose",
+      "close",
+      "tension"
+    ],
+    "pm.close.lessonbank": [
+      "record",
+      "build",
+      "loops",
+      "stories"
     ]
   }
 }
