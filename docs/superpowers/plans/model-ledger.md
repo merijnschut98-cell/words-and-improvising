@@ -571,3 +571,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Review eng.mechanics micro lessons | sonnet | 45 | 14 min | 276k | 17 duplicate pictures, 5 recalls that repeated teach or examples, 5 long keys evened, Marin surface factor to 10-30%, derived sums stated as facts |
 | 2026-12-12 | eng.machining as micro lessons | sonnet | 112 | 49 min | 356k | 24 lessons, 115 parts, 103 whys and simpler texts, 6 pinned slots retyped, 4 calc items; review started |
 | 2026-12-12 | Review eng.machining micro lessons | sonnet | 70 | 27 min | 195k | ~70 long keys evened, ~45 weak distractors, ~25 recalls that repeated pre or examples, 5 non-pinned examples turned from sums to judgements, pictures and generic hij |
+| 2026-12-12 | eng.process as micro lessons | sonnet | 82 | 45 min | 261k | 16 lessons, 63 parts, 80 whys and simpler texts, 6 pinned slots retyped, 4 calc items; review started |
+| 2026-12-12 | Review eng.process micro lessons | sonnet | 44 | 17 min | 346k | 5 repeated recall/pre, ~12 long keys, 9 duplicate pictures, 7 facts (pinch dTmin, scheduling 9 h, milk powder rate) |
