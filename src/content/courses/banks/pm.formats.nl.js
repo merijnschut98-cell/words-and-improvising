@@ -166,7 +166,7 @@ export default {
       id: 'b15',
       topic: 'workshop',
       level: 2,
-      source: { lesson: 'pm.formats.brownpaper', quote: 'Bepaal vooraf het begin en het eind van het proces, bijvoorbeeld met de grenzen uit Grenzen trekken met SIPOC in Intake.' },
+      source: { lesson: 'pm.formats.brownpaper', quote: 'Daarom leg je vooraf vast waar het begint en eindigt, bijvoorbeeld met de grenzen uit Grenzen trekken met SIPOC in Intake.' },
       kind: 'order',
       q: 'Zet de stappen van een brown-papersessie op volgorde.',
       items: ['Bepaal het begin en het eind van het proces', 'Nodig één persoon per rol uit en zorg voor papier, geeltjes en stiften', 'Loop het proces van links naar rechts en plak de stappen', 'Loop de hele kaart nog eens om te valideren', 'Teken haar de volgende dag schoon en stuur haar rond'],

@@ -29,7 +29,7 @@ export default {
             'Talking and deciding moves information between people, so the result lives in their heads and in agreements. Making something together builds an object, so the result is there when it ends.',
           ],
           simpler: [
-            'Think of a family at the table. Talking about who does the shopping is a meeting. Packing a moving box together until there is a full box you can point to is a workshop.',
+            'Think of a family at the table. Talking about who does the shopping is a meeting. Painting a mural together until there is a painted wall you can point to is a workshop.',
           ],
           ask: [
             'r0',
@@ -43,12 +43,12 @@ export default {
             'The weekly takes 30 to 60 minutes and covers the team’s progress and problems. The steering group meets every few weeks. The sponsor sits there, the manager who pays for the project, and the sponsor takes decisions the team cannot take itself, such as about extra money or a different scope.',
           ],
           why: [
-            'the more often the work changes, the more often you need to coordinate. Work shifts every day, so that check is short and daily. A start happens once, so it may take longer.',
+            'The more often the work changes, the more often you need to coordinate. Work shifts every day, so that check is short and daily. A start happens once, so it may take longer.',
             'The team solves small problems itself, but some decisions are not the team’s: money, scope, people. They must go to whoever owns them, at fixed moments, so they do not sit waiting.',
           ],
           simpler: [
             'Think of a football team. Before the season you agree who plays where and how you work together: that is the start. During every match you shout short tips to each other along the line: that is the daily check.',
-            'Think of a crew laying out a garden. The foreman talks through what is done and what is going wrong with the crew every week. If the crew wants to change the whole design, the client decides that, at a fixed moment.',
+            'Think of a crew resurfacing a road. At fixed moments the foreman talks through with the crew what is done and what is going wrong. If the crew wants to change the whole route, the council decides that, at a fixed moment.',
           ],
           ask: [
             'r2',
@@ -67,8 +67,8 @@ export default {
             'A sponsor who is updated regularly knows the project and can help fast. If they are surprised only after months, the setback is big and the options are gone.',
           ],
           simpler: [
-            'Think of a cook who lets guests taste a new dish before putting it on the menu. After the evening the kitchen team talks about how it went, not about the dish.',
-            'Think of a parent who talks to their child’s mentor a few times a year. They hear early that things are slipping and can still adjust, instead of only at the report card.',
+            'Think of a brewer who lets regulars taste a trial batch before bottling it. Afterwards the brewing crew talks about how the brew day went, not about the beer.',
+            'Think of a parent who talks to their child’s mentor regularly. They hear early that things are slipping and can still adjust, instead of only at the report card.',
           ],
           pictures: [
             {
@@ -106,7 +106,7 @@ export default {
             'A meeting costs the time of everyone present at once. If it produces nothing a message would not also give, you pay that time for nothing.',
           ],
           simpler: [
-            'Think of a subscription you pay for every month but never use. As long as nobody checks what it gives, it keeps running. Cancel it and you keep the money without missing anything.',
+            'Think of a subscription you pay for but never use. As long as nobody checks what it gives, it keeps running. Cancel it and you keep the money without missing anything.',
           ],
           example: {
             kind: 'worked',
@@ -307,8 +307,8 @@ export default {
             'Each extra participant costs an hour of their time and slows the conversation. If it is fixed in advance who speaks, nobody has to guess who has the floor.',
           ],
           simpler: [
-            'Think of a recipe you follow for the first time: what you are making, which ingredients you need, who chops what and in which order. Skip a step and the dish will not come out right.',
-            'Think of an orchestra. The conductor knows who plays when, and only those who play an instrument sit on the stage. A listener who also wants to join in only makes it messier.',
+            'Think of a pilot’s checklist before take-off: where the flight goes, what is on board, who does what and in which order. Skip a step and the flight does not go as planned.',
+            'Think of a theatre performance. The director decides who is on stage and who speaks when. A spectator who also wants to join in only makes it messier.',
           ],
           pictures: [
             {
@@ -351,7 +351,7 @@ export default {
           ],
           simpler: [
             'Think of a moving day. You can only start when everyone knows which room the boxes go to, who carries what and when the van is back. If such an agreement is missing, someone stands around looking.',
-            'Think of friends planning a trip who each remember something different about who books what. A message the same evening with the agreements prevents arguments about what was said.',
+            'Think of a choir after rehearsal where everyone remembers a different date for the concert. A message the same evening with the agreements prevents arguments about what was said.',
           ],
           example: {
             kind: 'worked',
@@ -535,7 +535,7 @@ export default {
             'Only when you put each meeting’s output next to the job do you see where two do the same job and where a job has no one. You do not find that by looking at the agenda.',
           ],
           simpler: [
-            'Think of a household. Shopping, cooking and washing up all have to happen. If three people all cook at once, the kitchen is full and the dishes stay.',
+            'Think of a household. Shopping, cooking and washing up all have to happen. If three people all cook at the same time, the kitchen is full and the dishes stay.',
             'Think of clearing out a cupboard. You take everything out and sort it into groups: what is double, what is broken, what you are missing. Only then do you know what belongs in it.',
           ],
           pictures: [
@@ -560,7 +560,7 @@ export default {
             'Coordination goes stale quickly, because the work shifts every day. Decisions only come when there is something to decide. Learning needs a finished piece of work to look back on.',
           ],
           simpler: [
-            'Think of a garden. You mow the lawn often, trim the hedge a few times a year and review the whole design only after a season. Each part grows at its own pace and so gets its own rhythm.',
+            'Think of a car. You refuel it often, have it serviced now and then, and replace it only when it is finished. Each part wears at its own pace and so gets its own rhythm.',
           ],
           ask: [
             'r7',
@@ -672,27 +672,27 @@ export default {
           why: 'For a conflict you prefer the room: you see tone and reaction. A screen is enough for coordination, and asynchronous works for information and simple choices, not for a conflict.',
         },
         {
-          q: 'Match each meeting with the job it covers in the system.',
+          q: 'Match each meeting with what it does in the system.',
           kind: 'match',
           pairs: [
             [
               'Steering group',
-              'Deciding',
+              'Decisions the team cannot take itself',
             ],
             [
               'Stand-up',
-              'Coordinating',
+              'Coordinating daily',
             ],
             [
               'Demo',
-              'Learning',
+              'Learning from the result',
             ],
             [
               'Sponsor check-in',
-              'Deciding and updating the sponsor',
+              'A short update and early bad news',
             ],
           ],
-          why: 'The steering group and sponsor check-in cover deciding, the stand-up and weekly cover coordinating and the demo and retrospective cover learning.',
+          why: 'The steering group decides, the stand-up coordinates daily, the demo learns from the result and the sponsor check-in keeps the sponsor up to date.',
         },
         {
           q: 'For which messages does an asynchronous update with a 48-hour reply time fit? Select all that apply.',
@@ -835,7 +835,7 @@ export default {
             'People who suspect something hidden go looking for the reason and trust the result less. If you say it yourself, there is nothing to discover.',
           ],
           simpler: [
-            'Think of a chef who talks through the menu with the owner before it goes on the card. That way the owner does not hear it for the first time in front of the guests.',
+            'Think of a mayor who talks a plan through with the party leaders before the council meets. That way nobody hears it for the first time in the council chamber.',
             'Think of a neighbour who says: I have already spoken with the rest of the street about the tree. That sounds fair. If you only hear it from someone else, it feels as if it happened behind your back.',
           ],
           ask: [
@@ -866,10 +866,10 @@ export default {
             'Questions for a meeting audit: how many hours a week does this team spend in meetings, what does each produce, who is in without a role, and what happens if it stops for four weeks? Add: who is the owner?',
           ],
           why: [
-            'The last question tests the meeting against reality. If nothing happens when it stops, it was not needed. If something does happen, you know exactly what the meeting really does.',
+            'What happens when the meeting stops tests it against reality. If nothing happens, it was not needed. If something does happen, you know exactly what the meeting really does.',
           ],
           simpler: [
-            'Think of a hallway lamp you leave off for a week. If nobody notices, it did not need to be on. If someone trips on a stair, you know why it was there.',
+            'Think of a hallway lamp you leave off for a while. If nobody notices, it did not need to be on. If someone trips on a stair, you know why it was there.',
           ],
           example: {
             kind: 'faded',
@@ -1146,7 +1146,7 @@ export default {
             'Closing is the block that goes first when diverging runs over. Without time for owners and dates the output disappears, so you plan the closing in beforehand.',
           ],
           simpler: [
-            'Think of planning a day out with the last train home. You work backwards: first the journey back, then what is left for the outing. That way you avoid missing the train.',
+            'Think of planning an outing with the last train home. You work backwards: first the journey back, then what is left for the outing. That way you avoid missing the train.',
           ],
           example: {
             kind: 'worked',
@@ -1339,7 +1339,7 @@ export default {
           id: 'bounds',
           title: 'Fixing the start and the end',
           teach: [
-            'A process runs on into another process in real life. So you fix beforehand where it begins and ends. Fix the start and end of the process beforehand, for example with the boundaries from Drawing boundaries with SIPOC in Intake. SIPOC is a table that shows what goes into and out of the process.',
+            'A process runs on into another process in real life. So you fix beforehand where it begins and ends, for example with the boundaries from Drawing boundaries with SIPOC in Intake. SIPOC is a table that shows what goes into and out of the process.',
           ],
           why: [
             'Without fixed boundaries each participant follows their own boundary. One sticks steps from the process before, another from the process after, and the map becomes endless.',
@@ -1599,12 +1599,12 @@ export default {
             'Pre-work: a short task beforehand, for example each person’s own steps on notes, saves time in the room but not everyone does it.',
           ],
           why: [
-            'Around a wall everyone can reach the paper and hear each other. In a larger group some stop joining in. After about three hours concentration drains, and work left then no longer gets good.',
+            'Around a wall everyone can reach the paper and hear each other. In a larger group some stop joining in. After a few hours concentration drops, and work done then gets weaker.',
             'What everyone can do alone does not need the room. But pre-work that not everyone does gives an unequal start, so do not count on it blindly in your plan.',
           ],
           simpler: [
             'Think of a board game: at an ordinary table everyone joins in, with a far too big group some stay quiet. And after a whole day of playing everyone is tired, two shorter evenings work better.',
-            'Think of a class that reads a text at home before the lesson. In the lesson the teacher can start the discussion straight away. But if part of the class has not read it, something still has to be explained.',
+            'Think of a book club where everyone reads the chapter at home. On the evening the discussion can start straight away. But if some members have not read it, something still has to be explained.',
           ],
           ask: [
             'r2',
@@ -1619,11 +1619,11 @@ export default {
           ],
           why: [
             'Behind a screen attention fades faster than in a room, and operating a tool itself takes attention. Short blocks and a separate operator keep the session moving.',
-            'A sponsor who is present shows it matters and can decide at once. But people stay quiet about what the boss does not want to hear, so their presence dampens honesty.',
+            'A sponsor who is present shows it matters and can decide at once. But people often stay quiet about what the boss does not want to hear, so their presence can dampen honesty.',
           ],
           simpler: [
             'Think of an online lesson that lasts a whole day: after a while everyone looks away. A short lesson with a helper who shares the screen and watches the chat keeps the group with you.',
-            'Think of a school trip where the head teacher says a few words and then leaves. The children know it matters, and then talk more freely without them listening in.',
+            'Think of a family dinner where grandfather gives a toast and then leaves. Everyone knows it matters, and talks more freely afterwards without him listening in.',
           ],
           ask: [
             'r1',
@@ -1659,7 +1659,7 @@ export default {
           ],
           simpler: [
             'Think of a handyman who does not use a hammer for every job. For a small screw they take the screwdriver. If the tool does not fit the work, something breaks.',
-            'Think of two neighbours who each name a different route to the station. You do not choose who is right: you see how many people take each route, and walk along yourself if needed.',
+            'Think of two lifeguards who disagree about which stretch of beach is the busiest. You do not choose who is right: you count the swimmers on each stretch and walk the beach yourself if needed.',
           ],
           example: {
             kind: 'faded',
@@ -1841,7 +1841,7 @@ export default {
             'A group that thinks it takes part in deciding while everything is already fixed feels cheated and drops out. Agreeing beforehand what is open gives the sponsor and the group the same expectation.',
           ],
           simpler: [
-            'Think of a group of friends for whom you book the holiday. If the destination is already fixed, say so. If they may still choose between hotels, ask that, and write down who finally decides.',
+            'Think of a couple renovating their kitchen who ask the children for their opinion. If the cabinets are already ordered, say so. If the children may still pick the colour, ask that, and say who has the last word.',
           ],
           ask: [
             'r0',
@@ -1872,7 +1872,7 @@ export default {
             'The IAF competencies of the International Association of Facilitators name six areas: creating collaborative client relationships, planning appropriate group processes, creating and sustaining a participatory environment, guiding the group to appropriate and useful outcomes, building and maintaining professional knowledge, and modelling a positive professional attitude. Use them as a checklist for your own practice.',
           ],
           why: [
-            'A craft needs a shared description to measure your work against. The six areas make visible what a good facilitator does, even if nobody is watching.',
+            'With a list of areas you can check for each one whether you do it, instead of judging by feel. That also shows where your own blind spots are, without anyone assessing you.',
           ],
           simpler: [
             'Think of a driving instructor with a list of what you must be able to do: merge, park, brake. You check yourself against such a list, even when the examiner is not sitting next to you.',
@@ -1909,7 +1909,7 @@ export default {
             'Whoever is part of the problem or knows the content too well cannot stay neutral, however well meant. An outsider has no stake and is trusted more easily.',
           ],
           simpler: [
-            'Think of a plant you leave with your neighbours over the holiday. Without a clear agreement on who waters it, it stands dry in the sun after a week.',
+            'Think of a plant you leave with your neighbours over the holiday. Without a clear agreement on who waters it, it ends up dry in the sun.',
             'Think of a quarrel between neighbours in which you have a stake yourself. However honest you are, they do not trust you. An outsider without a stake can judge the quarrel.',
           ],
           example: {
@@ -2161,7 +2161,7 @@ export default {
             'A group costs the time of many people at once. That pays off when the group adds something: knowledge, or support that one person’s decision does not give.',
           ],
           simpler: [
-            'Think of someone asking which cake the guests want, while the baker has already baked the cake. The guests feel it at once. A question is only honest if the answer is still open.',
+            'Think of a landlord who asks the tenants which colour the hallway should be, while the paint is already on the wall. The tenants feel that at once. A question is only honest if the answer is still open.',
           ],
           ask: [
             'r3',
@@ -2343,7 +2343,7 @@ export default {
           ],
           simpler: [
             'Think of a big wall newspaper in a classroom where everyone sticks something on at the same time. An alarm clock above the door shows everyone how long is left, and a screen hides a piece until the alarm sounds.',
-            'Think of flying kites with a group of children. You check beforehand that the strings are tied to the kites and not tangled. Then the children can run at once, and nobody has to wait while you undo knots.',
+            'Think of flying kites with a group of children. You check beforehand that the strings are tied to the kites and not tangled. Then the children can run straight away, and nobody has to wait while you undo knots.',
           ],
           ask: [
             'r4',
@@ -2382,7 +2382,7 @@ export default {
           id: 'after',
           title: 'In the plan within a day',
           teach: [
-            'Afterwards you put the output in the plan within a day: the top three as actions with owner and date, the rest as a list for later. Keep an image of the board. An idea without an owner or date is forgotten after a week.',
+            'Afterwards you put the output in the plan within a day: the top three as actions with owner and date, the rest as a list for later. Keep an image of the board. An idea without an owner or date is soon forgotten.',
           ],
           why: [
             'An idea stays alive as long as someone is responsible for it. An owner and a date put it in a diary while the session is still fresh.',
@@ -2398,7 +2398,7 @@ export default {
           id: 'room',
           title: 'Without a tool: 1-2-4-All',
           teach: [
-            'If you have no tool, 1-2-4-All from Liberating Structures works in a room: first alone, then in pairs, in foursomes and with the whole group, in about 15 minutes.',
+            'If you have no tool, 1-2-4-All from Liberating Structures works in a room: first alone, then in pairs, in foursomes and with the whole group, in about 12 minutes.',
           ],
           why: [
             'First each person thinks alone, then two people exchange, then four, then the whole group. So every idea grows along in ever larger groups before one voice can steer the rest.',
@@ -2422,7 +2422,7 @@ export default {
             'That the sponsor sees who contributed the most ideas',
           ],
           answer: 'That a first visible idea steers the ideas of the others',
-          why: 'Without private mode a first visible idea gets copied or steers the others. The mode is not about who sees what by rank, but about the order of thinking.',
+          why: 'Without private mode a first visible idea gets copied or steers the others. The mode is not about rank, but about the order of thinking.',
         },
         {
           q: 'In your session ten participants each get 3 dots for the voting round. How many dots do you hand out in total?',
@@ -2441,10 +2441,10 @@ export default {
             'They go into the plan within a day, with an owner and a date',
           ],
           answer: 'They go into the plan within a day, with an owner and a date',
-          why: 'Within a day the top three go into the plan as actions with an owner and a date; the rest becomes a list for later. An idea without an owner or a date is forgotten after a week.',
+          why: 'Within a day the top three go into the plan as actions with an owner and a date; the rest becomes a list for later. An idea without an owner or a date is soon forgotten.',
         },
         {
-          q: 'You have no tool and must collect ideas from twelve people in a room in about a quarter of an hour, without one voice steering the rest. Which format fits?',
+          q: 'You have no tool and must collect ideas from twelve people in a room in about twelve minutes, without one voice steering the rest. Which format fits?',
           options: [
             '1-2-4-All: first alone, then in pairs, foursomes and with the whole group',
             'An open round in which each names an idea in turn and you write it down',
@@ -2452,7 +2452,7 @@ export default {
             'A show of hands after a short introduction',
           ],
           answer: '1-2-4-All: first alone, then in pairs, foursomes and with the whole group',
-          why: '1-2-4-All lets people think alone and in small groups before the whole group talks, in about a quarter of an hour. The open round brings back production blocking; a vote does not collect ideas.',
+          why: '1-2-4-All lets people think alone and in small groups before the whole group talks, in about twelve minutes. The open round brings back production blocking; a vote does not collect ideas.',
         },
         {
           q: 'Match each part of the online board with what it does.',
@@ -2545,7 +2545,7 @@ export default {
         },
         {
           term: '1-2-4-All',
-          def: 'A format from Liberating Structures: alone, in pairs, in foursomes and with the whole group, in about 15 minutes.',
+          def: 'A format from Liberating Structures: alone, in pairs, in foursomes and with the whole group, in about 12 minutes.',
         },
       ],
     },
@@ -2577,7 +2577,7 @@ export default {
             'Each form puts the decision somewhere else: with the owner, with the group without objection, with more than half or with everyone. The wider the support you demand, the more time it costs.',
           ],
           simpler: [
-            'Think of a group ordering a pizza. One person listens to everyone’s taste and chooses. Or the pizza is ordered if nobody has a real objection. Or the most votes win. Or they keep talking until everybody is happy.',
+            'Think of a group ordering a pizza. Whoever places the order listens to everyone’s taste and chooses alone. Or the pizza is ordered if nobody has a real objection. Or the most votes win. Or they talk until everyone is happy.',
           ],
           pictures: [
             {
@@ -2601,7 +2601,7 @@ export default {
             'A decision costs more the harder it is to reverse and the more people it affects, so you demand more input. The rule beforehand stops the group from arguing about the rule itself afterwards.',
           ],
           simpler: [
-            'Think of choosing a sandwich and buying a house. You pick a sandwich yourself in a few seconds, since a wrong choice costs little. You pick a house only after talking with those who will live in it.',
+            'Think of choosing a pen and buying a car. You choose a pen yourself, quickly, because a wrong choice costs little. You buy a car only after talking it over with the people who will ride in it.',
           ],
           example: {
             kind: 'faded',
@@ -2626,8 +2626,8 @@ export default {
             'A written decision stays fixed, even when people remember the conversation differently. So nobody can say later that it was discussed otherwise.',
           ],
           simpler: [
-            'Think of a quiz in which everyone holds up their answer card at the same time. Nobody can look at the loudest or most important person in the room any more.',
-            'Think of a ship’s logbook. The captain writes in a few lines what was decided and why. Later anyone can read back what was chosen.',
+            'Think of a game in which everyone points at someone at the same signal. Nobody can still copy the loudest or most senior person in the room.',
+            'Think of a ship’s logbook. The captain writes down briefly what was decided and why. Later everyone can read back what was chosen.',
           ],
           ask: [
             'r5',
@@ -2689,11 +2689,11 @@ export default {
             'An advice process: you ask the four departments for advice and decide yourself',
             'A majority among the four departments, so it is settled quickly',
             'Your own decision after a quick question in the chat, as for the weekly',
-            'Consent: the decision goes ahead as long as no department has a reasoned objection',
+            'Consensus: the decision waits until the four departments back it',
           ],
           answer: 'An advice process: you ask the four departments for advice and decide yourself',
-          close: 'Consent: the decision goes ahead as long as no department has a reasoned objection',
-          why: 'Hard to reverse and with many people involved, it needs real input, and you are the owner: an advice process in which you listen and then decide yourself. Consent also fits and wins when every department can block the introduction, so that support is truly needed; a majority or a quick question is too light.',
+          close: 'Consensus: the decision waits until the four departments back it',
+          why: 'Hard to reverse and with many people involved, it needs real input, and you are the owner: an advice process in which you listen and then decide yourself. Consensus is the slowest and is kept for decisions where everyone’s support is truly needed; here the director decides, so an advice process fits better. A majority or a quick question is too light.',
         },
         {
           q: 'Match each situation with the decision rule that fits.',
@@ -2856,13 +2856,13 @@ export default {
           id: 'prewire',
           title: 'Pre-wiring the decision owner',
           teach: [
-            'Pre-wire the decision owner: agree with that person beforehand what happens to the output, and have them attend the opening. Pre-wiring is briefing an important person beforehand, so nobody is surprised in the room. What a senior weighs: the owner has to say it in the room, not you on their behalf.',
+            'Pre-wire the decision owner: agree with that person beforehand what happens to the output, and have them attend the opening. Pre-wiring is briefing an important person beforehand, so nobody is surprised in the room. Especially with a senior person: the owner has to say it in the room, not you on their behalf.',
           ],
           why: [
             'If the owner says it in the room, the group hears it from the one person who can promise it. A message from you is someone else’s promise, and it weighs less.',
           ],
           simpler: [
-            'Think of a host who calls an important guest beforehand to ask what they expect of the evening, and to open the evening themselves with a few words. That way everyone knows who speaks for whom.',
+            'Think of a host who calls an important guest beforehand to ask what they expect of the evening, and asks them to open the evening themselves, briefly. That way everyone knows who speaks on whose behalf.',
           ],
           ask: [
             'r5',
@@ -2897,7 +2897,7 @@ export default {
             'A formal role rests on the law and has its own rights and procedures. A session does not give those rights, so it cannot replace them.',
           ],
           simpler: [
-            'Think of a mover who asks: who decides where the sofa goes, and have they said so here? Without that answer you drag the sofa back and forth.',
+            'Think of a carpenter who asks: who decides where the cupboard goes, and did they say so here? Without that answer you drill holes in the wrong place.',
             'Think of a complaint letter to the council and an official objection procedure. A letter can be valuable, but it does not replace the procedure, which has its own rights.',
           ],
           example: {
@@ -3100,7 +3100,7 @@ export default {
           ],
           simpler: [
             'Think of a journalist who talks to separate people for an article: a baker, a teacher, a police officer. Each tells the same stretch of street differently, and together you get the whole story.',
-            'Think of a new wheelchair ramp that you test on the pavement where people really ride, not in a showroom. In the showroom everything fits; on the pavement the slope turns out too steep.',
+            'Think of a piano tuner who tries a piano in the concert hall instead of in the workshop. In the workshop it sounds fine; in the hall the sound turns out thin.',
           ],
           ask: [
             'r3',
@@ -3113,7 +3113,7 @@ export default {
             'The kaizen event: a team improves one area for a few days, often three to five; output: a changed area and a follow-up list. The team tries things on the spot and changes the area directly. What is not finished at the end goes on the follow-up list as an action.',
           ],
           why: [
-            'A team that improves one area for a few days tries things and adjusts directly without waiting for meetings. What is not finished then stands on the follow-up list.',
+            'Everyone who knows the area and can change it is there. So you try an idea on the spot and adjust it, without waiting for another round of meetings. What is not finished gets an owner on the list.',
           ],
           simpler: [
             'Think of a renovation day at a community centre: for a few days everyone works on one room. At the end the room looks different, and a short list hangs there with what still has to be done.',
@@ -3451,7 +3451,7 @@ export default {
           options: [
             'Operators on the floor',
             'A team lead and a manager',
-            'A list from the sponsor with no names you add yourself',
+            'A list from the sponsor, topped up with names you add yourself',
             'Someone from the process before or after',
             'Twenty people from the same level, because that is faster',
           ],
@@ -3592,7 +3592,7 @@ export default {
             'To “Is this good?” you can nod yes without saying anything. “What would stop you?” asks for a concrete obstacle, and you can remove that.',
           ],
           simpler: [
-            'Think of a cook who asks: “Is it tasty?” Everyone says yes. If the cook asks: “What would you do differently?”, they hear that it needs more salt.',
+            'Think of a hairdresser who asks: “Is it all right?” Everyone says yes. If they ask: “What would you change?”, they hear that the fringe is too short.',
           ],
           ask: [
             'r0',
@@ -3635,8 +3635,8 @@ export default {
             'Whoever is not told beforehand that their work or measurement changes feels ambushed. And someone on the spot can point at the thing and let it be used, which a video alone cannot do.',
           ],
           simpler: [
-            'Think of a fire drill at a school: you hold it for the morning group and the afternoon group, and you check with the caretaker which stairs are safe.',
-            'Think of a letter to tenants: you tell them beforehand that the lift is out for a day and what that means for them. If the owner lives abroad, you let a neighbour hand over the key.',
+            'Think of a fire drill in an office: you hold it for the early and the late shift, and you check with the caretaker which stairs are safe.',
+            'Think of a letter to tenants: you tell them beforehand that the lift is out temporarily and what that means for them. If the owner lives abroad, you let a neighbour hand over the key.',
           ],
           ask: [
             'r2',
@@ -3829,13 +3829,13 @@ export default {
           id: 'cost',
           title: 'What an event costs',
           teach: [
-            'A kaizen event is a short, focused improvement week by a team for one area. Here the subject is commissioning an event: the decision to commission one. Costs: six to ten people, three to five days, lost production, overtime and replacement. Count in person-hours: 8 people × 4 days × 8 hours = 256 hours, still without lost production. In DMAIC a kaizen event squeezes Analyse and Improve into one week, for one area.',
+            'A kaizen event is a short, focused improvement week by a team for one area. Here the subject is commissioning an event: the decision to commission one. Costs of a typical event: six to ten people, three to five days, lost production, overtime and replacement. Count in person-hours: 8 people × 4 days × 8 hours = 256 hours, still without lost production. In DMAIC a kaizen event squeezes Analyse and Improve into one week, for one area.',
           ],
           why: [
             'Each person counts for each day, so the hours grow with people and days. Lost production and overtime come on top, so the bill is bigger than the hours alone.',
           ],
           simpler: [
-            'Think of volunteers putting up a party tent: more people and more days mean more hours. What they could have done elsewhere is left undone and counts too.',
+            'Think of volunteers cleaning a riverbank: more people and more days means more hours. What they could have done elsewhere stays undone and counts too.',
           ],
           ask: [
             'r0',
@@ -3851,7 +3851,7 @@ export default {
             'Only the owner of the area can free up people and time. And a proposal that gets a decision at once gets carried out; a proposal sent to a later meeting cools down.',
           ],
           simpler: [
-            'Think of a building project: the landowner makes the site available, the client gives the start signal and keeps the building week calm, and the site manager decides on the spot what changes.',
+            'Think of a hospital ward that tests a new way of working: the ward manager frees up the staff, the director gives the starting signal and keeps the trial calm, and listens at the end and decides at once what stays.',
           ],
           ask: [
             'r1',
@@ -3890,7 +3890,7 @@ export default {
             'An event lasts a few days, so it only sees what happens in those days. Without an owner, with a problem that needs months of measurements, or in an area that is changing, the result disappears or does not fit.',
           ],
           simpler: [
-            'Think of making a weather report after one rainy afternoon. An afternoon does not show the climate. An event of a few days also sees only a small piece of a problem that runs for months.',
+            'Think of making a weather report after a rainy afternoon. An afternoon does not show the climate. An event of a few days also sees only a small part of a problem that runs for months.',
           ],
           ask: [
             'r2',
@@ -3907,7 +3907,7 @@ export default {
             'People watch what a visit from management can mean for them. If the walk looks like a check, they show only the tidy parts and say nothing. Questions instead of judgments show that learning is the goal.',
           ],
           simpler: [
-            'Think of a school inspector who walks into the classroom unannounced. The teacher makes an extra effort and shows only the good lesson. A parent who asks with interest how the lesson goes hears much more.',
+            'Think of a landlord who announces an inspection of a rented flat. The tenant tidies up and shows only the neat side. A neighbour who asks with interest how the place is to live in hears much more.',
           ],
           ask: [
             'r3',

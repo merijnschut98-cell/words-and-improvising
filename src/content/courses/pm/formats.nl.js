@@ -29,7 +29,7 @@ export default {
             'Praten en besluiten verplaatst informatie tussen mensen, dus de uitkomst zit in hun hoofd en in afspraken. Samen iets maken bouwt een voorwerp, dus de uitkomst ligt er na afloop.',
           ],
           simpler: [
-            'Denk aan een gezin aan tafel. Bespreken wie de boodschappen doet, is overleggen. Samen een verhuisdoos inpakken tot er een volle doos staat die je kunt aanwijzen, is een werksessie.',
+            'Denk aan een gezin aan tafel. Bespreken wie de boodschappen doet, is overleggen. Samen een muurschildering maken tot er een geschilderde muur staat die je kunt aanwijzen, is een werksessie.',
           ],
           ask: [
             'r0',
@@ -48,7 +48,7 @@ export default {
           ],
           simpler: [
             'Denk aan een voetbalteam. Voor het seizoen spreek je af wie waar speelt en hoe je samenwerkt: dat is de start. Tijdens elke wedstrijd roep je elkaar langs de lijn kort iets toe: dat is de dagelijkse afstemming.',
-            'Denk aan een ploeg die een tuin aanlegt. De voorman bespreekt elke week met de ploeg wat klaar is en wat tegenzit. Wil de ploeg het hele ontwerp veranderen, dan beslist de opdrachtgever dat, op een vast moment.',
+            'Denk aan een ploeg die een weg herstraatt. De voorman bespreekt op vaste momenten met de ploeg wat klaar is en wat tegenzit. Wil de ploeg de hele route veranderen, dan beslist de gemeente dat, op een vast moment.',
           ],
           ask: [
             'r2',
@@ -67,8 +67,8 @@ export default {
             'Een sponsor die regelmatig wordt bijgepraat, kent het project en kan snel helpen. Wordt hij pas na maanden verrast, dan is de tegenvaller groot en zijn de opties weg.',
           ],
           simpler: [
-            'Denk aan een kok die een nieuw gerecht eerst door gasten laat proeven voor hij het op de kaart zet. Na afloop van de avond praat het keukenteam over hoe het gegaan is, niet over het gerecht.',
-            'Denk aan een ouder die een paar keer per jaar met de mentor van zijn kind praat. Hij hoort vroeg dat het wat minder gaat en kan nog bijsturen, in plaats van pas bij het rapport.',
+            'Denk aan een brouwer die vaste klanten een proefbrouwsel laat proeven voor hij het bottelt. Na afloop praat de brouwploeg over hoe de brouwdag verliep, niet over het bier.',
+            'Denk aan een ouder die geregeld met de mentor van zijn kind praat. Hij hoort vroeg dat het wat minder gaat en kan nog bijsturen, in plaats van pas bij het rapport.',
           ],
           pictures: [
             {
@@ -106,7 +106,7 @@ export default {
             'Een overleg kost de tijd van alle aanwezigen tegelijk. Levert het niets op wat een bericht ook geeft, dan betaal je die tijd voor niets.',
           ],
           simpler: [
-            'Denk aan een abonnement waar je elke maand voor betaalt maar dat je nooit gebruikt. Zolang niemand kijkt wat het oplevert, loopt het door. Zeg je het op, dan houd je geld over zonder iets te missen.',
+            'Denk aan een abonnement waar je voor betaalt maar dat je nooit gebruikt. Zolang niemand kijkt wat het oplevert, loopt het door. Zeg je het op, dan houd je geld over zonder iets te missen.',
           ],
           example: {
             kind: 'worked',
@@ -307,8 +307,8 @@ export default {
             'Elke extra deelnemer kost een uur van zijn tijd en maakt het gesprek trager. Staat vooraf vast wie spreekt, dan hoeft niemand te raden wie het woord heeft.',
           ],
           simpler: [
-            'Denk aan een recept dat je voor het eerst volgt: wat je gaat maken, welke ingrediënten je nodig hebt, wie wat snijdt en in welke volgorde. Sla je een stap over, dan klopt het gerecht straks niet.',
-            'Denk aan een orkest. De dirigent weet wie wanneer speelt en alleen wie een instrument bespeelt zit op het podium. Een luisteraar die ook wil meespelen, maakt het alleen maar rommeliger.',
+            'Denk aan de checklist van een piloot voor het opstijgen: waarheen de vlucht gaat, wat er aan boord is, wie wat doet en in welke volgorde. Sla je een stap over, dan loopt de vlucht niet zoals gepland.',
+            'Denk aan een theatervoorstelling. De regisseur bepaalt wie wanneer op het podium staat en wie spreekt. Een toeschouwer die ook wil meespelen, maakt het alleen maar rommeliger.',
           ],
           pictures: [
             {
@@ -351,7 +351,7 @@ export default {
           ],
           simpler: [
             'Denk aan een verhuisdag. Pas als iedereen weet naar welke kamer de dozen gaan, wie wat draagt en wanneer de bus terugkomt, kun je beginnen. Ontbreekt zo’n afspraak, dan staat iemand rond te kijken.',
-            'Denk aan vrienden die samen een reis plannen en na afloop elk iets anders onthouden over wie wat boekt. Een appje dezelfde avond met de afspraken voorkomt discussie over wat er gezegd is.',
+            'Denk aan een koor na de repetitie waarin iedereen een andere datum voor het concert onthoudt. Een appje dezelfde avond met de afspraken voorkomt discussie over wat er gezegd is.',
           ],
           example: {
             kind: 'worked',
@@ -560,7 +560,7 @@ export default {
             'Afstemming raakt snel verouderd, want het werk verschuift elke dag. Besluiten komen pas als er iets is om over te beslissen. Leren heeft een afgerond stuk werk nodig om op terug te kijken.',
           ],
           simpler: [
-            'Denk aan een tuin. Het gras maai je vaak, de heg knip je een paar keer per jaar en het hele ontwerp bekijk je pas na een seizoen. Elk onderdeel groeit in zijn eigen tempo en krijgt daarom zijn eigen ritme.',
+            'Denk aan een auto. Tanken doe je vaak, onderhoud laat je er af en toe aan doen, en pas als hij op is, vervang je hem. Elk onderdeel slijt in zijn eigen tempo en krijgt daarom zijn eigen ritme.',
           ],
           ask: [
             'r7',
@@ -672,27 +672,27 @@ export default {
           why: 'Bij een conflict kies je liever de zaal: je ziet toon en reactie. Een scherm volstaat voor afstemming en asynchroon werkt voor informatie en eenvoudige keuzes, niet voor een conflict.',
         },
         {
-          q: 'Koppel elk overleg aan de taak die het in het systeem dekt.',
+          q: 'Koppel elk overleg aan wat het in het systeem doet.',
           kind: 'match',
           pairs: [
             [
               'Stuurgroep',
-              'Besluiten',
+              'Besluiten die het team niet zelf kan nemen',
             ],
             [
               'Stand-up',
-              'Afstemmen',
+              'Dagelijks afstemmen',
             ],
             [
               'Demo',
-              'Leren',
+              'Leren van het resultaat',
             ],
             [
               'Sponsorgesprek',
-              'Besluiten en bijpraten met de sponsor',
+              'Kort bijpraten en vroeg tegenvallers melden',
             ],
           ],
-          why: 'De stuurgroep en het sponsorgesprek dekken besluiten, de stand-up en het weekoverleg afstemmen en de demo en terugblik leren.',
+          why: 'De stuurgroep besluit, de stand-up stemt dagelijks af, de demo leert van het resultaat en het sponsorgesprek houdt de sponsor bij.',
         },
         {
           q: 'Voor welke berichten past een asynchroon overleg met 48 uur reactietijd? Kies alle juiste antwoorden.',
@@ -835,7 +835,7 @@ export default {
             'Mensen die iets verborgen vermoeden, gaan zoeken naar de reden en vertrouwen het resultaat minder. Zeg je het zelf, dan valt er niets te ontdekken.',
           ],
           simpler: [
-            'Denk aan een kok die het menu vooraf met de eigenaar bespreekt, voordat het op de kaart staat. Zo hoort de eigenaar het niet voor het eerst tegenover de gasten.',
+            'Denk aan een burgemeester die een plan eerst met de fractievoorzitters bespreekt, voordat de raad vergadert. Zo hoort niemand het voor het eerst tijdens de raadsvergadering.',
             'Denk aan een buurman die zegt: ik heb alvast met de rest van de straat gepraat over de boom. Dat klinkt eerlijk. Hoor je het pas van een ander, dan voelt het alsof het achter je rug is gebeurd.',
           ],
           ask: [
@@ -866,10 +866,10 @@ export default {
             'Vragen voor een overlegaudit (meeting audit): hoeveel uur per week zit dit team in overleg, wat levert elk overleg op, wie zit erin zonder rol, en wat gebeurt er als het vier weken stopt? Voeg toe: wie is de eigenaar?',
           ],
           why: [
-            'De laatste vraag toetst het overleg aan de werkelijkheid. Gebeurt er niets als het stopt, dan was het niet nodig. Gebeurt er wel iets, dan weet je precies wat het overleg echt doet.',
+            'Wat er gebeurt als het overleg stopt, toetst het aan de werkelijkheid. Gebeurt er niets, dan was het niet nodig. Gebeurt er wel iets, dan weet je precies wat het overleg echt doet.',
           ],
           simpler: [
-            'Denk aan een lamp in de gang die je een week uitlaat. Merkt niemand het, dan hoefde hij niet te branden. Struikelt iemand over een trap, dan weet je waarom hij er hing.',
+            'Denk aan een lamp in de gang die je een tijdje uitlaat. Merkt niemand het, dan hoefde hij niet te branden. Struikelt iemand over een trap, dan weet je waarom hij er hing.',
           ],
           example: {
             kind: 'faded',
@@ -1146,7 +1146,7 @@ export default {
             'Afsluiten is het blok dat het eerst sneuvelt als divergeren uitloopt. Zonder tijd voor eigenaren en data verdwijnt de uitkomst, dus je rekent het afsluiten vooraf in.',
           ],
           simpler: [
-            'Denk aan een dagje uit plannen met de laatste trein terug. Je rekent van achteren: eerst de terugreis, dan wat er overblijft voor het uitje. Zo voorkom je dat je de trein mist.',
+            'Denk aan een uitje plannen met de laatste trein terug. Je rekent van achteren: eerst de terugreis, dan wat er overblijft voor het uitje. Zo voorkom je dat je de trein mist.',
           ],
           example: {
             kind: 'worked',
@@ -1339,7 +1339,7 @@ export default {
           id: 'bounds',
           title: 'Begin en eind vastleggen',
           teach: [
-            'Een proces loopt in het echt door in een ander proces. Daarom leg je vooraf vast waar het begint en eindigt. Bepaal vooraf het begin en het eind van het proces, bijvoorbeeld met de grenzen uit Grenzen trekken met SIPOC in Intake. SIPOC is een tabel die laat zien wat er het proces in- en uitgaat.',
+            'Een proces loopt in het echt door in een ander proces. Daarom leg je vooraf vast waar het begint en eindigt, bijvoorbeeld met de grenzen uit Grenzen trekken met SIPOC in Intake. SIPOC is een tabel die laat zien wat er het proces in- en uitgaat.',
           ],
           why: [
             'Zonder vaste grenzen volgt iedere deelnemer zijn eigen grens. De een plakt stappen van het proces ervoor, de ander van het proces erna, en de kaart wordt eindeloos.',
@@ -1599,12 +1599,12 @@ export default {
             'Voorwerk (pre-work): een korte taak vooraf, bijvoorbeeld elk de eigen stappen op geeltjes, scheelt tijd in de zaal maar wordt niet door iedereen gedaan.',
           ],
           why: [
-            'Rond een muur bereikt iedereen het papier en hoort iedereen elkaar. Bij een grotere groep praten sommigen niet meer mee. Na ongeveer drie uur loopt de concentratie leeg, en werk dat dan blijft liggen, wordt niet meer goed.',
+            'Rond een muur bereikt iedereen het papier en hoort iedereen elkaar. Bij een grotere groep praten sommigen niet meer mee. Na enkele uren neemt de concentratie af, en werk dat dan nog volgt, wordt minder goed.',
             'Wat iedereen alleen kan, hoeft niet in de zaal. Maar voorwerk dat niet iedereen doet, geeft een ongelijk startpunt, dus reken er in je planning niet blind op.',
           ],
           simpler: [
             'Denk aan een gezelschapsspel: aan een gewone tafel doet iedereen mee, bij een veel te grote groep zwijgen sommigen. En na een hele dag spelen is iedereen moe, twee kortere avonden werken beter.',
-            'Denk aan een klas die thuis een tekst leest voor de les. In de les kan de docent meteen beginnen met de discussie. Maar leest een deel van de klas niet, dan moet er toch iets worden uitgelegd.',
+            'Denk aan een leesclub waar iedereen het hoofdstuk thuis leest. Op de avond kan het gesprek meteen beginnen. Maar heeft een deel het niet gelezen, dan moet er toch iets worden uitgelegd.',
           ],
           ask: [
             'r2',
@@ -1619,11 +1619,11 @@ export default {
           ],
           why: [
             'Achter een scherm verslapt de aandacht sneller dan in een zaal, en een tool bedienen vraagt zelf aandacht. Korte blokken en een aparte bediener houden de sessie op gang.',
-            'Een sponsor die aanwezig is, laat zien dat het ertoe doet en kan meteen beslissen. Maar mensen zwijgen over wat de baas niet wil horen, dus zijn aanwezigheid dempt de eerlijkheid.',
+            'Een sponsor die aanwezig is, laat zien dat het ertoe doet en kan meteen beslissen. Maar mensen zwijgen vaak over wat de baas niet wil horen, dus zijn aanwezigheid kan de eerlijkheid dempen.',
           ],
           simpler: [
             'Denk aan een online les van een hele dag: na een tijdje kijkt iedereen weg. Een korte les met een hulpje dat het scherm deelt en de chat bijhoudt, houdt de groep erbij.',
-            'Denk aan een schoolreisje waarbij de directeur eerst een woord zegt en dan weggaat. De kinderen weten dat het ertoe doet, en praten daarna vrijer zonder dat hij meeluistert.',
+            'Denk aan een familiediner waar opa een toost uitbrengt en dan weggaat. Iedereen weet dat het ertoe doet, en praat daarna vrijer zonder dat hij meeluistert.',
           ],
           ask: [
             'r1',
@@ -1659,7 +1659,7 @@ export default {
           ],
           simpler: [
             'Denk aan een klusser die niet elke klus met een hamer doet. Voor een kleine schroef pakt hij de schroevendraaier. Past het gereedschap niet bij het werk, dan gaat er iets stuk.',
-            'Denk aan twee buren die elk een andere route naar het station noemen. Je kiest niet wie gelijk heeft: je kijkt hoeveel mensen elke route nemen, en loopt zo nodig zelf mee.',
+            'Denk aan twee strandwachten die het oneens zijn over welk stuk strand het drukst is. Je kiest niet wie gelijk heeft: je telt de badgasten per stuk en loopt zo nodig zelf over het strand.',
           ],
           example: {
             kind: 'faded',
@@ -1841,7 +1841,7 @@ export default {
             'Een groep die denkt mee te beslissen terwijl alles al vaststaat, voelt zich bedrogen en haakt af. Vooraf vastleggen wat open is, geeft de sponsor en de groep dezelfde verwachting.',
           ],
           simpler: [
-            'Denk aan een vriendengroep waarvoor je de vakantie boekt. Staat de bestemming al vast, zeg dat dan. Mogen ze nog kiezen tussen hotels, vraag dat dan, en schrijf op wie uiteindelijk beslist.',
+            'Denk aan een stel dat de keuken laat verbouwen en de kinderen om hun mening vraagt. Zijn de kastjes al besteld, zeg dat dan. Mogen ze nog de kleur kiezen, vraag dat dan, en zeg wie het laatste woord heeft.',
           ],
           ask: [
             'r0',
@@ -1872,7 +1872,7 @@ export default {
             'De IAF-competenties van de International Association of Facilitators noemen zes gebieden: samenwerkende klantrelaties opbouwen, passende groepsprocessen plannen, een deelnemende omgeving scheppen en vasthouden, de groep naar passende en bruikbare uitkomsten leiden, vakkennis opbouwen en onderhouden, en een positieve professionele houding voorleven. Gebruik ze als checklist voor je eigen praktijk.',
           ],
           why: [
-            'Een vak heeft een gedeelde beschrijving nodig om je werk aan af te meten. De zes gebieden maken zichtbaar wat een goede facilitator doet, ook als niemand meekijkt.',
+            'Met een lijst gebieden kun je per gebied nagaan of je het doet, in plaats van op gevoel te oordelen. Zo zie je ook waar je zelf blinde vlekken hebt, zonder dat een ander je beoordeelt.',
           ],
           simpler: [
             'Denk aan een rij-instructeur met een lijst waarop staat wat je moet kunnen: invoegen, parkeren, remmen. Aan zo’n lijst controleer je jezelf, ook als de examinator niet naast je zit.',
@@ -1909,7 +1909,7 @@ export default {
             'Wie zelf bij het probleem hoort of de inhoud te goed kent, kan niet neutraal blijven, hoe goed hij het ook bedoelt. Een buitenstaander heeft geen belang en wordt makkelijker vertrouwd.',
           ],
           simpler: [
-            'Denk aan een plant die je bij je buren achterlaat tijdens de vakantie. Zonder duidelijke afspraak wie hem water geeft, staat hij na een week dor in de zon.',
+            'Denk aan een plant die je bij je buren achterlaat tijdens de vakantie. Zonder duidelijke afspraak wie hem water geeft, staat hij straks dor in de zon.',
             'Denk aan een ruzie tussen buren waar je zelf ook belang bij hebt. Hoe eerlijk je ook bent, ze vertrouwen je niet. Een buitenstaander zonder belang kan wel de ruzie beoordelen.',
           ],
           example: {
@@ -2161,7 +2161,7 @@ export default {
             'Een groep kost de tijd van veel mensen tegelijk. Dat loont als de groep iets toevoegt: kennis, of steun die een besluit van één persoon niet geeft.',
           ],
           simpler: [
-            'Denk aan iemand die vraagt welke taart de gasten willen, terwijl de bakker de taart al heeft gebakt. De gasten voelen dat meteen. Een vraag is alleen eerlijk als het antwoord nog open ligt.',
+            'Denk aan een huisbaas die de huurders vraagt welke kleur de hal moet krijgen, terwijl de verf al op de muur zit. De huurders voelen dat meteen. Een vraag is alleen eerlijk als het antwoord nog open ligt.',
           ],
           ask: [
             'r3',
@@ -2382,7 +2382,7 @@ export default {
           id: 'after',
           title: 'Binnen een dag in het plan',
           teach: [
-            'Na afloop zet je de uitkomst binnen een dag in het plan: de top drie als acties met eigenaar en datum, de rest als lijst voor later. Bewaar een afbeelding van het bord. Een idee zonder eigenaar of datum is na een week vergeten.',
+            'Na afloop zet je de uitkomst binnen een dag in het plan: de top drie als acties met eigenaar en datum, de rest als lijst voor later. Bewaar een afbeelding van het bord. Een idee zonder eigenaar of datum raakt snel vergeten.',
           ],
           why: [
             'Een idee blijft leven zolang iemand er verantwoordelijk voor is. Een eigenaar en een datum zetten het in een agenda, terwijl de sessie nog vers is.',
@@ -2398,7 +2398,7 @@ export default {
           id: 'room',
           title: 'Zonder tool: 1-2-4-All',
           teach: [
-            'Als je geen tool hebt, werkt 1-2-4-All uit Liberating Structures in een zaal: eerst alleen, dan in tweetallen, in viertallen en met de hele groep, in ongeveer 15 minuten.',
+            'Als je geen tool hebt, werkt 1-2-4-All uit Liberating Structures in een zaal: eerst alleen, dan in tweetallen, in viertallen en met de hele groep, in ongeveer 12 minuten.',
           ],
           why: [
             'Eerst denkt ieder alleen, dan wisselen twee mensen uit, dan vier, dan de hele groep. Zo groeit elk idee mee in steeds grotere groepen voordat één stem de rest kan sturen.',
@@ -2422,7 +2422,7 @@ export default {
             'Dat de sponsor ziet wie de meeste ideeën heeft ingebracht',
           ],
           answer: 'Dat een eerste zichtbaar idee de ideeën van de anderen stuurt',
-          why: 'Zonder verborgen modus kopieert of stuurt een eerste zichtbaar idee de anderen. De modus gaat niet over wie wat ziet qua rang, maar over de volgorde van denken.',
+          why: 'Zonder verborgen modus kopieert of stuurt een eerste zichtbaar idee de anderen. De modus gaat niet over rang, maar over de volgorde van denken.',
         },
         {
           q: 'In je sessie krijgen tien deelnemers elk 3 stippen voor de stemronde. Hoeveel stippen deel je in totaal uit?',
@@ -2441,10 +2441,10 @@ export default {
             'Ze komen binnen een dag in het plan, met eigenaar en datum',
           ],
           answer: 'Ze komen binnen een dag in het plan, met eigenaar en datum',
-          why: 'Binnen een dag gaat de top drie als acties met eigenaar en datum in het plan; de rest wordt een lijst voor later. Een idee zonder eigenaar of datum is na een week vergeten.',
+          why: 'Binnen een dag gaat de top drie als acties met eigenaar en datum in het plan; de rest wordt een lijst voor later. Een idee zonder eigenaar of datum raakt snel vergeten.',
         },
         {
-          q: 'Je hebt geen tool en moet in een zaal in ongeveer een kwartier ideeën verzamelen van twaalf mensen, zonder dat één stem de rest stuurt. Welke werkvorm past?',
+          q: 'Je hebt geen tool en moet in een zaal in ongeveer twaalf minuten ideeën verzamelen van twaalf mensen, zonder dat één stem de rest stuurt. Welke werkvorm past?',
           options: [
             '1-2-4-All: eerst alleen, dan in paren, viertallen en met de hele groep',
             'Een open ronde waarin ieder om de beurt een idee noemt en jij opschrijft',
@@ -2545,7 +2545,7 @@ export default {
         },
         {
           term: '1-2-4-All',
-          def: 'Een werkvorm uit Liberating Structures: alleen, in tweetallen, in viertallen en met de hele groep, in ongeveer 15 minuten.',
+          def: 'Een werkvorm uit Liberating Structures: alleen, in tweetallen, in viertallen en met de hele groep, in ongeveer 12 minuten.',
         },
       ],
     },
@@ -2577,7 +2577,7 @@ export default {
             'Elke vorm legt het besluit ergens anders neer: bij de eigenaar, bij de groep zonder bezwaar, bij meer dan de helft of bij iedereen. Hoe breder de steun die je eist, hoe meer tijd het kost.',
           ],
           simpler: [
-            'Denk aan een groep die een pizza bestelt. Eén persoon luistert naar ieders smaak en kiest zelf. Of de pizza wordt besteld als niemand echt bezwaar heeft. Of de meeste stemmen winnen. Of ze praten door tot iedereen blij is.',
+            'Denk aan een groep die een pizza bestelt. Degene die de bestelling doet, luistert naar ieders smaak en kiest zelf. Of de pizza wordt besteld als niemand echt bezwaar heeft. Of de meeste stemmen winnen. Of ze praten door tot iedereen blij is.',
           ],
           pictures: [
             {
@@ -2601,7 +2601,7 @@ export default {
             'Een besluit kost meer naarmate het moeilijker terug te draaien is en meer mensen raakt, dus eis je dan meer inbreng. De regel vooraf voorkomt dat de groep achteraf ruzie krijgt over de regel zelf.',
           ],
           simpler: [
-            'Denk aan een broodje kiezen en een huis kopen. Een broodje kies je zelf in een paar seconden, want een verkeerde keuze kost weinig. Een huis kies je pas na overleg met wie erin gaat wonen.',
+            'Denk aan een pen kiezen en een auto kopen. Een pen kies je zelf, snel, want een verkeerde keuze kost weinig. Een auto kies je pas na overleg met wie erin gaat rijden.',
           ],
           example: {
             kind: 'faded',
@@ -2626,8 +2626,8 @@ export default {
             'Een opgeschreven besluit staat vast, ook als mensen zich het gesprek anders herinneren. Zo kan niemand later zeggen dat het anders was besproken.',
           ],
           simpler: [
-            'Denk aan een quiz waarbij iedereen tegelijk zijn antwoordkaart omhoog houdt. Niemand kan nog afkijken naar de luidste of belangrijkste in de zaal.',
-            'Denk aan het logboek van een schip. De kapitein schrijft in een paar regels op wat er is besloten en waarom. Later kan iedereen teruglezen wat er is gekozen.',
+            'Denk aan een spel waarbij iedereen op een signaal tegelijk naar iemand wijst. Niemand kan nog afkijken naar de luidste of belangrijkste in de zaal.',
+            'Denk aan het logboek van een schip. De kapitein schrijft kort op wat er is besloten en waarom. Later kan iedereen teruglezen wat er is gekozen.',
           ],
           ask: [
             'r5',
@@ -2689,11 +2689,11 @@ export default {
             'Een adviesbesluit: je vraagt de vier afdelingen om advies en besluit zelf',
             'Een meerderheid onder de vier afdelingen, zodat het snel is afgehandeld',
             'Een eigen besluit na een snelle vraag in de chat, zoals bij het weekoverleg',
-            'Consent: het besluit gaat door zolang geen afdeling een beargumenteerd bezwaar heeft',
+            'Consensus: het besluit wacht tot de vier afdelingen erachter staan',
           ],
           answer: 'Een adviesbesluit: je vraagt de vier afdelingen om advies en besluit zelf',
-          close: 'Consent: het besluit gaat door zolang geen afdeling een beargumenteerd bezwaar heeft',
-          why: 'Moeilijk terug te draaien en met veel betrokkenen vraagt echte inbreng, en jij bent de eigenaar: een adviesbesluit waarbij je luistert en dan zelf beslist. Consent past ook en wint als elke afdeling de invoering kan blokkeren, zodat steun echt nodig is; een meerderheid of een snelle vraag is te licht.',
+          close: 'Consensus: het besluit wacht tot de vier afdelingen erachter staan',
+          why: 'Moeilijk terug te draaien en met veel betrokkenen vraagt echte inbreng, en jij bent de eigenaar: een adviesbesluit waarbij je luistert en dan zelf beslist. Consensus is het traagst en bewaar je voor besluiten waar steun van iedereen echt nodig is; hier beslist de directeur, dus past een adviesbesluit beter. Een meerderheid of een snelle vraag is te licht.',
         },
         {
           q: 'Koppel elke situatie aan de besluitvorm die erbij past.',
@@ -2856,13 +2856,13 @@ export default {
           id: 'prewire',
           title: 'De besluiteigenaar voorsorteren',
           teach: [
-            'Sorteer de besluiteigenaar voor: spreek vooraf met die persoon af wat er met de uitkomst gebeurt, en laat die persoon de opening bijwonen. Voorsorteren is een belangrijke persoon vooraf bijpraten, zodat niemand in de zaal wordt verrast. Wat een senior weegt: de eigenaar moet het in de zaal zelf zeggen, niet jij namens die persoon.',
+            'Sorteer de besluiteigenaar voor: spreek vooraf met die persoon af wat er met de uitkomst gebeurt, en laat die persoon de opening bijwonen. Voorsorteren is een belangrijke persoon vooraf bijpraten, zodat niemand in de zaal wordt verrast. Zeker bij een senior geldt: de eigenaar moet het in de zaal zelf zeggen, niet jij namens die persoon.',
           ],
           why: [
             'Zegt de eigenaar het zelf in de zaal, dan hoort de groep het van de enige die het kan beloven. Een boodschap van jou is een belofte van iemand anders, en die weegt minder.',
           ],
           simpler: [
-            'Denk aan een gastheer die een belangrijke gast vooraf belt om te vragen wat die van de avond verwacht, en om de avond zelf met een paar woorden te openen. Zo weet iedereen wie er namens wie spreekt.',
+            'Denk aan een gastheer die een belangrijke gast vooraf belt om te vragen wat die van de avond verwacht, en hem vraagt de avond zelf kort te openen. Zo weet iedereen wie er namens wie spreekt.',
           ],
           ask: [
             'r5',
@@ -2897,7 +2897,7 @@ export default {
             'Een formele rol rust op de wet en heeft eigen rechten en procedures. Een sessie geeft die rechten niet, dus kan ze ze ook niet vervangen.',
           ],
           simpler: [
-            'Denk aan een verhuizer die vraagt: wie bepaalt waar de bank komt te staan, en heeft die dat hier gezegd? Zonder dat antwoord sleep je de bank heen en weer.',
+            'Denk aan een timmerman die vraagt: wie bepaalt waar de kast komt te hangen, en heeft die dat hier gezegd? Zonder dat antwoord boor je gaten op de verkeerde plek.',
             'Denk aan een klachtenbrief naar de gemeente en een officiële bezwaarprocedure. Een brief kan waardevol zijn, maar vervangt de procedure niet die haar eigen rechten heeft.',
           ],
           example: {
@@ -3100,7 +3100,7 @@ export default {
           ],
           simpler: [
             'Denk aan een journalist die voor een artikel losse mensen spreekt: een bakker, een leraar, een agent. Elk vertelt hetzelfde stuk straat anders, en samen krijg je het hele verhaal.',
-            'Denk aan een nieuwe oprit voor rolstoelen die je test op de stoep waar mensen echt rijden, niet in een showroom. In de showroom past alles; op de stoep blijkt de helling te steil.',
+            'Denk aan een pianostemmer die een piano in de concertzaal uitprobeert in plaats van in de werkplaats. In de werkplaats klinkt hij prima; in de zaal blijkt het geluid dun.',
           ],
           ask: [
             'r3',
@@ -3113,7 +3113,7 @@ export default {
             'Het kaizen-event: een team verbetert een paar dagen, vaak drie tot vijf, één gebied; opbrengst: een veranderd gebied en een opvolglijst. Het team probeert dingen ter plekke uit en past het gebied direct aan. Wat aan het eind nog niet af is, komt als actie op de opvolglijst.',
           ],
           why: [
-            'Een team dat een paar dagen één gebied verbetert, probeert en past direct aan zonder te wachten op overleg. Wat niet af is, staat daarna op de opvolglijst.',
+            'Alle mensen die het gebied kennen en kunnen veranderen zijn erbij. Zo probeer je een idee ter plekke en stel je het bij, zonder op een volgende overlegronde te wachten. Wat niet af komt, krijgt op de opvolglijst een eigenaar.',
           ],
           simpler: [
             'Denk aan een verbouwdag in een buurthuis: een paar dagen lang werkt iedereen aan één kamer. Op het eind ziet de kamer er anders uit, en er hangt een lijstje met wat nog moet.',
@@ -3451,7 +3451,7 @@ export default {
           options: [
             'Uitvoerders aan de vloer',
             'Een teamleider en een manager',
-            'Een lijst van de sponsor zonder namen die je zelf toevoegt',
+            'Een lijst van de sponsor, aangevuld met namen die je zelf toevoegt',
             'Iemand uit het proces ervoor of erna',
             'Twintig mensen uit dezelfde laag, want dat is sneller',
           ],
@@ -3592,7 +3592,7 @@ export default {
             'Op “Is dit goed?” kun je ja knikken zonder iets te zeggen. “Wat zou je tegenhouden?” vraagt om een concrete drempel, en die kun je weghalen.',
           ],
           simpler: [
-            'Denk aan een kok die vraagt: “Is het lekker?” Iedereen zegt ja. Vraagt hij: “Wat zou je anders doen?”, dan hoort hij dat er te weinig zout in zit.',
+            'Denk aan een kapper die vraagt: “Zit het goed?” Iedereen zegt ja. Vraagt hij: “Wat zou je anders willen?”, dan hoort hij dat de pony te kort is.',
           ],
           ask: [
             'r0',
@@ -3635,8 +3635,8 @@ export default {
             'Wie vooraf niet hoort dat zijn werk of meting verandert, voelt zich overvallen. En iemand ter plekke kan het ding aanwijzen en laten gebruiken, wat via beeld alleen niet lukt.',
           ],
           simpler: [
-            'Denk aan een brandweeroefening in een school: je houdt haar voor de ochtendgroep én de middaggroep, en je overlegt met de conciërge welke trappen veilig zijn.',
-            'Denk aan een brief aan huurders: je laat vooraf weten dat de lift een dag uitvalt en wat dat voor hen betekent. Woont de eigenaar in het buitenland, dan laat je een buurman de sleutel overhandigen.',
+            'Denk aan een ontruimingsoefening in een kantoor: je houdt haar voor de vroege én de late dienst, en je overlegt met de conciërge welke trappen veilig zijn.',
+            'Denk aan een brief aan huurders: je laat vooraf weten dat de lift tijdelijk uitvalt en wat dat voor hen betekent. Woont de eigenaar in het buitenland, dan laat je een buurman de sleutel overhandigen.',
           ],
           ask: [
             'r2',
@@ -3829,13 +3829,13 @@ export default {
           id: 'cost',
           title: 'Wat een event kost',
           teach: [
-            'Een kaizen-event is een korte, gerichte verbeterweek van een team voor één gebied. Hier gaat het om het kaizen-event laten doen (commissioning an event): de beslissing erover. Kosten: zes tot tien mensen, drie tot vijf dagen, gemiste productie, overwerk en vervanging. Reken in persoonsuren: 8 mensen × 4 dagen × 8 uur = 256 uur, nog zonder productieverlies. In DMAIC perst een kaizen-event Analyse en Improve in één week samen, voor één gebied.',
+            'Een kaizen-event is een korte, gerichte verbeterweek van een team voor één gebied. Hier gaat het om het kaizen-event laten doen (commissioning an event): de beslissing erover. Kosten bij een gangbaar event: zes tot tien mensen, drie tot vijf dagen, gemiste productie, overwerk en vervanging. Reken in persoonsuren: 8 mensen × 4 dagen × 8 uur = 256 uur, nog zonder productieverlies. In DMAIC perst een kaizen-event Analyse en Improve in één week samen, voor één gebied.',
           ],
           why: [
             'Elke persoon telt voor elke dag mee, dus de uren groeien met mensen én dagen. Verlies aan productie en overwerk komen daar nog bij, dus de rekening is groter dan de uren alleen.',
           ],
           simpler: [
-            'Denk aan vrijwilligers die een feesttent opbouwen: meer mensen en meer dagen betekent meer uren. Wat ze elders hadden kunnen doen, blijft liggen en telt ook mee.',
+            'Denk aan vrijwilligers die een rivieroever schoonmaken: meer mensen en meer dagen betekent meer uren. Wat ze elders hadden kunnen doen, blijft liggen en telt ook mee.',
           ],
           ask: [
             'r0',
@@ -3851,7 +3851,7 @@ export default {
             'Alleen de eigenaar van het gebied kan mensen en tijd vrijmaken. En een voorstel dat meteen een besluit krijgt, wordt uitgevoerd; een voorstel dat naar een volgend overleg gaat, koelt af.',
           ],
           simpler: [
-            'Denk aan een bouwproject: de grondeigenaar stelt het terrein beschikbaar, de opdrachtgever geeft het startsein en houdt de bouwweek rustig, en de bouwleider beslist ter plekke wat er verandert.',
+            'Denk aan een ziekenhuisafdeling die een nieuwe werkwijze test: het afdelingshoofd maakt de mensen vrij, de directeur geeft het startsein en houdt de proef rustig, en luistert aan het eind en beslist meteen wat blijft.',
           ],
           ask: [
             'r1',
@@ -3890,7 +3890,7 @@ export default {
             'Een event duurt een paar dagen, dus het ziet alleen wat in die dagen gebeurt. Zonder eigenaar, bij een probleem dat maanden metingen nodig heeft of in een gebied dat verandert, verdwijnt het resultaat of past het niet.',
           ],
           simpler: [
-            'Denk aan een weerbericht maken na één regenachtige middag. Een middag laat het klimaat niet zien. Een event van een paar dagen ziet ook maar een klein stuk van een probleem dat maanden loopt.',
+            'Denk aan een weerbericht maken na een regenachtige middag. Een middag laat het klimaat niet zien. Een event van een paar dagen ziet ook maar een klein stuk van een probleem dat maanden loopt.',
           ],
           ask: [
             'r2',
@@ -3907,7 +3907,7 @@ export default {
             'Mensen letten op wat een bezoek van de directie voor hen kan betekenen. Lijkt de ronde op een controle, dan tonen ze het nette en zwijgen ze. Vragen in plaats van oordelen laat zien dat leren het doel is.',
           ],
           simpler: [
-            'Denk aan een schoolinspecteur die onaangekondigd de klas binnenstapt. De leraar doet extra zijn best en laat alleen de goede les zien. Een ouder die belangstellend vraagt hoe de les gaat, hoort veel meer.',
+            'Denk aan een verhuurder die een inspectie van een huurflat aankondigt. De huurder ruimt op en laat alleen het nette zien. Een buurman die belangstellend vraagt hoe het woont, hoort veel meer.',
           ],
           ask: [
             'r3',
