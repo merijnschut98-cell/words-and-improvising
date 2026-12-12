@@ -1113,24 +1113,93 @@ export default {
           "why": "Criteria agreed at the end become a negotiation; at the start they are a goal. The project charter is the short written agreement on goal, scope and roles."
         }
       ],
-      "teach": [
-        "Acceptance criteria say when the project is done. Make them measurable and agree them at the start, in the project charter: the short written agreement on goal, scope (what is in and what is out), roles and timing. For example: “Cancellations below 8% for six consecutive weeks in the pilot region; readiness check used in all regions; owner trained.”\n\nWrite down who signs off. Without criteria, the project ends when someone gets tired of it.",
-        "The sign-off is the sponsor’s formal yes. Go through each criterion with the sponsor, the manager who owns and pays for the project, with the evidence on one page: met, partly met or not met. Then a signature, or a written confirmation by e-mail.\n\nFormal acceptance protects both sides: the client knows what they got, and you can close the project and invoice. Without it, the last 10% of a project can drag on for months. In DMAIC the sign-off falls in Control, just before the closure decision.",
-        "Use an open points list. Not everything will be perfect.\n\nList what remains: item, owner, date. The owner sits in the line organisation: the normal hierarchy that runs the daily work, as opposed to the temporary project team. Accept the project with open points rather than waiting for everything to be done. Points owned by the line survive the handover; points owned by “the project” die when it ends.",
-        "What experts argue about: accept on outputs or on outcomes? Outputs are what you delivered, such as a trained team or a new check. Outcomes are the effect, like fewer cancellations, and they often take months to show.\n\nMethods like PRINCE2, a widely used project method, close on outputs and plan a benefits review later. Many sponsors want outcomes in the criteria. A workable middle: outputs, plus a few weeks of outcome data, plus a review date three to six months out.",
-        "The people side: clients sometimes delay sign-off with new wishes. Say: “Let’s check against the criteria we agreed in March. These new wishes are good; they go on the list for the line or a follow-up project.”\n\nIf criteria were never agreed, own that honestly and agree them now, before the last week. A sharp question for the kick-off, the first project meeting: “What would you need to see to sign this off?”"
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.close.acceptance.page",
-          "after": "example",
-          "alt": "Table of the one page in the closing meeting: for each criterion the evidence and whether it is met, partly met or not met."
+          "id": "criteria",
+          "title": "Agree criteria up front",
+          "teach": [
+            "A project must reduce cancellations: planned jobs that are dropped at the last moment. When is it done? If you do not say so up front, nobody can tell. Without criteria, the project ends when someone gets tired of it. Acceptance criteria say when the project is done. Agree them at the start, in the project charter: the short written agreement on goal, scope (what is in and what is out), roles and timing.",
+            "A good criterion is measurable and has a period and a place, so you can tick it off. For example: “Cancellations below 8% for six consecutive weeks in the pilot region, the small first trial; readiness check used in all regions; owner trained.” “The planners have more grip” you cannot tick off. Write down who signs, too."
+          ],
+          "why": [
+            "If nobody says up front when it is done, every ending stays negotiable. An agreement at the start is a goal; at the end it becomes a discussion about what still has to be added.",
+            "A criterion you can measure is checked the same way by everyone. A feeling such as “more grip” is read differently by each person, so nobody can sign for it."
+          ],
+          "simpler": [
+            "Think of a renovation where you agree with the builder up front what done means: the kitchen works, the plastering is finished, the taps do not leak. Without that list the job is done when someone has had enough.",
+            "Think of a recipe that says bake until golden brown, not until it seems right to you. Anyone can check golden brown, but not tasty. That is how a criterion should be: something you can tick off."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "signoff",
+          "title": "The sign-off",
+          "teach": [
+            "Once the criteria are checked, the sponsor signs. The sign-off is the sponsor’s formal yes. The sponsor is the manager who owns and pays for the project. Go through each criterion with them, with the evidence on one page: met, partly met or not met. Then a signature, or a written confirmation by e-mail.",
+            "Formal acceptance protects both sides: the client knows what they got, and you can close the project and invoice. Without it, the last 10% of a project can drag on for months. In DMAIC the sign-off falls in Control, just before the closure decision."
+          ],
+          "why": [
+            "The sponsor pays for the project and decides on it. Only when they say the criteria are met is the project really done for the client.",
+            "A signature records that both sides see the same thing: this was delivered and this was agreed. That lets the project close and the invoice go out."
+          ],
+          "simpler": [
+            "Think of the handover of a new-build home. You walk through the house with the builder, point by point, and sign only when the list is right. That signature is the formal yes.",
+            "Think of a receipt for a purchase. The seller knows they were paid, the buyer knows what they bought. Without a receipt it all stays up in the air."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "open",
+          "title": "The open points list",
+          "teach": [
+            "Not everything will be perfect. Use an open points list. List what remains: item, owner, date. The owner sits in the line organisation: the normal hierarchy that runs the daily work, as opposed to the temporary project team. Accept the project with open points rather than waiting for everything to be done. Points owned by the line survive the handover; points owned by “the project” die when it ends."
+          ],
+          "why": [
+            "A point without an owner stays where it lies, because nobody feels responsible. And a project ends: a point that stays with the project disappears with it."
+          ],
+          "simpler": [
+            "Think of a house move where the last boxes are not yet unpacked. You write on them who unpacks them and when, and you move anyway. Without a name on them the boxes are still there a year later."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "At a cable manufacturer, the charter said: on-time delivery (the share of orders shipped on the promised date) at least 90% for eight weeks; a weekly planning meeting run by the planning manager; the capacity model, a spreadsheet of hours needed versus hours available, documented and explained to both planners.\n\nIn the closing meeting you show one page: on-time delivery 91 to 94% for nine weeks (met), planning manager chairs since week 7 (met), model documented but not yet explained to the second planner (partly met).\n\nThe sponsor asks about a link to the sales forecast, which was never in scope. You say: “Good idea; I’d put it on the open points list for IT.” Open points: train second planner (planning manager, 15 May), sales forecast link (IT lead, to assess by June). They sign."
+          },
+          "pictures": [
+            {
+              "id": "pm.close.acceptance.page",
+              "alt": "Table of the one page in the closing meeting: for each criterion the evidence and whether it is met, partly met or not met."
+            }
+          ],
+          "ask": [
+            "r1",
+            "c1"
+          ]
+        },
+        {
+          "id": "outcome",
+          "title": "Output, outcome and new wishes",
+          "teach": [
+            "What experts argue about: accept on outputs or on outcomes? Outputs are what you delivered, such as a trained team or a new check. Outcomes are the effect, like fewer cancellations, and they often take months to show. PRINCE2, a widely used project method, closes on outputs and plans a benefits review later: a check that the promised benefits are there. Many sponsors want outcomes in the criteria. A workable middle: outputs, plus a few weeks of data, plus a review date three to six months out.",
+            "Clients sometimes delay sign-off with new wishes. Say: “Let’s check against the criteria we agreed in March. These new wishes are good; they go on the list for the line or a follow-up project.” If criteria were never agreed, own that honestly and agree them now, before the last week. A sharp question for the kick-off, the first project meeting: “What would you need to see to sign this off?”"
+          ],
+          "why": [
+            "Output shows on delivery day, the outcome only once the work has run a while. Closing on output alone does not say whether it works; waiting for the outcome keeps the project open.",
+            "A new wish did not exist when the criteria were agreed. Take it in and the end moves; put it on a list and it still gets an owner."
+          ],
+          "simpler": [
+            "Think of a bike mechanic who fits a new chain. That the chain is on, you see at once. Whether it still runs well after months, you only know later. The first is output, the second the outcome.",
+            "Think of a restaurant where a guest orders a dessert when the bill is ready. The cook says: the bill is done, the dessert goes on a new slip. The wish is welcome, but the agreed meal stays what it was."
+          ],
+          "ask": [
+            "r2"
+          ]
         }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "At a cable manufacturer, the charter said: on-time delivery (the share of orders shipped on the promised date) at least 90% for eight weeks; a weekly planning meeting run by the planning manager; the capacity model, a spreadsheet of hours needed versus hours available, documented and explained to both planners.\n\nIn the closing meeting you show one page: on-time delivery 91 to 94% for nine weeks (met), planning manager chairs since week 7 (met), model documented but not yet explained to the second planner (partly met).\n\nThe sponsor asks about a link to the sales forecast, which was never in scope. You say: “Good idea; I’d put it on the open points list for IT.” Open points: train second planner (planning manager, 15 May), sales forecast link (IT lead, to assess by June). He signs."
-      },
       "said": "What you hear in projects: “Before we sign off, could you just also have a look at the forecast?” The forecast is the sales prediction; it was never part of the agreed work.",
       "recall": [
         {
@@ -1176,6 +1245,36 @@ export default {
           ],
           "answer": "The client knows what he has received, and you can close the project and invoice",
           "why": "Clarity on what was delivered closes the project neatly for both. Open items go to the line, not back to the project."
+        }
+      ],
+      "practice": [
+        {
+          "q": "You write the acceptance criteria for a project. Which are good criteria? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "The planners say they have more grip",
+            "Cancellations under 8% for six weeks in a row in the pilot region",
+            "The project went well according to the team",
+            "On-time delivery at least 90% for eight weeks",
+            "The planning manager chairs the weekly planning meeting, since week 7"
+          ],
+          "answers": [
+            "Cancellations under 8% for six weeks in a row in the pilot region",
+            "On-time delivery at least 90% for eight weeks",
+            "The planning manager chairs the weekly planning meeting, since week 7"
+          ],
+          "why": "A good criterion is measurable and has a period or a clear moment, so you can tick it off. “More grip” and “went well” are feelings and only give discussion."
+        },
+        {
+          "q": "The project is nearly done. Put the steps of acceptance in the right order.",
+          "kind": "order",
+          "items": [
+            "Agree the criteria in a measurable way in the project charter",
+            "Go through each criterion with the evidence on one page: met, partly met or not met",
+            "Put what is still open on the open points list, with owner and date",
+            "Have the sponsor sign or confirm by e-mail"
+          ],
+          "why": "First you agree when it is done, then you check that with evidence, then you record what remains and then the sponsor signs, with the open points attached."
         }
       ],
       "situation": {
@@ -1245,24 +1344,97 @@ export default {
           "why": "You may not keep personal data longer than needed for the purpose it was collected for. Summed figures without names can be archived; the seven years apply to financial documents."
         }
       ],
-      "teach": [
-        "After sign-off the project is not yet closed. Administrative work follows that easily gets left. PMBOK, the guide of the American Project Management Institute (PMI), calls this “Close Project or Phase”; in PRINCE2 the process is Closing a Project.\n\nWork with a close-out checklist: a fixed list of what must be closed, each item with an owner and a date. It usually takes a few hours, spread over two weeks.",
-        "Money and hours first. Close the time code, the number people book their project hours on, so nobody books on it after closing. Close open purchase orders.\n\nSend the final invoice: the last part of the agreed amount, plus the changes the sponsor approved in writing, and nothing he never saw. Tell team members and their managers the end date, so they can be fully planned again.",
-        "Then the project archive: one place, at the client, with the project charter, the acceptance criteria, the sign-off, the definitions of the measures, the raw data and the closing report. Not on your laptop: nobody will find anything there in a year.\n\nMind the retention period. In the Netherlands, financial records such as invoices must be kept for seven years for tax purposes (article 52 of the Dutch General State Taxes Act, the AWR).",
-        "Personal data is the opposite: under the GDPR, the European privacy law, you may not keep it longer than needed. Lists with operators’ names and their breakdowns you delete or anonymise; the totals you keep.\n\nRevoking access belongs here too: badges, IT accounts, shared folders and the project’s Teams group. Do it yourself on the last day, not when IT finds out six months later.",
-        "Typical mistake: the time code stays open, and three months later it holds 60 hours from people who “still did a bit for the project”. Or the definition of downtime lived only in your head.\n\nClose with people: a thank-you mail to the team and their managers, saying what each contributed. A sharp question for your last day: “Can someone find in a year how we defined downtime?”"
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.close.closeout.retention",
-          "after": 3,
-          "alt": "Table of retention periods: financial records such as invoices seven years, personal data you delete or anonymise and the totals you keep."
+          "id": "checklist",
+          "title": "The close-out checklist",
+          "teach": [
+            "After sign-off the project is not yet closed. Administrative work follows that easily gets left. Work with a close-out checklist: a fixed list of what must be closed, each item with an owner and a date. It usually takes a few hours, spread over two weeks.",
+            "Start with the hours. Close the time code, the number people book their project hours on, so nobody books on it after closing. A code that stays open attracts hours by itself from work the project no longer ordered."
+          ],
+          "why": [
+            "Closing is dull work nobody forces you to do. A fixed list with an owner per item turns what would otherwise stay undone into an agreement.",
+            "As long as the code is open, someone books hours on it, also for work the project did not order. Then the final settlement no longer matches."
+          ],
+          "simpler": [
+            "Think of a cook who closes the kitchen after service with a fixed list: gas off, cooling checked, waste outside. If each item says who does it, nothing is left behind.",
+            "Think of a bank account you do not close after paying off a loan. A charge can still come in. Only when the account is closed are you sure nothing more is added."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "invoice",
+          "title": "Final invoice and purchase orders",
+          "teach": [
+            "The bill is part of closing, too. Send the final invoice: the last part of the agreed amount, plus the changes the sponsor approved in writing, and nothing they never saw. Say a fixed fee of 30,000 euro in three equal instalments. Two are paid. The sponsor approved an extra region of 3,000 euro in writing. Then you invoice 10,000 plus 3,000 euro.",
+            "Close the open purchase orders too, the orders with suppliers, so no bills arrive for a project that is closed. Tell team members and their managers the end date, so they can be fully planned again."
+          ],
+          "why": [
+            "The client pays what was agreed and what they approved themselves. A line they never saw they can rightly refuse, and then the whole invoice stays stuck.",
+            "An order that stays open later brings a bill for a project that is already closed. Team members who do not know the project ends stay reserved and cannot be used."
+          ],
+          "simpler": [
+            "Think of a garage: the bill is the agreed price plus extra work you said yes to beforehand. A line you never agreed to, you do not pay without a fight.",
+            "Think of a hotel booking you forget to cancel. You get a bill anyway, and the room was blocked all that time. A closed project must also cancel its bookings."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "archive",
+          "title": "Archive and retention",
+          "teach": [
+            "Then the project archive: one place, at the client, with the project charter, the acceptance criteria, the sign-off, the definitions of the measures, the raw data and the closing report. Not on your laptop: nobody will find anything there in a year.",
+            "Mind the retention period: how long you must or may keep a document. In the Netherlands, financial records such as invoices must be kept for seven years for tax purposes. Personal data is the opposite: under the GDPR, the European privacy law, you may not keep it longer than needed. Lists with operators’ names and their breakdowns you delete or anonymise; the totals you keep."
+          ],
+          "why": [
+            "Whoever needs the project after you looks at the client, not in your files. A place that belongs to the client stays when you are gone.",
+            "The law says how long you keep invoices at least, and how long you keep personal data at most. Those are opposite rules: tax wants proof, privacy wants less data."
+          ],
+          "simpler": [
+            "Think of the papers of a house: the title deed, the drawings, the warranties. You keep them in a folder of the house, not at the builder’s home, so the next resident can find them.",
+            "Think of a shop receipt and the guest list of a party. You keep the receipt in case the tax office asks. The guest list you throw away when the party is over, because you no longer need it."
+          ],
+          "pictures": [
+            {
+              "id": "pm.close.closeout.retention",
+              "alt": "Table of retention periods: financial records such as invoices seven years, personal data you delete or anonymise and the totals you keep."
+            }
+          ],
+          "ask": [
+            "r1",
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "lastday",
+          "title": "Access and your last day",
+          "teach": [
+            "Revoking access belongs here too: badges, IT accounts, shared folders and the project’s Teams group. Do it yourself on the last day, not when IT finds out six months later.",
+            "Typical mistake: the time code stays open, and three months later it holds 60 hours from people who “still did a bit for the project”. Or the definition of downtime lived only in your head. Close with people: a thank-you mail to the team and their managers, saying what they contributed. A sharp question for your last day: “Can someone find in a year how we defined downtime?”"
+          ],
+          "why": [
+            "A badge or account that still works gives access with nobody responsible. Only you know which access you got, so you revoke it on the last day.",
+            "An open code attracts work nobody checks, and a definition that lives only in your head is gone when you are. What you write down and hand over stays."
+          ],
+          "simpler": [
+            "Think of the key of a house you rented out. When you leave, you hand back the key. Leave it behind and someone can get in later without you knowing.",
+            "Think of a play where only the director knows the order of the scenes. When they leave, nobody knows how the play runs. What is written down, someone else can take over."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "A project at a grid operator has been signed off. Your close-out checklist, with the PMO lead, who runs the project management office:\n\nTime code closed by Friday (PMO lead). Final invoice: last instalment plus the approved extra region (you, this week). Tell the team leaders the two planners are fully back in their teams from Monday (you).\n\nArchive on the client’s project site: charter, criteria, sign-off, the definition of “last-week cancellation”, raw data and closing report (you, Thursday). Lists of field technicians’ names from the analysis deleted, totals kept. Badge and accounts handed in on your last day. Thank-you mail to the team and team leaders, with one sentence per person on what they contributed."
+          },
+          "ask": [
+            "r4",
+            "c1"
+          ]
         }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A project at a grid operator has been signed off. Your close-out checklist, with the PMO lead, who runs the project management office:\n\nTime code closed by Friday (PMO lead). Final invoice: last instalment plus the approved extra region (you, this week). Tell the team leaders the two planners are fully back in their teams from Monday (you).\n\nArchive on the client’s project site: charter, criteria, sign-off, the definition of “last-week cancellation”, raw data and closing report (you, Thursday). Lists of field technicians’ names from the analysis deleted, totals kept. Badge and accounts handed in on your last day. Thank-you mail to the team and team leaders, with one sentence per person on what they contributed."
-      },
       "said": "What you hear on projects: “Just leave that time code open for a while, you never know what comes up.”",
       "recall": [
         {
@@ -1305,6 +1477,59 @@ export default {
           "unit": "euro",
           "why": "One instalment is 48,000 / 4 = 12,000 euro; the last one is still open. Plus the approved change: 12,000 + 6,000.",
           "hint": "First work out how much of the fixed fee is still open."
+        },
+        {
+          "q": "The project is finished and you still have access to the project folder, the Teams group and a client system. Who revokes that access, and when?",
+          "options": [
+            "You, yourself, on your last day",
+            "The client’s IT, as soon as they notice",
+            "The client, at the yearly check of accounts",
+            "The access expires by itself once the project is closed"
+          ],
+          "answer": "You, yourself, on your last day",
+          "why": "Only you know which access you were given, and on the last day it is still yours. Waiting for IT to notice leaves an account open for months."
+        }
+      ],
+      "practice": [
+        {
+          "q": "You are wrapping up the project and clearing the documents. Match each item to what you do with it.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Invoices of the project",
+              "Keep for seven years, for the tax office"
+            ],
+            [
+              "List of operators’ names and their breakdowns",
+              "Delete or anonymise"
+            ],
+            [
+              "The summed figures from the analysis",
+              "Keep in the archive"
+            ],
+            [
+              "Your badge and accounts",
+              "Hand in and revoke on your last day"
+            ]
+          ],
+          "why": "Financial documents must be kept long, personal data no longer than needed, figures without names may go in the archive and you revoke your own access."
+        },
+        {
+          "q": "It is your last day. What do you arrange yourself? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Leave the time code open, in case something still comes up",
+            "Hand in the badge and IT accounts and revoke access to folders and the Teams group",
+            "A thank-you mail to the team and their managers, saying what they contributed",
+            "Keep the archive on your laptop, so you can get at it later",
+            "Check that someone can find in a year how the measures were defined"
+          ],
+          "answers": [
+            "Hand in the badge and IT accounts and revoke access to folders and the Teams group",
+            "A thank-you mail to the team and their managers, saying what they contributed",
+            "Check that someone can find in a year how the measures were defined"
+          ],
+          "why": "Access, a thank-you and a findable definition belong to your last day. An open time code attracts hours, and an archive on your laptop cannot be found at the client."
         }
       ],
       "situation": {
@@ -1370,19 +1595,90 @@ export default {
           "why": "Two standards side by side is the most dangerous state a stopped project can leave. Choose one with the owner, on what works, not on what has already been spent."
         }
       ],
-      "teach": [
-        "Sometimes a project must stop before it is finished: the line closes, a new owner arrives, or the business case, the reasoning for why the project is worth its cost, no longer holds. Whether to stop is the steering group’s decision. How to make it without sunk costs, money already spent, steering you is covered in the Run module (Adjust course or stop).\n\nThis lesson starts after that decision. PRINCE2 calls it premature closure: you close the project just as orderly as at a normal end.",
-        "First take stock of all the work: what is finished, what is half done, what never started? Half-done work is the risk. A standard used on half the shifts, or a machine half rebuilt, is worse than either the old or the new state.\n\nSo bring every half-done item to a safe stopping point: a stable, written-down state the line can run without you. Sometimes that means finishing one small piece, sometimes going back to the old way.",
-        "Watch for sunk costs creeping back in here: “let’s at least finish the cell, half of it is paid for.” Finish a piece only if, from now on, it is worth what it still costs.\n\nThen the money. Read the contract: many have an early termination clause that says what the client pays when a project stops early, often the work done plus a notice period. Close the time code and send the final invoice according to that clause.",
-        "Hand over what is usable, each piece with an owner: a standard that also works on the old machines, data, an analysis. Write a short closing report: what was achieved and what was not, why the project stopped, and whether a stop condition agreed in advance was met. That last point teaches the next business case the most.\n\nAs a junior you do not decide on stopping. Your job is an orderly closure once the decision is made.",
-        "What experts argue about: Annie Duke (Quit, 2022) says most people stop too late; others warn that many improvements dip before they work. At closure that debate is over. What matters now is that the team hears the decision from the sponsor, not through the grapevine.\n\nThe people side: stopping feels like failure. Call it a decision, thank the team, and say what remains of their work. A sharp question for your last day: “Which half-finished thing will confuse the operators next month?”"
+      "parts": [
+        {
+          "id": "closing",
+          "title": "Stopping in an orderly way",
+          "teach": [
+            "A project that merges three machines into a cell stops after four months, because the product family is moving. That can happen: the line closes, a new owner arrives, or the business case, the reasoning for why the project is worth its cost, no longer holds. Whether to stop is the steering group’s decision: the meeting where the sponsor and managers steer the project. This lesson starts after that decision. You close the project just as orderly as at a normal end. That is called premature closure.",
+            "As a junior you do not decide on stopping. Your job is an orderly closure once the decision is made. First take stock of all the work: what is finished, what is half done, what never started? Only when you know that can you decide what happens to each piece."
+          ],
+          "why": [
+            "A project that stops leaves work, agreements and money behind. Without a closure nobody knows whose they are, and they drift around in the line.",
+            "You can only choose what to do with half-done work if you know what it is. The stocktake shows what is finished, what is half done and what never began."
+          ],
+          "simpler": [
+            "Think of a house where the renovation stops halfway because the money runs out. The builder cannot just walk away: they close as at a normal end, with clearing up, a handover and a bill.",
+            "Think of a removal worker who lists everything before leaving: this is packed, this is half in boxes, this has not been started. Only then do they know what still has to happen."
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        },
+        {
+          "id": "safe",
+          "title": "A safe stopping point",
+          "teach": [
+            "Half-done work is the risk. A standard used on half the shifts, or a machine half rebuilt, is worse than either the old or the new state. So bring every half-done item to a safe stopping point: a stable, written-down state the line can run without you. Sometimes that means finishing one small piece, sometimes going back to the old way."
+          ],
+          "why": [
+            "People work with what they know. Two ways of working side by side, or a half-rebuilt machine, make them guess what applies; a stable state lets the line run without you."
+          ],
+          "simpler": [
+            "Think of a road that is half dug up. An open trench without a fence is more dangerous than the old road or a new one. You cover it or finish it: a state in which traffic can safely continue."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "sunk",
+          "title": "Sunk costs",
+          "teach": [
+            "Watch that sunk costs do not creep back in: money already spent that does not come back, whatever you choose. “Let’s at least finish the cell, half of it is paid for” is that reasoning. Finish a piece only if, from now on, it is worth what it still costs. If finishing costs 3,000 euro and brings 5,000, you do it. If it costs 5,000 and brings 3,000, you leave it, even when a lot is already in it.",
+            "What experts argue about: Annie Duke (Quit, 2022) says most people stop too late; others warn that many improvements dip before they work. At closure that debate is over. The people side: stopping feels like failure. Call it a decision, thank the team, and say what remains of their work. A sharp question for your last day: “Which half-finished thing will confuse the operators next month?”"
+          ],
+          "why": [
+            "The money already spent does not come back, whatever you choose. It cannot change the choice; only what finishing still costs and returns differs from leaving it.",
+            "Stopping is a conclusion about earlier work, and that feels like a verdict on the people. Presenting the decision as a choice on new information makes it safer for the team."
+          ],
+          "simpler": [
+            "Think of a cinema film you already bought tickets for that turns out bad at once. The ticket is paid whether you stay or not. You choose on what the rest of the evening is worth to you.",
+            "Think of a sports team whose season is called off. The players feel it as failure. A coach who says what remains of their play and why the decision fell helps them move on."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "money",
+          "title": "Money, handover and closing report",
+          "teach": [
+            "Then the money. Read the contract: many have an early termination clause that says what the client pays when a project stops early, often the work done plus a notice period. Close the time code and send the final invoice according to that clause.",
+            "Hand over what is usable, each piece with an owner: a standard that also works on the old machines, data, an analysis. Write a short closing report: what was achieved and what was not, why the project stopped, and whether a stop condition agreed in advance was met, such as “we stop if costs pass a limit”. That last point teaches the next business case the most."
+          ],
+          "why": [
+            "The contract says what applies on an early end, because the work has not yet earned the agreed amount. The clause prevents a discussion afterwards.",
+            "What nobody takes over disappears with the project. A stop condition you check afterwards shows whether the limit was well chosen, so the next business case learns from it."
+          ],
+          "simpler": [
+            "Think of a subscription you cancel halfway. The terms say what you still pay, for example the months used plus a notice period. You read that rule, you do not make it up.",
+            "Think of an expedition that finds the mountain too dangerous and turns back. They take what is usable, such as maps and photos, and write down why they turned. The next expedition learns from that."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "At a metalworking company a project was combining three machines into a cell. After four months the parent company decided to move the product family to Poland in six months, and the steering group stopped the project.\n\nThe state of the work: two of the three machines already stand in the cell layout, the third is still in the old hall; the new set-up standard is used on the day shift only; the 5S layout, a fixed place for every tool, is finished at all machines. The contract has an early termination clause.",
+            "ask": "How do you close this project in an orderly way?",
+            "reveal": "Take stock, then a safe stopping point for each item. The cell: nothing more is moved; the two moved machines stay, because moving them back costs money and the flow works, and the routing in the planning system is updated to match. The set-up standard: two training sessions for the night shift, so one standard runs on all shifts. The 5S layout is done: hand it to the team leader.\n\nThen invoice according to the termination clause, write a one-page closing report with why it stopped, and hold a short retrospective. To the team: “Your standard and the 5S stay; only the cell is not going ahead.”"
+          },
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "At a metalworking company a project was combining three machines into a cell. After four months the parent company decided to move the product family to Poland in six months, and the steering group stopped the project.\n\nThe state of the work: two of the three machines already stand in the cell layout, the third is still in the old hall; the new set-up standard is used on the day shift only; the 5S layout, a fixed place for every tool, is finished at all machines. The contract has an early termination clause.",
-        "ask": "How do you close this project in an orderly way?",
-        "reveal": "Take stock, then a safe stopping point for each item. The cell: nothing more is moved; the two moved machines stay, because moving them back costs money and the flow works, and the routing in the planning system is updated to match. The set-up standard: two training sessions for the night shift, so one standard runs on all shifts. The 5S layout is done: hand it to the team leader.\n\nThen invoice according to the termination clause, write a one-page closing report with why it stopped, and hold a short retrospective. To the team: “Your standard and the 5S stay; only the cell is not going ahead.”"
-      },
       "said": "What you hear on projects: “It’s been stopped, so why would we still write anything down?”",
       "recall": [
         {
@@ -1425,6 +1721,47 @@ export default {
           ],
           "answer": "The early termination clause, which says what the client pays if it stops before the end",
           "why": "The early termination clause says what is invoiced after a premature stop, often the work done plus a notice period. Who decides to stop is the steering group’s business, not the contract’s."
+        },
+        {
+          "q": "The steering group has decided to stop the project with the three-machine cell. What do you do first?",
+          "options": [
+            "Move the relocated machines back to their old place at once",
+            "Take stock: what is finished, what is half done, what never started",
+            "Send the final invoice so the bill is right in any case",
+            "Find out who is responsible for stopping, for the closing report"
+          ],
+          "answer": "Take stock: what is finished, what is half done, what never started",
+          "why": "First know what is there, then choose per piece. Moving back or invoicing without a stocktake can undo work that is still usable."
+        }
+      ],
+      "practice": [
+        {
+          "q": "The project stops in the middle of a changeover. Which end states are a safe stopping point? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Half of the shifts work to the new standard, the rest to the old one",
+            "The shifts work to the same standard, recorded in an instruction",
+            "The budget is spent and the stop decision is in the minutes",
+            "The line runs on the old way of working again, with the stop decision recorded",
+            "A machine stands half rebuilt and finishing is planned for later"
+          ],
+          "answers": [
+            "The shifts work to the same standard, recorded in an instruction",
+            "The line runs on the old way of working again, with the stop decision recorded"
+          ],
+          "why": "A safe stopping point is a stable, recorded state the line can run without you. Two ways of working side by side, an empty budget or a half-rebuilt machine are not that."
+        },
+        {
+          "q": "The steering group has stopped. Put the closure in the right order.",
+          "kind": "order",
+          "items": [
+            "Take stock of the work",
+            "Bring each half-done piece to a safe stopping point",
+            "Close the time code and invoice according to the early termination clause",
+            "Hand over what is usable, each piece with an owner",
+            "Write a short closing report with why the project stopped"
+          ],
+          "why": "First you know what is there, then you make it stable, then you settle the money, then you hand over what stays and only then you write down what happened."
         }
       ],
       "situation": {
@@ -1490,26 +1827,99 @@ export default {
           "why": "A risk does not disappear when the project stops. In the line’s register it has an owner who is still there after you."
         }
       ],
-      "teach": [
-        "A project keeps registers: the risk register, the list of risks with owner and measure; an issue log, the list of problems in play now; and a decision log: what was decided, by whom and why. When the project stops, those registers die with it, unless you hand them over deliberately.\n\nHanding the work itself over to the line, with the process owner and a period of extra support, is covered in the Land module. Here it is about what the project still has open on paper.",
-        "Go through every open risk and choose: does it lapse, does it become an item on the open points list, or does it go to the line’s risk register, with an owner? A residual risk is what remains after the measures: the new way of working works, but with only one trained planner, sickness is a risk.\n\nSay it out loud at the close. A known residual risk that nobody sees any more is the first thing to go wrong.",
-        "The decision log goes to the archive, so the line knows later why something is the way it is. Why is the buffer two pallets? Why does line 2 run no night shift? Without that log, a good decision gets reversed after a year by someone who does not know the reason.\n\nPRINCE2 also has follow-on action recommendations: proposals for what still needs to happen after the project, each with an owner at the client.",
-        "Formally, the project manager recommends closing the project; the steering group decides. Then a closure notification goes to everyone involved: the project stops, no more costs will be incurred, and these are the owners of what is open. IT, purchasing and finance need to know too.\n\nIn small improvement projects that can be one short e-mail, but do not skip it. In DMAIC that decision is the last tollgate of Control; PRINCE2 calls the process Closing a Project.",
-        "What experts argue about. Many line departments have no risk register of their own. Then the sponsor holds the residual risks, or they become a standing item in the line’s monthly meeting. Others find that too heavy for a small project.\n\nTypical mistake: the risk register stops with the project, and four months later a known risk happens: “Didn’t we know that?” A sharp question in the last steering group: “Which of our risks belongs to whom from Monday?”"
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.close.registers.risk",
-          "after": 1,
-          "alt": "Tree of an open risk with three exits: it lapses, becomes an item on the open points list, or goes with an owner to the line’s risk register."
+          "id": "lists",
+          "title": "Three lists of the project",
+          "teach": [
+            "A project keeps three lists. The risk register: the list of risks with owner and measure. An issue log: the list of problems in play now. And a decision log: what was decided, by whom and why. When the project stops, those lists die with it, unless you hand them over deliberately.",
+            "The difference between a risk and an issue: a risk may still happen, an issue is already happening. The technician who may fall ill is a risk; the technician who is ill is an issue. Here it is about what the project still has open on paper."
+          ],
+          "why": [
+            "Such a list keeps what nobody holds in their head. When the project stops, so does whoever kept the list, and then the list goes stale.",
+            "A risk you can still prevent or soften. An issue has already happened, so you solve it."
+          ],
+          "simpler": [
+            "Think of the papers of a building: a list of dangers that may happen, a list of what is broken now and a log of decisions. When the contractor leaves, those papers must go to the manager, or they know nothing.",
+            "Think of a weather forecast. “It may rain tomorrow” is a risk, “it is raining now” is an issue. You plan differently for what may happen than for what is happening."
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        },
+        {
+          "id": "risks",
+          "title": "Going through open risks",
+          "teach": [
+            "Go through every open risk and choose: does it lapse, does it become an item on the open points list, or does it go to the line’s risk register, with an owner? Lapsing means it can no longer happen, like a permit that has come in. An item on the open points list is a task with a date. What is already on that list or in the line’s register you do not take over again.",
+            "A residual risk is what remains after the measures: the new way of working works, but with only one trained planner, sickness is a risk. Say it out loud at the close. A known residual risk that nobody sees any more is the first thing to go wrong."
+          ],
+          "why": [
+            "After the project every risk has one of three fates: it can no longer happen, it is a task, or it stays a possibility someone must watch.",
+            "A measure rarely removes a risk completely. What remains has not gone, but has no owner if nobody mentions it."
+          ],
+          "simpler": [
+            "Think of clearing a temporary office. What is already gone needs no list. What still has to happen goes on a task list with a name. The rest you give to the building manager.",
+            "Think of a flu jab. You catch flu less easily, but the chance is not zero. You know that small remaining risk and you allow for it."
+          ],
+          "pictures": [
+            {
+              "id": "pm.close.registers.risk",
+              "alt": "Tree of an open risk with three exits: it lapses, becomes an item on the open points list, or goes with an owner to the line’s risk register."
+            }
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "A food plant has moved a packing line to a new hall. At the close seven risks are open: (1) the old conveyor will not be demolished until March; (2) the cleaning validation after an allergen changeover has not yet been repeated; (3) a supplier of a spare part has gone bankrupt; (4) the move was delayed by a late permit, now received; (5) only one technician knows the new control system; (6) the floor coating will be inspected in the summer; (7) a risk of the move itself overrunning.",
+            "ask": "What do you do with each of the seven risks?",
+            "reveal": "Lapse: (4) the permit is in and (7) the move is done. On the open points list, as a task with a date: (1) demolition in March and (6) coating in the summer.\n\nTo the line’s risk register, each with an owner: (2) allergens, with the quality manager, as a priority; (3) the spare part, with the maintenance manager; (5) one technician for the control system, a residual risk, with the technical department. Then the decision log goes to the archive and the closure notification to everyone involved."
+          },
+          "ask": [
+            "r1",
+            "r3"
+          ]
+        },
+        {
+          "id": "decisions",
+          "title": "Keeping decisions",
+          "teach": [
+            "The decision log goes to the archive, so the line knows later why something is the way it is. Why is the buffer two pallets? Why does line 2 run no night shift? Without that log, a good decision gets reversed after a year by someone who does not know the reason.",
+            "The project method PRINCE2 also has follow-on action recommendations: proposals for what still needs to happen after the project, each with an owner at the client."
+          ],
+          "why": [
+            "A decision stays visible, but the reason is forgotten fastest. Without the log a new manager sees only the result, and it looks arbitrary.",
+            "What still must happen after the project falls outside it. Without an owner at the client it does not reach someone who can actually work on it."
+          ],
+          "simpler": [
+            "Think of a road sign where nobody knows why it stands there. Whoever removes it may cause a danger. If the reason is in a book, you know whether it can go.",
+            "Think of a builder who advises treating the wood in a few years after handover. That advice is only worth something once the owner puts it in the diary and sees themselves as the doer."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "closure",
+          "title": "The closure decision",
+          "teach": [
+            "Formally, the project manager recommends closing the project; the steering group decides. Then a closure notification goes to everyone involved: the project stops, no more costs will be incurred, and these are the owners of what is open. IT, purchasing and finance need to know too. In small improvement projects that can be one short e-mail, but do not skip it.",
+            "What experts argue about: many line departments have no risk register of their own. Then the sponsor holds the residual risks, or they become a standing item in the line’s monthly meeting. Others find that too heavy for a small project. A sharp question in the last steering group: “Which of our risks belongs to whom from Monday?”"
+          ],
+          "why": [
+            "A project is a temporary agreement. Only when the steering group, which once started it, closes it does everyone know it stops and who to go to afterwards.",
+            "A residual risk without a fixed place keeps floating. The sponsor or a standing meeting gives it a place anyway, even if that is lighter than a register of its own."
+          ],
+          "simpler": [
+            "Think of a school that officially announces the end of the school year. Only then do all parents know the lessons stop and who to ask with questions.",
+            "Think of a family without its own folder for important papers. Then one parent keeps them, or they are on the list of the family meeting each month. A fixed place with a name is what counts."
+          ],
+          "ask": [
+            "r0",
+            "c1"
+          ]
         }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A food plant has moved a packing line to a new hall. At the close seven risks are open: (1) the old conveyor will not be demolished until March; (2) the cleaning validation after an allergen changeover has not yet been repeated; (3) a supplier of a spare part has gone bankrupt; (4) the move was delayed by a late permit, now received; (5) only one technician knows the new control system; (6) the floor coating will be inspected in the summer; (7) a risk of the move itself overrunning.",
-        "ask": "What do you do with each of the seven risks?",
-        "reveal": "Lapse: (4) the permit is in and (7) the move is done. On the open points list, as a task with a date: (1) demolition in March and (6) coating in the summer.\n\nTo the line’s risk register, each with an owner: (2) allergens, with the quality manager, as a priority; (3) the spare part, with the maintenance manager; (5) one technician for the control system, a residual risk, with the technical department. Then the decision log goes to the archive and the closure notification to everyone involved."
-      },
       "said": "What you hear on projects: “The risk register? That was the project’s. The project is done.”",
       "recall": [
         {
@@ -1552,6 +1962,50 @@ export default {
           "unit": "risks",
           "why": "12 − 5 lapsed − 3 already on the open points list − 1 already in the line register. Recording them twice only clutters the register.",
           "hint": "Subtract what lapses, what is already on the open points list and what the line already has in its register."
+        },
+        {
+          "q": "Your project keeps three lists: a risk register, an issue log and a decision log. Where does “the only technician who knows the new control system may fall ill” go?",
+          "options": [
+            "In the issue log, because it is a problem with the control system",
+            "In the risk register, because it may still happen",
+            "In the decision log, because someone decided to train a single technician",
+            "In the closing report, because it does not belong on a list"
+          ],
+          "answer": "In the risk register, because it may still happen",
+          "why": "A risk may still happen; an issue is already happening. Falling ill is a possibility, so it is a risk, and the list with owner and measure is the register."
+        }
+      ],
+      "practice": [
+        {
+          "q": "You go through the project’s lists. Match each example to the right list.",
+          "kind": "match",
+          "pairs": [
+            [
+              "The only trained planner may fall ill and then planning stops",
+              "The risk register"
+            ],
+            [
+              "The client’s server is down now and blocks the test",
+              "The issue log"
+            ],
+            [
+              "The sponsor put the buffer at two pallets, because a supplier is unreliable",
+              "The decision log"
+            ]
+          ],
+          "why": "What may still happen is a risk, what is happening now is an issue, and what was decided, by whom and why belongs in the decision log."
+        },
+        {
+          "q": "The project is being closed. Put the steps in the right order.",
+          "kind": "order",
+          "items": [
+            "Go through every open risk: lapse, open points list or the line’s register",
+            "Move the decision log to the archive",
+            "The project manager recommends closing the project",
+            "The steering group decides to close",
+            "The closure notification goes to everyone involved"
+          ],
+          "why": "First you finish the lists, then the project manager recommends, then the steering group decides and then everyone knows through the closure notification."
         }
       ],
       "situation": {

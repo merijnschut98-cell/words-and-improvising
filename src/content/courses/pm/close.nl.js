@@ -1113,24 +1113,93 @@ export default {
           "why": "Criteria die je aan het eind afspreekt worden een onderhandeling; aan het begin zijn ze een doel. De projectopdracht is de korte schriftelijke afspraak over doel, scope en rollen."
         }
       ],
-      "teach": [
-        "Acceptatiecriteria zeggen wanneer het project klaar is. Maak ze meetbaar en spreek ze aan het begin af, in de projectopdracht (project charter): de korte schriftelijke afspraak over doel, scope (wat erbinnen valt en wat niet), rollen en planning. Bijvoorbeeld: “Afzeggingen onder de 8% gedurende zes weken op rij in de pilotregio; gereedheidscheck in gebruik in alle regio’s; eigenaar getraind.”\n\nSchrijf op wie tekent. Zonder criteria eindigt het project als iemand er moe van wordt.",
-        "De ondertekening is het formele ja van de sponsor, de manager die eigenaar is van het project en het betaalt. Loop elk criterium met hem door, met het bewijs op één A4: gehaald, deels gehaald of niet gehaald. Dan een handtekening, of een bevestiging per mail.\n\nFormele acceptatie beschermt beide kanten: de klant weet wat hij gekregen heeft, en jij kunt afsluiten en factureren. Zonder dat kan de laatste 10% van een project maanden blijven hangen. In DMAIC valt de ondertekening in Control, vlak voor het sluitingsbesluit.",
-        "Gebruik een openpuntenlijst. Niet alles zal perfect zijn.\n\nZet op een rij wat er nog ligt: punt, eigenaar, datum. Die eigenaar zit in de lijnorganisatie: de gewone hiërarchie die het dagelijkse werk draait, in tegenstelling tot het tijdelijke projectteam. Accepteer het project met open punten in plaats van te wachten tot alles af is. Punten bij de lijn overleven de overdracht; punten bij “het project” sterven als het stopt.",
-        "Waar experts over discussiëren: accepteer je op output of op uitkomst (outcome)? Output is wat je opleverde, zoals een getraind team of een nieuwe check. De uitkomst is het effect, zoals minder afzeggingen, en dat zie je vaak pas na maanden.\n\nMethodes als PRINCE2, een veelgebruikte projectmethode, sluiten af op output en plannen later een batenreview. Veel sponsors willen juist de uitkomst in de criteria. Een werkbaar midden: output, plus een paar weken data over de uitkomst, plus een reviewdatum over drie tot zes maanden.",
-        "De mensenkant: klanten rekken de ondertekening soms met nieuwe wensen. Zeg: “Laten we het toetsen aan de criteria die we in maart afspraken. Die nieuwe wensen zijn goed; ze gaan op de lijst voor de lijn of een vervolgproject.”\n\nZijn er nooit criteria afgesproken, neem dat dan eerlijk op je en spreek ze nu af, vóór de laatste week. Een scherpe vraag voor de kick-off, het eerste projectoverleg: “Wat moet je zien om hiervoor te tekenen?”"
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.close.acceptance.page",
-          "after": "example",
-          "alt": "Tabel met de A4 van het afsluitende overleg: per criterium het bewijs en of het gehaald, deels gehaald of niet gehaald is."
+          "id": "criteria",
+          "title": "Criteria vooraf afspreken",
+          "teach": [
+            "Een project moet de afzeggingen verlagen: geplande klussen die op het laatst worden geschrapt. Wanneer is het klaar? Zeg je dat niet vooraf, dan geldt: zonder criteria eindigt het project als iemand er moe van wordt. Acceptatiecriteria zeggen wanneer het project klaar is. Spreek ze aan het begin af, in de projectopdracht (project charter): de korte schriftelijke afspraak over doel, scope (wat erbinnen valt en wat niet), rollen en planning.",
+            "Een goed criterium is meetbaar en heeft een periode en een plek, zodat je het kunt afvinken. Bijvoorbeeld: “Afzeggingen onder de 8% gedurende zes weken op rij in de pilotregio, de kleine eerste proef; gereedheidscheck in gebruik in alle regio’s; eigenaar getraind.” “De planners hebben meer grip” kun je niet afvinken. Schrijf ook op wie tekent."
+          ],
+          "why": [
+            "Wie vooraf niet zegt wanneer het klaar is, laat elk einde onderhandelbaar. Een afspraak aan het begin is een doel; aan het eind wordt het een discussie over wat er nog bij moet.",
+            "Een criterium dat je kunt meten, controleert iedereen op dezelfde manier. Een gevoel, zoals “meer grip”, leest iedereen anders, dus je kunt er niet over tekenen."
+          ],
+          "simpler": [
+            "Denk aan een verbouwing waarbij je vooraf met de aannemer afspreekt wat klaar is: de keuken werkt, het stucwerk is af, de kranen lekken niet. Zonder dat lijstje is de klus pas klaar als iemand er genoeg van heeft.",
+            "Denk aan een recept dat zegt: bak tot goudbruin, niet tot het je goed lijkt. Goudbruin kan iedereen controleren, lekker niet. Zo hoort een criterium te zijn: iets wat je kunt afvinken."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "signoff",
+          "title": "De ondertekening",
+          "teach": [
+            "Zijn de criteria nagelopen, dan tekent de sponsor. De ondertekening is het formele ja van de sponsor, de manager die eigenaar is van het project en het betaalt. Loop elk criterium met hem door, met het bewijs op één A4: gehaald, deels gehaald of niet gehaald. Dan een handtekening, of een bevestiging per mail.",
+            "Formele acceptatie beschermt beide kanten: de klant weet wat hij gekregen heeft, en jij kunt afsluiten en factureren. Zonder dat kan de laatste 10% van een project maanden blijven hangen. In DMAIC valt de ondertekening in Control, vlak voor het sluitingsbesluit."
+          ],
+          "why": [
+            "De sponsor betaalt het project en beslist erover. Pas als hij zegt dat de criteria gehaald zijn, is het project voor de klant ook echt af.",
+            "Een handtekening legt vast dat beide kanten hetzelfde zien: dit is geleverd en dit was afgesproken. Daardoor kan het project dicht en de rekening de deur uit."
+          ],
+          "simpler": [
+            "Denk aan de oplevering van een nieuwbouwwoning. Je loopt met de bouwer door het huis, punt voor punt, en tekent pas als de lijst klopt. Die handtekening is het formele ja.",
+            "Denk aan een kwitantie bij een aankoop. De verkoper weet dat hij betaald is, de koper weet wat hij heeft gekocht. Zonder kwitantie blijft het in de lucht hangen."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "open",
+          "title": "De openpuntenlijst",
+          "teach": [
+            "Niet alles zal perfect zijn. Gebruik een openpuntenlijst. Zet op een rij wat er nog ligt: punt, eigenaar, datum. Die eigenaar zit in de lijnorganisatie: de gewone hiërarchie die het dagelijkse werk draait, in tegenstelling tot het tijdelijke projectteam. Accepteer het project met open punten in plaats van te wachten tot alles af is. Punten bij de lijn overleven de overdracht; punten bij “het project” sterven als het stopt."
+          ],
+          "why": [
+            "Een punt zonder eigenaar blijft liggen, omdat niemand zich verantwoordelijk voelt. En een project stopt: een punt dat bij het project blijft, verdwijnt mee."
+          ],
+          "simpler": [
+            "Denk aan een verhuizing waarbij de laatste dozen nog niet zijn uitgepakt. Je zet erop wie ze uitpakt en wanneer, en je verhuist toch al. Staat er geen naam op, dan staan de dozen er over een jaar nog."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Bij een kabelfabrikant stond in de projectopdracht: leverbetrouwbaarheid (het deel van de orders dat op de beloofde datum de deur uit gaat) minstens 90% gedurende acht weken; een wekelijks planningsoverleg geleid door de planningsmanager; het capaciteitsmodel, een rekenblad met benodigde tegenover beschikbare uren, gedocumenteerd en uitgelegd aan beide planners.\n\nIn het afsluitende overleg laat je één A4 zien: leverbetrouwbaarheid 91 tot 94% gedurende negen weken (gehaald), planningsmanager zit voor sinds week 7 (gehaald), model gedocumenteerd maar nog niet uitgelegd aan de tweede planner (deels gehaald).\n\nDe sponsor vraagt naar een koppeling met de verkoopprognose, die nooit in scope was. Je zegt: “Goed idee; ik zou het op de openpuntenlijst voor IT zetten.” Open punten: tweede planner trainen (planningsmanager, 15 mei), koppeling verkoopprognose (IT-lead, beoordelen vóór juni). Hij tekent."
+          },
+          "pictures": [
+            {
+              "id": "pm.close.acceptance.page",
+              "alt": "Tabel met de A4 van het afsluitende overleg: per criterium het bewijs en of het gehaald, deels gehaald of niet gehaald is."
+            }
+          ],
+          "ask": [
+            "r1",
+            "c1"
+          ]
+        },
+        {
+          "id": "outcome",
+          "title": "Output, uitkomst en nieuwe wensen",
+          "teach": [
+            "Waar experts over discussiëren: accepteer je op output of op uitkomst (outcome)? Output is wat je opleverde, zoals een getraind team of een nieuwe check. De uitkomst is het effect, zoals minder afzeggingen, en dat zie je vaak pas na maanden. De projectmethode PRINCE2 sluit af op output en plant later een batenreview: een controle of de beloofde voordelen er zijn. Veel sponsors willen juist de uitkomst in de criteria. Een werkbaar midden: output, plus een paar weken data, plus een reviewdatum over drie tot zes maanden.",
+            "Klanten rekken de ondertekening soms met nieuwe wensen. Zeg: “Laten we het toetsen aan de criteria die we in maart afspraken. Die nieuwe wensen zijn goed; ze gaan op de lijst voor de lijn of een vervolgproject.” Zijn er nooit criteria afgesproken, neem dat dan eerlijk op je en spreek ze nu af, vóór de laatste week. Een scherpe vraag voor de kick-off, het eerste projectoverleg: “Wat moet je zien om hiervoor te tekenen?”"
+          ],
+          "why": [
+            "Output zie je op de dag van oplevering, de uitkomst pas als het werk een tijd draait. Alleen op output afsluiten zegt nog niet of het werkt; op uitkomst wachten houdt het project open.",
+            "Een nieuwe wens bestond niet toen de criteria werden afgesproken. Neem je hem mee, dan schuift het einde op; zet je hem op een lijst, dan krijgt hij toch een eigenaar."
+          ],
+          "simpler": [
+            "Denk aan een fietsenmaker die een nieuwe ketting monteert. Dat de ketting erop zit, zie je meteen. Of hij na maanden nog goed loopt, weet je pas later. Het eerste is output, het tweede de uitkomst.",
+            "Denk aan een restaurant waar een gast bij de rekening nog een nagerecht bestelt. De kok zegt: de rekening is al klaar, het dessert komt op een nieuwe bon. De wens is welkom, maar de afgesproken maaltijd blijft wat hij was."
+          ],
+          "ask": [
+            "r2"
+          ]
         }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Bij een kabelfabrikant stond in de projectopdracht: leverbetrouwbaarheid (het deel van de orders dat op de beloofde datum de deur uit gaat) minstens 90% gedurende acht weken; een wekelijks planningsoverleg geleid door de planningsmanager; het capaciteitsmodel, een rekenblad met benodigde tegenover beschikbare uren, gedocumenteerd en uitgelegd aan beide planners.\n\nIn het afsluitende overleg laat je één A4 zien: leverbetrouwbaarheid 91 tot 94% gedurende negen weken (gehaald), planningsmanager zit voor sinds week 7 (gehaald), model gedocumenteerd maar nog niet uitgelegd aan de tweede planner (deels gehaald).\n\nDe sponsor vraagt naar een koppeling met de verkoopprognose, die nooit in scope was. Je zegt: “Goed idee; ik zou het op de openpuntenlijst voor IT zetten.” Open punten: tweede planner trainen (planningsmanager, 15 mei), koppeling verkoopprognose (IT-lead, beoordelen vóór juni). Hij tekent."
-      },
       "said": "Wat je hoort in projecten: “Voordat we tekenen, kun je nog even naar de prognose kijken?” De prognose is de verkoopverwachting (forecast); die hoorde nooit bij het afgesproken werk.",
       "recall": [
         {
@@ -1176,6 +1245,36 @@ export default {
           ],
           "answer": "De klant weet wat hij gekregen heeft, en jij kunt het project afsluiten en factureren",
           "why": "Duidelijkheid over wat er geleverd is, sluit het project voor beide netjes af. Open punten gaan juist naar de lijn, niet terug naar het project."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je schrijft de acceptatiecriteria voor een project. Welke zijn goede criteria? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "De planners zeggen dat ze meer grip hebben",
+            "Afzeggingen onder de 8% gedurende zes weken op rij in de pilotregio",
+            "Het project is goed gegaan volgens het team",
+            "Leverbetrouwbaarheid minstens 90% gedurende acht weken",
+            "De planningsmanager zit het wekelijkse planningsoverleg voor, sinds week 7"
+          ],
+          "answers": [
+            "Afzeggingen onder de 8% gedurende zes weken op rij in de pilotregio",
+            "Leverbetrouwbaarheid minstens 90% gedurende acht weken",
+            "De planningsmanager zit het wekelijkse planningsoverleg voor, sinds week 7"
+          ],
+          "why": "Een goed criterium is meetbaar en heeft een periode of een duidelijk moment, zodat je het kunt afvinken. “Meer grip” en “goed gegaan” zijn gevoel en geven alleen discussie."
+        },
+        {
+          "q": "Het project is bijna klaar. Zet de stappen van de acceptatie in de juiste volgorde.",
+          "kind": "order",
+          "items": [
+            "De criteria meetbaar afspreken in de projectopdracht",
+            "Elk criterium met het bewijs op één A4 doornemen: gehaald, deels gehaald of niet gehaald",
+            "Wat nog openligt op de openpuntenlijst zetten, met eigenaar en datum",
+            "De sponsor laten tekenen of per mail bevestigen"
+          ],
+          "why": "Eerst spreek je af wanneer het klaar is, dan loop je dat met bewijs na, dan leg je vast wat nog ligt en dan tekent de sponsor, met de open punten erbij."
         }
       ],
       "situation": {
@@ -1245,24 +1344,97 @@ export default {
           "why": "Persoonsgegevens mag je niet langer bewaren dan nodig is voor het doel waarvoor je ze verzamelde. Opgetelde cijfers zonder namen kun je wel archiveren; de zeven jaar geldt voor financiële stukken."
         }
       ],
-      "teach": [
-        "Na de ondertekening is het project nog niet dicht. Er volgt administratief werk dat makkelijk blijft liggen. PMBOK, de gids van het Amerikaanse Project Management Institute (PMI), noemt dit “Close Project or Phase”; in PRINCE2 heet het proces Closing a Project.\n\nWerk met een afsluitchecklist (close-out checklist): een vaste lijst van wat er dicht moet, elk punt met een eigenaar en een datum. Meestal kost dat een paar uur, verspreid over twee weken.",
-        "Geld en uren eerst. Sluit de urencode, het nummer waarop mensen hun projecturen boeken, zodat niemand er na de afsluiting nog op boekt. Sluit openstaande inkooporders.\n\nStuur de eindfactuur (final invoice): het laatste deel van het afgesproken bedrag, plus de wijzigingen die de sponsor schriftelijk goedkeurde, en niks wat hij nooit zag. Meld de teamleden en hun leidinggevenden de einddatum, zodat ze weer volledig ingepland kunnen worden.",
-        "Dan het projectarchief (project archive): één plek, bij de klant, met de projectopdracht, de acceptatiecriteria, de ondertekening, de definities van de meetwaarden, de ruwe data en het eindrapport. Niet op jouw laptop: daar vindt over een jaar niemand iets terug.\n\nLet op de bewaartermijn (retention period). Financiële stukken zoals facturen moeten in Nederland voor de belasting zeven jaar bewaard worden (artikel 52 van de Algemene wet inzake rijksbelastingen, de AWR).",
-        "Persoonsgegevens zijn het omgekeerde: die mag je volgens de AVG, de Europese privacywet (GDPR), niet langer bewaren dan nodig is. Lijsten met namen van operators en hun storingen verwijder je of maak je anoniem; de opgetelde cijfers bewaar je.\n\nToegang intrekken (revoking access) hoort er ook bij: pasjes, IT-accounts, gedeelde mappen en de Teams-groep van het project. Doe het zelf op de laatste dag, niet als IT het een halfjaar later ontdekt.",
-        "Typische fout: de urencode blijft open, en drie maanden later staan er 60 uur op van mensen die “nog even iets voor het project deden”. Of de definitie van stilstand zat alleen in jouw hoofd.\n\nSluit af met mensen: een bedankmail aan het team en hun leidinggevenden, met wat ieder bijdroeg. Een scherpe vraag voor je laatste dag: “Kan iemand over een jaar vinden hoe we stilstand hebben gedefinieerd?”"
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.close.closeout.retention",
-          "after": 3,
-          "alt": "Tabel met bewaartermijnen: financiële stukken zoals facturen zeven jaar, persoonsgegevens verwijder je of maak je anoniem en de opgetelde cijfers bewaar je."
+          "id": "checklist",
+          "title": "De afsluitchecklist",
+          "teach": [
+            "Na de ondertekening is het project nog niet dicht. Er volgt administratief werk dat makkelijk blijft liggen. Werk met een afsluitchecklist (close-out checklist): een vaste lijst van wat er dicht moet, elk punt met een eigenaar en een datum. Meestal kost dat een paar uur, verspreid over twee weken.",
+            "Begin met de uren. Sluit de urencode, het nummer waarop mensen hun projecturen boeken, zodat niemand er na de afsluiting nog op boekt. Een code die open blijft, trekt vanzelf uren aan van werk dat het project niet meer bestelde."
+          ],
+          "why": [
+            "Afsluiten is saai werk waar niemand je toe dwingt. Een vaste lijst met een eigenaar per punt maakt van wat anders vanzelf blijft liggen een afspraak.",
+            "Zolang de code open staat, boekt iemand er uren op, ook voor werk dat het project niet besteld heeft. Dan klopt de eindafrekening niet meer."
+          ],
+          "simpler": [
+            "Denk aan een kok die na de service de keuken afsluit met een vaste lijst: gas dicht, koeling gecontroleerd, afval buiten. Staat er bij elk punt wie het doet, dan blijft er niets achter.",
+            "Denk aan een bankrekening die je na het afbetalen van een lening niet opheft. Er kan nog steeds een afschrijving op komen. Pas als de rekening dicht is, weet je zeker dat er niets meer bijkomt."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "invoice",
+          "title": "Eindfactuur en inkooporders",
+          "teach": [
+            "Ook de rekening hoort bij afsluiten. Stuur de eindfactuur (final invoice): het laatste deel van het afgesproken bedrag, plus de wijzigingen die de sponsor schriftelijk goedkeurde, en niks wat hij nooit zag. Stel: een vast bedrag van 30.000 euro in drie gelijke termijnen. Twee zijn betaald. De sponsor keurde schriftelijk een extra regio van 3.000 euro goed. Dan factureer je 10.000 plus 3.000 euro.",
+            "Sluit ook de openstaande inkooporders, de bestellingen bij leveranciers, zodat er geen rekeningen meer binnenkomen voor een project dat dicht is. Meld de teamleden en hun leidinggevenden de einddatum, zodat ze weer volledig ingepland kunnen worden."
+          ],
+          "why": [
+            "De klant betaalt wat is afgesproken en wat hij zelf goedkeurde. Een post die hij nooit zag, kan hij terecht weigeren, en dan blijft de hele factuur hangen.",
+            "Een bestelling die openstaat, levert later een rekening op voor een project dat al dicht is. Teamleden die niet weten dat het project eindigt, blijven gereserveerd en zijn niet inzetbaar."
+          ],
+          "simpler": [
+            "Denk aan een garage: de rekening is de afgesproken prijs plus extra werk waar je vooraf ja tegen zei. Een post waar je nooit akkoord op gaf, betaal je niet zonder gedoe.",
+            "Denk aan een hotelreservering die je vergeet te annuleren. Je krijgt later toch een rekening, en de kamer was al die tijd bezet. Een project dat dicht is moet ook zijn reserveringen opzeggen."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "archive",
+          "title": "Archief en bewaartermijn",
+          "teach": [
+            "Dan het projectarchief (project archive): één plek, bij de klant, met de projectopdracht, de acceptatiecriteria, de ondertekening, de definities van de meetwaarden, de ruwe data en het eindrapport. Niet op jouw laptop: daar vindt over een jaar niemand iets terug.",
+            "Let op de bewaartermijn (retention period): hoe lang je een stuk moet of mag bewaren. Financiële stukken zoals facturen moeten in Nederland voor de belasting zeven jaar bewaard worden. Persoonsgegevens zijn het omgekeerde: die mag je volgens de AVG, de Europese privacywet, niet langer bewaren dan nodig is. Lijsten met namen van operators en hun storingen verwijder je of maak je anoniem; de opgetelde cijfers bewaar je."
+          ],
+          "why": [
+            "Wie het project ná jou nodig heeft, zoekt bij de klant, niet in jouw bestanden. Een plek die van de klant is, blijft bestaan als jij weg bent.",
+            "De wet zegt voor facturen hoe lang je ze minstens bewaart, en voor persoonsgegevens hoe lang je ze hoogstens bewaart. Dat zijn twee tegengestelde regels: de belasting wil bewijs, privacy wil minder gegevens."
+          ],
+          "simpler": [
+            "Denk aan de papieren van een huis: het eigendomsbewijs, de bouwtekeningen, de garantiebewijzen. Je bewaart ze in een map van het huis, niet bij de aannemer thuis, zodat de volgende bewoner ze kan vinden.",
+            "Denk aan een bon uit de winkel en de gastenlijst van een feest. De bon bewaar je voor het geval de belasting erom vraagt. De gastenlijst gooi je weg als het feest voorbij is, want je hebt hem niet meer nodig."
+          ],
+          "pictures": [
+            {
+              "id": "pm.close.closeout.retention",
+              "alt": "Tabel met bewaartermijnen: financiële stukken zoals facturen zeven jaar, persoonsgegevens verwijder je of maak je anoniem en de opgetelde cijfers bewaar je."
+            }
+          ],
+          "ask": [
+            "r1",
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "lastday",
+          "title": "Toegang en je laatste dag",
+          "teach": [
+            "Toegang intrekken (revoking access) hoort er ook bij: pasjes, IT-accounts, gedeelde mappen en de Teams-groep van het project. Doe het zelf op de laatste dag, niet als IT het een halfjaar later ontdekt.",
+            "Typische fout: de urencode blijft open, en drie maanden later staan er 60 uur op van mensen die “nog even iets voor het project deden”. Of de definitie van stilstand zat alleen in jouw hoofd. Sluit af met mensen: een bedankmail aan het team en hun leidinggevenden, met wat ieder bijdroeg. Een scherpe vraag voor je laatste dag: “Kan iemand over een jaar vinden hoe we stilstand hebben gedefinieerd?”"
+          ],
+          "why": [
+            "Een pasje of account dat nog werkt, geeft toegang zonder dat iemand nog verantwoordelijk is. Alleen jij weet welke toegang je kreeg, dus jij trekt hem in op de laatste dag.",
+            "Een open code trekt werk aan dat niemand meer controleert, en een definitie die alleen in jouw hoofd zit, is weg zodra jij weg bent. Wat je opschrijft en overhandigt, blijft."
+          ],
+          "simpler": [
+            "Denk aan de sleutel van een huis dat je hebt verhuurd. Als je vertrekt, geef je de sleutel terug. Laat je hem liggen, dan kan iemand later binnen zonder dat jij het weet.",
+            "Denk aan een toneelstuk waarvan alleen de regisseur de volgorde van de scènes kent. Als hij weggaat, weet niemand hoe het stuk loopt. Wat opgeschreven is, kan iemand anders overnemen."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een project bij een netbeheerder is ondertekend. Je afsluitchecklist, met de PMO-lead, de leider van het projectbureau (project management office):\n\nUrencode dicht per vrijdag (PMO-lead). Eindfactuur: laatste termijn plus de goedgekeurde extra regio (jij, deze week). Teamleiders laten weten dat de twee planners vanaf maandag weer volledig in hun team zitten (jij).\n\nArchief op de projectsite van de klant: projectopdracht, criteria, ondertekening, de definitie van “afzegging in de laatste week”, ruwe data en eindrapport (jij, donderdag). Lijsten met namen van monteurs uit de analyse verwijderd, opgetelde cijfers bewaard. Pasje en accounts ingeleverd op je laatste dag. Bedankmail aan het team en de teamleiders, met per persoon één zin over wat die bijdroeg."
+          },
+          "ask": [
+            "r4",
+            "c1"
+          ]
         }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een project bij een netbeheerder is ondertekend. Je afsluitchecklist, met de PMO-lead, de leider van het projectbureau (project management office):\n\nUrencode dicht per vrijdag (PMO-lead). Eindfactuur: laatste termijn plus de goedgekeurde extra regio (jij, deze week). Teamleiders laten weten dat de twee planners vanaf maandag weer volledig in hun team zitten (jij).\n\nArchief op de projectsite van de klant: projectopdracht, criteria, ondertekening, de definitie van “afzegging in de laatste week”, ruwe data en eindrapport (jij, donderdag). Lijsten met namen van monteurs uit de analyse verwijderd, opgetelde cijfers bewaard. Pasje en accounts ingeleverd op je laatste dag. Bedankmail aan het team en de teamleiders, met per persoon één zin over wat die bijdroeg."
-      },
       "said": "Wat je hoort in projecten: “Laat die urencode maar even open staan, je weet nooit wat er nog komt.”",
       "recall": [
         {
@@ -1305,6 +1477,59 @@ export default {
           "unit": "euro",
           "why": "Eén termijn is 48.000 / 4 = 12.000 euro; de laatste staat nog open. Plus de goedgekeurde wijziging: 12.000 + 6.000.",
           "hint": "Reken eerst uit hoeveel van het vaste bedrag nog openstaat."
+        },
+        {
+          "q": "Het project is klaar en jij hebt nog toegang tot de projectmap, de Teams-groep en een systeem van de klant. Wie trekt die toegang in en wanneer?",
+          "options": [
+            "Jij, zelf, op je laatste dag",
+            "IT van de klant, zodra ze het merken",
+            "De klant, bij de jaarlijkse controle van de accounts",
+            "De toegang verloopt vanzelf zodra het project is afgesloten"
+          ],
+          "answer": "Jij, zelf, op je laatste dag",
+          "why": "Alleen jij weet welke toegang je hebt gekregen, en op de laatste dag is het nog van jou. Wachten tot IT het merkt, laat een account maanden open staan."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je rondt het project af en ruimt de stukken op. Koppel elk stuk aan wat je ermee doet.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Facturen van het project",
+              "Zeven jaar bewaren, voor de belasting"
+            ],
+            [
+              "Lijst met namen van operators en hun storingen",
+              "Verwijderen of anoniem maken"
+            ],
+            [
+              "De opgetelde cijfers uit de analyse",
+              "Bewaren in het archief"
+            ],
+            [
+              "Je pasje en accounts",
+              "Op je laatste dag inleveren en intrekken"
+            ]
+          ],
+          "why": "Financiële stukken moet je lang bewaren, persoonsgegevens juist niet langer dan nodig, cijfers zonder namen mogen in het archief en je toegang trek je zelf in."
+        },
+        {
+          "q": "Het is je laatste dag. Wat regel je dan zelf? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "De urencode open laten, voor het geval er nog iets komt",
+            "Pasje en IT-accounts inleveren en de toegang tot mappen en de Teams-groep intrekken",
+            "Een bedankmail aan het team en hun leidinggevenden, met wat ieder bijdroeg",
+            "Het archief op je laptop bewaren, zodat je er later bij kunt",
+            "Controleren dat iemand over een jaar kan vinden hoe de meetwaarden zijn gedefinieerd"
+          ],
+          "answers": [
+            "Pasje en IT-accounts inleveren en de toegang tot mappen en de Teams-groep intrekken",
+            "Een bedankmail aan het team en hun leidinggevenden, met wat ieder bijdroeg",
+            "Controleren dat iemand over een jaar kan vinden hoe de meetwaarden zijn gedefinieerd"
+          ],
+          "why": "Toegang, een bedankje en een vindbare definitie horen bij je laatste dag. Een open urencode trekt uren aan en een archief op je laptop is bij de klant niet te vinden."
         }
       ],
       "situation": {
@@ -1370,19 +1595,90 @@ export default {
           "why": "Twee standaarden naast elkaar is de gevaarlijkste toestand die een gestopt project kan achterlaten. Kies er samen met de eigenaar één, op basis van wat werkt, niet van wat er al is uitgegeven."
         }
       ],
-      "teach": [
-        "Soms moet een project stoppen voordat het af is: de lijn sluit, er komt een nieuwe eigenaar, of de businesscase, de onderbouwing waarom het project de kosten waard is, klopt niet meer. Óf je stopt, besluit de stuurgroep. Hoe je dat besluit neemt zonder dat verzonken kosten (sunk costs), geld dat al op is, je sturen, staat in de module Uitvoeren (Bijsturen of stoppen).\n\nDeze les begint na dat besluit. PRINCE2 noemt het voortijdige afsluiting (premature closure): je sluit het project net zo ordelijk af als bij een gewoon einde.",
-        "Maak eerst de balans op van al het werk: wat is af, wat is half af, waar is nooit aan begonnen? Half werk is het risico. Een standaard die maar in de helft van de ploegen draait, of een half omgebouwde machine, is erger dan de oude of de nieuwe toestand.\n\nBreng daarom elk half af punt naar een veilig stoppunt (safe stopping point): een stabiele, vastgelegde toestand waarin de lijn zonder jou kan draaien. Soms betekent dat een klein stuk afmaken, soms terug naar de oude manier.",
-        "Let op dat de verzonken kosten hier niet terugsluipen: “laten we de cel in elk geval afmaken, de helft is al betaald.” Maak een stuk alleen af als het vanaf nu waard is wat het nog kost.\n\nDan het geld. Lees het contract: vaak staat er een beëindigingsclausule (early termination clause) in, die zegt wat de klant betaalt als een project voortijdig stopt, vaak het gedane werk plus een opzegtermijn. Sluit de urencode en stuur de eindfactuur volgens die clausule.",
-        "Draag over wat bruikbaar is, elk stuk met een eigenaar: een standaard die ook op de oude machines werkt, data, een analyse. Schrijf een kort eindrapport: wat er wel en niet bereikt is, waarom het project stopte, en of een vooraf afgesproken stopvoorwaarde gehaald is. Van dat laatste leert de volgende businesscase het meest.\n\nAls junior besluit jij niet over stoppen. Jouw taak is een ordelijke afsluiting als het besluit er ligt.",
-        "Waar experts over discussiëren: Annie Duke (Quit, 2022) zegt dat de meeste mensen te laat stoppen; anderen waarschuwen dat veel verbeteringen eerst een dip geven voordat ze werken. Bij de afsluiting is die discussie voorbij. Nu telt dat het team het besluit van de sponsor hoort, niet via de wandelgangen.\n\nDe mensenkant: stoppen voelt als falen. Noem het een besluit, bedank het team, en vertel wat er van hun werk blijft. Een scherpe vraag voor je laatste dag: “Welk half af ding brengt de operators volgende maand in de war?”"
+      "parts": [
+        {
+          "id": "closing",
+          "title": "Ordelijk stoppen",
+          "teach": [
+            "Een project om drie machines tot een cel samen te voegen stopt na vier maanden, omdat de productfamilie verhuist. Dat kan gebeuren: de lijn sluit, er komt een nieuwe eigenaar, of de businesscase, de onderbouwing waarom het project de kosten waard is, klopt niet meer. Of je stopt, besluit de stuurgroep: het overleg waar de sponsor en de managers het project sturen. Deze les begint ná dat besluit. Je sluit af zoals bij een gewoon einde: ordelijk. Dat heet voortijdige afsluiting (premature closure).",
+            "Als junior besluit jij niet over stoppen. Jouw taak is een ordelijke afsluiting als het besluit er ligt. Maak eerst de balans op van al het werk: wat is af, wat is half af, waar is nooit aan begonnen? Pas als je dat weet, kun je beslissen wat er met elk stuk gebeurt."
+          ],
+          "why": [
+            "Een project dat stopt, laat werk, afspraken en geld achter. Zonder afsluiting weet niemand van wie dat is, en blijft het in de lijn rondzwalken.",
+            "Je kunt alleen kiezen wat te doen met half werk als je weet wat het is. De balans maakt zichtbaar wat af is, wat half af is en wat nooit begon."
+          ],
+          "simpler": [
+            "Denk aan een huis waar de verbouwing halverwege stopt omdat het geld op is. De bouwer kan niet zomaar weglopen: hij sluit af zoals bij een gewoon einde, met opruimen, een overdracht en een rekening.",
+            "Denk aan een verhuizer die vóór het vertrek de inventaris opneemt: dit is ingepakt, dit staat half in dozen, hieraan is nog niet begonnen. Pas dan weet hij wat er nog moet gebeuren."
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        },
+        {
+          "id": "safe",
+          "title": "Een veilig stoppunt",
+          "teach": [
+            "Half werk is het risico. Een standaard die maar in de helft van de ploegen draait, of een half omgebouwde machine, is erger dan de oude of de nieuwe toestand. Breng daarom elk half af punt naar een veilig stoppunt (safe stopping point): een stabiele, vastgelegde toestand waarin de lijn zonder jou kan draaien. Soms betekent dat een klein stuk afmaken, soms terug naar de oude manier."
+          ],
+          "why": [
+            "Mensen werken met wat ze kennen. Twee werkwijzen naast elkaar of een machine half omgebouwd laat ze raden wat geldt; een stabiele toestand laat de lijn zonder jou doordraaien."
+          ],
+          "simpler": [
+            "Denk aan een weg die half is opgebroken. Een open sleuf zonder hek is gevaarlijker dan de oude weg of een nieuwe weg. Je dekt hem af of maakt hem af: een toestand waarin het verkeer veilig verder kan."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "sunk",
+          "title": "Verzonken kosten",
+          "teach": [
+            "Let op dat de verzonken kosten (sunk costs) niet terugsluipen: geld dat al is uitgegeven en niet terugkomt, wat je ook kiest. “Laten we de cel in elk geval afmaken, de helft is al betaald” is zo’n redenering. Maak een stuk alleen af als het vanaf nu waard is wat het nog kost. Kost afmaken 3.000 euro en levert het 5.000 op, dan doe je het. Kost het 5.000 en levert het 3.000 op, dan laat je het liggen, ook als er al veel in zit.",
+            "Waar experts over discussiëren: Annie Duke (Quit, 2022) zegt dat de meeste mensen te laat stoppen; anderen waarschuwen dat veel verbeteringen eerst een dip geven voordat ze werken. Bij de afsluiting is die discussie voorbij. De mensenkant: stoppen voelt als falen. Noem het een besluit, bedank het team, en vertel wat er van hun werk blijft. Een scherpe vraag voor je laatste dag: “Welk half af ding brengt de operators volgende maand in de war?”"
+          ],
+          "why": [
+            "Het geld dat al is uitgegeven, komt niet terug, wat je ook kiest. Het kan de keuze dus niet veranderen; alleen wat afmaken nog kost en oplevert verschilt van laten liggen.",
+            "Stoppen is een conclusie over eerder werk, en dat voelt als een oordeel over de mensen. Wie het besluit presenteert als een keuze op nieuwe informatie, maakt het veiliger voor het team."
+          ],
+          "simpler": [
+            "Denk aan een bioscoopfilm waar je al kaartjes voor kocht en die meteen slecht blijkt. Het kaartje is betaald, of je nu blijft of niet. Je kiest op basis van wat de rest van de avond je waard is.",
+            "Denk aan een sportteam waarvan het seizoen wordt stopgezet. De spelers voelen dat als falen. Een trainer die zegt wat er van hun spel blijft en waarom het besluit viel, helpt ze verder."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "money",
+          "title": "Geld, overdracht en eindrapport",
+          "teach": [
+            "Dan het geld. Lees het contract: vaak staat er een beëindigingsclausule (early termination clause) in, die zegt wat de klant betaalt als een project voortijdig stopt, vaak het gedane werk plus een opzegtermijn. Sluit de urencode en stuur de eindfactuur volgens die clausule.",
+            "Draag over wat bruikbaar is, elk stuk met een eigenaar: een standaard die ook op de oude machines werkt, data, een analyse. Schrijf een kort eindrapport: wat er wel en niet bereikt is, waarom het project stopte, en of een vooraf afgesproken stopvoorwaarde gehaald is, zoals “we stoppen als de kosten boven een grens uitkomen”. Van dat laatste leert de volgende businesscase het meest."
+          ],
+          "why": [
+            "Het contract regelt wat er bij een voortijdig einde geldt, omdat het werk dan het afgesproken bedrag nog niet heeft verdiend. De clausule voorkomt een discussie achteraf.",
+            "Wat niemand overneemt, verdwijnt met het project. Een stopvoorwaarde die je achteraf naloopt, laat zien of de grens vooraf goed was gekozen, dus daar leert de volgende businesscase van."
+          ],
+          "simpler": [
+            "Denk aan een abonnement dat je halverwege opzegt. In de voorwaarden staat wat je nog betaalt, bijvoorbeeld de gebruikte maanden plus een opzegtermijn. Die regel lees je, je verzint hem niet.",
+            "Denk aan een expeditie die ontdekt dat de berg te gevaarlijk is en omkeert. Ze nemen mee wat bruikbaar is, zoals kaarten en foto’s, en schrijven op waarom ze keerden. De volgende expeditie leert daarvan."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Bij een metaalbewerker liep een project om drie machines tot een cel samen te voegen. Na vier maanden besloot het moederbedrijf de productfamilie over een halfjaar naar Polen te verhuizen, en de stuurgroep stopte het project.\n\nDe stand van het werk: twee van de drie machines staan al in de opstelling van de cel, de derde staat nog in de oude hal; de nieuwe instelstandaard wordt alleen in de dagploeg gebruikt; de 5S-indeling, een vaste plek voor elk gereedschap, is bij alle machines klaar. Het contract heeft een beëindigingsclausule.",
+            "ask": "Hoe sluit je dit project ordelijk af?",
+            "reveal": "Balans opmaken, dan per punt een veilig stoppunt. De cel: er wordt niets meer verplaatst; de twee verplaatste machines blijven staan, want terugzetten kost geld en de doorstroming werkt, en de routing in het planningssysteem wordt daarop aangepast. De instelstandaard: twee trainingen voor de nachtploeg, zodat in alle ploegen één standaard draait. De 5S-indeling is af: overdragen aan de teamleider.\n\nDan factureren volgens de beëindigingsclausule, een eindrapport van één A4 met waarom het stopte, en een korte terugblik. Aan het team: “Jullie standaard en de 5S blijven; alleen de cel gaat niet door.”"
+          },
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Bij een metaalbewerker liep een project om drie machines tot een cel samen te voegen. Na vier maanden besloot het moederbedrijf de productfamilie over een halfjaar naar Polen te verhuizen, en de stuurgroep stopte het project.\n\nDe stand van het werk: twee van de drie machines staan al in de opstelling van de cel, de derde staat nog in de oude hal; de nieuwe instelstandaard wordt alleen in de dagploeg gebruikt; de 5S-indeling, een vaste plek voor elk gereedschap, is bij alle machines klaar. Het contract heeft een beëindigingsclausule.",
-        "ask": "Hoe sluit je dit project ordelijk af?",
-        "reveal": "Balans opmaken, dan per punt een veilig stoppunt. De cel: er wordt niets meer verplaatst; de twee verplaatste machines blijven staan, want terugzetten kost geld en de doorstroming werkt, en de routing in het planningssysteem wordt daarop aangepast. De instelstandaard: twee trainingen voor de nachtploeg, zodat in alle ploegen één standaard draait. De 5S-indeling is af: overdragen aan de teamleider.\n\nDan factureren volgens de beëindigingsclausule, een eindrapport van één A4 met waarom het stopte, en een korte terugblik. Aan het team: “Jullie standaard en de 5S blijven; alleen de cel gaat niet door.”"
-      },
       "said": "Wat je hoort in projecten: “Het is toch gestopt, waarom zouden we nog iets opschrijven?”",
       "recall": [
         {
@@ -1425,6 +1721,47 @@ export default {
           ],
           "answer": "De beëindigingsclausule, die zegt wat de klant betaalt als het voor het einde stopt",
           "why": "De beëindigingsclausule zegt wat er na een voortijdige stop gefactureerd wordt, vaak het gedane werk plus een opzegtermijn. Wie besluit te stoppen, regelt de stuurgroep, niet het contract."
+        },
+        {
+          "q": "De stuurgroep heeft besloten het project met de cel van drie machines te stoppen. Wat doe je als eerste?",
+          "options": [
+            "De verplaatste machines meteen terugzetten op de oude plek",
+            "De balans opmaken: wat is af, wat is half af, waar is nooit aan begonnen",
+            "De eindfactuur sturen zodat de rekening in elk geval klopt",
+            "Uitzoeken wie verantwoordelijk is voor het stoppen, voor het eindrapport"
+          ],
+          "answer": "De balans opmaken: wat is af, wat is half af, waar is nooit aan begonnen",
+          "why": "Eerst weten wat er ligt, dan kiezen per stuk. Terugzetten of factureren zonder balans kan werk wegdoen dat nog bruikbaar is."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Het project stopt midden in een ombouw. Welke eindtoestanden zijn een veilig stoppunt? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "De helft van de ploegen werkt met de nieuwe standaard, de rest met de oude",
+            "De ploegen werken volgens dezelfde standaard, vastgelegd in een instructie",
+            "Het budget is op en het stopbesluit staat in de notulen",
+            "De lijn draait weer volgens de oude werkwijze, met het stopbesluit vastgelegd",
+            "Een machine staat half omgebouwd en de afronding staat gepland voor later"
+          ],
+          "answers": [
+            "De ploegen werken volgens dezelfde standaard, vastgelegd in een instructie",
+            "De lijn draait weer volgens de oude werkwijze, met het stopbesluit vastgelegd"
+          ],
+          "why": "Een veilig stoppunt is een stabiele, vastgelegde toestand waarin de lijn zonder jou kan draaien. Twee werkwijzen naast elkaar, een lege portemonnee of een half omgebouwde machine zijn dat niet."
+        },
+        {
+          "q": "De stuurgroep heeft gestopt. Zet de afsluiting in de juiste volgorde.",
+          "kind": "order",
+          "items": [
+            "De balans opmaken van het werk",
+            "Elk half af stuk naar een veilig stoppunt brengen",
+            "De urencode sluiten en factureren volgens de beëindigingsclausule",
+            "Wat bruikbaar is overdragen, elk stuk met een eigenaar",
+            "Een kort eindrapport schrijven met waarom het project stopte"
+          ],
+          "why": "Eerst weet je wat er ligt, dan maak je het stabiel, dan regel je het geld, dan draag je over wat blijft en pas dan schrijf je op wat er gebeurde."
         }
       ],
       "situation": {
@@ -1490,26 +1827,99 @@ export default {
           "why": "Een risico verdwijnt niet als het project stopt. In het register van de lijn heeft het een eigenaar die er na jou nog is."
         }
       ],
-      "teach": [
-        "Een project houdt registers bij: het risicoregister (risk register), de lijst van risico’s met eigenaar en maatregel; een issuelog (issue log), de lijst van problemen die nu spelen, en een besluitenlijst (decision log): wat er besloten is, door wie en waarom. Als het project stopt, sterven die registers mee, tenzij je ze bewust overdraagt.\n\nDe overdracht van het werk zelf aan de lijn, met de proceseigenaar en een periode van extra steun, staat in de module Landen. Hier gaat het om wat het project op papier nog openheeft.",
-        "Loop elk open risico langs en kies: vervalt het, wordt het een punt op de openpuntenlijst, of gaat het naar het risicoregister van de lijn, met een eigenaar? Een restrisico (residual risk) is wat er overblijft na de maatregelen: de nieuwe werkwijze werkt, maar met nog maar één getrainde planner is ziekte een risico.\n\nZeg dat hardop in de afsluiting. Een bekend restrisico dat niemand meer ziet, is het eerste wat misgaat.",
-        "De besluitenlijst gaat naar het archief, zodat de lijn later weet waarom iets zo is. Waarom staat de buffer op twee pallets? Waarom draait lijn 2 geen nachtdienst? Zonder die lijst wordt een goed besluit na een jaar teruggedraaid door iemand die de reden niet kent.\n\nPRINCE2 kent ook vervolgacties (follow-on action recommendations): voorstellen voor wat er na het project nog moet gebeuren, elk met een eigenaar bij de klant.",
-        "Formeel stelt de projectleider voor het project af te sluiten; de stuurgroep besluit. Daarna gaat een afsluitingsbericht (closure notification) naar iedereen die ermee te maken had: het project stopt, er worden geen kosten meer gemaakt, en dit zijn de eigenaren van wat openstaat. Ook IT, inkoop en financiën moeten het weten.\n\nIn kleine verbeterprojecten kan dat één korte mail zijn, maar sla het niet over. In DMAIC is dat besluit de laatste fasepoort (tollgate) van Control; PRINCE2 noemt het proces Closing a Project.",
-        "Waar experts over discussiëren. Veel lijnafdelingen hebben geen eigen risicoregister. Dan houdt de sponsor de restrisico’s, of komen ze als vast punt in het maandelijkse overleg van de lijn. Anderen vinden dat te zwaar voor een klein project.\n\nTypische fout: het risicoregister stopt met het project, en vier maanden later gebeurt een bekend risico: “Dat wisten we toch?” Een scherpe vraag in de laatste stuurgroep: “Welk risico van ons is vanaf maandag van wie?”"
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.close.registers.risk",
-          "after": 1,
-          "alt": "Boom van een open risico met drie uitgangen: het vervalt, wordt een punt op de openpuntenlijst, of gaat met een eigenaar naar het risicoregister van de lijn."
+          "id": "lists",
+          "title": "Drie lijsten van het project",
+          "teach": [
+            "Een project houdt drie lijsten bij. Het risicoregister (risk register): de lijst van risico’s met eigenaar en maatregel. Een issuelog (issue log): de lijst van problemen die nu spelen. En een besluitenlijst (decision log): wat er besloten is, door wie en waarom. Als het project stopt, sterven die lijsten mee, tenzij je ze bewust overdraagt.",
+            "Het verschil tussen een risico en een issue: een risico kan nog gebeuren, een issue speelt al. De monteur die ziek kan worden is een risico; de monteur die ziek ís, is een issue. Hier gaat het om wat het project op papier nog openheeft."
+          ],
+          "why": [
+            "Zo’n lijst houdt bij wat niemand uit het hoofd bijhoudt. Stopt het project, dan stopt degene die de lijst bijhield, en dan raakt de lijst verouderd.",
+            "Een risico kun je nog voorkomen of verzachten. Een issue is al gebeurd, dus daarvoor los je het op."
+          ],
+          "simpler": [
+            "Denk aan de papieren bij een gebouw: een lijst van gevaren die kunnen gebeuren, een lijst met wat nu kapot is en een logboek van besluiten. Verhuist de aannemer, dan moeten die papieren naar de beheerder, anders weet die niets.",
+            "Denk aan een weerbericht. “Morgen kan het regenen” is een risico, “het regent nu” is een issue. Je plant anders voor wat kan gebeuren dan voor wat al gebeurt."
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        },
+        {
+          "id": "risks",
+          "title": "Open risico’s langslopen",
+          "teach": [
+            "Loop elk open risico langs en kies: vervalt het, wordt het een punt op de openpuntenlijst, of gaat het naar het risicoregister van de lijn, met een eigenaar? Vervallen is: het kan niet meer gebeuren, zoals een vergunning die binnen is. Een punt op de openpuntenlijst is een taak met een datum. Wat al op die lijst of in het register van de lijn staat, neem je niet nog eens over.",
+            "Een restrisico (residual risk) is wat er overblijft na de maatregelen: de nieuwe werkwijze werkt, maar met nog maar één getrainde planner is ziekte een risico. Zeg dat hardop in de afsluiting. Een bekend restrisico dat niemand meer ziet, is het eerste wat misgaat."
+          ],
+          "why": [
+            "Na het project heeft elk risico een van drie lotsbestemmingen: het kan niet meer gebeuren, het is een taak, of het blijft een mogelijkheid die iemand moet bewaken.",
+            "Een maatregel haalt een risico zelden helemaal weg. Wat overblijft, is niet verdwenen, maar heeft geen eigenaar meer als niemand het noemt."
+          ],
+          "simpler": [
+            "Denk aan het opruimen van een tijdelijk kantoor. Wat al weg is, hoeft nergens meer op een lijst. Wat nog moet gebeuren zet je op een taaklijst met een naam erbij. De rest geef je aan de beheerder.",
+            "Denk aan een prik tegen griep. Je krijgt minder snel griep, maar de kans is niet nul. Dat kleine overgebleven risico weet je, en je houdt er rekening mee."
+          ],
+          "pictures": [
+            {
+              "id": "pm.close.registers.risk",
+              "alt": "Boom van een open risico met drie uitgangen: het vervalt, wordt een punt op de openpuntenlijst, of gaat met een eigenaar naar het risicoregister van de lijn."
+            }
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Een levensmiddelenfabriek heeft een inpaklijn verhuisd naar een nieuwe hal. Bij de afsluiting staan zeven risico’s open: (1) de oude transportband wordt pas in maart gesloopt; (2) de schoonmaakvalidatie na een allergenenwissel is nog niet herhaald; (3) een leverancier van een reserveonderdeel is failliet; (4) de verhuizing liep vertraging op door een late vergunning, inmiddels binnen; (5) maar één monteur kent de nieuwe besturing; (6) de vloercoating wordt in de zomer nagekeken; (7) een risico op uitloop van de verhuizing zelf.",
+            "ask": "Wat doe je met elk van de zeven risico’s?",
+            "reveal": "Vervallen: (4) de vergunning is binnen en (7) de verhuizing is klaar. Op de openpuntenlijst, als taak met een datum: (1) slopen in maart en (6) coating in de zomer.\n\nNaar het risicoregister van de lijn, elk met een eigenaar: (2) allergenen, bij de kwaliteitsmanager, met voorrang; (3) het reserveonderdeel, bij de onderhoudsmanager; (5) één monteur voor de besturing, een restrisico, bij de technische dienst. Dan gaan de besluitenlijst naar het archief en het afsluitingsbericht naar alle betrokkenen."
+          },
+          "ask": [
+            "r1",
+            "r3"
+          ]
+        },
+        {
+          "id": "decisions",
+          "title": "Besluiten bewaren",
+          "teach": [
+            "De besluitenlijst gaat naar het archief, zodat de lijn later weet waarom iets zo is. Waarom staat de buffer op twee pallets? Waarom draait lijn 2 geen nachtdienst? Zonder die lijst wordt een goed besluit na een jaar teruggedraaid door iemand die de reden niet kent.",
+            "De projectmethode PRINCE2 kent ook vervolgacties (follow-on action recommendations): voorstellen voor wat er na het project nog moet gebeuren, elk met een eigenaar bij de klant."
+          ],
+          "why": [
+            "Een besluit blijft zichtbaar, maar de reden vergeet je het snelst. Zonder de lijst ziet een nieuwe manager alleen de uitkomst, en die lijkt dan willekeurig.",
+            "Wat na het project nog moet, valt buiten het project. Zonder eigenaar bij de klant komt het niet terecht bij iemand die er ook echt aan kan werken."
+          ],
+          "simpler": [
+            "Denk aan een verkeersbord langs de weg waar niemand weet waarom het er staat. Wie het weghaalt, kan een gevaar veroorzaken. Staat de reden in een boek, dan weet je of het weg kan.",
+            "Denk aan een bouwer die na de oplevering adviseert het hout over een paar jaar te behandelen. Dat advies is pas iets waard als de huiseigenaar het in de agenda zet en zichzelf als uitvoerder ziet."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "closure",
+          "title": "Het sluitingsbesluit",
+          "teach": [
+            "Formeel stelt de projectleider voor het project af te sluiten; de stuurgroep besluit. Daarna gaat een afsluitingsbericht (closure notification) naar iedereen die ermee te maken had: het project stopt, er worden geen kosten meer gemaakt, en dit zijn de eigenaren van wat openstaat. Ook IT, inkoop en financiën moeten het weten. In kleine verbeterprojecten kan dat één korte mail zijn, maar sla het niet over.",
+            "Waar experts over discussiëren: veel lijnafdelingen hebben geen eigen risicoregister. Dan houdt de sponsor de restrisico’s, of komen ze als vast punt in het maandelijkse overleg van de lijn. Anderen vinden dat te zwaar voor een klein project. Een scherpe vraag in de laatste stuurgroep: “Welk risico van ons is vanaf maandag van wie?”"
+          ],
+          "why": [
+            "Een project is een tijdelijke afspraak. Pas als de stuurgroep, die het ooit startte, het afsluit, weten iedereen dat het stopt en bij wie ze daarna terecht kunnen.",
+            "Een restrisico zonder vaste plek blijft zweven. De sponsor of een vast overleg geeft het toch een vaste plek, ook al is dat lichter dan een eigen register."
+          ],
+          "simpler": [
+            "Denk aan een school die het einde van het schooljaar officieel aankondigt. Pas dan weten alle ouders dat de lessen stoppen en bij wie ze terechtkunnen met vragen.",
+            "Denk aan een gezin zonder eigen map met belangrijke papieren. Dan houdt één ouder ze bij, of ze staan elke maand op het lijstje van het gezinsoverleg. Een vaste plek met een naam is wat telt."
+          ],
+          "ask": [
+            "r0",
+            "c1"
+          ]
         }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een levensmiddelenfabriek heeft een inpaklijn verhuisd naar een nieuwe hal. Bij de afsluiting staan zeven risico’s open: (1) de oude transportband wordt pas in maart gesloopt; (2) de schoonmaakvalidatie na een allergenenwissel is nog niet herhaald; (3) een leverancier van een reserveonderdeel is failliet; (4) de verhuizing liep vertraging op door een late vergunning, inmiddels binnen; (5) maar één monteur kent de nieuwe besturing; (6) de vloercoating wordt in de zomer nagekeken; (7) een risico op uitloop van de verhuizing zelf.",
-        "ask": "Wat doe je met elk van de zeven risico’s?",
-        "reveal": "Vervallen: (4) de vergunning is binnen en (7) de verhuizing is klaar. Op de openpuntenlijst, als taak met een datum: (1) slopen in maart en (6) coating in de zomer.\n\nNaar het risicoregister van de lijn, elk met een eigenaar: (2) allergenen, bij de kwaliteitsmanager, met voorrang; (3) het reserveonderdeel, bij de onderhoudsmanager; (5) één monteur voor de besturing, een restrisico, bij de technische dienst. Dan gaan de besluitenlijst naar het archief en het afsluitingsbericht naar alle betrokkenen."
-      },
       "said": "Wat je hoort in projecten: “Het risicoregister? Dat was van het project. Het project is klaar.”",
       "recall": [
         {
@@ -1552,6 +1962,50 @@ export default {
           "unit": "risico’s",
           "why": "12 − 5 vervallen − 3 al op de openpuntenlijst − 1 al in het lijnregister. Dubbel opnemen maakt het register alleen onoverzichtelijk.",
           "hint": "Tel af wat vervalt, wat al op de openpuntenlijst staat en wat de lijn al in haar register heeft."
+        },
+        {
+          "q": "Je project houdt drie lijsten bij: een risicoregister, een issuelog en een besluitenlijst. Waar komt “de enige monteur die de nieuwe besturing kent, kan ziek worden” in?",
+          "options": [
+            "In de issuelog, want het is een probleem rond de besturing",
+            "In het risicoregister, want het kan nog gebeuren",
+            "In de besluitenlijst, want iemand heeft besloten één monteur te trainen",
+            "In het eindrapport, want het hoort niet op een lijst"
+          ],
+          "answer": "In het risicoregister, want het kan nog gebeuren",
+          "why": "Een risico kan nog gebeuren; een issue speelt al. Ziek worden is een mogelijkheid, dus het is een risico, en de lijst met eigenaar en maatregel is het register."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je loopt de lijsten van het project na. Koppel elk voorbeeld aan de juiste lijst.",
+          "kind": "match",
+          "pairs": [
+            [
+              "De enige getrainde planner kan ziek worden en dan staat de planning stil",
+              "Het risicoregister"
+            ],
+            [
+              "De server van de klant ligt nu plat en blokkeert de test",
+              "De issuelog"
+            ],
+            [
+              "De buffer is op twee pallets gezet door de sponsor, omdat een leverancier onbetrouwbaar is",
+              "De besluitenlijst"
+            ]
+          ],
+          "why": "Wat nog kan gebeuren is een risico, wat nu speelt is een issue en wat is besloten, door wie en waarom, hoort in de besluitenlijst."
+        },
+        {
+          "q": "Het project wordt afgesloten. Zet de stappen in de juiste volgorde.",
+          "kind": "order",
+          "items": [
+            "Elk open risico langslopen: vervalt het, openpuntenlijst of register van de lijn",
+            "De besluitenlijst naar het archief brengen",
+            "De projectleider stelt voor het project af te sluiten",
+            "De stuurgroep besluit tot afsluiting",
+            "Het afsluitingsbericht naar iedereen die erbij betrokken was"
+          ],
+          "why": "Eerst maak je de lijsten rond, dan stelt de projectleider voor, dan besluit de stuurgroep en daarna weet iedereen het via het afsluitingsbericht."
         }
       ],
       "situation": {

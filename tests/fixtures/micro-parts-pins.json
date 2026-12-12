@@ -1467,6 +1467,30 @@
       "net",
       "range",
       "verdict"
+    ],
+    "pm.close.acceptance": [
+      "criteria",
+      "signoff",
+      "open",
+      "outcome"
+    ],
+    "pm.close.closeout": [
+      "checklist",
+      "invoice",
+      "archive",
+      "lastday"
+    ],
+    "pm.close.stop": [
+      "closing",
+      "safe",
+      "sunk",
+      "money"
+    ],
+    "pm.close.registers": [
+      "lists",
+      "risks",
+      "decisions",
+      "closure"
     ]
   }
 }
