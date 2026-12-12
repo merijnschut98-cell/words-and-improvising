@@ -31,7 +31,7 @@ The reader: smart, not an engineer, works among engineers, reads on a phone in a
 ## Before and after (eng.gridbasics.voltage)
 
 **Rule 1, 4, 5 (band).** Before: "Klanten hebben recht op een spanning binnen de spanningsband (voltage band): 230 V plus of min 10%, dus 207 tot 253 V. De Systeemcode, het regelboek van de ACM, legt dat vast, in lijn met EN 50160: 95% van de tienminutengemiddelden in een week binnen de band, geen enkele boven 253 V of onder zo'n 196 V."
-After: "Apparaten zijn gebouwd voor 230 V, maar kunnen wat speling aan. Daarom is er een afgesproken marge: de spanningsband (voltage band). Bij elke klant moet de spanning tussen 207 en 253 V blijven, dus 230 V met 10% speling naar boven of naar beneden." Then a separate paragraph on what goes wrong outside the band, and one on who sets the rule: "de ACM, de toezichthouder op de energiemarkt".
+After: "Apparaten zijn gebouwd voor 230 V, maar kunnen wat speling aan. Daarom is er een afgesproken marge: de spanningsband (voltage band). Bij elke klant moet de spanning tussen 207 en 253 V blijven. Dat is 230 V met 10% speling naar boven of naar beneden." Then a separate paragraph on what goes wrong outside the band, and one on who sets the rule: "de ACM, de toezichthouder op de energiemarkt".
 
 **Rule 3 (rise).** Before: "...spanningsstijging (voltage rise), met dezelfde formule." After: "Hoeveel hoger, rekent net als bij de daling: stroom maal weerstand. Meer teruglevering of een langere kabel geeft dus meer stijging."
 
@@ -53,3 +53,9 @@ After: "Apparaten zijn gebouwd voor 230 V, maar kunnen wat speling aan. Daarom i
 - Does every number come after its why, at most two per sentence?
 - Is there a picture or example the reader can see?
 - Can each question of this part be answered from what the learner has read so far, with one clear right answer?
+
+## Practical limits for a rewrite
+
+- A lesson with a film pins its teach and example text by fingerprint (`films/_kit/assert.mjs`, `checkPoints`). Rewriting it fails `tests/filmcontent.test.js` until the film is rebuilt; plan the rewrite and the rebuild together (pilot: eng.gridbasics.load kept its teach text for this reason).
+- A bank item quotes its lesson (`source.quote`); after a rewrite, point each quote at the new sentence that carries the same idea.
+- Pinned recall slots keep their kind and answer position: reword the stem and options, do not move the key.

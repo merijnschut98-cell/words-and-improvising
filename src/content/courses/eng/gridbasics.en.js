@@ -10,7 +10,7 @@ export default {
           q: 'A typical Dutch household uses about 2,700 kWh of electricity a year. What is its average power over the year?',
           options: ['About 3 kW', 'About 0.3 kW', 'About 30 kW', 'About 2.7 kW'],
           answer: 'About 0.3 kW',
-          why: '2,700 kWh / 8,760 hours ≈ 0.31 kW. The peaks are much higher, which is what the grid must handle.',
+          why: '2,700 kWh spread over the 8,760 hours of a year is about 0.31 kW. The peaks are much higher, and that is what the grid must be built for.',
         },
       ],
       parts: [
@@ -18,7 +18,7 @@ export default {
           id: 'push',
           title: 'Push, flow and power',
           teach: [
-            'Voltage (V, volts) is the electrical push, like the pressure in a water pipe. Current (A, amperes) is the flow, like litres per second. Power (W, watts) is how fast energy is used: power = voltage × current.\n\nA 2,000 W kettle on 230 V draws about 8.7 A. Power is usually given in kilowatts: 1 kW = 1,000 W.',
+            'Think of a water pipe. Voltage (V, volts) is the pressure: how hard the electricity pushes. Current (A, amperes) is how much flows through, like litres per second. Power (W, watts) is how fast energy is used: voltage times current.\n\nA 2,000 W kettle on 230 V draws about 8.7 A. Why those amperes matter: the more current, the warmer a wire gets. A fuse switches off before the wire gets too hot. Large amounts of power are counted in kilowatts (kW): 1 kW is 1,000 W.',
           ],
           ask: ['r4', 'c0'],
         },
@@ -26,7 +26,7 @@ export default {
           id: 'kwh',
           title: 'kW is not kWh',
           teach: [
-            'Energy is power × time, measured in kilowatt-hours (kWh). That kettle running for 3 minutes (0.05 of an hour) uses about 0.1 kWh.\n\nYou pay your energy supplier per kWh, but the grid is built for kW: cables and transformers must carry the highest power at any one moment, not the total over a year. Mixing up the two is the most common mistake in grid discussions.',
+            'Energy is power times time, in kilowatt-hours (kWh). Boil that 2 kW kettle for three minutes and it uses about 0.1 kWh.\n\nYour energy bill counts kWh: how much you used in total. The grid looks at something else: how many kW must go through the cable at one moment. A cable must cope with the busiest moment of the year, not the yearly total. Mixing up kW and kWh is the most common mistake in grid discussions.',
           ],
           ask: ['r0', 'c1'],
         },
@@ -34,7 +34,8 @@ export default {
           id: 'ac',
           title: 'Why the grid uses AC',
           teach: [
-            'The grid uses alternating current (AC): the voltage swings back and forth 50 times a second (50 hertz, Hz) in Europe. Batteries and solar panels give direct current (DC), which flows one way only.\n\nAC won because a transformer, two coils of wire around an iron core, can easily raise or lower AC voltage. That is the key to moving power over long distances with low losses, as the next lesson shows.',
+            'The grid uses alternating current (AC): the voltage swings back and forth 50 times a second, 50 hertz (Hz). A battery and a solar panel give direct current (DC), which flows one way only.\n\nAC won for one reason: a transformer can easily step AC voltage up and down. At heart, a transformer is two coils of wire around an iron core.',
+            'Why that is so useful: at a higher voltage you need less current for the same power. Less current means less heat in the wire, so less loss.\n\nThat is why electricity travels long distances at high voltage. Close to your home, a transformer steps it back down to 230 V.',
           ],
           ask: ['r3'],
         },
@@ -42,7 +43,7 @@ export default {
           id: 'phases',
           title: 'Three phases',
           teach: [
-            'Most of the grid is three-phase: three live wires, the phases, each carrying AC shifted a third of a cycle from the others, plus a neutral, the return wire. In a Dutch home, phase to neutral is 230 V; between two phases it is 400 V.\n\nThree phases deliver smooth power and use the copper efficiently, which is why heavy loads such as heat pumps and car chargers often use all three.',
+            'Most of the grid is three-phase: three live wires, the phases, plus a return wire, the neutral. Each phase carries AC, but the three reach their highest point in turn, each a third of a cycle after the other.\n\nBetween a phase and the neutral there is 230 V: that is your socket. Between two phases there is 400 V. Heavy appliances such as a heat pump or a car charger use all three phases. So they get a lot of power without one wire carrying too much current.',
           ],
           ask: ['r2'],
         },
@@ -50,7 +51,8 @@ export default {
           id: 'connection',
           title: 'What 3 × 25 A means',
           teach: [
-            'A common Dutch house connection is 3 × 25 A: three phases of 25 A each, at most about 17 kVA. kVA (kilovolt-ampere) is the unit for what a cable or fuse must carry; for a home it is close to kW.\n\nOlder homes may have 1 × 35 A. That maximum is set by the main fuse; the house normally uses far less. In any grid discussion, ask: are we talking about the yearly energy or the peak?',
+            'A common Dutch house connection is 3 × 25 A: three phases of at most 25 amperes each. The main fuse in the meter cupboard guards that maximum: if the house draws more, it switches off. Worked out, the house can draw about 17 kVA at once. Grid operators count in kVA (kilovolt-ampere) instead of kW; for a home it is almost the same number.\n\nOlder homes may have 1 × 35 A: one phase, so less room. Normally a house uses only a small part of its maximum.',
+            'Where does that power come from? Under the pavement runs a cable that feeds dozens of homes: the low-voltage cable, LV cable for short. It starts in the distribution substation, a small building in the neighbourhood with a transformer inside.\n\nThat transformer steps the medium voltage (MV) of about 10,000 V down to the voltage of your home. Engineers just say LV and MV.',
           ],
           ask: ['r1'],
         },
@@ -59,7 +61,7 @@ export default {
           title: 'The evening peak',
           example: {
             kind: 'worked',
-            text: 'A family in Den Bosch uses 2,700 kWh a year, on average only about 0.31 kW. But at 18:00 the oven (3 kW), the kettle (2 kW) and the dishwasher heating up (2 kW) run together: 7 kW. Add an electric car charging at 11 kW and the house draws 18 kW, above the 17 kVA its 3 × 25 A connection allows, and close to blowing a main fuse.\n\nThe energy use over the year is modest; the peak is what the cables and fuses must carry.',
+            text: 'A family in Den Bosch uses 2,700 kWh a year, on average only about 0.31 kW. At 18:00 the oven (3 kW), the kettle (2 kW) and the dishwasher (2 kW) run together: 7 kW in all.\n\nAdd an electric car charging at 11 kW and the house draws 18 kW. That is more than the 17 kVA its 3 × 25 A connection allows, and the main fuse switches off.\n\nThe energy use over the year is modest; the peak is what the cables and fuses must carry.',
           },
           ask: ['r5'],
         },
@@ -75,41 +77,41 @@ export default {
           why: 'Energy = power × time = 3 kW × 8 h = 24 kWh.',
         },
         {
-          q: 'A house has a 3 × 25 A connection. What sets the most it can draw at one moment?',
+          q: 'A house has a 3 × 25 A connection. The resident asks what sets how much it can draw at one moment. What do you say?',
           options: [
-            'The total kWh the house used last year',
+            'The kWh the house used last year',
             'The main fuse: 25 A on each of the three phases',
             'The length of the street cable to the house',
             'The number of appliances in the house',
           ],
           answer: 'The main fuse: 25 A on each of the three phases',
-          why: 'The main fuse limits the current per phase, and so the power, at any one moment. The yearly kWh, the cable length and the number of appliances do not set that maximum.',
+          why: 'The main fuse limits the current per phase, and so the power at one moment. The yearly use says how much energy went through in total, not how much can flow at once.',
         },
         {
-          q: 'What is the voltage between two phases in a Dutch home?',
+          q: 'An installer connects a heat pump between two phases instead of between a phase and the neutral. What voltage does it get?',
           options: ['230 V', '110 V', '50 V', '400 V'],
           answer: '400 V',
-          why: 'Phase to neutral is 230 V; phase to phase is about 400 V.',
+          why: 'Between a phase and the neutral there is 230 V, your socket. Between two phases there is about 400 V.',
         },
         {
-          q: 'Why does the grid use alternating current?',
+          q: 'A colleague asks why the grid uses alternating current when solar panels make direct current. What is the core of your answer?',
           options: [
             'A transformer can step AC voltage up and down',
             'AC is safer to touch than DC, so homes are wired for it',
-            'AC can be stored well in batteries for the evening',
-            'Household appliances only work on AC',
+            'AC can be stored well in a battery for the evening',
+            'Household appliances cannot run on DC',
           ],
           answer: 'A transformer can step AC voltage up and down',
-          why: 'Changing voltage with transformers is the basis of the whole grid structure.',
+          why: 'With a transformer, power travels at high voltage with little loss and is stepped down again close to home. Batteries in fact store DC.',
         },
         {
           q: 'Match each quantity to what it describes.',
           kind: 'match',
-          pairs: [['Voltage', 'The electrical push'], ['Current', 'The flow of electricity'], ['Power', 'How fast energy is used'], ['Kilowatt', 'A thousand watts']],
+          pairs: [['Voltage', 'The electrical push'], ['Current', 'How much electricity flows through'], ['Power', 'How fast energy is used'], ['Kilowatt', 'A thousand watts']],
           why: 'Voltage pushes, current flows and power is the rate at which energy is used, usually counted in kilowatts of 1,000 W each.',
         },
         {
-          q: 'A family has a modest yearly total but blows a main fuse at 18:00. Which statements fit? Tick all that apply.',
+          q: 'A family has a modest yearly total, but the main fuse switches off at 18:00. Which statements fit? Tick all that apply.',
           kind: 'all',
           options: ['The yearly kWh decides what the main fuse can carry', 'Appliances ran together, so the power at that moment was high', 'The connection allows at most about 17 kVA at one moment', 'A modest yearly total rules out a high peak'],
           answers: ['Appliances ran together, so the power at that moment was high', 'The connection allows at most about 17 kVA at one moment'],
@@ -143,9 +145,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'You’re in a kick-off at a regional grid operator. A planner says: “This neighbourhood only uses 3 GWh a year, so there is plenty of room.” A grid engineer frowns.',
+        scene: 'You’re in a kick-off at a regional grid operator, the company that runs the cables in your region. A planner says: “This neighbourhood only uses 3 GWh a year (3 million kWh), so there is plenty of room.” A grid engineer frowns.',
         ask: 'What do you ask to understand the engineer’s concern?',
-        model: 'Is the limit the energy over the year or the peak at certain moments? If the cables and transformers are sized for kW, 3 GWh says little: what matters is the highest load, for example on a cold winter evening. Do we have peak measurements for this area?',
+        model: 'Is the limit the energy over the year or the peak at certain moments? If the cables and transformers are built for kW, 3 GWh says little: what matters is the highest load, for example on a cold winter evening. Do we have peak measurements for this area?',
         rubric: [
           'Separates energy (kWh) from power (kW)',
           'Asks about the peak moment rather than the annual total',
@@ -160,7 +162,7 @@ export default {
         },
         {
           term: 'Current',
-          def: 'The flow of electricity, in amperes (A); it heats cables and blows fuses.',
+          def: 'The flow of electricity, in amperes (A); it heats cables and makes fuses switch off.',
         },
         {
           term: 'kW',
@@ -176,7 +178,7 @@ export default {
         },
         {
           term: 'Three-phase',
-          def: 'Three AC wires shifted in time, plus neutral; 230 V phase to neutral, 400 V phase to phase.',
+          def: 'Three AC wires that reach their highest point in turn, plus neutral; 230 V phase to neutral, 400 V phase to phase.',
         },
       ],
     },
@@ -273,7 +275,7 @@ export default {
         {
           q: 'Why do heat pumps hit the grid harder than you might expect from their kWh?',
           options: [
-            'They use more kWh a year than any other appliance in the home',
+            'They run on direct current, which loads the grid harder',
             'They run mostly in summer, when the grid is already full',
             'On cold evenings almost all of them run at the same time',
             'They feed power back into the grid on cold days',
@@ -376,19 +378,19 @@ export default {
     },
     {
       id: 'eng.gridbasics.voltage',
-      gist: 'Voltage drop is current × resistance and the voltage must stay within 230 V ±10%; with feed-in it rises at the end of the cable.',
+      gist: 'Along a cable the voltage drops when homes draw power and rises when they feed in; it must stay between 207 and 253 V.',
       title: 'Voltage along the cable: drop and rise',
       pre: [
         {
-          q: 'On a sunny afternoon, what usually happens to the voltage at the end of a long LV cable with many solar panels?',
+          q: 'On a sunny afternoon, what usually happens to the voltage at the end of a long street cable with many solar panels?',
           options: [
-            'It stays at exactly 230 V, because the substation corrects it',
+            'It stays at 230 V, because the substation corrects it',
             'It drops, just as it does on a cold winter evening',
             'It rises, because current flows back to the substation',
-            'It disappears completely, because the inverters relieve the cable',
+            'It disappears, because the inverters relieve the cable',
           ],
           answer: 'It rises, because current flows back to the substation',
-          why: 'Feed-in pushes current the other way through the cable’s resistance, so the far end sits higher than the distribution substation.',
+          why: 'The panels push current the other way through the cable, so the far end sits higher than the distribution substation.',
         },
       ],
       parts: [
@@ -396,7 +398,8 @@ export default {
           id: 'drop',
           title: 'Resistance and voltage drop',
           teach: [
-            'Every cable has resistance, in ohms (Ω). Current through that resistance costs voltage: voltage drop = current × resistance. An aluminium LV cable with a 150 mm² cross-section has roughly 0.2 Ω per kilometre per conductor.\n\nWith 150 A in each phase over 400 metres of that cable, the drop is about 12 V per phase: the last home gets not 230 V but about 218 V. Twice the length gives twice the drop.',
+            'A cable holds the current back a little. That is called resistance, in ohms (Ω). The longer the cable, the more resistance; the thicker, the less. Think of a long, narrow garden hose: less pressure comes out at the end than at the tap.\n\nIn a cable that pressure is the voltage. Every ampere that flows through the resistance costs a little voltage. That loss is called voltage drop, and it is simple: current times resistance.',
+            'An example from a residential street. On a winter evening 150 A flows through a street cable of 400 metres. Along the way the voltage drops by about 12 V.\n\nSo the last home gets not 230 V but about 218 V: lights burn a little dimmer, but everything still works. With a cable twice as long, the loss is twice as large too.',
           ],
           ask: ['r0', 'c1'],
         },
@@ -404,7 +407,8 @@ export default {
           id: 'band',
           title: 'The voltage band',
           teach: [
-            'Customers are entitled to a voltage within the voltage band: 230 V plus or minus 10%, so 207 to 253 V. The regulator’s grid rulebook sets it, in line with EN 50160: 95% of the ten-minute averages in a week inside the band, none above 253 V or below about 196 V.\n\nA grid designer splits that room along the chain: the MV cable, the transformer, the LV cable. So a long cable at the edge of a village gets into trouble first, even far below its current limit.',
+            'Appliances are built for 230 V, but they can cope with some slack. So there is an agreed margin: the voltage band. At every customer the voltage must stay between 207 and 253 V. That is 230 V with 10% slack up or down.\n\nIf the voltage falls below it, a heat pump or motor can start to falter. If it goes above, appliances wear faster and solar inverters switch themselves off.',
+            'The ACM, the Dutch regulator of the energy market, sets that band for every grid operator. A short spike is not a breach: the voltage is judged on ten-minute averages, and a small share of those may fall outside the band.\n\nThe room from 207 to 253 V has to be shared by the whole grid. The MV cable, the transformer and the LV cable each take a slice. So a long street cable at the edge of a village has the least left.',
           ],
           ask: ['r1'],
         },
@@ -412,15 +416,17 @@ export default {
           id: 'rise',
           title: 'Feed-in turns it around',
           teach: [
-            'With feed-in it reverses. Current from solar panels flows to the distribution substation, and the voltage at the far end climbs above the substation’s: voltage rise, with the same formula. Distribution substations are often set a little above 230 V to cope with the evening peak, so on a sunny afternoon 253 V is reached quickly.\n\nThen inverters switch off. In rural areas voltage is therefore often the first limit, before the current the cable can carry.',
+            'On a sunny afternoon the current turns around. The panels make more than the homes use, and that surplus flows through the street cable back to the distribution substation. Current flows from high to low voltage, so now the voltage at the end of the cable is higher than at the substation. That is called voltage rise.\n\nHow much higher works out just like the drop: current times resistance. More feed-in or a longer cable therefore gives more rise.',
+            'Grid operators often set the voltage at the distribution substation a little above 230 V, for example at 236 V. That is for the winter evening: then the voltage drops along the cable, and this way the last home keeps enough. But on a sunny afternoon the rise already starts at 236 V, and then 253 V is reached quickly.\n\nIn rural areas cables are long. There the voltage often hits its limit before the current does.',
           ],
           ask: ['r2'],
         },
         {
           id: 'levers',
-          title: 'Four levers',
+          title: 'Four fixes',
           teach: [
-            'There are four levers. A thicker or extra cable lowers the resistance. The transformer in the distribution substation can go one step down with its off-load tap changer, but then the winter evening gets tighter; a regulating distribution transformer does this automatically (see Transformers and cables). Inverters can absorb reactive power, current that swings back and forth and pushes the voltage down a little. And customers can limit their feed-in or store it.\n\nWhich lever is cheapest differs per street.',
+            'Against too high a voltage you have four fixes. Engineers call them levers: things you can pull.\n\nOne: a thicker or extra cable. Less resistance, so less rise. But expensive, because the pavement has to be opened.\n\nTwo: set the transformer one position lower. The distribution substation has a switch with a few positions for this, the tap changer. One position lower sets the voltage for the whole street about 2.5% lower. No digging, but on a winter evening the last home keeps less.',
+            'Three: set the inverters differently. When the voltage climbs, an inverter can absorb reactive power, current that swings back and forth and delivers no energy but does push the voltage down a little. Or it feeds in less for a while.\n\nFour: the customer. Feed in less, or store the surplus or use it yourself, for example to charge the car.\n\nWhich fix is cheapest differs per street. If the pavement is opened for fibre anyway, an extra cable is suddenly cheap.',
           ],
           ask: ['r3', 'r5'],
         },
@@ -428,13 +434,14 @@ export default {
           id: 'field',
           title: 'Current or voltage?',
           teach: [
-            'In practice you see complaints about inverters tripping, and small meters in distribution substations that log the voltage per cable. Experts argue whether to measure street by street or estimate from smart-meter data; smart meters can send voltage alerts, but not every operator uses them. A typical mistake: checking the current and forgetting the voltage.\n\nA sharp question: “Is this cable full on current, or on voltage?”',
+            'A cable can be full in two ways. Full on current: so much current flows that it gets too warm. Full on voltage: the current is no problem, but at the far end the voltage goes outside the band. Engineers call such a street cable from the distribution substation a feeder.\n\nA common mistake: checking only the current. On paper the cable still has room, while the inverters at the far end are already tripping. That is why engineers ask: “Is this cable full on current, or on voltage?”',
+            'How do you know? By measuring. Grid operators hang small meters in distribution substations that log the voltage per cable. Smart meters at homes can also report that the voltage is too high, but not every operator uses those reports yet.\n\nMeasuring everywhere is expensive. So they often start in the streets the complaints come from.',
           ],
           example: {
             kind: 'faded',
-            text: 'An LV cable of 600 metres feeds a row of 30 homes with solar panels at its far end. On a sunny afternoon 120 A per phase flows back to the distribution substation, which is set at 236 V. Over the full length that current raises the voltage by up to about 14 V.',
-            ask: 'Is the far end still safe, and what do you ask the grid operator?',
-            reveal: 'The far end reaches about 250 V. That is an upper bound, because homes further along feed in over part of the way, but it is close to 253 V; a slightly sunnier day or a few more installations and the inverters trip.\n\nFirst ask whether there are measurements. Then which lever is cheapest: the transformer one step down (does the winter evening allow it?), an extra cable when the street is opened anyway, or agreements on feed-in. And how many more homes want panels.',
+            text: 'A street cable of 600 metres feeds 30 homes with solar panels at its far end. The distribution substation is set at 236 V.\n\nOn a sunny afternoon 120 A per phase flows back. Over the full length that current pushes the voltage up by as much as 14 V.',
+            ask: 'Is the far end of the cable still within the band, and what do you ask the grid operator?',
+            reveal: 'The far end reaches about 250 V: 236 plus 14. In reality a little less, because not every home sits right at the end. It is still within the band, but just 3 V below 253 V. A slightly sunnier day or a few new installations, and the inverters trip.\n\nFirst ask whether there are measurements. Then pick the cheapest fix that works: the transformer one position lower (does the last home keep enough on a winter evening?), an extra cable when the street is opened anyway, or agreements on feed-in. And ask how many more homes want panels.',
           },
           ask: ['r4', 'c0'],
         },
@@ -442,7 +449,7 @@ export default {
       said: 'What engineers say: “That feeder isn’t full on current, it’s full on voltage.”',
       recall: [
         {
-          q: 'The same current flows through two LV cables of the same type, one 200 metres long and one 400 metres. What happens to the voltage drop?',
+          q: 'The same current flows through two street cables of the same type, one 200 metres long and one 400 metres. What happens to the voltage drop?',
           options: [
             'It stays the same, because the current is the same',
             'It halves on the longer cable, because the current spreads out',
@@ -450,40 +457,40 @@ export default {
             'It disappears, because the transformer corrects it',
           ],
           answer: 'It doubles on the longer cable: the resistance grows with it',
-          why: 'Voltage drop is current × resistance, and the resistance of a cable grows with its length. Twice the length gives twice the drop at the same current.',
+          why: 'Voltage drop is current times resistance, and the resistance of a cable grows with its length. Twice the length gives twice the drop at the same current.',
         },
         {
-          q: 'What is the voltage band for LV customers in the Netherlands?',
+          q: 'A resident at the end of a long street measures 212 V at his socket on a winter evening and calls the grid operator. What do you say?',
           options: [
-            '230 V ±5%, so from 219 to 242 V',
-            '230 V ±10%, so from 207 to 253 V',
-            '400 V ±10%, so from 360 to 440 V',
-            '230 V ±20%, so from 184 to 276 V',
+            'That is too low: the voltage should be at 230 V',
+            'That is allowed: it is within the band of 207 to 253 V',
+            'That is too low: below 220 V it is a fault in the cable',
+            'That is allowed: down to 184 V is within the band',
           ],
-          answer: '230 V ±10%, so from 207 to 253 V',
-          why: 'The grid rulebook, in line with EN 50160, sets 230 V plus or minus 10%, for 95% of the ten-minute averages in a week.',
+          answer: 'That is allowed: it is within the band of 207 to 253 V',
+          why: 'The voltage band is 230 V with 10% slack, so 207 to 253 V. At the end of a long cable on a winter evening, 212 V is low but allowed.',
         },
         {
-          q: 'Why does a long rural cable with many solar panels often hit the voltage limit before the current limit?',
+          q: 'A long rural cable with many solar panels reaches its limit on sunny afternoons, while it is nowhere near too warm. Why?',
           options: [
             'The voltage difference grows with length, even at low current',
-            'Solar panels deliver direct current, which heats the cable much faster',
-            'Rural cables are made of iron, with a much higher current limit',
+            'Solar panels deliver direct current, which heats the cable faster',
+            'Rural cables have a higher current limit than city cables',
             'Inverters draw extra current from the grid in the summer months',
           ],
           answer: 'The voltage difference grows with length, even at low current',
-          why: 'Voltage difference is current × resistance, and resistance grows with length. A long cable reaches 253 V even at a modest current.',
+          why: 'The voltage difference is current times resistance, and resistance grows with length. A long cable reaches 253 V even at a modest current, long before it gets too warm.',
         },
         {
-          q: 'Which measure helps against voltage rise without any digging?',
+          q: 'A street cable goes above 253 V on sunny afternoons. Which fix helps without opening the pavement?',
           options: [
             'Laying an extra cable next to the old one in the pavement',
-            'Upgrading the main fuses of all the homes',
-            'Setting the transformer one tap step lower',
+            'Upgrading the main fuses of the homes',
+            'Setting the transformer one position lower',
             'Building a bigger distribution substation in the same spot',
           ],
-          answer: 'Setting the transformer one tap step lower',
-          why: 'That lowers the voltage for the whole cable, provided the winter evening still allows it. Cables and stations need digging; bigger fuses do nothing for the voltage.',
+          answer: 'Setting the transformer one position lower',
+          why: 'The tap changer lowers the voltage for the whole cable, provided the winter evening still allows it. A cable and a station need digging; bigger fuses do nothing for the voltage.',
         },
         {
           q: 'Inverters trip at the end of long cables in a village. Put the steps in a sensible order.',
@@ -491,17 +498,17 @@ export default {
           items: [
             'Ask whether the complaints sit at the ends of long cables',
             'Get voltage measurements per cable',
-            'Pick the cheapest lever that works',
+            'Pick the cheapest fix that works',
             'Check that the winter evening still stays within the band',
           ],
-          why: 'First find out whether it is a voltage problem, then measure it, choose the cheapest lever and check that the fix does not cause a new problem on a winter evening.',
+          why: 'First find out whether it is a voltage problem, then measure it, pick the cheapest fix and check that it does not cause a new problem on a winter evening.',
         },
         {
-          q: 'On a sunny afternoon, solar roofs feed back along a long LV cable. Which of these push the voltage at the far end higher? Tick all that apply.',
+          q: 'On a sunny afternoon, solar roofs feed back along a long street cable. Which of these push the voltage at the far end higher? Tick all that apply.',
           kind: 'all',
-          options: ['More roofs on the cable feeding back at the same time', 'Homes on the cable using more of their own power at noon', 'An extra cable next to the old one', 'A transformer set one tap step higher', 'A longer cable to the last home'],
-          answers: ['More roofs on the cable feeding back at the same time', 'A transformer set one tap step higher', 'A longer cable to the last home'],
-          why: 'More feed-in, a higher tap and a longer cable all raise the far end. Homes that use their own power send less back, and an extra cable lowers the resistance.',
+          options: ['More roofs on the cable feeding back at the same time', 'Homes on the cable using more of their own power at noon', 'An extra cable next to the old one', 'A transformer set one position higher', 'A longer cable to the last home'],
+          answers: ['More roofs on the cable feeding back at the same time', 'A transformer set one position higher', 'A longer cable to the last home'],
+          why: 'More feed-in is more current, a higher position makes the rise start higher and a longer cable has more resistance. Homes that use their own power send less back, and an extra cable lowers the resistance.',
         },
       ],
       practice: [
@@ -516,7 +523,7 @@ export default {
           ],
           answer: 'Is this cable full on current, or on voltage?',
           close: 'Do we have voltage measurements per cable?',
-          why: 'The first thing to settle is which limit is reached, current or voltage. Measurements are the next step, once you know what to measure.',
+          why: 'The first thing to settle is which limit is reached, current or voltage, because the fixes differ. Measurements are the next step, once you know what to measure.',
         },
         {
           q: 'Complete the sentence.',
@@ -524,13 +531,13 @@ export default {
           text: 'Voltage drop equals current times ___.',
           accept: ['resistance'],
           choices: ['resistance', 'voltage', 'power', 'frequency'],
-          why: 'Voltage drop = current × resistance.',
+          why: 'Voltage drop = current × resistance: more current or a longer cable gives more drop.',
         },
       ],
       situation: {
-        scene: 'You’re at Enexis in a meeting about complaints from a village in Drenthe: many inverters trip on sunny days. A team lead proposes reinforcing all LV cables in the village, “because they are full”.',
+        scene: 'You’re at the grid operator Enexis in a meeting about complaints from a village in Drenthe: many inverters trip on sunny days. A team lead proposes reinforcing all street cables in the village, “because they are full”.',
         ask: 'What do you ask?',
-        model: 'Full on current or on voltage? If the complaints sit mainly at the ends of long cables, it is probably voltage rise, and there are cheaper levers than digging: the transformer one step down, or a regulating transformer. Are there voltage measurements per cable or alerts from smart meters, and what does the winter evening look like if we lower the voltage?',
+        model: 'Full on current or on voltage? If the complaints sit mainly at the ends of long cables, it is probably voltage rise, and there are cheaper fixes than digging: the transformer one position lower, or a regulating transformer that does this by itself. Are there voltage measurements per cable or reports from smart meters, and what does the winter evening look like if we lower the voltage?',
         rubric: [
           'Separates a current limit from a voltage limit',
           'Names an option without digging, such as the tap changer',
@@ -549,7 +556,7 @@ export default {
         },
         {
           term: 'Voltage band',
-          def: 'The allowed range at the customer: 230 V ±10% on LV, so 207 to 253 V.',
+          def: 'The margin the voltage at the customer must stay within: 230 V ±10%, so 207 to 253 V.',
         },
         {
           term: 'Voltage rise',
@@ -557,7 +564,11 @@ export default {
         },
         {
           term: 'Reactive power',
-          def: 'Power that flows back and forth to build magnetic fields, in kvar; it does no work but loads the cables.',
+          def: 'Current that swings back and forth without delivering energy, in kvar; it loads the cables, but can also push the voltage down a little.',
+        },
+        {
+          term: 'Tap changer',
+          def: 'A switch on a transformer with a few positions; each position sets the voltage a few percent higher or lower.',
         },
       ],
     },
@@ -583,7 +594,8 @@ export default {
           id: 'quarter',
           title: 'Quarter-hour values',
           teach: [
-            'A grid operator usually measures load as quarter-hour values: the average power per fifteen minutes, 35,040 a year (4 × 8,760). In substations and large distribution substations, fixed meters do this. Smart meters at homes also give quarter-hour values, but the operator may use them for grid management only in limited ways, often added up per street, because of privacy.\n\nSuch a series tells you more than the peak: when it falls, how long it lasts, and how often it returns.',
+            'A grid operator usually measures the load of a station per quarter of an hour: the average power over fifteen minutes, a quarter-hour value. A year has 35,040 of them. In substations, the large stations that feed a whole town or region, and in large distribution substations, fixed meters do this.\n\nSmart meters at homes also give quarter-hour values. Because of privacy, the operator may use those only in limited ways, often only added up per street.',
+            'Why such a series says more than the peak: you see when the peak falls, how long it lasts and how often it returns. A station that is briefly too full on one cold evening a year has a different problem from one that is too full every weekday at 18:00.',
           ],
           ask: ['r0'],
         },
@@ -591,7 +603,8 @@ export default {
           id: 'curve',
           title: 'The load duration curve',
           teach: [
-            'The load duration curve puts all quarter-hours of a year in order, from highest to lowest load. The peak is on the left, the trough on the right. Draw the station’s limit in, and you see at once how many hours you are over it, and by how much.\n\nAt many stations the curve is very steep on the left: the top few percent of hours sit well above the rest. That is where the room for flexibility lies, as in the lesson on grid congestion.',
+            'You make a load duration curve like this: put all the quarter-hour values of a year in order, from highest to lowest load, and draw them as one line. The busiest quarter-hour is on the left, the quietest on the right. You no longer see when something happened; you do see how often each load occurred.\n\nDraw the station’s limit in as a flat line. Where the curve sits above that line, the station was too full. So one picture shows how many hours, and how far over.',
+            'At many stations the curve is very steep on the left: a few percent of the hours sit well above the rest. For a Lean consultant that is a Pareto story: a small share of the time causes the problem.\n\nThat is also the opportunity. If it is only a few hours, flexibility, flex for short, can help: customers who are paid to shift or cut their use in those hours. That can be faster than waiting years for a bigger station.',
           ],
           ask: ['r2', 'r4'],
         },
@@ -599,7 +612,8 @@ export default {
           id: 'numbers',
           title: 'Hours and energy above',
           teach: [
-            'Two numbers matter. The exceedance duration: how many hours a year above the limit. And the energy above the limit, in MWh: how much electricity has to be shifted or reduced in those hours. A station that is on average 2 MW over its limit for 100 hours needs at most about 200 MWh of flex a year, little compared with what the station carries annually.\n\nThe shape matters too: short midday solar peaks differ from long winter evenings with heat pumps.',
+            'Two numbers tell how big the problem is. The exceedance duration: how many hours a year the load is above the limit. And the energy above the limit, in MWh (a thousand kWh): how much electricity has to be shifted or cut in those hours.\n\nAn example. A station is above its limit for 100 hours a year, on average 2 MW over. Then at most about 200 MWh a year has to move: little, compared with what the station carries in a year.',
+            'The shape matters too. Short midday peaks from solar panels ask for something different from long winter evenings with heat pumps. A battery that lasts two hours can absorb a midday peak, but not a six-hour evening.',
           ],
           ask: ['r1'],
         },
@@ -607,13 +621,14 @@ export default {
           id: 'traps',
           title: 'Traps in the data',
           teach: [
-            'Metering data has traps. A mild winter underestimates the peak; that is why planners apply a temperature correction to a cold reference day. Switching after a fault temporarily puts extra customers on a station and creates a false peak. Missing quarter-hours or a wrongly set meter make the curve unreliable.\n\nAnd measured is not the same as promised: customers who do not yet use their contracted capacity will count later.',
+            'Metering data can mislead you in four ways.\n\nA mild winter. Heat pumps run less, so the peak looks lower than in a cold winter. Planners therefore convert the measurements to a cold reference day: temperature correction.\n\nA fault. If a neighbouring station fails, the grid operator feeds those customers through your station for a while. That gives a week with a peak that does not normally exist.',
+            'Gaps in the data. Missing quarter-hours or a wrongly set meter make the curve unreliable.\n\nPromised, but not yet used. Some customers have already been promised capacity but do not use it yet, for example a factory that is still being built. They are not in the measurement, but they will count later.',
           ],
           example: {
             kind: 'faded',
-            text: 'A Stedin substation has a limit of 30 MW. Last year’s quarter-hour values contain 400 quarter-hours above the limit, about 100 hours, on average 1.5 MW over. Of those, 120 quarter-hours (30 hours) fall in one week when a neighbouring station was fed through this one after a fault.',
+            text: 'A substation of the grid operator Stedin has a limit of 30 MW. Last year it was above that limit for 400 quarter-hours: about 100 hours. On average it was 1.5 MW too high.\n\nOf those quarter-hours, 120 (30 hours) fall in one week. In that week a neighbouring station failed and the operator fed its customers through this station.',
             ask: 'Is the station structurally over its limit, and what do you ask next?',
-            reveal: 'Without the fault week about 70 hours remain, roughly 105 MWh a year above the limit. That is small: a few customers shifting in those hours solve it for now.\n\nThen ask: was the winter mild, so what does it look like after temperature correction? And how much promised capacity is not yet used? Then you know whether next year’s problem is 70 hours or 300.',
+            reveal: 'Without the fault week about 70 hours remain, roughly 105 MWh a year above the limit. That is small: if a few customers shift their use in those hours, it is solved for now.\n\nThen ask: was the winter mild, and what does it look like after temperature correction? And how much promised capacity is not yet used? Then you know whether next year’s problem is 70 hours or 300.',
           },
           ask: ['r3', 'r5'],
         },
@@ -621,7 +636,8 @@ export default {
           id: 'future',
           title: 'History and scenarios',
           teach: [
-            'Experts argue how far you can rely on historical data when use changes this fast: last year’s peak says little about a neighbourhood that is now getting heat pumps. That is why planners combine measurements with scenarios (see Grid planning and the transition).\n\nFor a Lean consultant the curve is a Pareto story: a small share of the time causes the problem. A sharp question: “Show me the duration curve with the limit drawn in, corrected for temperature and switching.”',
+            'Measurements tell you how last year went. But use changes fast: last year’s peak says little about a neighbourhood that gets heat pumps next year. Experts disagree on how far you can still build on the measurements then.\n\nThat is why planners combine measurements with scenarios: a few worked-out expectations, for example fast, middle and slow, for how many heat pumps, cars and solar panels will be added. The measurement is the starting point; the scenario says what comes on top.',
+            'A sharp question for a planner: “Show me the duration curve with the limit drawn in, corrected for temperature and faults. And which scenario sits on top of it?”',
           ],
           ask: ['r6'],
         },
@@ -629,7 +645,7 @@ export default {
       said: 'What engineers say: “Take that fault week out and it’s still seventy hours over the limit.”',
       recall: [
         {
-          q: 'Next to the peak of a station, which extra fact does the count of quarter-hours above its limit give?',
+          q: 'A planner names only the peak of a station. You also ask how many quarter-hours it was above its limit. What does that number add?',
           options: [
             'It says how old the transformers of the station are',
             'It says for how long the station is over its limit in a year',
@@ -651,26 +667,26 @@ export default {
           why: 'The energy above the limit is the hours above the limit times how far over it is. A few hundred MWh is small next to the thousands of MWh the station carries in a year.',
         },
         {
-          q: 'What does a load duration curve show?',
+          q: 'A planner puts all of last year’s quarter-hour values in order from high to low, draws them as one line and adds the limit. What can you read from it at a glance?',
           options: [
-            'All quarter-hours of a year, from high to low',
-            'The load of one single day, hour by hour in order',
-            'How old each cable is, sorted by age',
-            'How a station’s peak grew over ten years',
+            'How many hours the station was too full, and how far',
+            'On which day of the week the peak usually falls',
+            'How old the cables of the station are',
+            'How the station’s peak grew over ten years',
           ],
-          answer: 'All quarter-hours of a year, from high to low',
-          why: 'Sorting shows in one picture how many hours the station is above a limit, and by how much.',
+          answer: 'How many hours the station was too full, and how far',
+          why: 'Sorting shows how many hours the load was above the limit, and by how much. When it happened is exactly what the sorting removes.',
         },
         {
           q: 'After a fault, a neighbouring station was fed through yours for a week. What do you do with that week when you set the structural peak?',
           options: [
             'Leave it in, because a peak is a peak',
             'Mark it or keep it apart as an exception',
-            'Double it, because faults are becoming more frequent',
-            'Use only that week, because it shows the real risk',
+            'Double it, because faults happen more often than they used to',
+            'Take that week as the basis, because it shows the real risk',
           ],
           answer: 'Mark it or keep it apart as an exception',
-          why: 'The switching state was temporarily different. For the structural peak you use the normal state, and keep the fault week apart as a stress test.',
+          why: 'The station fed extra customers for a while. For the structural peak you use the normal state, and keep the fault week apart as a stress test.',
         },
         {
           q: 'Put the steps in order to see how far over its limit a station is.',
@@ -686,9 +702,9 @@ export default {
         {
           q: 'Which of these can make a load duration curve misleading? Tick all that apply.',
           kind: 'all',
-          options: ['The peak sitting on the left of the curve', 'A mild winter that hides the real peak', 'Switching after a fault that puts extra customers on the station for a week', 'Missing quarter-hours or a wrongly set meter', 'Sorting the values from high to low', 'Customers who have not yet used their contracted capacity'],
-          answers: ['A mild winter that hides the real peak', 'Switching after a fault that puts extra customers on the station for a week', 'Missing quarter-hours or a wrongly set meter', 'Customers who have not yet used their contracted capacity'],
-          why: 'A mild winter, switching, missing data and unused promised capacity all make the measured curve differ from the real one. The sorting and the peak on the left are just how the curve is drawn.',
+          options: ['The peak sitting on the left of the curve', 'A mild winter that hides the real peak', 'A fault that makes the station feed extra customers for a week', 'Missing quarter-hours or a wrongly set meter', 'Sorting the values from high to low', 'Customers who do not yet use their promised capacity'],
+          answers: ['A mild winter that hides the real peak', 'A fault that makes the station feed extra customers for a week', 'Missing quarter-hours or a wrongly set meter', 'Customers who do not yet use their promised capacity'],
+          why: 'A mild winter, a fault, missing data and unused promised capacity all make the measured curve differ from the real one. The sorting and the peak on the left are just how the curve is drawn.',
         },
         {
           q: 'A neighbourhood will get heat pumps next year. A planner wants to size the reinforcement on last year’s peak. What is the best reply?',
@@ -705,12 +721,12 @@ export default {
         },
       ],
       situation: {
-        scene: 'You’re at Liander. A planner shows one number: “Substation North was at 104% last year.” The proposal is a seven-year reinforcement, and a waiting list until then.',
+        scene: 'You’re at the grid operator Liander. A planner shows one number: “Substation North was at 104% last year.” The proposal is a reinforcement that takes seven years, and until then a waiting list for new customers.',
         ask: 'What do you ask?',
-        model: 'For how many hours was the station above 100%, and by how many MWh? Can we see the duration curve, corrected for temperature and for switching after faults? If it is tens of hours, a few flexible customers might shorten the waiting list while the reinforcement runs. And how much promised capacity is not yet in the measurement?',
+        model: 'For how many hours was the station above 100%, and how many MWh was that? Can we see the duration curve, corrected for temperature and for faults? If it is tens of hours, a few flexible customers might shorten the waiting list while the reinforcement runs. And how much promised capacity is not yet in the measurement?',
         rubric: [
           'Asks for hours and energy above the limit, not just the peak',
-          'Asks for correction for temperature and switching state',
+          'Asks for correction for temperature and faults',
           'Links the picture to flex and to promised capacity',
         ],
       },
