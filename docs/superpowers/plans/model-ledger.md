@@ -561,3 +561,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | pm.plan as micro lessons (clarity, why, simpler) | sonnet | 99 | 46 min | 211k | done; review running |
 | 2026-12-12 | Review pm.run micro lessons | sonnet | 60 | - | - | 36 simpler pictures (16 duplicates), 11 whys, faded examples no longer give away pinned recall answers, Arkes and Blumer corrected, pronouns |
 | 2026-12-12 | Review pm.plan micro lessons | sonnet | 44 | 13 min | 285k | 81 simpler pictures rewritten (duplicates, number words, wrong-way 100% rule picture), 3 whys, spread r0 retyped |
+| 2026-12-12 | pm.land as micro lessons | sonnet | 94 | 43 min | 193k | 16 lessons, 57 parts, whys and simpler texts, 2 new recall items; review started |
