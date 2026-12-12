@@ -1485,6 +1485,26 @@
       "owner",
       "steps",
       "support"
+    ],
+    "pm.land.sustain": [
+      "dip",
+      "checks",
+      "return"
+    ],
+    "pm.land.lsw": [
+      "what",
+      "time",
+      "gemba"
+    ],
+    "pm.land.tiered": [
+      "ladder",
+      "escalate",
+      "short"
+    ],
+    "pm.land.audits": [
+      "design",
+      "findings",
+      "fatigue"
     ]
   }
 }

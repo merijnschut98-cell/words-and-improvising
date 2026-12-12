@@ -1562,22 +1562,73 @@ export default {
       pre: [
         {
           q: 'Een project bracht de leverbetrouwbaarheid van 72% naar 90%. Wanneer zakt het resultaat volgens de praktijkregel het vaakst weg?',
-          options: ['In de eerste week na de livegang van het project, als het nog nieuw is', 'Na ongeveer een jaar, bij de jaarlijkse audit van het systeem', 'Wanneer de eigenaar van het proces van baan wisselt en een opvolger overneemt', 'Een paar maanden na het einde van het project, als de aandacht weg is'],
+          options: [
+            'In de eerste week na de livegang van het project, als het nog nieuw is',
+            'Na ongeveer een jaar, bij de jaarlijkse audit van het systeem',
+            'Wanneer de eigenaar van het proces van baan wisselt en een opvolger overneemt',
+            'Een paar maanden na het einde van het project, als de aandacht weg is',
+          ],
           answer: 'Een paar maanden na het einde van het project, als de aandacht weg is',
           why: 'Een vuistregel uit de praktijk: een paar maanden na het einde van het project zakken resultaten vaak weg, als de aandacht naar iets anders gaat. Een vertrekkende eigenaar is een apart risico, niet de vuistregel.',
         },
       ],
-      teach: [
-        'Reken op de dip na drie maanden: resultaten zakken vaak een paar maanden na het einde van het project weg. Dat is een vuistregel uit de praktijk, geen wet.\n\nTijdens het project let iedereen op. Als jij weg bent, gaat de aandacht naar iets anders, wisselen mensen van baan, komt er een druk seizoen, worden uitzonderingen gewoontes. Houd er in je planning rekening mee, in plaats van verrast te zijn als de KPI wegzakt.',
-        'Korte, regelmatige checks houden het levend. De leidinggevende checkt elke week een paar dingen op de vloer: is het bord bijgewerkt, wordt de checklist gebruikt, zijn de acties gedaan.\n\nAutofabrikanten maakten er een vaste methode van, de gelaagde procesaudit: korte checks door meerdere lagen management, teamleiders dagelijks, managers wekelijks, de plantmanager maandelijks. Vaak een kleine check werkt beter dan één grote audit per jaar. In DMAIC is dit waar de C voor staat: een controleplan, routines en audits die het resultaat vasthouden.',
-        'De eigenaar houdt elke maand een KPI-review met het team: het verloop, de redenen achter de missers, de acties. Kijk naar de trend, niet naar één week; één slechte week is ruis.\n\nSpreek vooraf af wanneer jij terugkomt: een follow-up, een gepland vervolgbezoek, na één, drie en zes maanden; en een trigger, zoals “als de leverbetrouwbaarheid, het aandeel orders dat op tijd komt, drie weken achter elkaar onder de 85% zit, belt de eigenaar ons”.',
-        'Die trigger maakt van terugkomen een plan, geen teken van falen.\n\nZakken de resultaten weg, los het dan niet zelf op; dat ondermijnt de eigenaar. Vraag de eigenaar wat er veranderd is: nieuwe mensen, meer volume, een stap die wordt overgeslagen. Help hem de oorzaak te vinden en te handelen. En trek het je niet persoonlijk aan: wat wegzakken is normaal. Het gaat erom dat de eigenaar het ziet en iets doet.',
-        'Een veelgemaakte fout: de nieuwe manier hing aan één enthousiaste persoon, en als zij van baan wisselt, valt het om. Check vroeg of een tweede persoon het kan draaien.\n\nExperts verschillen over hoe lang je betrokken blijft. Sommige consultants plannen een jaar lang follow-ups; anderen zeggen dat de klant daar afhankelijk van wordt. Een goede test is de scherpe vraag bij elke follow-up: “Wat heb je sinds mijn vertrek zelf aan het proces veranderd?”',
+      parts: [
+        {
+          id: 'dip',
+          title: 'De dip na drie maanden',
+          teach: [
+            'Een project bracht de leverbetrouwbaarheid van 72% naar 90%. Bij de follow-up na drie maanden is het 81%. Reken op de dip na drie maanden: resultaten zakken vaak een paar maanden na het einde van het project weg. Dat is een vuistregel uit de praktijk, geen wet.',
+            'Tijdens het project let iedereen op. Als jij weg bent, gaat de aandacht naar iets anders, wisselen mensen van baan, komt er een druk seizoen en worden uitzonderingen gewoontes. Houd er in je planning rekening mee, in plaats van verrast te zijn als de KPI wegzakt.',
+          ],
+          why: [
+            'Een resultaat blijft alleen staan zolang er iets is dat het vasthoudt. Als het project en zijn aandacht wegvallen, wint na een paar maanden de oude gewoonte het weer.',
+            'Aandacht is schaars. Tijdens het project gaat het extra werk naar jouw onderwerp; daarna concurreert het met alles wat er ook nog speelt.',
+          ],
+          simpler: [
+            'Denk aan een net opgeruimd huis. Zolang het hele gezin erop let, blijft het netjes. Na een paar maanden liggen de spullen weer overal.',
+            'Denk aan collega’s met een goed voornemen: elke vrijdag fruit. De eerste weken let iedereen erop. Pas als de verjaardagen en de drukte komen, verdwijnt het.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'checks',
+          title: 'Korte checks, vaak',
+          teach: [
+            'Korte, regelmatige checks houden het levend. De leidinggevende checkt elke week een paar dingen op de vloer: is het bord bijgewerkt, wordt de checklist gebruikt, zijn de acties gedaan.\n\nAutofabrikanten maakten er een vaste methode van, de gelaagde procesaudit: korte checks door meerdere lagen management, teamleiders dagelijks, managers wekelijks, de plantmanager maandelijks. In DMAIC is dit waar de laatste fase, Control, voor staat.',
+            'De eigenaar houdt elke maand een KPI-review met het team: het verloop, de redenen achter de missers, de acties. Kijk naar de trend, niet naar één week; één slechte week is ruis.\n\nCheck vroeg of een tweede persoon het kan draaien. Een veelgemaakte fout: de nieuwe manier hing aan één enthousiaste persoon, en als zij van baan wisselt, valt het om.',
+          ],
+          why: [
+            'Afglijden gebeurt in kleine stapjes. Een kleine check elke week vangt een stapje op voordat het een gewoonte wordt, terwijl één grote audit per jaar pas komt als het al lang scheef zit.',
+            'Eén week schommelt toevallig. Pas over meerdere weken zie je of het echt de verkeerde kant op gaat. Hangt het werk aan één persoon, dan hangt de uitkomst aan haar baan.',
+          ],
+          simpler: [
+            'Denk aan tandenpoetsen. Elke dag even voorkomt gaatjes. Eén grote schoonmaak per jaar bij de tandarts haalt alleen weg wat al kapot is.',
+            'Denk aan een gezin waarin maar één ouder kan koken. Is die ziek, dan eet iedereen brood. Een tweede kok maakt het huishouden minder kwetsbaar.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'return',
+          title: 'Afspreken wanneer je terugkomt',
+          teach: [
+            'Spreek vooraf af wanneer jij terugkomt: een follow-up, een gepland vervolgbezoek, na één, drie en zes maanden. En spreek een trigger af, zoals “als de leverbetrouwbaarheid, het aandeel orders dat op tijd komt, drie weken achter elkaar onder de 85% zit, belt de eigenaar ons”.\n\nDie trigger maakt van terugkomen een plan, geen teken van falen.',
+            'Zakken de resultaten weg, los het dan niet zelf op; dat ondermijnt de eigenaar. Vraag de eigenaar wat er veranderd is: nieuwe mensen, meer volume, een stap die wordt overgeslagen. Help de eigenaar de oorzaak te vinden en te handelen.\n\nExperts verschillen over hoe lang je betrokken blijft: sommige consultants plannen een jaar follow-ups, anderen zeggen dat de klant daar afhankelijk van wordt. Vraag bij elke follow-up: “Wat heb je sinds mijn vertrek zelf aan het proces veranderd?”',
+          ],
+          why: [
+            'Zonder afspraak twijfelt de eigenaar wanneer hij mag bellen, en wacht tot het echt mis is. Een vaste drempel haalt die twijfel weg en laat jou ingrijpen voordat de schade groot is.',
+            'Wie het werk dagelijks doet, kent de oorzaak en moet de oplossing dragen. Neem je het over, dan leert de eigenaar niets en is hij de volgende keer weer afhankelijk van jou.',
+          ],
+          simpler: [
+            'Denk aan de onderhoudsbeurt van een auto die je bij aankoop al inplant: na een jaar, na twee jaar. Je wacht niet tot hij in de berm staat.',
+            'Denk aan een ouder die het huiswerk van een kind steeds zelf maakt. Het kind leert niets en vraagt de volgende keer weer hulp. Samen zoeken waar het misging en het kind laten kiezen, werkt beter.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een levensmiddelenfabriek bracht je project de leverbetrouwbaarheid, het aandeel orders dat op de beloofde datum geleverd wordt, van 72% naar 90%. Bij de follow-up na drie maanden is het 81%. De helft van de verbetering is weg.\n\nJe gaat zitten met de eigenaar, de operations manager, en kijkt wat er veranderd is. In maand twee begonnen twee nieuwe planners die nooit getraind zijn; het weekoverleg is in de zomer vier keer afgezegd.\n\nHij besluit: de senior planner traint de twee nieuwe deze maand, en het weekoverleg komt vast in de agenda met een vervanger als hij weg is. Jullie spreken af over zes weken weer te kijken. Dan zit het weer op 88%.',
+          },
+          ask: ['r1', 'r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een levensmiddelenfabriek bracht je project de leverbetrouwbaarheid, het aandeel orders dat op de beloofde datum geleverd wordt, van 72% naar 90%. Bij de follow-up na drie maanden is het 81%. De helft van de verbetering is weg.\n\nJe gaat zitten met de eigenaar, de operations manager, en kijkt wat er veranderd is. In maand twee begonnen twee nieuwe planners die nooit getraind zijn; het weekoverleg is in de zomer vier keer afgezegd.\n\nHij besluit: de senior planner traint de twee nieuwe deze maand, en het weekoverleg komt vast in de agenda met een vervanger als hij weg is. Jullie spreken af over zes weken weer te kijken. Dan zit het weer op 88%.',
-      },
       said: 'Wat je hoort in projecten: “Het ging echt goed toen jij er was. Toen kwam de zomer en ja, je weet hoe het gaat.”',
       recall: [
         {
@@ -1590,21 +1641,61 @@ export default {
         },
         {
           q: 'De klant wil bij de overdracht afspreken: “bel ons maar als het misgaat”. Waarom spreek je liever vooraf een trigger af om terug te komen?',
-          options: ['Zodat de eigenaar de KPI niet zelf in de gaten hoeft te houden', 'Omdat een trigger garandeert dat het resultaat boven het afgesproken niveau blijft', 'Zodat terugkomen een plan is en geen teken van falen', 'Zodat jij kunt terugkomen voordat de eigenaar de dip heeft gemerkt'],
+          options: [
+            'Zodat de eigenaar de KPI niet zelf in de gaten hoeft te houden',
+            'Omdat een trigger garandeert dat het resultaat boven het afgesproken niveau blijft',
+            'Zodat terugkomen een plan is en geen teken van falen',
+            'Zodat jij kunt terugkomen voordat de eigenaar de dip heeft gemerkt',
+          ],
           answer: 'Zodat terugkomen een plan is en geen teken van falen',
           why: 'Een afgesproken trigger, zoals drie weken onder 85%, maakt terugkomen normaal en op tijd. “Bel maar” laat de eigenaar twijfelen wanneer hij mag bellen. Een trigger vervangt de eigen KPI-review van de eigenaar niet en garandeert geen resultaat.',
         },
         {
           q: 'Bij de follow-up na drie maanden is de leverbetrouwbaarheid gezakt van 90% naar 81%. Wat doe je?',
-          options: ['De KPI-review zelf overnemen tot het resultaat weer op 90% zit', 'De eigenaar helpen uitzoeken wat er veranderd is en hem laten handelen', 'De sponsor melden dat de resultaten niet zijn blijven staan en een tweede fase aanbieden', 'Met je eigen team een korte verbeterronde doen op de stappen die wegzakken'],
+          options: [
+            'De KPI-review zelf overnemen tot het resultaat weer op 90% zit',
+            'De eigenaar helpen uitzoeken wat er veranderd is en hem laten handelen',
+            'De sponsor melden dat de resultaten niet zijn blijven staan en een tweede fase aanbieden',
+            'Met je eigen team een korte verbeterronde doen op de stappen die wegzakken',
+          ],
           answer: 'De eigenaar helpen uitzoeken wat er veranderd is en hem laten handelen',
           why: 'Zelf oplossen neemt het eigenaarschap weg bij degene die het moet volhouden. Wat wegzakt is normaal; het gaat erom dat de eigenaar het ziet en iets doet.',
         },
         {
           q: 'Een planafdeling heeft een nieuwe werkwijze ingevoerd. Wat houdt die het best levend?',
-          options: ['Eén grondige audit per jaar door een externe partij, met een uitgebreid rapport', 'Een helder eindrapport dat de betrokken managers hebben gelezen en getekend', 'Een poster in de kantine met de nieuwe werkwijze en de behaalde resultaten', 'Korte wekelijkse checks door de leidinggevende en een maandelijkse KPI-review'],
+          options: [
+            'Eén grondige audit per jaar door een externe partij, met een uitgebreid rapport',
+            'Een helder eindrapport dat de betrokken managers hebben gelezen en getekend',
+            'Een poster in de kantine met de nieuwe werkwijze en de behaalde resultaten',
+            'Korte wekelijkse checks door de leidinggevende en een maandelijkse KPI-review',
+          ],
           answer: 'Korte wekelijkse checks door de leidinggevende en een maandelijkse KPI-review',
           why: 'Vaak een beetje aandacht vangt afglijden op voordat het een gewoonte wordt. Eén grote audit per jaar komt te laat; een rapport of poster houdt niets in beweging.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een afdeling gebruikt de gelaagde procesaudit. Koppel elke laag aan hoe vaak die checkt.',
+          kind: 'match',
+          pairs: [['Teamleiders', 'Dagelijks'], ['Managers', 'Wekelijks'], ['De plantmanager', 'Maandelijks']],
+          why: 'Lagere lagen checken vaak, hogere lagen minder vaak: teamleiders dagelijks, managers wekelijks en de plantmanager maandelijks.',
+        },
+        {
+          q: 'Bij de follow-up is de KPI na het project gezakt. Welke reacties van jou passen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Vragen wat er veranderd is: nieuwe mensen, meer volume, een overgeslagen stap',
+            'De KPI-review zelf overnemen tot het resultaat terug is',
+            'De eigenaar helpen de oorzaak te vinden en te handelen',
+            'Meteen een tweede fase aanbieden aan de sponsor',
+            'Een nieuw follow-upmoment afspreken',
+          ],
+          answers: [
+            'Vragen wat er veranderd is: nieuwe mensen, meer volume, een overgeslagen stap',
+            'De eigenaar helpen de oorzaak te vinden en te handelen',
+            'Een nieuw follow-upmoment afspreken',
+          ],
+          why: 'Jij vraagt, helpt zoeken en spreekt een nieuw moment af, terwijl de eigenaar handelt. Zelf overnemen of meteen een tweede fase aanbieden haalt het eigenaarschap weg.',
         },
       ],
       situation: {
@@ -1617,10 +1708,7 @@ export default {
           'Laat de eigenaar acties kiezen en spreekt een volgende check en trigger af',
         ],
         pushback: {
-          lines: [
-            '“Het was druk, oké? De stormen, de vakanties. Het zakt vanzelf weer.”',
-            '“Ik hoef geen preek. Ik weet dat het is teruggezakt.”',
-          ],
+          lines: ['“Het was druk, oké? De stormen, de vakanties. Het zakt vanzelf weer.”', '“Ik hoef geen preek. Ik weet dat het is teruggezakt.”'],
           model: '“Geen preek; 12 is nog steeds veel beter dan 18, en het was een druk kwartaal. Ik ben benieuwd wat er veranderd is: wordt de check nog elke week gedaan? Als we de stap vinden die is weggevallen, lossen we dat vandaag samen op, en spreken we af hoe je het de volgende keer ziet aankomen.”',
           rubric: [
             'Erkent de drukke periode en zijn gêne',
@@ -1631,9 +1719,15 @@ export default {
       },
       sayIt: 'Leg een sponsor in 60 seconden uit waarom resultaten na een project vaak wegzakken en hoe je daarvoor plant.',
       terms: [
-        { term: 'Dip na drie maanden', def: 'Een vuistregel uit de praktijk: resultaten zakken vaak een paar maanden na het einde van de projectaandacht weg.' },
+        {
+          term: 'Dip na drie maanden',
+          def: 'Een vuistregel uit de praktijk: resultaten zakken vaak een paar maanden na het einde van de projectaandacht weg.',
+        },
         { term: 'Gelaagde procesaudit', def: 'Korte, regelmatige checks door meerdere lagen management, van teamleider tot plantmanager.' },
-        { term: 'KPI-review', def: 'Een maandelijks overleg waarin de eigenaar met het team naar het verloop van de KPI, de oorzaken en de acties kijkt.' },
+        {
+          term: 'KPI-review',
+          def: 'Een maandelijks overleg waarin de eigenaar met het team naar het verloop van de KPI, de oorzaken en de acties kijkt.',
+        },
         { term: 'Follow-up', def: 'Een geplande check na het project, bijvoorbeeld na één, drie en zes maanden.' },
         { term: 'Trigger', def: 'Een afgesproken KPI-niveau waarbij de eigenaar om hulp vraagt.' },
       ],
@@ -1641,27 +1735,75 @@ export default {
     {
       id: 'pm.land.lsw',
       gist: 'Leiderstandaardwerk is een vaste lijst van wat een leidinggevende dagelijks en wekelijks checkt, gembawalk inbegrepen; zonder discipline valt de rest om.',
-      pictures: [{ id: 'pm.land.lsw.mann', after: 1, alt: 'Boomoverzicht van de vier elementen van een Lean-managementsysteem volgens Mann.' }],
       title: 'Leiderstandaardwerk en de gembawalk',
       pre: [
         {
           q: 'Een afdelingsleider loopt elke ochtend een vaste ronde over de vloer. Waar is die ronde in Lean voor bedoeld?',
-          options: ['Nagaan welke operators hun werk niet goed doen en dat noteren', 'Zichtbaar zijn op de vloer, zodat de mensen weten dat de baas oplet', 'De cijfers van gisteren bij het bord ophalen voor zijn eigen rapport', 'Zien of het werk volgens de standaard loopt en helpen waar het knelt'],
+          options: [
+            'Nagaan welke operators hun werk niet goed doen en dat noteren',
+            'Zichtbaar zijn op de vloer, zodat de mensen weten dat de baas oplet',
+            'De cijfers van gisteren bij het bord ophalen voor zijn eigen rapport',
+            'Zien of het werk volgens de standaard loopt en helpen waar het knelt',
+          ],
           answer: 'Zien of het werk volgens de standaard loopt en helpen waar het knelt',
           why: 'De ronde gaat over het proces, niet over het betrappen van mensen. Wat afwijkt, is een signaal om te helpen; zichtbaarheid of cijfers ophalen is hooguit een bijvangst.',
         },
       ],
-      teach: [
-        'Na de overdracht moet iemand elke dag aandacht geven aan de nieuwe manier. Dat regel je met leiderstandaardwerk (leader standard work): een vaste lijst van wat een leidinggevende dagelijks en wekelijks doet om het proces te checken. Bijvoorbeeld: om 6:10 de dagstart, om 9:00 het bord bekijken, op dinsdag de vaardigheidsmatrix.\n\nDavid Mann beschrijft het in Creating a Lean Culture (2005) als het eerste van vier elementen van een Lean-managementsysteem.',
-        'De andere drie elementen van Mann: visuele sturing (visual controls), vaak visueel management genoemd, borden en markeringen die in één oogopslag laten zien of het werk op schema ligt; dagelijkse verantwoording (daily accountability), korte overleggen waarin acties worden afgesproken en nagelopen; en leiderschapsdiscipline, dat leidinggevenden dit volhouden, ook in drukke weken.\n\nZonder dat laatste valt de rest om. Daarom is borgen vooral gedrag van leidinggevenden, niet van operators.',
-        'Hoeveel tijd? Een grove verdeling die vaak uit het boek van Mann wordt geciteerd: een teamleider besteedt ongeveer 80% van zijn dienst aan standaardwerk, een afdelingsleider ongeveer 50%, een value stream manager rond 25%. Hoe hoger, hoe meer tijd voor verbeteren en plannen.\n\nDat zijn richtgetallen, die bronnen net iets verschillend citeren, geen norm. In de praktijk haal je ze lang niet altijd, maar ze laten zien dat standaardwerk niet alleen voor de vloer is.',
-        'Een vast onderdeel is de gembawalk (gemba walk). Gemba is Japans voor “de plek waar het gebeurt”: de werkvloer. De leidinggevende loopt een vaste route, kijkt naar het proces en stelt vragen: “Wat is de standaard hier? Hoe zie je dat het goed gaat? Wat houdt je tegen?”\n\nHij lost niet alles zelf op en deelt geen preken uit. Wat hij ziet, gaat naar het actiebord, met een eigenaar en een datum.',
-        'Wat vaak misgaat: leiderstandaardwerk wordt een afvinklijst die op vrijdag in één keer wordt ingevuld. Of de leidinggevende schrapt de gembawalk zodra er een crisis is, precies wanneer hij het meest nodig is.\n\nExperts discussiëren of je het streng moet afdwingen of moet laten groeien. Begin klein: drie vaste punten die echt gebeuren zijn beter dan vijftien die op papier staan. Scherpe vraag: “Wat heb je vandaag op je ronde gezien dat je niet verwachtte?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'Een vaste lijst voor leiders',
+          teach: [
+            'Na de overdracht moet iemand elke dag aandacht geven aan de nieuwe manier. Dat regel je met leiderstandaardwerk (leader standard work): een vaste lijst van wat een leidinggevende dagelijks en wekelijks doet om het proces te checken. Bijvoorbeeld: om 6:10 de dagstart (het korte overleg bij het begin van de dienst), om 9:00 het bord bekijken, op dinsdag de vaardigheidsmatrix.\n\nDavid Mann beschrijft het in Creating a Lean Culture (2005) als het eerste van vier elementen van een Lean-managementsysteem.',
+            'De andere drie elementen van Mann: visuele sturing (visual controls), vaak visueel management genoemd: borden en markeringen die in één oogopslag laten zien of het werk op schema ligt. Dagelijkse verantwoording (daily accountability): korte overleggen waarin acties worden afgesproken en nagelopen. En leiderschapsdiscipline: dat leidinggevenden dit volhouden, ook in drukke weken.\n\nZonder dat laatste valt de rest om. Daarom is borgen vooral gedrag van leidinggevenden, niet van operators.',
+          ],
+          why: [
+            'Aandacht verslapt als het geen vast onderdeel van de dag is. Een vaste lijst haalt de keuze weg: wat op de kaart staat, doe je, ook als het druk is.',
+            'Borden en overleggen zijn alleen hulpmiddelen. Ze werken zolang een leidinggevende ze gebruikt, dus zonder discipline van de leiders valt het systeem stil, hoe goed de rest ook is.',
+          ],
+          simpler: [
+            'Denk aan een leraar met een vaste planning voor het nakijken van huiswerk: elke dinsdag en vrijdag. Omdat het in de agenda staat, gebeurt het, ook in drukke weken.',
+            'Denk aan een verkeerslicht. De lampen en de palen helpen niet als niemand de regeling onderhoudt. Een systeem staat of valt met wie het bijhoudt.',
+          ],
+          pictures: [{ id: 'pm.land.lsw.mann', alt: 'Boomoverzicht van de vier elementen van een Lean-managementsysteem volgens Mann.' }],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'time',
+          title: 'Hoeveel tijd gaat erin?',
+          teach: [
+            'Hoeveel tijd gaat naar standaardwerk? Een grove verdeling die vaak uit het boek van Mann wordt geciteerd: een teamleider besteedt ongeveer 80% van zijn dienst aan standaardwerk, een afdelingsleider ongeveer 50%, een value stream manager rond 25%. Een value stream manager leidt een hele productstroom, van grondstof tot klant. Hoe hoger de laag, hoe meer tijd voor verbeteren en plannen.\n\nDat zijn richtgetallen, die bronnen net iets verschillend citeren, geen norm.',
+          ],
+          why: [
+            'Hoe hoger iemand zit, hoe minder zijn werk uit vaste, herhaalde taken bestaat en hoe meer uit verbeteren en plannen. Daarom daalt het aandeel standaardwerk per laag.',
+          ],
+          simpler: [
+            'Denk aan een bouwplaats. De metselaar metselt het grootste deel van zijn dag. De projectleider metselt nooit en bedenkt vooral hoe het werk de komende maanden verloopt.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'gemba',
+          title: 'De gembawalk',
+          teach: [
+            'Een vast onderdeel is de gembawalk (gemba walk). Gemba is Japans voor “de plek waar het gebeurt”: de werkvloer. De leidinggevende loopt een vaste route, kijkt naar het proces en stelt vragen: “Wat is de standaard hier? Hoe zie je dat het goed gaat? Wat houdt je tegen?”\n\nEen leider lost niet alles zelf op en deelt geen preken uit. Wat hij ziet, gaat naar het actiebord, met een eigenaar en een datum.',
+            'Wat vaak misgaat: leiderstandaardwerk wordt een afvinklijst die op vrijdag in één keer wordt ingevuld. Of de leidinggevende schrapt de gembawalk zodra er een crisis is, precies wanneer hij het meest nodig is.\n\nExperts discussiëren of je het streng afdwingt of laat groeien. Begin klein: drie vaste punten die echt gebeuren zijn beter dan vijftien die op papier staan. Scherpe vraag: “Wat heb je vandaag op je ronde gezien dat je niet verwachtte?”',
+          ],
+          why: [
+            'Je ziet het echte werk alleen als je er zelf bent. Vragen stellen in plaats van oplossen laat mensen zelf zien wat knelt en houdt het probleem bij wie het kan veranderen.',
+            'Een lijst die niet bij de werkdag past, wordt papierwerk dat achteraf wordt ingevuld. Een kleine lijst die echt gebeurt, bouwt een gewoonte op die ook in een crisis standhoudt.',
+          ],
+          simpler: [
+            'Denk aan een boer die elke ochtend zijn weilanden controleert. Hij ziet zelf welk hek scheef hangt en vraagt de knecht wat hem tegenhoudt. Een rapport vanachter het bureau had dat gemist.',
+            'Denk aan sporten met drie vaste momenten per week. Dat lukt. Een schema van vijftien trainingen, waarvan je er in het weekend vijf wilt inhalen, haalt niemand.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een verpakkingsbedrijf draag je de nieuwe stopregistratie over aan afdelingsleider Petra. Samen maak je haar leiderstandaardwerk op één kaart.\n\nDagelijks: 7:30 dagstart bij het bord van lijn 1 en 2 (15 minuten); 8:00 gembawalk langs beide lijnen, met drie vaste vragen (30 minuten); 13:00 check of de acties van de ochtend zijn opgepakt.\nWekelijks: maandag de top drie stops met onderhoud, donderdag één operator volgen bij een omstelling.\n\nDe eerste twee weken loop je mee, daarna loopt zij alleen en kijk jij op vrijdag haar kaart met haar door: wat ging, wat schoot erbij in, en waarom. In week 3 schrapt ze de donderdag niet maar verschuift hem; dat is precies de discipline die je wilt zien.',
+          },
+          ask: ['r2', 'r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een verpakkingsbedrijf draag je de nieuwe stopregistratie over aan afdelingsleider Petra. Samen maak je haar leiderstandaardwerk op één kaart.\n\nDagelijks: 7:30 dagstart bij het bord van lijn 1 en 2 (15 minuten); 8:00 gembawalk langs beide lijnen, met drie vaste vragen (30 minuten); 13:00 check of de acties van de ochtend zijn opgepakt.\nWekelijks: maandag de top drie stops met onderhoud, donderdag één operator volgen bij een omstelling.\n\nDe eerste twee weken loop je mee, daarna loopt zij alleen en kijk jij op vrijdag haar kaart met haar door: wat ging, wat schoot erbij in, en waarom. In week 3 schrapt ze de donderdag niet maar verschuift hem; dat is precies de discipline die je wilt zien.',
-      },
       said: 'Wat je hoort in projecten: “Ik heb geen tijd om rondjes te lopen. Ik zit de hele dag in overleggen.”',
       recall: [
         {
@@ -1674,21 +1816,66 @@ export default {
         },
         {
           q: 'Een fabriek heeft borden, korte dagelijkse overleggen en een kaart met leiderstandaardwerk, maar na twee drukke maanden valt het uit elkaar. Welk element van Mann ontbreekt het meest?',
-          options: ['Visuele sturing: meer borden en markeringen op de lijnen', 'Leiderschapsdiscipline: het volhouden, ook in drukke weken', 'Dagelijkse verantwoording: langere overleggen met meer deelnemers', 'Een digitaal dashboard met cijfers die de lagen in realtime zien'],
+          options: [
+            'Visuele sturing: meer borden en markeringen op de lijnen',
+            'Leiderschapsdiscipline: het volhouden, ook in drukke weken',
+            'Dagelijkse verantwoording: langere overleggen met meer deelnemers',
+            'Een digitaal dashboard met cijfers die de lagen in realtime zien',
+          ],
           answer: 'Leiderschapsdiscipline: het volhouden, ook in drukke weken',
           why: 'Borden en overleggen werken alleen zolang leidinggevenden ze blijven gebruiken; zonder dat laatste valt de rest om. Meer borden of een dashboard lossen een gebrek aan volharding niet op.',
         },
         {
           q: 'Petra, afdelingsleider, ziet op haar gembawalk dat bij station 3 de checklist niet wordt gebruikt. Wat doet ze?',
-          options: ['Ze noteert welke operator de checklist overslaat en bespreekt dat met de teamleider', 'Ze lost het ter plekke zelf op door de checklist voor de operator in te vullen', 'Ze vraagt naar de standaard en zet een actie met eigenaar en datum op het bord', 'Ze noteert het voor haar rapport en bespreekt het later met de teamleider op kantoor'],
+          options: [
+            'Ze noteert welke operator de checklist overslaat en bespreekt dat met de teamleider',
+            'Ze lost het ter plekke zelf op door de checklist voor de operator in te vullen',
+            'Ze vraagt naar de standaard en zet een actie met eigenaar en datum op het bord',
+            'Ze noteert het voor haar rapport en bespreekt het later met de teamleider op kantoor',
+          ],
           answer: 'Ze vraagt naar de standaard en zet een actie met eigenaar en datum op het bord',
           why: 'Kijken en vragen helpt het team zelf problemen te zien; een actie met een eigenaar zorgt dat er iets gebeurt. Een operator noteren of het zelf oplossen werkt tegen het eigenaarschap.',
         },
         {
           q: 'Teamleider Kees vult zijn leiderstandaardwerk van vijftien punten elke vrijdag in één keer in. Wat doe je?',
-          options: ['Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet', 'Hem vragen de kaart maandag in te vullen voor de hele week vooruit', 'Een digitale app invoeren die de tijdstippen van de checks vastlegt', 'Het accepteren, zolang de kaart aan het eind van de week compleet en getekend is'],
+          options: [
+            'Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet',
+            'Hem vragen de kaart maandag in te vullen voor de hele week vooruit',
+            'Een digitale app invoeren die de tijdstippen van de checks vastlegt',
+            'Het accepteren, zolang de kaart aan het eind van de week compleet en getekend is',
+          ],
           answer: 'Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet',
           why: 'Een lijst die niet bij zijn werkdag past wordt papierwerk; drie punten die echt gebeuren zijn beter dan vijftien op papier. Een app legt het gedrag vast zonder het te veranderen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt de vier elementen van Mann uit aan een afdelingsleider. Koppel elke omschrijving aan het element.',
+          kind: 'match',
+          pairs: [
+            ['Een vaste lijst van wat een leidinggevende dagelijks en wekelijks checkt', 'Leiderstandaardwerk'],
+            ['Borden die in één oogopslag laten zien of het werk op schema ligt', 'Visuele sturing'],
+            ['Korte overleggen waarin acties worden afgesproken en nagelopen', 'Dagelijkse verantwoording'],
+            ['Dat leidinggevenden het volhouden, ook in drukke weken', 'Leiderschapsdiscipline'],
+          ],
+          why: 'De lijst is het leiderstandaardwerk, de borden zijn de visuele sturing, de korte overleggen zijn de dagelijkse verantwoording en het volhouden is de discipline.',
+        },
+        {
+          q: 'Een afdelingsleider loopt de gembawalk langs de lijn. Wat hoort daarbij? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een vaste route lopen en naar het proces kijken',
+            'Noteren welke operators afwijken voor het rapport',
+            'Vragen stellen zoals “Wat is de standaard hier?”',
+            'Problemen ter plekke zelf oplossen',
+            'Wat je ziet op het actiebord zetten, met een eigenaar en een datum',
+          ],
+          answers: [
+            'Een vaste route lopen en naar het proces kijken',
+            'Vragen stellen zoals “Wat is de standaard hier?”',
+            'Wat je ziet op het actiebord zetten, met een eigenaar en een datum',
+          ],
+          why: 'Een vaste route, vragen over de standaard en een actie met eigenaar en datum horen bij de walk. Operators noteren voor een rapport of alles zelf oplossen werkt tegen het eigenaarschap.',
         },
       ],
       situation: {
@@ -1715,8 +1902,14 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit waarom resultaten alleen blijven als leidinggevenden zelf vast standaardwerk hebben.',
       terms: [
-        { term: 'Leiderstandaardwerk', def: 'Een vaste lijst van wat een leidinggevende dagelijks en wekelijks doet om het proces te checken en te helpen.' },
-        { term: 'Visueel management', def: 'Borden en markeringen die in één oogopslag laten zien of het werk op schema en volgens de standaard loopt.' },
+        {
+          term: 'Leiderstandaardwerk',
+          def: 'Een vaste lijst van wat een leidinggevende dagelijks en wekelijks doet om het proces te checken en te helpen.',
+        },
+        {
+          term: 'Visueel management',
+          def: 'Borden en markeringen die in één oogopslag laten zien of het werk op schema en volgens de standaard loopt.',
+        },
         { term: 'Dagelijkse verantwoording', def: 'Korte, vaste overleggen waarin acties worden afgesproken en nagelopen.' },
         { term: 'Gemba', def: 'Japans voor de plek waar het werk gebeurt: de werkvloer.' },
         { term: 'Gembawalk', def: 'Een vaste ronde van een leidinggevende over de vloer om het proces te zien en vragen te stellen.' },
@@ -1725,56 +1918,147 @@ export default {
     {
       id: 'pm.land.tiered',
       gist: 'Getrapt overleg laat wat het team niet zelf kan oplossen snel een laag omhoog gaan, met een antwoord terug, kort en op afwijkingen.',
-      pictures: [{ id: 'pm.land.tiered.tiers', after: 0, alt: 'De drie tiers van het getrapt overleg van onder naar boven, met wie erbij zit.' }],
       title: 'Getrapt overleg en escaleren',
       pre: [
         {
           q: 'Op het bord van de dagstart staat al drie weken hetzelfde materiaalprobleem. Wat zegt dat over het overlegsysteem?',
-          options: ['Dat het team het probleem niet serieus genoeg neemt om het op te lossen', 'Dat de dagstart te kort is om zo’n probleem goed te bespreken', 'Dat het bord opnieuw ingericht moet worden voor materiaalproblemen', 'Dat wat het team niet zelf kan oplossen niet omhoog gaat in de trap'],
+          options: [
+            'Dat het team het probleem niet serieus genoeg neemt om het op te lossen',
+            'Dat de dagstart te kort is om zo’n probleem goed te bespreken',
+            'Dat het bord opnieuw ingericht moet worden voor materiaalproblemen',
+            'Dat wat het team niet zelf kan oplossen niet omhoog gaat in de trap',
+          ],
           answer: 'Dat wat het team niet zelf kan oplossen niet omhoog gaat in de trap',
           why: 'Een dagstart is er voor wat het team zelf kan doen; de rest moet snel een laag hoger komen, met een antwoord terug. Drie weken hetzelfde probleem betekent dat die stap ontbreekt.',
         },
       ],
-      teach: [
-        'Getrapt overleg (tiered meetings) is een reeks korte, staande overleggen die elke ochtend op elkaar volgen. Tier 1: het team bij zijn bord aan het begin van de dienst, de dagstart (start-of-shift meeting), 10 tot 15 minuten. Tier 2: de teamleiders met hun afdelingsleider. Tier 3: de afdelingsleiders met de plantmanager.\n\nIn veel fabrieken is de hele trap voor 10 uur ’s ochtends klaar. De precieze tijden verschillen; de volgorde, van onder naar boven, niet.',
-        'Elk niveau kijkt naar een KPI-bord: een whiteboard of scherm met een paar kerncijfers van gisteren en vandaag, vaak rood of groen gekleurd. Veel bedrijven gebruiken de vier letters SQDC: Safety, Quality, Delivery, Cost (veiligheid, kwaliteit, levering, kosten).\n\nHet bord laat zien wat afwijkt; het overleg gaat alleen over de rode vakjes. Groen hoeft niet besproken te worden. Zo blijft een dagstart kort.',
-        'Het hart van het systeem is de escalatieregel (escalation rule): een afspraak wanneer een probleem een laag omhoog gaat. Bijvoorbeeld: alles wat het team niet binnen 24 uur zelf kan oplossen, of wat een andere afdeling nodig heeft, gaat naar tier 2 dezelfde ochtend.\n\nEven belangrijk is de weg terug: het antwoord moet de volgende dag op het teambord staan. Anders leert het team dat melden geen zin heeft.',
-        'Getrapt overleg verbindt ook de lagen. De plantmanager hoort om 9:30 welke problemen er om 6:15 op de vloer speelden, en kan meteen middelen inzetten. In een fabriek zonder trap hoort hij dat soms pas in het maandrapport.\n\nHet is de praktische vorm van de dagelijkse verantwoording uit het vorige niveau: korte overleggen met acties, eigenaren en datums die je de volgende dag naloopt.',
-        'Wat vaak misgaat: het overleg wordt een rapportageronde waarin iedereen zijn cijfers voorleest, en het duurt 45 minuten. Of de escalatie werkt alleen naar boven, en er komt nooit iets terug.\n\nExperts verschillen over hoeveel tiers zinvol zijn. In een kleine fabriek zijn twee lagen vaak genoeg; vier lagen maken het traag. Scherpe vraag aan de afdelingsleider: “Welk probleem uit de dagstart van gisteren heb jij vandaag opgelost?”',
+      parts: [
+        {
+          id: 'ladder',
+          title: 'De trap van overleggen',
+          teach: [
+            'Getrapt overleg (tiered meetings) is een reeks korte, staande overleggen die elke ochtend op elkaar volgen. Tier 1: het team bij zijn bord aan het begin van de dienst, de dagstart (start-of-shift meeting), 10 tot 15 minuten. Tier 2: de teamleiders met hun afdelingsleider. Tier 3: de afdelingsleiders met de plantmanager.\n\nIn veel fabrieken is de hele trap voor 10 uur ’s ochtends klaar. De precieze tijden verschillen; de volgorde, van onder naar boven, niet.',
+            'Elk niveau kijkt naar een KPI-bord: een whiteboard of scherm met een paar kerncijfers van gisteren en vandaag, vaak rood of groen gekleurd. Veel bedrijven gebruiken de vier letters SQDC: Safety, Quality, Delivery, Cost (veiligheid, kwaliteit, levering, kosten).\n\nHet bord laat zien wat afwijkt; het overleg gaat alleen over de rode vakjes. Groen hoeft niet besproken te worden. Zo blijft een dagstart kort.',
+          ],
+          why: [
+            'Problemen ontstaan op de vloer, maar de middelen om ze op te lossen zitten hoger. Een trap van onder naar boven brengt een probleem dezelfde ochtend bij iemand die er iets mee kan.',
+            'Wat volgens plan loopt, vraagt geen beslissing. Door alleen het rood te bespreken, gaat de tijd naar wat aandacht nodig heeft en blijft het overleg kort.',
+          ],
+          simpler: [
+            'Denk aan een postbezorger die een kapotte brievenbus ziet. Hij meldt het aan zijn teamleider, die het bij de gemeente neerlegt. Zo komt het probleem snel bij wie een nieuwe brievenbus kan plaatsen.',
+            'Denk aan het dashboard van je auto. Er brandt niets zolang alles goed is. Pas als er een lampje aan gaat, kijk je. Een dashboard dat alles steeds laat knipperen, is onbruikbaar.',
+          ],
+          pictures: [{ id: 'pm.land.tiered.tiers', alt: 'De drie tiers van het getrapt overleg van onder naar boven, met wie erbij zit.' }],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'escalate',
+          title: 'Omhoog en weer terug',
+          teach: [
+            'Het hart van het systeem is de escalatieregel (escalation rule): een afspraak wanneer een probleem een laag omhoog gaat. Bijvoorbeeld: alles wat het team niet binnen 24 uur zelf kan oplossen, of wat een andere afdeling nodig heeft, gaat naar tier 2 dezelfde ochtend.\n\nEven belangrijk is de weg terug: het antwoord moet de volgende dag op het teambord staan. Anders leert het team dat melden geen zin heeft.',
+            'Getrapt overleg verbindt ook de lagen. De plantmanager hoort om 9:30 welke problemen er om 6:15 op de vloer speelden, en kan meteen middelen inzetten. In een fabriek zonder trap hoort hij dat soms pas in het maandrapport.\n\nDe trap werkt als korte overleggen met acties, eigenaren en datums die je de volgende dag naloopt.',
+          ],
+          why: [
+            'Zonder afgesproken drempel weet niemand wanneer iets omhoog hoort, dus blijft het liggen. En zonder antwoord terug lijkt melden zinloos, dus houdt het team op met melden.',
+            'Een maandrapport komt weken te laat voor een probleem van vanochtend. Als de vloer en de directie elke ochtend schakelen, is de afstand tussen probleem en middelen één ochtend.',
+          ],
+          simpler: [
+            'Denk aan een meldpunt voor kapotte straatlampen. Je meldt het en je wilt horen wanneer het is opgelost. Hoor je nooit iets terug, dan meld je de volgende lamp niet meer.',
+            'Denk aan het ophalen van afval in een wijk. Hoort de gemeente pas aan het eind van het jaar dat een straat is overgeslagen, dan stinkt het al maanden. Een melding de volgende ochtend lost het op.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'short',
+          title: 'Kort en met actie',
+          teach: [
+            'Wat vaak misgaat: het overleg wordt een rapportageronde waarin iedereen zijn cijfers voorleest, en het duurt 45 minuten. Of de escalatie werkt alleen naar boven, en er komt nooit iets terug.\n\nExperts verschillen over hoeveel tiers zinvol zijn. In een kleine fabriek zijn twee lagen vaak genoeg; vier lagen maken het traag. Scherpe vraag aan de afdelingsleider: “Welk probleem uit de dagstart van gisteren heb jij vandaag opgelost?”',
+          ],
+          why: [
+            'Een overleg waarin iedereen zijn cijfers voorleest, is een rapportage en geen besluit. Elke extra laag voegt een overdracht toe waarin een probleem kan blijven hangen, dus meer lagen betekent meer vertraging.',
+          ],
+          simpler: [
+            'Denk aan een gezin waarin elk lid eerst de hele dag navertelt voordat er iets wordt besloten. Het duurt een uur en niemand weet daarna wie wat gaat doen. Een korte rondvraag over alleen wat misging, werkt beter.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een kabelfabrikant draait sinds een maand getrapt overleg. Tier 1 om 6:15 bij elke lijn, tier 2 om 8:30 bij de afdelingsleider, tier 3 om 9:30 bij de plantmanager. De escalatieregel: wat het team niet binnen 24 uur zelf oplost, of wat een andere afdeling nodig heeft, gaat dezelfde ochtend naar tier 2.\n\nMaandag meldt lijn 2 in tier 1: de koperdraad van een nieuwe leverancier breekt vaker, al drie keer dit weekend. Het team kan de leverancier niet zelf aanspreken. Woensdag staat het nog op het bord van lijn 2, en niemand weet of iemand er iets mee doet.',
+            ask: 'Hoe had dit door de trap moeten lopen, en wat moet je nu aanpassen?',
+            reveal: 'Maandag om 6:15 had de teamleider het rood op het bord gezet en het om 8:30 in tier 2 ingebracht, want het team kan het niet zelf oplossen en inkoop is nodig. De afdelingsleider had het om 9:30 in tier 3 gebracht, waar de plantmanager inkoop een actie geeft, met een datum. Dinsdag om 6:15 had op het bord van lijn 2 gestaan: inkoop belt de leverancier vandaag, monsters naar kwaliteit.\n\nNu: check waar het stokte, waarschijnlijk tussen tier 1 en tier 2, en voeg een vaste vraag toe aan tier 2: “Welke rode punten van de teams moeten hier vandaag zijn?” En het antwoord gaat altijd terug naar het teambord.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een kabelfabrikant draait sinds een maand getrapt overleg. Tier 1 om 6:15 bij elke lijn, tier 2 om 8:30 bij de afdelingsleider, tier 3 om 9:30 bij de plantmanager. De escalatieregel: wat het team niet binnen 24 uur zelf oplost, of wat een andere afdeling nodig heeft, gaat dezelfde ochtend naar tier 2.\n\nMaandag meldt lijn 2 in tier 1: de koperdraad van een nieuwe leverancier breekt vaker, al drie keer dit weekend. Het team kan de leverancier niet zelf aanspreken. Woensdag staat het nog op het bord van lijn 2, en niemand weet of iemand er iets mee doet.',
-        ask: 'Hoe had dit door de trap moeten lopen, en wat moet je nu aanpassen?',
-        reveal: 'Maandag om 6:15 had de teamleider het rood op het bord gezet en het om 8:30 in tier 2 ingebracht, want het team kan het niet zelf oplossen en inkoop is nodig. De afdelingsleider had het om 9:30 in tier 3 gebracht, waar de plantmanager inkoop een actie geeft, met een datum. Dinsdag om 6:15 had op het bord van lijn 2 gestaan: inkoop belt de leverancier vandaag, monsters naar kwaliteit.\n\nNu: check waar het stokte, waarschijnlijk tussen tier 1 en tier 2, en voeg een vaste vraag toe aan tier 2: “Welke rode punten van de teams moeten hier vandaag naartoe?” En het antwoord gaat altijd terug naar het teambord.',
-      },
       said: 'Wat je hoort in projecten: “Ik heb het al drie keer gemeld op de dagstart. Er gebeurt toch niks mee.”',
       recall: [
         {
           q: 'Een kabelfabriek richt de ochtend in met drie tiers. In welke volgorde lopen de overleggen en waarom?',
-          options: ['Van onder naar boven: team, teamleiders, management, zodat problemen dezelfde ochtend omhoog gaan', 'Van boven naar beneden: management, teamleiders, team, zodat de dagdoelen die ochtend doorlopen naar de vloer', 'In één gezamenlijk overleg van de hele fabriek, zodat niemand iets mist', 'Eerst de teamleiders, dan het management en als laatste het team op de vloer'],
+          options: [
+            'Van onder naar boven: team, teamleiders, management, zodat problemen dezelfde ochtend omhoog gaan',
+            'Van boven naar beneden: management, teamleiders, team, zodat de dagdoelen die ochtend doorlopen naar de vloer',
+            'In één gezamenlijk overleg van de hele fabriek, zodat niemand iets mist',
+            'Eerst de teamleiders, dan het management en als laatste het team op de vloer',
+          ],
           answer: 'Van onder naar boven: team, teamleiders, management, zodat problemen dezelfde ochtend omhoog gaan',
           why: 'Problemen ontstaan op de vloer; van onder naar boven komen ze dezelfde ochtend bij wie er middelen voor heeft. Van boven naar beneden geeft doelen door, maar laat problemen liggen.',
         },
         {
           q: 'Een dagstart duurt 25 minuten omdat het team alle KPI’s van het bord voorleest, ook de groene. Waarom bespreek je alleen de rode vakjes?',
-          options: ['Omdat het team zich anders te veel op successen richt', 'Omdat het management de groene cijfers al in het rapport ziet', 'Omdat groene vakjes pas in tier 2 besproken worden', 'Omdat het overleg kort moet blijven en over afwijkingen gaat'],
+          options: [
+            'Omdat het team zich anders te veel op successen richt',
+            'Omdat het management de groene cijfers al in het rapport ziet',
+            'Omdat groene vakjes pas in tier 2 besproken worden',
+            'Omdat het overleg kort moet blijven en over afwijkingen gaat',
+          ],
           answer: 'Omdat het overleg kort moet blijven en over afwijkingen gaat',
           why: 'Groen loopt volgens plan; aandacht hoort bij wat afwijkt. Zo blijft de dagstart kort, een stuurmoment en geen rapportageronde.',
         },
         {
           q: 'Het team meldt een materiaalprobleem, maar er is geen afspraak over wanneer iets omhoog moet. Wat maakt een escalatieregel compleet?',
-          options: ['Een lijst met de managers per tier en hun plaatsvervangers bij afwezigheid', 'Wanneer het omhoog gaat, en dat het antwoord terugkomt op het teambord', 'Een maximum aan het aantal problemen dat het team per week mag melden', 'Een schriftelijke goedkeuring van de afdelingsleider voor een melding omhoog'],
+          options: [
+            'Een lijst met de managers per tier en hun plaatsvervangers bij afwezigheid',
+            'Wanneer het omhoog gaat, en dat het antwoord terugkomt op het teambord',
+            'Een maximum aan het aantal problemen dat het team per week mag melden',
+            'Een schriftelijke goedkeuring van de afdelingsleider voor een melding omhoog',
+          ],
           answer: 'Wanneer het omhoog gaat, en dat het antwoord terugkomt op het teambord',
           why: 'Zonder weg terug leert het team dat melden geen zin heeft. Een nummerlijst of een goedkeuringsstap regelt de route, maar niet het antwoord.',
         },
         {
           kind: 'best',
           q: 'De dagstart duurt inmiddels 45 minuten omdat iedereen zijn cijfers voorleest. Wat is je beste voorstel?',
-          options: ['Het opsplitsen in aparte overleggen per KPI, geleid door de KPI-eigenaren', 'Een digitaal dashboard invoeren, zodat het voorlezen van cijfers niet meer hoeft', 'Terug naar 15 minuten, de rode punten, met per punt een actie, eigenaar en datum', 'Het overleg voortaan zelf leiden en sneller laten verlopen'],
+          options: [
+            'Het opsplitsen in aparte overleggen per KPI, geleid door de KPI-eigenaren',
+            'Een digitaal dashboard invoeren, zodat het voorlezen van cijfers niet meer hoeft',
+            'Terug naar 15 minuten, de rode punten, met per punt een actie, eigenaar en datum',
+            'Het overleg voortaan zelf leiden en sneller laten verlopen',
+          ],
           answer: 'Terug naar 15 minuten, de rode punten, met per punt een actie, eigenaar en datum',
           close: 'Een digitaal dashboard invoeren, zodat het voorlezen van cijfers niet meer hoeft',
           why: 'Een dagstart is een stuurmoment, geen rapportage: kort, op afwijkingen en met acties. Een dashboard (tweede keus) helpt het rood zien en wint als het bord op afstand of voor meerdere vestigingen nodig is, maar zonder de regel van rode punten met acties blijft het een voorleesronde.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt de drie tiers van het getrapt overleg uit. Koppel elke tier aan wie erbij zit.',
+          kind: 'match',
+          pairs: [
+            ['Tier 1', 'Het team bij zijn bord aan het begin van de dienst'],
+            ['Tier 2', 'De teamleiders met hun afdelingsleider'],
+            ['Tier 3', 'De afdelingsleiders met de plantmanager'],
+          ],
+          why: 'De trap loopt van onder naar boven: eerst het team, dan de teamleiders met hun afdelingsleider en dan de afdelingsleiders met de plantmanager.',
+        },
+        {
+          q: 'De koperdraad van een nieuwe leverancier breekt vaker en het team kan de leverancier niet zelf aanspreken. Zet de stappen in de juiste volgorde.',
+          kind: 'order',
+          items: [
+            'De teamleider zet het rood op het bord en meldt het in tier 1',
+            'De teamleider brengt het in tier 2 in bij de afdelingsleider',
+            'De afdelingsleider brengt het in tier 3 bij de plantmanager, die inkoop een actie geeft',
+            'Het antwoord staat de volgende ochtend op het teambord',
+          ],
+          why: 'Het probleem gaat stap voor stap omhoog tot iemand er middelen voor heeft, en het antwoord gaat terug naar het team, anders leert het team dat melden geen zin heeft.',
         },
       ],
       situation: {
@@ -1814,29 +2098,85 @@ export default {
       pre: [
         {
           q: 'De gelaagde procesaudits op een lijn scoren al vier maanden 100% groen, terwijl de afkeur, op dezelfde manier gemeten als voorheen, stijgt. Wat is de meest waarschijnlijke verklaring?',
-          options: ['De lijn heeft pech gehad met een slechte batch grondstof', 'De audits zijn in orde, maar het probleem zit bij een lijn stroomopwaarts', 'De operators wijken af maar melden dat niet omdat ze bang zijn voor straf', 'De auditvragen zijn te makkelijk of de auditors kijken niet echt'],
+          options: [
+            'De lijn heeft pech gehad met een slechte batch grondstof',
+            'De audits zijn in orde, maar het probleem zit bij een lijn stroomopwaarts',
+            'De operators wijken af maar melden dat niet omdat ze bang zijn voor straf',
+            'De auditvragen zijn te makkelijk of de auditors kijken niet echt',
+          ],
           answer: 'De auditvragen zijn te makkelijk of de auditors kijken niet echt',
           why: 'Een audit die maandenlang niets vindt terwijl het resultaat slechter wordt, meet niet wat ertoe doet. Een andere lijn of angst voor straf kunnen meespelen, maar de audits zelf zouden dan toch iets moeten vinden.',
         },
       ],
-      teach: [
-        'De gelaagde procesaudit kwam je al tegen bij het vasthouden van resultaten. Nu het ontwerp. De auto-industrie legde het vast in CQI-8, een richtlijn van de AIAG, de Amerikaanse brancheorganisatie van autofabrikanten en toeleveranciers.\n\nVolgens samenvattingen van die richtlijn laat CQI-8 de frequentie en de vragen aan het bedrijf zelf over, op basis van risico. Lagere lagen auditen vaak en in detail, hogere lagen minder vaak en breder. In DMAIC hoort dit bij het controleplan van Control, uitgewerkt in Kwaliteit: de basis (Control plan, meten en PPAP).',
-        'De auditvraag (audit question) is het hart. Een goede vraag gaat over een kernpunt dat ertoe doet: een stap waar het eerder misging, een punt uit de risicoanalyse of het controleplan (control plan). Ze is met ja of nee te beantwoorden door te kijken: “Staat de momentsleutel op 25 Nm en is hij deze week gekalibreerd?”\n\nHoud een audit kort, vaak vijf tot tien vragen en zo’n tien minuten. Roteer vragen, zodat mensen niet alleen op de bekende vragen letten.',
-        'Vindt de auditor een afwijking, dan is de eerste stap direct herstellen (fix on the spot): het onderdeel apart zetten, de operator de goede manier laten zien, en het noteren. Wat niet ter plekke kan, gaat naar het actiebord met een eigenaar.\n\nMeet twee dingen: de uitvoeringsgraad (completion rate), het aandeel geplande audits dat echt gedaan is, en wat de audits vinden. Komt dezelfde afwijking steeds terug, dan zit het probleem in het proces, niet bij de operator.',
-        'Pas op voor auditmoeheid (audit fatigue): na een paar maanden worden audits een ritueel. Auditors vinken af vanaf hun bureau, vragen zijn zo bekend dat ze altijd groen zijn, en niemand doet iets met de uitkomst.\n\nSignalen: een uitvoeringsgraad van 100% met nul bevindingen, audits die altijd op hetzelfde tijdstip gebeuren, of een stijgende afkeur bij groene audits. Ververs dan de vragen en laat een hogere laag eens meelopen.',
-        'Experts twisten over scoren. Sommigen geven elke lijn een percentage en hangen ranglijsten op; anderen zeggen dat dat precies leidt tot gunstig invullen, en kijken liever naar welke bevindingen zijn opgelost.\n\nEen audit gaat over het proces, niet over het beoordelen van mensen. Zeg dat er bij de start bij, en gedraag je ernaar. Scherpe vraag aan de kwaliteitsmanager: “Welke audit heeft de afgelopen maand iets gevonden waar we iets aan veranderd hebben?”',
+      parts: [
+        {
+          id: 'design',
+          title: 'Een goede auditvraag',
+          teach: [
+            'De gelaagde procesaudit is een vaste ronde van korte checks door meerdere lagen management, om te zien of het proces nog loopt zoals afgesproken. De auto-industrie legde het vast in CQI-8, een richtlijn van de AIAG, de Amerikaanse autobranche. CQI-8 laat de frequentie en de vragen aan het bedrijf zelf over, op basis van risico. Lagere lagen auditen vaak en in detail, hogere lagen minder vaak en breder: bijvoorbeeld teamleiders dagelijks, afdelingsleiders wekelijks en de plantmanager maandelijks.',
+            'De auditvraag (audit question) is het hart. Een goede vraag gaat over een kernpunt dat ertoe doet: een stap waar het eerder misging, of een punt uit de risicoanalyse of het controleplan (control plan, de afspraken over wat je meet en waarmee je ingrijpt). Ze is met ja of nee te beantwoorden door te kijken: “Staat de momentsleutel op 25 Nm en is hij deze week gekalibreerd?”\n\nHoud een audit kort: vijf tot tien vragen. Roteer vragen, zodat mensen niet alleen op de bekende vragen letten.',
+          ],
+          why: [
+            'De frequentie hoort bij het risico: bij hoog risico kijk je vaker en dieper, bij laag risico volstaat af en toe en breder. Bovendien ziet een laag dicht bij het werk afwijkingen het eerst.',
+            'Een vraag die je met kijken met ja of nee kunt beantwoorden, beoordeelt iedere auditor hetzelfde. En wat al eens misging of riskant is, is het meest waard om te blijven checken.',
+          ],
+          simpler: [
+            'Denk aan een buurtwacht en een burgemeester. De wacht loopt elke avond dezelfde straten en let op sloten en licht. De burgemeester kijkt af en toe breder naar de hele wijk.',
+            'Denk aan de keuring van een auto: branden de remlichten? Ja of nee. Zo’n vraag beantwoordt iedere keurmeester hetzelfde, en ze gaat over iets wat misgaat als het niet klopt.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'findings',
+          title: 'Afwijkingen en tellen',
+          teach: [
+            'Vindt de auditor een afwijking, dan is de eerste stap direct herstellen (fix on the spot): het onderdeel apart zetten, de operator de goede manier laten zien, en het noteren. Wat niet ter plekke kan, gaat naar het actiebord met een eigenaar.',
+            'Meet twee dingen: de uitvoeringsgraad (completion rate), het aandeel geplande audits dat echt gedaan is, en wat de audits vinden. Komt dezelfde afwijking steeds terug, dan zit het probleem in het proces, niet bij de operator.',
+          ],
+          why: [
+            'Een afwijking die je laat liggen, gaat door in het product en komt later duurder terug. Daarom haal je eerst het risico weg en laat je het goede zien, en noteer je daarna.',
+            'Een audit die niet gedaan wordt, controleert niets, en een audit die nooit iets vindt, zegt weinig. Pas beide cijfers samen laten zien of er echt gekeken wordt en wat eruit komt.',
+          ],
+          simpler: [
+            'Denk aan een winkelmedewerker die een lekkende fles in het schap ziet. Die haalt hij direct weg en hij veegt de vloer. Pas daarna meldt hij het bij de inkoop.',
+            'Denk aan een brandweerinspectie. Dat de inspecteur er was, zegt iets, wat hij vond zegt meer. Mist telkens dezelfde blusser, dan ligt het niet aan de bewoner maar aan het gebouw.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'fatigue',
+          title: 'Auditmoeheid',
+          teach: [
+            'Pas op voor auditmoeheid (audit fatigue): na een paar maanden worden audits een ritueel. Auditors vinken af vanaf hun bureau, vragen zijn zo bekend dat ze altijd groen zijn, en niemand doet iets met de uitkomst.\n\nSignalen: een uitvoeringsgraad van 100% met nul bevindingen, audits die altijd op hetzelfde tijdstip gebeuren, of een stijgende afkeur bij groene audits. Ververs dan de vragen en laat een hogere laag eens meelopen.',
+            'Experts twisten over scoren. Sommigen geven elke lijn een percentage en hangen ranglijsten op; anderen zeggen dat dat precies leidt tot gunstig invullen, en kijken liever naar welke bevindingen zijn opgelost.\n\nEen audit gaat over het proces, niet over het beoordelen van mensen. Zeg dat bij de start en gedraag je ernaar. Scherpe vraag aan de kwaliteitsmanager: “Welke audit heeft de afgelopen maand iets gevonden waar we iets aan veranderd hebben?”',
+          ],
+          why: [
+            'Wat steeds hetzelfde is, valt niet meer op. Bekende vragen en een vast tijdstip laten mensen zich voorbereiden, en als er niets met de uitkomst gebeurt, verdwijnt de reden om goed te kijken.',
+            'Een ranglijst maakt van de audit een beoordeling, en dan is gunstig invullen de slimste zet. Kijk je naar opgeloste bevindingen, dan beloon je juist het vinden en oplossen.',
+          ],
+          simpler: [
+            'Denk aan een brandoefening die altijd op dinsdag om tien uur is. Iedereen weet het, loopt rustig naar buiten en niemand let nog op de route. Pas als de oefening verrast, merk je waar het knelt.',
+            'Denk aan een school die klassen rangschikt op rapportcijfers. Docenten gaan de cijfers mooier maken. Kijk je liever naar wat leerlingen zijn gaan kunnen, dan loont het om echt te helpen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een metaalbedrijf lopen sinds een halfjaar gelaagde procesaudits op de laslijn. Teamleiders doen ze dagelijks, afdelingsleiders wekelijks, de plantmanager maandelijks. Het overzicht: uitvoeringsgraad 98%, en 97% van de antwoorden groen. Tegelijk stijgt het aantal klachten over lasnaden van 2 naar 6 per maand. De tien vragen zijn sinds de start niet veranderd; drie gaan over orde en netheid, geen enkele over de lasparameters.',
+            ask: 'Wat zie je hier, en hoe zou jij de audit opnieuw inrichten?',
+            reveal: 'Auditmoeheid en verkeerde vragen: de audit meet wat makkelijk te zien is, niet wat de klachten veroorzaakt. Haal met de kwaliteitsengineer de kernpunten uit de klachten en het controleplan, zoals de stroomsterkte, de draadsnelheid en het voorverwarmen, en maak daar vragen van die je door te kijken kunt beantwoorden.\n\nRoteer: een vaste kern van vijf vragen plus wisselende. Laat de plantmanager de eerste maand twee keer meelopen. En rapporteer voortaan niet alleen het groenpercentage, maar ook de bevindingen en wat ermee gedaan is.',
+          },
+          ask: ['r3', 'c0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een metaalbedrijf lopen sinds een halfjaar gelaagde procesaudits op de laslijn. Teamleiders doen ze dagelijks, afdelingsleiders wekelijks, de plantmanager maandelijks. Het overzicht: uitvoeringsgraad 98%, en 97% van de antwoorden groen. Tegelijk stijgt het aantal klachten over lasnaden van 2 naar 6 per maand. De tien vragen zijn sinds de start niet veranderd; drie gaan over orde en netheid, geen enkele over de lasparameters.',
-        ask: 'Wat zie je hier, en hoe zou jij de audit opnieuw inrichten?',
-        reveal: 'Auditmoeheid en verkeerde vragen: de audit meet wat makkelijk te zien is, niet wat de klachten veroorzaakt. Haal met de kwaliteitsengineer de kernpunten uit de klachten en het controleplan, zoals de stroomsterkte, de draadsnelheid en het voorverwarmen, en maak daar vragen van die je door te kijken kunt beantwoorden.\n\nRoteer: een vaste kern van vijf vragen plus wisselende. Laat de plantmanager de eerste maand twee keer meelopen. En rapporteer voortaan niet alleen het groenpercentage, maar ook de bevindingen en wat ermee gedaan is.',
-      },
       said: 'Wat je hoort in projecten: “De audits zijn allemaal groen. Het probleem moet dus ergens anders zitten.”',
       recall: [
         {
           q: 'Op een laslijn stijgen de klachten over lasnaden, terwijl de auditvragen over orde en netheid gaan. Welke vraag voeg je toe?',
-          options: ['“Kent de operator de standaard voor lassen uit zijn hoofd en kan hij hem uitleggen?”', '“Is het werkplekdossier van de laslijn compleet en door de teamleider getekend?”', '“Is de laslijn dit jaar door kwaliteit goedgekeurd?”', '“Staan stroomsterkte en draadsnelheid op de waarden van het controleplan?”'],
+          options: [
+            '“Kent de operator de standaard voor lassen uit zijn hoofd en kan hij hem uitleggen?”',
+            '“Is het werkplekdossier van de laslijn compleet en door de teamleider getekend?”',
+            '“Is de laslijn dit jaar door kwaliteit goedgekeurd?”',
+            '“Staan stroomsterkte en draadsnelheid op de waarden van het controleplan?”',
+          ],
           answer: '“Staan stroomsterkte en draadsnelheid op de waarden van het controleplan?”',
           why: 'Een goede vraag gaat over een kernpunt dat ertoe doet en is met kijken met ja of nee te beantwoorden. Een operator overhoren of een dossier checken raakt het proces niet.',
         },
@@ -1850,15 +2190,49 @@ export default {
         },
         {
           q: 'Tijdens een gelaagde audit ziet de plantmanager dat een operator een kernstap overslaat. Wat doet hij als eerste?',
-          options: ['Het noteren en aan het eind van de dag aan de afdelingsleider doorgeven', 'Een herhaaltraining voor de ploeg in de volgende week inplannen', 'Direct herstellen: het onderdeel apart zetten en de goede manier laten zien', 'De afwijking op het actiebord zetten met een eigenaar en een datum'],
+          options: [
+            'Het noteren en aan het eind van de dag aan de afdelingsleider doorgeven',
+            'Een herhaaltraining voor de ploeg in de volgende week inplannen',
+            'Direct herstellen: het onderdeel apart zetten en de goede manier laten zien',
+            'De afwijking op het actiebord zetten met een eigenaar en een datum',
+          ],
           answer: 'Direct herstellen: het onderdeel apart zetten en de goede manier laten zien',
           why: 'Eerst het risico wegnemen en het goed laten doen, dan noteren en kijken of het vaker gebeurt. Het actiebord is voor wat niet ter plekke kan.',
         },
         {
           q: 'Een kwaliteitsmanager laat zes maanden auditresultaten zien. Welk signaal daarin wijst het sterkst op auditmoeheid?',
-          options: ['Een uitvoeringsgraad van bijna 100% en maandenlang geen bevindingen', 'Een paar gemiste audits tijdens de zomervakantie en de kerstperiode', 'Een audit die een nieuwe afwijking vindt bij een belangrijk kernpunt', 'Een hogere laag die voor het eerst een audit komt meelopen op de vloer'],
+          options: [
+            'Een uitvoeringsgraad van bijna 100% en maandenlang geen bevindingen',
+            'Een paar gemiste audits tijdens de zomervakantie en de kerstperiode',
+            'Een audit die een nieuwe afwijking vindt bij een belangrijk kernpunt',
+            'Een hogere laag die voor het eerst een audit komt meelopen op de vloer',
+          ],
           answer: 'Een uitvoeringsgraad van bijna 100% en maandenlang geen bevindingen',
           why: 'Elk proces wijkt soms af; nooit iets vinden betekent meestal dat er niet echt gekeken wordt. Gemiste audits in vakanties, een nieuwe bevinding en een meelopende laag horen bij een levend systeem.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je bespreekt de onderdelen van de audit met een kwaliteitsmanager. Koppel elke omschrijving aan het begrip.',
+          kind: 'match',
+          pairs: [
+            ['Het onderdeel apart zetten en de operator de goede manier laten zien', 'Direct herstellen'],
+            ['Het aandeel geplande audits dat echt gedaan is', 'Uitvoeringsgraad'],
+            ['Een vraag over een kernpunt, met ja of nee te beantwoorden door te kijken', 'Auditvraag'],
+            ['Audits die een ritueel zijn geworden en waar niemand iets mee doet', 'Auditmoeheid'],
+          ],
+          why: 'Direct herstellen haalt het risico weg, de uitvoeringsgraad telt de gedane audits, de auditvraag gaat over een kernpunt en auditmoeheid is de audit als ritueel.',
+        },
+        {
+          q: 'De audits op de laslijn zijn groen, maar de klachten stijgen. Zet de stappen om de audit opnieuw in te richten in de juiste volgorde.',
+          kind: 'order',
+          items: [
+            'Haal de kernpunten uit de klachten en het controleplan',
+            'Maak er vragen van die je door te kijken met ja of nee beantwoordt',
+            'Roteer: een vaste kern van vijf vragen plus wisselende',
+            'Laat de plantmanager meelopen en rapporteer ook de bevindingen',
+          ],
+          why: 'Eerst bepaal je wat de klachten veroorzaakt, dan maak je daar kijkvragen van, daarna zorg je dat ze ververst worden, en als laatste maak je de uitkomst zichtbaar en laat je een hogere laag meekijken.',
         },
       ],
       situation: {

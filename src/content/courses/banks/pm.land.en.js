@@ -282,7 +282,7 @@ export default {
       id: 'b25',
       topic: 'sustain',
       level: 2,
-      source: { lesson: 'pm.land.lsw', quote: 'a team leader spends about 80% of his shift on standard work, a supervisor about 50%, a value stream manager around 25%' },
+      source: { lesson: 'pm.land.lsw', quote: 'a team leader spends about 80% of their shift on standard work, a supervisor about 50%, a value stream manager around 25%' },
       q: 'The guide figures say a supervisor spends about 50% of the shift on standard work. How many minutes of an eight-hour shift are not standard work, and so left for improving and planning?',
       number: 240,
       tolerance: 1,

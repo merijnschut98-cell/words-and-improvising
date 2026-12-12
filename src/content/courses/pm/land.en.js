@@ -1556,22 +1556,73 @@ export default {
       pre: [
         {
           q: 'A project raised on-time delivery from 72% to 90%. According to the rule of thumb, when does the result most often slip?',
-          options: ['In the first week after the project goes live, when it is still new', 'After about a year, at the yearly audit of the system', 'When the owner of the process changes jobs and a successor takes over', 'A few months after the project ends, when the attention is gone'],
+          options: [
+            'In the first week after the project goes live, when it is still new',
+            'After about a year, at the yearly audit of the system',
+            'When the owner of the process changes jobs and a successor takes over',
+            'A few months after the project ends, when the attention is gone',
+          ],
           answer: 'A few months after the project ends, when the attention is gone',
           why: 'A rule of thumb from practice: a few months after the project ends results often slip, when attention goes elsewhere. A departing owner is a separate risk, not the rule of thumb.',
         },
       ],
-      teach: [
-        'Expect the three-month dip: results often slide a few months after the project ends. It is a practitioner rule of thumb, not a law.\n\nDuring the project everyone pays attention. After you leave, attention goes elsewhere, people change jobs, a busy season comes, exceptions become habits. Expect it and plan for it, instead of being surprised when the KPI slides.',
-        'Short, regular checks keep it alive. The line manager checks a few things every week on the floor: is the board up to date, is the checklist used, are the actions done.\n\nCar makers formalised this as the layered process audit: short checks by several layers of management, team leaders daily, managers weekly, the plant manager monthly. Small checks often beat a big audit once a year. In DMAIC this is what the C stands for: a control plan, routines and audits that hold the result.',
-        'The owner holds a KPI review with the team every month: the trend, the reasons behind the misses, the actions. Look at the trend, not one week; a single bad week is noise.\n\nAgree in advance when you step back in: a follow-up, a planned return visit, at one, three and six months; and a trigger, like “if on-time delivery, the share of orders on time, is below 85% for three weeks in a row, the owner calls us”.',
-        'That trigger turns your return into a plan, not a sign of failure.\n\nWhen results slip, don’t fix it yourself; that undermines the owner. Ask the owner what changed: new people, more volume, a step that got skipped. Help him find the cause and act. And don’t take it personally: some slipping is normal. What matters is that the owner notices it and acts.',
-        'A common failure: the new way depended on one enthusiastic person, and when she moves jobs it collapses. Check early whether a second person can run it.\n\nExperts disagree on how long to stay involved. Some consultants plan follow-ups for a year; others say that makes the client dependent. A good test is the sharp question at each follow-up: “What have you changed in the process since I left, without me?”',
+      parts: [
+        {
+          id: 'dip',
+          title: 'The three-month dip',
+          teach: [
+            'A project brought on-time delivery from 72% to 90%. At the follow-up after three months it is 81%. Expect the three-month dip: results often slide a few months after the project ends. It is a practitioner rule of thumb, not a law.',
+            'During the project everyone pays attention. After you leave, attention goes elsewhere, people change jobs, a busy season comes and exceptions become habits. Expect it and plan for it, instead of being surprised when the KPI slides.',
+          ],
+          why: [
+            'A result only stays while something holds it in place. When the project and its attention fall away, after a few months the old habit wins again.',
+            'Attention is scarce. During the project the extra work goes to your subject; afterwards it competes with everything else that is going on.',
+          ],
+          simpler: [
+            'Think of a freshly tidied house. As long as the whole family watches it, it stays neat. After a few months things lie around everywhere again.',
+            'Think of colleagues with a good resolution: fruit every Friday. In the first weeks everyone remembers. Only when birthdays and busy periods arrive does it disappear.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'checks',
+          title: 'Short checks, often',
+          teach: [
+            'Short, regular checks keep it alive. The line manager checks a few things every week on the floor: is the board up to date, is the checklist used, are the actions done.\n\nCar makers formalised this as the layered process audit: short checks by several layers of management, team leaders daily, managers weekly, the plant manager monthly. In DMAIC this is what the last phase, Control, stands for.',
+            'The owner holds a KPI review with the team every month: the trend, the reasons behind the misses, the actions. Look at the trend, not one week; a single bad week is noise.\n\nCheck early whether a second person can run it. A common failure: the new way depended on one enthusiastic person, and when she moves jobs it collapses.',
+          ],
+          why: [
+            'Sliding back happens in small steps. A small check each week catches a step before it becomes a habit, while one big audit a year only comes when it has been off for a long time.',
+            'One week fluctuates by chance. Only over several weeks do you see whether it is really going the wrong way. If the work hangs on one person, the result hangs on their job.',
+          ],
+          simpler: [
+            'Think of brushing your teeth. A little every day prevents cavities. One big clean a year at the dentist only removes what is already broken.',
+            'Think of a family where only one parent can cook. If they are ill, everyone eats bread. A second cook makes the household less vulnerable.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'return',
+          title: 'Agree when you come back',
+          teach: [
+            'Agree in advance when you step back in: a follow-up, a planned return visit, at one, three and six months. And agree a trigger, like “if on-time delivery, the share of orders on time, is below 85% for three weeks in a row, the owner calls us”.\n\nThat trigger turns your return into a plan, not a sign of failure.',
+            'When results slip, don’t fix it yourself; that undermines the owner. Ask the owner what changed: new people, more volume, a step that got skipped. Help the owner find the cause and act.\n\nExperts disagree on how long to stay involved: some consultants plan follow-ups for a year, others say that makes the client dependent. At each follow-up ask: “What have you changed in the process since I left, without me?”',
+          ],
+          why: [
+            'Without an agreement the owner doubts when they may call, and waits until it really goes wrong. A fixed threshold removes that doubt and lets you step in before the damage is big.',
+            'Whoever does the work daily knows the cause and has to carry the solution. If you take over, the owner learns nothing and depends on you again next time.',
+          ],
+          simpler: [
+            'Think of a car’s service appointments that you book when you buy it: after one year, after two. You do not wait until it is stuck on the verge.',
+            'Think of a parent who keeps doing a child’s homework. The child learns nothing and asks for help again next time. Looking together at where it went wrong and letting the child choose works better.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a food plant, your project raised on-time delivery, the share of orders delivered on the promised date, from 72% to 90%. At the three-month follow-up it is 81%. Half the gain is gone.\n\nYou sit with the owner, the operations manager, and look at what changed. Two new planners started in month two and never got the training; the weekly review was cancelled four times in the summer.\n\nThe owner decides: the senior planner trains the new two this month, and the weekly review becomes fixed in the calendar with a stand-in when the owner is away. You agree to look again in six weeks. At that point it is back at 88%.',
+          },
+          ask: ['r1', 'r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a food plant, your project raised on-time delivery, the share of orders delivered on the promised date, from 72% to 90%. At the three-month follow-up it is 81%. Half the gain is gone.\n\nYou sit with the owner, the operations manager, and look at what changed. Two new planners started in month two and never got the training; the weekly review was cancelled four times in the summer.\n\nHe decides: the senior planner trains the new two this month, and the weekly review becomes fixed in the calendar with a stand-in when he’s away. You agree to look again in six weeks. At that point it is back at 88%.',
-      },
       said: 'What you hear in projects: “It went really well while you were here. Then summer came and, well, you know how it goes.”',
       recall: [
         {
@@ -1584,21 +1635,57 @@ export default {
         },
         {
           q: 'At the handover the client proposes: “just call us if it goes wrong”. Why do you prefer to agree a trigger up front for coming back?',
-          options: ['So that the owner does not have to watch the KPI himself', 'Because a trigger guarantees that the result stays above the agreed level', 'So that coming back is a plan and not a sign of failure', 'So that you can step back in before the owner has noticed the dip'],
+          options: [
+            'So that the owner does not have to watch the KPI himself',
+            'Because a trigger guarantees that the result stays above the agreed level',
+            'So that coming back is a plan and not a sign of failure',
+            'So that you can step back in before the owner has noticed the dip',
+          ],
           answer: 'So that coming back is a plan and not a sign of failure',
           why: 'An agreed trigger, such as three weeks under 85%, makes coming back normal and on time. “Just call” leaves the owner unsure when he may call. A trigger replaces neither the owner’s own KPI review nor guarantees a result.',
         },
         {
           q: 'At the follow-up after three months on-time delivery has slid from 90% to 81%. What do you do?',
-          options: ['Take over the KPI review yourself until the result is back at 90%', 'Help the owner find out what has changed and let him act', 'Tell the sponsor the results did not hold and offer a second phase', 'Run a short improvement round on the slipping steps with your own team'],
+          options: [
+            'Take over the KPI review yourself until the result is back at 90%',
+            'Help the owner find out what has changed and let him act',
+            'Tell the sponsor the results did not hold and offer a second phase',
+            'Run a short improvement round on the slipping steps with your own team',
+          ],
           answer: 'Help the owner find out what has changed and let him act',
           why: 'Fixing it yourself takes ownership away from the person who must sustain it. Some slippage is normal; what matters is that the owner sees it and acts.',
         },
         {
           q: 'A planning department has introduced a new way of working. What keeps it alive best?',
-          options: ['One thorough audit a year by an outside party, with an extensive report', 'A clear final report that the managers involved have read and signed', 'A poster in the canteen with the new way of working and the results achieved', 'Short weekly checks by the supervisor and a monthly KPI review'],
+          options: [
+            'One thorough audit a year by an outside party, with an extensive report',
+            'A clear final report that the managers involved have read and signed',
+            'A poster in the canteen with the new way of working and the results achieved',
+            'Short weekly checks by the supervisor and a monthly KPI review',
+          ],
           answer: 'Short weekly checks by the supervisor and a monthly KPI review',
           why: 'Often a little attention catches drift before it becomes a habit. One big audit a year comes too late; a report or poster keeps nothing moving.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A department uses the layered process audit. Match each layer to how often it checks.',
+          kind: 'match',
+          pairs: [['Team leaders', 'Daily'], ['Managers', 'Weekly'], ['The plant manager', 'Monthly']],
+          why: 'Lower layers check often, higher layers less often: team leaders daily, managers weekly and the plant manager monthly.',
+        },
+        {
+          q: 'At the follow-up the KPI has slipped since the project. Which reactions of yours fit? Select all the right answers.',
+          kind: 'all',
+          options: [
+            'Ask what changed: new people, more volume, a skipped step',
+            'Take over the KPI review yourself until the result is back',
+            'Help the owner find the cause and act',
+            'Offer the sponsor a second phase straight away',
+            'Agree a new follow-up moment',
+          ],
+          answers: ['Ask what changed: new people, more volume, a skipped step', 'Help the owner find the cause and act', 'Agree a new follow-up moment'],
+          why: 'You ask, help look and agree a new moment, while the owner acts. Taking over yourself or offering a second phase straight away takes the ownership away.',
         },
       ],
       situation: {
@@ -1611,10 +1698,7 @@ export default {
           'Lets the owner choose actions and agrees a next check and trigger',
         ],
         pushback: {
-          lines: [
-            '“It’s been busy, okay? The storms, the holidays. It’ll come back down on its own.”',
-            '“I don’t need a lecture. I know it slipped.”',
-          ],
+          lines: ['“It’s been busy, okay? The storms, the holidays. It’ll come back down on its own.”', '“I don’t need a lecture. I know it slipped.”'],
           model: '“No lecture; 12 is still far better than 18, and it’s been a busy quarter. I’m curious what changed: is the check still done every week? If we find the one step that dropped out, we fix it together today, and agree how you’ll spot it next time.”',
           rubric: [
             'Acknowledges the busy period and his embarrassment',
@@ -1635,27 +1719,75 @@ export default {
     {
       id: 'pm.land.lsw',
       gist: 'Leader standard work is a fixed list of what a leader checks daily and weekly, gemba walk included; without discipline the rest falls over.',
-      pictures: [{ id: 'pm.land.lsw.mann', after: 1, alt: 'Outline of the four elements of a lean management system according to Mann.' }],
       title: 'Leader standard work and the gemba walk',
       pre: [
         {
           q: 'A department leader walks a fixed round of the floor every morning. What is that round for in Lean?',
-          options: ['Finding out which operators do not do their work well and noting it', 'Being visible on the floor, so people know the boss is watching', 'Collecting yesterday’s production figures on the spot for his own report', 'Seeing whether the work runs to standard and helping where it sticks'],
+          options: [
+            'Finding out which operators do not do their work well and noting it',
+            'Being visible on the floor, so people know the boss is watching',
+            'Collecting yesterday’s production figures on the spot for his own report',
+            'Seeing whether the work runs to standard and helping where it sticks',
+          ],
           answer: 'Seeing whether the work runs to standard and helping where it sticks',
           why: 'The round is about the process, not about catching people. What deviates is a signal to help; visibility or collecting figures is at most a side effect.',
         },
       ],
-      teach: [
-        'After handover, someone must give the new way attention every day. You arrange that with leader standard work: a fixed list of what a leader does daily and weekly to check the process. For example: 6:10 the start-of-shift meeting, 9:00 look at the board, Tuesday the skills matrix.\n\nDavid Mann describes it in Creating a Lean Culture (2005) as the first of four elements of a lean management system.',
-        'Mann’s other three elements: visual controls, often called visual management, boards and markings that show at a glance whether work is on schedule; daily accountability, short meetings in which actions are agreed and followed up; and leadership discipline, leaders keeping this up, also in busy weeks.\n\nWithout that last one the rest falls over. That is why sustaining is mainly the behaviour of leaders, not of operators.',
-        'How much time? A rough split often quoted from Mann’s book: a team leader spends about 80% of his shift on standard work, a supervisor about 50%, a value stream manager around 25%. The higher up, the more time for improving and planning.\n\nThese are guide figures, quoted a little differently by different sources, not a norm. In practice you often fall short, but they show that standard work is not only for the floor.',
-        'A fixed part is the gemba walk. Gemba is Japanese for “the place where it happens”: the shop floor. The leader walks a fixed route, looks at the process and asks questions: “What is the standard here? How do you see it is going well? What is holding you back?”\n\nHe doesn’t fix everything himself or lecture. What he sees goes on the action board, with an owner and a date.',
-        'What often goes wrong: leader standard work becomes a tick list filled in all at once on Friday. Or the leader drops the gemba walk as soon as there is a crisis, exactly when it is most needed.\n\nExperts debate whether to enforce it strictly or let it grow. Start small: three fixed points that really happen beat fifteen on paper. Sharp question: “What did you see on your round today that you didn’t expect?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'A fixed list for leaders',
+          teach: [
+            'After handover, someone must give the new way attention every day. You arrange that with leader standard work: a fixed list of what a leader does daily and weekly to check the process. For example: 6:10 the start-of-shift meeting (the short meeting at the start of the shift), 9:00 look at the board, Tuesday the skills matrix.\n\nDavid Mann describes it in Creating a Lean Culture (2005) as the first of four elements of a lean management system.',
+            'Mann’s other three elements: visual controls, often called visual management: boards and markings that show at a glance whether work is on schedule. Daily accountability: short meetings in which actions are agreed and followed up. And leadership discipline: leaders keeping this up, also in busy weeks.\n\nWithout that last one the rest falls over. That is why sustaining is mainly the behaviour of leaders, not of operators.',
+          ],
+          why: [
+            'Attention slips when it is not a fixed part of the day. A fixed list takes the choice away: what is on the card, you do, even when it is busy.',
+            'Boards and meetings are only tools. They work as long as a leader uses them, so without discipline from the leaders the system stalls, however good the rest is.',
+          ],
+          simpler: [
+            'Think of a teacher with a fixed schedule for marking homework: every Tuesday and Friday. Because it is in the diary, it happens, even in busy weeks.',
+            'Think of a traffic light. The lamps and poles do not help if nobody maintains the control system. A system stands or falls with who keeps it up.',
+          ],
+          pictures: [{ id: 'pm.land.lsw.mann', alt: 'Tree of the four elements of a lean management system according to Mann.' }],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'time',
+          title: 'How much time goes in?',
+          teach: [
+            'How much time goes to standard work? A rough split often quoted from Mann’s book: a team leader spends about 80% of their shift on standard work, a supervisor about 50%, a value stream manager around 25%. A value stream manager leads a whole product stream, from raw material to customer. The higher the layer, the more time for improving and planning.\n\nThese are guide figures, quoted a little differently by different sources, not a norm.',
+          ],
+          why: [
+            'The higher someone sits, the less their work consists of fixed, repeated tasks and the more of improving and planning. That is why the share of standard work falls per layer.',
+          ],
+          simpler: [
+            'Think of a building site. The bricklayer lays bricks for most of the day. The project leader never lays bricks and mainly thinks about how the work will run in the coming months.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'gemba',
+          title: 'The gemba walk',
+          teach: [
+            'A fixed part is the gemba walk. Gemba is Japanese for “the place where it happens”: the shop floor. The leader walks a fixed route, looks at the process and asks questions: “What is the standard here? How do you see it is going well? What is holding you back?”\n\nA leader doesn’t fix everything themselves or lecture. What they see goes on the action board, with an owner and a date.',
+            'What often goes wrong: leader standard work becomes a tick list filled in all at once on Friday. Or the leader drops the gemba walk as soon as there is a crisis, exactly when it is most needed.\n\nExperts debate whether to enforce it strictly or let it grow. Start small: three fixed points that really happen beat fifteen on paper. Sharp question: “What did you see on your round today that you didn’t expect?”',
+          ],
+          why: [
+            'You only see the real work when you are there yourself. Asking questions instead of solving lets people see for themselves what pinches and keeps the problem with whoever can change it.',
+            'A list that does not fit the working day becomes paperwork filled in afterwards. A small list that really happens builds a habit that survives a crisis.',
+          ],
+          simpler: [
+            'Think of a farmer who checks their fields every morning. They see for themselves which fence hangs crooked and ask the farmhand what is holding them up. A report from behind a desk would have missed it.',
+            'Think of exercising at three fixed moments a week. That works. A schedule of fifteen workouts, of which you try to catch up five at the weekend, nobody keeps.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a packaging company you hand over the new stop registration to department supervisor Petra. Together you put her leader standard work on one card.\n\nDaily: 7:30 start-of-shift meeting at the board of lines 1 and 2 (15 minutes); 8:00 gemba walk along both lines, with three fixed questions (30 minutes); 13:00 check that the morning’s actions have been picked up.\nWeekly: Monday the top three stops with maintenance, Thursday follow one operator through a changeover.\n\nThe first two weeks you walk along; after that she walks alone and on Friday you go through her card with her: what worked, what got squeezed, and why. In week 3 she doesn’t drop Thursday but moves it; that is exactly the discipline you want to see.',
+          },
+          ask: ['r2', 'r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a packaging company you hand over the new stop registration to department supervisor Petra. Together you put her leader standard work on one card.\n\nDaily: 7:30 start-of-shift meeting at the board of lines 1 and 2 (15 minutes); 8:00 gemba walk along both lines, with three fixed questions (30 minutes); 13:00 check that the morning’s actions have been picked up.\nWeekly: Monday the top three stops with maintenance, Thursday follow one operator through a changeover.\n\nThe first two weeks you walk with her, then she walks alone and on Friday you go through her card with her: what happened, what got skipped, and why. In week 3 she doesn’t drop Thursday but moves it; that is exactly the discipline you want to see.',
-      },
       said: 'What you hear in projects: “I don’t have time to walk rounds. I’m in meetings all day.”',
       recall: [
         {
@@ -1668,21 +1800,66 @@ export default {
         },
         {
           q: 'A factory has boards, short daily meetings and a leader standard work card, but after two busy months it falls apart. Which element of Mann is missing most?',
-          options: ['Visual controls: more boards and markings on the lines', 'Leadership discipline: keeping it up, also in busy weeks', 'Daily accountability: longer meetings with more participants', 'A digital dashboard with figures that the layers see in real time'],
+          options: [
+            'Visual controls: more boards and markings on the lines',
+            'Leadership discipline: keeping it up, also in busy weeks',
+            'Daily accountability: longer meetings with more participants',
+            'A digital dashboard with figures that the layers see in real time',
+          ],
           answer: 'Leadership discipline: keeping it up, also in busy weeks',
           why: 'Boards and meetings only work as long as leaders keep using them; without that the rest falls over. More boards or a dashboard do not fix a lack of persistence.',
         },
         {
           q: 'Petra, a department leader, sees on her gemba walk that the checklist at station 3 is not used. What does she do?',
-          options: ['She notes which operator skips the checklist and discusses it with the team leader', 'She fixes it on the spot by filling in the checklist for the operator', 'She asks about the standard and puts an action with owner and date on the board', 'She notes it for her report and discusses the figures later in the office'],
+          options: [
+            'She notes which operator skips the checklist and discusses it with the team leader',
+            'She fixes it on the spot by filling in the checklist for the operator',
+            'She asks about the standard and puts an action with owner and date on the board',
+            'She notes it for her report and discusses the figures later in the office',
+          ],
           answer: 'She asks about the standard and puts an action with owner and date on the board',
           why: 'Looking and asking helps the team see problems themselves; an action with an owner makes sure something happens. Noting the operator or fixing it herself works against ownership.',
         },
         {
           q: 'Team leader Kees fills in his leader standard work of fifteen items in one go every Friday. What do you do?',
-          options: ['Cut it back together to three or four items that he really does daily', 'Ask him to fill in the card on Monday for the whole week ahead', 'Introduce a digital app that records the times of the checks', 'Accept it, as long as the card is complete at the end of the week and signed'],
+          options: [
+            'Cut it back together to three or four items that he really does daily',
+            'Ask him to fill in the card on Monday for the whole week ahead',
+            'Introduce a digital app that records the times of the checks',
+            'Accept it, as long as the card is complete at the end of the week and signed',
+          ],
           answer: 'Cut it back together to three or four items that he really does daily',
           why: 'A list that does not fit his working day becomes paperwork; three items that really happen beat fifteen on paper. An app records the behaviour without changing it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You explain Mann’s four elements to a supervisor. Match each description to the element.',
+          kind: 'match',
+          pairs: [
+            ['A fixed list of what a leader checks daily and weekly', 'Leader standard work'],
+            ['Boards that show at a glance whether work is on schedule', 'Visual controls'],
+            ['Short meetings in which actions are agreed and followed up', 'Daily accountability'],
+            ['Leaders keeping it up, also in busy weeks', 'Leadership discipline'],
+          ],
+          why: 'The list is leader standard work, the boards are visual controls, the short meetings are daily accountability and keeping it up is discipline.',
+        },
+        {
+          q: 'A supervisor walks the gemba walk along the line. What belongs to it? Select all the right answers.',
+          kind: 'all',
+          options: [
+            'Walking a fixed route and looking at the process',
+            'Noting which operators deviate for the report',
+            'Asking questions like “What is the standard here?”',
+            'Fixing the problems on the line yourself',
+            'Putting what you see on the action board, with an owner and a date',
+          ],
+          answers: [
+            'Walking a fixed route and looking at the process',
+            'Asking questions like “What is the standard here?”',
+            'Putting what you see on the action board, with an owner and a date',
+          ],
+          why: 'A fixed route, questions about the standard and an action with an owner and date belong to the walk. Noting operators for a report or fixing everything yourself works against ownership.',
         },
       ],
       situation: {
@@ -1719,56 +1896,147 @@ export default {
     {
       id: 'pm.land.tiered',
       gist: 'Tiered meetings send what the team cannot solve quickly one level up, with an answer back, kept short and focused on deviations.',
-      pictures: [{ id: 'pm.land.tiered.tiers', after: 0, alt: 'The three tiers of tiered meetings from bottom to top, with who attends each.' }],
       title: 'Tiered meetings and escalation',
       pre: [
         {
           q: 'The same material problem has been on the start-of-shift board for three weeks. What does that say about the meeting system?',
-          options: ['That the team does not take the problem seriously enough to solve it', 'That the start-of-shift is too short to discuss such a problem properly', 'That the board must be redesigned for material problems', 'That what the team cannot solve itself does not go up the tiers'],
+          options: [
+            'That the team does not take the problem seriously enough to solve it',
+            'That the start-of-shift is too short to discuss such a problem properly',
+            'That the board must be redesigned for material problems',
+            'That what the team cannot solve itself does not go up the tiers',
+          ],
           answer: 'That what the team cannot solve itself does not go up the tiers',
           why: 'A start-of-shift meeting is for what the team can do itself; the rest must go up a level quickly, with an answer coming back. Three weeks of the same problem means that step is missing.',
         },
       ],
-      teach: [
-        'Tiered meetings are a series of short, stand-up meetings that follow each other every morning. Tier 1: the team at its board at the start of the shift, the start-of-shift meeting, 10 to 15 minutes. Tier 2: the team leaders with their supervisor. Tier 3: the supervisors with the plant manager.\n\nIn many plants the whole ladder is done by 10 in the morning. Exact times vary; the order, from bottom to top, does not.',
-        'Each level stands at a KPI board: a whiteboard or screen with a few key figures from yesterday and today, often coloured red or green. Many companies use the four letters SQDC: Safety, Quality, Delivery, Cost.\n\nThe board shows what deviates; the meeting only covers the red boxes. Green needs no discussion. That keeps a start-of-shift meeting short.',
-        'The heart of the system is the escalation rule: an agreement on when a problem goes up a level. For example: anything the team cannot solve itself within 24 hours, or that needs another department, goes to tier 2 the same morning.\n\nJust as important is the way back: the answer must be on the team board the next day. Otherwise the team learns that raising things is pointless.',
-        'Tiered meetings also connect the layers. At 9:30 the plant manager hears which problems were on the floor at 6:15, and can deploy resources straight away. In a plant without the ladder he sometimes only hears in the monthly report.\n\nIt is the practical form of the daily accountability from the previous level: short meetings with actions, owners and dates that you check the next day.',
-        'What often goes wrong: the meeting becomes a reporting round in which everyone reads out his figures, and it takes 45 minutes. Or escalation only works upwards, and nothing ever comes back.\n\nExperts differ on how many tiers make sense. In a small plant two layers are often enough; four make it slow. Sharp question for the supervisor: “Which problem from yesterday’s start-of-shift meetings did you solve today?”',
+      parts: [
+        {
+          id: 'ladder',
+          title: 'The ladder of meetings',
+          teach: [
+            'Tiered meetings are a series of short, stand-up meetings that follow each other every morning. Tier 1: the team at its board at the start of the shift, the start-of-shift meeting, 10 to 15 minutes. Tier 2: the team leaders with their supervisor. Tier 3: the supervisors with the plant manager.\n\nIn many plants the whole ladder is done by 10 in the morning. Exact times vary; the order, from bottom to top, does not.',
+            'Each level stands at a KPI board: a whiteboard or screen with a few key figures from yesterday and today, often coloured red or green. Many companies use the four letters SQDC: Safety, Quality, Delivery, Cost.\n\nThe board shows what deviates; the meeting only covers the red boxes. Green needs no discussion. That keeps a start-of-shift meeting short.',
+          ],
+          why: [
+            'Problems arise on the floor, but the means to solve them sit higher up. A ladder from bottom to top brings a problem the same morning to someone who can do something about it.',
+            'What runs to plan needs no decision. By discussing only the red, time goes to what needs attention and the meeting stays short.',
+          ],
+          simpler: [
+            'Think of a postal worker who sees a broken letterbox. They report it to their team leader, who raises it with the council. So the problem quickly reaches whoever can fit a new letterbox.',
+            'Think of your car’s dashboard. Nothing lights up as long as everything is fine. Only when a lamp comes on do you look. A dashboard that makes everything blink all the time is useless.',
+          ],
+          pictures: [{ id: 'pm.land.tiered.tiers', alt: 'The three tiers of tiered meetings from bottom to top, with who sits in each.' }],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'escalate',
+          title: 'Up, and back down',
+          teach: [
+            'The heart of the system is the escalation rule: an agreement on when a problem goes up a level. For example: anything the team cannot solve itself within 24 hours, or that needs another department, goes to tier 2 the same morning.\n\nJust as important is the way back: the answer must be on the team board the next day. Otherwise the team learns that raising things is pointless.',
+            'Tiered meetings also connect the layers. At 9:30 the plant manager hears which problems were on the floor at 6:15, and can deploy resources straight away. In a plant without the ladder they sometimes only hear in the monthly report.\n\nThe ladder works as short meetings with actions, owners and dates that you check the next day.',
+          ],
+          why: [
+            'Without an agreed threshold nobody knows when something should go up, so it stays put. And without an answer back, reporting seems pointless, so the team stops reporting.',
+            'A monthly report comes weeks too late for a problem from this morning. When the floor and the management connect every morning, the distance between problem and means is one morning.',
+          ],
+          simpler: [
+            'Think of a hotline for broken street lights. You report it and you want to hear when it is fixed. If you never hear anything back, you will not report the next lamp.',
+            'Think of waste collection in a district. If the council only hears at the end of the year that a street was skipped, it has been smelling for months. A report the next morning solves it.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'short',
+          title: 'Short, with an action',
+          teach: [
+            'What often goes wrong: the meeting becomes a reporting round in which everyone reads out their figures, and it takes 45 minutes. Or escalation only works upwards, and nothing ever comes back.\n\nExperts differ on how many tiers make sense. In a small plant two layers are often enough; four make it slow. Sharp question for the supervisor: “Which problem from yesterday’s start-of-shift meetings did you solve today?”',
+          ],
+          why: [
+            'A meeting in which everyone reads out their figures is a report, not a decision. Every extra layer adds a handover in which a problem can get stuck, so more layers means more delay.',
+          ],
+          simpler: [
+            'Think of a family in which each member first retells the whole day before anything is decided. It takes an hour and afterwards nobody knows who will do what. A short round on only what went wrong works better.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a cable manufacturer tiered meetings have run for a month. Tier 1 at 6:15 at each line, tier 2 at 8:30 with the supervisor, tier 3 at 9:30 with the plant manager. The escalation rule: what the team can’t solve itself within 24 hours, or what needs another department, goes to tier 2 the same morning.\n\nOn Monday line 2 reports in tier 1: copper wire from a new supplier breaks more often, three times already this weekend. The team can’t contact the supplier itself. On Wednesday it is still on line 2’s board, and nobody knows whether anyone is acting on it.',
+            ask: 'How should this have gone through the ladder, and what do you need to change now?',
+            reveal: 'Monday at 6:15 the team leader should have marked it red on the board and raised it at 8:30 in tier 2, since the team can’t solve it and purchasing is needed. The supervisor should have taken it to tier 3 at 9:30, where the plant manager gives purchasing an action, with a date. Tuesday at 6:15 line 2’s board should have said: purchasing calls the supplier today, samples to quality.\n\nNow: check where it got stuck, probably between tier 1 and tier 2, and add a fixed question to tier 2: “Which red points from the teams need to come here today?” And the answer always goes back to the team board.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a cable manufacturer tiered meetings have run for a month. Tier 1 at 6:15 at each line, tier 2 at 8:30 with the supervisor, tier 3 at 9:30 with the plant manager. The escalation rule: what the team can’t solve itself within 24 hours, or what needs another department, goes to tier 2 the same morning.\n\nOn Monday line 2 reports in tier 1: copper wire from a new supplier breaks more often, three times already this weekend. The team can’t contact the supplier itself. On Wednesday it is still on line 2’s board, and nobody knows whether anyone is acting on it.',
-        ask: 'How should this have gone through the ladder, and what do you need to change now?',
-        reveal: 'Monday at 6:15 the team leader should have marked it red on the board and raised it at 8:30 in tier 2, since the team can’t solve it and purchasing is needed. The supervisor should have taken it to tier 3 at 9:30, where the plant manager gives purchasing an action, with a date. Tuesday at 6:15 line 2’s board should have said: purchasing calls the supplier today, samples to quality.\n\nNow: check where it got stuck, probably between tier 1 and tier 2, and add a fixed question to tier 2: “Which red points from the teams need to come here today?” And the answer always goes back to the team board.',
-      },
       said: 'What you hear in projects: “I’ve raised it three times at the morning meeting. Nothing ever happens with it.”',
       recall: [
         {
           q: 'A cable plant arranges the morning with three tiers. In which order do the meetings run and why?',
-          options: ['From the bottom up: team, team leaders, management, so problems go up the same morning', 'From the top down: management, team leaders, team, so the day’s targets cascade down to the floor', 'In one joint meeting of the whole plant, so nobody misses anything', 'First the team leaders, then management and last the team on the floor'],
+          options: [
+            'From the bottom up: team, team leaders, management, so problems go up the same morning',
+            'From the top down: management, team leaders, team, so the day’s targets cascade down to the floor',
+            'In one joint meeting of the whole plant, so nobody misses anything',
+            'First the team leaders, then management and last the team on the floor',
+          ],
           answer: 'From the bottom up: team, team leaders, management, so problems go up the same morning',
           why: 'Problems arise on the floor; from the bottom up they reach whoever has the means the same morning. Top-down passes targets down, but leaves problems lying.',
         },
         {
           q: 'A start-of-shift meeting takes 25 minutes because the team reads out every KPI on the board, the green ones too. Why do you discuss only the red boxes?',
-          options: ['Because otherwise the team focuses too much on successes', 'Because management already sees the green figures in the report', 'Because green boxes are discussed in tier 2 instead', 'Because the meeting must stay short and be about deviations'],
+          options: [
+            'Because otherwise the team focuses too much on successes',
+            'Because management already sees the green figures in the report',
+            'Because green boxes are discussed in tier 2 instead',
+            'Because the meeting must stay short and be about deviations',
+          ],
           answer: 'Because the meeting must stay short and be about deviations',
           why: 'Green is on plan; attention belongs to what deviates. That keeps the start-of-shift short, a steering moment and not a reporting round.',
         },
         {
           q: 'The team reports a material problem, but there is no agreement on when something must go up. What makes an escalation rule complete?',
-          options: ['A list of the managers per tier and their deputies in case of absence', 'When it goes up, and that the answer is on the team board the next day', 'A maximum on the number of problems the team may report to tier 2 per week', 'Written approval from the department leader for a report going up'],
+          options: [
+            'A list of the managers per tier and their deputies in case of absence',
+            'When it goes up, and that the answer is on the team board the next day',
+            'A maximum on the number of problems the team may report to tier 2 per week',
+            'Written approval from the department leader for a report going up',
+          ],
           answer: 'When it goes up, and that the answer is on the team board the next day',
           why: 'Without a way back the team learns that reporting is pointless. A number list or an approval step arranges the route, but not the answer.',
         },
         {
           kind: 'best',
           q: 'The start-of-shift now takes 45 minutes because everyone reads out their figures. What is your best proposal?',
-          options: ['Split it into separate meetings per KPI, led by the KPI owners', 'Introduce a digital dashboard, so reading out figures is no longer needed', 'Back to 15 minutes, the red items, with an action, owner and date per item', 'Lead the meeting yourself from now on and speed it up'],
+          options: [
+            'Split it into separate meetings per KPI, led by the KPI owners',
+            'Introduce a digital dashboard, so reading out figures is no longer needed',
+            'Back to 15 minutes, the red items, with an action, owner and date per item',
+            'Lead the meeting yourself from now on and speed it up',
+          ],
           answer: 'Back to 15 minutes, the red items, with an action, owner and date per item',
           close: 'Introduce a digital dashboard, so reading out figures is no longer needed',
           why: 'A start-of-shift is a steering moment, not reporting: short, on deviations and with actions. A dashboard (runner-up) helps to see the red and wins when the board is needed at a distance or for several sites, but without the rule of red items with actions it remains a reading round.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You explain the three tiers of tiered meetings. Match each tier to who sits in it.',
+          kind: 'match',
+          pairs: [
+            ['Tier 1', 'The team at its board at the start of the shift'],
+            ['Tier 2', 'The team leaders with their supervisor'],
+            ['Tier 3', 'The supervisors with the plant manager'],
+          ],
+          why: 'The ladder runs from bottom to top: first the team, then the team leaders with their supervisor, and then the supervisors with the plant manager.',
+        },
+        {
+          q: 'Copper wire from a new supplier breaks more often and the team cannot contact the supplier itself. Put the steps in the right order.',
+          kind: 'order',
+          items: [
+            'The team leader marks it red on the board and reports it in tier 1',
+            'The team leader raises it in tier 2 with the supervisor',
+            'The supervisor takes it to tier 3 with the plant manager, who gives purchasing an action',
+            'The answer is on the team board the next morning',
+          ],
+          why: 'The problem goes up step by step until someone has the means for it, and the answer goes back to the team, otherwise the team learns that raising things is pointless.',
         },
       ],
       situation: {
@@ -1795,7 +2063,10 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds how tiered meetings get a 6 a.m. problem to him before 10.',
       terms: [
-        { term: 'Tiered meetings', def: 'A series of short meetings that follow each other every morning, from the team on the floor up to management.' },
+        {
+          term: 'Tiered meetings',
+          def: 'A series of short meetings that follow each other every morning, from the team on the floor up to management.',
+        },
         { term: 'Start-of-shift meeting', def: 'A team’s short stand-up meeting at its board at the start of the shift.' },
         { term: 'KPI board', def: 'A board or screen with a few key figures, often red or green, where the meeting stands.' },
         { term: 'Escalation rule', def: 'The agreement on when a problem goes up a level, and how the answer comes back.' },
@@ -1808,29 +2079,85 @@ export default {
       pre: [
         {
           q: 'The layered process audits on a line have scored 100% green for four months, while scrap, measured the same way as before, rises. What is the most likely explanation?',
-          options: ['The line has had bad luck with a poor batch of raw material', 'The audits are fine, but the problem sits with a line upstream', 'Operators deviate but do not report it because they fear punishment', 'The audit questions are too easy or the auditors do not really look'],
+          options: [
+            'The line has had bad luck with a poor batch of raw material',
+            'The audits are fine, but the problem sits with a line upstream',
+            'Operators deviate but do not report it because they fear punishment',
+            'The audit questions are too easy or the auditors do not really look',
+          ],
           answer: 'The audit questions are too easy or the auditors do not really look',
           why: 'An audit that finds nothing for months while the result gets worse does not measure what matters. Another line or fear of punishment may play a part, but the audits themselves should then still find something.',
         },
       ],
-      teach: [
-        'You met the layered process audit when holding on to results. Now the design. The car industry set it down in CQI-8, a guideline from the AIAG, the American trade body of carmakers and suppliers.\n\nAccording to summaries of the guideline, CQI-8 leaves frequency and questions to the company itself, based on risk. Lower layers audit often and in detail, higher layers less often and more broadly. In DMAIC this belongs to the control plan of Control, worked out in Quality basics (Control plan, measurement and PPAP).',
-        'The audit question is the heart. A good question is about a key point that matters: a step where it went wrong before, a point from the risk analysis or the control plan. It can be answered yes or no by looking: “Is the torque wrench set to 25 Nm and was it calibrated this week?”\n\nKeep an audit short, often five to ten questions and about ten minutes. Rotate questions, so people don’t only watch the familiar ones.',
-        'If the auditor finds a deviation, the first step is to fix on the spot: set the part aside, show the operator the right way, and record it. What can’t be fixed there goes on the action board with an owner.\n\nMeasure two things: the completion rate, the share of planned audits actually done, and what the audits find. If the same deviation keeps coming back, the problem is in the process, not the operator.',
-        'Watch out for audit fatigue: after a few months audits become a ritual. Auditors tick boxes from their desk, questions are so familiar they are always green, and nobody does anything with the outcome.\n\nSignals: a 100% completion rate with zero findings, audits always at the same time, or rising scrap with green audits. Then refresh the questions and have a higher layer walk along.',
-        'Experts argue about scoring. Some give each line a percentage and post league tables; others say that is exactly what leads to kind filling-in, and prefer to look at which findings were resolved.\n\nAn audit is about the process, not about judging people. Say so at the start, and act on it. Sharp question for the quality manager: “Which audit found something last month that made us change something?”',
+      parts: [
+        {
+          id: 'design',
+          title: 'A good audit question',
+          teach: [
+            'The layered process audit is a fixed round of short checks by several layers of management, to see whether the process still runs as agreed. The car industry set it down in CQI-8, a guideline from the AIAG, the American car industry body. CQI-8 leaves frequency and questions to the company itself, based on risk. Lower layers audit often and in detail, higher layers less often and more broadly: for example team leaders daily, supervisors weekly and the plant manager monthly.',
+            'The audit question is the heart. A good question is about a key point that matters: a step where it went wrong before, or a point from the risk analysis or the control plan (the agreements on what you measure and how you step in). It can be answered yes or no by looking: “Is the torque wrench set to 25 Nm and was it calibrated this week?”\n\nKeep an audit short: five to ten questions. Rotate questions, so people don’t only watch the familiar ones.',
+          ],
+          why: [
+            'Frequency follows risk: with high risk you look more often and deeper, with low risk now and then and more broadly is enough. Also, a layer close to the work sees deviations first.',
+            'A question you can answer yes or no by looking is judged the same by every auditor. And what has gone wrong before or is risky is most worth continuing to check.',
+          ],
+          simpler: [
+            'Think of a neighbourhood watch and a mayor. The watch walks the same streets every evening and looks at locks and lights. The mayor now and then looks more widely at the whole district.',
+            'Think of a car inspection: do the brake lights work? Yes or no. Every inspector answers such a question the same way, and it is about something that goes wrong if it is not right.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'findings',
+          title: 'Deviations and counting',
+          teach: [
+            'If the auditor finds a deviation, the first step is to fix on the spot: set the part aside, show the operator the right way, and record it. What can’t be fixed there goes on the action board with an owner.',
+            'Measure two things: the completion rate, the share of planned audits actually done, and what the audits find. If the same deviation keeps coming back, the problem is in the process, not the operator.',
+          ],
+          why: [
+            'A deviation you leave goes on into the product and comes back more expensive later. So you first remove the risk and show the right way, and record it afterwards.',
+            'An audit that is not done checks nothing, and an audit that never finds anything says little. Only both figures together show whether people really look and what comes out.',
+          ],
+          simpler: [
+            'Think of a shop assistant who sees a leaking bottle on the shelf. They take it away at once and wipe the floor. Only afterwards do they report it to purchasing.',
+            'Think of a fire inspection. That the inspector came says something, what they found says more. If the same extinguisher is missing every time, it is not the resident but the building.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'fatigue',
+          title: 'Audit fatigue',
+          teach: [
+            'Watch out for audit fatigue: after a few months audits become a ritual. Auditors tick boxes from their desk, questions are so familiar they are always green, and nobody does anything with the outcome.\n\nSignals: a 100% completion rate with zero findings, audits always at the same time, or rising scrap with green audits. Then refresh the questions and have a higher layer walk along.',
+            'Experts argue about scoring. Some give each line a percentage and post league tables; others say that is exactly what leads to kind filling-in, and prefer to look at which findings were resolved.\n\nAn audit is about the process, not about judging people. Say so at the start, and act on it. Sharp question for the quality manager: “Which audit found something last month that made us change something?”',
+          ],
+          why: [
+            'What is always the same stops being noticed. Familiar questions and a fixed time let people prepare, and if nothing happens with the outcome, the reason to look carefully disappears.',
+            'A league table turns the audit into an assessment, and then filling in kindly is the smartest move. If you look at resolved findings, you reward finding and fixing.',
+          ],
+          simpler: [
+            'Think of a fire drill that is always on Tuesday at ten. Everyone knows, walks out calmly and nobody watches the route any more. Only when the drill surprises do you see where it pinches.',
+            'Think of a school that ranks classes by report grades. Teachers start making the grades look better. If you look instead at what pupils have learned to do, it pays to really help.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a metalworking company layered process audits have run on the welding line for six months. Team leaders do them daily, supervisors weekly, the plant manager monthly. The overview: completion rate 98%, and 97% of answers green. Meanwhile complaints about weld seams rise from 2 to 6 a month. The ten questions haven’t changed since the start; three are about tidiness, none about the welding parameters.',
+            ask: 'What do you see here, and how would you set the audit up again?',
+            reveal: 'Audit fatigue and the wrong questions: the audit measures what is easy to see, not what causes the complaints. With the quality engineer, take the key points from the complaints and the control plan, such as current, wire speed and preheating, and turn them into questions you can answer by looking.\n\nRotate: a fixed core of five questions plus changing ones. Have the plant manager walk along twice in the first month. And from now on report not only the green percentage, but also the findings and what was done about them.',
+          },
+          ask: ['r3', 'c0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a metalworking company layered process audits have run on the welding line for six months. Team leaders do them daily, supervisors weekly, the plant manager monthly. The overview: completion rate 98%, and 97% of answers green. Meanwhile complaints about weld seams rise from 2 to 6 a month. The ten questions haven’t changed since the start; three are about tidiness, none about the welding parameters.',
-        ask: 'What do you see here, and how would you set the audit up again?',
-        reveal: 'Audit fatigue and the wrong questions: the audit measures what is easy to see, not what causes the complaints. With the quality engineer, take the key points from the complaints and the control plan, such as current, wire speed and preheating, and turn them into questions you can answer by looking.\n\nRotate: a fixed core of five questions plus changing ones. Have the plant manager walk along twice in the first month. And from now on report not only the green percentage, but also the findings and what was done about them.',
-      },
       said: 'What you hear in projects: “The audits are all green. So the problem must be somewhere else.”',
       recall: [
         {
           q: 'On a welding line complaints about welds rise, while the audit questions are about tidiness. Which question do you add?',
-          options: ['“Does the operator know the welding standard by heart and can he explain it?”', '“Is the workplace file of the welding line complete and signed by the team leader?”', '“Has the welding line been approved by quality this year?”', '“Are current and wire speed set to the values of the control plan?”'],
+          options: [
+            '“Does the operator know the welding standard by heart and can he explain it?”',
+            '“Is the workplace file of the welding line complete and signed by the team leader?”',
+            '“Has the welding line been approved by quality this year?”',
+            '“Are current and wire speed set to the values of the control plan?”',
+          ],
           answer: '“Are current and wire speed set to the values of the control plan?”',
           why: 'A good question is about a key point that matters and can be answered yes or no by looking. Quizzing the operator or checking a file does not touch the process.',
         },
@@ -1844,15 +2171,49 @@ export default {
         },
         {
           q: 'During a layered audit the plant manager sees an operator skip a key step. What does he do first?',
-          options: ['Note it and pass it to the department leader at the end of the day', 'Plan a repeat training for the shift in the following week', 'Fix it on the spot: set the part aside and show the right way', 'Put the deviation on the action board with an owner and a date'],
+          options: [
+            'Note it and pass it to the department leader at the end of the day',
+            'Plan a repeat training for the shift in the following week',
+            'Fix it on the spot: set the part aside and show the right way',
+            'Put the deviation on the action board with an owner and a date',
+          ],
           answer: 'Fix it on the spot: set the part aside and show the right way',
           why: 'First remove the risk and show how it is done, then note it and see whether it happens more often. The action board is for what cannot be done on the spot.',
         },
         {
           q: 'A quality manager shows six months of audit results. Which signal in it points most strongly to audit fatigue?',
-          options: ['A completion rate of nearly 100% and months without findings', 'A few missed audits during the summer holidays and Christmas', 'An audit that finds a new deviation at an important key point', 'A higher layer that comes along on an audit on the floor for the first time'],
+          options: [
+            'A completion rate of nearly 100% and months without findings',
+            'A few missed audits during the summer holidays and Christmas',
+            'An audit that finds a new deviation at an important key point',
+            'A higher layer that comes along on an audit on the floor for the first time',
+          ],
           answer: 'A completion rate of nearly 100% and months without findings',
           why: 'Every process deviates sometimes; never finding anything usually means nobody is really looking. Missed audits in holidays, a new finding and a higher layer joining are part of a living system.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You go through the parts of the audit with a quality manager. Match each description to the term.',
+          kind: 'match',
+          pairs: [
+            ['Setting the part aside and showing the operator the right way', 'Fix on the spot'],
+            ['The share of planned audits actually done', 'Completion rate'],
+            ['A question about a key point, answerable yes or no by looking', 'Audit question'],
+            ['Audits that have become a ritual that nobody acts on', 'Audit fatigue'],
+          ],
+          why: 'Fixing on the spot removes the risk, the completion rate counts the audits done, the audit question is about a key point and audit fatigue is the audit as a ritual.',
+        },
+        {
+          q: 'The audits on the welding line are green, but complaints rise. Put the steps to set the audit up again in the right order.',
+          kind: 'order',
+          items: [
+            'Take the key points from the complaints and the control plan',
+            'Turn them into questions you answer yes or no by looking',
+            'Rotate: a fixed core of five questions plus changing ones',
+            'Have the plant manager walk along and report the findings too',
+          ],
+          why: 'First you work out what causes the complaints, then you turn that into questions to look at, then you keep them fresh, and last you make the outcome visible and have a higher layer look along.',
         },
       ],
       situation: {
