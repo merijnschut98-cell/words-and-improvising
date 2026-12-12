@@ -574,4 +574,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | eng.process as micro lessons | sonnet | 82 | 45 min | 261k | 16 lessons, 63 parts, 80 whys and simpler texts, 6 pinned slots retyped, 4 calc items; review started |
 | 2026-12-12 | Review eng.process micro lessons | sonnet | 44 | 17 min | 346k | 5 repeated recall/pre, ~12 long keys, 9 duplicate pictures, 7 facts (pinch dTmin, scheduling 9 h, milk powder rate) |
 | 2026-12-12 | eng.drawings as micro lessons | sonnet | 87 | 51 min | 258k | 16 lessons, ~75 parts, 80 whys and simpler texts, 2 pinned slots retyped, 4 calc items; review started |
-| 2026-12-12 | Review eng.drawings micro lessons | sonnet | ? | ? | ? | 16 long keys, 11 simpler texts (8 duplicates, reversed cistern and Fahrenheit pictures), 6 repeated questions, MOC defined, facts checked |
+| 2026-12-12 | Review eng.drawings micro lessons | sonnet | 60 | 17 min | 353k | 16 long keys, 11 simpler texts (8 duplicates, reversed cistern and Fahrenheit pictures), 6 repeated questions, MOC defined, facts checked |
