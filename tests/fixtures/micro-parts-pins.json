@@ -1304,6 +1304,29 @@
       "sunk",
       "kill",
       "ask"
+    ],
+    "pm.run.rhythm": [
+      "three",
+      "agenda",
+      "minutes",
+      "people"
+    ],
+    "pm.run.team": [
+      "power",
+      "capacity",
+      "manager"
+    ],
+    "pm.run.conflict": [
+      "interests",
+      "team",
+      "talk",
+      "client"
+    ],
+    "pm.run.workstreams": [
+      "split",
+      "seams",
+      "misses",
+      "system"
     ]
   }
 }

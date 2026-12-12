@@ -1518,18 +1518,86 @@ export default {
           why: 'Alleen een punt dat om ja of nee vraagt levert een besluit op; een open vraag over voortgang, resultaten of de volgende fase levert een gesprek op.',
         },
       ],
-      teach: [
-        'Een project draait op drie overleggen. Een stand-up: 15 minuten staand bij een whiteboard, twee of drie keer per week, waarin ieder zegt wat hij af heeft, wat de volgende stap is en wat hem tegenhoudt. Het komt uit agile methodes zoals Scrum: werken in korte cycli.\n\nEen wekelijks teamoverleg, 45 tot 60 minuten: voortgang, blokkades, benodigde besluiten. En een stuurgroep elke vier tot zes weken, 60 tot 90 minuten: de sponsor, de senior manager die eigenaar is van doel en budget, plus een paar afdelingshoofden.',
-        'Agenda’s die eindigen in besluiten. Label elk punt: besluiten, bespreken of informeren.\n\nSchrijf besluitpunten als vraag: “Breiden we de pilot vanaf week 12 uit naar regio Noord?” Stuur de agenda twee dagen vooraf, met een besluitnotitie: één A4 met de vraag, de opties, jouw advies en de deadline. Informatiepunten gaan in een schriftelijke update, niet in het overleg.',
-        'De notulen zijn het schriftelijke verslag van een overleg. Houd ze bij besluiten en acties, verder niks: wat is besloten, wie doet wat voor wanneer. Stuur ze dezelfde dag.\n\nBegin het volgende overleg met de acties. Als acties steeds uitlopen, zegt dat meer over het project dan welke statusslide ook. Stel de scherpe vraag: “Welke acties van vorige week zijn af?”',
-        'De mensenkant: mensen bij de klant verzuipen in overleggen. Elk overleg dat jij toevoegt kost ze uren. Houd de jouwe kort, begin op tijd, stop eerder als het kan, en zeg af als er niets te besluiten is.\n\nZegt de sponsor de stuurgroep steeds af, dan is dat een signaal, geen pech. Vraag: “Is dit nog het goede moment, of moeten we een andere manier vinden waarop jij beslist?” Het overlegritme loopt door alle fasen van DMAIC en is in Improve het drukst.',
-        'Wat misgaat: het weekoverleg groeit naar twaalf mensen die alleen luisteren, en de stuurgroep wordt een diavoorstelling waarin niks besloten wordt.\n\nExperts verschillen over hoe vaak je overlegt. Agile teams, die fulltime in korte cycli werken, zweren bij een dagelijkse stand-up; klantteams die parttime meedraaien hebben vaak genoeg aan twee per week. Test het: loopt een stand-up steeds over de 15 minuten, of noemt niemand ooit een blokkade, verander dan de vorm.',
+      parts: [
+        {
+          id: 'three',
+          title: 'Drie overleggen',
+          teach: [
+            'Een project zonder vast ritme leeft van losse mails en gangpraatjes. Een project draait op drie overleggen. Een stand-up: 15 minuten staand bij een whiteboard, twee of drie keer per week, waarin ieder zegt wat hij af heeft, wat de volgende stap is en wat hem tegenhoudt. Het komt uit agile methodes zoals Scrum: werken in korte rondes.',
+            'Een wekelijks teamoverleg, 45 tot 60 minuten: voortgang, blokkades, benodigde besluiten. En een stuurgroep elke vier tot zes weken, 60 tot 90 minuten: de sponsor, de senior manager die eigenaar is van doel en budget, plus een paar afdelingshoofden.',
+          ],
+          why: [
+            'Kort en vaak houdt blokkades klein: wat vandaag vastloopt, hoort de rest binnen een paar dagen in plaats van na weken. Staand blijft het vanzelf kort.',
+            'Elk overleg heeft een ander tempo en een andere vraag: het team draait op dagen, de stuurgroep beslist over weken. Zo komt elke vraag bij het overleg dat erover kan beslissen.',
+          ],
+          simpler: [
+            'Denk aan een voetbalteam dat voor de wedstrijd kort bij elkaar staat: wie speelt waar, wie is geblesseerd. Geen lange uitleg, alleen wat nu nodig is. Een stand-up is dat korte kringetje.',
+            'Denk aan een bedrijf met een kort dagelijks werkoverleg, een wekelijks overleg van de afdeling en een jaargesprek met de eigenaar. Elk niveau praat over wat daar thuishoort en niet over alles tegelijk.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.rhythm.three',
+              alt: 'Tabel van de drie projectoverleggen: stand-up, wekelijks teamoverleg en stuurgroep, elk met duur en frequentie.',
+            },
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'agenda',
+          title: 'Agenda’s die in besluiten eindigen',
+          teach: [
+            'Agenda’s die eindigen in besluiten. Label elk punt: besluiten, bespreken of informeren.\n\nSchrijf besluitpunten als vraag: “Breiden we de pilot vanaf week 12 uit naar regio Noord?”',
+            'Stuur de agenda twee dagen vooraf, met een besluitnotitie: één A4 met de vraag, de opties, jouw advies en de deadline. Informatiepunten gaan in een schriftelijke update, niet in het overleg.',
+          ],
+          why: [
+            'Een open onderwerp nodigt uit tot praten en een ja-neevraag tot kiezen. Wie weet wat er gevraagd wordt, komt voorbereid en het overleg eindigt met een antwoord.',
+            'Lezen kan iedereen alleen en sneller dan voorlezen. De overlegtijd die je zo bespaart, kan naar wat alleen samen kan: kiezen.',
+          ],
+          simpler: [
+            'Denk aan een vriendengroep die vraagt: waar gaan we eten? Het gesprek duurt een uur. Vraag je: Italiaan of Thai, stem nu? Dan is het in een minuut klaar. Een besluitpunt als vraag werkt zo.',
+            'Denk aan een school die mededelingen per mail stuurt, zodat de ouderavond over keuzes kan gaan en niet over het voorlezen van mededelingen. Wat je kunt lezen, hoef je niet samen te horen.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'minutes',
+          title: 'Notulen en acties',
+          teach: [
+            'De notulen zijn het schriftelijke verslag van een overleg. Houd ze bij besluiten en acties, verder niks: wat is besloten, wie doet wat voor wanneer. Stuur ze dezelfde dag.',
+            'Begin het volgende overleg met de acties. Als acties steeds uitlopen, zegt dat meer over het project dan welke statusslide ook. Stel de scherpe vraag: “Welke acties van vorige week zijn af?”',
+          ],
+          why: [
+            'Een kort verslag wordt gelezen en uitgevoerd, een volledig verslag niet. Met een eigenaar en een datum bij elke actie weet iedereen wie het moet doen en wanneer het gecontroleerd wordt.',
+            'Een actie die niet wordt nagelopen, wordt vanzelf niet gedaan, want niemand merkt het. Wie begint met de acties, laat zien dat afspraken ertoe doen.',
+          ],
+          simpler: [
+            'Denk aan een boodschappenlijstje na een gesprek thuis: wie haalt wat, wanneer. Niemand wil het hele gesprek teruglezen. Een kort lijstje wordt gebruikt, een lang verslag blijft liggen.',
+            'Denk aan de afspraak om de volgende week de gootsteen te repareren. Als niemand de week erna vraagt of het gedaan is, blijft de lekkage bestaan. Een korte vraag aan het begin houdt de belofte levend.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een project om stilstand (downtime: de uren dat een lijn stilstaat terwijl hij zou moeten draaien) terug te dringen bij een frisdrankfabriek. Stand-up maandag en donderdag om 08:30 bij het bord op de vloer, 15 minuten, vijf mensen.\n\nWeekoverleg dinsdag 13:00, 45 minuten: 10 minuten acties, 15 minuten voortgang tegen de planning op één A4, 15 minuten twee besluiten (welke lijn hierna, of we de leverancier erbij halen), 5 minuten volgende week. Stuurgroep elke vijf weken, 60 minuten, drie besluitpunten, besluitnotitie de vrijdag ervoor verstuurd.\n\nNa de eerste stuurgroep past het verslag op een half A4: drie besluiten, vier acties, om 16:00 dezelfde dag verstuurd.',
+          },
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'people',
+          title: 'Overlegmoe en afzeggende sponsors',
+          teach: [
+            'De mensenkant: mensen bij de klant verzuipen in overleggen. Elk overleg dat jij toevoegt kost ze uren. Houd de jouwe kort, begin op tijd, stop eerder als het kan, en zeg af als er niets te besluiten is.\n\nZegt de sponsor de stuurgroep steeds af, dan is dat een signaal, geen pech. Vraag: “Is dit nog het goede moment, of moeten we een andere manier vinden waarop jij beslist?”',
+            'Wat misgaat: het weekoverleg groeit naar twaalf mensen die alleen luisteren, en de stuurgroep wordt een diavoorstelling waarin niks besloten wordt.\n\nExperts verschillen over hoe vaak je overlegt. Agile teams, die fulltime in korte rondes werken, zweren bij een dagelijkse stand-up; klantteams die parttime meedraaien hebben vaak genoeg aan twee per week. Test het: loopt een stand-up steeds over de 15 minuten, of noemt niemand ooit een blokkade, verander dan de vorm.',
+          ],
+          why: [
+            'Uren in overleg komen van het eigenlijke werk, en wie al vol zit, ervaart een extra overleg als een aanslag. Wie steeds afzegt, laat zien dat het ritme niet bij zijn agenda past.',
+            'Een overleg krijgt de neiging te groeien tot iedereen erbij zit, ook wie niets te beslissen heeft. Zonder besluit wordt het een rondje voorlezen, en dat kost tijd zonder opbrengst.',
+          ],
+          simpler: [
+            'Denk aan een buurtvereniging waar elke week een vergadering is. Wie al twee verenigingen heeft, zegt vaak af en haakt dan helemaal af. Kijken of een andere vorm past houdt hem erbij.',
+            'Denk aan een schoolreisje waarbij de hele klas steeds in één rij moet wachten op de leerkracht. Het gaat sneller als kleine groepjes zelf voortgaan en alleen samenkomen voor wat echt iedereen aangaat.',
+          ],
+          ask: ['r2'],
+        },
       ],
-      pictures: [{ id: 'pm.run.rhythm.three', after: 0, alt: 'Tabel van de drie projectoverleggen: stand-up, wekelijks teamoverleg en stuurgroep, elk met duur en frequentie.' }],
-      example: {
-        kind: 'worked',
-        text: 'Een project om stilstand (downtime: de uren dat een lijn stilstaat terwijl hij zou moeten draaien) terug te dringen bij een frisdrankfabriek. Stand-up maandag en donderdag om 08:30 bij het bord op de vloer, 15 minuten, vijf mensen.\n\nWeekoverleg dinsdag 13:00, 45 minuten: 10 minuten acties, 15 minuten voortgang tegen de planning op één A4, 15 minuten twee besluiten (welke lijn hierna, of we de leverancier erbij halen), 5 minuten volgende week. Stuurgroep elke vijf weken, 60 minuten, drie besluitpunten, besluitnotitie de vrijdag ervoor verstuurd.\n\nNa de eerste stuurgroep past het verslag op een half A4: drie besluiten, vier acties, om 16:00 dezelfde dag verstuurd.',
-      },
       said: 'Wat je hoort in projecten: “Wéér een overleg? Ik zit nu al de halve week in overleggen over overleggen.”',
       recall: [
         {
@@ -1555,6 +1623,30 @@ export default {
           options: ['Binnen een kwartier checken wat af is, wat de volgende stap is en wat blokkeert', 'De planning voor de komende maanden uitgebreid bespreken met het hele team', 'De sponsor informeren over de status en de gevraagde besluiten', 'De prioriteiten van het team herzien en de taken opnieuw verdelen'],
           answer: 'Binnen een kwartier checken wat af is, wat de volgende stap is en wat blokkeert',
           why: 'Kort en vaak, zodat blokkades binnen dagen boven komen in plaats van binnen weken. Planning en besluiten horen in het weekoverleg en de stuurgroep.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt een nieuwe collega uit hoe de overleggen van het project verschillen. Koppel elk overleg aan wat daar thuishoort.',
+          kind: 'match',
+          pairs: [
+            ['Stand-up', 'Kort staand: wat is af, wat is de volgende stap en wat houdt je tegen'],
+            ['Wekelijks teamoverleg', 'Voortgang, blokkades en benodigde besluiten'],
+            ['Stuurgroep', 'Besluiten van de sponsor en senior managers, elke vier tot zes weken'],
+            ['Notulen', 'Verslag met alleen besluiten en acties, dezelfde dag verstuurd'],
+          ],
+          why: 'Elk overleg heeft zijn eigen tempo en vraag; de notulen leggen vast wat is besloten en wie wat doet.',
+        },
+        {
+          q: 'Je bereidt een besluitpunt voor de stuurgroep voor. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Label het punt als besluiten, bespreken of informeren',
+            'Schrijf het besluitpunt als een ja-neevraag',
+            'Maak de besluitnotitie met de vraag, de opties, je advies en de deadline',
+            'Stuur de agenda en de notitie twee dagen vooraf',
+          ],
+          why: 'Eerst bepaal je wat voor punt het is, dan formuleer je het als vraag, dan werk je het uit en stuur je het op tijd.',
         },
       ],
       situation: {
@@ -1600,17 +1692,63 @@ export default {
           why: 'Mensen bij de klant doen projecten naast hun baan; als het druk wordt, verliest het project. Ga eerst uit van capaciteit, niet van houding.',
         },
       ],
-      teach: [
-        'Leidinggeven zonder macht betekent werk gedaan krijgen door mensen die niet aan jou rapporteren. Je team rapporteert aan hun lijnmanager, de baas die hun prioriteiten zet en ze beoordeelt. Je stuurt met wat je hebt: duidelijkheid, hulp en erkenning.\n\nMensen werken aan een project als het hun eigen pijn oplost, als voortgang zichtbaar is, en als hun naam aan het succes hangt. Vraag vroeg: “Wat zou dit project voor jou de moeite waard maken?”',
-        'Een toezegging die standhoudt is klein, concreet en in eigen woorden. Niet “kun je even naar de data kijken?” maar “wat kun je donderdag af hebben?”\n\nLaat ze het hardop zeggen in het teamoverleg en schrijf het op het bord. Check het in het volgende overleg. Mensen houden zich aan beloftes die ze in het openbaar deden; de psycholoog Robert Cialdini noemt dat commitment en consistentie.',
-        'Levert iemand niet, ga dan eerst uit van capaciteit, niet van houding. Capaciteit is het aantal uren dat iemand naast zijn gewone werk echt vrij heeft voor jouw project. Vraag het in een één-op-ééngesprek, met z’n tweeën: “Ik zag dat de analyse er nog niet is. Wat zit er in de weg?”\n\nVaak is het het gewone werk, een leidinggevende die van niks weet, of een onduidelijke taak. Help het weg te halen: kleiner stuk, duidelijkere taak, of een belletje naar de lijnmanager voor tijd.',
-        'Blijft het gebeuren, praat dan met de leidinggevende, maar vertel het de persoon eerst: “Ik ga je leidinggevende vragen of je de vier uur per week kunt krijgen die we afspraken. Is dat goed?” Ga nooit om iemand heen.\n\nEn geef hardop erkenning: noem in de stuurgroep wie het werk gedaan heeft. Zichtbare waardering van senior mensen is een van de weinige beloningen die jij kunt geven.',
-        'Maak capaciteit aan het begin expliciet: “vier uur per week, dinsdagochtend, afgesproken met je leidinggevende” is beter dan “hij helpt waar hij kan”. Wie voor 20% op je project zit, heeft één dag per week, min overleggen.\n\nEen veelgemaakte fout: de consultant doet stilletjes de taken van de klant om op schema te blijven. De planning ziet er goed uit, maar niemand bij de klant kan het straks zelf. Vraag jezelf wekelijks: “Wiens handen deden het werk van deze week?”',
+      parts: [
+        {
+          id: 'power',
+          title: 'Sturen zonder baas te zijn',
+          teach: [
+            'Leidinggeven zonder macht betekent werk gedaan krijgen door mensen die niet aan jou rapporteren. Je team rapporteert aan hun lijnmanager, de baas die hun prioriteiten zet en ze beoordeelt. Je stuurt met wat je hebt: duidelijkheid, hulp en erkenning.\n\nMensen werken aan een project als het hun eigen pijn oplost, als voortgang zichtbaar is, en als hun naam aan het succes hangt. Vraag vroeg: “Wat zou dit project voor jou de moeite waard maken?”',
+            'Een toezegging die standhoudt is klein, concreet en in eigen woorden. Niet “kun je even naar de data kijken?” maar “wat kun je donderdag af hebben?”\n\nLaat ze het hardop zeggen in het teamoverleg en schrijf het op het bord. Check het in het volgende overleg. Mensen houden zich aan beloftes die ze in het openbaar deden; de psycholoog Robert Cialdini noemt dat commitment en consistentie.',
+          ],
+          why: [
+            'Jij kunt niemand straffen of belonen met salaris, dus werkt alleen wat de ander zelf wil. Wie ziet wat het hem oplevert, maakt er uit eigen beweging tijd voor vrij.',
+            'Wie iets hardop voor collega’s zegt, wil niet inconsequent lijken. Een belofte die van henzelf komt, voelt als hun eigen woord, en dat breken ze minder snel.',
+          ],
+          simpler: [
+            'Denk aan een vrijwilliger bij de sportclub: de voorzitter kan hem niets bevelen. Hij komt omdat hij het leuk vindt, zijn werk gezien wordt en hij zich ergens thuis voelt. Zo werkt een projectteam zonder macht ook.',
+            'Denk aan iemand die aan vrienden vertelt dat hij gaat stoppen met roken. Nu weten ze het, en dat maakt volhouden makkelijker dan een stille voorgenomen belofte. Een toezegging voor het team werkt zo.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'capacity',
+          title: 'Als iemand niet levert',
+          teach: [
+            'Levert iemand niet, ga dan eerst uit van capaciteit, niet van houding. Capaciteit is het aantal uren dat iemand naast zijn gewone werk echt vrij heeft voor jouw project. Vraag het in een één-op-ééngesprek, met z’n tweeën: “Ik zag dat de analyse er nog niet is. Wat zit er in de weg?”',
+            'Vaak is het het gewone werk, een leidinggevende die van niks weet, of een onduidelijke taak. Help het weg te halen: kleiner stuk, duidelijkere taak, of een belletje naar de lijnmanager voor tijd.\n\nMaak capaciteit aan het begin expliciet: “vier uur per week, dinsdagochtend, afgesproken met je leidinggevende” is beter dan “hij helpt waar hij kan”. Wie voor 20% op je project zit, heeft één dag per week, min overleggen.',
+          ],
+          why: [
+            'Meestal zit de oorzaak in het gewone werk dat voorgaat, niet in onwil. Een vraag naar het obstakel levert dus de echte reden, terwijl een waarom-vraag een verdediging oproept.',
+            'Een afspraak met uren en een moment is controleerbaar, “waar hij kan” niet. Wie het begin vastlegt, voorkomt dat de leidinggevende later zegt dat hij er nooit van wist.',
+          ],
+          simpler: [
+            'Denk aan een buurman die je beloofde te helpen verhuizen maar niet komt. Vraag je “waarom liet je me zitten?”, dan verdedigt hij zich. Vraag je “wat kwam er tussen?”, dan hoor je dat zijn auto kapot was.',
+            'Denk aan een oppas: “ik kom wel eens langs” helpt je niet, “dinsdag van vier tot zes” wel. Dan kun je je week plannen. Met uren voor een projectteamlid is dat net zo.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'manager',
+          title: 'Lijnmanager, erkenning, valkuil',
+          teach: [
+            'Blijft het gebeuren, praat dan met de leidinggevende, maar vertel het de persoon eerst: “Ik ga je leidinggevende vragen of je de vier uur per week kunt krijgen die we afspraken. Is dat goed?” Ga nooit om iemand heen.\n\nEn geef hardop erkenning: noem in de stuurgroep, het overleg met de sponsor en andere senior mensen, wie het werk gedaan heeft. Zichtbare waardering van senior mensen is een van de weinige beloningen die jij kunt geven.',
+            'Een veelgemaakte fout: de consultant doet stilletjes de taken van de klant om op schema te blijven. De planning ziet er goed uit, maar niemand bij de klant kan het straks zelf. Vraag jezelf wekelijks: “Wiens handen deden het werk van deze week?”',
+          ],
+          why: [
+            'Wie ontdekt dat je achter zijn rug om naar zijn baas ging, vertrouwt je niet meer. Zichtbare waardering is wat jij wel kunt geven, en senior mensen die iemand noemen, tellen voor die persoon zwaar.',
+            'Het werk zelf doen lost het tekort aan capaciteit niet op maar verbergt het. Als jij weggaat, verdwijnt ook de kennis, en blijft de klant zonder wat hij moest leren.',
+          ],
+          simpler: [
+            'Denk aan een collega die bij de chef over je klaagt zonder het eerst tegen jou te zeggen. Je voelt je verraden. Zegt de chef daarentegen tijdens de borrel dat jij het gedaan hebt, dan voel je je gezien.',
+            'Denk aan een ouder die het huiswerk van het kind maakt: de opdracht is op tijd klaar en het cijfer is goed. Bij de toets blijkt dat het kind niets geleerd heeft. De klant is dat kind.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een levensmiddelenfabriek zou onderhoudsengineer Ahmed donderdag een storingslijst opleveren. Het is maandag, er is niks.\n\nJe vraagt hem mee voor koffie: “De lijst is er nog niet. Wat zit er in de weg?” Hij vertelt dat twee storingen vorige week zijn tijd opslokten en dat zijn leidinggevende vroeg die voorrang te geven. Je maakt de taak kleiner: alleen de top 10 storingen van lijn 3, voor woensdag.\n\nDaarna vraag je zijn leidinggevende om de vier uur per week die aan het begin waren afgesproken, nadat je Ahmed hebt gezegd dat je dat zou doen. Woensdag ligt de lijst er. In de stuurgroep zeg je: “Uit de lijst van Ahmed blijkt dat 60% van de stilstand uit drie oorzaken komt.”',
+          },
+          ask: ['r2', 'r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een levensmiddelenfabriek zou onderhoudsengineer Ahmed donderdag een storingslijst opleveren. Het is maandag, er is niks.\n\nJe vraagt hem mee voor koffie: “De lijst is er nog niet. Wat zit er in de weg?” Hij vertelt dat twee storingen vorige week zijn tijd opslokten en dat zijn leidinggevende vroeg die voorrang te geven. Je maakt de taak kleiner: alleen de top 10 storingen van lijn 3, voor woensdag.\n\nDaarna vraag je zijn leidinggevende om de vier uur per week die aan het begin waren afgesproken, nadat je Ahmed hebt gezegd dat je dat zou doen. Woensdag ligt de lijst er. In de stuurgroep zeg je: “Uit de lijst van Ahmed blijkt dat 60% van de stilstand uit drie oorzaken komt.”',
-      },
       said: 'Wat je hoort in projecten: “Sorry, ik ben er gewoon nog niet aan toegekomen. Het gewone werk gaat voor, snap je.”',
       recall: [
         {
@@ -1636,6 +1774,36 @@ export default {
           options: ['Onder vier ogen, zodat niemand zich buitengesloten voelt', 'Hardop, ook in de stuurgroep, met zijn naam erbij', 'In het eindrapport van het project, bij de dankwoorden', 'Met een persoonlijk bedankje zodra het project voorbij is'],
           answer: 'Hardop, ook in de stuurgroep, met zijn naam erbij',
           why: 'Zichtbare erkenning van senior mensen is een van de weinige beloningen die jij kunt geven. Onder vier ogen of aan het eind van het project mist dat effect.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je oefent met een collega hoe je omgaat met een teamlid dat niet levert. Koppel elke situatie aan de beste reactie.',
+          kind: 'match',
+          pairs: [
+            ['Een teamlid mist voor het eerst een deadline', 'Vragen wat er in de weg zit, zonder schuldvraag'],
+            ['Het gewone werk van het teamlid voert steeds de boventoon', 'De taak kleiner maken of om tijd vragen bij de lijnmanager'],
+            ['Je gaat de lijnmanager om uren vragen', 'Het teamlid eerst vertellen dat je dat gaat doen'],
+            ['Het werk is gedaan', 'Hardop de naam noemen bij senior mensen'],
+          ],
+          why: 'Bij elke stap sta je naast de persoon: obstakel zoeken, eerlijk zijn over de lijnmanager en het resultaat zichtbaar maken.',
+        },
+        {
+          q: 'Welke dingen helpen een toezegging van een teamlid waar te maken? Kies alle goede.',
+          kind: 'all',
+          options: [
+            'De taak groter maken dan hij zelf noemde, om zeker te zijn',
+            'Hem de toezegging hardop laten zeggen in het teamoverleg',
+            'De toezegging opschrijven op het bord en in het volgende overleg nagaan',
+            'De taak klein en concreet maken, met een duidelijk moment',
+            'De afspraak in een mail aan zijn leidinggevende zetten, zonder het in het overleg te noemen',
+          ],
+          answers: [
+            'Hem de toezegging hardop laten zeggen in het teamoverleg',
+            'De toezegging opschrijven op het bord en in het volgende overleg nagaan',
+            'De taak klein en concreet maken, met een duidelijk moment',
+          ],
+          why: 'Klein, concreet, in eigen woorden en in het openbaar: zo wordt de belofte van hem en wordt ze nagegaan.',
         },
       ],
       situation: {
@@ -1681,19 +1849,73 @@ export default {
           why: 'Achter standpunten zitten belangen, en aan belangen kun je vaak allebei voldoen. Het verschil delen lost niets op en kiezen zet de ander schaakmat.',
         },
       ],
-      teach: [
-        'Standpunten tegenover belangen, uit het boek Getting to Yes van Fisher en Ury (1981). Een standpunt is wat iemand zegt te willen: “geen stops door de week”. Een belang is waarom: “we mogen de wekelijkse levering aan onze grootste klant niet missen”.\n\nStandpunten botsen; belangen vaak niet. Misschien werkt een stop van vier uur op maandagochtend, als de order al de deur uit is, voor allebei. Vraag “waar heb je het voor nodig?” en “waar maak je je zorgen over?”',
-        'In het team: luister eerst apart naar beide kanten. Kies geen kant, ook niet als een van de twee gelijk heeft.\n\nBreng ze daarna samen met de belangen op tafel: “Jullie willen allebei dat de lijn betrouwbaar draait. Jullie verschillen over wanneer je hem stilzet.” Zoek opties die beide dienen, en beslis op objectieve criteria, feiten die beide kanten vooraf accepteren, zoals stilstanduren of gemiste leveringen, niet op wie het hardst roept.',
-        'Een lastig gesprek is het gesprek dat je liever uit de weg gaat. Voer het in vier stappen.\n\nWat ik zag, feitelijk: “Deze maand was de data twee keer niet klaar op maandag.” Het effect: “Het planningsoverleg beslist dan op gevoel.” Vraag naar hun kijk, en luister: “Hoe zie jij het?”\n\nSpreek samen de volgende stap af. Bereid de eerste zin voor; de rest volgt.',
-        'Met de klant: als een manager je project de schuld geeft, verdedig je dan niet in de zaal. “Ik hoor dat je niet tevreden bent over hoe dit loopt. Kunnen we morgen twintig minuten nemen om het door te lopen?”\n\nGebruik dan dezelfde vier stappen. Weet je niet wat je moet doen, haal de mensen dan uit elkaar, praat met ieder apart, en vraag een senior collega voordat je iets doet.',
-        'Ken de BATNA (best alternative to a negotiated agreement) van elke kant, ook een begrip uit Getting to Yes: het beste alternatief als er geen afspraak komt. Zonder gezamenlijke stop is het alternatief voor onderhoud een storing, en voor productie een gemiste levering. Wie dat ziet, vindt een afspraak aantrekkelijker.\n\nWat misgaat: het verschil delen. Twee uur in plaats van vier maakt niemand blij en lost niks op. En sommige conflicten gaan over waarden of status, niet over belangen; escaleer dan naar iemand die kan beslissen.',
+      parts: [
+        {
+          id: 'interests',
+          title: 'Standpunt of belang',
+          teach: [
+            'Standpunten tegenover belangen, uit het boek Getting to Yes van Fisher en Ury (1981). Een standpunt is wat iemand zegt te willen: “geen stops door de week”. Een belang is waarom: “we mogen de wekelijkse levering aan onze grootste klant niet missen”.\n\nStandpunten botsen; belangen vaak niet. Misschien werkt een stop van vier uur op maandagochtend, als de order al de deur uit is, voor allebei. Vraag “waar heb je het voor nodig?” en “waar maak je je zorgen over?”',
+          ],
+          why: [
+            'Twee mensen kunnen niet allebei “ja” krijgen op hetzelfde standpunt, maar vaak wel op hun onderliggende zorg. Wie het waarom kent, kan een oplossing bedenken die dat waarom dient.',
+          ],
+          simpler: [
+            'Twee kinderen willen allebei de laatste sinaasappel. Vraagt de ouder waarvoor, dan wil de een het sap en de ander de schil voor een cake. Ze krijgen allebei wat ze nodig hebben, terwijl ruzie over de hele sinaasappel niets oplost.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'team',
+          title: 'Conflict in het team',
+          teach: [
+            'In het team: luister eerst apart naar beide kanten. Kies geen kant, ook niet als een van de twee gelijk heeft.\n\nBreng ze daarna samen met de belangen op tafel: “Jullie willen allebei dat de lijn betrouwbaar draait. Jullie verschillen over wanneer je hem stilzet.” Zoek opties die beide dienen, en beslis op objectieve criteria, feiten die beide kanten vooraf accepteren, zoals stilstanduren of gemiste leveringen, niet op wie het hardst roept.',
+            'Ken de BATNA (best alternative to a negotiated agreement) van elke kant, ook een begrip uit Getting to Yes: het beste alternatief als er geen afspraak komt. Zonder gezamenlijke stop is het alternatief voor onderhoud een storing, en voor productie een gemiste levering. Wie dat ziet, vindt een afspraak aantrekkelijker.\n\nWat misgaat: het verschil delen. Twee uur in plaats van vier maakt niemand blij en lost niks op. En sommige conflicten gaan over waarden of status, niet over belangen; escaleer dan naar iemand die kan beslissen.',
+          ],
+          why: [
+            'Apart luisteren haalt het publiek weg, waardoor mensen eerlijker zijn. Een criterium dat beide kanten vooraf accepteren, maakt de uitkomst een uitkomst van feiten in plaats van macht.',
+            'Wie ziet wat zonder afspraak dreigt, gaat een afspraak meer waarderen. Het verschil delen negeert de belangen: het levert een getal op dat niemand dient.',
+          ],
+          simpler: [
+            'Denk aan twee buren in ruzie over een heg. Praat je eerst met ieder apart, dan vertellen ze eerlijk wat hen dwarszit. Meet je daarna samen de erfgrens op een kadasterkaart, dan beslist de kaart en niet wie het hardst praat.',
+            'Denk aan twee mensen die een huis verkopen. Weet de koper dat hij anders nog maanden in een huurflat zit en de verkoper dat het huis anders leegstaat, dan zoeken ze eerder een prijs. Het gemiddelde van de bieding past meestal bij niemand.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'talk',
+          title: 'Het lastige gesprek',
+          teach: [
+            'Een lastig gesprek is het gesprek dat je liever uit de weg gaat. Voer het in vier stappen.\n\nWat ik zag, feitelijk: “Deze maand was de data twee keer niet klaar op maandag.” Het effect: “Het planningsoverleg beslist dan op gevoel.” Vraag naar hun kijk, en luister: “Hoe zie jij het?”\n\nSpreek samen de volgende stap af. Bereid de eerste zin voor; de rest volgt.',
+          ],
+          why: [
+            'Een feit roept minder verdediging op dan een oordeel, en het effect laat zien waarom het ertoe doet. Door daarna hun kijk te vragen, maak je het een gesprek en geen verwijt.',
+          ],
+          simpler: [
+            'Denk aan een vriend die vaak te laat komt. “Je bent onbetrouwbaar” sluit hem af. “Je kwam gisteren twintig minuten later en ik stond in de kou; hoe zie jij dat?” opent een gesprek. Het feit, het effect en dan zijn kant.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'client',
+          title: 'Conflict met de klant',
+          teach: [
+            'Met de klant: als een manager je project de schuld geeft, verdedig je dan niet in de zaal. “Ik hoor dat je niet tevreden bent over hoe dit loopt. Kunnen we morgen twintig minuten nemen om het door te lopen?”\n\nGebruik dan dezelfde vier stappen. Weet je niet wat je moet doen, haal de mensen dan uit elkaar, praat met ieder apart, en vraag een senior collega voordat je iets doet.',
+          ],
+          why: [
+            'Verdedigen voor publiek maakt van de kritiek een gezichtskwestie, waarop niemand meer toegeeft. Een apart gesprek geeft de manager ruimte om zonder gezichtsverlies zijn zorg te vertellen.',
+          ],
+          simpler: [
+            'Denk aan een ober die in een vol restaurant te horen krijgt dat de soep koud is. Weerspreekt hij het luid, dan ontstaat ruzie. Zegt hij “ik haal een warme en kom zo bij u terug”, dan is het binnen een minuut opgelost.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant bij een zuivelfabriek. De productiemanager en de onderhoudsmanager botsen in je weekoverleg. Productie: “Geen stops meer op lijn 1, we lopen achter.” Onderhoud: “Dan gaat hij stuk, en dat is erger.”\n\nJe stopt de discussie en praat met ieder apart. Het belang van productie: elke donderdag gaat er een grote order naar een retailer (supermarktketen). Het belang van onderhoud: drie uur per week om versleten afdichtingen te vervangen voordat ze falen.',
+            ask: 'Welk gedeeld belang benoem je als je ze weer bij elkaar brengt, en welke optie leg je op tafel?',
+            reveal: 'Gedeeld belang: “Jullie willen allebei dat lijn 1 donderdag betrouwbaar draait.” Productie vreest een gemiste levering; onderhoud vreest een storing waardoor die levering ook mislukt.\n\nOptie: een stop van drie uur op vrijdagochtend, de dag na de donderdaglevering. Beslis op objectieve criteria: spreek af het vier weken te proberen en dan naar stilstanduren en gemiste leveringen te kijken, niet naar wie het hardst riep.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant bij een zuivelfabriek. De productiemanager en de onderhoudsmanager botsen in je weekoverleg. Productie: “Geen stops meer op lijn 1, we lopen achter.” Onderhoud: “Dan gaat hij stuk, en dat is erger.”\n\nJe stopt de discussie en praat met ieder apart. Het belang van productie: elke donderdag gaat er een grote order naar een retailer (supermarktketen). Het belang van onderhoud: drie uur per week om versleten afdichtingen te vervangen voordat ze falen.',
-        ask: 'Welk gedeeld belang benoem je als je ze weer bij elkaar brengt, en welke optie leg je op tafel?',
-        reveal: 'Gedeeld belang: “Jullie willen allebei dat lijn 1 donderdag betrouwbaar draait.” Productie vreest een gemiste levering; onderhoud vreest een storing waardoor die levering ook mislukt.\n\nOptie: een stop van drie uur op vrijdagochtend, de dag na de donderdaglevering. Beslis op objectieve criteria: spreek af het vier weken te proberen en dan naar stilstanduren en gemiste leveringen te kijken, niet naar wie het hardst riep.',
-      },
       said: 'Wat je hoort in projecten: “Als onderhoud gewoon zijn werk had gedaan, hadden we dit hele project niet nodig gehad.”',
       recall: [
         {
@@ -1721,6 +1943,30 @@ export default {
           answer: 'Erkennen dat hij ontevreden is en voorstellen morgen twintig minuten door te lopen',
           close: 'Vragen waar hij ontevreden over is en dat meteen in het weekoverleg doorlopen',
           why: 'Je verdedigt je niet in de zaal en laat zien dat je het serieus neemt. Meteen doorlopen in het overleg is goed als de voorzitter het vraagt en iedereen erbij hoort, maar het blijft dan in het openbaar.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je helpt twee teamleden die botsen over een onderhoudsstop. Koppel elk begrip aan wat het in dit conflict betekent.',
+          kind: 'match',
+          pairs: [
+            ['Standpunt', '“Geen stops meer door de week.”'],
+            ['Belang', '“We mogen de donderdaglevering niet missen.”'],
+            ['Objectief criterium', 'Stilstanduren en gemiste leveringen, vooraf afgesproken'],
+            ['BATNA', 'Een storing voor onderhoud en een gemiste levering voor productie'],
+          ],
+          why: 'Het standpunt zegt wat, het belang zegt waarom; het criterium is een feit dat beide accepteren, en de BATNA is wat er zonder afspraak dreigt.',
+        },
+        {
+          q: 'Je gaat het lastige gesprek over de te late data voeren. Zet de stappen in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Benoem wat je zag, feitelijk',
+            'Benoem het effect van het gedrag',
+            'Vraag naar hun kijk en luister',
+            'Spreek samen de volgende stap af',
+          ],
+          why: 'Eerst het feit, dan het effect, dan hun kijk. Pas daarna spreek je de volgende stap samen af.',
         },
       ],
       situation: {
@@ -1766,19 +2012,73 @@ export default {
           why: 'Bij 4 mensen zijn er 6 paren, bij 8 mensen 28. Het aantal lijnen groeit veel sneller dan het team.',
         },
       ],
-      teach: [
-        'Grotere projecten splitsen het werk in werkstromen (workstreams): deelteams met een eigen doel, zoals “planning”, “data” en “training”. Elke werkstroom heeft een werkstroomleider (workstream lead) die zijn eigen ritme draait en aan de projectleider rapporteert.\n\nDat houdt teams klein. Maar het verplaatst het risico naar de naden: wat de ene werkstroom oplevert, heeft de andere nodig.',
-        'Frederick Brooks liet in The Mythical Man-Month (1975) zien waarom grote teams traag worden. Het aantal communicatielijnen (communication channels) tussen mensen is n × (n − 1) / 2. Bij 4 mensen zijn dat er 6, bij 8 al 28, bij 15 al 105.\n\nDe wet van Brooks (Brooks’s law) zegt: extra mensen op een laat softwareproject maken het later. Buiten software geldt het als vuistregel.',
-        'Stuur daarom op de afhankelijkheden (dependencies): de plekken waar de ene werkstroom op de andere wacht. Zet ze op één bord: wie levert wat aan wie, voor welke datum. Bespreek alleen die in het wekelijkse leidersoverleg, niet de details van elke werkstroom.\n\nIn agile programma’s heet zo’n bord een programmabord (zie Opschalen: SAFe en verder).',
-        'Het overlegsysteem wordt dan zelf iets om te ontwerpen. Per werkstroom een stand-up; één leidersoverleg van 30 tot 45 minuten met alleen de werkstroomleiders; de stuurgroep zoals altijd. De rest krijgt een schriftelijke update.\n\nReken de kosten uit: 10 mensen die wekelijks anderhalf uur vergaderen, 30 weken lang, zijn 450 persoonsuren. Dat is een flink werkpakket.',
-        'Wat misgaat: alle werkstroomleiders én hun teams in één groot weekoverleg. Of werkstromen die elk groen zijn, terwijl het geheel rood is omdat de overdracht ertussen niet loopt.\n\nExperts verschillen over hoeveel werkstromen werkbaar zijn; in de praktijk worden vaak drie tot vijf genoemd, maar dat is een vuistregel. Een scherpe vraag in het leidersoverleg: “Waar wacht jouw werkstroom deze week op een ander?”',
+      parts: [
+        {
+          id: 'split',
+          title: 'Werkstromen en Brooks',
+          teach: [
+            'Grotere projecten splitsen het werk in werkstromen (workstreams): deelteams met een eigen doel, zoals “planning”, “data” en “training”. Elke werkstroom heeft een werkstroomleider (workstream lead) die zijn eigen ritme draait en aan de projectleider rapporteert.\n\nDat houdt teams klein. Maar het verplaatst het risico naar de naden: wat de ene werkstroom oplevert, heeft de andere nodig.',
+            'Frederick Brooks liet in The Mythical Man-Month (1975) zien waarom grote teams traag worden. Het aantal communicatielijnen (communication channels) tussen mensen is n × (n − 1) / 2. Bij 4 mensen zijn dat er 6, bij 6 mensen 15, bij 12 mensen al 66.\n\nDe wet van Brooks (Brooks’s law) zegt: extra mensen op een laat softwareproject maken het later. Buiten software geldt het als vuistregel.',
+          ],
+          why: [
+            'Een klein team hoeft weinig af te stemmen en blijft snel. Wat de werkstromen afzonderlijk niet hoeven te bespreken, moet toch tussen hen bestaan, en dat zijn de naden.',
+            'Elk nieuw teamlid moet met iedereen afstemmen, dus het aantal paren groeit sneller dan het aantal mensen. Dat afstemmen kost tijd die van het werk af gaat.',
+          ],
+          simpler: [
+            'Denk aan een verhuizing met een kistenploeg, een meubelploeg en een schoonmaakploeg. Elke ploeg werkt snel in zijn eigen hoek. De rommel ontstaat waar de meubelploeg wacht tot de kisten weg zijn: op de overdracht.',
+            'Denk aan een groepsapp. Met vier vrienden is het gezellig, met twaalf lees je honderden berichten en mist iedereen iets. Elk nieuw lid maakt het gesprek zwaarder dan de optelsom van de groep.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'seams',
+          title: 'Sturen op de naden',
+          teach: [
+            'Stuur daarom op de afhankelijkheden (dependencies): de plekken waar de ene werkstroom op de andere wacht. Zet ze op één bord: wie levert wat aan wie, voor welke datum. Bespreek alleen die in het wekelijkse leidersoverleg, niet de details van elke werkstroom.\n\nIn agile programma’s, waar meerdere teams in korte rondes samenwerken, heet zo’n bord een programmabord.',
+          ],
+          why: [
+            'De leider van een werkstroom ziet zijn eigen naden niet altijd, want die liggen buiten zijn team. Een gedeeld bord maakt zichtbaar wie wacht en wie moet leveren.',
+          ],
+          simpler: [
+            'Denk aan een estafette. De snelheid van elke loper doet er minder toe dan of het stokje goed wordt doorgegeven. Een trainer let daarom vooral op de wisselvakken en niet op hoe hard iedereen apart rent.',
+          ],
+          ask: ['r2', 'c2', 'c3'],
+        },
+        {
+          id: 'misses',
+          title: 'Als het geheel rood is',
+          teach: [
+            'Wat misgaat: alle werkstroomleiders én hun teams in één groot weekoverleg. Of werkstromen die elk groen zijn, terwijl het geheel rood is omdat de overdracht ertussen niet loopt.\n\nExperts verschillen over hoeveel werkstromen werkbaar zijn; in de praktijk worden vaak drie tot vijf genoemd, maar dat is een vuistregel. Een scherpe vraag in het leidersoverleg: “Waar wacht jouw werkstroom deze week op een ander?”',
+          ],
+          why: [
+            'Een status per werkstroom meet alleen de binnenkant. Wacht de ene op de andere, dan is niemand schuldig en meldt dus niemand rood, terwijl het programma stilstaat.',
+          ],
+          simpler: [
+            'Denk aan een bouwplaats waar de metselaars, de loodgieters en de schilders elk zeggen dat ze op schema zijn. Toch kan de schilder niet beginnen, omdat de loodgieter nog niet klaar is. Samen zijn ze te laat.',
+          ],
+          ask: ['r3', 'c5'],
+        },
+        {
+          id: 'system',
+          title: 'Het overlegsysteem ontwerpen',
+          teach: [
+            'Het overlegsysteem wordt dan zelf iets om te ontwerpen. Een stand-up is een kort overleg, staand; de stuurgroep is het overleg met de sponsor. Per werkstroom een stand-up; één leidersoverleg van 30 tot 45 minuten met alleen de werkstroomleiders; de stuurgroep zoals altijd. De rest krijgt een schriftelijke update.\n\nReken de kosten uit: aantal mensen × uren per overleg × aantal weken. Dat loopt snel op tot een flink werkpakket.',
+          ],
+          why: [
+            'Elk overleg kost de uren van alle aanwezigen, dus een groot weekoverleg is een dure post. Door alleen de leiders te laten overleggen, houd je de uren voor het werk zelf.',
+          ],
+          simpler: [
+            'Denk aan een school waar alle leraren elke week drie uur plenair vergaderen. Daar gaan veel lesuren in zitten. Laten ze per vakgroep kort overleggen en komen alleen de voorzitters samen, dan blijft er tijd over voor lesgeven.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant bij een netbeheerder, in een programma om de werkvoorbereiding te verbeteren. Drie werkstromen: planning (5 mensen), data (3 mensen) en training (3 mensen). Iedereen zit nu in één weekoverleg van 90 minuten: 11 mensen, plus jij en de projectleider. De datastroom levert de nieuwe klusgegevens die de planners nodig hebben voor hun pilot. Die levering is al twee keer geschoven, maar elke werkstroom meldt groen.',
+            ask: 'Hoe richt jij het overlegsysteem opnieuw in, en hoe vang je de vertraagde levering op?',
+            reveal: 'Elke werkstroom krijgt een eigen korte stand-up. Het weekoverleg wordt een leidersoverleg van 45 minuten met de drie werkstroomleiders, de projectleider en jij. De anderen krijgen op vrijdag een schriftelijke update.\n\nZet de afhankelijkheden op één bord, met de datalevering voor de planningspilot bovenaan: wie levert, wat, wanneer. Die levering krijgt een eigen status. Schuift hij opnieuw, dan is het programma oranje, ook al melden de werkstromen groen.',
+          },
+          ask: ['r1', 'c1', 'c4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant bij een netbeheerder, in een programma om de werkvoorbereiding te verbeteren. Drie werkstromen: planning (5 mensen), data (3 mensen) en training (3 mensen). Iedereen zit nu in één weekoverleg van 90 minuten: 11 mensen, plus jij en de projectleider. De datastroom levert de nieuwe klusgegevens die de planners nodig hebben voor hun pilot. Die levering is al twee keer geschoven, maar elke werkstroom meldt groen.',
-        ask: 'Hoe richt jij het overlegsysteem opnieuw in, en hoe vang je de vertraagde levering op?',
-        reveal: 'Elke werkstroom krijgt een eigen korte stand-up. Het weekoverleg wordt een leidersoverleg van 45 minuten met de drie werkstroomleiders, de projectleider en jij. De anderen krijgen op vrijdag een schriftelijke update.\n\nZet de afhankelijkheden op één bord, met de datalevering voor de planningspilot bovenaan: wie levert, wat, wanneer. Die levering krijgt een eigen status. Schuift hij opnieuw, dan is het programma oranje, ook al melden de werkstromen groen.',
-      },
       said: 'Wat je hoort in projecten: “Mijn werkstroom ligt op schema. Dat zij op ons wachten, is hun probleem.”',
       recall: [
         {
@@ -1810,6 +2110,82 @@ export default {
           answer: 'Oranje: de overdracht tussen de werkstromen loopt niet',
           close: 'Rood, want twee keer schuiven wijst op een structureel probleem',
           why: 'Het geheel kan rood zijn terwijl elk deel groen is; de overdracht verdient een eigen status. Rood wint zodra blijkt dat de leiders het niet zelf kunnen oplossen en de stuurgroep moet ingrijpen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Twee kleine teams van 4 mensen worden samengevoegd tot één team van 8. Wat gebeurt er met het aantal communicatielijnen?',
+          kind: 'mc',
+          options: [
+            'Het verdubbelt van 6 per team naar 12 voor het geheel',
+            'Het stijgt van 12 voor de twee teams samen naar 28',
+            'Het blijft gelijk, want de mensen zijn dezelfde',
+            'Het halveert, want er is nu één leider',
+          ],
+          answer: 'Het stijgt van 12 voor de twee teams samen naar 28',
+          why: 'Twee teams van 4 hebben samen 12 lijnen; één team van 8 heeft er 28. De extra lijnen zitten tussen de twee groepen.',
+        },
+        {
+          q: 'Je legt het overlegsysteem van een programma uit. Koppel elk overleg aan wie erbij zit.',
+          kind: 'match',
+          pairs: [
+            ['Stand-up van een werkstroom', 'Het team van die werkstroom'],
+            ['Leidersoverleg', 'De werkstroomleiders en de projectleider'],
+            ['Stuurgroep', 'De sponsor en de senior managers'],
+            ['Schriftelijke update', 'De overige betrokkenen, per mail'],
+          ],
+          why: 'Elk niveau krijgt een eigen overleg, zodat niet iedereen bij alles zit.',
+        },
+        {
+          q: 'Welke dingen horen op het afhankelijkhedenbord van het programma? Kies alle goede.',
+          kind: 'all',
+          options: [
+            'Het detailplan van de werkstromen, taak voor taak',
+            'Wie wat aan welke andere werkstroom levert',
+            'De datum waarvoor die levering nodig is',
+            'Welke levering al geschoven is en wie erop wacht',
+          ],
+          answers: [
+            'Wie wat aan welke andere werkstroom levert',
+            'De datum waarvoor die levering nodig is',
+            'Welke levering al geschoven is en wie erop wacht',
+          ],
+          why: 'Het bord laat de naden zien: wie levert, wanneer en wie wacht. De details horen bij de werkstroom zelf.',
+        },
+        {
+          q: 'Een leider zegt in het leidersoverleg: “Wij liggen op schema.” Welke vraag stel je dan?',
+          kind: 'mc',
+          options: [
+            'Waar wacht jouw werkstroom deze week op een ander?',
+            'Kun je het detailplan van je werkstroom laten zien?',
+            'Hoeveel uur heeft je team deze week gewerkt?',
+            'Hoeveel taken heeft je team nog open?',
+          ],
+          answer: 'Waar wacht jouw werkstroom deze week op een ander?',
+          why: 'Het risico zit op de naden. Deze vraag haalt de afhankelijkheden boven, ook als de werkstroom zelf groen is.',
+        },
+        {
+          q: 'Je richt het overlegsysteem van een programma opnieuw in. Zet de stappen op volgorde.',
+          kind: 'order',
+          items: [
+            'Zet de afhankelijkheden op één bord',
+            'Geef elke werkstroom een korte eigen stand-up',
+            'Maak een leidersoverleg met alleen de werkstroomleiders',
+            'Stuur de rest een schriftelijke update',
+          ],
+          why: 'Eerst maak je de naden zichtbaar, dan geef je elk niveau zijn overleg, en wie nergens bij hoeft, leest de update.',
+        },
+        {
+          q: 'Elke werkstroom meldt groen, maar de levering van de ene aan de andere is geschoven. Wat is het beste antwoord van de projectleider?',
+          kind: 'mc',
+          options: [
+            'De overdracht een eigen status geven en die meewegen in het geheel',
+            'De werkstromen op groen laten staan, want de delen zijn op koers',
+            'De werkstroomleiders vragen hun eigen status te verlagen',
+            'De levering uit het programmabord halen om de status te beperken',
+          ],
+          answer: 'De overdracht een eigen status geven en die meewegen in het geheel',
+          why: 'Het geheel kan rood zijn terwijl elk deel groen is. De overdracht verdient een eigen status, zodat niemand het kan verbergen.',
         },
       ],
       situation: {

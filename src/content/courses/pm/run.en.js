@@ -1518,18 +1518,86 @@ export default {
           why: 'Only an item that asks for a yes or no produces a decision; an open question about progress, results or the next phase produces a conversation.',
         },
       ],
-      teach: [
-        'A project runs on three meetings. A stand-up: 15 minutes standing at a whiteboard, two or three times a week, where each person says what they finished, what’s next and what blocks them. It comes from agile methods such as Scrum: working in short cycles.\n\nA weekly team meeting, 45 to 60 minutes: progress, blockers, decisions needed. And a steering group every four to six weeks, 60 to 90 minutes: the sponsor, the senior manager who owns the goal and budget, plus a few department heads.',
-        'Agendas that end in decisions. Label each item: to decide, to discuss or to inform.\n\nWrite decision items as a question: “Do we extend the pilot to region North from week 12?” Send the agenda two days before, with a decision note: one page with the question, the options, your recommendation and the deadline. Information items go in a written update, not in the meeting.',
-        'The minutes are the written record of a meeting. Keep them to decisions and actions, nothing else: what was decided, who does what by when. Send them the same day.\n\nStart the next meeting by checking the actions. When actions keep slipping, that tells you more about the project than any status slide. Ask the sharp question: “Which of last week’s actions are done?”',
-        'The people side: client staff drown in meetings. Every meeting you add costs them hours. Keep yours short, start on time, end early when you can, and cancel when there’s nothing to decide.\n\nIf the sponsor keeps cancelling the steering group, that is a signal, not bad luck. Ask: “Is this still the right moment, or should we find another way for you to decide?” The rhythm runs through all phases of DMAIC and is busiest in Improve.',
-        'What goes wrong: the weekly meeting grows to twelve people who only listen, and the steering group becomes a slideshow where nothing is decided.\n\nExperts disagree on how often to meet. Agile teams, which work in short cycles full-time, swear by a daily stand-up; client teams who work on the project part-time often find two a week enough. Test it: if a stand-up keeps running past 15 minutes, or nobody ever names a blocker, change the format.',
+      parts: [
+        {
+          id: 'three',
+          title: 'Three meetings',
+          teach: [
+            'A project without a fixed rhythm lives on loose mails and corridor chats. A project runs on three meetings. A stand-up: 15 minutes standing at a whiteboard, two or three times a week, where each person says what they finished, what is next and what blocks them. It comes from agile methods such as Scrum: working in short rounds.',
+            'A weekly team meeting, 45 to 60 minutes: progress, blockers, decisions needed. And a steering group every four to six weeks, 60 to 90 minutes: the sponsor, the senior manager who owns the goal and budget, plus a few department heads.',
+          ],
+          why: [
+            'Short and frequent keeps blockers small: what jams today the rest hears within a few days instead of weeks. Standing, it stays short on its own.',
+            'Each meeting has a different pace and a different question: the team runs on days, the steering group decides over weeks. That way every question reaches the meeting that can decide on it.',
+          ],
+          simpler: [
+            'Think of a football team that gathers briefly before the match: who plays where, who is injured. No long explanation, only what is needed now. A stand-up is that short huddle.',
+            'Think of a company with a short daily work huddle, a weekly department meeting and an annual talk with the owner. Each level talks about what belongs there, not about everything at once.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.rhythm.three',
+              alt: 'Table of the three project meetings: stand-up, weekly team meeting and steering group, each with duration and frequency.',
+            },
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'agenda',
+          title: 'Agendas that end in decisions',
+          teach: [
+            'Agendas that end in decisions. Label each item: to decide, to discuss or to inform.\n\nWrite decision items as a question: “Do we extend the pilot to region North from week 12?”',
+            'Send the agenda two days before, with a decision note: one page with the question, the options, your recommendation and the deadline. Information items go in a written update, not in the meeting.',
+          ],
+          why: [
+            'An open topic invites talking and a yes-or-no question invites choosing. Whoever knows what is asked comes prepared and the meeting ends with an answer.',
+            'Everyone can read alone and faster than listening. The meeting time you save this way can go to what only works together: choosing.',
+          ],
+          simpler: [
+            'Think of a group of friends asking: where shall we eat? The talk lasts an hour. Ask: Italian or Thai, vote now? Then it is done in a minute. A decision item as a question works like that.',
+            'Think of a school that sends notices by mail, so the parents’ evening can be about choices and not about reading out notices. What you can read, you need not hear together.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'minutes',
+          title: 'Minutes and actions',
+          teach: [
+            'The minutes are the written record of a meeting. Keep them to decisions and actions, nothing else: what was decided, who does what by when. Send them the same day.',
+            'Start the next meeting with the actions. When actions keep slipping, that tells you more about the project than any status slide. Ask the sharp question: “Which of last week’s actions are done?”',
+          ],
+          why: [
+            'A short record is read and acted on, a full record is not. With an owner and a date on every action, everyone knows who has to do it and when it will be checked.',
+            'An action that is not followed up goes undone, because nobody notices. Starting with the actions shows that agreements matter.',
+          ],
+          simpler: [
+            'Think of a shopping list after a talk at home: who fetches what, by when. Nobody wants to reread the whole conversation. A short list gets used, a long record stays in a drawer.',
+            'Think of the agreement to fix the sink next week. If nobody asks the week after whether it is done, the leak stays. A short question at the start keeps the promise alive.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A project to cut downtime (the hours a line stands still when it should run) at a beverage plant. Stand-up Monday and Thursday 08:30 at the board on the shop floor, 15 minutes, five people.\n\nWeekly meeting Tuesday 13:00, 45 minutes: 10 minutes actions, 15 minutes progress against the one-page plan, 15 minutes two decisions (which line next, whether to involve the supplier), 5 minutes next week. Steering group every five weeks, 60 minutes, three decision items, a decision note sent on Friday before.\n\nAfter the first steering group, the minutes fit on half a page: three decisions, four actions, sent at 16:00 the same day.',
+          },
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'people',
+          title: 'Meeting fatigue and cancelling sponsors',
+          teach: [
+            'The people side: people at the client drown in meetings. Every meeting you add costs them hours. Keep yours short, start on time, stop early if you can, and cancel if there is nothing to decide.\n\nIf the sponsor keeps cancelling the steering group, that is a signal, not bad luck. Ask: “Is this still the right moment, or should we find another way for you to decide?”',
+            'What goes wrong: the weekly meeting grows to twelve people who only listen, and the steering group becomes a slide show where nothing is decided.\n\nExperts differ on how often to meet. Agile teams, who work full time in short rounds, swear by a daily stand-up; client teams who take part part-time often manage with two a week. Test it: if a stand-up keeps running past 15 minutes, or nobody ever names a blocker, change the form.',
+          ],
+          why: [
+            'Hours in meetings come out of the actual work, and whoever is already full feels an extra meeting as a burden. Whoever keeps cancelling shows that the rhythm does not fit their agenda.',
+            'A meeting tends to grow until everyone is in it, including those with nothing to decide. Without a decision it becomes a round of reading out, which costs time with no return.',
+          ],
+          simpler: [
+            'Think of a neighbourhood association that meets every week. Whoever already has two clubs often cancels and then drops out altogether. Looking at whether another form fits keeps them involved.',
+            'Think of a school trip where the whole class has to wait in a single file for the teacher. It goes faster when small groups carry on themselves and only meet for what truly concerns everyone.',
+          ],
+          ask: ['r2'],
+        },
       ],
-      pictures: [{ id: 'pm.run.rhythm.three', after: 0, alt: 'Table of the three project meetings: stand-up, weekly team meeting and steering group, each with its length and how often it meets.' }],
-      example: {
-        kind: 'worked',
-        text: 'A project to cut downtime (the hours a line stands still when it should run) at a beverage plant. Stand-up Monday and Thursday 08:30 at the board on the shop floor, 15 minutes, five people.\n\nWeekly meeting Tuesday 13:00, 45 minutes: 10 minutes actions, 15 minutes progress against the one-page plan, 15 minutes two decisions (which line next, whether to involve the supplier), 5 minutes next week. Steering group every five weeks, 60 minutes, three decision items, a decision note sent on Friday before.\n\nAfter the first steering group, the minutes fit on half a page: three decisions, four actions, sent at 16:00 the same day.',
-      },
       said: 'What you hear in projects: “Another meeting? I already spend half my week in meetings about meetings.”',
       recall: [
         {
@@ -1555,6 +1623,30 @@ export default {
           options: ['Checking in fifteen minutes what is done, what is next and what is blocked', 'Discussing the plan for the coming months at length with the whole team', 'Informing the sponsor about the status and the decisions needed', 'Revising the team’s priorities and redistributing the tasks'],
           answer: 'Checking in fifteen minutes what is done, what is next and what is blocked',
           why: 'Short and often, so blockers surface within days instead of weeks. Planning and decisions belong in the weekly meeting and the steering group.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You explain to a new colleague how the project’s meetings differ. Match each meeting to what belongs there.',
+          kind: 'match',
+          pairs: [
+            ['Stand-up', 'Short and standing: what is done, what is next and what blocks you'],
+            ['Weekly team meeting', 'Progress, blockers and decisions needed'],
+            ['Steering group', 'Decisions by the sponsor and senior managers, every four to six weeks'],
+            ['Minutes', 'Record with only decisions and actions, sent the same day'],
+          ],
+          why: 'Each meeting has its own pace and question; the minutes record what was decided and who does what.',
+        },
+        {
+          q: 'You prepare a decision item for the steering group. Put the steps in a sensible order.',
+          kind: 'order',
+          items: [
+            'Label the item as to decide, to discuss or to inform',
+            'Write the decision item as a yes-or-no question',
+            'Make the decision note with the question, the options, your advice and the deadline',
+            'Send the agenda and the note two days before',
+          ],
+          why: 'First you decide what kind of item it is, then you phrase it as a question, then you work it out and send it in time.',
         },
       ],
       situation: {
@@ -1600,17 +1692,63 @@ export default {
           why: 'Client staff do projects next to their job; when it gets busy, the project loses. Start from capacity, not attitude.',
         },
       ],
-      teach: [
-        'Leading without authority means getting work done by people who don’t report to you. Your team reports to their line manager, the boss who sets their priorities and appraises them. You lead with what you have: clarity, help and credit.\n\nPeople work on a project when it solves their own pain, when progress is visible, and when their name is on the success. Ask early: “What would make this project worth it for you?”',
-        'A commitment that holds is small, specific and in their own words. Not “can you look at the data?” but “what can you have by Thursday?”\n\nLet them say it aloud in the team meeting and write it on the board. Then check it at the next meeting. People keep promises they made in public; the psychologist Robert Cialdini calls this commitment and consistency.',
-        'When someone doesn’t deliver, assume capacity before attitude. Capacity is the hours someone really has free for your project, next to the day job. Ask in a one-on-one, a private talk between the two of you: “I noticed the analysis isn’t there. What’s in the way?”\n\nOften it’s the day job, a manager who doesn’t know, or an unclear task. Help remove it: a smaller piece, a clearer task, or a call to their manager for time.',
-        'If it keeps happening, talk to their manager, but tell the person first: “I’m going to ask your manager whether you can get the four hours a week we agreed. Is that OK with you?” Never go around someone.\n\nAnd give credit loudly: in the steering group, name who did the work. Visible praise from senior people is one of the few rewards you can hand out.',
-        'Make capacity explicit at the start: “four hours a week, Tuesday morning, agreed with your manager” beats “he’ll help where he can”. Someone at 20% on your project has one day a week, minus meetings.\n\nA common failure: the consultant quietly does the client’s tasks to stay on schedule. The plan looks fine, but nobody at the client can run it later. Ask yourself weekly: “Whose hands did this week’s work?”',
+      parts: [
+        {
+          id: 'power',
+          title: 'Steering without being the boss',
+          teach: [
+            'Leading without authority means getting work done by people who don’t report to you. Your team reports to their line manager, the boss who sets their priorities and appraises them. You lead with what you have: clarity, help and credit.\n\nPeople work on a project when it solves their own pain, when progress is visible, and when their name is on the success. Ask early: “What would make this project worth it for you?”',
+            'A commitment that holds is small, specific and in their own words. Not “can you look at the data?” but “what can you have by Thursday?”\n\nLet them say it aloud in the team meeting and write it on the board. Then check it at the next meeting. People keep promises they made in public; the psychologist Robert Cialdini calls this commitment and consistency.',
+          ],
+          why: [
+            'You cannot punish or reward anyone with pay, so only what the other person wants themselves works. Whoever sees what it gives them makes time for it of their own accord.',
+            'Whoever says something aloud before colleagues does not want to look inconsistent. A promise that comes from them feels like their own word, and that is harder to break.',
+          ],
+          simpler: [
+            'Think of a volunteer at the sports club: the chair cannot order them around. They come because they enjoy it, their work is seen and they feel at home. A project team without authority works the same way.',
+            'Think of someone who tells friends they are going to quit smoking. Now they know, which makes sticking to it easier than a silent resolution. A commitment before the team works that way.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'capacity',
+          title: 'When someone does not deliver',
+          teach: [
+            'When someone doesn’t deliver, assume capacity before attitude. Capacity is the hours someone really has free for your project, next to the day job. Ask in a one-on-one, a private talk between the two of you: “I noticed the analysis isn’t there. What’s in the way?”',
+            'Often it’s the day job, a manager who doesn’t know, or an unclear task. Help remove it: a smaller piece, a clearer task, or a call to their manager for time.\n\nMake capacity explicit at the start: “four hours a week, Tuesday morning, agreed with your manager” beats “he’ll help where he can”. Someone at 20% on your project has one day a week, minus meetings.',
+          ],
+          why: [
+            'The cause is usually the day job taking priority, not unwillingness. A question about the obstacle therefore brings out the real reason, whereas a why-question calls up a defence.',
+            'An agreement with hours and a moment can be checked, “where he can” cannot. Whoever fixes it at the start prevents the manager later saying they never knew about it.',
+          ],
+          simpler: [
+            'Think of a neighbour who promised to help you move but does not show up. If you ask “why did you leave me hanging?”, they defend themselves. If you ask “what came up?”, you hear their car broke down.',
+            'Think of a babysitter: “I will drop by sometimes” does not help you, “Tuesday from four to six” does. Then you can plan your week. Hours for a project team member work the same way.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'manager',
+          title: 'Line manager, credit, pitfall',
+          teach: [
+            'If it keeps happening, talk to their manager, but tell the person first: “I’m going to ask your manager whether you can get the four hours a week we agreed. Is that OK with you?” Never go around someone.\n\nAnd give credit loudly: in the steering group, the meeting with the sponsor and other senior people, name who did the work. Visible praise from senior people is one of the few rewards you can hand out.',
+            'A common failure: the consultant quietly does the client’s tasks to stay on schedule. The plan looks fine, but nobody at the client can run it later. Ask yourself weekly: “Whose hands did this week’s work?”',
+          ],
+          why: [
+            'Whoever finds out you went behind their back to their boss no longer trusts you. Visible praise is what you can give, and when senior people name someone, it weighs heavily for that person.',
+            'Doing the work yourself does not solve the capacity shortage but hides it. When you leave, the knowledge goes too, and the client is left without what they were meant to learn.',
+          ],
+          simpler: [
+            'Think of a colleague who complains about you to the boss without telling you first. You feel betrayed. If the boss instead says at the drinks that you did it, you feel seen.',
+            'Think of a parent who does a child’s homework: the assignment is in on time and the grade is good. At the exam it turns out the child learned nothing. The client is that child.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a food plant, the maintenance engineer Ahmed was to deliver a breakdown list by Thursday. It’s Monday, nothing.\n\nYou ask him for coffee: “The list isn’t there yet. What’s in the way?” He says two breakdowns last week ate his time and his manager asked him to prioritise them. You agree to cut the task: only the top 10 breakdowns of line 3, by Wednesday.\n\nThen you ask his manager for the four hours a week agreed at the start, after telling Ahmed you would. On Wednesday the list is there. In the steering group you say: “Ahmed’s list shows 60% of the downtime comes from three causes.”',
+          },
+          ask: ['r2', 'r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a food plant, the maintenance engineer Ahmed was to deliver a breakdown list by Thursday. It’s Monday, nothing.\n\nYou ask him for coffee: “The list isn’t there yet. What’s in the way?” He says two breakdowns last week ate his time and his manager asked him to prioritise them. You agree to cut the task: only the top 10 breakdowns of line 3, by Wednesday.\n\nThen you ask his manager for the four hours a week agreed at the start, after telling Ahmed you would. On Wednesday the list is there. In the steering group you say: “Ahmed’s list shows 60% of the downtime comes from three causes.”',
-      },
       said: 'What you hear in projects: “Sorry, I just haven’t had time. The day job comes first, you know.”',
       recall: [
         {
@@ -1636,6 +1774,36 @@ export default {
           options: ['In private, so nobody feels left out', 'Out loud, including in the steering group', 'In the final report, where it is recorded for good', 'With a personal thank-you once the project is over'],
           answer: 'Out loud, including in the steering group',
           why: 'Visible recognition from senior people is one of the few rewards you can give. In private or at the end of the project it loses that effect.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You practise with a colleague how to handle a team member who does not deliver. Match each situation to the best response.',
+          kind: 'match',
+          pairs: [
+            ['A team member misses a deadline for the first time', 'Ask what is in the way, without blaming'],
+            ['The team member’s day job keeps taking priority', 'Make the task smaller or ask the line manager for time'],
+            ['You are going to ask the line manager for hours', 'Tell the team member first that you will do so'],
+            ['The work is done', 'Name the person out loud before senior people'],
+          ],
+          why: 'At every step you stand beside the person: find the obstacle, be honest about the line manager and make the result visible.',
+        },
+        {
+          q: 'Which things help a team member keep a commitment? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'Making the task bigger than they named themselves, to be sure',
+            'Having them say the commitment aloud in the team meeting',
+            'Writing the commitment on the board and checking it at the next meeting',
+            'Making the task small and specific, with a clear moment',
+            'Putting the agreement in an email to their line manager, without mentioning it in the meeting',
+          ],
+          answers: [
+            'Having them say the commitment aloud in the team meeting',
+            'Writing the commitment on the board and checking it at the next meeting',
+            'Making the task small and specific, with a clear moment',
+          ],
+          why: 'Small, specific, in their own words and in public: that makes the promise theirs and it gets followed up.',
         },
       ],
       situation: {
@@ -1681,19 +1849,73 @@ export default {
           why: 'Behind positions there are interests, and interests can often both be met. Splitting the difference solves nothing and choosing sides checkmates the other.',
         },
       ],
-      teach: [
-        'Positions versus interests, from Fisher and Ury’s book Getting to Yes (1981). A position is what someone says they want: “no stops during the week”. An interest is why: “we can’t miss the weekly delivery to our biggest customer”.\n\nPositions clash; interests often don’t. Maybe a four-hour stop on Monday morning, when the order has already shipped, works for both. Ask “what do you need it for?” and “what are you worried about?”',
-        'In the team: listen to both sides separately first. Don’t take sides, even when one is right.\n\nThen bring them together with the interests on the table: “You both want the line to run reliably. You disagree on when to stop it.” Look for options that serve both, and decide on objective criteria, facts both sides accept beforehand, such as downtime hours or missed deliveries, not on who shouts loudest.',
-        'A difficult conversation is the talk you’d rather avoid. Do it in four steps.\n\nWhat I saw, factually: “Twice this month the data wasn’t there on Monday.” The impact: “The planning meeting then decides on guesses.” Ask their view, and listen: “How do you see it?”\n\nAgree the next step together. Prepare the first sentence; the rest follows.',
-        'With the client: when a manager blames your project, don’t defend in the room. “I hear you’re unhappy with how this is going. Can we take twenty minutes tomorrow to go through it?”\n\nThen use the same four steps. When you don’t know what to do, separate the people, talk to each alone, and ask a senior colleague before you act.',
-        'Know each side’s BATNA, another term from Getting to Yes: the best alternative to a negotiated agreement, what they do if there is no deal. Without a shared stop, maintenance’s alternative is a breakdown; production’s is a missed delivery. Seeing that makes a deal more attractive.\n\nA failure mode is splitting the difference: two hours instead of four satisfies nobody and fixes nothing. And some conflicts are about values or status, not interests; then escalate to someone who can decide.',
+      parts: [
+        {
+          id: 'interests',
+          title: 'Position or interest',
+          teach: [
+            'Positions versus interests, from the book Getting to Yes by Fisher and Ury (1981). A position is what someone says they want: “no stops during the week”. An interest is why: “we can’t miss the weekly delivery to our biggest customer”.\n\nPositions clash; interests often don’t. Maybe a four-hour stop on Monday morning, when the order has already left, works for both. Ask “what do you need it for?” and “what are you worried about?”',
+          ],
+          why: [
+            'Two people cannot both get “yes” on the same position, but often can on their underlying worry. Whoever knows the why can think up a solution that serves it.',
+          ],
+          simpler: [
+            'Two children both want the last orange. When the parent asks what for, one wants the juice and the other the peel for a cake. They both get what they need, whereas arguing over the whole orange solves nothing.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'team',
+          title: 'Conflict inside the team',
+          teach: [
+            'In the team: listen to both sides separately first. Don’t pick a side, even if one of them is right.\n\nThen bring them together with the interests on the table: “You both want the line to run reliably. You differ on when to stop it.” Look for options that serve both, and decide on objective criteria, facts both sides accept beforehand, such as downtime hours or missed deliveries, not on who shouts loudest.',
+            'Know each side’s BATNA (best alternative to a negotiated agreement), also a term from Getting to Yes: the best alternative if no agreement is reached. Without a shared stop, maintenance’s alternative is a breakdown; production’s is a missed delivery. Whoever sees that finds an agreement more attractive.\n\nWhat goes wrong: splitting the difference. Two hours instead of four pleases nobody and solves nothing. And some conflicts are about values or status, not interests; then escalate to someone who can decide.',
+          ],
+          why: [
+            'Listening separately removes the audience, so people are more honest. A criterion both sides accept beforehand makes the outcome one of facts instead of power.',
+            'Whoever sees what looms without an agreement values an agreement more. Splitting the difference ignores the interests: it produces a number that serves nobody.',
+          ],
+          simpler: [
+            'Think of two neighbours quarrelling over a hedge. If you talk to each separately first, they say honestly what bothers them. If you then measure the boundary together on a land registry map, the map decides, not who talks loudest.',
+            'Think of two people selling a house. If the buyer knows they would otherwise stay in a rented flat for months and the seller knows the house would otherwise stand empty, they look for a price sooner. The average of the bids rarely suits anyone.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'talk',
+          title: 'The difficult conversation',
+          teach: [
+            'A difficult conversation is the one you would rather avoid. Hold it in four steps.\n\nWhat I saw, factually: “This month the data was twice not ready on Monday.” The effect: “The planning meeting then decides on gut feeling.” Ask their view, and listen: “How do you see it?”\n\nAgree the next step together. Prepare the first sentence; the rest follows.',
+          ],
+          why: [
+            'A fact calls up less defence than a judgement, and the effect shows why it matters. By asking for their view next, you make it a conversation and not an accusation.',
+          ],
+          simpler: [
+            'Think of a friend who is often late. “You are unreliable” shuts them down. “You arrived twenty minutes late yesterday and I stood in the cold; how do you see it?” opens a conversation. The fact, the effect and then their side.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'client',
+          title: 'Conflict with the client',
+          teach: [
+            'With the client: if a manager blames your project, don’t defend yourself in the room. “I hear you’re not satisfied with how this is going. Can we take twenty minutes tomorrow to go through it?”\n\nThen use the same four steps. When you don’t know what to do, separate the people, talk to each alone, and ask a senior colleague before you act.',
+          ],
+          why: [
+            'Defending in front of an audience turns the criticism into a matter of face, on which nobody gives way. A separate talk gives the manager room to share their worry without losing face.',
+          ],
+          simpler: [
+            'Think of a waiter who hears in a full restaurant that the soup is cold. If they contradict it loudly, a row follows. If they say “I will fetch a hot one and come back to you”, it is solved within a minute.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'You are a junior Lean consultant at a dairy plant. The production manager and the maintenance manager clash in your weekly meeting. Production: “No more stops on line 1, we’re behind.” Maintenance: “Then it will break down, and that’s worse.”\n\nYou stop the discussion and talk to each alone. Production’s interest: a big retail order ships every Thursday. Maintenance’s interest: three hours per week to replace worn seals before they fail.',
+            ask: 'What shared interest do you name when you bring them together, and what option would you put on the table?',
+            reveal: 'Shared interest: “You both want line 1 reliable for Thursday.” Production fears missing the shipment; maintenance fears a breakdown that would also miss it.\n\nOption: a three-hour stop on Friday morning, the day after the Thursday shipment. Decide on objective criteria: agree to try it for four weeks and then look at downtime hours and missed deliveries, not at who argued loudest.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'You are a junior Lean consultant at a dairy plant. The production manager and the maintenance manager clash in your weekly meeting. Production: “No more stops on line 1, we’re behind.” Maintenance: “Then it will break down, and that’s worse.”\n\nYou stop the discussion and talk to each alone. Production’s interest: a big retail order ships every Thursday. Maintenance’s interest: three hours per week to replace worn seals before they fail.',
-        ask: 'What shared interest do you name when you bring them together, and what option would you put on the table?',
-        reveal: 'Shared interest: “You both want line 1 reliable for Thursday.” Production fears missing the shipment; maintenance fears a breakdown that would also miss it.\n\nOption: a three-hour stop on Friday morning, the day after the Thursday shipment. Decide on objective criteria: agree to try it for four weeks and then look at downtime hours and missed deliveries, not at who argued loudest.',
-      },
       said: 'What you hear in projects: “If maintenance had done their job, we wouldn’t need this project at all.”',
       recall: [
         {
@@ -1721,6 +1943,30 @@ export default {
           answer: 'Acknowledge his unhappiness and propose twenty minutes tomorrow to go through it',
           close: 'Ask which points he is unhappy about and go through them in the meeting straight away',
           why: 'You do not defend yourself in the room and you show you take it seriously. Going through it at once in the meeting is fine if the chair asks and everyone needs to hear it, but it stays in public.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You help two team members who clash over a maintenance stop. Match each term to what it means in this conflict.',
+          kind: 'match',
+          pairs: [
+            ['Position', '“No more stops during the week.”'],
+            ['Interest', '“We can’t miss the Thursday delivery.”'],
+            ['Objective criterion', 'Downtime hours and missed deliveries, agreed beforehand'],
+            ['BATNA', 'A breakdown for maintenance and a missed delivery for production'],
+          ],
+          why: 'The position says what, the interest says why; the criterion is a fact both accept, and the BATNA is what looms without an agreement.',
+        },
+        {
+          q: 'You are going to hold the difficult conversation about the late data. Put the steps in the right order.',
+          kind: 'order',
+          items: [
+            'Say what you saw, factually',
+            'Say the effect of the behaviour',
+            'Ask for their view and listen',
+            'Agree the next step together',
+          ],
+          why: 'First the fact, then the effect, then their view. Only then do you agree the next step together.',
         },
       ],
       situation: {
@@ -1766,19 +2012,73 @@ export default {
           why: 'With 4 people there are 6 pairs, with 8 people 28. The number of channels grows much faster than the team.',
         },
       ],
-      teach: [
-        'Larger projects split the work into workstreams: sub-teams with their own goal, such as “planning”, “data” and “training”. Each workstream has a workstream lead who runs its own rhythm and reports to the project manager.\n\nThat keeps teams small. But it moves the risk to the seams: what one workstream delivers, another needs.',
-        'Frederick Brooks showed in The Mythical Man-Month (1975) why large teams get slow. The number of communication channels between people is n × (n − 1) / 2. With 4 people that is 6, with 8 already 28, with 15 already 105.\n\nBrooks’s law says: adding people to a late software project makes it later. Outside software it holds as a rule of thumb.',
-        'So steer on the dependencies: the places where one workstream waits for another. Put them on one board: who delivers what to whom, by which date. Discuss only those in the weekly leads meeting, not the details of each workstream.\n\nIn agile programmes such a board is called a programme board (see Scaling up: SAFe and beyond).',
-        'The meeting system then becomes something to design in its own right. A stand-up per workstream; one leads meeting of 30 to 45 minutes with only the workstream leads; the steering group as usual. Everyone else gets a written update.\n\nWork out the cost: 10 people meeting an hour and a half every week for 30 weeks is 450 person-hours. That is a sizeable work package.',
-        'What goes wrong: all workstream leads and their teams in one big weekly meeting. Or workstreams that are each green while the whole is red, because the handover between them isn’t working.\n\nExperts differ on how many workstreams are workable; in practice three to five is often mentioned, but that is a rule of thumb. A sharp question in the leads meeting: “Where is your workstream waiting on another one this week?”',
+      parts: [
+        {
+          id: 'split',
+          title: 'Workstreams and Brooks',
+          teach: [
+            'Larger projects split the work into workstreams: sub-teams with their own goal, such as “planning”, “data” and “training”. Each workstream has a workstream lead who runs their own rhythm and reports to the project manager.\n\nThat keeps teams small. But it moves the risk to the seams: what one workstream delivers, the other needs.',
+            'Frederick Brooks showed in The Mythical Man-Month (1975) why large teams get slow. The number of communication channels between people is n × (n − 1) / 2. With 4 people that is 6, with 6 people 15, with 12 people already 66.\n\nBrooks’s law says: adding people to a late software project makes it later. Outside software it holds as a rule of thumb.',
+          ],
+          why: [
+            'A small team has little to coordinate and stays fast. What the workstreams need not discuss separately still has to exist between them, and those are the seams.',
+            'Each new team member has to coordinate with everyone, so the number of pairs grows faster than the number of people. That coordination takes time away from the work.',
+          ],
+          simpler: [
+            'Think of a house move with a boxes crew, a furniture crew and a cleaning crew. Each crew works fast in its own corner. The mess arises where the furniture crew waits for the boxes to be gone: at the handover.',
+            'Think of a group chat. With four friends it is cosy, with twelve you read hundreds of messages and everyone misses something. Each new member makes the conversation heavier than the sum of the group.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'seams',
+          title: 'Steering on the seams',
+          teach: [
+            'So steer on the dependencies: the places where one workstream waits for another. Put them on one board: who delivers what to whom, by which date. Discuss only those in the weekly leads meeting, not the details of each workstream.\n\nIn agile programmes, where several teams work together in short rounds, such a board is called a programme board.',
+          ],
+          why: [
+            'A workstream lead does not always see their own seams, because those lie outside their team. A shared board makes visible who is waiting and who has to deliver.',
+          ],
+          simpler: [
+            'Think of a relay race. How fast each runner is matters less than whether the baton is passed well. A coach therefore watches the exchange zones above all, not how hard everyone runs on their own.',
+          ],
+          ask: ['r2', 'c2', 'c3'],
+        },
+        {
+          id: 'misses',
+          title: 'When the whole is red',
+          teach: [
+            'What goes wrong: all workstream leads and their teams in one big weekly meeting. Or workstreams that are each green while the whole is red because the handover between them isn’t running.\n\nExperts differ on how many workstreams are workable; in practice three to five are often mentioned, but that is a rule of thumb. A sharp question in the leads meeting: “What is your workstream waiting on from another this week?”',
+          ],
+          why: [
+            'A status per workstream measures only the inside. If one waits for another, nobody is at fault and so nobody reports red, while the programme stands still.',
+          ],
+          simpler: [
+            'Think of a building site where the bricklayers, plumbers and painters each say they are on schedule. Yet the painter cannot start because the plumber is not done. Together they are late.',
+          ],
+          ask: ['r3', 'c5'],
+        },
+        {
+          id: 'system',
+          title: 'Designing the meeting system',
+          teach: [
+            'The meeting system then becomes something to design itself. A stand-up is a short meeting, standing; the steering group is the meeting with the sponsor. A stand-up per workstream; one leads meeting of 30 to 45 minutes with only the workstream leads; the steering group as usual. Everyone else gets a written update.\n\nCalculate the cost: number of people × hours per meeting × number of weeks. That quickly adds up to a sizeable work package.',
+          ],
+          why: [
+            'Each meeting costs the hours of everyone present, so a big weekly meeting is an expensive item. By having only the leads meet, you keep the hours for the work itself.',
+          ],
+          simpler: [
+            'Think of a school where all teachers hold a three-hour plenary meeting every week. That eats up many lesson hours. If they meet briefly per subject group and only the chairs come together, time is left for teaching.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'You are a junior Lean consultant at a grid operator, on a programme to improve work preparation. Three workstreams: planning (5 people), data (3 people) and training (3 people). Everyone now sits in one weekly meeting of 90 minutes: 11 people, plus you and the project manager. The data stream delivers the new job data the planners need for their pilot. That delivery has slipped twice already, but each workstream reports green.',
+            ask: 'How do you redesign the meeting system, and how do you catch the late delivery?',
+            reveal: 'Each workstream gets its own short stand-up. The weekly meeting becomes a 45-minute leads meeting with the three workstream leads, the project manager and you. The others get a written update on Friday.\n\nPut the dependencies on one board, with the data delivery for the planning pilot at the top: who delivers, what, when. That delivery gets its own status. If it slips again, the programme is amber, even if the workstreams report green.',
+          },
+          ask: ['r1', 'c1', 'c4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'You are a junior Lean consultant at a grid operator, on a programme to improve work preparation. Three workstreams: planning (5 people), data (3 people) and training (3 people). Everyone now sits in one weekly meeting of 90 minutes: 11 people, plus you and the project manager. The data stream delivers the new job data the planners need for their pilot. That delivery has slipped twice already, but each workstream reports green.',
-        ask: 'How do you redesign the meeting system, and how do you catch the late delivery?',
-        reveal: 'Each workstream gets its own short stand-up. The weekly meeting becomes a 45-minute leads meeting with the three workstream leads, the project manager and you. The others get a written update on Friday.\n\nPut the dependencies on one board, with the data delivery for the planning pilot at the top: who delivers, what, when. That delivery gets its own status. If it slips again, the programme is amber, even if the workstreams report green.',
-      },
       said: 'What you hear in projects: “My workstream is on schedule. If they’re waiting on us, that’s their problem.”',
       recall: [
         {
@@ -1810,6 +2110,82 @@ export default {
           answer: 'Amber: the handover between the workstreams is not working',
           close: 'Red, because slipping twice points to a structural problem',
           why: 'The whole can be red while every part is green; the handover deserves its own status. Red wins as soon as it turns out the leads cannot fix it themselves and the steering group must act.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Two small teams of 4 people are merged into one team of 8. What happens to the number of communication channels?',
+          kind: 'mc',
+          options: [
+            'It doubles from 6 per team to 12 for the whole',
+            'It rises from 12 for the two teams together to 28',
+            'It stays the same, because the people are the same',
+            'It halves, because there is now one leader',
+          ],
+          answer: 'It rises from 12 for the two teams together to 28',
+          why: 'Two teams of 4 have 12 channels together; one team of 8 has 28. The extra channels sit between the two groups.',
+        },
+        {
+          q: 'You explain a programme’s meeting system. Match each meeting to who attends.',
+          kind: 'match',
+          pairs: [
+            ['Stand-up of a workstream', 'The team of that workstream'],
+            ['Leads meeting', 'The workstream leads and the project manager'],
+            ['Steering group', 'The sponsor and the senior managers'],
+            ['Written update', 'Everyone else involved, by email'],
+          ],
+          why: 'Each level gets its own meeting, so not everyone sits in everything.',
+        },
+        {
+          q: 'Which things belong on the programme’s dependency board? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'The detailed plans of the workstreams, task by task',
+            'Who delivers what to which other workstream',
+            'The date by which that delivery is needed',
+            'Which delivery has already slipped and who is waiting for it',
+          ],
+          answers: [
+            'Who delivers what to which other workstream',
+            'The date by which that delivery is needed',
+            'Which delivery has already slipped and who is waiting for it',
+          ],
+          why: 'The board shows the seams: who delivers, when and who is waiting. The details belong with the workstream itself.',
+        },
+        {
+          q: 'A lead says in the leads meeting: “We are on schedule.” Which question do you ask?',
+          kind: 'mc',
+          options: [
+            'What is your workstream waiting on from another this week?',
+            'Can you show the detailed plan of your workstream?',
+            'How many hours did your team work this week?',
+            'How many tasks does your team have open?',
+          ],
+          answer: 'What is your workstream waiting on from another this week?',
+          why: 'The risk sits at the seams. This question brings the dependencies up, even if the workstream itself is green.',
+        },
+        {
+          q: 'You redesign a programme’s meeting system. Put the steps in order.',
+          kind: 'order',
+          items: [
+            'Put the dependencies on one board',
+            'Give each workstream a short stand-up of its own',
+            'Set up a leads meeting with only the workstream leads',
+            'Send everyone else a written update',
+          ],
+          why: 'First you make the seams visible, then give each level its meeting, and whoever needs not attend reads the update.',
+        },
+        {
+          q: 'Every workstream reports green, but the delivery from one to the other has slipped. What is the project manager’s best answer?',
+          kind: 'mc',
+          options: [
+            'Give the handover a status of its own and weigh it in the whole',
+            'Leave the workstreams on green, because the parts are on track',
+            'Ask the workstream leads to lower their own status',
+            'Remove the delivery from the programme board to limit the status',
+          ],
+          answer: 'Give the handover a status of its own and weigh it in the whole',
+          why: 'The whole can be red while each part is green. The handover deserves a status of its own, so nobody can hide it.',
         },
       ],
       situation: {
