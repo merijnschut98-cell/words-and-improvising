@@ -2096,16 +2096,79 @@ export default {
           why: 'Eerst alleen schrijven houdt ideeën vast die anders tijdens het wachten op je beurt verdwijnen. Meteen beoordelen snijdt ideeën af voordat ze zijn uitgewerkt.',
         },
       ],
-      teach: [
-        'Creatief groepswerk heeft twee slagen, die je gescheiden houdt: eerst divergeren, dan convergeren (kiezen). Wie al tijdens het verzamelen oordeelt, snijdt ideeën af voordat ze zijn uitgewerkt. Osborn (Applied Imagination, 1953) gaf twee principes: oordeel uitstellen (deferring judgment) en streven naar veel ideeën. De vier regels die je soms ziet, worden verschillend verwoord; houd het bij deze twee. In DMAIC verzamel je oorzaken in Analyse en oplossingen in Improve.',
-        'Een open brainstorm heeft een probleem: er praat er maar één tegelijk. De anderen wachten op hun beurt, houden hun idee vast, vergeten het of laten het varen. Dat heet productieblokkade (production blocking). Diehl en Stroebe (1987) vonden in hun experimenten dat dit het grootste deel verklaarde van waarom groepen minder ideeën opleveren dan even veel mensen die apart werken. Angst voor een oordeel en meeliften speelden een kleinere rol. Zeg toch “vaak” en niet “altijd”: het hangt af van de groep en de taak.',
-        'Stil schrijven (silent writing, ook brainwriting) lost dat op. Iedereen schrijft vijf minuten alleen ideeën op geeltjes. Daarna deel je ze, groepeer je gelijke ideeën en geef je de groepen een naam: clusteren (affinity grouping). Stille mensen tellen mee en een hoge functie stuurt minder.\n\nKiezen kan met stippen; zie Een terugblik ontwerpen in Afsluiten voor stippenstemmen. Voor een grondoorzaaksessie staat het stille schrijven van ideeën vóór de deskundige spreekt in Een grondoorzaaksessie begeleiden in de module Technisch probleemoplossen in Engineering.',
-        'Een groepsmethode helpt als je veel invalshoeken of kennis nodig hebt, of als mensen het resultaat moeten dragen. Laat één persoon gewoon beslissen als het antwoord al bekend is, het besluit van die persoon is, of de vraag eenvoudig of dringend is.\n\nVraag je een groep om ideeën terwijl het besluit al genomen is, dan is dat nep. Daar gaat Legitimiteit en schijninspraak later over.',
+      parts: [
+        {
+          id: 'two',
+          title: 'Eerst verzamelen, dan kiezen',
+          teach: [
+            'Creatief groepswerk heeft twee slagen, die je gescheiden houdt: eerst divergeren (breed verzamelen), dan convergeren (kiezen). Wie al tijdens het verzamelen oordeelt, snijdt ideeën af voordat ze zijn uitgewerkt. Osborn (Applied Imagination, 1953) gaf twee principes: oordeel uitstellen (deferring judgment) en streven naar veel ideeën. Soms zie je een lijst van vier regels; die wordt verschillend verwoord, dus houd het bij deze twee.',
+          ],
+          why: [
+            'Een half uitgewerkt idee overleeft een oordeel zelden: de bedenker houdt het dan voor zich. Hoe meer ideeën er liggen, hoe groter de kans dat er een sterk idee tussen zit.',
+          ],
+          simpler: [
+            'Denk aan een tuinman die eerst zaait en pas later wiedt. Wie al tijdens het zaaien elk zaadje beoordeelt en weggooit, houdt bijna niets over dat kan groeien. Zaai dus ruim, en kies pas daarna welke planten blijven staan.',
+          ],
+          ask: [
+            'r1',
+            'c0',
+          ],
+        },
+        {
+          id: 'blocking',
+          title: 'Waarom een open ronde faalt',
+          teach: [
+            'Een open brainstorm heeft een probleem: er praat er maar één tegelijk. De anderen wachten op hun beurt, houden hun idee vast, vergeten het of laten het varen. Dat heet productieblokkade (production blocking). Diehl en Stroebe (1987) vonden in hun experimenten dat dit het grootste deel verklaarde van waarom groepen minder ideeën opleveren dan even veel mensen die apart werken. Angst voor een oordeel en meeliften speelden een kleinere rol. Zeg toch “vaak” en niet “altijd”: het hangt af van de groep en de taak.',
+          ],
+          why: [
+            'Praten kan maar één voor één. Een idee dat moet wachten, is bij de beurt vergeten of lijkt niet meer de moeite waard.',
+          ],
+          simpler: [
+            'Denk aan een winkel met één kassa. Alle klanten staan klaar met hun mandje, maar er kan er maar één tegelijk afrekenen. De rest staat te wachten, ook al waren ze zo klaar.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'silent',
+          title: 'Stil schrijven en clusteren',
+          teach: [
+            'Stil schrijven (silent writing, ook brainwriting) lost dat op. Iedereen schrijft vijf minuten alleen ideeën op geeltjes. Daarna deel je ze, groepeer je gelijke ideeën en geef je de groepen een naam: clusteren (affinity grouping). Stille mensen tellen mee en een hoge functie stuurt minder.',
+          ],
+          why: [
+            'Omdat iedereen tegelijk schrijft, hoeft niemand op een beurt te wachten. De ideeën staan op papier voordat iemand praat, dus een hoge functie kan ze niet meer sturen.',
+          ],
+          simpler: [
+            'Denk aan een groepsuitje waar iedereen eerst zijn eigen wens op een briefje zet, voordat de groep gaat kiezen. Het briefje ligt er dan al, ook van wie zacht praat. Daarna leg je gelijke wensen bij elkaar.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een team van acht bij een netbeheerder zoekt ideeën om de wachttijd aan de klantenbalie te verkorten. De cijfers zijn voorbeeldcijfers.\n\nEerst een open ronde van 20 minuten: iedereen noemt om de beurt een idee, de manager zit erbij. Resultaat: 11 ideeën, vooral van drie mensen. Twee ideeën worden meteen afgeschoten.\n\nDaarna stil schrijven: 5 minuten, ieder alleen. Resultaat: 32 geeltjes, van alle acht mensen. Je clustert ze in zes groepen. Wat anders is: meer ideeën in minder tijd, ook van de stille mensen, en geen oordeel tijdens het verzamelen.',
+          },
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'when',
+          title: 'Wanneer een groep, wanneer niet',
+          teach: [
+            'Een groepsmethode helpt als je veel invalshoeken of kennis nodig hebt, of als mensen het resultaat moeten dragen. Laat één persoon gewoon beslissen als het antwoord al bekend is, het besluit van die persoon is, of de vraag eenvoudig of dringend is. Vraag je een groep om ideeën terwijl het besluit al genomen is, dan is dat nep: mensen merken het.',
+          ],
+          why: [
+            'Een groep kost de tijd van veel mensen tegelijk. Dat loont als de groep iets toevoegt: kennis, of steun die een besluit van één persoon niet geeft.',
+          ],
+          simpler: [
+            'Denk aan iemand die vraagt welke taart de gasten willen, terwijl de bakker de taart al heeft gebakt. De gasten voelen dat meteen. Een vraag is alleen eerlijk als het antwoord nog open ligt.',
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een team van acht bij een netbeheerder zoekt ideeën om de wachttijd aan de klantenbalie te verkorten. De cijfers zijn voorbeeldcijfers.\n\nEerst een open ronde van 20 minuten: iedereen noemt om de beurt een idee, de manager zit erbij. Resultaat: 11 ideeën, vooral van drie mensen. Twee ideeën worden meteen afgeschoten.\n\nDaarna stil schrijven: 5 minuten, ieder alleen. Resultaat: 32 geeltjes, van alle acht mensen. Je clustert ze in zes groepen. Wat anders is: meer ideeën in minder tijd, ook van de stille mensen, en geen oordeel tijdens het verzamelen.',
-      },
       said: 'Wat je hoort in projecten: “Laten we even brainstormen, roep maar wat.”',
       recall: [
         {
@@ -2123,12 +2186,12 @@ export default {
           q: 'Osborn gaf twee principes voor het verzamelen van ideeën die deze les aanhoudt. Welke twee zijn dat?',
           options: [
             'Oordeel uitstellen en streven naar zo veel mogelijk ideeën',
-            'Gekke ideeën aanmoedigen en voortbouwen op die van een ander',
+            'Ideeën meteen beoordelen en de zwakste direct schrappen',
             'Eerst stemmen op de beste ideeën en daarna uitwerken',
             'Eén idee tegelijk bespreken en de groep laten reageren voor het volgende',
           ],
           answer: 'Oordeel uitstellen en streven naar zo veel mogelijk ideeën',
-          why: 'Oordeel uitstellen en veel ideeën nastreven houden de verzamelfase open. Gekke ideeën en voortbouwen staan in de vier regels die je soms ziet; die worden verschillend verwoord, dus houd het bij deze twee.',
+          why: 'Oordeel uitstellen en veel ideeën nastreven houden de verzamelfase open. Direct beoordelen sluit die juist af. De vier regels die je soms ziet worden verschillend verwoord, dus houd het bij deze twee.',
         },
         {
           q: 'Een open ronde levert in 20 minuten 12 ideeën op, stil schrijven in 5 minuten 30. Hoeveel ideeën per minuut levert stil schrijven op?',
@@ -2148,6 +2211,59 @@ export default {
           ],
           answer: 'Nee: het antwoord ligt voor de hand en het besluit is van hem',
           why: 'Een groepsmethode kost tijd; is het antwoord bekend en het besluit van één persoon, dan beslist die gewoon. Dat groepen slechter beslissen is niet wat de les zegt.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            [
+              'Productieblokkade',
+              'Wie op zijn beurt wacht, verliest zijn idee',
+            ],
+            [
+              'Stil schrijven',
+              'Ieder schrijft tegelijk ideeën op geeltjes, zonder te praten',
+            ],
+            [
+              'Clusteren',
+              'Gelijke ideeën groeperen en de groep een naam geven',
+            ],
+            [
+              'Oordeel uitstellen',
+              'Ideeën pas beoordelen als het verzamelen klaar is',
+            ],
+          ],
+          why: 'Elk begrip beschrijft een stap in het verzamelen: wat het bremst, wat het oplost en hoe je het daarna ordent.',
+        },
+        {
+          q: 'Wanneer is een groepsmethode de moeite waard? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het antwoord is al bekend bij de eigenaar',
+            'Je hebt veel invalshoeken of veel kennis nodig',
+            'Mensen moeten het resultaat straks zelf dragen',
+            'De vraag is eenvoudig of dringend',
+            'Het besluit is nog niet genomen en de uitkomst ligt open',
+          ],
+          answers: [
+            'Je hebt veel invalshoeken of veel kennis nodig',
+            'Mensen moeten het resultaat straks zelf dragen',
+            'Het besluit is nog niet genomen en de uitkomst ligt open',
+          ],
+          why: 'Een groep loont bij veel kennis, bij draagvlak en bij een open uitkomst. Is het antwoord bekend, of de vraag eenvoudig of dringend, dan beslist één persoon.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Tijdens het verzamelen van ideeën zegt een manager bij elk voorstel: “Dat werkt hier nooit.” Wat doe je als facilitator?',
+          options: [
+            'Je laat de kritiek staan, want een idee dat dit niet overleeft is toch zwak',
+            'Je vraagt de manager het oordeel te bewaren tot het kiezen, en je verzamelt verder',
+            'Je sluit het verzamelen af en gaat meteen kiezen',
+            'Je bespreekt het idee eerst met de manager voor het volgende aan bod komt',
+          ],
+          answer: 'Je vraagt de manager het oordeel te bewaren tot het kiezen, en je verzamelt verder',
+          why: 'Oordelen tijdens het verzamelen snijdt ideeën af voordat ze zijn uitgewerkt. Het oordeel hoort bij het kiezen, dus verzamel je eerst verder.',
         },
       ],
       situation: {
@@ -2199,13 +2315,6 @@ export default {
     {
       id: 'pm.formats.session',
       gist: 'Een ideeënsessie op een digitaal bord loopt van stil schrijven in verborgen modus naar stemmen; de top drie komt binnen een dag in het plan.',
-      pictures: [
-        {
-          id: 'pm.formats.session.steps',
-          after: 1,
-          alt: 'Tabel van een ideeënsessie van 30 minuten in zeven stappen, van welkom en regels tot afsluiten, met de minuten per stap.',
-        },
-      ],
       title: 'Een ideeënsessie op een digitaal bord',
       pre: [
         {
@@ -2220,15 +2329,88 @@ export default {
           why: 'Een voorbereid kader met één vraag houdt het tempo en laat de groep meteen werken; de dag van tevoren test je of iedereen kan bewerken. Eigen ideeën en een lange inleiding sturen de groep.',
         },
       ],
-      teach: [
-        'Een digitaal whiteboard (online whiteboard) is een gedeeld bord waarop iedereen tegelijk geeltjes plakt. Veel tools, zoals Miro en Mural (geen aanbeveling), hebben een timer, een verborgen modus en een stemfunctie; de namen verschillen per tool. Zo verzamel je in Analyse oorzaken en in Improve oplossingen.\n\nVoorbereiding: één vraag in de vorm “hoe kunnen we...?”, een kader met een vak per stap en korte instructies, en de dag van tevoren testen of iedereen kan bewerken en niet alleen kijken.',
-        'Een sessie van 30 minuten, stap voor stap. Welkom en regels, 3 minuten. Stil schrijven, 5 minuten, met de verborgen modus (private mode) aan: niemand ziet elkaars geeltjes tot de timer afloopt, zodat een eerste idee de rest niet stuurt. Lezen, 5. Clusteren, 7. Stemronde (voting round) met drie stippen per persoon, 3. De top drie krijgen een eigenaar en een datum, 5. Afsluiten, 2.',
-        'Na afloop zet je de uitkomst binnen een dag in het plan: de top drie als acties met eigenaar en datum, de rest als lijst voor later. Bewaar een afbeelding van het bord. Een idee zonder eigenaar of datum is na een week vergeten.\n\nAls je geen tool hebt, werkt 1-2-4-All uit Liberating Structures in een zaal: eerst alleen, dan in tweetallen, in viertallen en met de hele groep, in ongeveer 15 minuten.',
+      parts: [
+        {
+          id: 'board',
+          title: 'Het digitale bord klaarzetten',
+          teach: [
+            'Een digitaal whiteboard (online whiteboard) is een gedeeld bord waarop iedereen tegelijk geeltjes plakt. Veel tools, zoals Miro en Mural (geen aanbeveling), hebben een timer die de tijd per stap laat zien, een verborgen modus (private mode) die geeltjes voor de anderen verbergt en een stemfunctie die de stippen telt; de namen verschillen per tool.',
+            'Voorbereiding: één vraag in de vorm “hoe kunnen we...?”, een kader met een vak per stap en korte instructies, en de dag van tevoren testen of iedereen kan bewerken en niet alleen kijken.',
+          ],
+          why: [
+            'Alle geeltjes staan op één bord, dus niemand hoeft te wachten of door elkaar te praten. De timer houdt de tijd voor iedereen gelijk, en de verborgen modus bepaalt wanneer anderen jouw geeltjes zien.',
+            'Een vak per stap en korte instructies geven iedereen dezelfde weg over het bord. Wie niet kan bewerken, merkt dat pas als de timer loopt en verliest dan zijn schrijftijd.',
+          ],
+          simpler: [
+            'Denk aan een grote muurkrant in een klaslokaal waar iedereen tegelijk iets op plakt. Een wekker boven de deur laat iedereen zien hoe lang er nog is, en een scherm houdt een stukje verborgen tot de wekker gaat.',
+            'Denk aan een vlieger oplaten met een groep kinderen. Je controleert vooraf of de touwtjes aan alle vliegers zitten en niet verward zijn. Dan kunnen de kinderen meteen rennen, en hoeft niemand te wachten terwijl jij knopen losmaakt.',
+          ],
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
+        {
+          id: 'steps',
+          title: 'De sessie stap voor stap',
+          teach: [
+            'Een sessie van 30 minuten, stap voor stap. Welkom en regels, 3 minuten. Stil schrijven, 5 minuten, met de verborgen modus (private mode) aan: niemand ziet elkaars geeltjes tot de timer afloopt, zodat een eerste idee de rest niet stuurt. Lezen, 5. Clusteren, 7. Stemronde (voting round) met drie stippen per persoon, 3. De top drie krijgen een eigenaar en een datum, 5. Afsluiten, 2.',
+          ],
+          why: [
+            'Elke stap is kort en heeft één taak, zodat de groep in beweging blijft. Het schrijven staat voor het lezen en stemmen, dus de ideeën zijn er voordat iemand ze kan sturen.',
+          ],
+          simpler: [
+            'Denk aan een bakkerij die in een vaste volgorde werkt: kneden, laten rijzen, bakken, verpakken. Elke stap heeft zijn eigen tijd, en pas als de ene klaar is, begint de volgende.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een ideeënsessie van 30 minuten bij een maakbedrijf: “hoe kunnen we de omsteltijd van lijn 3 verkorten?” Acht mensen, een digitaal bord.\n\nMinuut 0 tot 3: welkom, vraag, regels. 3 tot 8: stil schrijven met verborgen modus, 46 geeltjes. 8 tot 13: ieder leest zijn eigen geeltjes voor. 13 tot 20: clusteren in 9 groepen. 20 tot 23: stemronde, 8 × 3 = 24 stippen. 23 tot 28: de top drie krijgt een eigenaar en een datum. 28 tot 30: slotronde.\n\nNa de sessie gaan de top drie als acties in het plan.',
+          },
+          pictures: [
+            {
+              id: 'pm.formats.session.steps',
+              alt: 'Tabel van een ideeënsessie van 30 minuten in zeven stappen, van welkom en regels tot afsluiten, met de minuten per stap.',
+            },
+          ],
+          ask: [
+            'r0',
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'after',
+          title: 'Binnen een dag in het plan',
+          teach: [
+            'Na afloop zet je de uitkomst binnen een dag in het plan: de top drie als acties met eigenaar en datum, de rest als lijst voor later. Bewaar een afbeelding van het bord. Een idee zonder eigenaar of datum is na een week vergeten.',
+          ],
+          why: [
+            'Een idee blijft leven zolang iemand er verantwoordelijk voor is. Een eigenaar en een datum zetten het in een agenda, terwijl de sessie nog vers is.',
+          ],
+          simpler: [
+            'Denk aan een boodschappenlijstje op de koelkast. Staat er niet bij wie het haalt en wanneer, dan blijft het hangen. Zet je er een naam en een dag bij, dan komt het in iemands week.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'room',
+          title: 'Zonder tool: 1-2-4-All',
+          teach: [
+            'Als je geen tool hebt, werkt 1-2-4-All uit Liberating Structures in een zaal: eerst alleen, dan in tweetallen, in viertallen en met de hele groep, in ongeveer 15 minuten.',
+          ],
+          why: [
+            'Eerst denkt ieder alleen, dan wisselen twee mensen uit, dan vier, dan de hele groep. Zo groeit elk idee mee in steeds grotere groepen voordat één stem de rest kan sturen.',
+          ],
+          simpler: [
+            'Denk aan een sneeuwbal die je door de sneeuw rolt: hij begint klein en wordt bij elke ronde groter. Zo groeit een idee mee, van één persoon tot de hele groep.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een ideeënsessie van 30 minuten bij een maakbedrijf: “hoe kunnen we de omsteltijd van lijn 3 verkorten?” Acht mensen, een digitaal bord.\n\nMinuut 0 tot 3: welkom, vraag, regels. 3 tot 8: stil schrijven met verborgen modus, 46 geeltjes. 8 tot 13: ieder leest zijn eigen geeltjes voor. 13 tot 20: clusteren in 9 groepen. 20 tot 23: stemronde, 8 × 3 = 24 stippen. 23 tot 28: de top drie krijgt een eigenaar en een datum. 28 tot 30: slotronde.\n\nNa de sessie gaan de top drie als acties in het plan.',
-      },
       said: 'Wat je hoort in projecten: “Na de sessie hadden we een mooi bord, maar niemand deed er iets mee.”',
       recall: [
         {
@@ -2271,6 +2453,54 @@ export default {
           ],
           answer: '1-2-4-All: eerst alleen, dan in paren, viertallen en met de hele groep',
           why: '1-2-4-All laat mensen eerst alleen en in kleine groepjes denken voordat de hele groep praat, in ongeveer een kwartier. De open ronde brengt de productieblokkade terug; een stemming verzamelt geen ideeën.',
+        },
+        {
+          q: 'Koppel elk onderdeel van het digitale bord aan wat het doet.',
+          kind: 'match',
+          pairs: [
+            [
+              'Timer',
+              'Laat voor iedereen zien hoeveel tijd een stap duurt',
+            ],
+            [
+              'Verborgen modus',
+              'Houdt geeltjes onzichtbaar voor de anderen',
+            ],
+            [
+              'Stemfunctie',
+              'Telt de stippen van de deelnemers',
+            ],
+            [
+              'Kader met vakken',
+              'Geeft elke stap een eigen plek op het bord',
+            ],
+          ],
+          why: 'Elk onderdeel regelt iets anders: de tijd, wie wat ziet, het tellen en de plek van elke stap.',
+        },
+        {
+          q: 'Zet de stappen van de sessie in de goede volgorde, na de welkomstronde.',
+          kind: 'order',
+          items: [
+            'Stil schrijven',
+            'Lezen',
+            'Clusteren',
+            'Stemronde',
+            'De top drie krijgen een eigenaar en een datum',
+          ],
+          why: 'Eerst komen de ideeën, dan het ordenen, dan het kiezen en als laatste de afspraken.',
+        },
+      ],
+      practice: [
+        {
+          q: 'De dag voor de sessie blijkt dat een deelnemer het bord kan zien maar er niets op kan plakken. Wat doe je?',
+          options: [
+            'Je laat hem in de sessie meekijken en zijn ideeën achteraf mailen',
+            'Je schrapt hem van de uitnodiging, want het bord is voor bewerkers',
+            'Je wacht tot de sessie begint, want de timer geeft hem de tijd er wel bij',
+            'Je laat zijn rechten aanpassen en test het opnieuw met hem',
+          ],
+          answer: 'Je laat zijn rechten aanpassen en test het opnieuw met hem',
+          why: 'Wie niet kan bewerken, merkt dat pas als de timer loopt en verliest dan zijn schrijftijd. Testen vooraf voorkomt dat.',
         },
       ],
       situation: {
@@ -2322,13 +2552,6 @@ export default {
     {
       id: 'pm.formats.decide',
       gist: 'Kies het besluitformat naar wie het besluit bezit, en naar gewicht en tempo; vraag niet om ideeën als de keuze al vaststaat.',
-      pictures: [
-        {
-          id: 'pm.formats.decide.forms',
-          after: 0,
-          alt: 'Tabel van vier besluitvormen: adviesbesluit, consent, meerderheid en consensus, met hoe het besluit in elke vorm valt.',
-        },
-      ],
       title: 'Wie beslist, en hoe',
       pre: [
         {
@@ -2343,18 +2566,90 @@ export default {
           why: 'Het besluitrecht ligt bij een eigenaar; de groep adviseert of besluit alleen als de eigenaar dat vooraf heeft gezegd. Stippen tonen een voorkeur, geen besluit, en de facilitator beslist niet over de inhoud.',
         },
       ],
-      teach: [
-        'Kies het besluitformat naar wie het besluit bezit. Vier vormen. Adviesbesluit (advice process): de eigenaar vraagt advies aan wie het raakt en wie er verstand van heeft, en besluit dan zelf; hij moet luisteren, niet volgen. Consent: het besluit gaat door als niemand een beargumenteerd bezwaar heeft; de term komt uit de sociocratie. Meerderheid (majority): meer dan de helft kiest. Consensus: iedereen kan ermee leven. Kiezen gebeurt aan het eind van Analyse (welke oorzaken) en in Improve (welke oplossing).',
-        'Kies naar gewicht en tempo. Klein en terug te draaien: de eigenaar beslist na een snelle vraag. Groter, maar nog terug te draaien: consent of een meerderheid. Moeilijk terug te draaien en raakt veel mensen: consent van wie het raakt, of een adviesbesluit met echte inbreng. Consensus is het traagst; reserveer het voor besluiten waar steun echt nodig is.\n\nEen besluitvorm (decision rule) zeg je vóór het gesprek, niet erna.',
-        'Een dominante stem en hiërarchie in de zaal vragen om een aanpak. Laat eerst stil schrijven en simultaan stemmen, zodat niemand de anderen volgt. Laat de hoogste in rang als laatste spreken. Nodig stille mensen bij naam uit. Anonieme stemmen helpen als mensen afhankelijk zijn van elkaars oordeel.\n\nNog een regel: neem een besluit buiten de zaal in een besluitnotitie; hoe, staat in Besluiten voor elkaar krijgen in Uitvoeren.',
-        'Houd geen sessie als het besluit al genomen is. Om ideeën vragen terwijl de keuze vaststaat, is nep: mensen merken het. Zeg dan wat vaststaat en wat open is, en maak het een toelichting of een vraag over de invoering.\n\nAls je advies vraagt, zeg dan ook dat het advies is en wie beslist. Zo houd je het vertrouwen.',
+      parts: [
+        {
+          id: 'forms',
+          title: 'Vier besluitvormen',
+          teach: [
+            'Kies het besluitformat naar wie het besluit bezit. Vier vormen. Adviesbesluit (advice process): de eigenaar vraagt advies aan wie het raakt en wie er verstand van heeft, en besluit dan zelf; de eigenaar moet luisteren, niet volgen. Consent: het besluit gaat door als niemand een beargumenteerd bezwaar heeft; de term komt uit de sociocratie. Meerderheid (majority): meer dan de helft kiest. Consensus: iedereen kan ermee leven.',
+          ],
+          why: [
+            'Elke vorm legt het besluit ergens anders neer: bij de eigenaar, bij de groep zonder bezwaar, bij meer dan de helft of bij iedereen. Hoe breder de steun die je eist, hoe meer tijd het kost.',
+          ],
+          simpler: [
+            'Denk aan een groep die een pizza bestelt. Eén persoon luistert naar ieders smaak en kiest zelf. Of de pizza wordt besteld als niemand echt bezwaar heeft. Of de meeste stemmen winnen. Of ze praten door tot iedereen blij is.',
+          ],
+          pictures: [
+            {
+              id: 'pm.formats.decide.forms',
+              alt: 'Tabel van vier besluitvormen: adviesbesluit, consent, meerderheid en consensus, met hoe het besluit in elke vorm valt.',
+            },
+          ],
+          ask: [
+            'r0',
+            'r1',
+            'c0',
+          ],
+        },
+        {
+          id: 'weight',
+          title: 'Kiezen naar gewicht en tempo',
+          teach: [
+            'Kies naar gewicht en tempo. Klein en terug te draaien: de eigenaar beslist na een snelle vraag. Groter, maar nog terug te draaien: consent of een meerderheid. Moeilijk terug te draaien en raakt veel mensen: consent van wie het raakt, of een adviesbesluit met echte inbreng. Consensus is het traagst; reserveer het voor besluiten waar steun echt nodig is. Een besluitvorm (decision rule) zeg je vóór het gesprek, niet erna.',
+          ],
+          why: [
+            'Een besluit kost meer naarmate het moeilijker terug te draaien is en meer mensen raakt, dus eis je dan meer inbreng. De regel vooraf voorkomt dat de groep achteraf ruzie krijgt over de regel zelf.',
+          ],
+          simpler: [
+            'Denk aan een broodje kiezen en een huis kopen. Een broodje kies je zelf in een paar seconden, want een verkeerde keuze kost weinig. Een huis kies je pas na overleg met wie erin gaat wonen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Vier besluiten in één project bij een maakbedrijf:\n1. Op welke dag houdt het team het weekoverleg?\n2. Welke kleuren krijgt het planbord?\n3. Welke werkinstructie gebruikt het team voor het verpakken van orders, die elke maand kan worden bijgesteld?\n4. Gaat een afdeling over op ploegendienst?',
+            ask: 'Kies per besluit een besluitformat en zeg wie in de zaal moet zitten.',
+            reveal: '1. De teamleider beslist na een snelle peiling in de chat; klein en terug te draaien. 2. Een meerderheid via stippen door het team, twee minuten; het raakt hun dagelijks werk en is makkelijk te herzien. 3. Consent van het team: de teamleider legt een voorstel voor en vraagt wie een beargumenteerd bezwaar heeft. Het raakt ieders dagelijks werk, maar de instructie is goed bij te stellen. 4. Dit besluit ligt niet bij de groep: de directie beslist, na inbreng van de medewerkers, en de ondernemingsraad heeft bij werktijden een formele rol; vraag na wat wettelijk geldt.',
+          },
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'crowd',
+          title: 'Dominante stemmen en besluitnotities',
+          teach: [
+            'Een dominante stem en hiërarchie in de zaal vragen om een aanpak. Laat eerst stil schrijven en simultaan stemmen, zodat niemand de anderen volgt. Laat de hoogste in rang als laatste spreken. Nodig stille mensen bij naam uit. Anonieme stemmen helpen als mensen afhankelijk zijn van elkaars oordeel.',
+            'Neem een besluit buiten de zaal in een besluitnotitie: een korte tekst met wat er is besloten, door wie en waarom.',
+          ],
+          why: [
+            'Wie als laatste spreekt, kan niet meer sturen wat de anderen zeggen. En stemmen op hetzelfde moment haalt het kijken naar de ander weg: wat je kiest, kies je zelf.',
+            'Een opgeschreven besluit staat vast, ook als mensen zich het gesprek anders herinneren. Zo kan niemand later zeggen dat het anders was besproken.',
+          ],
+          simpler: [
+            'Denk aan een quiz waarbij iedereen tegelijk zijn antwoordkaart omhoog houdt. Niemand kan nog afkijken naar de luidste of belangrijkste in de zaal.',
+            'Denk aan het logboek van een schip. De kapitein schrijft in een paar regels op wat er is besloten en waarom. Later kan iedereen teruglezen wat er is gekozen.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'fixed',
+          title: 'Als het besluit al vaststaat',
+          teach: [
+            'Houd geen sessie als het besluit al genomen is. Om ideeën vragen terwijl de keuze vaststaat, is nep: mensen merken het. Zeg dan wat vaststaat en wat open is, en maak het een toelichting of een vraag over de invoering. Als je advies vraagt, zeg dan ook dat het advies is en wie beslist. Zo houd je het vertrouwen.',
+          ],
+          why: [
+            'Mensen vergelijken de uitkomst met wat ze zelf zagen aankomen. Zien ze dat hun inbreng niets veranderde, dan geloven ze een volgende vraag niet meer.',
+          ],
+          simpler: [
+            'Denk aan een kind dat mag kiezen tussen broccoli en spruitjes, terwijl het gerecht al op tafel staat. Het kind merkt dat de keuze nep is. Zeg liever wat vaststaat en vraag alleen naar wat nog open ligt.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Vier besluiten in één project bij een maakbedrijf:\n1. Op welke dag houdt het team het weekoverleg?\n2. Welke kleuren krijgt het planbord?\n3. Welke van twee leveranciers levert de nieuwe machine, die tien jaar meegaat?\n4. Gaat een afdeling over op ploegendienst?',
-        ask: 'Kies per besluit een besluitformat en zeg wie in de zaal moet zitten.',
-        reveal: '1. De teamleider beslist na een snelle peiling in de chat; klein en terug te draaien. 2. Een meerderheid via stippen door het team, twee minuten; het raakt hun dagelijks werk en is makkelijk te herzien. 3. De directeur is eigenaar, met een adviesbesluit: advies van onderhoud, inkoop, financiën en operators, aan tafel of via consent op de eisen. Moeilijk terug te draaien, dus echte inbreng. 4. Dit besluit ligt niet bij de groep: de directie beslist, na inbreng van de medewerkers, en de ondernemingsraad heeft bij werktijden een formele rol; vraag na wat wettelijk geldt.',
-      },
       said: 'Wat je hoort in projecten: “We stemmen er gewoon over, dan is het eerlijk.”',
       recall: [
         {
@@ -2399,6 +2694,59 @@ export default {
           answer: 'Een adviesbesluit: je vraagt de vier afdelingen om advies en besluit zelf',
           close: 'Consent: het besluit gaat door zolang geen afdeling een beargumenteerd bezwaar heeft',
           why: 'Moeilijk terug te draaien en met veel betrokkenen vraagt echte inbreng, en jij bent de eigenaar: een adviesbesluit waarbij je luistert en dan zelf beslist. Consent past ook en wint als elke afdeling de invoering kan blokkeren, zodat steun echt nodig is; een meerderheid of een snelle vraag is te licht.',
+        },
+        {
+          q: 'Koppel elke situatie aan de besluitvorm die erbij past.',
+          kind: 'match',
+          pairs: [
+            [
+              'Klein en terug te draaien',
+              'De eigenaar beslist na een snelle vraag',
+            ],
+            [
+              'Groter, maar nog terug te draaien',
+              'Consent of een meerderheid',
+            ],
+            [
+              'Moeilijk terug te draaien en veel mensen geraakt',
+              'Consent van wie het raakt, of een adviesbesluit',
+            ],
+            [
+              'Steun is echt nodig',
+              'Consensus',
+            ],
+          ],
+          why: 'Hoe zwaarder en moeilijker terug te draaien het besluit is, hoe meer inbreng de vorm vraagt.',
+        },
+        {
+          q: 'Welke maatregelen helpen als een dominante stem de zaal stuurt? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Laat eerst stil schrijven',
+            'Laat de dominante stem het gesprek openen',
+            'Laat de hoogste in rang als laatste spreken',
+            'Nodig stille mensen bij naam uit',
+            'Vraag om handopsteken, zodat iedereen kan zien wie wat kiest',
+          ],
+          answers: [
+            'Laat eerst stil schrijven',
+            'Laat de hoogste in rang als laatste spreken',
+            'Nodig stille mensen bij naam uit',
+          ],
+          why: 'Stil schrijven, de hoogste als laatste en stille mensen uitnodigen halen de sturing weg. Handopsteken laat mensen de ander volgen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een afdelingshoofd vraagt het team om advies over een nieuwe opstelling en zegt: “Ik hoor jullie, en daarna besluit ik.” Wat voor besluitvorm is dat?',
+          options: [
+            'Een adviesbesluit: ze moet het advies van de meerderheid volgen',
+            'Een adviesbesluit: ze moet luisteren, maar hoeft het advies niet te volgen',
+            'Consent: het besluit gaat door als niemand een bezwaar heeft',
+            'Consensus: het besluit gaat door als iedereen het eens is',
+          ],
+          answer: 'Een adviesbesluit: ze moet luisteren, maar hoeft het advies niet te volgen',
+          why: 'Bij een adviesbesluit vraagt de eigenaar advies en besluit zelf. Luisteren is verplicht, volgen niet.',
         },
       ],
       situation: {
@@ -2450,13 +2798,6 @@ export default {
     {
       id: 'pm.formats.legitimacy',
       gist: 'Vermijd schijninspraak met een mandaat in de uitnodiging en terugkoppeling aan de groep; vraag steeds: wie beslist, en heeft die dat in deze zaal gezegd?',
-      pictures: [
-        {
-          id: 'pm.formats.legitimacy.mandate',
-          after: 1,
-          alt: 'Tabel van drie mandaten voor een sessie: informatie, advies aan X en besluit door de groep, met wat de groep dan mag.',
-        },
-      ],
       title: 'Legitimiteit en schijninspraak',
       pre: [
         {
@@ -2471,18 +2812,105 @@ export default {
           why: 'Mensen zien snel of hun inbreng iets doet; zo niet, dan blijft de volgende uitnodiging onbeantwoord. Dat vertrouwen is het kapitaal dat een nepsessie opmaakt, ook voor de volgende projectleider.',
         },
       ],
-      teach: [
-        'Schijninspraak (consultation theatre) is om meningen vragen terwijl de uitkomst vaststaat. Mensen merken het: de uitkomst komt overeen met het plan van vóór de sessie en hun inbreng is nergens terug te zien. De prijs is groot. Ze gaan minder bijdragen en geloven een volgende uitnodiging niet meer.\n\nVertrouwen is kapitaal; elke nepsessie neemt er een stuk van weg, ook voor de volgende projectleider.',
-        'Voorkom het met een mandaat van de sessie (session mandate): wat de groep mag besluiten, adviseren of alleen horen. Zet dat in de uitnodiging: “advies aan X”, “besluit door de groep” of “informatie”. Sorteer de besluiteigenaar voor (voorsorteren, zie Voor de directie in Programma’s en governance): spreek vooraf met die persoon af wat er met de uitkomst gebeurt, en laat hem de opening bijwonen.\n\nWat een senior weegt: de eigenaar moet het in de zaal zelf zeggen, niet jij namens hem.',
-        'Zorg voor terugkoppeling (closing the loop): de uitkomst bereikt de eigenaar binnen een afgesproken tijd en die komt binnen bijvoorbeeld twee weken terug met een antwoord. Wat is overgenomen, wat niet en waarom? Niet overnemen mag, mits uitgelegd.\n\nZonder terugkoppeling heeft de sessie wel veel tijd gekost en geen vertrouwen opgeleverd.',
-        'De geloofwaardige vraag voor elke sessie: “Wie beslist, en heeft die dat in deze zaal gezegd?” Stel haar zelf, en laat haar stellen door wie je adviseert. Een formele rol voor medezeggenschap, zoals een ondernemingsraad, is iets anders dan een sessie; vraag na wat voor jouw situatie wettelijk geldt en reken sessies niet als vervanging.',
+      parts: [
+        {
+          id: 'theatre',
+          title: 'Wat schijninspraak is',
+          teach: [
+            'Schijninspraak (consultation theatre) is om meningen vragen terwijl de uitkomst vaststaat. Mensen merken het: de uitkomst komt overeen met het plan van vóór de sessie en hun inbreng is nergens terug te zien. De prijs is groot. Ze gaan minder bijdragen en geloven een volgende uitnodiging niet meer. Vertrouwen is kapitaal; elke nepsessie neemt er een stuk van weg, ook voor de volgende projectleider.',
+          ],
+          why: [
+            'Mensen leggen de uitkomst naast hun eigen inbreng. Komt er niets van terug, dan trekken ze de conclusie dat meepraten geen zin heeft, en dat nemen ze mee naar de volgende keer.',
+          ],
+          simpler: [
+            'Denk aan een rechter die het vonnis al heeft opgeschreven terwijl de getuigen nog praten. De getuigen merken dat hun verhaal niets verandert, en komen een volgende keer niet meer.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'mandate',
+          title: 'Het mandaat in de uitnodiging',
+          teach: [
+            'Voorkom het met een mandaat van de sessie (session mandate): wat de groep mag besluiten, adviseren of alleen horen. Zet dat in de uitnodiging: “advies aan X”, “besluit door de groep” of “informatie”.',
+          ],
+          why: [
+            'Het mandaat zegt vooraf waar de inbreng van de groep terechtkomt. Wie dat weet, kan zelf inschatten hoeveel moeite het waard is, en voelt zich later niet bedrogen.',
+          ],
+          simpler: [
+            'Denk aan een polsbandje bij een festival waarop staat wat je mag: in de zaal komen, ook backstage of zelfs de show regelen. Zo weet iedereen vooraf wat hij mag.',
+          ],
+          pictures: [
+            {
+              id: 'pm.formats.legitimacy.mandate',
+              alt: 'Tabel van drie mandaten voor een sessie: informatie, advies aan X en besluit door de groep, met wat de groep dan mag.',
+            },
+          ],
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'prewire',
+          title: 'De besluiteigenaar voorsorteren',
+          teach: [
+            'Sorteer de besluiteigenaar voor: spreek vooraf met die persoon af wat er met de uitkomst gebeurt, en laat die persoon de opening bijwonen. Voorsorteren is een belangrijke persoon vooraf bijpraten, zodat niemand in de zaal wordt verrast. Wat een senior weegt: de eigenaar moet het in de zaal zelf zeggen, niet jij namens die persoon.',
+          ],
+          why: [
+            'Zegt de eigenaar het zelf in de zaal, dan hoort de groep het van de enige die het kan beloven. Een boodschap van jou is een belofte van iemand anders, en die weegt minder.',
+          ],
+          simpler: [
+            'Denk aan een gastheer die een belangrijke gast vooraf belt om te vragen wat die van de avond verwacht, en om de avond zelf met een paar woorden te openen. Zo weet iedereen wie er namens wie spreekt.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'loop',
+          title: 'Terugkoppeling na de sessie',
+          teach: [
+            'Zorg voor terugkoppeling (closing the loop): de uitkomst bereikt de eigenaar binnen een afgesproken tijd en die komt binnen bijvoorbeeld twee weken terug met een antwoord. Wat is overgenomen, wat niet en waarom? Niet overnemen mag, mits uitgelegd. Zonder terugkoppeling heeft de sessie wel veel tijd gekost en geen vertrouwen opgeleverd.',
+          ],
+          why: [
+            'Een uitleg laat zien dat de inbreng is gelezen en gewogen, ook als het antwoord nee is. Zonder die uitleg lijkt de inbreng verdwenen en vullen mensen zelf in waarom.',
+          ],
+          simpler: [
+            'Denk aan een bestelling bij een webshop. Pas als je bericht krijgt dat het pakket onderweg is, weet je dat je bestelling gelezen is. Blijft het stil, dan vertrouw je de winkel de volgende keer minder.',
+          ],
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'question',
+          title: 'De vraag voor elke sessie',
+          teach: [
+            'De geloofwaardige vraag voor elke sessie: “Wie beslist, en heeft die dat in deze zaal gezegd?” Stel haar zelf, en laat haar stellen door wie je adviseert.',
+            'Een formele rol voor medezeggenschap, zoals een ondernemingsraad, is iets anders dan een sessie; vraag na wat voor jouw situatie wettelijk geldt en reken sessies niet als vervanging.',
+          ],
+          why: [
+            'Als je niet weet wie beslist, weet je ook niet wat de sessie kan opleveren. Wie het in de zaal heeft gezegd, heeft het ook echt toegezegd.',
+            'Een formele rol rust op de wet en heeft eigen rechten en procedures. Een sessie geeft die rechten niet, dus kan ze ze ook niet vervangen.',
+          ],
+          simpler: [
+            'Denk aan een verhuizer die vraagt: wie bepaalt waar de bank komt te staan, en heeft die dat hier gezegd? Zonder dat antwoord sleep je de bank heen en weer.',
+            'Denk aan een klachtenbrief naar de gemeente en een officiële bezwaarprocedure. Een brief kan waardevol zijn, maar vervangt de procedure niet die haar eigen rechten heeft.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een ondernemingsraad hoort dat een reorganisatie bij een maakbedrijf “samen met medewerkers is bedacht” in vier sessies. De raad ontdekt dat de directie de nieuwe indeling al had gekozen vóór de eerste sessie. Medewerkers die hebben meegedaan voelen zich gebruikt. Jij leidde de sessies.',
+            ask: 'Wat had de projectleider moeten doen? En wat doe je nu?',
+            reveal: 'Vooraf had je gevraagd wat nog open was. Stond de indeling vast, dan had je de sessies geen co-creatie genoemd maar informatie en invoering, en alleen open delen, zoals de overgang en de taakverdeling in de teams, aan de groep voorgelegd. Je had het mandaat in de uitnodiging gezet, de directie bij de opening laten zeggen wat er met de uitkomst gebeurt en binnen twee weken terugkoppelen.\n\nNu: erken het, leg feitelijk uit wat vast stond en wat open was, corrigeer het woord co-creatie en vraag wat nu nog open is. Meld het eerst aan de ondernemingsraad en aan de medewerkers die meededen, voordat zij het van anderen horen.',
+          },
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een ondernemingsraad hoort dat een reorganisatie bij een maakbedrijf “samen met medewerkers is bedacht” in vier sessies. De raad ontdekt dat de directie de nieuwe indeling al had gekozen vóór de eerste sessie. Medewerkers die hebben meegedaan voelen zich gebruikt. Jij leidde de sessies.',
-        ask: 'Wat had de projectleider moeten doen? En wat doe je nu?',
-        reveal: 'Vooraf had je gevraagd wat nog open was. Stond de indeling vast, dan had je de sessies geen co-creatie genoemd maar informatie en invoering, en alleen open delen, zoals de overgang en de taakverdeling in de teams, aan de groep voorgelegd. Je had het mandaat in de uitnodiging gezet, de directie bij de opening laten zeggen wat er met de uitkomst gebeurt en binnen twee weken terugkoppelen.\n\nNu: erken het, leg feitelijk uit wat vast stond en wat open was, corrigeer het woord co-creatie en vraag wat nu nog open is. Meld het eerst aan de ondernemingsraad en aan de medewerkers die meededen, voordat zij het van anderen horen.',
-      },
       said: 'Wat je hoort in projecten: “Ze vragen onze mening, maar het is toch al besloten.”',
       recall: [
         {
@@ -2528,6 +2956,55 @@ export default {
           ],
           answer: 'Wie beslist hierover, en heeft die dat in deze zaal gezegd?',
           why: 'Deze vraag toetst of de sessie echt invloed heeft op een besluit; het besluitformat kiezen kan pas als je weet wie beslist. Opkomst en eerdere ideeën zijn uitvoering.',
+        },
+        {
+          q: 'Koppel elk mandaat aan wat de groep dan mag.',
+          kind: 'match',
+          pairs: [
+            [
+              'Informatie',
+              'De groep hoort wat er is besloten',
+            ],
+            [
+              'Advies aan X',
+              'De groep adviseert, X beslist',
+            ],
+            [
+              'Besluit door de groep',
+              'De groep beslist zelf',
+            ],
+          ],
+          why: 'Het mandaat loopt van horen via adviseren naar besluiten. Het zegt wie beslist.',
+        },
+        {
+          q: 'Wat doe je vooraf met de besluiteigenaar? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Afspreken wat er met de uitkomst gebeurt',
+            'Vooraf al laten instemmen met de uitkomst',
+            'Vragen de opening bij te wonen',
+            'Het mandaat zelf in de zaal laten noemen',
+            'In de zaal namens die persoon vertellen wat die besluit',
+          ],
+          answers: [
+            'Afspreken wat er met de uitkomst gebeurt',
+            'Vragen de opening bij te wonen',
+            'Het mandaat zelf in de zaal laten noemen',
+          ],
+          why: 'Afspraken vooraf en het zelf zeggen in de zaal maken het mandaat echt. De uitkomst vooraf laten goedkeuren is juist schijninspraak.',
+        },
+      ],
+      practice: [
+        {
+          q: 'De eigenaar heeft besloten geen van de ideeën over te nemen en wil dat niet melden om gedoe te voorkomen. Wat adviseer je?',
+          options: [
+            'Zwijg over de uitkomst tot iemand ernaar vraagt, dan is er geen onrust',
+            'Bedank de deelnemers en zeg dat de sessie waardevol was',
+            'Meld het toch, met uitleg waarom; niet overnemen mag als je het uitlegt',
+            'Houd een nieuwe sessie om dezelfde vraag nog eens te stellen',
+          ],
+          answer: 'Meld het toch, met uitleg waarom; niet overnemen mag als je het uitlegt',
+          why: 'Niet overnemen mag, mits uitgelegd. Zonder uitleg blijft de inbreng zonder antwoord en vullen mensen zelf in waarom.',
         },
       ],
       situation: {

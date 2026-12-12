@@ -1697,6 +1697,31 @@
       "iaf",
       "safety",
       "owner"
+    ],
+    "pm.formats.diverge": [
+      "two",
+      "blocking",
+      "silent",
+      "when"
+    ],
+    "pm.formats.session": [
+      "board",
+      "steps",
+      "after",
+      "room"
+    ],
+    "pm.formats.decide": [
+      "forms",
+      "weight",
+      "crowd",
+      "fixed"
+    ],
+    "pm.formats.legitimacy": [
+      "theatre",
+      "mandate",
+      "prewire",
+      "loop",
+      "question"
     ]
   }
 }

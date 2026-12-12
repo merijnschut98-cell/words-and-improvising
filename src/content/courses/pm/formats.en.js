@@ -2096,16 +2096,79 @@ export default {
           why: 'Writing alone first holds on to ideas that would otherwise vanish while you wait for your turn. Judging at once cuts ideas off before they are worked out.',
         },
       ],
-      teach: [
-        'Creative group work has two beats, which you keep separate: first diverge, then converge (choose). Whoever judges while collecting cuts off ideas before they are worked out. Osborn (Applied Imagination, 1953) gave two principles: deferring judgment and aiming for many ideas. The four rules you sometimes see are worded differently; stick to these two. In DMAIC you collect causes in Analyse and solutions in Improve.',
-        'An open brainstorm has a problem: only one person speaks at a time. The others wait for their turn, hold on to their idea, forget it or let it go. That is called production blocking. Diehl and Stroebe (1987) found in their experiments that this explained most of why groups produce fewer ideas than as many people working apart. Fear of being judged and free riding played a smaller part. Still say “often” and not “always”: it depends on the group and the task.',
-        'Silent writing (also brainwriting) solves that. Everyone writes ideas alone on sticky notes for five minutes. Then you share them, group similar ideas and name the groups: affinity grouping. Quiet people count and a high position steers less.\n\nChoosing can be done with dots; see Designing a retrospective in Close for dot voting. For a root-cause session, writing ideas silently before the expert speaks is in Facilitating a root-cause session in the module Engineering problem solving in Engineering.',
-        'A group method helps if you need many angles or knowledge, or if people must carry the result. Let one person simply decide if the answer is already known, the decision is that person’s, or the question is simple or urgent.\n\nIf you ask a group for ideas when the decision has been taken already, that is fake. Legitimacy and consultation theatre is about that later.',
+      parts: [
+        {
+          id: 'two',
+          title: 'Collect first, then choose',
+          teach: [
+            'Creative group work has two beats, which you keep separate: first diverge (collect widely), then converge (choose). Whoever judges while collecting cuts off ideas before they are worked out. Osborn (Applied Imagination, 1953) gave two principles: deferring judgment and aiming for many ideas. You sometimes see a list of four rules; it is worded differently, so stick to these two.',
+          ],
+          why: [
+            'A half-worked idea rarely survives a judgment: its owner then keeps it to themselves. The more ideas there are, the bigger the chance that a strong one is among them.',
+          ],
+          simpler: [
+            'Think of a gardener who sows before weeding. Whoever judges and throws away each seed while still sowing is left with almost nothing that can grow. So sow generously, and only then choose which plants stay.',
+          ],
+          ask: [
+            'r1',
+            'c0',
+          ],
+        },
+        {
+          id: 'blocking',
+          title: 'Why an open round fails',
+          teach: [
+            'An open brainstorm has a problem: only one person speaks at a time. The others wait for their turn, hold on to their idea, forget it or let it go. That is called production blocking. Diehl and Stroebe (1987) found in their experiments that this explained most of why groups produce fewer ideas than as many people working apart. Fear of being judged and free riding played a smaller part. Still say “often” and not “always”: it depends on the group and the task.',
+          ],
+          why: [
+            'Talking only works one at a time. An idea that has to wait is forgotten by the time it is its turn, or no longer seems worth saying.',
+          ],
+          simpler: [
+            'Think of a shop with a single till. Customers are ready with their baskets, but only one can pay at a time. The rest stand waiting, even though they were ready long ago.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'silent',
+          title: 'Silent writing and clustering',
+          teach: [
+            'Silent writing (also brainwriting) solves that. Everyone writes ideas alone on sticky notes for five minutes. Then you share them, group similar ideas and name the groups: affinity grouping. Quiet people count and a high position steers less.',
+          ],
+          why: [
+            'Because everyone writes at the same time, nobody has to wait for a turn. The ideas are on paper before anyone speaks, so a high position can no longer steer them.',
+          ],
+          simpler: [
+            'Think of a group outing where everyone writes their own wish on a slip before the group starts choosing. The slip is already there, even from someone who speaks softly. After that you put similar wishes together.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A team of eight at a grid operator looks for ideas to shorten the waiting time at the customer counter. The figures are example figures.\n\nFirst an open round of 20 minutes: everyone names an idea in turn, the manager sits in. Result: 11 ideas, mostly from three people. Two ideas are shot down at once.\n\nThen silent writing: 5 minutes, each alone. Result: 32 notes, from all eight people. You cluster them in six groups. What is different: more ideas in less time, also from the quiet people, and no judgment while collecting.',
+          },
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'when',
+          title: 'When a group, when not',
+          teach: [
+            'A group method helps if you need many angles or knowledge, or if people must carry the result. Let one person simply decide if the answer is already known, the decision is that person’s, or the question is simple or urgent. If you ask a group for ideas when the decision has been taken already, that is fake: people notice.',
+          ],
+          why: [
+            'A group costs the time of many people at once. That pays off when the group adds something: knowledge, or support that one person’s decision does not give.',
+          ],
+          simpler: [
+            'Think of someone asking which cake the guests want, while the baker has already baked the cake. The guests feel it at once. A question is only honest if the answer is still open.',
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A team of eight at a grid operator looks for ideas to shorten the waiting time at the customer counter. The figures are example figures.\n\nFirst an open round of 20 minutes: everyone names an idea in turn, the manager sits in. Result: 11 ideas, mostly from three people. Two ideas are shot down at once.\n\nThen silent writing: 5 minutes, each alone. Result: 32 notes, from all eight people. You cluster them in six groups. What is different: more ideas in less time, also from the quiet people, and no judgment while collecting.',
-      },
       said: 'What you hear in projects: “Let’s brainstorm, just shout something out.”',
       recall: [
         {
@@ -2123,12 +2186,12 @@ export default {
           q: 'Osborn gave two principles for collecting ideas that this lesson keeps. Which two are they?',
           options: [
             'Defer judgment and aim for many ideas',
-            'Encourage wild ideas and build on those of others',
+            'Judge ideas at once and drop the weakest immediately',
             'First vote on the best ideas and then work them out',
             'Discuss one idea at a time and let the group respond before the next',
           ],
           answer: 'Defer judgment and aim for many ideas',
-          why: 'Deferring judgment and aiming for many ideas keep the collecting phase open. Wild ideas and building on others appear in the four rules you sometimes see; those are worded differently, so stick to these two.',
+          why: 'Deferring judgment and aiming for many ideas keep the collecting phase open. Judging at once closes it. The four rules you sometimes see are worded differently, so stick to these two.',
         },
         {
           q: 'An open round yields 12 ideas in 20 minutes, silent writing yields 30 in 5 minutes. How many ideas per minute does silent writing yield?',
@@ -2139,15 +2202,68 @@ export default {
           why: '30 ideas / 5 minutes = 6 ideas per minute.',
         },
         {
-          q: 'The department manager asks whether he should hold a session to choose the day of the weekly. It is his decision and the answer is obvious. What do you say?',
+          q: 'The department manager asks whether they should hold a session to choose the day of the weekly. It is their decision and the answer is obvious. What do you say?',
           options: [
             'Yes, to increase the team’s involvement',
             'Yes, because without a group session nobody supports the decision',
-            'No: the answer is obvious and the decision is his',
+            'No: the answer is obvious and the decision is theirs',
             'No, because a group produces worse decisions than one experienced person',
           ],
-          answer: 'No: the answer is obvious and the decision is his',
+          answer: 'No: the answer is obvious and the decision is theirs',
           why: 'A group method costs time; if the answer is known and the decision belongs to one person, that person simply decides. The lesson does not say that groups decide worse.',
+        },
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            [
+              'Production blocking',
+              'Whoever waits for a turn loses their idea',
+            ],
+            [
+              'Silent writing',
+              'Everyone writes ideas on sticky notes at the same time, without talking',
+            ],
+            [
+              'Affinity grouping',
+              'Grouping similar ideas and naming the group',
+            ],
+            [
+              'Deferring judgment',
+              'Judging ideas only when collecting is done',
+            ],
+          ],
+          why: 'Each term describes a step in collecting: what slows it down, what solves it and how you order the result.',
+        },
+        {
+          q: 'When is a group method worth the time? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The owner already knows the answer',
+            'You need many angles or a lot of knowledge',
+            'People have to carry the result themselves afterwards',
+            'The question is simple or urgent',
+            'The decision is not yet taken and the outcome is open',
+          ],
+          answers: [
+            'You need many angles or a lot of knowledge',
+            'People have to carry the result themselves afterwards',
+            'The decision is not yet taken and the outcome is open',
+          ],
+          why: 'A group pays off with much knowledge, support and an open outcome. If the answer is known, or the question simple or urgent, one person decides.',
+        },
+      ],
+      practice: [
+        {
+          q: 'While ideas are being collected, a manager says to each proposal: “That will never work here.” What do you do as facilitator?',
+          options: [
+            'Let the criticism stand, since an idea that cannot survive it is weak anyway',
+            'Ask the manager to keep the judgment until choosing, and keep collecting',
+            'End the collecting and start choosing right away',
+            'Discuss the idea with the manager before the next one comes up',
+          ],
+          answer: 'Ask the manager to keep the judgment until choosing, and keep collecting',
+          why: 'Judging while collecting cuts off ideas before they are worked out. The judgment belongs to choosing, so you keep collecting first.',
         },
       ],
       situation: {
@@ -2199,13 +2315,6 @@ export default {
     {
       id: 'pm.formats.session',
       gist: 'An ideas session on a digital board runs from silent writing in private mode to voting; the top three enter the plan within a day.',
-      pictures: [
-        {
-          id: 'pm.formats.session.steps',
-          after: 1,
-          alt: 'Table of a 30-minute idea session in seven steps, from welcome and rules to closing, with the minutes per step.',
-        },
-      ],
       title: 'An idea session on a whiteboard',
       pre: [
         {
@@ -2220,15 +2329,88 @@ export default {
           why: 'A prepared frame with one question keeps the pace and lets the group start at once; the day before, you test that everyone can edit. Your own ideas and a long introduction steer the group.',
         },
       ],
-      teach: [
-        'An online whiteboard is a shared board on which everyone sticks notes at the same time. Many tools, such as Miro and Mural (no recommendation), have a timer, a private mode and a voting function; the names differ per tool. You collect causes in Analyse and solutions in Improve this way.\n\nPreparation: one question in the form “how can we...?”, a frame with an area per step and short instructions, and testing the day before that everyone can edit and not only view.',
-        'A session of 30 minutes, step by step. Welcome and rules, 3 minutes. Silent writing, 5 minutes, with private mode on: nobody sees each other’s notes until the timer runs out, so a first idea does not steer the rest. Reading, 5. Clustering, 7. A voting round with three dots per person, 3. The top three get an owner and a date, 5. Closing, 2.',
-        'Afterwards you put the output in the plan within a day: the top three as actions with owner and date, the rest as a list for later. Keep an image of the board. An idea without an owner or date is forgotten after a week.\n\nIf you have no tool, 1-2-4-All from Liberating Structures works in a room: first alone, then in pairs, in foursomes and with the whole group, in about 15 minutes.',
+      parts: [
+        {
+          id: 'board',
+          title: 'Setting up the online board',
+          teach: [
+            'An online whiteboard is a shared board on which everyone sticks notes at the same time. Many tools, such as Miro and Mural (no recommendation), have a timer that shows the time per step, a private mode that hides notes from the others and a voting function that counts the dots; the names differ per tool.',
+            'Preparation: one question in the form “how can we...?”, a frame with an area per step and short instructions, and testing the day before that everyone can edit and not only view.',
+          ],
+          why: [
+            'All notes are on one board, so nobody has to wait or talk over each other. The timer keeps the time the same for everyone, and private mode decides when others see your notes.',
+            'An area per step and short instructions give everyone the same route across the board. Whoever cannot edit finds out only when the timer is running, and then loses their writing time.',
+          ],
+          simpler: [
+            'Think of a big wall newspaper in a classroom where everyone sticks something on at the same time. An alarm clock above the door shows everyone how long is left, and a screen hides a piece until the alarm sounds.',
+            'Think of flying kites with a group of children. You check beforehand that the strings are tied to the kites and not tangled. Then the children can run at once, and nobody has to wait while you undo knots.',
+          ],
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
+        {
+          id: 'steps',
+          title: 'The session step by step',
+          teach: [
+            'A session of 30 minutes, step by step. Welcome and rules, 3 minutes. Silent writing, 5 minutes, with private mode on: nobody sees each other’s notes until the timer runs out, so a first idea does not steer the rest. Reading, 5. Clustering, 7. A voting round with three dots per person, 3. The top three get an owner and a date, 5. Closing, 2.',
+          ],
+          why: [
+            'Each step is short and has one job, so the group keeps moving. Writing comes before reading and voting, so the ideas exist before anyone can steer them.',
+          ],
+          simpler: [
+            'Think of a bakery that works in a fixed order: kneading, letting the dough rise, baking, packing. Each step has its own time, and only when one is done does the next begin.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A 30-minute idea session at a manufacturer: “how can we shorten the changeover time of line 3?” Eight people, an online board.\n\nMinute 0 to 3: welcome, question, rules. 3 to 8: silent writing with private mode, 46 notes. 8 to 13: each person reads out their own notes. 13 to 20: clustering in 9 groups. 20 to 23: voting round, 8 × 3 = 24 dots. 23 to 28: the top three get an owner and a date. 28 to 30: closing round.\n\nAfter the session the top three go in the plan as actions.',
+          },
+          pictures: [
+            {
+              id: 'pm.formats.session.steps',
+              alt: 'Table of a 30-minute idea session in seven steps, from welcome and rules to closing, with the minutes per step.',
+            },
+          ],
+          ask: [
+            'r0',
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'after',
+          title: 'In the plan within a day',
+          teach: [
+            'Afterwards you put the output in the plan within a day: the top three as actions with owner and date, the rest as a list for later. Keep an image of the board. An idea without an owner or date is forgotten after a week.',
+          ],
+          why: [
+            'An idea stays alive as long as someone is responsible for it. An owner and a date put it in a diary while the session is still fresh.',
+          ],
+          simpler: [
+            'Think of a shopping list on the fridge. If it does not say who fetches it and when, it just stays there. Put a name and a day on it and it lands in someone’s week.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'room',
+          title: 'Without a tool: 1-2-4-All',
+          teach: [
+            'If you have no tool, 1-2-4-All from Liberating Structures works in a room: first alone, then in pairs, in foursomes and with the whole group, in about 15 minutes.',
+          ],
+          why: [
+            'First each person thinks alone, then two people exchange, then four, then the whole group. So every idea grows along in ever larger groups before one voice can steer the rest.',
+          ],
+          simpler: [
+            'Think of a snowball you roll through the snow: it starts small and gets bigger with each turn. That is how an idea grows, from one person to the whole group.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A 30-minute idea session at a manufacturer: “how can we shorten the changeover time of line 3?” Eight people, an online board.\n\nMinute 0 to 3: welcome, question, rules. 3 to 8: silent writing with private mode, 46 notes. 8 to 13: each person reads out their own notes. 13 to 20: clustering in 9 groups. 20 to 23: voting round, 8 × 3 = 24 dots. 23 to 28: the top three get an owner and a date. 28 to 30: closing round.\n\nAfter the session the top three go in the plan as actions.',
-      },
       said: 'What you hear in projects: “After the session we had a nice board, but nobody did anything with it.”',
       recall: [
         {
@@ -2271,6 +2453,54 @@ export default {
           ],
           answer: '1-2-4-All: first alone, then in pairs, foursomes and with the whole group',
           why: '1-2-4-All lets people think alone and in small groups before the whole group talks, in about a quarter of an hour. The open round brings back production blocking; a vote does not collect ideas.',
+        },
+        {
+          q: 'Match each part of the online board with what it does.',
+          kind: 'match',
+          pairs: [
+            [
+              'Timer',
+              'Shows everyone how long a step takes',
+            ],
+            [
+              'Private mode',
+              'Keeps notes invisible to the others',
+            ],
+            [
+              'Voting function',
+              'Counts the dots of the participants',
+            ],
+            [
+              'Frame with areas',
+              'Gives each step its own place on the board',
+            ],
+          ],
+          why: 'Each part handles something different: the time, who sees what, the counting and the place of each step.',
+        },
+        {
+          q: 'Put the steps of the session in the right order, after the welcome.',
+          kind: 'order',
+          items: [
+            'Silent writing',
+            'Reading',
+            'Clustering',
+            'Voting round',
+            'The top three get an owner and a date',
+          ],
+          why: 'First come the ideas, then ordering, then choosing and last the agreements.',
+        },
+      ],
+      practice: [
+        {
+          q: 'The day before the session it turns out that a participant can see the board but cannot stick anything on it. What do you do?',
+          options: [
+            'Let them watch in the session and mail their ideas afterwards',
+            'Remove them from the invitation, since the board is for editors',
+            'Wait until the session starts, since the timer gives them the time anyway',
+            'Have their rights adjusted and test again with them',
+          ],
+          answer: 'Have their rights adjusted and test again with them',
+          why: 'Whoever cannot edit finds out only when the timer is running and then loses their writing time. Testing beforehand prevents that.',
         },
       ],
       situation: {
@@ -2322,13 +2552,6 @@ export default {
     {
       id: 'pm.formats.decide',
       gist: 'Choose the decision format by who owns the decision, and by weight and pace; do not ask for ideas when the choice is already made.',
-      pictures: [
-        {
-          id: 'pm.formats.decide.forms',
-          after: 0,
-          alt: 'Table of four decision rules: advice process, consent, majority and consensus, with how the decision falls in each.',
-        },
-      ],
       title: 'Who decides, and how',
       pre: [
         {
@@ -2343,18 +2566,90 @@ export default {
           why: 'The right to decide lies with an owner; the group advises or decides only if the owner said so beforehand. Dots show a preference, not a decision, and the facilitator does not decide on content.',
         },
       ],
-      teach: [
-        'Choose the decision format by who owns the decision. Four forms. Advice process: the owner asks advice from those it affects and those who know, and then decides alone; they must listen, not follow. Consent: the decision goes ahead if nobody has a reasoned objection; the term comes from sociocracy. Majority: more than half choose. Consensus: everyone can live with it. Choosing happens at the end of Analyse (which causes) and in Improve (which solution).',
-        'Choose by weight and pace. Small and reversible: the owner decides after a quick question. Larger, but still reversible: consent or a majority. Hard to reverse and affecting many people: consent from those affected, or an advice process with real input. Consensus is slowest; reserve it for decisions where support is truly needed.\n\nYou state a decision rule before the conversation, not after.',
-        'A dominant voice and hierarchy in the room call for an approach. Let people write silently first and vote simultaneously, so nobody follows the others. Let the highest in rank speak last. Invite quiet people by name. Anonymous votes help if people depend on each other’s judgment.\n\nOne more rule: take a decision outside the room in a decision note; how is in Getting decisions made in Run.',
-        'Do not hold a session if the decision has already been taken. Asking for ideas when the choice is fixed is fake: people notice. Say what is fixed and what is open, and make it an explanation or a question about the introduction.\n\nIf you ask for advice, also say that it is advice and who decides. That way you keep trust.',
+      parts: [
+        {
+          id: 'forms',
+          title: 'Four decision rules',
+          teach: [
+            'Choose the decision format by who owns the decision. Four forms. Advice process: the owner asks advice from those it affects and those who know, and then decides alone; the owner must listen, not follow. Consent: the decision goes ahead if nobody has a reasoned objection; the term comes from sociocracy. Majority: more than half choose. Consensus: everyone can live with it.',
+          ],
+          why: [
+            'Each form puts the decision somewhere else: with the owner, with the group without objection, with more than half or with everyone. The wider the support you demand, the more time it costs.',
+          ],
+          simpler: [
+            'Think of a group ordering a pizza. One person listens to everyone’s taste and chooses. Or the pizza is ordered if nobody has a real objection. Or the most votes win. Or they keep talking until everybody is happy.',
+          ],
+          pictures: [
+            {
+              id: 'pm.formats.decide.forms',
+              alt: 'Table of four decision rules: advice process, consent, majority and consensus, with how the decision is made in each.',
+            },
+          ],
+          ask: [
+            'r0',
+            'r1',
+            'c0',
+          ],
+        },
+        {
+          id: 'weight',
+          title: 'Choosing by weight and pace',
+          teach: [
+            'Choose by weight and pace. Small and reversible: the owner decides after a quick question. Larger, but still reversible: consent or a majority. Hard to reverse and affecting many people: consent from those affected, or an advice process with real input. Consensus is slowest; reserve it for decisions where support is truly needed. You state a decision rule before the conversation, not after.',
+          ],
+          why: [
+            'A decision costs more the harder it is to reverse and the more people it affects, so you demand more input. The rule beforehand stops the group from arguing about the rule itself afterwards.',
+          ],
+          simpler: [
+            'Think of choosing a sandwich and buying a house. You pick a sandwich yourself in a few seconds, since a wrong choice costs little. You pick a house only after talking with those who will live in it.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Four decisions in one project at a manufacturer:\n1. On which day does the team hold the weekly?\n2. Which colours does the planning board get?\n3. Which work instruction does the team use for packing orders, which can be adjusted every month?\n4. Does a department move to shift work?',
+            ask: 'Choose a decision format for each decision and say who must be in the room.',
+            reveal: '1. The team lead decides after a quick poll in the chat; small and reversible. 2. A majority by dots from the team, two minutes; it affects their daily work and is easy to revise. 3. Consent from the team: the team lead puts a proposal forward and asks who has a reasoned objection. It affects everyone’s daily work, but the instruction is easy to adjust. 4. This decision is not the group’s: management decides, after input from the employees, and the works council has a formal role on working hours; check what applies by law.',
+          },
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'crowd',
+          title: 'Dominant voices and decision notes',
+          teach: [
+            'A dominant voice and hierarchy in the room call for an approach. Let people write silently first and vote simultaneously, so nobody follows the others. Let the highest in rank speak last. Invite quiet people by name. Anonymous votes help if people depend on each other’s judgment.',
+            'Take a decision outside the room in a decision note: a short text with what was decided, by whom and why.',
+          ],
+          why: [
+            'Whoever speaks last can no longer steer what the others say. And voting at the same moment removes the looking at others: what you choose, you choose yourself.',
+            'A written decision stays fixed, even when people remember the conversation differently. So nobody can say later that it was discussed otherwise.',
+          ],
+          simpler: [
+            'Think of a quiz in which everyone holds up their answer card at the same time. Nobody can look at the loudest or most important person in the room any more.',
+            'Think of a ship’s logbook. The captain writes in a few lines what was decided and why. Later anyone can read back what was chosen.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'fixed',
+          title: 'When the decision is already fixed',
+          teach: [
+            'Do not hold a session if the decision has already been taken. Asking for ideas when the choice is fixed is fake: people notice. Say what is fixed and what is open, and make it an explanation or a question about the introduction. If you ask for advice, also say that it is advice and who decides. That way you keep trust.',
+          ],
+          why: [
+            'People compare the outcome with what they saw coming. If they see that their input changed nothing, they no longer believe the next question.',
+          ],
+          simpler: [
+            'Think of a child who may choose between broccoli and sprouts while the dish is already on the table. The child notices the choice is fake. Better say what is fixed and ask only about what is still open.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Four decisions in one project at a manufacturer:\n1. On which day does the team hold the weekly meeting?\n2. Which colours does the planning board get?\n3. Which of two suppliers delivers the new machine, which will last ten years?\n4. Does a department switch to shift work?',
-        ask: 'For each decision choose a decision format and say who must be in the room.',
-        reveal: '1. The team lead decides after a quick poll in the chat; small and reversible. 2. A majority by dots by the team, two minutes; it affects their daily work and is easy to revisit. 3. The director is the owner, with an advice process: advice from maintenance, purchasing, finance and operators, at the table or by consent on the requirements. Hard to reverse, so real input. 4. This decision is not the group’s: management decides, after input from the employees, and the works council has a formal role on working hours; check what applies by law.',
-      },
       said: 'What you hear in projects: “We will just vote on it, then it is fair.”',
       recall: [
         {
@@ -2363,7 +2658,7 @@ export default {
             'No: under consent everyone must name the proposal as their first choice',
             'Yes: consent asks for no reasoned objection, not enthusiasm',
             'No: under consent two thirds of those present must support the proposal',
-            'Yes, but then the owner decides himself, because consent is an advice process',
+            'Yes, but then the owner decides alone, because consent is an advice process',
           ],
           answer: 'Yes: consent asks for no reasoned objection, not enthusiasm',
           why: 'Consent asks that nobody has a reasoned objection, which is less than consensus (everyone can live with it) and different from a majority or an advice process.',
@@ -2399,6 +2694,59 @@ export default {
           answer: 'An advice process: you ask the four departments for advice and decide yourself',
           close: 'Consent: the decision goes ahead as long as no department has a reasoned objection',
           why: 'Hard to reverse and with many people involved, it needs real input, and you are the owner: an advice process in which you listen and then decide yourself. Consent also fits and wins when every department can block the introduction, so that support is truly needed; a majority or a quick question is too light.',
+        },
+        {
+          q: 'Match each situation with the decision rule that fits.',
+          kind: 'match',
+          pairs: [
+            [
+              'Small and reversible',
+              'The owner decides after a quick question',
+            ],
+            [
+              'Larger, but still reversible',
+              'Consent or a majority',
+            ],
+            [
+              'Hard to reverse and many people affected',
+              'Consent from those affected, or an advice process',
+            ],
+            [
+              'Support is truly needed',
+              'Consensus',
+            ],
+          ],
+          why: 'The heavier and harder to reverse the decision, the more input the rule asks for.',
+        },
+        {
+          q: 'Which measures help when a dominant voice steers the room? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Let people write silently first',
+            'Let the dominant voice open the conversation',
+            'Let the highest in rank speak last',
+            'Invite quiet people by name',
+            'Ask for a show of hands, so people can see who chooses what',
+          ],
+          answers: [
+            'Let people write silently first',
+            'Let the highest in rank speak last',
+            'Invite quiet people by name',
+          ],
+          why: 'Silent writing, the highest in rank last and inviting quiet people remove the steering. A show of hands lets people follow others.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A department head asks the team for advice on a new layout and says: “I hear you, and then I decide.” What kind of decision rule is that?',
+          options: [
+            'An advice process: they must follow the advice of the majority',
+            'An advice process: they must listen, but do not have to follow the advice',
+            'Consent: the decision goes ahead if nobody has an objection',
+            'Consensus: the decision goes ahead if everyone agrees',
+          ],
+          answer: 'An advice process: they must listen, but do not have to follow the advice',
+          why: 'In an advice process the owner asks for advice and decides alone. Listening is required, following is not.',
         },
       ],
       situation: {
@@ -2450,13 +2798,6 @@ export default {
     {
       id: 'pm.formats.legitimacy',
       gist: 'Avoid consultation theatre with a mandate in the invitation and feedback afterwards; always ask who decides, and whether that person said so in this room.',
-      pictures: [
-        {
-          id: 'pm.formats.legitimacy.mandate',
-          after: 1,
-          alt: 'Table of three session mandates: information, advice to X and decision by the group, with what the group may then do.',
-        },
-      ],
       title: 'Legitimacy and consultation theatre',
       pre: [
         {
@@ -2471,18 +2812,105 @@ export default {
           why: 'People quickly see whether their input does anything; if not, the next invitation goes unanswered. That trust is the capital a fake session uses up, also for the next project manager.',
         },
       ],
-      teach: [
-        'Consultation theatre is asking for opinions while the outcome is fixed. People notice: the outcome matches the plan from before the session and their input is nowhere to be seen. The price is high. They contribute less and no longer believe the next invitation.\n\nTrust is capital; every sham session takes a piece of it away, also for the next project lead.',
-        'Prevent it with a session mandate: what the group may decide, advise on or only hear. Put it in the invitation: “advice to X”, “decision by the group” or “information”. Pre-wire the decision owner (see In front of the board in Programmes and governance): agree with that person beforehand what happens to the output, and have them attend the opening.\n\nWhat a senior weighs: the owner has to say it in the room, not you on their behalf.',
-        'Make sure of closing the loop: the output reaches the owner within an agreed time and the owner comes back with an answer within, say, two weeks. What was adopted, what not and why? Not adopting is allowed, if explained.\n\nWithout closing the loop the session has cost a lot of time and produced no trust.',
-        'The credible question for every session: “Who decides, and have they said so in this room?” Ask it yourself, and have those you advise ask it. A formal role for employee representation, such as a works council, is something different from a session; check what applies by law for your situation and do not count sessions as a replacement.',
+      parts: [
+        {
+          id: 'theatre',
+          title: 'What consultation theatre is',
+          teach: [
+            'Consultation theatre is asking for opinions while the outcome is fixed. People notice: the outcome matches the plan from before the session and their input is nowhere to be seen. The price is high. They contribute less and no longer believe the next invitation. Trust is capital; every sham session takes a piece of it away, also for the next project lead.',
+          ],
+          why: [
+            'People put the outcome next to their own input. If nothing of it comes back, they conclude that taking part is pointless, and they take that with them to the next time.',
+          ],
+          simpler: [
+            'Think of a judge who has already written down the verdict while the witnesses are still speaking. The witnesses notice that their story changes nothing, and do not come next time.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'mandate',
+          title: 'The mandate in the invitation',
+          teach: [
+            'Prevent it with a session mandate: what the group may decide, advise on or only hear. Put it in the invitation: “advice to X”, “decision by the group” or “information”.',
+          ],
+          why: [
+            'The mandate says beforehand where the group’s input will end up. Whoever knows that can judge for themselves how much effort is worth it, and does not feel cheated later.',
+          ],
+          simpler: [
+            'Think of a wristband at a festival that says what you may do: enter the hall, go backstage or even run the show. That way everyone knows beforehand what they may do.',
+          ],
+          pictures: [
+            {
+              id: 'pm.formats.legitimacy.mandate',
+              alt: 'Table of three mandates for a session: information, advice to X and decision by the group, with what the group may then do.',
+            },
+          ],
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'prewire',
+          title: 'Pre-wiring the decision owner',
+          teach: [
+            'Pre-wire the decision owner: agree with that person beforehand what happens to the output, and have them attend the opening. Pre-wiring is briefing an important person beforehand, so nobody is surprised in the room. What a senior weighs: the owner has to say it in the room, not you on their behalf.',
+          ],
+          why: [
+            'If the owner says it in the room, the group hears it from the one person who can promise it. A message from you is someone else’s promise, and it weighs less.',
+          ],
+          simpler: [
+            'Think of a host who calls an important guest beforehand to ask what they expect of the evening, and to open the evening themselves with a few words. That way everyone knows who speaks for whom.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'loop',
+          title: 'Feedback after the session',
+          teach: [
+            'Make sure of closing the loop: the output reaches the owner within an agreed time and the owner comes back with an answer within, say, two weeks. What was adopted, what not and why? Not adopting is allowed, if explained. Without closing the loop the session has cost a lot of time and produced no trust.',
+          ],
+          why: [
+            'An explanation shows that the input was read and weighed, even when the answer is no. Without it the input seems to have vanished and people fill in the reason themselves.',
+          ],
+          simpler: [
+            'Think of an order at a web shop. Only when you get a message that the parcel is on its way do you know your order was read. If it stays silent, you trust the shop less next time.',
+          ],
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'question',
+          title: 'The question for every session',
+          teach: [
+            'The credible question for every session: “Who decides, and have they said so in this room?” Ask it yourself, and have those you advise ask it.',
+            'A formal role for employee representation, such as a works council, is something different from a session; check what applies by law for your situation and do not count sessions as a replacement.',
+          ],
+          why: [
+            'If you do not know who decides, you do not know what the session can produce either. Whoever said it in the room has really committed to it.',
+            'A formal role rests on the law and has its own rights and procedures. A session does not give those rights, so it cannot replace them.',
+          ],
+          simpler: [
+            'Think of a mover who asks: who decides where the sofa goes, and have they said so here? Without that answer you drag the sofa back and forth.',
+            'Think of a complaint letter to the council and an official objection procedure. A letter can be valuable, but it does not replace the procedure, which has its own rights.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A works council hears that a reorganisation at a manufacturer was “co-created with employees” in four sessions. The council finds that management had already chosen the new structure before the first session. Employees who took part feel used. You led the sessions.',
+            ask: 'What should the project lead have done? And what do you do now?',
+            reveal: 'Beforehand you would have asked what was still open. If the structure was fixed, you would not have called the sessions co-creation but information and introduction, and put only open parts, such as the transition and the split of tasks in the teams, to the group. You would have put the mandate in the invitation, had management say at the opening what happens to the output and reported back within two weeks.\n\nNow: acknowledge it, explain factually what was fixed and what was open, correct the word co-creation and ask what is still open. Tell the works council and the employees who took part first, before they hear it from others.',
+          },
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A works council hears that a reorganisation at a manufacturer was “co-created with employees” in four sessions. The council finds that management had already chosen the new structure before the first session. Employees who took part feel used. You led the sessions.',
-        ask: 'What should the project lead have done? And what do you do now?',
-        reveal: 'Beforehand you would have asked what was still open. If the structure was fixed, you would not have called the sessions co-creation but information and introduction, and put only open parts, such as the transition and the split of tasks in the teams, to the group. You would have put the mandate in the invitation, had management say at the opening what happens to the output and reported back within two weeks.\n\nNow: acknowledge it, explain factually what was fixed and what was open, correct the word co-creation and ask what is still open. Tell the works council and the employees who took part first, before they hear it from others.',
-      },
       said: 'What you hear in projects: “They ask for our opinion, but it has been decided anyway.”',
       recall: [
         {
@@ -2508,14 +2936,14 @@ export default {
           why: 'The mandate says beforehand what the group may decide, advise on or only hear, here: advice to X. Calling it a group decision while management decides is exactly what makes consultation theatre; information only says too little, because management will use the outcome as advice.',
         },
         {
-          q: 'Two weeks after the session the director has adopted 12 of the 30 ideas. What does he best do, according to this lesson, to keep the trust?',
+          q: 'Two weeks after the session the director has adopted 12 of the 30 ideas. What is best for the director to do, according to this lesson, to keep the trust?',
           options: [
-            'He circulates the list of adopted ideas; the rest is not relevant',
-            'He holds a new session to discuss the rejected ideas again',
-            'He thanks the participants for their time and says the session was valuable',
-            'He tells the participants what was adopted, what was not and why',
+            'Circulate the list of adopted ideas; the rest is not relevant',
+            'Hold a new session to discuss the rejected ideas again',
+            'Thank the participants for their time and say the session was valuable',
+            'Tell the participants what was adopted, what was not and why',
           ],
-          answer: 'He tells the participants what was adopted, what was not and why',
+          answer: 'Tell the participants what was adopted, what was not and why',
           why: 'Closing the loop shows the input counted, even if not everything was adopted; not adopting is allowed, provided it is explained. The list or a thank-you alone leaves the rejected ideas without an answer.',
         },
         {
@@ -2528,6 +2956,55 @@ export default {
           ],
           answer: 'Who decides on this, and has that person said so in this room?',
           why: 'This question tests whether the session really influences a decision; you can only choose the decision rule once you know who decides. Attendance and earlier ideas are execution.',
+        },
+        {
+          q: 'Match each mandate with what the group may then do.',
+          kind: 'match',
+          pairs: [
+            [
+              'Information',
+              'The group hears what has been decided',
+            ],
+            [
+              'Advice to X',
+              'The group advises, X decides',
+            ],
+            [
+              'Decision by the group',
+              'The group decides itself',
+            ],
+          ],
+          why: 'The mandate runs from hearing through advising to deciding. It says who decides.',
+        },
+        {
+          q: 'Beforehand, which steps do you take with the decision owner? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Agree what happens to the output',
+            'Have them agree to the outcome in advance',
+            'Ask them to attend the opening',
+            'Have them state the mandate themselves in the room',
+            'Tell the room on their behalf what they will decide',
+          ],
+          answers: [
+            'Agree what happens to the output',
+            'Ask them to attend the opening',
+            'Have them state the mandate themselves in the room',
+          ],
+          why: 'Agreements beforehand and saying it in the room make the mandate real. Having the outcome approved in advance is exactly consultation theatre.',
+        },
+      ],
+      practice: [
+        {
+          q: 'The owner has decided to adopt none of the ideas and does not want to report that, to avoid trouble. What do you advise?',
+          options: [
+            'Stay silent about the output until someone asks, then there is no unrest',
+            'Thank the participants and say the session was valuable',
+            'Report it anyway, with an explanation; not adopting is allowed if you explain it',
+            'Hold a new session to ask the same question again',
+          ],
+          answer: 'Report it anyway, with an explanation; not adopting is allowed if you explain it',
+          why: 'Not adopting is allowed, if explained. Without an explanation the input stays unanswered and people fill in the reason themselves.',
         },
       ],
       situation: {
