@@ -546,3 +546,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Mechanism whys for 12 gridbasics lessons | sonnet | 17 | 10 min | 180k | done; review running |
 | 2026-12-12 | Review gridbasics mechanism whys | sonnet | 20 | 7 min | 147k | 22 whys fixed (sea-cable capacitance, public ownership, hospital exemption); integrator softened teach 'are exempt' to 'can be exempt' |
 | 2026-12-12 | pm.consult as micro lessons (clarity, why, simpler) | sonnet | 76 | 34 min | 123k | done; review running |
+| 2026-12-12 | pm.portfolio as micro lessons (clarity, why, simpler) | sonnet | 78 | 36 min | 165k | done; review running |
