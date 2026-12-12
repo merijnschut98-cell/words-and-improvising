@@ -635,16 +635,63 @@ export default {
           why: 'Een bewerkingscentrum is een CNC-freesmachine met een automatische gereedschapswisselaar. Daardoor kan één programma vlakken, kamers frezen, boren en tappen zonder dat iemand ingrijpt.',
         },
       ],
-      teach: [
-        'De meeste gefreesde delen komen van een bewerkingscentrum: een CNC-freesmachine die zelf zijn gereedschap wisselt. Achter een deur met een raam zit de tafel, met het werkstuk erop vast in een bankschroef of mal. Boven de tafel zit de spil, die het gereedschap laat draaien.\n\nOpzij zit het magazijn met tientallen gereedschappen in houders. Het programma roept een gereedschap op, de gereedschapswisselaar (tool changer) zet het in een paar seconden in de spil, en de volgende bewerking begint.',
-        'Drie assen. Bij een verticaal bewerkingscentrum, de meest voorkomende soort, staat de spil rechtop. X is links-rechts, Y voor-achter en Z op-neer; meestal beweegt de tafel in X en Y en de spil in Z.\n\nBij een horizontaal bewerkingscentrum ligt de spil plat en draait de tafel, zodat je vier kanten van een blok bereikt. Die zie je bij series en zwaar werk, vaak met twee pallets: de operator spant het ene werkstuk op terwijl het andere bewerkt wordt.',
-        'Twee soorten frezen. Een vlakfrees is een brede schijf met wisselplaten rondom: hij maakt de bovenkant van een blok in een paar banen vlak. Een vingerfrees is een smalle staaf met snijkanten op de zijkant en de punt: hij maakt sleuven, zijkanten en kamers.\n\nVingerfrezen zijn vaak van massief hardmetaal en hebben een paar snijkanten, die je tanden noemt. Hoe meer tanden, hoe sneller hij kan voeden, maar hoe minder ruimte er is voor de spanen.',
-        'Wat je freest. Een kamer is een uitsparing met een bodem, zoals een bakje in het werkstuk. Een contour is de omtrek: de vingerfrees loopt met zijn zijkant langs de buitenkant of binnenkant van de vorm.\n\nEen ronde frees maakt nooit een scherpe binnenhoek: de hoek wordt minstens zo rond als de straal van de frees. Een frees van Ø10 laat een binnenhoek met een radius van 5 mm achter. Wil de tekening het scherper, dan wordt het een kleinere, tragere frees, of vonkeroderen (EDM).',
+      parts: [
+        {
+          id: 'centre',
+          title: 'Het bewerkingscentrum',
+          teach: [
+            'De meeste gefreesde delen komen van een bewerkingscentrum: een CNC-freesmachine die zelf zijn gereedschap wisselt. Achter een deur met een raam zit de tafel, met het werkstuk erop vast in een bankschroef of mal. Boven de tafel zit de spil, die het gereedschap laat draaien.\n\nOpzij zit het magazijn met tientallen gereedschappen in houders. Het programma roept een gereedschap op, de gereedschapswisselaar (tool changer) zet het in een paar seconden in de spil, en de volgende bewerking begint.',
+            'Drie assen. Bij een verticaal bewerkingscentrum, de meest voorkomende soort, staat de spil rechtop. X is links-rechts, Y voor-achter en Z op-neer; meestal beweegt de tafel in X en Y en de spil in Z.\n\nBij een horizontaal bewerkingscentrum ligt de spil plat en draait de tafel, zodat je vier kanten van een blok bereikt. Die zie je bij series en zwaar werk, vaak met twee pallets: de operator spant het ene werkstuk op terwijl het andere bewerkt wordt.',
+          ],
+          why: [
+            'Een gereedschapswissel kost stilstand, tenzij de machine hem zelf doet. Met een magazijn en een wisselaar volgt de ene bewerking meteen op de andere, zonder dat iemand iets hoeft om te bouwen.',
+            'Drie richtingen leggen elke plek in de ruimte vast. De spil kan zo overal bij, maar alleen van één kant; bij een horizontaal centrum draait de tafel mee, en dat geeft meer kanten.',
+          ],
+          simpler: [
+            'Denk aan een jukebox. Hij pakt zelf het plaatje dat je kiest uit de stapel, zet het op de speler, en de muziek begint. Zo pakt een bewerkingscentrum zelf een gereedschap uit het magazijn en zet het in de spil.',
+            'Denk aan een grijpmachine op de kermis. De klauw gaat links-rechts, voor-achter en op-neer, en zo kan hij overal in de kist bij. Een freesmachine beweegt op dezelfde manier.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'cutters',
+          title: 'Vlakfrees en vingerfrees',
+          teach: [
+            'Twee soorten frezen. Een vlakfrees is een brede schijf met wisselplaten rondom: hij maakt de bovenkant van een blok in een paar banen vlak. Een vingerfrees is een smalle staaf met snijkanten op de zijkant en de punt: hij maakt sleuven, zijkanten en kamers.\n\nVingerfrezen zijn vaak van massief hardmetaal en hebben een paar snijkanten, die je tanden noemt. Hoe meer tanden, hoe sneller hij kan voeden, maar hoe minder ruimte er is voor de spanen.',
+          ],
+          why: [
+            'Een brede schijf met platen rondom neemt in elke baan een groot vlak mee, terwijl een smalle staaf met snijkanten aan de zijkant en de punt dieper en nauwer snijdt. De vorm bepaalt dus wat je maakt.',
+          ],
+          simpler: [
+            'Denk aan een aardappelschilmesje en een puntig mes. Met het brede schilmesje haal je een vlak laagje van een groot oppervlak; met de punt van het puntige mes steek je kleine groefjes uit.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'shapes',
+          title: 'Kamers, contouren en hoeken',
+          teach: [
+            'Wat je freest. Een kamer is een uitsparing met een bodem, zoals een bakje in het werkstuk. Een contour is de omtrek: de vingerfrees loopt met zijn zijkant langs de buitenkant of binnenkant van de vorm.\n\nEen ronde frees maakt nooit een scherpe binnenhoek: de hoek wordt minstens zo rond als de straal van de frees. Een frees van Ø10 laat een binnenhoek met een radius van 5 mm achter. Wil de tekening het scherper, dan wordt het een kleinere, tragere frees, of vonkeroderen (EDM).',
+          ],
+          why: [
+            'De frees heeft zelf een ronde doorsnede. Een ronde vorm past nooit helemaal in een scherpe hoek, dus de hoek wordt minstens zo rond als de frees.',
+          ],
+          simpler: [
+            'Denk aan een ronde lepel waarmee je een vierkante bak leegschept. Hoe scherp je ook probeert, in de hoek blijft een rondje achter. De frees is rond, dus de binnenhoek wordt ook rond.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'lid',
+          title: 'Een deksel voor een pomphuis',
+          example: {
+            kind: 'worked',
+            text: 'Een deksel voor een pomphuis uit een aluminium blok van 100 × 80 × 25 mm, op een verticaal bewerkingscentrum. Het programma, met de tijden die de CAM-software (het programma dat de route van het gereedschap plant) voorspelt:\n\nT1, vlakfrees: de bovenkant vlak, 1 minuut. T2, vingerfrees Ø10: een kamer van 60 × 40 mm en 8 mm diep voorfrezen, 3 minuten. T3, vingerfrees Ø8: de kamer en de buitencontour nafrezen, 2 minuten. T4 en T5: vier gaten aanboren (een kort startkuiltje maken) en boren, 1 minuut.\n\nSamen 7 minuten, plus 1 minuut laden en lossen: 8 minuten per stuk. De binnenhoeken van de kamer krijgen een radius van 4 mm, de straal van de Ø8-frees.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een deksel voor een pomphuis uit een aluminium blok van 100 × 80 × 25 mm, op een verticaal bewerkingscentrum. Het programma, met de tijden die de CAM-software (het programma dat de route van het gereedschap plant) voorspelt:\n\nT1, vlakfrees: de bovenkant vlak, 1 minuut. T2, vingerfrees Ø10: een kamer van 60 × 40 mm en 8 mm diep voorfrezen, 3 minuten. T3, vingerfrees Ø8: de kamer en de buitencontour nafrezen, 2 minuten. T4 en T5: vier gaten aanboren (een kort startkuiltje maken) en boren, 1 minuut.\n\nSamen 7 minuten, plus 1 minuut laden en lossen: 8 minuten per stuk. De binnenhoeken van de kamer krijgen een radius van 4 mm, de straal van de Ø8-frees.',
-      },
       said: 'Wat engineers zeggen: “Een scherpe binnenhoek gaat niet met een frees van tien. Vraag de klant of er een radius van vijf mag; anders wordt het een klein freesje en een veel langere cyclus.”',
       recall: [
         {
@@ -671,6 +718,31 @@ export default {
           options: ['De ruimte achter de machinedeur', 'Een gat dwars door het werkstuk', 'De buitenomtrek van het werkstuk', 'Een uitsparing met een bodem, gefreesd in het werkstuk'],
           answer: 'Een uitsparing met een bodem, gefreesd in het werkstuk',
           why: 'Een kamer is een bakje in het werkstuk; de buitenomtrek heet de contour.',
+        },
+        {
+          q: 'Een klant eist in een gefreesde kamer een scherpe binnenhoek. De kleinste frees die past heeft nog steeds een straal. Wat is de verstandigste reactie?',
+          options: ['Zeggen dat het kan met een grotere frees, als je maar langzamer freest', 'De kamer eerst op een draaibank maken', 'Vragen of een kleine radius in de hoek mag, want anders wordt het een heel klein, traag freesje of vonkeroderen', 'De hoek op de tekening negeren en gewoon frezen'],
+          answer: 'Vragen of een kleine radius in de hoek mag, want anders wordt het een heel klein, traag freesje of vonkeroderen',
+          why: 'Een ronde frees laat altijd een radius achter. Wil de klant het scherper, dan kost dat een kleinere, tragere frees of vonkeroderen; vraag dus eerst of een radius mag.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk gereedschap of elke as aan zijn taak.',
+          kind: 'match',
+          pairs: [
+            ['Vlakfrees', 'De bovenkant van een blok in een paar banen vlak maken'],
+            ['Vingerfrees', 'Sleuven, zijkanten en kamers maken'],
+            ['Z-as', 'De spil op en neer bewegen'],
+            ['Gereedschapswisselaar', 'Een gereedschap uit het magazijn in de spil zetten'],
+          ],
+          why: 'De vlakfrees maakt grote vlakken, de vingerfrees sleuven en kamers, de Z-as beweegt de spil op en neer en de wisselaar zet het gereedschap in de spil.',
+        },
+        {
+          q: 'Zet de stappen van een gereedschapswissel in volgorde.',
+          kind: 'order',
+          items: ['Het programma roept een gereedschap op', 'De wisselaar pakt het gereedschap uit het magazijn', 'Hij zet het gereedschap in de spil', 'De volgende bewerking begint'],
+          why: 'Het programma vraagt het gereedschap, de wisselaar pakt het en zet het in de spil, en dan begint de volgende bewerking, in een paar seconden.',
         },
       ],
       situation: {
@@ -706,31 +778,76 @@ export default {
           why: 'Bij elke omwenteling snijdt elke tand één keer: 4 × 1.000 = 4.000 hapjes per minuut.',
         },
       ],
-      teach: [
-        'Bij frezen draait het gereedschap, dus het toerental volgt uit de diameter van de frees: n = Vc × 1.000 / (π × D), dezelfde formule als bij draaien.\n\nNeem een vingerfrees van Ø12 in staal en een snijsnelheid van 150 m/min, een gangbare startwaarde voor hardmetaal in staal. Dan is n = 150.000 / (π × 12) = 150.000 / 37,7 = 3.980 omw/min. De echte snijsnelheid komt uit de catalogus van de gereedschapsleverancier, per materiaal en per frees.',
-        'Voeding per tand (fz) is hoeveel elke snijkant per omwenteling opschuift: de dikte van het hapje dat hij neemt. Meestal een paar honderdsten tot een tiende millimeter.\n\nDe tafelvoeding (vf) is de snelheid waarmee frees en werkstuk langs elkaar bewegen, in mm/min: vf = fz × aantal tanden (z) × toerental (n). Met fz 0,05 mm, 3 tanden en 3.980 omw/min: 0,05 × 3 × 3.980 = 597 mm/min. Dat getal staat als F in het programma.',
-        'Hoeveel de frees aanpakt, zit in twee maten. De snedediepte (ap) is hoe diep hij in de lengterichting van de frees snijdt. De snedebreedte (ae) is hoe ver hij opzij in het materiaal zit.\n\nHet verspaningsvolume, de hoeveelheid metaal per minuut, is Q = ap × ae × vf / 1.000, in cm³/min. Met ap 10 mm, ae 3 mm en vf 597 mm/min: 10 × 3 × 597 / 1.000 = 17,9 cm³/min. Met dat getal vergelijk je twee aanpakken eerlijk.',
-        'Waar het op de vloer misgaat. Wie het toerental verhoogt en de F in het programma laat staan, verlaagt de voeding per tand. De snijkant schraapt dan in plaats van te snijden: warmte, slijtage, soms chatter. Andersom kan een te grote voeding per tand de snijkant breken.\n\nDaarom denken engineers in fz en Vc, niet in F en S. Goede vraag als iemand zegt dat een frees “niet lang meegaat”: welke fz geeft de catalogus, en welke draaien jullie echt?',
+      parts: [
+        {
+          id: 'speed',
+          title: 'Toerental en voeding per tand',
+          teach: [
+            'Bij frezen draait het gereedschap, dus het toerental volgt uit de diameter van de frees: n = Vc × 1.000 / (π × D), dezelfde formule als bij draaien.\n\nNeem een vingerfrees van Ø12 in staal en een snijsnelheid van 150 m/min, een gangbare startwaarde voor hardmetaal in staal. Dan is n = 150.000 / (π × 12) = 150.000 / 37,7 = 3.980 omw/min. De echte snijsnelheid komt uit de catalogus van de gereedschapsleverancier, per materiaal en per frees.',
+            'Voeding per tand (fz) is hoeveel elke snijkant per omwenteling opschuift: de dikte van het hapje dat hij neemt. Meestal een paar honderdsten tot een tiende millimeter.\n\nDe tafelvoeding (vf) is de snelheid waarmee frees en werkstuk langs elkaar bewegen, in mm/min: vf = fz × aantal tanden (z) × toerental (n). Met fz 0,05 mm, 3 tanden en 3.980 omw/min: 0,05 × 3 × 3.980 = 597 mm/min. Dat getal staat als F in het programma.',
+          ],
+          why: [
+            'De snijsnelheid hangt af van de omtrek die langs de snijkant gaat. Een grotere frees heeft een grotere omtrek, dus hij draait trager om dezelfde snelheid langs de snijkant te houden.',
+            'Elke tand neemt per omwenteling een hapje. De snelheid waarmee tafel en werkstuk langs elkaar gaan volgt dus uit de dikte van dat hapje, het aantal tanden en hoe vaak de frees ronddraait.',
+          ],
+          simpler: [
+            'Denk aan een meetwiel waarmee je afstanden op de grond meet. Een klein wiel moet vaker rond om dezelfde afstand te halen dan een groot. Zo draait een kleine frees sneller dan een grote.',
+            'Denk aan een kaasrasp met veel gaatjes. Elk gaatje neemt bij elke haal een klein stukje kaas mee. Haal je sneller en zijn er meer gaatjes, dan komt er veel meer kaas af.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'engage',
+          title: 'Snedediepte, snedebreedte en volume',
+          teach: [
+            'Hoeveel de frees aanpakt, zit in twee maten. De snedediepte (ap) is hoe diep hij in de lengterichting van de frees snijdt. De snedebreedte (ae) is hoe ver hij opzij in het materiaal zit.\n\nHet verspaningsvolume, de hoeveelheid metaal per minuut, is Q = ap × ae × vf / 1.000, in cm³/min. Met ap 10 mm, ae 3 mm en vf 597 mm/min: 10 × 3 × 597 / 1.000 = 17,9 cm³/min. Met dat getal vergelijk je twee aanpakken eerlijk.',
+          ],
+          why: [
+            'Wat de frees per minuut weghaalt, is het volume van de sleuf die hij trekt: breedte, diepte en de afstand die hij aflegt. Daarom bepalen die drie samen het verspaningsvolume.',
+          ],
+          simpler: [
+            'Denk aan een sloot graven. Hoeveel aarde je in dezelfde tijd verzet, hangt af van hoe breed en hoe diep de sloot is en hoe snel je vooruitloopt. Die maten samen bepalen wat er weggaat.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'floor',
+          title: 'Waar het op de vloer misgaat',
+          teach: [
+            'Waar het op de vloer misgaat. Wie het toerental verhoogt en de F in het programma laat staan, verlaagt de voeding per tand. De snijkant schraapt dan in plaats van te snijden: warmte, slijtage, soms chatter. Andersom kan een te grote voeding per tand de snijkant breken.\n\nDaarom denken engineers in fz en Vc, niet in F en S. Goede vraag als iemand zegt dat een frees “niet lang meegaat”: welke fz geeft de catalogus, en welke draaien jullie echt?',
+          ],
+          why: [
+            'De snijkant snijdt pas goed als elke tand een hapje van de juiste dikte neemt. Draait de frees sneller bij gelijke tafelvoeding, dan wordt het hapje dunner, en een te dunne spaan schraapt in plaats van te snijden.',
+          ],
+          simpler: [
+            'Denk aan een verfkrabber. Met genoeg druk komt er een net strookje verf af, maar met te weinig druk schuurt hij alleen over de verf, en wordt hij warm en bot. Een te dunne spaan doet hetzelfde.',
+          ],
+          ask: ['r2', 'r3', 'c1'],
+        },
+        {
+          id: 'pocket',
+          title: 'Een kamer voorfrezen',
+          example: {
+            kind: 'worked',
+            text: 'Een kamer van 60 × 40 mm en 10 mm diep voorfrezen in staal, met een vingerfrees Ø12 met 3 tanden. Aannames uit de catalogus: Vc 150 m/min, fz 0,05 mm.\n\nToerental: 150.000 / (π × 12) = 150.000 / 37,7 = 3.980 omw/min. Tafelvoeding: 0,05 × 3 × 3.980 = 597 mm/min. Met ap 10 mm (de volle diepte) en ae 3 mm (een kwart van de frees): Q = 10 × 3 × 597 / 1.000 = 17,9 cm³/min.\n\nDe kamer is 60 × 40 × 10 = 24.000 mm³ = 24 cm³. Dus minstens 24 / 17,9 = 1,3 minuut verspanen, plus in- en uitlopen.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een kamer van 60 × 40 mm en 10 mm diep voorfrezen in staal, met een vingerfrees Ø12 met 3 tanden. Aannames uit de catalogus: Vc 150 m/min, fz 0,05 mm.\n\nToerental: 150.000 / (π × 12) = 150.000 / 37,7 = 3.980 omw/min. Tafelvoeding: 0,05 × 3 × 3.980 = 597 mm/min. Met ap 10 mm (de volle diepte) en ae 3 mm (een kwart van de frees): Q = 10 × 3 × 597 / 1.000 = 17,9 cm³/min.\n\nDe kamer is 60 × 40 × 10 = 24.000 mm³ = 24 cm³. Dus minstens 24 / 17,9 = 1,3 minuut verspanen, plus in- en uitlopen.',
-      },
       said: 'Wat engineers zeggen: “Je hebt S opgehoogd maar F laten staan, dus hij schraapt. Reken het terug naar voeding per tand, dan zie je dat hij op de helft van de catalogus zit.”',
       recall: [
         {
-          q: 'Een frees met 4 tanden draait 4.000 omw/min, met een voeding per tand van 0,05 mm. Wat is de tafelvoeding, in mm/min?',
-          number: 800,
-          tolerance: 5,
-          unit: 'mm/min',
-          why: '0,05 × 4 × 4.000 = 800 mm/min.',
+          q: 'Welke dingen bepalen bij frezen de tafelvoeding?',
+          options: ['De diameter van de frees', 'Snedediepte, snedebreedte en koelvloeistof', 'Het materiaal en de kleur van de coating', 'De voeding per tand, het aantal tanden en het toerental'],
+          answer: 'De voeding per tand, het aantal tanden en het toerental',
+          why: 'Elke tand neemt een hapje per omwenteling. De tafelvoeding volgt uit de dikte van dat hapje, het aantal tanden en hoe vaak de frees ronddraait.',
         },
         {
-          q: 'ap 10 mm, ae 2 mm, tafelvoeding 800 mm/min. Wat is het verspaningsvolume, in cm³/min?',
-          number: 16,
-          tolerance: 0.5,
-          unit: 'cm³/min',
-          why: '10 × 2 × 800 / 1.000 = 16 cm³/min.',
+          q: 'Waarmee bepaal je hoeveel metaal een frees per minuut weghaalt?',
+          options: ['Met het toerental en het aantal tanden van de frees', 'Met de snedediepte, de snedebreedte en de tafelvoeding samen', 'Met de diameter en de lengte van de frees', 'Met het aantal gereedschappen in het magazijn'],
+          answer: 'Met de snedediepte, de snedebreedte en de tafelvoeding samen',
+          why: 'Het volume per minuut is het volume van de sleuf: hoe diep, hoe breed en hoe ver de frees per minuut vooruitkomt. Die drie samen bepalen het verspaningsvolume.',
         },
         {
           q: 'Een operator verdubbelt het toerental van een frees, maar laat de tafelvoeding F gelijk. Wat gebeurt er met de voeding per tand?',
@@ -743,6 +860,32 @@ export default {
           options: ['Omdat fz de dikte van de spaan per snijkant is, en die bepaalt of de snijkant goed snijdt', 'Omdat de besturing geen F kent', 'Omdat fz altijd 0,1 mm is', 'Omdat het de cyclustijd niet beïnvloedt'],
           answer: 'Omdat fz de dikte van de spaan per snijkant is, en die bepaalt of de snijkant goed snijdt',
           why: 'De F hangt af van toerental en aantal tanden; de fz is wat de snijkant echt voelt, en wat de leverancier opgeeft.',
+        },
+        {
+          q: 'Een programmeur verdubbelt de tafelvoeding om tijd te winnen en laat het toerental staan. Wat gebeurt er met de voeding per tand?',
+          options: ['Die halveert, de frees schraapt', 'Die blijft gelijk, want het toerental is niet veranderd', 'Die verdubbelt, en een te dikke spaan kan de snijkant breken', 'Dat hangt af van de diameter van de frees'],
+          answer: 'Die verdubbelt, en een te dikke spaan kan de snijkant breken',
+          why: 'De voeding per tand is de tafelvoeding gedeeld door het aantal tanden maal het toerental. Dubbele tafelvoeding bij gelijk toerental is dubbele voeding per tand, en dat kan te veel zijn voor de snijkant.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk symbool aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['fz', 'Voeding per tand'],
+            ['vf', 'Tafelvoeding in mm/min'],
+            ['ap', 'Snedediepte: hoe diep de frees in de lengterichting snijdt'],
+            ['ae', 'Snedebreedte: hoe ver de frees opzij in het materiaal zit'],
+          ],
+          why: 'fz is de dikte van het hapje per tand, vf de snelheid van tafel en werkstuk, ap hoe diep in de lengterichting en ae hoe ver opzij.',
+        },
+        {
+          q: 'Een operator zet het toerental hoger maar laat F in het programma staan. Wat kan er mis gaan? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De snijkant breekt doordat de spaan te dik is', 'De snijkant schraapt in plaats van te snijden', 'De snijkant blijft langer scherp', 'De snijkant wordt warmer', 'De snijkant slijt sneller'],
+          answers: ['De snijkant schraapt in plaats van te snijden', 'De snijkant wordt warmer', 'De snijkant slijt sneller'],
+          why: 'Bij een hoger toerental en gelijke F wordt de voeding per tand kleiner: de snijkant schraapt, wordt warmer en slijt sneller. Dat is het omgekeerde van te dikke spanen of een langere standtijd.',
         },
       ],
       situation: {
@@ -777,26 +920,72 @@ export default {
           why: 'Als de frees maar een klein stukje opzij in het materiaal zit, raakt elke tand het metaal onder een flauwe hoek. De spaan wordt dunner dan de ingestelde voeding per tand.',
         },
       ],
-      teach: [
-        'Bij meelopend frezen gaat elke tand dik het materiaal in en komt hij er dun uit. Bij tegenlopend frezen is het andersom: de tand begint op nul dikte, schuurt even over het oppervlak en eindigt dik.\n\nOp een moderne CNC-machine is meelopend de standaard: minder warmte, langere standtijd, een beter oppervlak. Tegenlopend kies je nog op een oude machine met speling in de aandrijving van de tafel; meelopend kan die tafel naar voren rukken.',
-        'Spaanverdunning. Zit de frees maar een klein stukje in het materiaal, dan wordt de spaan dunner dan de voeding per tand. De maximale spaandikte is hex = 2 × fz × √(D × ae − ae²) / D.\n\nBij een frees van Ø10 en een snedebreedte van 1 mm: √(10 − 1) = 3, dus hex = 0,6 × fz. Vul je de fz uit de catalogus gewoon in, dan schraapt de frees; dus verhoog je fz tot de echte spaan klopt.',
-        'Trochoïdaal frezen. CAM-software (het programma dat de route van het gereedschap plant) kan een sleuf of kamer frezen met kleine, ronde banen: de frees zit maar zo’n 5 tot 15% van zijn diameter opzij in het materiaal, maar snijdt over bijna zijn hele lengte. Leveranciers noemen het ook adaptief of dynamisch frezen.\n\nOmdat elke tand maar kort snijdt, blijven warmte en kracht laag. Zo gebruik je de hele snijkant in plaats van alleen de punt, met een veel hogere tafelvoeding en een langere standtijd.',
-        'Wat de procesengineer afweegt. Een volle sleuf in één keer belast de frees rondom en geeft makkelijk trilling. Trochoïdaal haalt vaak meer volume per minuut, maar het programma wordt langer en de machine moet snel kunnen versnellen in de bochten.\n\nGoede vragen bij een strategiekeuze: is de voeding gecorrigeerd voor de snedebreedte? Hoeveel van de snijlengte gebruiken we? En wat zegt het verspaningsvolume, niet de tafelvoeding, van de oude en de nieuwe aanpak?',
+      parts: [
+        {
+          id: 'climb',
+          title: 'Meelopend en tegenlopend',
+          teach: [
+            'Bij meelopend frezen gaat elke tand dik het materiaal in en komt hij er dun uit. Bij tegenlopend frezen is het andersom: de tand begint op nul dikte, schuurt even over het oppervlak en eindigt dik.\n\nOp een moderne CNC-machine is meelopend de standaard: minder warmte, langere standtijd, een beter oppervlak. Tegenlopend kies je nog op een oude machine met speling in de aandrijving van de tafel; meelopend kan die tafel naar voren rukken.',
+          ],
+          why: [
+            'Bij meelopend frezen begint de tand dik, waar hij meteen snijdt. Bij tegenlopend schuurt hij eerst over het oppervlak voordat hij pakt, en dat geeft warmte en slijtage.',
+          ],
+          simpler: [
+            'Denk aan het knippen van papier. De schaar pakt het papier meteen in de volle dikte en snijdt. Schuif je het papier eerst langs het mes, dan schuurt het alleen. Meelopend frezen pakt meteen dik, tegenlopend schuurt eerst.',
+          ],
+          ask: ['r1', 'r3', 'c0'],
+        },
+        {
+          id: 'thin',
+          title: 'Spaanverdunning',
+          teach: [
+            'Spaanverdunning. Zit de frees maar een klein stukje in het materiaal, dan wordt de spaan dunner dan de voeding per tand. De maximale spaandikte is hex = 2 × fz × √(D × ae − ae²) / D.\n\nBij een frees van Ø10 en een snedebreedte van 1 mm: √(10 − 1) = 3, dus hex = 0,6 × fz. Vul je de fz uit de catalogus gewoon in, dan schraapt de frees; dus verhoog je fz tot de echte spaan klopt.',
+          ],
+          why: [
+            'Een frees die maar een klein stukje opzij zit, snijdt een smalle boog van zijn omtrek. Daardoor is de spaan dun en wordt hij nooit zo dik als de voeding per tand zegt.',
+          ],
+          simpler: [
+            'Denk aan een bijl die een boomstam maar net raakt. Er komt een heel dun spaantje af, veel dunner dan de afstand die de bijl per zwaai opschuift. Zo is de spaan bij kleine snedebreedte dunner dan de voeding per tand.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'troch',
+          title: 'Trochoïdaal frezen',
+          teach: [
+            'Trochoïdaal frezen. CAM-software (het programma dat de route van het gereedschap plant) kan een sleuf of kamer frezen met kleine, ronde banen: de frees zit maar zo’n 5 tot 15% van zijn diameter opzij in het materiaal, maar snijdt over bijna zijn hele lengte. Leveranciers noemen het ook adaptief of dynamisch frezen.\n\nOmdat elke tand maar kort snijdt, blijven warmte en kracht laag. Zo gebruik je de hele snijkant in plaats van alleen de punt, met een veel hogere tafelvoeding en een langere standtijd.',
+            'Wat de procesengineer afweegt. Een volle sleuf in één keer belast de frees rondom en geeft makkelijk trilling. Trochoïdaal haalt vaak meer volume per minuut, maar het programma wordt langer en de machine moet snel kunnen versnellen in de bochten.\n\nGoede vragen bij een strategiekeuze: is de voeding gecorrigeerd voor de snedebreedte? Hoeveel van de snijlengte gebruiken we? En wat zegt het verspaningsvolume, niet de tafelvoeding, van de oude en de nieuwe aanpak?',
+          ],
+          why: [
+            'Een tand die maar kort in het materiaal zit, heeft tijd om af te koelen voordat hij weer snijdt. Zo kun je diep en snel snijden zonder dat hij te heet wordt.',
+            'Een volle sleuf belast de frees rondom tegelijk, wat trilling geeft. Kleine banen verdelen de belasting, maar maken het programma langer en vragen een machine die snel in bochten kan versnellen.',
+          ],
+          simpler: [
+            'Denk aan een bezem. Met korte, snelle halen langs de rand veeg je het vuil weg zonder dat je arm moe wordt. Alles tegelijk door de hele breedte duwen is veel zwaarder. Trochoïdaal frezen neemt telkens een smal stukje.',
+            'Denk aan een wandelaar die een steile berg op moet. Recht omhoog is zwaar en hij raakt snel uitgeput; een slingerpad is langer maar veel rustiger. Trochoïdaal frezen is zo’n slingerpad: een langer programma, maar een rustiger proces.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'pocket',
+          title: 'Een kamer in staal',
+          example: {
+            kind: 'faded',
+            text: 'Een kamer in staal wordt trochoïdaal gefreesd met een vingerfrees Ø10 met 4 tanden, op 6.000 omw/min en met een snedebreedte van 1 mm. De catalogus geeft een spaandikte van 0,05 mm. De programmeur vult fz 0,05 in: tafelvoeding 0,05 × 4 × 6.000 = 1.200 mm/min.\n\nMaar bij een snedebreedte van 1 mm is de echte spaan 2 × √(10 × 1 − 1) / 10 = 0,6 keer fz: 0,6 × 0,05 = 0,03 mm. De frees schraapt en slijt snel.',
+            ask: 'Welke voeding per tand en welke tafelvoeding horen hierbij, zodat de echte spaan weer 0,05 mm is?',
+            reveal: 'fz = 0,05 / 0,6 = 0,083 mm. Tafelvoeding: 0,083 × 4 × 6.000 = 2.000 mm/min, zo’n 67% sneller dan eerst.\n\nDat voelt eng voor de operator, maar de frees snijdt nu echt en gaat langer mee. Probeer het op één kamer, kijk naar de spanen en de spilbelasting, en leg de nieuwe waarden vast in de gereedschapsbibliotheek van de CAM-software, zodat de volgende programmeur ze ook gebruikt.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een kamer in staal wordt trochoïdaal gefreesd met een vingerfrees Ø10 met 4 tanden, op 6.000 omw/min en met een snedebreedte van 1 mm. De catalogus geeft een spaandikte van 0,05 mm. De programmeur vult fz 0,05 in: tafelvoeding 0,05 × 4 × 6.000 = 1.200 mm/min.\n\nMaar bij een snedebreedte van 1 mm is de echte spaan 2 × √(10 × 1 − 1) / 10 = 0,6 keer fz: 0,6 × 0,05 = 0,03 mm. De frees schraapt en slijt snel.',
-        ask: 'Welke voeding per tand en welke tafelvoeding horen hierbij, zodat de echte spaan weer 0,05 mm is?',
-        reveal: 'fz = 0,05 / 0,6 = 0,083 mm. Tafelvoeding: 0,083 × 4 × 6.000 = 2.000 mm/min, zo’n 67% sneller dan eerst.\n\nDat voelt eng voor de operator, maar de frees snijdt nu echt en gaat langer mee. Probeer het op één kamer, kijk naar de spanen en de spilbelasting, en leg de nieuwe waarden vast in de gereedschapsbibliotheek van de CAM-software, zodat de volgende programmeur ze ook gebruikt.',
-      },
       said: 'Wat engineers zeggen: “Met een millimeter opzij heb je spaanverdunning, dan moet de voeding omhoog. Op twaalfhonderd schraapt hij, op tweeduizend snijdt hij.”',
       recall: [
         {
-          q: 'Een frees van Ø20 zit 2 mm opzij in het materiaal. Dan is de echte spaan 0,6 × fz. Welke voeding per tand geeft een echte spaan van 0,06 mm, in mm?',
-          number: 0.1,
-          tolerance: 0.005,
-          unit: 'mm',
-          why: '0,06 / 0,6 = 0,10 mm. Controle: 2 × √(20 × 2 − 2²) / 20 = 2 × 6 / 20 = 0,6.',
+          q: 'De frees zit maar een klein stukje opzij in het materiaal en de catalogus geeft een spaandikte. Wat doe je met de voeding per tand?',
+          options: ['Die verlaag je, want de snijkant wordt zwaarder belast', 'Die kies je zo klein mogelijk, want een dunne spaan is veilig', 'Die verhoog je, zodat de echte spaan weer zo dik wordt als de catalogus bedoelt', 'Die laat je gelijk aan de catalogus'],
+          answer: 'Die verhoog je, zodat de echte spaan weer zo dik wordt als de catalogus bedoelt',
+          why: 'Bij een kleine snedebreedte is de echte spaan dunner dan de voeding per tand. Verhoog je de voeding per tand, dan wordt de echte spaan weer zoals bedoeld en schraapt de frees niet.',
         },
         {
           q: 'Wat kenmerkt meelopend frezen?',
@@ -815,6 +1004,32 @@ export default {
           options: ['Op een oudere machine met speling in de aandrijving van de tafel', 'Altijd bij aluminium', 'Bij elke nabewerking', 'Nooit, het is verboden'],
           answer: 'Op een oudere machine met speling in de aandrijving van de tafel',
           why: 'Meelopend trekt de tafel naar voren; met speling in de aandrijving kan hij dan schokken. Moderne CNC-machines hebben die speling bijna niet.',
+        },
+        {
+          q: 'Een programmeur neemt voor een trochoïdale baan met kleine snedebreedte de voeding per tand letterlijk over uit de catalogus. De frees schraapt en slijt snel. Wat is de oorzaak?',
+          options: ['Het programma is te kort voor deze baan', 'De frees draait de verkeerde kant op', 'De machine heeft te weinig vermogen voor de snede', 'De echte spaan is dunner dan de voeding per tand, door spaanverdunning'],
+          answer: 'De echte spaan is dunner dan de voeding per tand, door spaanverdunning',
+          why: 'Bij een kleine snedebreedte is de echte spaan dunner dan de voeding per tand. Zonder correctie schraapt de frees; de andere oorzaken passen niet bij dit beeld.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Wat klopt er over meelopend frezen op een moderne CNC-machine? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De tand begint op nul spaandikte', 'Er ontstaat minder warmte', 'De standtijd is langer', 'Het werkt niet bij een kleine snedebreedte', 'Het is verboden op moderne machines'],
+          answers: ['Er ontstaat minder warmte', 'De standtijd is langer'],
+          why: 'Meelopend gaat dik erin en dun eruit, waardoor er minder warmte is en het gereedschap langer meegaat. Beginnen op nul dikte is juist tegenlopend frezen.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Meelopend', 'Dik erin, dun eruit'],
+            ['Tegenlopend', 'Op nul dikte erin, dik eruit'],
+            ['Spaanverdunning', 'Een dunnere spaan bij een kleine snedebreedte'],
+            ['Trochoïdaal', 'Kleine ronde banen met een kleine snedebreedte'],
+          ],
+          why: 'Meelopend en tegenlopend verschillen in waar de spaan dik is, spaanverdunning komt van een kleine snedebreedte en trochoïdaal frezen gebruikt juist zulke kleine banen.',
         },
       ],
       situation: {
@@ -849,26 +1064,72 @@ export default {
           why: 'Vijf kanten, en per opspanning is er één bereikbaar: de eerste opspanning plus vier keer omspannen.',
         },
       ],
-      teach: [
-        'Een vijfassige machine heeft naast X, Y en Z twee draaiassen. Meestal zit het werkstuk op een draai-kanteltafel: een tafel die kantelt en ronddraait. Bij grote machines kantelt de spilkop in plaats van de tafel.\n\nZo bereikt de frees vijf kanten van een blok in één opspanning; alleen de onderkant, waar het op vastzit, blijft over.',
-        'Bij 3+2-bewerking kantelt de machine het werkstuk naar een vaste hoek, zet de draaiassen vast en freest dan gewoon met X, Y en Z. Dan de volgende hoek. Het programmeren lijkt op drieassig werk, en de vastgezette assen houden de machine stijf.\n\nDit doen de meeste toeleveranciers met een vijfassige machine: blokken, behuizingen, mallen. De winst zit in minder opspanningen en kortere gereedschappen: je kantelt het werkstuk naar de frees toe, in plaats van een lange frees met een grote uitsteeklengte diep in te steken.',
-        'Bij simultaan vijfassig bewegen alle vijf assen tegelijk, zodat de frees steeds schuin op een gekromd oppervlak blijft staan. Dat is nodig voor vrije vormen: de schoepen van een pompwaaier (het draaiende schoepenwiel in een pomp), turbinebladen, sommige matrijzen (moulds, dies).\n\nHet vraagt duurdere CAM-software, ervaren programmeurs, een simulatie die botsingen vooraf vindt, en een nauwkeurige machine. Voor een blok met een paar schuine gaten is het overkill.',
-        'Wanneer betaalt het zich terug? Elke opspanning die wegvalt, scheelt ombouwtijd, handelingen per stuk en een kans op positiefouten tussen kenmerken op verschillende kanten. Daar staan een duurdere machine en duurder programmeerwerk tegenover, en vaak een kleiner werkbereik (de ruimte die hij kan bereiken) dan een even grote drieassige machine.\n\nGoede vragen: hoeveel opspanningen hebben onze werkstukken gemiddeld? Hoeveel afkeur zit er op maten tussen twee kanten? En gebruiken we de machine simultaan, of eigenlijk alleen 3+2?',
+      parts: [
+        {
+          id: 'machine',
+          title: 'Vijf assen en 3+2',
+          teach: [
+            'Een vijfassige machine heeft naast X, Y en Z twee draaiassen. Meestal zit het werkstuk op een draai-kanteltafel: een tafel die kantelt en ronddraait. Bij grote machines kantelt de spilkop in plaats van de tafel.\n\nZo bereikt de frees vijf kanten van een blok in één opspanning; alleen de onderkant, waar het op vastzit, blijft over.',
+            'Bij 3+2-bewerking kantelt de machine het werkstuk naar een vaste hoek, zet de draaiassen vast en freest dan gewoon met X, Y en Z. Dan de volgende hoek. Het programmeren lijkt op drieassig werk, en de vastgezette assen houden de machine stijf.\n\nDit doen de meeste toeleveranciers met een vijfassige machine: blokken, behuizingen, mallen. De winst zit in minder opspanningen en kortere gereedschappen: je kantelt het werkstuk naar de frees toe, in plaats van een lange frees met een grote uitsteeklengte diep in te steken.',
+          ],
+          why: [
+            'Een tafel die kantelt en draait, wijst elke kant van het blok naar de frees. Zo hoeft het werkstuk niet los voor een nieuwe kant.',
+            'Staan de draaiassen vast tijdens het frezen, dan is de machine zo stijf als een gewone drieassige. Je profiteert van het kantelen zonder het lastige programmeerwerk van tegelijk bewegen.',
+          ],
+          simpler: [
+            'Denk aan een wereldbol op een standaard. Je draait en kantelt hem en haalt zo elk land naar je toe zonder hem op te pakken. Een kanteltafel doet dat met een werkstuk onder de frees.',
+            'Denk aan een fotograaf die eerst het statief op de goede hoek zet, de kop vastdraait en dan pas een foto neemt. Een vaste stand is stabiel. Zo kantelt de machine eerst, zet de assen vast en freest dan.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'sim',
+          title: 'Simultaan vijfassig',
+          teach: [
+            'Bij simultaan vijfassig bewegen alle vijf assen tegelijk, zodat de frees steeds schuin op een gekromd oppervlak blijft staan. Dat is nodig voor vrije vormen: de schoepen van een pompwaaier (het draaiende schoepenwiel in een pomp), turbinebladen, sommige matrijzen (moulds, dies).\n\nHet vraagt duurdere CAM-software, ervaren programmeurs, een simulatie die botsingen vooraf vindt, en een nauwkeurige machine. Voor een blok met een paar schuine gaten is het overkill.',
+          ],
+          why: [
+            'Een gekromd oppervlak heeft op elke plek een andere stand. Houdt de frees steeds dezelfde hoek tot dat oppervlak, dan moeten alle assen tegelijk meebewegen.',
+          ],
+          simpler: [
+            'Denk aan een kapper die rond een rond hoofd knipt. Hij houdt de schaar steeds in een goede hoek, ook als hij om het hoofd heen werkt, door hand en schaar voortdurend mee te kantelen.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'pay',
+          title: 'Wanneer het zich terugbetaalt',
+          teach: [
+            'Wanneer betaalt het zich terug? Elke opspanning die wegvalt, scheelt ombouwtijd, handelingen per stuk en een kans op positiefouten tussen kenmerken op verschillende kanten. Daar staan een duurdere machine en duurder programmeerwerk tegenover, en vaak een kleiner werkbereik (de ruimte die hij kan bereiken) dan een even grote drieassige machine.\n\nGoede vragen: hoeveel opspanningen hebben onze werkstukken gemiddeld? Hoeveel afkeur zit er op maten tussen twee kanten? En gebruiken we de machine simultaan, of eigenlijk alleen 3+2?',
+          ],
+          why: [
+            'Elke keer dat je een werkstuk losmaakt en opnieuw vastzet, ligt het een fractie anders. Daardoor kloppen maten tussen twee kanten minder goed en kost het tijd.',
+          ],
+          simpler: [
+            'Denk aan een schilderij dat je steeds van de muur haalt en weer ophangt. Telkens hangt het een fractie anders. Zo komt een werkstuk dat telkens opnieuw wordt opgespannen ook net iets anders te liggen.',
+          ],
+          ask: ['r0', 'r3', 'c1'],
+        },
+        {
+          id: 'housing',
+          title: 'Een behuizing op vijf kanten',
+          example: {
+            kind: 'faded',
+            text: 'Een aluminium behuizing heeft kenmerken op vijf kanten. Op een drieassige machine kost hij 4 opspanningen, op een vijfassige 1. Aannames: series van 50 stuks, 40 series per jaar. Elke extra opspanning kost per serie 30 minuten ombouwen en inmeten, plus 3 minuten per stuk om om te spannen.\n\nPer serie scheelt dat 3 × 30 = 90 minuten ombouwen, en 3 × 3 × 50 = 450 minuten omspannen.',
+            ask: 'Hoeveel uur per jaar scheelt dat, en wat wil je nog meer weten voordat je de investering steunt?',
+            reveal: '90 + 450 = 540 minuten = 9 uur per serie; × 40 series = 360 uur per jaar. Dat is ongeveer een vijfde van de uren van één ploeg van 8 uur in een jaar van 220 werkdagen (1.760 uur).\n\nVraag daarnaast naar de afkeur op maten tussen twee kanten, die bij één opspanning grotendeels verdwijnt, en naar de bezetting: kan de vijfassige machine de vrijgekomen uren vullen? Zet het naast het verschil in machineprijs en uurtarief.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een aluminium behuizing heeft kenmerken op vijf kanten. Op een drieassige machine kost hij 4 opspanningen, op een vijfassige 1. Aannames: series van 50 stuks, 40 series per jaar. Elke extra opspanning kost per serie 30 minuten ombouwen en inmeten, plus 3 minuten per stuk om om te spannen.\n\nPer serie scheelt dat 3 × 30 = 90 minuten ombouwen, en 3 × 3 × 50 = 450 minuten omspannen.',
-        ask: 'Hoeveel uur per jaar scheelt dat, en wat wil je nog meer weten voordat je de investering steunt?',
-        reveal: '90 + 450 = 540 minuten = 9 uur per serie; × 40 series = 360 uur per jaar. Dat is ongeveer een vijfde van de uren van één ploeg van 8 uur in een jaar van 220 werkdagen (1.760 uur).\n\nVraag daarnaast naar de afkeur op maten tussen twee kanten, die bij één opspanning grotendeels verdwijnt, en naar de bezetting: kan de vijfassige machine de vrijgekomen uren vullen? Zet het naast het verschil in machineprijs en uurtarief.',
-      },
       said: 'Wat engineers zeggen: “We hebben een vijfasser, maar eigenlijk draaien we er bijna alles 3+2 op. Simultaan doen we alleen voor de waaiers.”',
       recall: [
         {
-          q: 'De opspanningen gaan van 4 naar 1. Elke opspanning kost per serie 25 minuten ombouwen, en er zijn 60 series per jaar. Hoeveel uur ombouwtijd per jaar scheelt dat?',
-          number: 75,
-          tolerance: 1,
-          unit: 'uur',
-          why: '3 × 25 = 75 minuten per serie; × 60 = 4.500 minuten = 75 uur.',
+          q: 'Een behuizing gaat van vier opspanningen naar één. Waar zit de winst vooral?',
+          options: ['In een hogere snijsnelheid van de frees zelf', 'In minder omspannen, en minder kans op positiefouten tussen kanten', 'In een goedkopere machine dan een drieassige', 'In een kleinere spil die minder vermogen vraagt'],
+          answer: 'In minder omspannen, en minder kans op positiefouten tussen kanten',
+          why: 'Elke opspanning die wegvalt scheelt ombouwtijd en handelingen per stuk, en haalt een kans op een positiefout tussen kenmerken op verschillende kanten weg.',
         },
         {
           q: 'Wat betekent 3+2-bewerking?',
@@ -887,6 +1148,32 @@ export default {
           options: ['Omdat de machine sneller is', 'Omdat het gereedschap scherper is', 'Omdat de koeling beter is', 'Omdat elke keer omspannen een kleine positiefout toevoegt'],
           answer: 'Omdat elke keer omspannen een kleine positiefout toevoegt',
           why: 'In één opspanning delen alle kenmerken hetzelfde nulpunt; bij omspannen telt elke kleine verschuiving op.',
+        },
+        {
+          q: 'Een bedrijf heeft een vijfassige machine gekocht, maar draait er bijna alles 3+2 op. Welke vraag stel je?',
+          options: ['Hoeveel opspanningen sparen we, en bewegen we ooit simultaan?', 'Waarom draaien we niet gewoon veel meer simultaan?', 'Kunnen we de machine niet beter verkopen aan iemand?', 'Welke operator vindt de vijfassige machine het mooist?'],
+          answer: 'Hoeveel opspanningen sparen we, en bewegen we ooit simultaan?',
+          why: 'De goede vraag zet de winst van minder opspanningen naast het echte gebruik van simultaan bewegen. De andere vragen gaan uit van een uitkomst of gaan niet over de kosten en baten.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Draai-kanteltafel', 'Een tafel die kantelt en ronddraait'],
+            ['3+2-bewerking', 'Kantelen naar een vaste hoek, dan frezen met X, Y en Z'],
+            ['Simultaan vijfassig', 'Alle vijf assen bewegen tegelijk'],
+            ['Werkbereik', 'De ruimte die de machine kan bereiken'],
+          ],
+          why: 'Een draai-kanteltafel geeft de twee extra assen, 3+2 zet ze vast tijdens het frezen, simultaan beweegt alles tegelijk en het werkbereik is wat de machine kan bereiken.',
+        },
+        {
+          q: 'Je zet de winst van minder opspanningen naast wat een vijfassige machine kost. Welke dingen zet je daar tegenover? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Meer omspantijd per stuk', 'Een duurdere machine', 'Duurder programmeerwerk', 'Een grotere kans op positiefouten', 'Vaak een kleiner werkbereik'],
+          answers: ['Een duurdere machine', 'Duurder programmeerwerk', 'Vaak een kleiner werkbereik'],
+          why: 'Tegenover de winst staan een duurdere machine, duurder programmeerwerk en vaak een kleiner werkbereik. Meer omspantijd en meer positiefouten horen juist bij meer opspanningen.',
         },
       ],
       situation: {

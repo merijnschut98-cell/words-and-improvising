@@ -635,16 +635,63 @@ export default {
           why: 'A machining centre is a CNC milling machine with an automatic tool changer. So one program can face, mill pockets, drill and tap without anyone stepping in.',
         },
       ],
-      teach: [
-        'Most milled parts come from a machining centre: a CNC milling machine that changes its own tools. Behind a door with a window is the table, with the part clamped on it in a vice or fixture. Above the table is the spindle, which spins the tool.\n\nTo one side is the magazine with dozens of tools in holders. The program calls up a tool, the tool changer puts it into the spindle in a few seconds, and the next operation starts.',
-        'Three axes. On a vertical machining centre, the most common kind, the spindle stands upright. X is left-right, Y front-back and Z up-down; usually the table moves in X and Y and the spindle in Z.\n\nOn a horizontal machining centre the spindle lies flat and the table rotates, so you reach four sides of a block. You see those for series and heavy work, often with two pallets: the operator clamps one part while the other is being machined.',
-        'Two kinds of cutters. A face mill is a wide disc with inserts all around: it makes the top of a block flat in a few passes. An end mill is a narrow bar with cutting edges on its side and tip: it makes slots, side walls and pockets.\n\nEnd mills are often solid carbide and have a few cutting edges, called teeth. More teeth can feed faster, but leave less room for the chips.',
-        'What you mill. A pocket is a recess with a floor, like a small tray in the part. A contour is the outline: the end mill runs with its side along the outside or inside of the shape.\n\nA round cutter never makes a sharp inside corner: the corner is at least as round as the cutter’s radius. A Ø10 cutter leaves an inside corner with a 5 mm radius. If the drawing wants it sharper, it becomes a smaller, slower cutter, or spark erosion (EDM).',
+      parts: [
+        {
+          id: 'centre',
+          title: 'The machining centre',
+          teach: [
+            'Most milled parts come from a machining centre: a CNC milling machine that changes its own tools. Behind a door with a window is the table, with the part clamped on it in a vice or fixture. Above the table is the spindle, which spins the tool.\n\nTo one side is the magazine with dozens of tools in holders. The program calls up a tool, the tool changer puts it into the spindle in a few seconds, and the next operation starts.',
+            'Three axes. On a vertical machining centre, the most common kind, the spindle stands upright. X is left-right, Y front-back and Z up-down; usually the table moves in X and Y and the spindle in Z.\n\nOn a horizontal machining centre the spindle lies flat and the table rotates, so you reach four sides of a block. You see those for series and heavy work, often with two pallets: the operator clamps one part while the other is being machined.',
+          ],
+          why: [
+            'A tool change costs downtime unless the machine does it itself. With a magazine and a changer one operation follows the next right away, without anyone having to change anything over.',
+            'Three directions pin down every point in space. The spindle can reach anywhere that way, but only from one side; on a horizontal centre the table turns too, which gives more sides.',
+          ],
+          simpler: [
+            'Think of a jukebox. It picks the record you choose from the stack by itself, puts it on the player, and the music starts. A machining centre picks a tool from its magazine by itself and puts it in the spindle in the same way.',
+            'Think of a claw machine at the fair. The claw moves left-right, front-back and up-down, and that way it can reach anywhere in the box. A milling machine moves in the same way.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'cutters',
+          title: 'Face mill and end mill',
+          teach: [
+            'Two kinds of cutters. A face mill is a wide disc with inserts all around: it makes the top of a block flat in a few passes. An end mill is a narrow bar with cutting edges on its side and tip: it makes slots, side walls and pockets.\n\nEnd mills are often solid carbide and have a few cutting edges, called teeth. More teeth can feed faster, but leave less room for the chips.',
+          ],
+          why: [
+            'A wide disc with inserts all round takes a large flat in each pass, whereas a narrow rod with cutting edges on its side and tip can cut deeper and narrower. The shape of the tool decides what you make.',
+          ],
+          simpler: [
+            'Think of a potato peeler and a pointed knife. With the wide peeler you take a flat layer off a large surface; with the tip of the pointed knife you dig out small grooves.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'shapes',
+          title: 'Pockets, contours and corners',
+          teach: [
+            'What you mill. A pocket is a recess with a floor, like a small tray in the part. A contour is the outline: the end mill runs with its side along the outside or inside of the shape.\n\nA round cutter never makes a sharp inside corner: the corner is at least as round as the cutter’s radius. A Ø10 cutter leaves an inside corner with a 5 mm radius. If the drawing wants it sharper, it becomes a smaller, slower cutter, or spark erosion (EDM).',
+          ],
+          why: [
+            'The cutter itself has a round cross-section. A round shape never fits fully into a sharp corner, so the corner ends up at least as round as the cutter.',
+          ],
+          simpler: [
+            'Think of a round spoon you use to scoop out a square tub. However hard you try, a rounded bit is left in the corner. The cutter is round, so the inside corner ends up round too.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'lid',
+          title: 'A pump housing cover',
+          example: {
+            kind: 'worked',
+            text: 'A cover for a pump housing from an aluminium block of 100 × 80 × 25 mm, on a vertical machining centre. The program, with the times the CAM software (the program that plans the tool’s route) predicts:\n\nT1, face mill: the top flat, 1 minute. T2, Ø10 end mill: rough a pocket of 60 × 40 mm and 8 mm deep, 3 minutes. T3, Ø8 end mill: finish the pocket and the outside contour, 2 minutes. T4 and T5: spot (a short starting dimple) and drill four holes, 1 minute.\n\nTogether 7 minutes, plus 1 minute loading and unloading: 8 minutes per part. The inside corners of the pocket get a 4 mm radius, the radius of the Ø8 cutter.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A cover for a pump housing from an aluminium block of 100 × 80 × 25 mm, on a vertical machining centre. The program, with the times the CAM software (the program that plans the tool’s route) predicts:\n\nT1, face mill: the top flat, 1 minute. T2, Ø10 end mill: rough a pocket of 60 × 40 mm and 8 mm deep, 3 minutes. T3, Ø8 end mill: finish the pocket and the outside contour, 2 minutes. T4 and T5: spot (a short starting dimple) and drill four holes, 1 minute.\n\nTogether 7 minutes, plus 1 minute loading and unloading: 8 minutes per part. The inside corners of the pocket get a 4 mm radius, the radius of the Ø8 cutter.',
-      },
       said: 'What engineers say: “You can’t get a sharp inside corner with a ten-millimetre cutter. Ask the customer if a five-millimetre radius is fine; otherwise it’s a tiny cutter and a much longer cycle.”',
       recall: [
         {
@@ -671,6 +718,31 @@ export default {
           options: ['The space behind the machine door', 'A hole straight through the part', 'The outer outline of the part', 'A recess with a floor, milled into the part'],
           answer: 'A recess with a floor, milled into the part',
           why: 'A pocket is a tray in the part; the outer outline is called the contour.',
+        },
+        {
+          q: 'A customer demands a sharp inside corner in a milled pocket. Even the smallest cutter that fits has a radius. What is the most sensible reaction?',
+          options: ['Say it can be done with a bigger cutter if you just mill slower', 'Make the pocket on a lathe first', 'Ask whether a small radius is allowed, since a sharp corner needs a tiny, slow cutter or spark erosion', 'Leave the corner out of the drawing and just mill it'],
+          answer: 'Ask whether a small radius is allowed, since a sharp corner needs a tiny, slow cutter or spark erosion',
+          why: 'A round cutter always leaves a radius. If the customer wants it sharper, that costs a smaller, slower cutter or spark erosion, so first ask whether a radius is allowed.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each tool or axis to its job.',
+          kind: 'match',
+          pairs: [
+            ['Face mill', 'Making the top of a block flat in a few passes'],
+            ['End mill', 'Cutting slots, side walls and pockets'],
+            ['Z axis', 'Moving the spindle up and down'],
+            ['Tool changer', 'Putting a tool from the magazine into the spindle'],
+          ],
+          why: 'The face mill makes big flats, the end mill slots and pockets, the Z axis moves the spindle up and down and the changer puts the tool in the spindle.',
+        },
+        {
+          q: 'Put the steps of a tool change in order.',
+          kind: 'order',
+          items: ['The program calls up a tool', 'The changer takes the tool from the magazine', 'It puts the tool into the spindle', 'The next operation starts'],
+          why: 'The program asks for the tool, the changer takes it and puts it in the spindle, and then the next operation starts, within a few seconds.',
         },
       ],
       situation: {
@@ -706,31 +778,76 @@ export default {
           why: 'In each revolution every tooth cuts once: 4 × 1,000 = 4,000 bites per minute.',
         },
       ],
-      teach: [
-        'In milling the tool spins, so the spindle speed follows from the cutter’s diameter: n = Vc × 1,000 / (π × D), the same formula as in turning.\n\nTake a Ø12 end mill in steel and a cutting speed of 150 m/min, a common starting value for carbide in steel. Then n = 150,000 / (π × 12) = 150,000 / 37.7 = 3,980 rpm. The real cutting speed comes from the tool supplier’s catalogue, per material and per cutter.',
-        'Feed per tooth (fz) is how far each cutting edge advances per revolution: the thickness of the bite it takes. Usually a few hundredths to a tenth of a millimetre.\n\nThe table feed (vf) is the speed at which cutter and part move past each other, in mm/min: vf = fz × number of teeth (z) × spindle speed (n). With fz 0.05 mm, 3 teeth and 3,980 rpm: 0.05 × 3 × 3,980 = 597 mm/min. That number is the F in the program.',
-        'How much the cutter takes is set by two numbers. The depth of cut (ap) is how deep it cuts along the cutter’s length. The width of cut (ae) is how far it sits sideways in the material.\n\nThe metal removal rate, the amount of metal per minute, is Q = ap × ae × vf / 1,000, in cm³/min. With ap 10 mm, ae 3 mm and vf 597 mm/min: 10 × 3 × 597 / 1,000 = 17.9 cm³/min. That number lets you compare two approaches fairly.',
-        'Where it goes wrong on the floor. Raise the spindle speed and leave the F in the program alone, and you lower the feed per tooth. The edge then rubs instead of cutting: heat, wear, sometimes chatter. The other way round, too much feed per tooth can break the edge.\n\nThat is why engineers think in fz and Vc, not in F and S. A good question when someone says a cutter “doesn’t last”: what fz does the catalogue give, and what are you really running?',
+      parts: [
+        {
+          id: 'speed',
+          title: 'Spindle speed and feed per tooth',
+          teach: [
+            'In milling the tool spins, so the spindle speed follows from the cutter’s diameter: n = Vc × 1,000 / (π × D), the same formula as in turning.\n\nTake a Ø12 end mill in steel and a cutting speed of 150 m/min, a common starting value for carbide in steel. Then n = 150,000 / (π × 12) = 150,000 / 37.7 = 3,980 rpm. The real cutting speed comes from the tool supplier’s catalogue, per material and per cutter.',
+            'Feed per tooth (fz) is how far each cutting edge advances per revolution: the thickness of the bite it takes. Usually a few hundredths to a tenth of a millimetre.\n\nThe table feed (vf) is the speed at which cutter and part move past each other, in mm/min: vf = fz × number of teeth (z) × spindle speed (n). With fz 0.05 mm, 3 teeth and 3,980 rpm: 0.05 × 3 × 3,980 = 597 mm/min. That number is the F in the program.',
+          ],
+          why: [
+            'Cutting speed depends on the circumference that passes the cutting edge. A bigger cutter has a bigger circumference, so it turns slower to keep the same speed past the edge.',
+            'Each tooth takes a bite with every revolution. The speed at which table and part move past each other follows from the thickness of that bite, the number of teeth and how often the cutter turns.',
+          ],
+          simpler: [
+            'Think of a measuring wheel you roll along the ground. A small wheel has to turn more often to cover the same distance than a big wheel. In the same way a small cutter turns faster than a big cutter.',
+            'Think of a cheese grater with many holes. Each hole takes a small bit of cheese with every stroke. Grate faster with more holes and far more cheese comes off.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'engage',
+          title: 'Depth, width and volume of cut',
+          teach: [
+            'How much the cutter takes is set by two numbers. The depth of cut (ap) is how deep it cuts along the cutter’s length. The width of cut (ae) is how far it sits sideways in the material.\n\nThe metal removal rate, the amount of metal per minute, is Q = ap × ae × vf / 1,000, in cm³/min. With ap 10 mm, ae 3 mm and vf 597 mm/min: 10 × 3 × 597 / 1,000 = 17.9 cm³/min. That number lets you compare two approaches fairly.',
+          ],
+          why: [
+            'What the cutter removes per minute is the volume of the slot it cuts: width, depth and the distance it travels. So those three together decide the metal removal rate.',
+          ],
+          simpler: [
+            'Think of digging a ditch. How much soil you shift in the same time depends on how wide and how deep the ditch is and how fast you move forward. Those measures together decide what goes.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'floor',
+          title: 'Where it goes wrong',
+          teach: [
+            'Where it goes wrong on the floor. Raise the spindle speed and leave the F in the program alone, and you lower the feed per tooth. The edge then rubs instead of cutting: heat, wear, sometimes chatter. The other way round, too much feed per tooth can break the edge.\n\nThat is why engineers think in fz and Vc, not in F and S. A good question when someone says a cutter “doesn’t last”: what fz does the catalogue give, and what are you really running?',
+          ],
+          why: [
+            'An edge only cuts well when each tooth takes a bite of the right thickness. If the cutter turns faster at the same table feed, the bite gets thinner, and a chip that is too thin scrapes instead of cutting.',
+          ],
+          simpler: [
+            'Think of a paint scraper. With enough pressure a neat strip of paint comes off, but with too little pressure it only rubs over the paint and gets warm and blunt. A chip that is too thin does the same.',
+          ],
+          ask: ['r2', 'r3', 'c1'],
+        },
+        {
+          id: 'pocket',
+          title: 'Roughing a pocket',
+          example: {
+            kind: 'worked',
+            text: 'Roughing a pocket of 60 × 40 mm and 10 mm deep in steel, with a Ø12 end mill with 3 teeth. Assumptions from the catalogue: Vc 150 m/min, fz 0.05 mm.\n\nSpindle speed: 150,000 / (π × 12) = 150,000 / 37.7 = 3,980 rpm. Table feed: 0.05 × 3 × 3,980 = 597 mm/min. With ap 10 mm (the full depth) and ae 3 mm (a quarter of the cutter): Q = 10 × 3 × 597 / 1,000 = 17.9 cm³/min.\n\nThe pocket is 60 × 40 × 10 = 24,000 mm³ = 24 cm³. So at least 24 / 17.9 = 1.3 minutes of cutting, plus entry and exit moves.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Roughing a pocket of 60 × 40 mm and 10 mm deep in steel, with a Ø12 end mill with 3 teeth. Assumptions from the catalogue: Vc 150 m/min, fz 0.05 mm.\n\nSpindle speed: 150,000 / (π × 12) = 150,000 / 37.7 = 3,980 rpm. Table feed: 0.05 × 3 × 3,980 = 597 mm/min. With ap 10 mm (the full depth) and ae 3 mm (a quarter of the cutter): Q = 10 × 3 × 597 / 1,000 = 17.9 cm³/min.\n\nThe pocket is 60 × 40 × 10 = 24,000 mm³ = 24 cm³. So at least 24 / 17.9 = 1.3 minutes of cutting, plus entry and exit moves.',
-      },
       said: 'What engineers say: “You turned up the S but left the F alone, so it’s rubbing. Work it back to feed per tooth and you’ll see it’s at half the catalogue.”',
       recall: [
         {
-          q: 'A cutter with 4 teeth runs at 4,000 rpm, with a feed per tooth of 0.05 mm. What is the table feed, in mm/min?',
-          number: 800,
-          tolerance: 5,
-          unit: 'mm/min',
-          why: '0.05 × 4 × 4,000 = 800 mm/min.',
+          q: 'What determines the table feed in milling?',
+          options: ['The diameter of the cutter', 'Depth of cut, width of cut and coolant', 'The material and the colour of the coating', 'The feed per tooth, the number of teeth and the spindle speed'],
+          answer: 'The feed per tooth, the number of teeth and the spindle speed',
+          why: 'Each tooth takes a bite per revolution. The table feed follows from the thickness of that bite, the number of teeth and how often the cutter turns.',
         },
         {
-          q: 'ap 10 mm, ae 2 mm, table feed 800 mm/min. What is the metal removal rate, in cm³/min?',
-          number: 16,
-          tolerance: 0.5,
-          unit: 'cm³/min',
-          why: '10 × 2 × 800 / 1,000 = 16 cm³/min.',
+          q: 'What do you use to find how much metal a cutter removes per minute?',
+          options: ['With the spindle speed and the number of teeth of the cutter', 'With the depth of cut, the width of cut and the table feed together', 'With the diameter and the length of the cutter', 'With the number of tools in the magazine'],
+          answer: 'With the depth of cut, the width of cut and the table feed together',
+          why: 'The volume per minute is the volume of the slot: how deep, how wide and how far the cutter advances per minute. Those three together decide the metal removal rate.',
         },
         {
           q: 'An operator doubles a cutter’s spindle speed but leaves the table feed F the same. What happens to the feed per tooth?',
@@ -743,6 +860,32 @@ export default {
           options: ['Because fz is the chip thickness per edge, and that decides whether the edge cuts well', 'Because the control has no F', 'Because fz is always 0.1 mm', 'Because it does not affect cycle time'],
           answer: 'Because fz is the chip thickness per edge, and that decides whether the edge cuts well',
           why: 'F depends on speed and number of teeth; fz is what the edge actually feels, and what the supplier specifies.',
+        },
+        {
+          q: 'A programmer doubles the table feed to save time and leaves the spindle speed alone. What happens to the feed per tooth?',
+          options: ['It halves, the cutter scrapes', 'It stays the same, because the spindle speed has not changed', 'It doubles, and a chip that is too thick can break the cutting edge', 'That depends on the diameter of the cutter'],
+          answer: 'It doubles, and a chip that is too thick can break the cutting edge',
+          why: 'The feed per tooth is the table feed divided by the number of teeth times the spindle speed. Double the table feed at the same speed is double the feed per tooth, and that can be too much for the cutting edge.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each symbol to what it means.',
+          kind: 'match',
+          pairs: [
+            ['fz', 'Feed per tooth'],
+            ['vf', 'Table feed in mm/min'],
+            ['ap', 'Depth of cut: how deep the cutter cuts along its length'],
+            ['ae', 'Width of cut: how far the cutter sits sideways in the material'],
+          ],
+          why: 'fz is the thickness of the bite per tooth, vf the speed of table and part, ap how deep along the length and ae how far sideways.',
+        },
+        {
+          q: 'An operator raises the spindle speed but leaves F in the program alone. What can go wrong? Choose all that apply.',
+          kind: 'all',
+          options: ['The cutting edge breaks because the chip is too thick', 'The cutting edge scrapes instead of cutting', 'The tool life gets longer', 'The cutting edge gets warmer', 'The cutting edge wears faster'],
+          answers: ['The cutting edge scrapes instead of cutting', 'The cutting edge gets warmer', 'The cutting edge wears faster'],
+          why: 'With a higher spindle speed and the same F the feed per tooth gets smaller: the edge scrapes, gets warmer and wears faster. That is the opposite of too thick chips or a longer tool life.',
         },
       ],
       situation: {
@@ -777,26 +920,72 @@ export default {
           why: 'When the cutter sits only a little way into the material, each tooth meets the metal at a shallow angle. The chip comes out thinner than the feed per tooth you set.',
         },
       ],
-      teach: [
-        'In climb milling each tooth enters the material thick and leaves it thin. In conventional milling it is the other way round: the tooth starts at zero thickness, rubs briefly over the surface and ends thick.\n\nOn a modern CNC machine climb is the standard: less heat, longer tool life, a better surface. Conventional is still the choice on an old machine with play in the table drive, which climb milling can jerk forward.',
-        'Chip thinning. With the cutter only a little way into the material, the chip gets thinner than the feed per tooth. The maximum chip thickness is hex = 2 × fz × √(D × ae − ae²) / D.\n\nFor a Ø10 cutter at a 1 mm width of cut: √(10 − 1) = 3, so hex = 0.6 × fz. Enter the catalogue fz unchanged and the cutter rubs, so you raise fz until the real chip is right.',
-        'Trochoidal milling. CAM software (the program that plans the tool’s route) can mill a slot or pocket with small, circular passes: the cutter sits only about 5 to 15% of its diameter sideways in the material, but cuts along almost its full length. Suppliers also call it adaptive or dynamic milling.\n\nBecause each tooth cuts only briefly, heat and force stay low. So you use the whole cutting edge instead of just the tip, with a much higher table feed and longer tool life.',
-        'What the process engineer weighs. A full slot in one go loads the cutter all around and easily causes vibration. Trochoidal often removes more volume per minute, but the program gets longer, and the machine must accelerate quickly in the curves.\n\nGood questions when choosing a strategy: is the feed corrected for the width of cut? How much of the cutting length do we use? And what does the metal removal rate, not the table feed, say about the old and the new approach?',
+      parts: [
+        {
+          id: 'climb',
+          title: 'Climb and conventional milling',
+          teach: [
+            'In climb milling each tooth enters the material thick and leaves it thin. In conventional milling it is the other way round: the tooth starts at zero thickness, rubs briefly over the surface and ends thick.\n\nOn a modern CNC machine climb is the standard: less heat, longer tool life, a better surface. Conventional is still the choice on an old machine with play in the table drive, which climb milling can jerk forward.',
+          ],
+          why: [
+            'In climb milling the tooth starts thick, where it cuts at once. In conventional milling it first rubs over the surface before it bites, and that gives heat and wear.',
+          ],
+          simpler: [
+            'Think of cutting paper. The scissors take the paper straight away at full thickness and cut. Slide the paper along the blade beforehand and it only rubs. Climb milling bites thick straight away, conventional milling rubs at the start.',
+          ],
+          ask: ['r1', 'r3', 'c0'],
+        },
+        {
+          id: 'thin',
+          title: 'Chip thinning',
+          teach: [
+            'Chip thinning. With the cutter only a little way into the material, the chip gets thinner than the feed per tooth. The maximum chip thickness is hex = 2 × fz × √(D × ae − ae²) / D.\n\nFor a Ø10 cutter at a 1 mm width of cut: √(10 − 1) = 3, so hex = 0.6 × fz. Enter the catalogue fz unchanged and the cutter rubs, so you raise fz until the real chip is right.',
+          ],
+          why: [
+            'A cutter that sits only a small way sideways cuts a narrow arc of its circumference. So the chip is thin and never gets as thick as the feed per tooth says.',
+          ],
+          simpler: [
+            'Think of an axe that only just grazes a tree trunk. A very thin chip comes off, much thinner than the distance the axe advances per swing. With a small width of cut the chip is thinner than the feed per tooth in the same way.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'troch',
+          title: 'Trochoidal milling',
+          teach: [
+            'Trochoidal milling. CAM software (the program that plans the tool’s route) can mill a slot or pocket with small, circular passes: the cutter sits only about 5 to 15% of its diameter sideways in the material, but cuts along almost its full length. Suppliers also call it adaptive or dynamic milling.\n\nBecause each tooth cuts only briefly, heat and force stay low. So you use the whole cutting edge instead of just the tip, with a much higher table feed and longer tool life.',
+            'What the process engineer weighs. A full slot in one go loads the cutter all around and easily causes vibration. Trochoidal often removes more volume per minute, but the program gets longer, and the machine must accelerate quickly in the curves.\n\nGood questions when choosing a strategy: is the feed corrected for the width of cut? How much of the cutting length do we use? And what does the metal removal rate, not the table feed, say about the old and the new approach?',
+          ],
+          why: [
+            'A tooth that stays in the material only briefly has time to cool before it cuts again. That lets you cut deep and fast without it getting too hot.',
+            'A full slot loads the cutter all round at once, which causes vibration. Small paths spread the load, but make the program longer and need a machine that can accelerate quickly in the bends.',
+          ],
+          simpler: [
+            'Think of a broom. With short, quick strokes along the edge you sweep the dirt away without tiring your arm. Pushing through the whole width together is far heavier. Trochoidal milling takes a narrow strip each time.',
+            'Think of a hiker who has to climb a steep mountain. Straight up is hard and they soon run out of steam; a winding path is longer but much calmer. Trochoidal milling is such a winding path: a longer program, but a calmer process.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'pocket',
+          title: 'A pocket in steel',
+          example: {
+            kind: 'faded',
+            text: 'A pocket in steel is milled trochoidally with a Ø10 end mill with 4 teeth, at 6,000 rpm and a width of cut of 1 mm. The catalogue gives a chip thickness of 0.05 mm. The programmer enters fz 0.05: table feed 0.05 × 4 × 6,000 = 1,200 mm/min.\n\nBut at a width of cut of 1 mm the real chip is 2 × √(10 × 1 − 1) / 10 = 0.6 times fz: 0.6 × 0.05 = 0.03 mm. The cutter rubs and wears fast.',
+            ask: 'Which feed per tooth and which table feed go with this, so the real chip is 0.05 mm again?',
+            reveal: 'fz = 0.05 / 0.6 = 0.083 mm. Table feed: 0.083 × 4 × 6,000 = 2,000 mm/min, about 67% faster than before.\n\nThat feels scary to the operator, but the cutter now really cuts and lasts longer. Try it on one pocket, look at the chips and the spindle load, and store the new values in the CAM software’s tool library, so the next programmer uses them too.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A pocket in steel is milled trochoidally with a Ø10 end mill with 4 teeth, at 6,000 rpm and a width of cut of 1 mm. The catalogue gives a chip thickness of 0.05 mm. The programmer enters fz 0.05: table feed 0.05 × 4 × 6,000 = 1,200 mm/min.\n\nBut at a width of cut of 1 mm the real chip is 2 × √(10 × 1 − 1) / 10 = 0.6 times fz: 0.6 × 0.05 = 0.03 mm. The cutter rubs and wears fast.',
-        ask: 'Which feed per tooth and which table feed go with this, so the real chip is 0.05 mm again?',
-        reveal: 'fz = 0.05 / 0.6 = 0.083 mm. Table feed: 0.083 × 4 × 6,000 = 2,000 mm/min, about 67% faster than before.\n\nThat feels scary to the operator, but the cutter now really cuts and lasts longer. Try it on one pocket, look at the chips and the spindle load, and store the new values in the CAM software’s tool library, so the next programmer uses them too.',
-      },
       said: 'What engineers say: “At one millimetre sideways you get chip thinning, so the feed has to go up. At twelve hundred it rubs, at two thousand it cuts.”',
       recall: [
         {
-          q: 'A Ø20 cutter sits 2 mm sideways in the material. The real chip is then 0.6 × fz. Which feed per tooth gives a real chip of 0.06 mm, in mm?',
-          number: 0.1,
-          tolerance: 0.005,
-          unit: 'mm',
-          why: '0.06 / 0.6 = 0.10 mm. Check: 2 × √(20 × 2 − 2²) / 20 = 2 × 6 / 20 = 0.6.',
+          q: 'The cutter sits only a small way sideways in the material and the catalogue gives a chip thickness. What do you do with the feed per tooth?',
+          options: ['Lower it, because the cutting edge is loaded more heavily', 'Choose it as small as possible, because a thin chip is safe', 'Raise it, so that the real chip is as thick as the catalogue intends', 'Leave it the same as the catalogue'],
+          answer: 'Raise it, so that the real chip is as thick as the catalogue intends',
+          why: 'With a small width of cut the real chip is thinner than the feed per tooth. Raise the feed per tooth and the real chip is as intended again, so the cutter does not scrape.',
         },
         {
           q: 'What marks climb milling?',
@@ -815,6 +1004,32 @@ export default {
           options: ['On an older machine with play in the table drive', 'Always in aluminium', 'For every finishing pass', 'Never, it is forbidden'],
           answer: 'On an older machine with play in the table drive',
           why: 'Climb milling pulls the table forward; with play in the drive it can jerk. Modern CNC machines have almost no such play.',
+        },
+        {
+          q: 'For a trochoidal path with a small width of cut, a programmer copies the feed per tooth straight from the catalogue. The cutter scrapes and wears fast. What is the cause?',
+          options: ['The program is too short for this path', 'The cutter turns the wrong way round', 'The machine has too little power for the cut', 'The real chip is thinner than the feed per tooth, because of chip thinning'],
+          answer: 'The real chip is thinner than the feed per tooth, because of chip thinning',
+          why: 'With a small width of cut the real chip is thinner than the feed per tooth. Without a correction the cutter scrapes; the other causes do not fit this picture.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which statements about climb milling on a modern CNC machine are true? Choose all that apply.',
+          kind: 'all',
+          options: ['The tooth starts at zero chip thickness', 'Less heat is produced', 'The tool life is longer', 'It does not work with a small width of cut', 'It is forbidden on modern machines'],
+          answers: ['Less heat is produced', 'The tool life is longer'],
+          why: 'Climb milling goes in thick and out thin, so there is less heat and the tool lasts longer. Starting at zero thickness is conventional milling.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Climb milling', 'Thick in, thin out'],
+            ['Conventional milling', 'In at zero thickness, thick out'],
+            ['Chip thinning', 'A thinner chip at a small width of cut'],
+            ['Trochoidal', 'Small round paths with a small width of cut'],
+          ],
+          why: 'Climb and conventional milling differ in where the chip is thick, chip thinning comes from a small width of cut and trochoidal milling uses exactly such small paths.',
         },
       ],
       situation: {
@@ -849,26 +1064,72 @@ export default {
           why: 'Five sides, and each setup reaches one of them: the first setup plus four re-clamps.',
         },
       ],
-      teach: [
-        'A five-axis machine has two rotary axes on top of X, Y and Z. Usually the part sits on a trunnion table: a table that tilts and rotates. On large machines the spindle head tilts instead of the table.\n\nThat way the cutter reaches five sides of a block in one setup; only the bottom, where it is clamped, is left.',
-        'In 3+2 machining the machine tilts the part to a fixed angle, locks the rotary axes and then simply mills with X, Y and Z. Then the next angle. Programming is like three-axis work, and the locked axes keep the machine stiff.\n\nThis is what most suppliers do with a five-axis machine: blocks, housings, fixtures. The gain is fewer setups and shorter tools: you tilt the part towards the cutter, instead of plunging a long cutter with a big overhang deep into it.',
-        'In simultaneous 5-axis all five axes move at once, so the cutter stays at an angle to a curved surface all the time. You need that for free-form shapes: the blades of a pump impeller (the spinning wheel inside a pump), turbine blades, some moulds and dies.\n\nIt takes more expensive CAM software, experienced programmers, a simulation that finds collisions in advance, and an accurate machine. For a block with a few angled holes it is overkill.',
-        'When does it pay back? Every setup you remove saves changeover time, handling per part and a chance of position errors between features on different sides. Against that stand a more expensive machine and more expensive programming, and often a smaller work envelope (the space it can reach) than a three-axis machine of the same size.\n\nGood questions: how many setups do our parts have on average? How much scrap is on dimensions between two sides? And do we use the machine simultaneously, or really only for 3+2?',
+      parts: [
+        {
+          id: 'machine',
+          title: 'Five axes and 3+2',
+          teach: [
+            'A five-axis machine has two rotary axes on top of X, Y and Z. Usually the part sits on a trunnion table: a table that tilts and rotates. On large machines the spindle head tilts instead of the table.\n\nThat way the cutter reaches five sides of a block in one setup; only the bottom, where it is clamped, is left.',
+            'In 3+2 machining the machine tilts the part to a fixed angle, locks the rotary axes and then simply mills with X, Y and Z. Then the next angle. Programming is like three-axis work, and the locked axes keep the machine stiff.\n\nThis is what most suppliers do with a five-axis machine: blocks, housings, fixtures. The gain is fewer setups and shorter tools: you tilt the part towards the cutter, instead of plunging a long cutter with a big overhang deep into it.',
+          ],
+          why: [
+            'A table that tilts and turns points each side of the block at the cutter. So the part does not have to be unclamped for a new side.',
+            'If the rotary axes are locked while milling, the machine is as stiff as an ordinary three-axis one. You gain from the tilting without the hard programming work of moving all at once.',
+          ],
+          simpler: [
+            'Think of a globe on a stand. You turn and tilt it and bring each country towards you without picking it up. A tilting table does that with a part under the cutter.',
+            'Think of a photographer who sets the tripod to the right angle, locks the head and only then takes a picture. A fixed position is stable. The machine works like that: it tilts, locks the axes and then mills.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'sim',
+          title: 'Simultaneous five-axis',
+          teach: [
+            'In simultaneous 5-axis all five axes move at once, so the cutter stays at an angle to a curved surface all the time. You need that for free-form shapes: the blades of a pump impeller (the spinning wheel inside a pump), turbine blades, some moulds and dies.\n\nIt takes more expensive CAM software, experienced programmers, a simulation that finds collisions in advance, and an accurate machine. For a block with a few angled holes it is overkill.',
+          ],
+          why: [
+            'A curved surface has a different angle at every point. To keep the cutter at the same angle to it, all the axes have to move along together.',
+          ],
+          simpler: [
+            'Think of a hairdresser cutting around a round head. They keep the scissors at a good angle even while working round the head, by constantly tilting hand and scissors along.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'pay',
+          title: 'When it pays back',
+          teach: [
+            'When does it pay back? Every setup you remove saves changeover time, handling per part and a chance of position errors between features on different sides. Against that stand a more expensive machine and more expensive programming, and often a smaller work envelope (the space it can reach) than a three-axis machine of the same size.\n\nGood questions: how many setups do our parts have on average? How much scrap is on dimensions between two sides? And do we use the machine simultaneously, or really only for 3+2?',
+          ],
+          why: [
+            'Each time you unclamp a part and clamp it again, it sits a fraction differently. That makes sizes between two sides less accurate and it costs time.',
+          ],
+          simpler: [
+            'Think of a painting that you keep taking off the wall and hanging up again. Each time it hangs a fraction differently. A part that is clamped again and again ends up sitting slightly differently in the same way.',
+          ],
+          ask: ['r0', 'r3', 'c1'],
+        },
+        {
+          id: 'housing',
+          title: 'A housing with five sides',
+          example: {
+            kind: 'faded',
+            text: 'An aluminium housing has features on five sides. On a three-axis machine it takes 4 setups, on a five-axis machine 1. Assumptions: batches of 50 parts, 40 batches a year. Each extra setup costs 30 minutes of changeover and measuring per batch, plus 3 minutes per part to re-clamp.\n\nPer batch that saves 3 × 30 = 90 minutes of changeover, and 3 × 3 × 50 = 450 minutes of re-clamping.',
+            ask: 'How many hours a year does that save, and what else do you want to know before you back the investment?',
+            reveal: '90 + 450 = 540 minutes = 9 hours per batch; × 40 batches = 360 hours a year. That is about a fifth of the hours of one 8-hour shift in a year of 220 working days (1,760 hours).\n\nAlso ask about scrap on dimensions between two sides, which largely disappears with one setup, and about utilisation: can the five-axis machine fill the freed-up hours? Put it next to the difference in machine price and hour rate.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'An aluminium housing has features on five sides. On a three-axis machine it takes 4 setups, on a five-axis machine 1. Assumptions: batches of 50 parts, 40 batches a year. Each extra setup costs 30 minutes of changeover and measuring per batch, plus 3 minutes per part to re-clamp.\n\nPer batch that saves 3 × 30 = 90 minutes of changeover, and 3 × 3 × 50 = 450 minutes of re-clamping.',
-        ask: 'How many hours a year does that save, and what else do you want to know before you back the investment?',
-        reveal: '90 + 450 = 540 minutes = 9 hours per batch; × 40 batches = 360 hours a year. That is about a fifth of the hours of one 8-hour shift in a year of 220 working days (1,760 hours).\n\nAlso ask about scrap on dimensions between two sides, which largely disappears with one setup, and about utilisation: can the five-axis machine fill the freed-up hours? Put it next to the difference in machine price and hour rate.',
-      },
       said: 'What engineers say: “We’ve got a five-axis, but really we run almost everything 3+2 on it. Simultaneous is only for the impellers.”',
       recall: [
         {
-          q: 'Setups go from 4 to 1. Each setup costs 25 minutes of changeover per batch, and there are 60 batches a year. How many hours of changeover a year does that save?',
-          number: 75,
-          tolerance: 1,
-          unit: 'hours',
-          why: '3 × 25 = 75 minutes per batch; × 60 = 4,500 minutes = 75 hours.',
+          q: 'A housing goes from four clampings to one. Where is the gain mainly?',
+          options: ['In a higher cutting speed of the cutter itself', 'In less re-clamping, and less chance of position errors between sides', 'In cheaper clamping on a three-axis machine', 'In a smaller spindle that needs less power'],
+          answer: 'In less re-clamping, and less chance of position errors between sides',
+          why: 'Each clamping that goes saves set-up time and handling per piece, and removes a chance of a position error between features on different sides.',
         },
         {
           q: 'What does 3+2 machining mean?',
@@ -887,6 +1148,32 @@ export default {
           options: ['Because the machine is faster', 'Because the tool is sharper', 'Because the cooling is better', 'Because every re-clamp adds a small position error'],
           answer: 'Because every re-clamp adds a small position error',
           why: 'In one setup all features share the same zero point; with re-clamping every small shift adds up.',
+        },
+        {
+          q: 'A company bought a five-axis machine but runs almost everything as 3+2. Which question do you ask?',
+          options: ['How many clampings do we save, and do we actually use simultaneous motion?', 'Why do we not run everything simultaneously?', 'Should we not sell the machine?', 'Which operator likes the machine most?'],
+          answer: 'How many clampings do we save, and do we actually use simultaneous motion?',
+          why: 'The good question puts the gain from fewer clampings next to the real use of simultaneous motion. The other questions assume an outcome or are not about costs and benefits.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Tilt-rotary table', 'A table that tilts and turns'],
+            ['3+2 machining', 'Tilting to a fixed angle, then milling with X, Y and Z'],
+            ['Simultaneous five-axis', 'All five axes move at the same time'],
+            ['Working envelope', 'The space the machine can reach'],
+          ],
+          why: 'A tilt-rotary table gives the two extra axes, 3+2 locks them while milling, simultaneous moves everything at once and the working envelope is what the machine can reach.',
+        },
+        {
+          q: 'You set the gain from fewer clampings next to what a five-axis machine costs. Which things do you put on the other side? Choose all that apply.',
+          kind: 'all',
+          options: ['More re-clamping time per piece', 'A more expensive machine', 'More expensive programming work', 'A bigger chance of position errors', 'Often a smaller working envelope'],
+          answers: ['A more expensive machine', 'More expensive programming work', 'Often a smaller working envelope'],
+          why: 'Against the gain stand a more expensive machine, more expensive programming work and often a smaller working envelope. More re-clamping time and more position errors belong to more clampings.',
         },
       ],
       situation: {

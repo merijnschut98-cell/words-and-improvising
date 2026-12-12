@@ -1756,6 +1756,30 @@
       "night",
       "wins",
       "flange"
+    ],
+    "eng.machining.mill": [
+      "centre",
+      "cutters",
+      "shapes",
+      "lid"
+    ],
+    "eng.machining.millfeeds": [
+      "speed",
+      "engage",
+      "floor",
+      "pocket"
+    ],
+    "eng.machining.millstrategy": [
+      "climb",
+      "thin",
+      "troch",
+      "pocket"
+    ],
+    "eng.machining.fiveaxis": [
+      "machine",
+      "sim",
+      "pay",
+      "housing"
     ]
   }
 }
