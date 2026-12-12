@@ -1,0 +1,293 @@
+WEBVTT
+
+1
+00:00:00.830 --> 00:00:02.664
+This is a tensile testing machine.
+
+2
+00:00:03.356 --> 00:00:07.455
+At the bottom is a fixed grip, at the top a crosshead that slowly moves up.
+
+3
+00:00:08.188 --> 00:00:10.684
+Between them we clamp a round steel test bar.
+
+4
+00:00:11.689 --> 00:00:14.626
+In a tensile test you pull the bar until it breaks.
+
+5
+00:00:15.485 --> 00:00:18.712
+The machine measures the force and how much longer the bar gets,
+
+6
+00:00:18.887 --> 00:00:21.464
+and draws from that the line of stress against strain.
+
+7
+00:00:22.437 --> 00:00:26.733
+Stress is the force divided by the bar's cross-section, in megapascals.
+
+8
+00:00:27.500 --> 00:00:31.807
+Strain is how much longer the bar gets, divided by its original length.
+
+9
+00:00:32.525 --> 00:00:35.277
+That way thick and thin bars compare fairly.
+
+10
+00:00:36.253 --> 00:00:38.227
+At first the line runs straight up.
+
+11
+00:00:38.932 --> 00:00:42.229
+That is the elastic range and the bar behaves like a spring.
+
+12
+00:00:42.909 --> 00:00:45.289
+Take the force away and it springs back.
+
+13
+00:00:45.972 --> 00:00:50.093
+The card stretches this part, because real steel strains much less here.
+
+14
+00:00:51.413 --> 00:00:52.922
+Then the line bends over.
+
+15
+00:00:53.605 --> 00:00:55.499
+That point is the yield strength.
+
+16
+00:00:56.251 --> 00:00:58.933
+There the material starts to deform permanently.
+
+17
+00:00:59.931 --> 00:01:04.249
+Take the force away now, and the line drops back parallel to the straight part.
+
+18
+00:01:05.035 --> 00:01:08.007
+Some strain stays behind and the bar has stayed longer.
+
+19
+00:01:09.035 --> 00:01:13.249
+European structural steels carry their minimum yield strength in their name.
+
+20
+00:01:13.898 --> 00:01:23.232
+S235 yields at 235 megapascals or more and S355 at 355.
+
+21
+00:01:24.212 --> 00:01:28.752
+That holds for plate up to 16 millimetres thick, thicker plate is slightly lower.
+
+22
+00:01:29.482 --> 00:01:32.396
+A designer keeps the stress below the yield strength.
+
+23
+00:01:33.703 --> 00:01:36.105
+Pull on and the stress rises further still.
+
+24
+00:01:36.791 --> 00:01:40.181
+Over the whole gauge length the bar gets evenly thinner and longer.
+
+25
+00:01:41.201 --> 00:01:44.487
+The highest point of the line is the tensile strength, or UTS.
+
+26
+00:01:45.204 --> 00:01:47.857
+That is the greatest stress the material reaches.
+
+27
+00:01:48.918 --> 00:01:49.974
+Then the bar necks.
+
+28
+00:01:50.730 --> 00:01:55.269
+In one spot it gets visibly thinner and all further stretching goes into that neck.
+
+29
+00:01:56.252 --> 00:01:57.738
+Then it breaks in the neck.
+
+30
+00:01:58.422 --> 00:02:01.777
+But for a design the limit is the yield strength, not the break.
+
+31
+00:02:03.069 --> 00:02:04.683
+Bolts carry a property class.
+
+32
+00:02:05.432 --> 00:02:08.369
+The head shows, for example, eight point eight.
+
+33
+00:02:09.412 --> 00:02:13.568
+The first number times one hundred is the tensile strength in megapascals.
+
+34
+00:02:14.323 --> 00:02:16.610
+For eight point eight that is 800.
+
+35
+00:02:17.637 --> 00:02:20.296
+The second number times ten is the yield strength
+
+36
+00:02:20.389 --> 00:02:22.479
+as a percentage of the tensile strength.
+
+37
+00:02:23.218 --> 00:02:27.003
+Here that is 80 percent, so 640 megapascals.
+
+38
+00:02:28.046 --> 00:02:29.648
+Those are nominal values.
+
+39
+00:02:30.432 --> 00:02:33.845
+So never replace a broken bolt with whatever is in the drawer,
+
+40
+00:02:33.962 --> 00:02:36.005
+because a lower class yields sooner.
+
+41
+00:02:37.307 --> 00:02:38.967
+The steel we pulled is ductile.
+
+42
+00:02:39.654 --> 00:02:42.719
+It stretches a lot before it breaks and that gives a warning.
+
+43
+00:02:43.427 --> 00:02:45.749
+A part bends, necks or sags first.
+
+44
+00:02:46.839 --> 00:02:48.731
+Now a bar of grey cast iron.
+
+45
+00:02:49.421 --> 00:02:50.164
+It is brittle.
+
+46
+00:02:50.826 --> 00:02:55.180
+The line stops almost at once and it breaks without necking, so without warning.
+
+47
+00:02:56.155 --> 00:02:57.862
+Cold makes some steels brittle.
+
+48
+00:02:58.549 --> 00:03:02.601
+The impact test measures that, where a swinging hammer breaks a notched bar.
+
+49
+00:03:03.277 --> 00:03:07.724
+The less high the hammer swings on afterwards, the more energy the bar absorbed.
+
+50
+00:03:08.752 --> 00:03:13.570
+A common requirement is at least 27 joules at minus 20 degrees.
+
+51
+00:03:14.359 --> 00:03:17.029
+Then the steel stays ductile in winter too.
+
+52
+00:03:18.020 --> 00:03:20.760
+That value is on the batch's material certificate,
+
+53
+00:03:20.934 --> 00:03:22.896
+often a three point one certificate.
+
+54
+00:03:23.678 --> 00:03:25.199
+It lists the measured values.
+
+55
+00:03:25.991 --> 00:03:28.116
+Ask for it on safety-critical parts.
+
+56
+00:03:29.471 --> 00:03:30.783
+How much margin do you have?
+
+57
+00:03:31.505 --> 00:03:35.476
+The safety factor is the yield strength divided by the working stress,
+
+58
+00:03:35.720 --> 00:03:37.183
+the stress in normal use.
+
+59
+00:03:37.972 --> 00:03:45.240
+A bracket of S235 with a working stress of 120 megapascals comes out at nearly two.
+
+60
+00:03:45.910 --> 00:03:47.315
+Fine for a steady load.
+
+61
+00:03:48.343 --> 00:03:50.688
+After a process change the load doubles.
+
+62
+00:03:51.436 --> 00:03:55.244
+That is above the yield strength, so the bracket will bend permanently.
+
+63
+00:03:56.262 --> 00:04:01.150
+Switching to S355 gives a factor of nearly one and a half.
+
+64
+00:04:01.833 --> 00:04:04.886
+It holds, but the margin is thin if the load vibrates.
+
+65
+00:04:05.658 --> 00:04:09.803
+A thicker bracket in S235 restores the old margin.
+
+66
+00:04:10.752 --> 00:04:16.348
+Typical is about 1.5 for well-known steady loads and 3 or more for uncertain ones.
+
+67
+00:04:17.110 --> 00:04:19.989
+Lifting gear uses 4 to 7 against breaking.
+
+68
+00:04:21.001 --> 00:04:22.603
+The factor covers the unknowns,
+
+69
+00:04:22.743 --> 00:04:26.040
+such as scatter in the material or a load nobody foresaw.
+
+70
+00:04:26.737 --> 00:04:29.187
+It is not spare capacity for extra load.
+
+71
+00:04:30.202 --> 00:04:33.372
+A factor of two against breaking is not two against yield.
+
+72
+00:04:34.124 --> 00:04:37.828
+Experts talk less about the number than about what it is set against.
+
+73
+00:04:38.617 --> 00:04:42.192
+So always ask safety factor against what, and on which load?

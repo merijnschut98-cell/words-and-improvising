@@ -1,0 +1,193 @@
+WEBVTT
+
+1
+00:00:00.838 --> 00:00:02.394
+A steel rod carries a load.
+
+2
+00:00:03.123 --> 00:00:05.562
+How hard does that rod work, and how much does it give?
+
+3
+00:00:06.321 --> 00:00:08.306
+Stress and strain give the answer.
+
+4
+00:00:09.641 --> 00:00:10.976
+How hard is a rod working?
+
+5
+00:00:11.648 --> 00:00:12.797
+The stress tells you.
+
+6
+00:00:13.472 --> 00:00:18.151
+It is force divided by area, and this is mechanical stress, not electrical.
+
+7
+00:00:19.121 --> 00:00:20.770
+That area is the cross-section.
+
+8
+00:00:21.501 --> 00:00:24.578
+It is the surface you see if you saw the part straight through.
+
+9
+00:00:25.255 --> 00:00:27.426
+This tie rod, which only carries a pull,
+
+10
+00:00:27.659 --> 00:00:32.860
+is 20 millimetres thick and has a cross-section of 314 square millimetres.
+
+11
+00:00:33.927 --> 00:00:36.539
+It carries 31.4 kilonewtons.
+
+12
+00:00:37.331 --> 00:00:41.035
+On that cross-section that gives a stress of 100 megapascals.
+
+13
+00:00:41.785 --> 00:00:45.361
+One newton per square millimetre is exactly one megapascal.
+
+14
+00:00:46.371 --> 00:00:49.738
+Stress, not force, decides whether a part fails.
+
+15
+00:00:50.460 --> 00:00:54.303
+The same force is harmless on a thick bar and fatal on a thin one.
+
+16
+00:00:55.588 --> 00:00:57.376
+The rod also gets a little longer.
+
+17
+00:00:58.107 --> 00:01:01.834
+Strain is that change in length divided by the original length.
+
+18
+00:01:02.562 --> 00:01:10.399
+A bar of 1,000 millimetres that gets 0.5 millimetres longer has a strain of 0.0005.
+
+19
+00:01:11.131 --> 00:01:13.465
+On screen this is greatly exaggerated.
+
+20
+00:01:14.496 --> 00:01:16.911
+Up to a limit, metal behaves like a spring.
+
+21
+00:01:17.622 --> 00:01:21.477
+Pull harder and it stretches further, let go and it springs back.
+
+22
+00:01:22.165 --> 00:01:23.825
+That is the elastic range.
+
+23
+00:01:24.843 --> 00:01:27.258
+There, stress equals E times strain.
+
+24
+00:01:27.959 --> 00:01:31.570
+E, Young's modulus, is the stiffness of the material itself.
+
+25
+00:01:32.237 --> 00:01:35.941
+For steel that is about 210,000 megapascals,
+
+26
+00:01:36.011 --> 00:01:40.876
+for aluminium 70,000 and for many plastics 2,000 to 3,000.
+
+27
+00:01:41.912 --> 00:01:45.105
+At that stress our steel rod stretches less than a millimetre.
+
+28
+00:01:45.843 --> 00:01:50.499
+Over its length of 2,000 millimetres that is 0.95 millimetres.
+
+29
+00:01:51.555 --> 00:01:56.825
+The same rod in aluminium stretches 2.86 millimetres, three times as much.
+
+30
+00:01:57.483 --> 00:02:00.409
+Plastic stretches about a hundred times as much.
+
+31
+00:02:01.690 --> 00:02:03.977
+Both sit well below their yield strength,
+
+32
+00:02:04.151 --> 00:02:06.310
+the stress at which they would bend for good.
+
+33
+00:02:07.043 --> 00:02:08.529
+So both are strong enough.
+
+34
+00:02:09.234 --> 00:02:11.614
+But if the rod must hold a machine in line,
+
+35
+00:02:11.742 --> 00:02:14.645
+the aluminium version moves three times as much.
+
+36
+00:02:15.645 --> 00:02:19.128
+Stiffness is how little a part bends or stretches under load.
+
+37
+00:02:19.853 --> 00:02:23.765
+Strength is how much load it takes before it bends for good or breaks.
+
+38
+00:02:24.523 --> 00:02:26.090
+Those are two different things.
+
+39
+00:02:27.150 --> 00:02:30.830
+High-strength steel is much stronger than ordinary structural steel,
+
+40
+00:02:30.934 --> 00:02:33.036
+but just as stiff, with the same E.
+
+41
+00:02:33.678 --> 00:02:36.998
+If a frame flexes too much, a stronger grade does not help.
+
+42
+00:02:37.731 --> 00:02:39.728
+More material or a better shape does.
+
+43
+00:02:40.832 --> 00:02:42.887
+Shape matters as much as material.
+
+44
+00:02:43.568 --> 00:02:46.784
+The bending stiffness of a beam grows with its height cubed.
+
+45
+00:02:47.549 --> 00:02:50.312
+A beam twice as tall is eight times as stiff.
+
+46
+00:02:51.058 --> 00:02:52.788
+That is why beams are I-shaped.
+
+47
+00:02:53.857 --> 00:02:57.131
+In practice it is a frame that shakes when the machine runs.
+
+48
+00:02:57.912 --> 00:03:01.441
+So always ask whether this is about breaking or about moving.

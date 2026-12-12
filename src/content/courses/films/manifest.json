@@ -2007,6 +2007,89 @@
         ],
         "vtt": "src/content/courses/films/eng.lines.oee_auto.en.vtt"
       }
+    },
+    "eng.power.motors": {
+      "poster": "src/content/courses/films/eng.power.motors.jpg",
+      "nl": {
+        "dur": 228.8,
+        "bytes": 5337549,
+        "scenes": [
+          0,
+          39.91,
+          72.16,
+          102.61,
+          134.69,
+          183.95
+        ],
+        "vtt": "src/content/courses/films/eng.power.motors.nl.vtt"
+      },
+      "en": {
+        "dur": 246.9,
+        "bytes": 5611903,
+        "scenes": [
+          0,
+          38.93,
+          74.66,
+          114.38,
+          147.86,
+          202.24
+        ],
+        "vtt": "src/content/courses/films/eng.power.motors.en.vtt"
+      }
+    },
+    "eng.mechanics.stress": {
+      "poster": "src/content/courses/films/eng.mechanics.stress.jpg",
+      "nl": {
+        "dur": 166.6,
+        "bytes": 2592251,
+        "scenes": [
+          0,
+          8.5,
+          50.47,
+          106.82
+        ],
+        "vtt": "src/content/courses/films/eng.mechanics.stress.nl.vtt"
+      },
+      "en": {
+        "dur": 183.1,
+        "bytes": 2756030,
+        "scenes": [
+          0,
+          9.21,
+          55.16,
+          121.27
+        ],
+        "vtt": "src/content/courses/films/eng.mechanics.stress.en.vtt"
+      }
+    },
+    "eng.mechanics.strength": {
+      "poster": "src/content/courses/films/eng.mechanics.strength.jpg",
+      "nl": {
+        "dur": 251.7,
+        "bytes": 4081444,
+        "scenes": [
+          0,
+          45.18,
+          80.74,
+          106.06,
+          134.88,
+          182.66
+        ],
+        "vtt": "src/content/courses/films/eng.mechanics.strength.nl.vtt"
+      },
+      "en": {
+        "dur": 283.9,
+        "bytes": 4474864,
+        "scenes": [
+          0,
+          50.97,
+          93.3,
+          122.65,
+          156.88,
+          209.04
+        ],
+        "vtt": "src/content/courses/films/eng.mechanics.strength.en.vtt"
+      }
     }
   }
 }
