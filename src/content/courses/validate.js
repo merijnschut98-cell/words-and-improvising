@@ -191,7 +191,7 @@ const SAME_FORMULA = /zelfde formule|same formula/i;
 export function danglingRefs(l, lang) {
   const hits = [];
   const flat = flatLesson(l);
-  const whys = (l.parts || []).flatMap((p) => [...((p && p.why) || []), ...((p && p.whyMore) || [])]).filter((x) => typeof x === 'string');
+  const whys = (l.parts || []).flatMap((p) => [...((p && p.why) || []), ...((p && p.whyMore) || []), ...((p && p.simpler) || [])]).filter((x) => typeof x === 'string');
   for (const s of new Set([...strings({ ...flat, parts: undefined }), ...whys])) {
     for (const re of DANGLING[lang] || []) {
       const m = re.exec(s);
@@ -328,6 +328,41 @@ export function checkWhy(p, w, errs, required = true) {
     });
   }
 }
+// ---- "Snap ik niet": the simpler text (help ladder design 2026-12-12, section 5) ----
+// `simpler[k]` sits next to `teach`, `why` and `whyMore`: null, or 20 to 60 words in at most two paragraphs with one
+// everyday comparison. It explains the same thing with fewer terms and adds no new numbers. Written only on demand.
+const SIMPLER_MIN_WORDS = 20;
+const SIMPLER_MAX_WORDS = 60;
+const SIMPLER_MAX_OVERLAP = 0.6;
+const numbersIn = (s) => (String(s).match(/\d+(?:[.,]\d+)?/g) || []).map((x) => x.replace(',', '.'));
+const trigrams = (s) => { const w = plain(s).split(' ').filter(Boolean); const out = new Set(); for (let i = 0; i + 2 < w.length; i++) out.add(w.slice(i, i + 3).join(' ')); return out; };
+export function checkSimpler(p, w, errs) {
+  if (p.simpler === undefined) return;
+  const teach = Array.isArray(p.teach) ? p.teach : [];
+  if (!teach.length) { errs.push(`${w}: a part with no teach blocks has no simpler text`); return; }
+  if (!Array.isArray(p.simpler) || p.simpler.length !== teach.length) { errs.push(`${w}: simpler needs ${teach.length} entries, one per teach block (null where there is none)`); return; }
+  p.simpler.forEach((x, k) => {
+    if (x === null) return;
+    if (!str(x)) { errs.push(`${w}: simpler ${k} must be null or a text`); return; }
+    const n = words(x);
+    if (n < SIMPLER_MIN_WORDS || n > SIMPLER_MAX_WORDS) errs.push(`${w}: simpler ${k} has ${n} words (${SIMPLER_MIN_WORDS}–${SIMPLER_MAX_WORDS})`);
+    const paras = String(x).trim().split(/\n\s*\n/).filter((y) => y.trim());
+    if (paras.length > 2) errs.push(`${w}: simpler ${k} has ${paras.length} paragraphs (at most 2)`);
+    if (/[<>*_#`]|\]\(/.test(x)) errs.push(`${w}: simpler ${k} must be plain text, no markup`);
+    if (!/[.?]$/.test(x.trim())) errs.push(`${w}: simpler ${k} must end with . or ?`);
+    const block = String(teach[k]);
+    if (plain(x) === plain(block)) errs.push(`${w}: simpler ${k} is a copy of its block`);
+    const tg = trigrams(x);
+    if (tg.size) {
+      const own = trigrams(block);
+      const shared = [...tg].filter((g) => own.has(g)).length / tg.size;
+      if (shared >= SIMPLER_MAX_OVERLAP) errs.push(`${w}: simpler ${k} shares ${Math.round(shared * 100)}% of its word groups with its block; say it with a comparison, not the same words`);
+    }
+    const known = new Set([...numbersIn(block), ...numbersIn(Array.isArray(p.why) ? p.why[k] : '')]);
+    const fresh = [...new Set(numbersIn(x))].filter((y) => !known.has(y));
+    if (fresh.length) errs.push(`${w}: simpler ${k} brings new numbers (${fresh.join(', ')}); every number must stand in its block or its why`);
+  });
+}
 // Does every part of a split lesson that has teach blocks have its why? (An unsplit lesson gets its why when it is split.)
 export function whyComplete(l) {
   if (!l || !Array.isArray(l.parts)) return true;
@@ -381,6 +416,7 @@ export function checkParts(l, meta, lang, errs, whyPending = undefined) {
     }
     if ('voice' in p) checkVoice(p.voice, w, errs);
     checkWhy(p, w, errs, Array.isArray(whyPending) && !whyPending.includes(l.id));
+    checkSimpler(p, w, errs);
     const ask = p.ask;
     if (!Array.isArray(ask) || ask.length < 1 || ask.length > 3) { errs.push(`${w}: ask needs 1 to 3 questions`); return; }
     let hasRecall = false;
@@ -757,8 +793,8 @@ export function validateModule(en, nl, meta, opts = {}) {
     if ((a.practice || []).length !== (b.practice || []).length) errs.push(`${id}: practice counts differ between en and nl`);
     // Micro lessons: the same parts (ids, order, what each asks, where the film plays) in both languages.
     if (Array.isArray(a.parts) || Array.isArray(b.parts)) {
-      const shape = (l) => JSON.stringify((l.parts || []).map((p) => [p && p.id, p && p.ask, !!(p && p.film), !!(p && p.example), ((p && p.teach) || []).length, ((p && p.teach) || []).map((_, k) => [!!(p.why && p.why[k]), !!(p.whyMore && p.whyMore[k])])]));
-      if (shape(a) !== shape(b)) errs.push(`${id}: parts differ between en and nl (ids, order, ask, film, example, number of teach blocks, and where a why and a whyMore are must match)`);
+      const shape = (l) => JSON.stringify((l.parts || []).map((p) => [p && p.id, p && p.ask, !!(p && p.film), !!(p && p.example), ((p && p.teach) || []).length, ((p && p.teach) || []).map((_, k) => [!!(p.why && p.why[k]), !!(p.whyMore && p.whyMore[k]), !!(p.simpler && p.simpler[k])])]));
+      if (shape(a) !== shape(b)) errs.push(`${id}: parts differ between en and nl (ids, order, ask, film, example, number of teach blocks, and where a why, a whyMore and a simpler text are must match)`);
     }
     (a.practice || []).forEach((qa, i) => {
       const qb = (b.practice || [])[i];

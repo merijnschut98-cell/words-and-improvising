@@ -458,6 +458,10 @@ export default {
             'A thicker cable, a different transformer setting, less feed-in: every measure against voltage problems is meant to stay inside this band. That is why an engineer worries at 250 V, while nothing is broken yet.',
             null,
           ],
+          simpler: [
+            'Think of the tyre pressure of your car. The manual gives no exact figure but a margin. Too soft and the car steers badly, too hard and the tyres wear.\n\nVoltage works the same way: 230 V is the target, anything between 207 and 253 V is fine. Below that appliances falter, above that they wear out or switch off.',
+            null,
+          ],
           ask: ['r1'],
         },
         {
@@ -471,6 +475,10 @@ export default {
             'Solar panels turn the current around. So the same cable can give too little voltage in the evening and too much at noon.',
             'A setting that helps in winter works against you on a sunny afternoon. So the voltage is not a fixed number.',
           ],
+          simpler: [
+            'Think of a garden hose. With the tap open, the pressure is highest at the tap. Pump water back in at the far end, and the pressure is highest there.\n\nSolar panels do that with current: the voltage at the end of the cable becomes higher than at the substation. More feed-in or a longer cable gives more rise.',
+            null,
+          ],
           ask: ['r2'],
         },
         {
@@ -483,6 +491,10 @@ export default {
           why: [
             'With the four measures in your head you can ask which is the cheapest one that works.',
             'Sometimes the cheapest fix lies with the residents, not in the grid. So it pays to ask first what is going on in the street.',
+          ],
+          simpler: [
+            null,
+            'Think of a glass of beer with foam. The foam takes up room in the glass, but you do not drink it. Reactive power is that foam: current that swings back and forth and delivers no energy. An inverter that absorbs some of it pushes the voltage down.',
           ],
           ask: ['r3', 'r5'],
         },
@@ -503,6 +515,10 @@ export default {
             ask: 'Is the far end of the cable still within the band, and what do you ask the grid operator?',
             reveal: 'The far end reaches about 250 V: 236 plus 14. In reality a little less, because not every home sits right at the end. It is still within the band, but just 3 V below 253 V. A slightly sunnier day or a few new installations, and the inverters trip.\n\nFirst ask whether there are measurements. Then pick the cheapest fix that works: the transformer one position lower (does the last home keep enough on a winter evening?), an extra cable when the street is opened anyway, or agreements on feed-in. And ask how many more homes want panels.',
           },
+          simpler: [
+            'Think of a long garden hose. It can be full because so much water has to pass that it cannot cope. Or it is so long that the jet at the end is weak, even though enough water flows through.\n\nFull on current is the first, full on voltage the second. Checking only the current misses the second.',
+            null,
+          ],
           ask: ['r4', 'c0'],
         },
       ],

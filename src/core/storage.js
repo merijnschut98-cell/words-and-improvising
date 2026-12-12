@@ -2,6 +2,7 @@
 import { DRILLS } from './progress.js';
 import { cleanOpenGroups, cleanSpeakOpen } from './layout.js';
 import { cleanParts, settleParts } from './micro.js';
+import { cleanUnclear } from './unclear.js';
 import { cleanVoiceLog } from './voicelog.js';
 import { MODULES } from '../content/courses/index.js';
 
@@ -40,6 +41,7 @@ export function defaultState() {
     dailyGoal: { xp: 30, ts: 0 }, // v16: daily goal in XP (20, 30 or 50), synced, later ts wins
     titles: {}, // v16: subject -> { rank 1..4, ts }, never lowered
     speakMedals: {}, // v16: drill group -> { tier, ts }, never lowered
+    unclear: {}, // help ladder step 2: 'lang|lessonId|partId|block|version' -> { ts, s }, the blocks he tapped "Snap ik niet" on, synced as a union, no text
     courseReviews: {}, // 'lang|questionId' -> { box, due, lesson, subject }: course relearning queue
   };
 }
@@ -127,6 +129,7 @@ export function load(backend, modules = MODULES) {
     const { dueSkip, ...rest } = c;
     return [k, { ...rest, lessons: cleanLessons(c.lessons), sessions: Array.isArray(c.sessions) ? c.sessions : [], plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
   }));
+  merged.unclear = cleanUnclear(parsed.unclear);
   merged.xpDays = cleanXpDays(parsed.xpDays);
   merged.dailyGoal = cleanGoal(parsed.dailyGoal);
   merged.titles = cleanTitles(parsed.titles);

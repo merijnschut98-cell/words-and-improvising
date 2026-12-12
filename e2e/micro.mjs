@@ -169,12 +169,89 @@ const whySection = (width, { scheme = 'light', reduced = false } = {}) => async 
   return errors;
 };
 
+// "Snap ik niet" (help ladder step 2): the real eng.gridbasics.voltage lesson at its band part. Block 1 has a simpler text,
+// block 2 has none. A tap shows the simpler text (or "Genoteerd") and records the flag at once, even offline; a second
+// tap folds the panel and keeps the flag; 44 px; no horizontal scroll with the panel open; reduced motion; dark mode.
+const helpSection = (width, { scheme = 'light', reduced = false, shot = false } = {}) => async ({ browser, server, out }) => {
+  const errors = [];
+  const tag = `[help ${width}${scheme === 'dark' ? ' dark' : ''}${reduced ? ' reduced' : ''}]`;
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag} ${msg}`); };
+  const LESSON = 'eng.gridbasics.voltage';
+  const ctx = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block', colorScheme: scheme, reducedMotion: reduced ? 'reduce' : 'no-preference' });
+  await ctx.addInitScript(`try { localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'eng' }, settings: { lang: 'nl' }, courses: { eng: { lessons: { '${LESSON}': { opened: 1, parts: { drop: { ts: 100, ok: true } } } } } } })); } catch {}`);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`${tag} ${e.message}`));
+  await page.goto(server.base);
+  await page.waitForFunction(() => window.__app);
+  await page.evaluate((id) => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.gridbasics', lessonId: id }), LESSON);
+  await page.locator('.teach-card').waitFor();
+  const flags = () => page.evaluate(() => window.__app.state.unclear);
+  check(Object.keys(await flags()).length === 0, 'no flag before a tap');
+  // block 1 of the band part: a simpler text
+  const btn = page.locator('.help-btn');
+  check(await btn.count() === 1, 'the teach screen has one "Snap ik niet" button');
+  check((await btn.textContent()).trim() === 'Snap ik niet', 'the label says Snap ik niet');
+  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); return kids.indexOf('help') > kids.indexOf('teach-text'); });
+  check(order, 'the help stands under the teach text');
+  const box = await btn.boundingBox();
+  check(box && box.height >= 44 && box.width >= 44, `the button is a 44 px target (${box && box.width}x${box && box.height})`);
+  const panelId = await btn.getAttribute('aria-controls');
+  const panel = page.locator(`[id="${panelId}"]`);
+  check(await btn.getAttribute('aria-expanded') === 'false' && !(await panel.isVisible()), 'closed at first');
+  await noOverflow(page, 'band block 1, closed', check);
+  await ctx.setOffline(true);
+  await btn.click();
+  await ctx.setOffline(false);
+  check(await btn.getAttribute('aria-expanded') === 'true' && await panel.isVisible(), 'a tap opens the panel');
+  const text = await panel.textContent();
+  check(text.includes('Eenvoudiger gezegd') && text.includes('bandenspanning van je auto'), 'the simpler text is shown');
+  check(text.includes('Genoteerd. De schrijvers zien dat dit stuk onduidelijk was.'), 'with "Genoteerd" under it');
+  let f = await flags();
+  check(Object.keys(f).length === 1 && Object.values(f)[0].s === 1 && /^nl\|eng\.gridbasics\.voltage\|band\|0\|[0-9a-f]{8}$/.test(Object.keys(f)[0]), `the flag is recorded at once, offline, with s = 1 (${JSON.stringify(f)})`);
+  await noOverflow(page, 'band block 1, open', check);
+  if (reduced) {
+    const running = await page.evaluate((id) => [...document.getElementById(id).querySelectorAll('*'), document.getElementById(id)].reduce((n, e) => n + e.getAnimations().length, 0), panelId);
+    check(running === 0, `reduced motion: the panel does not animate (${running} running)`);
+  }
+  await page.waitForTimeout(400);
+  if (shot) await page.screenshot({ path: `${out}/help-voltage-band-${width}${scheme === 'dark' ? '-dark' : ''}.png`, fullPage: true });
+  await btn.click();
+  check(await btn.getAttribute('aria-expanded') === 'false' && !(await panel.isVisible()), 'a second tap folds the panel');
+  check(JSON.stringify(await flags()) === JSON.stringify(f), 'and keeps the flag');
+  await btn.focus();
+  await page.keyboard.press('Enter');
+  check(await btn.getAttribute('aria-expanded') === 'true' && await panel.isVisible(), 'Enter opens it');
+  check(await page.evaluate(() => document.activeElement && document.activeElement.classList.contains('help-btn')), 'focus stays on the button');
+  await page.keyboard.press('Space');
+  check(await btn.getAttribute('aria-expanded') === 'false', 'Space folds it');
+  // block 2 of the band part: no simpler text
+  await page.locator('.teach-card ~ .btn-primary').click();
+  await page.waitForTimeout(100);
+  const btn2 = page.locator('.help-btn');
+  const panel2 = page.locator(`[id="${await btn2.getAttribute('aria-controls')}"]`);
+  check(await btn2.count() === 1 && await panel2.getAttribute('id') !== panelId, 'the next block has its own button and panel');
+  await btn2.click();
+  const t2 = await panel2.textContent();
+  check(t2.includes('Genoteerd. Voor dit stuk is nog geen eenvoudiger uitleg') && !t2.includes('Eenvoudiger gezegd'), 'a block without a simpler text shows "Genoteerd" and the way forward');
+  check(t2.includes('onderstreept woord') === await page.locator('.teach-card .term').count() > 0, 'the underlined-words line shows only when the block has terms');
+  f = await flags();
+  check(Object.keys(f).length === 2 && Object.values(f).map((e) => e.s).sort().join() === '0,1', `the second flag has s = 0 (${JSON.stringify(f)})`);
+  await noOverflow(page, 'band block 2, open', check);
+  if (shot) await page.screenshot({ path: `${out}/help-voltage-band-nosimpler-${width}${scheme === 'dark' ? '-dark' : ''}.png`, fullPage: true });
+  const persisted = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).unclear);
+  check(persisted && Object.keys(persisted).length === 2, 'the flags are saved on the device');
+  await ctx.close();
+  return errors;
+};
+
 // Each section returns its list of errors; smoke.mjs turns every section into one step.
 export const microSections = [
   ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
   { name: 'micro lessons: reduced motion shows the finish moment settled', run: reducedSection },
   ...[320, 390].map((w) => ({ name: `the why at ${w} px: visible on the voltage band part, unfolds by tap and keyboard, no horizontal scroll`, run: whySection(w) })),
   { name: 'the why in dark mode with reduced motion: the depth opens without animating', run: whySection(390, { scheme: 'dark', reduced: true }) },
+  ...[320, 390].map((w) => ({ name: `Snap ik niet at ${w} px: a tap shows the simpler text or "Genoteerd" and records the flag, offline too`, run: helpSection(w, { shot: true }) })),
+  { name: 'Snap ik niet in dark mode with reduced motion', run: helpSection(390, { scheme: 'dark', reduced: true, shot: true }) },
 ];
 
 // Run on its own: node e2e/micro.mjs [outDir]

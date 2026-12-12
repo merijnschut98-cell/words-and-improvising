@@ -126,6 +126,8 @@ test('v18 state loads the same under the new storage as under the old one', () =
   // and so is the voice log (numbers per recorded take), empty for him
   assert.deepEqual(now.voiceLog, []);
   const { speak, ...rest } = now.courses;
-  const { voiceLog, ...others } = now;
+  // and the Snap ik niet taps (help ladder step 2), empty for him
+  assert.deepEqual(now.unclear, {});
+  const { voiceLog, unclear, ...others } = now;
   assert.deepEqual({ ...others, courses: rest }, oldLoad(b));
 });

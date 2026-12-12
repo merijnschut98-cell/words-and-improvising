@@ -15,6 +15,7 @@ import { figureFrame } from './figure.js';
 import { filmStep, filmButton, closeFilms } from './film.js';
 import { partFinish } from './partfinish.js';
 import { voicePart } from './voicepart.js';
+import { unclearKey, hasUnclear, markUnclear } from '../core/unclear.js';
 
 // Where he is in the lesson: Guess · Read (or Film) · Example · Check, the current one
 // marked. With onJump, a step already done is a button back to it.
@@ -70,6 +71,33 @@ export function whyBlock(t, part, k) {
     h('div', { class: 'why' }, h('p', { class: 'why-text' }, h('span', { class: 'why-label' }, t('whyLabel')), ' ', text), btn, panel),
     h('hr', { class: 'why-rule' }),
   ];
+}
+
+// "Snap ik niet" (help ladder step 2, design 2026-12-12-help-ladder-design.md): the andon cord under the teach text.
+// One tap records the block as unclear (at once, offline, never taken back) and unfolds a panel: the simpler text
+// where one was written, otherwise "Genoteerd" and the ways forward. `extra` is the place for the next step of the
+// ladder (the ask): a node shown under the panel, null for now. Nothing about the open panel is saved.
+export function helpBlock(app, lesson, part, k, { terms = [], extra = null } = {}) {
+  const t = app.t;
+  const blockText = part && Array.isArray(part.teach) ? part.teach[k] : null;
+  if (!blockText || !lesson || !lesson.id) return null;
+  const simpler = Array.isArray(part.simpler) && typeof part.simpler[k] === 'string' && part.simpler[k].trim() ? part.simpler[k] : null;
+  const key = unclearKey(app.lang, lesson.id, part.id, k, blockText);
+  const id = `help-${part.id}-${k}`;
+  const hasTerms = paragraphs(blockText).some((para) => linkTerms(para, terms).some((seg) => seg.term));
+  const card = h('div', { class: 'help-panel' },
+    simpler
+      ? [h('span', { class: 'help-label' }, t('helpSimplerLabel')), paragraphs(simpler).map((para) => h('p', {}, para))]
+      : [h('p', {}, t('helpNoSimpler')), hasTerms ? h('p', { class: 'help-note' }, t('helpMeanwhile')) : null]);
+  const panel = h('div', { class: 'help-open', id, hidden: true }, card, simpler ? h('p', { class: 'help-note' }, t('helpNoted')) : null);
+  const btn = h('button', { type: 'button', class: 'help-btn', 'aria-expanded': 'false', 'aria-controls': id }, t('helpUnclear'), ' ', ico('chevron-down'));
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.hidden = !open;
+    if (!hasUnclear(app.state, key)) app.setState(markUnclear(app.state, key, !!simpler, Date.now()));
+  });
+  return h('div', { class: 'help' }, btn, panel, extra);
 }
 
 // The lesson quiz (v16): 5–8 questions by level from the lesson's recall,
@@ -388,6 +416,7 @@ export function renderLesson(app, params, root) {
           whyHere,
           prose('teach-text', it.text, terms),
           picturesOf(it.g),
+          helpBlock(app, lesson, part, it.k, { terms }),
           lastItem && filmHere && filmAtEnd(lesson) ? filmLink(level) : null,
           lastItem && lastPart ? h('p', { class: 'said' }, lesson.said) : null,
           lastItem && lastPart && lesson.figure ? figureFrame(app, lesson.figure, level) : null,

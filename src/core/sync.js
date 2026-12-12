@@ -3,6 +3,7 @@
 // state never leave the device. Pure.
 import { cleanParts } from './micro.js';
 import { cleanVoiceLog } from './voicelog.js';
+import { mergeUnclear, cleanUnclear } from './unclear.js';
 import { cleanPlans, cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanChecks, cleanTests, MEDAL_TIERS } from './storage.js';
 
 const HISTORY_CAP = 200;
@@ -203,6 +204,7 @@ function clean(r) {
     return [k, { ...v, box: Number.isFinite(box) ? Math.min(6, Math.max(1, box)) : 1 }];
   }));
   out.xpDays = cleanXpDays(r.xpDays);
+  out.unclear = cleanUnclear(r.unclear);
   out.titles = cleanTitles(r.titles);
   out.speakMedals = cleanSpeakMedals(r.speakMedals);
   if (isObj(r.courses)) {
@@ -224,6 +226,7 @@ export function mergeStates(local, remote) {
   m.freezeLog = [...new Set([...arr(l.freezeLog), ...arr(r.freezeLog)])].sort();
   // Each side is cleaned before the union and the cap, and a take is keyed by moment and part (voicelog.js).
   m.voiceLog = cleanVoiceLog([...cleanVoiceLog(l.voiceLog), ...cleanVoiceLog(r.voiceLog)]);
+  m.unclear = mergeUnclear(l.unclear, r.unclear);
   m.reviews = perKey(l.reviews, r.reviews, laterDue);
   m.courseReviews = perKey(l.courseReviews, r.courseReviews, laterDue);
   m.courses = mergeCourses(l.courses, r.courses);

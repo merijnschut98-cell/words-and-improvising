@@ -458,6 +458,10 @@ export default {
             'Een dikkere kabel, een andere instelling van de transformator, minder teruglevering: elke maatregel tegen spanningsproblemen is bedoeld om binnen deze band te blijven. Daarom maakt een engineer zich bij 250 V al zorgen, terwijl er nog niets kapot is.',
             null,
           ],
+          simpler: [
+            'Denk aan de bandenspanning van je auto. Het boekje geeft geen exact getal maar een marge. Te zacht en de auto stuurt slecht, te hard en de banden slijten.\n\nMet spanning is het net zo: 230 V is het doel, alles tussen 207 en 253 V is goed. Daaronder haperen apparaten, daarboven slijten ze of schakelen ze uit.',
+            null,
+          ],
           ask: ['r1'],
         },
         {
@@ -471,6 +475,10 @@ export default {
             'Zonnepanelen draaien de stroom om. Daardoor kan dezelfde kabel ’s avonds te weinig en ’s middags te veel spanning geven.',
             'Een instelling die in de winter helpt, werkt op een zonnige middag tegen je. Daarom is de spanning geen vast getal.',
           ],
+          simpler: [
+            'Denk aan een tuinslang. Staat de kraan open, dan is de druk het hoogst bij de kraan. Pomp je aan het eind water terug, dan is de druk daar het hoogst.\n\nZonnepanelen doen dat met stroom: de spanning aan het eind van de kabel wordt hoger dan bij het netstation. Meer teruglevering of een langere kabel geeft meer stijging.',
+            null,
+          ],
           ask: ['r2'],
         },
         {
@@ -483,6 +491,10 @@ export default {
           why: [
             'Met de vier maatregelen in je hoofd kun je vragen welke de goedkoopste is die werkt.',
             'Soms ligt de goedkoopste oplossing niet in het net maar bij de bewoners. Daarom loont het eerst te vragen wat er in de straat speelt.',
+          ],
+          simpler: [
+            null,
+            'Denk aan een glas bier met schuim. Het schuim neemt ruimte in het glas in, maar je drinkt het niet. Blindvermogen is dat schuim: stroom die heen en weer pendelt en geen energie levert. Een omvormer die er wat van opneemt, drukt de spanning omlaag.',
           ],
           ask: ['r3', 'r5'],
         },
@@ -503,6 +515,10 @@ export default {
             ask: 'Zit het eind van de kabel nog binnen de band, en wat vraag je de netbeheerder?',
             reveal: 'Het eind komt op zo’n 250 V: 236 plus 14. In werkelijkheid iets minder, want niet alle woningen zitten helemaal aan het eind. Het valt nog binnen de band, maar 3 V onder de 253 V. Een iets zonniger dag of een paar nieuwe installaties, en de omvormers vallen uit.\n\nVraag eerst of er metingen zijn. Kies dan de goedkoopste maatregel die werkt: de transformator een stand lager (houdt de laatste woning op een winteravond dan genoeg over?), een extra kabel als de straat toch open gaat, of afspraken over teruglevering. En vraag hoeveel woningen er nog panelen willen.',
           },
+          simpler: [
+            'Denk aan een lange tuinslang. Hij kan vol zijn omdat er zoveel water doorheen moet dat hij het niet aankan. Of hij is zo lang dat de straal aan het eind slap is, terwijl er genoeg water doorheen gaat.\n\nVol op stroom is het eerste, vol op spanning het tweede. Alleen de stroom controleren mist het tweede.',
+            null,
+          ],
           ask: ['r4', 'c0'],
         },
       ],
