@@ -9,3 +9,4 @@ films-out/
 # e2e screenshots: written by every run, never committed
 e2e/out/
 e2e/out-*/
+.scratch/
