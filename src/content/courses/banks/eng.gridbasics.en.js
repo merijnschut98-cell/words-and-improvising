@@ -286,7 +286,7 @@ export default {
       id: 'b26',
       topic: 'rules',
       level: 3,
-      source: { lesson: 'eng.gridbasics.contract', quote: 'And transport: the right to take power from or feed power into the grid, set as contracted transport capacity (CTC), in kW' },
+      source: { lesson: 'eng.gridbasics.contract', quote: 'the right to take power from or feed power into the grid, set as contracted transport capacity (CTC), in kW' },
       q: 'A company has a CTC of 1,100 kW and its highest quarter-hour value last year was 640 kW. The installer says: “You can add 460 kW of charge points, because there is room in the CTC.” What should the manager ask before agreeing?',
       options: ['Does the installer know the kWh price of the energy contract that the chargers will use?', 'Can the chargers be installed first, with the CTC adjusted after the first bill?', 'Do the chargers run at the same moment as the current peak, or can control avoid it?', 'Is the connection capacity in kVA a bigger number than the CTC in kW?'],
       answer: 'Do the chargers run at the same moment as the current peak, or can control avoid it?',
