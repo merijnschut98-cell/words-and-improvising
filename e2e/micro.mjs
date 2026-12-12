@@ -113,7 +113,7 @@ const reducedSection = async ({ browser, server, out }) => {
 };
 
 // The why (design 2026-12-12-why-design.md): the real eng.gridbasics.voltage lesson, opened at its band part (the
-// first part is recorded as done). The why is visible before the explanation, and "Waarom precies" unfolds with aria,
+// first part is recorded as done). The why is a fold under the explanation (above "Snap ik niet"), closed at first; it unfolds with aria,
 // by tap and by keyboard; no horizontal scroll with the depth open; under reduced motion the panel does not animate.
 const whySection = (width, { scheme = 'light', reduced = false } = {}) => async ({ browser, server, out }) => {
   const errors = [];
@@ -130,24 +130,24 @@ const whySection = (width, { scheme = 'light', reduced = false } = {}) => async 
   await page.locator('.part-bar').waitFor();
   await page.locator('.teach-card').waitFor();
   const why = page.locator('.teach-card .why');
-  check(await why.count() === 1 && await why.isVisible(), 'the why is visible on the voltage band part');
-  check((await page.locator('.why-label').textContent()).trim() === 'Waarom', 'the label says Waarom');
-  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); return kids.indexOf('why') < kids.indexOf('teach-text'); });
-  check(order, 'the why stands before the explanation');
+  check(await why.count() === 1 && await why.isVisible(), 'the why fold is visible on the voltage band part');
+  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); const w = kids.indexOf('why'); return w > kids.indexOf('teach-text') && (kids.indexOf('help') < 0 || w < kids.indexOf('help')); });
+  check(order, 'the why fold stands after the explanation and before "Snap ik niet"');
   const btn = page.locator('.why-btn');
-  check(await btn.count() === 1, 'the band part has a "Waarom precies" button');
+  check(await btn.count() === 1, 'the band part has a why button');
+  check((await btn.textContent()).trim() === 'Waarom werkt het zo?', 'the button says "Waarom werkt het zo?"');
   const panelId = await btn.getAttribute('aria-controls');
   const panel = page.locator(`[id="${panelId}"]`);
   const box = await btn.boundingBox();
   check(box && box.height >= 44, `the button is a 44 px target (${box && box.height})`);
-  check(await btn.getAttribute('aria-expanded') === 'false' && !(await panel.isVisible()), 'the depth is closed at first');
+  check(await btn.getAttribute('aria-expanded') === 'false' && !(await panel.isVisible()), 'the why is closed at first');
   await noOverflow(page, 'voltage band, closed', check);
   // the unfold adds height below the why only: the explanation moves down, nothing moves sideways
   const textX = async () => (await page.locator('.teach-card .teach-text').first().boundingBox()).x;
   const x0 = await textX();
   await btn.click();
-  check(await btn.getAttribute('aria-expanded') === 'true' && await panel.isVisible(), 'a tap unfolds the depth');
-  check(await textX() === x0, 'the explanation does not shift sideways when the depth opens');
+  check(await btn.getAttribute('aria-expanded') === 'true' && await panel.isVisible(), 'a tap unfolds the why');
+  check(await textX() === x0, 'the explanation does not shift sideways when the why opens');
   await noOverflow(page, 'voltage band, unfolded', check);
   if (reduced) {
     const running = await page.evaluate((id) => document.getElementById(id).getAnimations().length, panelId);
@@ -161,7 +161,7 @@ const whySection = (width, { scheme = 'light', reduced = false } = {}) => async 
   // keyboard: Enter opens, focus stays on the button, Space closes
   await btn.focus();
   await page.keyboard.press('Enter');
-  check(await btn.getAttribute('aria-expanded') === 'true' && await panel.isVisible(), 'Enter unfolds the depth');
+  check(await btn.getAttribute('aria-expanded') === 'true' && await panel.isVisible(), 'Enter unfolds the why');
   check(await page.evaluate(() => document.activeElement && document.activeElement.classList.contains('why-btn')), 'focus stays on the button');
   await page.keyboard.press('Space');
   check(await btn.getAttribute('aria-expanded') === 'false' && !(await panel.isVisible()), 'Space folds it again');

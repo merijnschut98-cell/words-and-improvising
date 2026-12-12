@@ -48,29 +48,23 @@ export function prose(cls, text, terms = []) {
   }));
 }
 
-// The why of one teach block (design 2026-12-12-why-design.md, section 8): a small label, one or two sentences
-// in the display face, then a hairline. When the block has a deeper why, a quiet button unfolds it. Null when the
-// part has no why for this block. Nothing about it is saved: the panel is closed on every visit.
+// The why of one teach block (design 2026-12-12-why-design.md, revised 12 Dec): the cause behind what was just
+// explained, as a quiet fold button under the teach text, the same weight as "Snap ik niet". Closed on every visit;
+// the panel holds the why and, where there is one, the whyMore as a second paragraph. Nothing is saved. Null when
+// the part has no why for this block.
 export function whyBlock(t, part, k) {
   const text = part && Array.isArray(part.why) ? part.why[k] : null;
   if (!text) return null;
   const more = Array.isArray(part.whyMore) ? part.whyMore[k] : null;
   const id = `why-more-${part.id}-${k}`;
-  let btn = null;
-  let panel = null;
-  if (more) {
-    panel = h('div', { class: 'why-more', id, hidden: true }, h('p', {}, more));
-    btn = h('button', { type: 'button', class: 'why-btn', 'aria-expanded': 'false', 'aria-controls': id }, t('whyMore'), ' ', ico('chevron-down'));
-    btn.addEventListener('click', () => {
-      const open = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      panel.hidden = !open;
-    });
-  }
-  return [
-    h('div', { class: 'why' }, h('p', { class: 'why-text' }, h('span', { class: 'why-label' }, t('whyLabel')), ' ', text), btn, panel),
-    h('hr', { class: 'why-rule' }),
-  ];
+  const panel = h('div', { class: 'why-more', id, hidden: true }, h('p', {}, text), more ? h('p', {}, more) : null);
+  const btn = h('button', { type: 'button', class: 'why-btn', 'aria-expanded': 'false', 'aria-controls': id }, t('whyLabel'), ' ', ico('chevron-down'));
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.hidden = !open;
+  });
+  return h('div', { class: 'why' }, btn, panel);
 }
 
 // "Snap ik niet" (help ladder step 2, design 2026-12-12-help-ladder-design.md): the andon cord under the teach text.
@@ -398,9 +392,9 @@ export function renderLesson(app, params, root) {
         const whyHere = whyBlock(t, part, 0);
         // A main film is the "watch" step of its own part: the video, "Lees mee" under it, the part's text when no film can play.
         show(h('section', { class: 'card film-card' },
-          pi === 0 && lesson.gist ? h('p', { class: whyHere ? 'gist gist-plain' : 'gist' }, lesson.gist) : null,
-          whyHere,
+          pi === 0 && lesson.gist ? h('p', { class: 'gist' }, lesson.gist) : null,
           filmStep(app, lesson, level, { text: () => prose('teach-text', partFilmText(part), terms) }),
+          whyHere,
           (part.teach || []).map((_, k) => picturesOf(starts[pi] + k)),
           lastPart && lesson.said ? h('p', { class: 'said' }, lesson.said) : null),
         h('button', { class: 'btn btn-primary btn-big film-next', onclick: goOn }, t('quizNext')), back());
@@ -410,12 +404,12 @@ export function renderLesson(app, params, root) {
       const whyHere = whyBlock(t, part, it.k);
       show(
         h('section', { class: 'card teach-card' }, dots(items.length, item),
-          item === 0 && pi === 0 && lesson.gist ? h('p', { class: whyHere ? 'gist gist-plain' : 'gist' }, lesson.gist) : null,
+          item === 0 && pi === 0 && lesson.gist ? h('p', { class: 'gist' }, lesson.gist) : null,
           // a text-first film: offered at the start of the part it belongs to
           item === 0 && filmHere && !filmAtEnd(lesson) ? filmButton(app, lesson.film, level, { video: true }) : null,
-          whyHere,
           prose('teach-text', it.text, terms),
           picturesOf(it.g),
+          whyHere,
           helpBlock(app, lesson, part, it.k, { terms }),
           lastItem && filmHere && filmAtEnd(lesson) ? filmLink(level) : null,
           lastItem && lastPart ? h('p', { class: 'said' }, lesson.said) : null,
