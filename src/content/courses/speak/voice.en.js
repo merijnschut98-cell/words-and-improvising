@@ -1,4 +1,4 @@
-// speak.voice (EN): How you say it: your voice as an instrument. First topic, Pace and the pause, 4 levels as micro lessons.
+// speak.voice (EN): How you say it: your voice as an instrument. Topics Pace and the pause and Pitch and melody, 4 levels as micro lessons.
 // Written as T(nl, en) pairs and spelled out here; the Speaking modules pilot (docs/superpowers/specs/2026-12-10-speaking-modules-design.md).
 export default {
   lessons: [
@@ -655,6 +655,701 @@ export default {
           term: 'craft',
           def: 'A choice you make on purpose and tune to the listener, rather than a habit.',
         },
+      ],
+    },
+    {
+      id: 'speak.voice.pitch',
+      gist: 'Pitch is how high or low your voice sounds, and melody is how that pitch moves while you talk.',
+      title: 'What pitch is',
+      pre: [
+        {
+          q: 'Two colleagues read out the same update. One stays on one note, the other moves up and down. Whose update do you think sticks best?',
+          options: ['The colleague whose voice moves', 'The colleague who stays on one note, because that sounds calm', 'The colleague with the highest voice', 'The colleague who speaks the softest'],
+          answer: 'The colleague whose voice moves',
+          why: 'Movement in your voice shows what matters. A voice on one note gives the listener nothing to hold on to.',
+        },
+      ],
+      parts: [
+        {
+          id: 'melody',
+          title: 'High, low and melody',
+          teach: [
+            'Pitch is how high or low your voice sounds. Melody is how that pitch moves up and down while you talk.\n\nYou always talk with a melody, even if you do not notice it. It tells the listener what is new, what matters and whether you have finished your sentence.',
+          ],
+          why: [
+            'A higher pitch comes from vocal folds that vibrate faster. While you talk you keep tightening and relaxing them a little, and that is how the melody arises.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'comfort',
+          title: 'Your comfortable pitch',
+          teach: [
+            'Your comfortable pitch is where your voice works without effort. You find it with a soft “mm-hm”, the way you nod in agreement. Hold the last “mm” for a few seconds, relaxed, on the note that comes by itself.\n\nThere is no right note. A low voice is not better than a high one. It is your own starting point, which you come back to later. Here the app only measures how long you hold it; you judge the note yourself, with your ears.',
+          ],
+          why: [
+            'On your own note your vocal folds and throat do not have to tighten or stretch. That is why your voice sounds relaxed there and talking costs the least effort.',
+          ],
+          voice: {
+            kind: 'hold',
+            seconds: 15,
+            measure: ['pitch', 'phonation'],
+            check: ['steadyTone', 'heardBack'],
+            compare: 'none',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'flat',
+          title: 'Flat or lively',
+          teach: [
+            'A flat voice stays almost on one note. It sounds calm, but the listener cannot hear what matters and drifts off sooner. A lively voice moves: higher on what is new or important, lower on what is finished.\n\nLively is not overdone. When you tell a friend something, your voice moves by itself. In front of a group we often do not dare, and we start reading aloud.',
+          ],
+          why: [
+            'Your brain pays most attention to what changes. A voice on one note gives it nothing to notice, while a jump in pitch pulls attention to that word.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'siren',
+          title: 'Siren on “oo”',
+          teach: [
+            'Say a soft “oo”, like a siren. Start on your lowest comfortable note, glide slowly up to your highest without squeezing, and glide back down. It is about a smooth line, not about how high you get.\n\nThe app shows how many semitones your voice moved: your range. That number is only for comparing with yourself later. If it hurts or you get hoarse, stop.',
+          ],
+          why: [
+            'A gliding line passes through every note your voice can make. So you see where your range starts and ends, without words or stress distracting you.',
+          ],
+          voice: {
+            kind: 'glide',
+            seconds: 20,
+            measure: ['pitch'],
+            check: ['steadyTone', 'heardBack'],
+            compare: 'previous',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'listen',
+          title: 'Listen back',
+          example: {
+            kind: 'worked',
+            text: 'Karim does the siren and sees that his voice moved about twelve semitones. He listens back and hears that the line wobbles at the top, because that is where he squeezes. Then he reads a sentence from his update and sees a much smaller number: three semitones. He writes down: “My voice can do much more than I use.” He does not want to speak higher or lower, but to move a bit more on the word that matters.',
+          },
+          ask: ['r4'],
+        },
+      ],
+      said: 'What speakers say: “I thought I was lively, until I saw how little my voice moved.”',
+      recall: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Pitch', 'How high or low your voice sounds'],
+            ['Melody', 'How your pitch moves up and down while you talk'],
+            ['What melody tells', 'What is new or important and whether your sentence is finished'],
+          ],
+          why: 'Pitch is the height at one moment, melody is the movement in it. That movement tells the listener what matters and whether you are done.',
+        },
+        {
+          q: 'What is your comfortable pitch?',
+          options: [
+            'The note where your voice works without effort',
+            'The highest note you can reach',
+            'The note of the people around you',
+            'The lowest note you can reach',
+          ],
+          answer: 'The note where your voice works without effort',
+          why: 'What matters is what works relaxed for you, not high or low. That note is your starting point.',
+        },
+        {
+          q: 'Your update sounds flat. What is the best first step?',
+          kind: 'best',
+          options: [
+            'Let your voice move on the word that matters',
+            'Speak louder throughout',
+            'Speak faster, so it sounds livelier',
+            'Raise your pitch for the whole update',
+          ],
+          answer: 'Let your voice move on the word that matters',
+          close: 'Speak louder throughout',
+          why: 'Movement on the key word gives the listener something to follow. Louder makes everything louder, not livelier.',
+        },
+        {
+          q: 'What is true about the siren? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'You glide smoothly up and down',
+            'You go as high as you can, even if it squeezes',
+            'You use the number to compare with yourself',
+            'You stop if it hurts or you get hoarse',
+          ],
+          answers: [
+            'You glide smoothly up and down',
+            'You use the number to compare with yourself',
+            'You stop if it hurts or you get hoarse',
+          ],
+          why: 'A smooth line without squeezing is the exercise. Squeezing or pushing through pain harms your voice and teaches you nothing.',
+        },
+        {
+          q: 'Put the steps of your pitch measurement in the right order.',
+          kind: 'order',
+          items: [
+            'Say a soft siren on “oo”',
+            'Look at how many semitones your voice moved',
+            'Listen back to your take',
+            'Note your number to compare with later',
+          ],
+          why: 'First record, then look, then listen, and only then keep it as a point to compare later takes with.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Fill in the missing word.',
+          kind: 'gap',
+          text: 'A voice that hardly moves is called ___.',
+          accept: ['flat'],
+          choices: ['flat', 'lively', 'high', 'soft'],
+          why: 'A flat voice stays on one note. Lively is the opposite.',
+        },
+      ],
+      situation: {
+        scene: 'After your presentation a colleague says kindly that the content was right, but that he lost his attention halfway.',
+        ask: 'What do you say, and what will you do with your voice next time?',
+        model: 'Thanks for being honest. I think I sounded too flat. Next time I will let my voice move on the two things they must remember, and keep the rest calm.',
+        rubric: [
+          'You thank him without defending yourself',
+          'You name your voice as the cause without drama',
+          'You name one concrete change, such as movement on the key word',
+        ],
+      },
+      sayIt: 'In half a minute, say what pitch and melody are and why a voice that moves sticks better, as if you were explaining it to a colleague.',
+      terms: [
+        { term: 'pitch', def: 'How high or low your voice sounds.' },
+        { term: 'melody', def: 'How your pitch moves up and down while you talk.' },
+        { term: 'range', def: 'The difference between your lowest and your highest comfortable note, in semitones.' },
+      ],
+    },
+    {
+      id: 'speak.voice.stress',
+      gist: 'Give the word that matters a clear stress, with pitch, length and volume, and use your range for it.',
+      title: 'Stress on the word that matters',
+      pre: [
+        {
+          q: 'You want your team to remember that the delivery comes on Friday, not Thursday. Which word do you stress most?',
+          options: ['Friday', 'The', 'Delivery', 'Comes'],
+          answer: 'Friday',
+          why: 'The stress belongs on what is new or what they must remember. Here that is the day.',
+        },
+      ],
+      parts: [
+        {
+          id: 'meaning',
+          title: 'One sentence, four meanings',
+          teach: [
+            'Take the sentence: “I am sending the report tomorrow.” Stress “I” and it sounds as if someone else is not doing it. Stress “sending”: not bringing it. “Report”: not the quote. “Tomorrow”: not today.\n\nThe same words, a different message. The listener hears the stress as the answer to a question he is asking himself: who, what, when.',
+          ],
+          why: [
+            'Stress points to the word that is new or set against something else. So the listener also hears what you rule out: stress on another word brings out another contrast.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'how',
+          title: 'Stress with pitch, length and volume',
+          teach: [
+            'You can make a word stand out in three ways. You put it on a different note, usually higher or with a jump. You stretch it slightly. Or you say it a little louder.\n\nUse mostly the first two. Going louder alone can quickly sound like getting angry, and it costs your voice more effort. A slight rise on the vowel of the key word, a fraction longer: that is usually enough.',
+          ],
+          why: [
+            'Listeners hear stress mainly through a jump in pitch and through length. Volume alone is a weak signal, and talking louder costs your voice more effort.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'twice',
+          title: 'First flat, then with melody',
+          teach: [
+            'Read the text twice. The first time flat, as if reading a list. The second time with stress on the words that matter: “Friday”, “plan”, “right away”.\n\nAfter the first take tap “Again” and record the second. The app compares the two: you see whether your voice moved more. Whether it sounded better, you hear yourself when you listen back.',
+          ],
+          why: [
+            'While you talk you attend to your words and hear your own pitch poorly. Only two takes one after the other let you hear the difference.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'Good morning everyone. | The delivery does not come on Thursday, | but on Friday. | So plan your work around that. | You can ask questions right away.',
+            seconds: 40,
+            measure: ['pitch', 'volume'],
+            check: ['keyWord', 'heardBack'],
+            compare: 'previous',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'bold',
+          title: 'Reading with bold key words',
+          teach: [
+            'Now the key words are in bold. Give only those words stress, and keep the rest calm. A bold word does not make the sentence louder: it gets a small jump in pitch, and a little more time.\n\nIf everything is bold, nothing stands out. In your own texts, also choose only one or two words per sentence.',
+          ],
+          why: [
+            'A jump in pitch only stands out against a calm background. The fewer words you mark, the bigger the difference the listener hears.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'We have **two** problems. | The **first** is the sensor. | The **second** is the planning. | I need a decision on that **today**.',
+            seconds: 40,
+            measure: ['pitch', 'volume'],
+            check: ['keyWord', 'wholePhrases'],
+            compare: 'previous',
+          },
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'compare',
+          title: 'Before and after',
+          example: {
+            kind: 'worked',
+            text: 'Lotte reads out her weekly message and hears when she listens back that it sounds like a shopping list. Her range in the take is small: two semitones. She marks one word per sentence in the text and reads again, with a slight rise on those words. The second time the number is bigger, four semitones. What she notices most: the sentence “The delivery is Friday” now sounds like something to remember.',
+          },
+          ask: ['r4'],
+        },
+      ],
+      said: 'What colleagues say: “When you stretch a word a little, I know it matters.”',
+      recall: [
+        {
+          q: 'You say: “I am sending the report tomorrow.” You want the listener to hear that it is not today. Which word do you stress?',
+          options: ['Tomorrow', 'I', 'Sending', 'Report'],
+          answer: 'Tomorrow',
+          why: 'The stress belongs on the word that answers what the listener wants to know. Here that is the moment.',
+        },
+        {
+          q: 'What is the best way to make a key word stand out?',
+          kind: 'best',
+          options: [
+            'A slight rise in pitch and holding the word a little longer',
+            'Saying the word much louder than the rest',
+            'Saying the word twice',
+            'Saying the word faster, so it sounds short and strong',
+          ],
+          answer: 'A slight rise in pitch and holding the word a little longer',
+          close: 'Saying the word much louder than the rest',
+          why: 'Pitch and length make a word stand out without making your voice tired or angry. Louder alone is the least useful.',
+        },
+        {
+          q: 'What do you do in the exercise “first flat, then with melody”? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'The first time you read deliberately flat',
+            'The second time you read louder',
+            'The second time you stress the key words',
+            'You look at whether your voice moved more the second time',
+          ],
+          answers: [
+            'The first time you read deliberately flat',
+            'The second time you stress the key words',
+            'You look at whether your voice moved more the second time',
+          ],
+          why: 'The difference lies in movement on the key words. Speaking louder is not the point and leaves the melody untouched.',
+        },
+        {
+          q: 'Why do you choose only one or two words per sentence for stress?',
+          options: [
+            'If everything gets stress, nothing stands out',
+            'More words wear your voice out sooner',
+            'The listener can remember just two words',
+            'Stress belongs at the start of a sentence',
+          ],
+          answer: 'If everything gets stress, nothing stands out',
+          why: 'Stress is a contrast. Without calm words around it there is nothing to stand out from.',
+        },
+        {
+          q: 'Lotte reads again, now with stress, and her number goes up. What is the best conclusion?',
+          kind: 'best',
+          options: [
+            'Her voice moved more; whether it sounds better, she hears when listening back',
+            'A bigger number means a better take',
+            'From now on she must reach four semitones',
+            'The number says nothing, so she need not listen back',
+          ],
+          answer: 'Her voice moved more; whether it sounds better, she hears when listening back',
+          close: 'A bigger number means a better take',
+          why: 'The number shows movement, not quality. That judgement you make yourself, with your ears.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Fill in the missing word.',
+          kind: 'gap',
+          text: 'On the word that matters, let your voice ___ slightly.',
+          accept: ['rise'],
+          choices: ['rise', 'drop', 'vanish', 'hide'],
+          why: 'A slight rise, with a little more time, makes the key word stand out.',
+        },
+      ],
+      situation: {
+        scene: 'In a meeting you pass on a schedule. The only thing that matters: the first series does not start on Monday, but on Wednesday.',
+        ask: 'Say the sentence so it lands well, and say which word you give the stress.',
+        model: 'The first series does not start on Monday, but on Wednesday. I give “Wednesday” the stress, with a slight rise, and keep the rest calm.',
+        rubric: [
+          'You pick one key word, not several',
+          'You stress it with pitch and length, not only with volume',
+          'You keep the rest of the sentence calm',
+        ],
+      },
+      sayIt: 'In half a minute, say the sentence “I am sending the report tomorrow” in three ways, with the stress on a different word, and tell what each version means.',
+      terms: [
+        { term: 'stress', def: 'The word you make stand out with pitch, length or volume.' },
+        { term: 'key word', def: 'The word in a sentence that the listener must remember.' },
+      ],
+    },
+    {
+      id: 'speak.voice.endings',
+      gist: 'A falling end sounds like a decision, a rising end like a question or doubt.',
+      title: 'Sentence endings',
+      pre: [
+        {
+          q: 'You say “The delivery is Friday” and your voice goes up at the end. What does the listener often hear?',
+          options: ['A question, or doubt', 'A decision', 'A finished statement', 'A request he can count on'],
+          answer: 'A question, or doubt',
+          why: 'A rising tone at the end is quickly read as a question. Even when you are making a statement.',
+        },
+      ],
+      parts: [
+        {
+          id: 'fall',
+          title: 'Falling sounds like a decision',
+          teach: [
+            'At the end of a statement, a decision or a request, you let your voice drop. The last word lands lower than the start. That sounds like: this is finished, I stand behind it.\n\nIt is about the last two or three syllables, not the whole sentence. A sentence that hangs high on its last words sounds as if more is coming.',
+          ],
+          why: [
+            'Your pitch naturally drops as you breathe out. A falling end goes along with that movement, so the listener hears a voice come to rest: the sentence is finished.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'rise',
+          title: 'Rising sounds like a question',
+          teach: [
+            'A rising end belongs to a question, to a list where more is coming, and to doubt. If you use it on a decision or a request, the listener hears: are you sure?\n\nA small word like “I think” or “okay?” tacked on does the same. That can happen when you are nervous or want to please someone. A rise is not wrong: it belongs with a real question. What matters is that you choose it.',
+          ],
+          why: [
+            'A rising tone is not finished: the voice does not come to rest. Listeners know it from questions and lists, where something follows, so they hear it that way in your decision too.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'five',
+          title: 'Five decisions with a falling end',
+          teach: [
+            'Read the five sentences. After each bar you hold still for a count. On the last word of each sentence let your voice drop, as if you put in a full stop.\n\nAfterwards the app counts how many sentence ends were falling, rising or level. That works best with a pause between sentences, and it is an estimate, not a verdict. Listen back to hear whether each end sounds finished.',
+          ],
+          why: [
+            'A habit of the muscles grows through repetition. Five short sentences in a row let your voice land again and again, without you having to think about the content.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'The line starts at six. | The sensor is replaced today. | We deliver on Friday. | I am taking this decision. | The report is ready tomorrow.',
+            seconds: 45,
+            measure: ['endings', 'pitch'],
+            check: ['fallEnd', 'heardBack'],
+            compare: 'previous',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'standup',
+          title: 'Example: a date after stand-up',
+          example: {
+            kind: 'faded',
+            text: 'You close the stand-up and want a meeting with Sanne about the new schedule. You say: “Sanne, could we go through the schedule tomorrow at ten?”, and your voice rises at the end. Sanne says: “Yes, maybe, I will have a look.”',
+            ask: 'What changes in the sentence and in your ending, so that Sanne hears it as an appointment?',
+            reveal: 'You turn it into a request: “Sanne, I want to go through the schedule tomorrow at ten. Does that work?” The first part is a statement and lands, so your voice drops. Only at “Does that work?” does your voice rise, because that is a real question. This way Sanne knows what you want, and there is still room to say no. You are not asking permission for the whole request.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'request',
+          title: 'The same request, now free',
+          teach: [
+            'Now without text. Make a request to a colleague that you really have to make this week, in two or three short sentences. End each sentence with a falling end and leave a small silence between the sentences.\n\nDo you hear a rise on a sentence that is a statement? Say that sentence once more, with a calm landing.',
+          ],
+          why: [
+            'A falling end closes the sentence, so there is nothing left to negotiate. A rising end leaves it open, and the other person fills that opening in as: you decide.',
+          ],
+          voice: {
+            kind: 'free',
+            seconds: 45,
+            measure: ['endings', 'pauses'],
+            check: ['fallEnd', 'clearEnd'],
+            compare: 'previous',
+          },
+          ask: ['r4', 'c0'],
+        },
+      ],
+      said: 'What colleagues say: “As soon as your voice drops at the end, I know you mean it.”',
+      recall: [
+        {
+          q: 'You announce a decision to your team. Which ending of your sentence fits that best?',
+          options: [
+            'Falling: the last word lands lower',
+            'Rising: that keeps it friendly',
+            'Level: that sounds neutral',
+            'It makes no difference to the listener',
+          ],
+          answer: 'Falling: the last word lands lower',
+          why: 'A falling end sounds finished and sure. A rise turns your decision into a question.',
+        },
+        {
+          q: 'When does a rising end fit well? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'With a real question',
+            'With a decision you announce',
+            'With a list where more is coming',
+            'With a request you have no doubts about',
+          ],
+          answers: ['With a real question', 'With a list where more is coming'],
+          why: 'A rise says: more is coming, or I want an answer. With a decision or request that does not fit.',
+        },
+        {
+          q: 'You state a decision with a falling end. Which addition turns it back into a question?',
+          options: [
+            'A small word like “I think” or “okay?” tacked on',
+            'A short silence after the sentence',
+            'A calm landing on the last word',
+            'A count of silence before the decision',
+          ],
+          answer: 'A small word like “I think” or “okay?” tacked on',
+          why: 'A doubt word at the end takes away the effect of a falling end. Silence and a calm landing strengthen it.',
+        },
+        {
+          q: 'The request “could we go through the schedule tomorrow?” rises at the end. What is the best way to make it stronger?',
+          kind: 'best',
+          options: [
+            'A falling statement, then a short question',
+            'Say the same question louder',
+            'Ask the question twice',
+            'Add “maybe”, to keep it friendly',
+          ],
+          answer: 'A falling statement, then a short question',
+          close: 'Say the same question louder',
+          why: 'The statement says what you want, the question leaves room. Saying it louder does not change the ending.',
+        },
+        {
+          q: 'Put the steps of your exercise in the right order.',
+          kind: 'order',
+          items: [
+            'Say the sentence',
+            'Let your voice drop on the last word, as if you put in a full stop',
+            'Hold still for a count',
+            'Listen whether the end sounded finished',
+          ],
+          why: 'First the sentence, then the landing, then the silence it rests in, and only then listen back.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You hear a colleague say a sentence where the voice rises at the end. How does it sound?',
+          options: [
+            'Like a question or doubt',
+            'Like a decision',
+            'Like an order',
+            'Like a joke',
+          ],
+          answer: 'Like a question or doubt',
+          why: 'A rise tells the listener that more is coming or that you want an answer.',
+        },
+      ],
+      situation: {
+        scene: 'At the coffee machine you ask a colleague to take over your extra shift tomorrow. You hear yourself say: “Could you take over my shift tomorrow?”, with a rising tone.',
+        ask: 'Say it again, so that it sounds like a request and not like asking permission.',
+        model: 'I need your help tomorrow. Can you take over my shift? I am asking because I have to be off.',
+        rubric: [
+          'You open with a statement with a falling end',
+          'You then ask a short real question',
+          'You add no doubt words',
+        ],
+      },
+      sayIt: 'In half a minute, say three decisions for your team, each with a falling end, and leave a small silence after each one.',
+      terms: [
+        { term: 'falling end', def: 'Your voice drops on the last words of a sentence.' },
+        { term: 'rising end', def: 'Your voice goes up on the last words of a sentence.' },
+      ],
+    },
+    {
+      id: 'speak.voice.melody',
+      gist: 'Use your melody on purpose: back to your own note when you are nervous, lower and slower for weight, more movement for energy.',
+      title: 'Using melody on purpose',
+      pre: [
+        {
+          q: 'You must address the leadership team and feel that your voice sounds higher than usual. What makes the most sense?',
+          options: [
+            'Breathe out calmly and start on your own note',
+            'Hold your breath and start on a higher note',
+            'Talk louder to make up for your pitch',
+            'Talk faster, then nobody will hear your pitch',
+          ],
+          answer: 'Breathe out calmly and start on your own note',
+          why: 'Tension lifts your voice. Going back to your own note takes the tension out before you start.',
+        },
+      ],
+      parts: [
+        {
+          id: 'nerves',
+          title: 'Nerves lift your voice',
+          teach: [
+            'Tension tightens your shoulders, neck and vocal folds, and you breathe higher. In many people your pitch rises as a result, and you sound thinner and tighter. You do not always notice it yourself.\n\nYou can go back to your own note with a short reset. Breathe out slowly, let your shoulders drop, take a soft “mm-hm” on your comfortable note from the Basic level, and start your first sentence on it. The first sentence sets the tone for the rest.',
+          ],
+          why: [
+            'Tension tightens the muscles around your vocal folds. Tighter folds vibrate faster, and faster vibration is a higher pitch. A slow breath out and a soft “mm-hm” let that tension drop.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'weight',
+          title: 'Lower and slower for weight',
+          teach: [
+            'There are two kinds of melody. For weight, such as a decision, bad news or an agreement, you go a little lower, slower and with less movement. For energy, such as a kick-off or a compliment, you move more and speak a little faster and higher.\n\nBoth are good. It goes wrong when the melody does not fit the message: bad news in a cheerful voice sounds false, a kick-off on one low note sounds like a funeral.',
+          ],
+          why: [
+            'Lower and slower sounds the way people sound when they are calm or serious, faster and higher the way they sound when excited. A listener reads that tone as the feeling behind the message, so the two have to match.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'dutch',
+          title: 'Dutch and English melody',
+          teach: [
+            'Every language has its own melody. Dutch moves in sentences with a clear landing. British English on average uses a wider pitch range, and in many kinds of English a rise does not always mean a question.\n\nSo in English you can sound flatter than you mean to, and English colleagues may sometimes hear your direct, flat tone as distant. Listen to how colleagues in your team speak, and in English give your key words a little more movement.',
+          ],
+          why: [
+            'You carry the pitch habits of your first language into another one without noticing. Research suggests that Dutch uses a narrower pitch range than British English on average.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'two',
+          title: 'One message in two versions',
+          teach: [
+            'Read the message twice. The first time for weight: lower, slower, little movement, falling ends. The second time for energy: more movement, a touch faster, a lively tone.\n\nThe app compares the two takes: you see whether your voice moved more and went faster. Listen back and judge yourself which version fits which message.',
+          ],
+          why: [
+            'When the words stay the same, any difference has to lie in pitch, pace and movement. So you hear what melody does to one and the same message.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'The night shift is extended by a week. | That is needed to catch up on the backlog. | From Monday there will be two extra people. | If you have questions, ask them now.',
+            seconds: 50,
+            measure: ['pitch', 'pace'],
+            check: ['lowerSlower', 'moreMelody'],
+            compare: 'previous',
+          },
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'profile',
+          title: 'Your melody profile',
+          example: {
+            kind: 'faded',
+            text: 'After four weeks of practice you look at your takes of the same text. Your range varies between three and six semitones, and your flattest take is the one from the day before a difficult meeting. You also see that your sentence ends mostly drop when you pause.',
+            ask: 'Which one habit do you choose to keep, and how do you deal with the variation?',
+            reveal: 'You choose one habit, for example: before a difficult meeting, first a soft “mm-hm” on your own note. You do not need to make the three-to-six equal. You look at what your takes keep showing, not at one day. A flat day before tension is recognisable, and so can be adjusted. You only compare with yourself, preferably with the same text.',
+          },
+          ask: ['r4'],
+        },
+      ],
+      said: 'What experienced speakers say: “I now always start on my own note, and the rest follows.”',
+      recall: [
+        {
+          q: 'What often happens to your voice under tension? What is the best response?',
+          kind: 'best',
+          options: [
+            'It rises; breathe out and start on your own note',
+            'It drops; go higher to make up for it',
+            'It stays the same; you need to do nothing',
+            'It gets louder; speak more softly',
+          ],
+          answer: 'It rises; breathe out and start on your own note',
+          close: 'It stays the same; you need to do nothing',
+          why: 'Tension lifts your pitch. Breathing out and starting on your own note is the reset.',
+        },
+        {
+          q: 'Match the message to the melody that fits.',
+          kind: 'match',
+          pairs: [
+            ['A decision or bad news', 'Lower, slower, little movement'],
+            ['A kick-off or compliment', 'More movement and a lively tone'],
+            ['A bad message in a cheerful voice', 'Sounds false'],
+            ['A kick-off on one low note', 'Sounds like a funeral'],
+          ],
+          why: 'Weight asks for calm, energy asks for movement. If the melody does not fit the message, it sounds false or lifeless.',
+        },
+        {
+          q: 'What can go wrong if you speak English with the melody of your Dutch? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'You can sound flatter than you mean',
+            'Your key words stand out more by themselves',
+            'Your direct tone can sound distant',
+            'A rise can mean something different in English than in Dutch',
+          ],
+          answers: [
+            'You can sound flatter than you mean',
+            'Your direct tone can sound distant',
+            'A rise can mean something different in English than in Dutch',
+          ],
+          why: 'Every language has its own melody. Whoever brings their own melody along sometimes sounds different to others than intended.',
+        },
+        {
+          q: 'When reading the message twice, what is the best way to do the second version?',
+          kind: 'best',
+          options: [
+            'More movement in your voice and a touch faster',
+            'Louder than the first time',
+            'Even slower and lower',
+            'The same tone, with a smile',
+          ],
+          answer: 'More movement in your voice and a touch faster',
+          close: 'Louder than the first time',
+          why: 'Energy lives in movement and pace, not in loudness. Slower and lower is the version for weight.',
+        },
+        {
+          q: 'Put in the right order how you build your melody profile.',
+          kind: 'order',
+          items: [
+            'Always record the same text',
+            'After a few weeks, look at what keeps coming back',
+            'Choose one habit to keep',
+            'Then record the same text again and compare',
+          ],
+          why: 'A profile is in what keeps coming back over weeks, not in one day. End with one habit instead of a pile of numbers.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which melody fits the news that the night shift is one week longer?',
+          options: [
+            'Lower, slower, with a falling end',
+            'High and cheerful',
+            'As flat as possible',
+            'With a rising end',
+          ],
+          answer: 'Lower, slower, with a falling end',
+          why: 'Bad news asks for weight. Cheerful sounds false and a rise sounds like doubt.',
+        },
+      ],
+      situation: {
+        scene: 'As captain you open a kick-off for a new series. You are nervous and feel your voice starting high.',
+        ask: 'What do you do with your voice in the first ten seconds?',
+        model: 'I breathe out slowly, let my shoulders drop and say a soft “mm-hm” on my own note. Then I start with one calm, falling sentence. After that I let my voice move more, because this is a kick-off with energy.',
+        rubric: [
+          'You reset on your own note first',
+          'You start with a calm sentence with a falling end',
+          'You choose the melody that fits the message',
+        ],
+      },
+      sayIt: 'In a minute, say the same announcement twice: first for weight, then for energy, and tell what difference you hear yourself.',
+      terms: [
+        { term: 'reset', def: 'A short exercise to go back to your own note before you start.' },
+        { term: 'weight', def: 'A calm, lower melody with little movement, for a decision or bad news.' },
       ],
     },
   ],

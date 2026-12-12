@@ -453,15 +453,15 @@ export const MODULES = [
   { id: 'speak.voice', subject: 'speak', track: 'core', level: 1, title: { en: 'How you say it: your voice as an instrument', nl: 'Hoe je het zegt: je stem als instrument' }, blurb: { en: 'Pace and the pause first, then pitch and melody, breath and warming up, volume and articulation. You record, look, listen back and try again, and compare with your own earlier takes. Your recordings never leave your phone.', nl: 'Eerst tempo en de pauze, dan toonhoogte en melodie, adem en warming-up, volume en articulatie. Je neemt op, kijkt, luistert terug en probeert opnieuw, en vergelijkt met je eigen eerdere opnames. Je opnames verlaten je telefoon niet.' },
     topics: [
       { id: 'pace', title: { en: 'Pace and the pause', nl: 'Tempo en de pauze' }, levels: ['speak.voice.pace', 'speak.voice.pause', 'speak.voice.chunk', 'speak.voice.silence'] },
+      { id: 'pitch', title: { en: 'Pitch and melody', nl: 'Toonhoogte en melodie' }, levels: ['speak.voice.pitch', 'speak.voice.stress', 'speak.voice.endings', 'speak.voice.melody'] },
     ],
     comingTopics: [
-      { id: 'pitch', title: { en: 'Pitch and melody', nl: 'Toonhoogte en melodie' } },
       { id: 'breath', title: { en: 'Breath, support and warming up', nl: 'Adem, steun en warming-up' } },
       { id: 'clarity', title: { en: 'Volume, resonance and articulation', nl: 'Volume, klank en articulatie' } },
     ],
-    lessons: ['speak.voice.pace', 'speak.voice.pause', 'speak.voice.chunk', 'speak.voice.silence'],
-    questions: { 'speak.voice.pace': 5, 'speak.voice.pause': 5, 'speak.voice.chunk': 5, 'speak.voice.silence': 5 },
-    parts: { 'speak.voice.pace': ['words', 'nerves', 'pause', 'measure', 'listen'], 'speak.voice.pause': ['swap', 'keypoint', 'read', 'free', 'compare'], 'speak.voice.chunk': ['groups', 'vary', 'wait', 'standup', 'example'], 'speak.voice.silence': ['silence', 'online', 'profile', 'answer', 'announce'] } },
+    lessons: ['speak.voice.pace', 'speak.voice.pause', 'speak.voice.chunk', 'speak.voice.silence', 'speak.voice.pitch', 'speak.voice.stress', 'speak.voice.endings', 'speak.voice.melody'],
+    questions: { 'speak.voice.pace': 5, 'speak.voice.pause': 5, 'speak.voice.chunk': 5, 'speak.voice.silence': 5, 'speak.voice.pitch': 5, 'speak.voice.stress': 5, 'speak.voice.endings': 5, 'speak.voice.melody': 5 },
+    parts: { 'speak.voice.pace': ['words', 'nerves', 'pause', 'measure', 'listen'], 'speak.voice.pause': ['swap', 'keypoint', 'read', 'free', 'compare'], 'speak.voice.chunk': ['groups', 'vary', 'wait', 'standup', 'example'], 'speak.voice.silence': ['silence', 'online', 'profile', 'answer', 'announce'], 'speak.voice.pitch': ['melody', 'comfort', 'flat', 'siren', 'listen'], 'speak.voice.stress': ['meaning', 'how', 'twice', 'bold', 'compare'], 'speak.voice.endings': ['fall', 'rise', 'five', 'standup', 'request'], 'speak.voice.melody': ['nerves', 'weight', 'dutch', 'two', 'profile'] } },
   { id: 'speak.structure', subject: 'speak', track: 'use', level: 2, coming: true, title: { en: 'Structures', nl: 'Structuren' }, blurb: { en: 'Answer first, explain simply, tell a story with a point and give a short talk: the structures behind a clear spoken message.', nl: 'Antwoord eerst, eenvoudig uitleggen, een verhaal met een punt en een korte presentatie: de structuren achter een helder gesproken boodschap.' },
     comingTopics: [
       { id: 'answer', title: { en: 'Answer first', nl: 'Antwoord eerst' } },

@@ -19,8 +19,8 @@ test('speak is a course subject with five modules in three tracks, one open', ()
   assert.deepEqual(own.map((m) => m.id), SPEAK);
   assert.deepEqual(own.filter((m) => !isComing(m)).map((m) => m.id), ['speak.voice']);
   assert.deepEqual(own.map((m) => [m.id, m.track, m.level]), [['speak.words', 'core', 1], ['speak.voice', 'core', 1], ['speak.structure', 'use', 2], ['speak.talk', 'use', 2], ['speak.pressure', 'pressure', 3]]);
-  assert.equal(metaOf('speak.voice').topics[0].id, 'pace');
-  assert.equal(metaOf('speak.voice').comingTopics.length, 3, 'the other three voice topics are listed as coming');
+  assert.deepEqual(metaOf('speak.voice').topics.map((t) => t.id), ['pace', 'pitch']);
+  assert.equal(metaOf('speak.voice').comingTopics.length, 2, 'the other two voice topics are listed as coming');
   assert.equal(lessonTotal(metaOf('speak.voice')), 16);
   assert.equal(lessonTotal(metaOf('speak.words')), 16);
 });
@@ -108,8 +108,8 @@ installFakeDom();
 const { renderModule } = await import('../src/ui/modulescreen.js');
 
 test('comingTopicsOf: the topics still to be written, in the language, none for a module without any', () => {
-  assert.deepEqual(comingTopicsOf(metaOf('speak.voice'), 'nl').map((x) => x.title), ['Toonhoogte en melodie', 'Adem, steun en warming-up', 'Volume, klank en articulatie']);
-  assert.equal(comingTopicsOf(metaOf('speak.voice'), 'en')[0].title, 'Pitch and melody');
+  assert.deepEqual(comingTopicsOf(metaOf('speak.voice'), 'nl').map((x) => x.title), ['Adem, steun en warming-up', 'Volume, klank en articulatie']);
+  assert.equal(comingTopicsOf(metaOf('speak.voice'), 'en')[0].title, 'Breath, support and warming up');
   assert.deepEqual(comingTopicsOf(metaOf('pm.intake'), 'nl'), []);
 });
 
@@ -124,8 +124,9 @@ test('the speak.voice module screen: topics, then the coming topics, then "Oefen
   renderModule(app, { subject: 'speak', moduleId: 'speak.voice' }, root);
   const coming = root.querySelector('.topics-coming');
   assert.ok(coming, 'a coming-topics list');
-  assert.equal(coming.querySelectorAll('li').length, 3);
-  assert.match(coming.textContent, /Toonhoogte en melodie/);
+  assert.equal(coming.querySelectorAll('li').length, 2);
+  assert.match(coming.textContent, /Adem, steun en warming-up/);
+  assert.doesNotMatch(coming.textContent, /Toonhoogte/, 'pitch is written, so it is no longer coming');
   assert.equal(coming.querySelectorAll('button').length, 0, 'coming topics are not buttons');
   const sec = root.querySelector('.module-drills');
   assert.ok(sec, 'the drills section');
