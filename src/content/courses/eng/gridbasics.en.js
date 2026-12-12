@@ -2455,7 +2455,6 @@ export default {
         { term: 'Energy hub', def: 'Companies at one site that pool demand, generation and storage and control them together.' },
         { term: 'Group transport agreement', def: 'One transport contract for a group of customers, who share the contracted capacity among themselves.' },
         { term: 'Cable pooling', def: 'Several generation installations, such as solar and wind, sharing one connection.' },
-        { term: 'kWmax', def: 'The highest quarter-hour power of the month; it sets part of a large consumer’s bill.' },
       ],
     },
     {

@@ -2460,7 +2460,6 @@ export default {
         { term: 'Energiehub', def: 'Bedrijven op één locatie die vraag, opwek en opslag bundelen en samen sturen.' },
         { term: 'Groepstransportovereenkomst', def: 'GTO: één transportcontract voor een groep klanten, die het gecontracteerde vermogen onderling verdelen.' },
         { term: 'Cable pooling', def: 'Meerdere opwekinstallaties, zoals zon en wind, die samen één aansluiting delen.' },
-        { term: 'kWmax', def: 'Het hoogste kwartiervermogen van de maand; dat bepaalt een deel van de rekening van een grootverbruiker.' },
       ],
     },
     {
