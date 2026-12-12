@@ -1543,11 +1543,36 @@ export default {
           why: 'Een status die later geboekt wordt dan het werk is de klassieke reden dat een systeemdatum verschilt van de echte. Een afrondingsfout verschuift een datum niet twee dagen, en de ontvangst door de klant is een andere gebeurtenis.',
         },
       ],
-      teach: ['In DMAIC bouwt Measure op data, dus je controleert eerst of de data de waarheid vertellen. Data worden gemaakt door mensen en systemen, en ze kunnen liegen zonder dat iemand liegt. Het systeem legt vast wat er geboekt is, wanneer het geboekt is, met de definities van die dag.', 'Typische manieren waarop data misgaan: handmatige boekingen die later of in bulk gebeuren; een status die aan het eind van de dag of week wordt gezet in plaats van als het werk klaar was; een definitie die veranderde met een nieuw systeem of een nieuwe manager; ontbrekende records, zoals werk buiten het systeem; een redencode die gekozen wordt omdat hij bovenaan de lijst staat.', 'De basiscontrole is de terugvolgcontrole: tien records terugvolgen naar wat echt gebeurde. Neem tien items uit de data, ga naar de mensen of de documenten en kijk wanneer het werk gedaan werd en waarom. Tel hoeveel records fout zijn, in welke richting en met hoeveel. Tien items kosten een middag en vertellen je meer dan een week data opschonen.', 'Wat je met de uitkomst doet. Zijn de fouten klein en willekeurig, noteer ze en ga door. Wijzen ze allemaal één kant op, zoals een sluitdatum die te laat is gezet, corrigeer dan of neem een ander veld. Zijn de data niet bruikbaar, verzamel dan nieuwe data met de hand, zoals in het dataverzamelplan. Bouw de nulmeting nooit op data die je niet gecontroleerd hebt.'],
-      example: {
-        kind: 'worked',
-        text: 'Het planningssysteem geeft een gemiddelde doorlooptijd van 9 werkdagen voor de laatste tien offertes, een totaal van 90 dagen. Je volgt de tien terug via de mailbox. Bij drie van de tien is de offerte als “verstuurd” gemarkeerd toen hij klaar was, en hij verliet het gebouw 3, 4 en 2 dagen later, omdat hij op een handtekening wachtte.\n\nHet echte totaal is 90 + 9 = 99 dagen, een gemiddelde van 9,9 dagen. Het systeem is 0,9 dag, ongeveer 9%, te kort, en steeds in dezelfde richting. Je corrigeert met een regel, of je gebruikt de datum van de mailbox.',
-      },
+      parts: [
+        {
+          id: 'ways',
+          title: 'Waarom data kunnen liegen',
+          teach: ['Stel: het systeem zegt dat een offerte vrijdag om 17:00 is afgesloten, maar de planner stuurde hem woensdag. Niemand liegt, en toch klopt het getal niet. In DMAIC bouwt Measure op data, dus je controleert eerst of de data de waarheid vertellen. Data worden gemaakt door mensen en systemen, en ze kunnen liegen zonder dat iemand liegt. Het systeem legt vast wat er geboekt is, wanneer het geboekt is, met de definities van die dag.', 'Typische manieren waarop data misgaan: handmatige boekingen die later of in bulk gebeuren; een status die aan het eind van de dag of week wordt gezet in plaats van als het werk klaar was; een definitie die veranderde met een nieuw systeem of een nieuwe manager; ontbrekende records, zoals werk buiten het systeem; een redencode die gekozen wordt omdat hij bovenaan de lijst staat.'],
+          why: ['Een systeem kan alleen vastleggen wat mensen of andere systemen erin zetten, en op het moment dat ze dat doen. Het moment van boeken is dus niet altijd het moment waarop het werk gebeurde.', 'Elke afwijking komt voort uit een boekgewoonte, zoals wachten tot het einde van de week of de eerste keuze in een lijst nemen. Zo’n gewoonte werkt door in elk record dat erdoor ontstaat.'],
+          simpler: ['Denk aan een logboek op een boot dat de schipper aan het eind van de dag invult. Het boek zegt waar de boot was volgens zijn geheugen, niet waar hij echt voer. Het boek liegt niet, maar het klopt ook niet.', 'Denk aan een formulier met een keuzemenu waar bovenaan een standaardoptie staat. Wie haast heeft, klikt de eerste optie aan. Het menu vertelt dan vooral hoe haastig mensen zijn, niet wat er gebeurde.'],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'check',
+          title: 'Tien records terugvolgen',
+          teach: ['De basiscontrole is de terugvolgcontrole: tien records terugvolgen naar wat echt gebeurde. Neem tien items uit de data, ga naar de mensen of de documenten en kijk wanneer het werk gedaan werd en waarom. Tel hoeveel records fout zijn, in welke richting en met hoeveel. Tien items kosten een middag en vertellen je meer dan een week data opschonen.'],
+          why: ['Een greep uit het echte werk laat zien of de boekingen kloppen, zonder dat je alle data hoeft na te lopen. Een gat tussen systeem en werkelijkheid valt al bij weinig records op.'],
+          simpler: ['Denk aan een kok die een soep proeft met één lepel. Hij hoeft de pan niet leeg te eten om te weten of er zout in zit. Een paar happen uit het echte werk vertellen je of de rest klopt.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'result',
+          title: 'Wat doe je met de uitkomst',
+          teach: ['Wat je met de uitkomst doet. Zijn de fouten klein en willekeurig, noteer ze en ga door. Wijzen ze allemaal één kant op, zoals een sluitdatum die te laat is gezet, corrigeer dan of neem een ander veld. Zijn de data niet bruikbaar, verzamel dan nieuwe data met de hand, bijvoorbeeld met een telformulier. Bouw de nulmeting nooit op data die je niet gecontroleerd hebt.'],
+          why: ['Fouten die alle kanten op wijzen middelen zichzelf weg, maar fouten die één kant op wijzen schuiven het hele gemiddelde op. De richting van de fouten bepaalt dus wat je moet doen.'],
+          simpler: ['Denk aan een klok die elke dag een paar minuten te laat loopt. Je zet hem gewoon een stukje terug, want hij vergist zich steeds in dezelfde richting. Een klok die willekeurig verspringt, vertrouw je niet.'],
+          example: {
+            kind: 'worked',
+            text: 'Het planningssysteem geeft een gemiddelde doorlooptijd van 9 werkdagen voor de laatste tien offertes, een totaal van 90 dagen. Je volgt de tien terug via de mailbox. Bij drie van de tien is de offerte als “verstuurd” gemarkeerd toen hij klaar was, en hij verliet het gebouw 3, 4 en 2 dagen later, omdat hij op een handtekening wachtte.\n\nHet echte totaal is 90 + 9 = 99 dagen, een gemiddelde van 9,9 dagen. Het systeem is 0,9 dag, ongeveer 9%, te kort, en steeds in dezelfde richting. Je corrigeert met een regel, of je gebruikt de datum van de mailbox.',
+          },
+          ask: ['r1', 'c1'],
+        },
+      ],
       said: 'Wat je hoort in projecten: “Het systeem zegt het, en het systeem liegt niet.”',
       recall: [
         {
@@ -1575,6 +1600,21 @@ export default {
           options: ['De gemiddelde doorlooptijd steeg deze maand een beetje, wat vele oorzaken in het proces kan hebben', 'Tientallen aanvragen krijgen de status “verstuurd” om 17:00 op dezelfde vrijdag', 'De meeste aanvragen worden op een werkdag verstuurd', 'De doorlooptijden lopen uiteen van twee tot twintig dagen'],
           answer: 'Tientallen aanvragen krijgen de status “verstuurd” om 17:00 op dezelfde vrijdag',
           why: 'Veel records met dezelfde datum en tijd wijzen op een bulkboeking, niet op werk dat allemaal tegelijk klaar was. De andere patronen zijn normaal voor elk proces.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je volgt tien records terug om te zien of de data kloppen. Zet de stappen in de juiste volgorde.',
+          kind: 'order',
+          items: ['Tien items uit de data nemen', 'Bij de mensen of documenten nagaan wanneer het werk echt gedaan werd', 'Tellen hoeveel records fout zijn, in welke richting en met hoeveel', 'Beslissen: noteren, corrigeren of nieuwe data verzamelen'],
+          why: 'Eerst kies je de records, dan zoek je de waarheid erbij, dan tel je de afwijking en pas daarna beslis je wat je ermee doet.',
+        },
+        {
+          q: 'Je bouwt de nulmeting op systeemdata. Welke handelingen horen bij de terugvolgcontrole? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het systeem een week lang opschonen', 'Tien items uit de data nemen', 'Bij de mensen of documenten nagaan wanneer het werk echt klaar was', 'Het gemiddelde van het systeem laten herberekenen', 'Tellen hoeveel records fout zijn en in welke richting'],
+          answers: ['Tien items uit de data nemen', 'Bij de mensen of documenten nagaan wanneer het werk echt klaar was', 'Tellen hoeveel records fout zijn en in welke richting'],
+          why: 'De controle bestaat uit tien records kiezen, ze naast het echte werk leggen en de fouten tellen met hun richting. Een week opschonen of het gemiddelde herberekenen vertelt je niet of de boekingen kloppen.',
         },
       ],
       situation: {
@@ -1612,11 +1652,44 @@ export default {
           why: 'Overeenstemming over 12 van de 20 is 60%, dus de codes betekenen voor verschillende mensen iets anders. Een meerderheidsstem verbergt dat, planners vervangen geeft mensen de schuld, en meer codes voegen meer overlap toe.',
         },
       ],
-      teach: ['Een categorie zoals een vertragingsreden, een foutsoort of een stilstandscode is een meting door een mens. Geven twee mensen verschillende codes aan hetzelfde item, dan zeggen de data meer over de mensen dan over het proces. Controleer dit voordat je op reden analyseert.', 'De overeenstemmingscontrole: neem 20 items. Laat twee of drie mensen ze apart indelen, en een paar dagen later nog eens. Tel de overeenstemming: 17 van de 20 gelijk is 85%. Tussen mensen heet het reproduceerbaarheid, bij zichzelf herhaalbaarheid. Veel teams willen 90% of meer voordat ze categorieën vertrouwen, en onder ongeveer 80% scherpen ze eerst de definities aan; dat zijn vuistregels. Bij weinig categorieën komt een deel van de overeenstemming door toeval, en kappa corrigeert daarvoor: dat staat in Engineering.', 'Waar ze verschillen, kijk je naar de items, niet naar de mensen. Meestal overlappen twee codes, zoals “wachten op klant” en “wachten op informatie”, of betekent één woord twee dingen. Scherp de definitie aan met een voorbeeld per code en een regel voor grensgevallen, laat codes weg die niemand gebruikt en voeg “overig” toe met een notitie. Test dan opnieuw met nieuwe items.', 'Voor gemeten waarden, zoals een lengte, een tijd of een gewicht, is de controle een gauge R&R-studie: die scheidt de variatie van het meten van de variatie van het proces. Jij vraagt erom en beoordeelt de uitkomst; de berekening staat in de module Engineering over SPC. De gangbare AIAG-regel: een %GRR onder 10% is goed, 10 tot 30% kan afhankelijk van het gebruik, boven 30% is niet acceptabel.'],
-      example: {
-        kind: 'worked',
-        text: 'Drie planners geven de vertragingsreden van dezelfde 20 aanvragen, uit vijf codes. Planners A en B zijn het eens over 17 aanvragen: 85%. A en C zijn het eens over 12 van de 20: 60%. Kijkend naar de 8 aanvragen waar A en C verschillen, zie je dat C “wachten op informatie” gebruikt waar A “wachten op klant” gebruikt.\n\nJe schrijft beide definities op met een voorbeeld. De volgende test, op 20 nieuwe aanvragen, geeft 18 van de 20 tussen A en C: 90%.',
-      },
+      parts: [
+        {
+          id: 'coding',
+          title: 'Een code is een meting',
+          teach: ['Stel: twee planners geven dezelfde aanvraag een andere vertragingsreden. Een categorie zoals een vertragingsreden, een foutsoort of een stilstandscode (de reden dat een machine stilstaat) is een meting door een mens. Geven twee mensen verschillende codes aan hetzelfde item, dan zeggen de data meer over de mensen dan over het proces. Controleer dit voordat je op reden analyseert.', 'De overeenstemmingscontrole: neem 20 items. Laat twee of drie mensen ze apart indelen, zonder overleg, en een paar dagen later nog eens. Tel de overeenstemming: 17 van de 20 gelijk is 85%. Tussen mensen heet het reproduceerbaarheid, bij dezelfde persoon herhaalbaarheid.'],
+          why: ['Een code komt uit het oordeel van een persoon over een item. Verschilt dat oordeel van persoon tot persoon, dan verandert de uitkomst met wie toevallig het item indeelt.', 'Dezelfde items twee keer indelen laat zien hoe stabiel een oordeel is. Het aandeel gelijke codes maakt dat verschil telbaar.'],
+          simpler: ['Denk aan twee juryleden die cijfers geven voor dezelfde schaatsprestatie. Verschillen hun cijfers sterk, dan zegt de uitslag meer over de juryleden dan over de schaatser. Je controleert eerst of ze hetzelfde zien.', 'Denk aan een leraar die dezelfde stapel opstellen twee keer nakijkt. Geeft hij de tweede keer andere cijfers, dan is zijn oordeel niet stabiel. Tel hoe vaak zijn cijfers gelijk blijven.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'threshold',
+          title: 'Wanneer vertrouw je codes',
+          teach: ['Veel teams willen 90% of meer voordat ze categorieën vertrouwen, en onder ongeveer 80% scherpen ze eerst de definities aan; dat zijn vuistregels, geen wet. Bij weinig categorieën komt een deel van de overeenstemming door toeval: bij twee codes zijn gokkende mensen het al de helft van de keren eens. De maat kappa corrigeert daarvoor. Dat laat je aan een specialist over; jij hoeft alleen te weten dat een ruw percentage dan te mooi is.'],
+          why: ['Een percentage zegt pas iets als je weet hoeveel toeval erin zit. Met weinig codes is gokken al vaak raak, dus dezelfde overeenstemming bewijst minder.'],
+          simpler: ['Denk aan het raden van kop of munt. Raad je beurtelings, dan heb je zonder kennis toch vaak gelijk. Zo’n gelukstreffer hoort niet bij je kennis, en dat telt ook mee bij het lezen van een score.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'fix',
+          title: 'Verschillen oplossen',
+          teach: ['Waar ze verschillen, kijk je naar de items, niet naar de mensen. Meestal overlappen twee codes, zoals “wachten op klant” en “wachten op informatie”, of betekent één woord twee dingen. Scherp de definitie aan met een voorbeeld per code en een regel voor grensgevallen, laat codes weg die niemand gebruikt en voeg “overig” toe met een notitie. Test dan opnieuw met nieuwe items.'],
+          why: ['Een verschil in codes ontstaat meestal doordat de definitie ruimte laat, niet doordat iemand slordig is. Een scherpere definitie haalt die ruimte weg.'],
+          simpler: ['Denk aan twee regels in een spel die elkaar overlappen. Spelers ruziën steeds over dezelfde situatie. De oplossing is niet een straf, maar de regel duidelijker opschrijven, met een voorbeeld, en het spel opnieuw proberen.'],
+          example: {
+            kind: 'worked',
+            text: 'Drie planners geven de vertragingsreden van dezelfde 20 aanvragen, uit vijf codes. Planners A en B zijn het eens over 17 aanvragen: 85%. A en C zijn het eens over 12 van de 20: 60%. Kijkend naar de 8 aanvragen waar A en C verschillen, zie je dat C “wachten op informatie” gebruikt waar A “wachten op klant” gebruikt.\n\nJe schrijft beide definities op met een voorbeeld. De volgende test, op 20 nieuwe aanvragen, geeft 18 van de 20 tussen A en C: 90%.',
+          },
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'measured',
+          title: 'Gemeten waarden en meetsystemen',
+          teach: ['Voor gemeten waarden, zoals een lengte, een tijd of een gewicht, is de controle een gauge R&R-studie (een meetsysteemstudie): meerdere mensen meten dezelfde onderdelen meer dan eens, en de studie scheidt de variatie van het meten van de variatie van het proces. Jij vraagt erom en beoordeelt de uitkomst; een specialist rekent hem uit. De gangbare AIAG-regel (de autobranche): een %GRR, het deel van de variatie dat door het meten komt, is onder 10% goed, 10 tot 30% kan afhankelijk van het gebruik, boven 30% is niet acceptabel.'],
+          why: ['Elke meting bevat het echte verschil tussen onderdelen en een stukje meetfout. Door onderdelen vaker en door meerdere mensen te meten, kun je beide uit elkaar halen.'],
+          simpler: ['Denk aan een weegschaal die elke keer een beetje anders aangeeft. Weeg je dezelfde appel drie keer, dan krijg je drie getallen. Zo zie je hoeveel van het verschil tussen appels aan de weegschaal ligt en hoeveel aan de appels.'],
+          ask: ['r3', 'c1'],
+        },
+      ],
       said: 'Wat je hoort in projecten: “Onze vertragingscodes zijn prima. Iedereen weet wat ze betekenen.”',
       recall: [
         {
@@ -1629,11 +1702,9 @@ export default {
         },
         {
           q: 'Planners A en C waren het eens over 12 van de 20 items. Na het aanscherpen van de definities zijn ze het eens over 18 van de 20 nieuwe items. Hoeveel procentpunt steeg de overeenstemming?',
-          number: 30,
-          tolerance: 0.1,
-          unit: 'procentpunt',
-          why: '12 ÷ 20 = 60% en 18 ÷ 20 = 90%. De stijging is 90 − 60 = 30 procentpunt.',
-          hint: 'Reken eerst beide overeenstemmingen om naar procenten.',
+          options: ['10 procentpunt', '30 procentpunt', '6 procentpunt', '50 procentpunt'],
+          answer: '30 procentpunt',
+          why: '12 van de 20 is 60% en 18 van de 20 is 90%, dus de overeenstemming steeg 30 procentpunt.',
         },
         {
           q: 'De overeenstemming tussen twee mensen is 60%. Wat is de beste volgende stap?',
@@ -1646,6 +1717,32 @@ export default {
           options: ['Dezelfde overeenstemmingscontrole: het percentage kabels met dezelfde gemeten waarde', 'Geen controle, want gemeten waarden zijn objectief', 'Een gauge R&R, want gemeten waarden vragen een andere studie dan categorieën', 'Het gemiddelde van de drie meters nemen en dat gebruiken'],
           answer: 'Een gauge R&R, want gemeten waarden vragen een andere studie dan categorieën',
           why: 'Twee metingen van dezelfde kabel zijn zelden tot op de millimeter gelijk, dus een percentage gelijke waarden zegt weinig. Een gauge R&R scheidt de meetfout van de echte variatie. Gemeten waarden zijn niet automatisch objectief.',
+        },
+        {
+          q: 'Twee planners delen items in met een lijst van twee codes en zijn het eens over 17 van de 20. Waarom zegt die 85% hier minder dan bij een lijst van tien codes?',
+          options: ['Met twee codes zijn twee mensen die gokken al ongeveer de helft van de keren eens', 'Bij twee codes tellen de items dubbel mee in het percentage', 'Twee codes zijn moeilijker te onderscheiden, dus 85% zegt weinig over de definities', 'Een percentage boven 80% geldt pas als er minstens tien codes zijn'],
+          answer: 'Met twee codes zijn twee mensen die gokken al ongeveer de helft van de keren eens',
+          why: 'Bij weinig codes komt een deel van de overeenstemming door toeval. Daardoor is hetzelfde percentage dan minder overtuigend dan bij veel codes.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je bespreekt een overeenstemmingscontrole met je team. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Overeenstemming', 'Het aandeel items dat dezelfde code kreeg'],
+            ['Reproduceerbaarheid', 'Twee mensen geven dezelfde code'],
+            ['Herhaalbaarheid', 'Dezelfde persoon geeft na een paar dagen dezelfde code'],
+            ['Gauge R&R', 'Studie voor gemeten waarden in plaats van categorieën'],
+          ],
+          why: 'Overeenstemming is het aandeel gelijke codes, reproduceerbaarheid vergelijkt mensen, herhaalbaarheid vergelijkt dezelfde persoon na een paar dagen en gauge R&R hoort bij gemeten waarden.',
+        },
+        {
+          q: 'Een team wil de metingen controleren. Welke gaan over gemeten waarden, zodat een gauge R&R past? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De vertragingsreden van een aanvraag', 'De lengte van een kabel in millimeters', 'De foutsoort van een afgekeurd onderdeel', 'Het gewicht van een verpakking', 'De tijd van een handeling in seconden'],
+          answers: ['De lengte van een kabel in millimeters', 'Het gewicht van een verpakking', 'De tijd van een handeling in seconden'],
+          why: 'Lengte, gewicht en tijd zijn gemeten waarden. Een vertragingsreden en een foutsoort zijn categorieën, waarvoor je de overeenstemming telt.',
         },
       ],
       situation: {
@@ -1683,13 +1780,54 @@ export default {
           why: 'Een geschiktheidscijfer beschrijft een stabiel proces, en drift betekent dat het niveau per week verandert. Weken kiezen om de lijn vlak te maken is cherry-picking.',
         },
       ],
-      teach: ['Een nulmeting kan zeggen hoe vaak het proces aan de klanteis voldoet. Neem een eis, zoals een offerte binnen 10 werkdagen, en tel: het percentage binnen de eis en het omgekeerde, defecten per miljoen kansen (DPMO). Zijn 30 van de 40 offertes binnen, dan is dat 75%, dus 25% defecten: 250.000 per miljoen.', 'Het sigmaniveau leest hetzelfde getal af op een schaal. Met de gebruikelijke afspraak van een verschuiving van 1,5 sigma is 66.807 DPMO 3 sigma en 6.210 4 sigma; 250.000 is ongeveer 2,2 sigma. Als zin voor de sponsor: “drie van de vier offertes zijn op tijd, wat ongeveer 2,2 sigma is”.', 'Cpk leest een stabiel gemeten proces af tegen zijn grenzen: een Cpk van 1,0 betekent dat de dichtstbijzijnde grens drie standaardafwijkingen van het gemiddelde ligt, 1,33 betekent vier. Gebruik het voor gemeten waarden met een ongeveer klokvormige spreiding, zoals lengtes en gewichten, en gebruik het percentage binnen en DPMO voor getelde. De formules staan in de modules Engineering over kwaliteit en SPC.', 'Eerst stabiel, dan geschikt. Geschiktheid gaat ervan uit dat het proces stabiel is. Als de run chart drift of springt, dan beschrijft het cijfer niets. De projectleider beslist twee dingen: welke vorm de sponsor begrijpt, meestal het percentage binnen, en of de meting goed genoeg is om er überhaupt tegen te vergelijken.', 'Kleine steekproeven maken het cijfer wankel. Met 40 offertes en 75% binnen kan het echte aandeel overal tussen ongeveer 62% en 88% liggen. Zeg dat in het rapport. Een doel als 95% binnen is duidelijk; een sigmaniveau met twee decimalen suggereert een precisie die de data niet hebben.'],
-      example: {
-        kind: 'faded',
-        text: 'De nulmeting: 40 offertes in vier weken, 30 ervan binnen 10 werkdagen verstuurd, en de run chart is stabiel. De sponsor vraagt: “Wat is ons sigmaniveau, zodat ik kan vergelijken met de fabriek?” Een collega van de fabriek zegt dat hun standaard een Cpk van 1,33 is.',
-        ask: 'Hoe druk je de nulmeting uit, en wat zeg je over vergelijken?',
-        reveal: 'Het percentage binnen is 30 ÷ 40 = 75%. De defecten zijn 25%, oftewel 250.000 per miljoen, wat met de afspraak van 1,5 verschuiving ongeveer 2,2 sigma is.\n\nCpk 1,33 is een schaal voor ongeveer klokvormig verdeelde gemeten waarden, en een doorlooptijd met een lange staart past slecht, dus vergelijk de twee niet. Zeg tegen de sponsor: “Drie van de vier offertes zijn op tijd, ongeveer 2,2 sigma. Met 40 offertes ligt het echte aandeel tussen ongeveer 62% en 88%. Ons doel is 95%.” Toon eerst het percentage en het sigmaniveau als vertaling.',
-      },
+      parts: [
+        {
+          id: 'share',
+          title: 'Het aandeel binnen de eis',
+          teach: ['Stel: je meet of offertes binnen 10 werkdagen de deur uit gaan. De geschiktheid van een proces is hoe vaak het aan de klanteis voldoet. Tel het percentage binnen de eis en het omgekeerde, defecten per miljoen kansen (DPMO). Zijn 30 van de 40 offertes binnen, dan is dat 75%, dus 25% defecten: 250.000 per miljoen.'],
+          why: ['Een eis deelt de uitkomsten in twee groepen: binnen en erbuiten. Die twee aandelen vormen samen het geheel, dus het ene getal geeft meteen het andere.'],
+          simpler: ['Denk aan een toets met veertig vragen waarvan je er dertig goed hebt. Je zegt dan: vijfenzeventig procent goed. De fouten zijn het omgekeerde, en samen vormen ze het hele cijfer.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'sigma',
+          title: 'Sigmaniveau als schaal',
+          teach: ['Het sigmaniveau leest hetzelfde getal af op een schaal. Sigma is de maat voor spreiding: hoe meer sigma’s tussen het gemiddelde en de eis passen, hoe minder defecten. Met de gebruikelijke afspraak van een verschuiving van 1,5 sigma is 66.807 DPMO 3 sigma en 6.210 4 sigma; 250.000 is ongeveer 2,2 sigma. Als zin voor de sponsor: “drie van de vier offertes zijn op tijd, wat ongeveer 2,2 sigma is”.'],
+          why: ['Een schaal laat processen met verschillende eisen en eenheden naast elkaar zetten. Ze vertaalt een aandeel defecten naar het aantal sigma’s dat tussen het gemiddelde en de eis past.'],
+          simpler: ['Denk aan een thermometer. De temperatuur is een weergave op een schaal die iedereen kent. Het sigmaniveau doet hetzelfde met het aandeel fouten: het zet het om naar een schaal waarop je processen naast elkaar kunt leggen.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'cpk',
+          title: 'Cpk voor gemeten waarden',
+          teach: ['Cpk leest een stabiel gemeten proces af tegen zijn grenzen: een Cpk van 1,0 betekent dat de dichtstbijzijnde grens drie standaardafwijkingen (de typische afstand van een meting tot het gemiddelde) van het gemiddelde ligt, 1,33 betekent vier. Hoger is beter. Gebruik het voor gemeten waarden met een ongeveer klokvormige spreiding, zoals lengtes en gewichten, en gebruik het percentage binnen en DPMO voor getelde. De berekening laat je aan een specialist.'],
+          why: ['Een gemeten waarde heeft een gemiddelde en een spreiding, en Cpk zet die twee af tegen de dichtstbijzijnde grens. Bij een scheve verdeling met een lange staart klopt die verhouding niet meer.'],
+          simpler: ['Denk aan een auto die door een smalle tunnel rijdt. Rijdt hij vlak langs de muur, dan is er weinig ruimte. Cpk meet hoeveel ruimte er overblijft tussen de auto en de dichtstbijzijnde muur, afgezet tegen hoe sterk de auto heen en weer zwalkt.'],
+          ask: ['r5', 'c0'],
+        },
+        {
+          id: 'stable',
+          title: 'Eerst stabiel, dan geschikt',
+          teach: ['Eerst stabiel, dan geschikt. Geschiktheid gaat ervan uit dat het proces stabiel is. Als de run chart drift of springt, dan beschrijft het cijfer niets. De projectleider beslist twee dingen: welke vorm de sponsor begrijpt, meestal het percentage binnen, en of de meting goed genoeg is om er überhaupt tegen te vergelijken.'],
+          why: ['Een cijfer over geschiktheid voorspelt wat het proces blijft doen. Drijft of springt het proces, dan is er geen blijvend niveau om te voorspellen.'],
+          simpler: ['Denk aan het gemiddelde schoolcijfer van een leerling die dit jaar sterk is gestegen. Dat gemiddelde beschrijft het begin noch het eind van het jaar. Pas als het niveau vlak blijft, is één cijfer eerlijk.'],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'small',
+          title: 'Kleine steekproeven wankelen',
+          teach: ['Kleine steekproeven maken het cijfer wankel. Met 40 offertes en 75% binnen kan het echte aandeel overal tussen ongeveer 62% en 88% liggen. Zeg dat in het rapport. Een doel als 95% binnen is duidelijk; een sigmaniveau met twee decimalen suggereert een precisie die de data niet hebben.'],
+          why: ['Een steekproef is een greep uit het proces en elke greep wijkt wat af. Hoe kleiner de greep, hoe verder het echte aandeel van de uitkomst kan liggen.'],
+          simpler: ['Denk aan een peiling onder een klein groepje mensen op straat. Vraag je maar een paar mensen, dan kan een toevallig groepje het beeld scheeftrekken. Daarom zeg je erbij dat het een grove schatting is.'],
+          example: {
+            kind: 'faded',
+            text: 'De nulmeting: 40 offertes in vier weken, 30 ervan binnen 10 werkdagen verstuurd, en de run chart is stabiel. De sponsor vraagt: “Wat is ons sigmaniveau, zodat ik kan vergelijken met de fabriek?” Een collega van de fabriek zegt dat hun standaard een Cpk van 1,33 is.',
+            ask: 'Hoe druk je de nulmeting uit, en wat zeg je over vergelijken?',
+            reveal: 'Het percentage binnen is 30 ÷ 40 = 75%. De defecten zijn 25%, oftewel 250.000 per miljoen, wat met de afspraak van 1,5 verschuiving ongeveer 2,2 sigma is.\n\nCpk 1,33 is een schaal voor ongeveer klokvormig verdeelde gemeten waarden, en een doorlooptijd met een lange staart past slecht, dus vergelijk de twee niet. Zeg tegen de sponsor: “Drie van de vier offertes zijn op tijd, ongeveer 2,2 sigma. Met 40 offertes ligt het echte aandeel tussen ongeveer 62% en 88%. Ons doel is 95%.” Toon eerst het percentage en het sigmaniveau als vertaling.',
+          },
+          ask: ['r3', 'c1'],
+        },
+      ],
       said: 'Wat je hoort in projecten: “In de fabriek praten we in Cpk. Wat is die van jou?”',
       recall: [
         {
@@ -1719,6 +1857,37 @@ export default {
           answer: 'Eerst het percentage geven, het sigmaniveau van ongeveer 2,2 toevoegen en zeggen hoe onzeker 40 offertes zijn',
           close: 'Slechts het sigmaniveau geven, want de sponsor vroeg erom en de fabriek gebruikt het',
           why: 'Het percentage is bruikbaar en het sigmaniveau beantwoordt de vraag van de fabriek, met de onzekerheid erbij. Alleen het sigmaniveau ligt dichtbij en wint als de sponsor een vast rapportformat heeft dat alleen dat getal accepteert.',
+        },
+        {
+          q: 'Twee processen hebben 6.210 en 250.000 DPMO. Wat zegt het sigmaniveau over de twee?',
+          options: ['Het tweede proces heeft het hogere sigmaniveau, want 250.000 is een groter getal', 'Ze hebben hetzelfde sigmaniveau, want sigma meet de spreiding en niet de defecten', 'Het eerste proces heeft het hogere sigmaniveau: minder defecten per miljoen geeft meer sigma', 'Dat valt niet te zeggen zonder een Cpk van beide processen'],
+          answer: 'Het eerste proces heeft het hogere sigmaniveau: minder defecten per miljoen geeft meer sigma',
+          why: 'Het sigmaniveau is een andere schaal voor hetzelfde aandeel defecten. Minder defecten per miljoen horen bij meer sigma’s: 6.210 DPMO is ongeveer 4 sigma en 250.000 is ongeveer 2,2 sigma.',
+        },
+        {
+          q: 'De doorlooptijden van offertes hebben een lange staart: de meeste zijn kort, enkele zijn heel lang. Welke maat past het best voor de nulmeting?',
+          options: ['Een Cpk, want een doorlooptijd is een gemeten waarde', 'Het percentage binnen de eis, met DPMO en sigmaniveau als vertaling', 'Het gemiddelde van de doorlooptijden, want een lange staart telt niet mee', 'Geen maat, want een scheve verdeling is niet te meten'],
+          answer: 'Het percentage binnen de eis, met DPMO en sigmaniveau als vertaling',
+          why: 'Cpk past bij een ongeveer klokvormige spreiding en een lange staart past daar slecht bij. Het percentage binnen de eis werkt voor elke verdeling en DPMO en sigmaniveau vertalen het.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt een nulmeting uit aan de sponsor. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Geschiktheid', 'Hoe vaak het proces aan de klanteis voldoet'],
+            ['DPMO', 'Defecten per miljoen kansen'],
+            ['Sigmaniveau', 'Hetzelfde aandeel defecten op een schaal'],
+            ['Cpk', 'Maat voor stabiele gemeten waarden tegen hun grens'],
+          ],
+          why: 'Geschiktheid is hoe vaak je aan de eis voldoet, DPMO telt defecten per miljoen, het sigmaniveau zet dat op een schaal en Cpk hoort bij gemeten waarden.',
+        },
+        {
+          q: 'Je drukt een nulmeting uit als percentage binnen de eis en als DPMO. Zet de stappen in de juiste volgorde.',
+          kind: 'order',
+          items: ['Controleer op de run chart dat het proces stabiel is', 'Tel hoeveel offertes binnen de eis blijven', 'Reken het percentage binnen de eis uit', 'Reken het omgekeerde om naar defecten per miljoen'],
+          why: 'Eerst moet het proces stabiel zijn, dan tel je, dan reken je het aandeel uit en het omgekeerde daarvan geeft de defecten per miljoen.',
         },
       ],
       situation: {
@@ -1764,13 +1933,46 @@ export default {
           why: 'Zo’n verschil komt meestal van een andere definitie, zoals de gevraagde datum tegen een herbevestigde datum. Het cijfer onwaar noemen of alleen je eigen data vertrouwen beëindigt het gesprek, en een grotere steekproef repareert geen definitie.',
         },
       ],
-      teach: ['De meeste getallen in een project komen van iemand anders: een leverancier, een systeem, een dashboard. Ze zien er officieel uit en zijn vaak voor een ander doel gemaakt. Een senior accepteert ze niet en wijst ze niet af: hij toetst ze. Typische verschillen zijn een andere definitie (op tijd tegen de bevestigde of de gevraagde datum), een andere populatie (alleen afgeronde orders) of een andere periode.', 'Toets in drie stappen. Vraag de definitie en de bron schriftelijk. Volg een steekproef terug, zoals in de basisles over data: 20 items zijn vaak genoeg om een gat te zien. Vergelijk de definities op dezelfde items. Doe het in de geest van “help me begrijpen”, niet “je hebt ongelijk”: de eigenaar van het getal is vaak de bondgenoot die je nodig hebt.', 'Wanneer is een volledige meetsysteemanalyse (MSA) het waard? Weeg wat een verkeerde beslissing kost tegen de kosten van de studie. Een meetmiddelstudie kan dagen lijntijd kosten. Rust de beslissing op een klein verschil of leidt hij tot een grote investering, dan loont de studie; is het effect groot en makkelijk terug te draaien, dan niet. Schrijf de redenering op.', 'Soms is het meetsysteem de bevinding. Verschillen twee systemen 20 punten, of kan niemand definiëren wat op tijd is, dan wordt het project een datakwaliteitsproject. Dat is een fasepoortbesluit voor de sponsor: Measure voortzetten met slechtere data en bredere foutmarges, of eerst de meting repareren en de fasepoort verschuiven. Presenteer de opties met hun kosten; beslis niet alleen.', 'Houd een audit trail bij zodat de eindclaim overeind blijft: waar elk getal vandaan kwam, wie het controleerde, welke versie en wat er gecorrigeerd is. In Control zal een sceptische controller erom vragen. Een getal zonder trail is een mening.'],
-      example: {
-        kind: 'faded',
-        text: 'Een leveranciersdashboard meldt 98% leverbetrouwbaarheid van kabelhaspels. Je volgt 20 leveringen van de laatste twee maanden terug met de ontvangstbonnen: 15 kwamen op of voor de datum die jij vroeg. Je sponsor staat op het punt “98% op tijd, geen probleem” in de businesscase te schrijven. Een verkeerde beslissing hier, zoals niet van leverancier wisselen, kost ongeveer 60.000 euro per jaar aan spoedkosten. Een gezamenlijke controle van 50 leveringen kost twee dagen van een inkoper, zo’n 800 euro.',
-        ask: 'Wat doe je, en is de gezamenlijke controle het waard?',
-        reveal: '15 van de 20 is 75%. Het dashboard telt waarschijnlijk tegen de datum die de leverancier na de order bevestigde, niet tegen jouw gevraagde datum: vraag om de definitie en vergelijk op dezelfde 20. Een gezamenlijke steekproef van 50 leveringen kost 800 euro tegen een beslissing van zo’n 60.000 euro per jaar, dus het loont.\n\nVertel de sponsor beide getallen, 98% en 75%, met de twee definities, en wat dat voor de businesscase betekent. Bewaar de trail: de 20 ontvangstbonnen, de export van het dashboard en de definities in de map voor de fasepoort. Verschillen de definities blijvend, spreek dan één maat af met de leverancier, want dit is een databevinding, geen ruzie.',
-      },
+      parts: [
+        {
+          id: 'test',
+          title: 'Cijfers van anderen toetsen',
+          teach: ['Stel: het dashboard van een leverancier meldt 98% op tijd, maar jouw eigen telling geeft 75%. De meeste getallen in een project komen van iemand anders: een leverancier, een systeem, een dashboard. Ze zien er officieel uit en zijn vaak voor een ander doel gemaakt. Een senior accepteert ze niet en wijst ze niet af: hij toetst ze. Typische verschillen zijn een andere definitie (op tijd tegen de bevestigde of de gevraagde datum), een andere populatie (alleen afgeronde orders) of een andere periode.', 'Toets in drie stappen. Vraag de definitie en de bron schriftelijk. Volg een steekproef terug naar het echte werk: 20 items zijn vaak genoeg om een gat te zien. Vergelijk de definities op dezelfde items. Doe het in de geest van “help me begrijpen”, niet “je hebt ongelijk”: de eigenaar van het getal is vaak de bondgenoot die je nodig hebt.'],
+          why: ['Een getal hoort bij een definitie, een populatie en een periode. Verschillen die, dan bedoelen jij en de maker niet hetzelfde, ook als beiden eerlijk tellen.', 'Wie zich beschuldigd voelt, verdedigt zijn getal. Wie helpt begrijpen, krijgt de definitie en de bron mee, en juist die heb je nodig om het verschil te verklaren.'],
+          simpler: ['Denk aan twee mensen die elk een afstand noemen, de één in kilometers en de ander in mijlen. Beiden hebben gelijk, maar de getallen verschillen. Eerst vraag je welke eenheid ze bedoelen.', 'Denk aan een collega die zijn cijfers uit een nieuw systeem laat zien. Zeg je dat het fout is, dan sluit hij zich af. Vraag je hoe hij telt, dan legt hij het gewoon uit.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'msa',
+          title: 'Is een meetstudie het waard',
+          teach: ['Wanneer is een volledige meetsysteemanalyse (MSA) het waard? Weeg wat een verkeerde beslissing kost tegen de kosten van de studie. Een meetmiddelstudie kan dagen lijntijd kosten. Rust de beslissing op een klein verschil of leidt hij tot een grote investering, dan loont de studie; is het effect groot en makkelijk terug te draaien, dan niet. Schrijf de redenering op.'],
+          why: ['Een studie kost tijd en geld, en een verkeerd besluit kost ook geld. Pas als de kans en de omvang van die fout opwegen tegen de studiekosten, is onderzoek de goede keuze.'],
+          simpler: ['Denk aan de keuze of je een auto laat keuren voor een lange reis. Een keuring kost een uur, pech onderweg kost een dag. Hoe groter de reis, hoe sneller de keuring loont.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'finding',
+          title: 'Als de meting de bevinding is',
+          teach: ['Soms is het meetsysteem de bevinding. Verschillen twee systemen 20 punten, of kan niemand definiëren wat op tijd is, dan wordt het project een datakwaliteitsproject. Dat is een fasepoortbesluit voor de sponsor: Measure voortzetten met slechtere data en bredere foutmarges, of eerst de meting repareren en de fasepoort verschuiven. Presenteer de opties met hun kosten; beslis niet alleen.'],
+          why: ['Een nulmeting op twijfelachtige data kan later worden betwist, en dan valt het hele resultaat om. De sponsor draagt de gevolgen, dus hij moet kiezen met de kosten van beide wegen in beeld.'],
+          simpler: ['Denk aan een verbouwing op een plattegrond met fouten. Je kunt doorbouwen en later betalen, of de plattegrond eerst laten corrigeren en de oplevering opschuiven. De opdrachtgever beslist, met de kosten van beide in zicht.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'trail',
+          title: 'De audit trail',
+          teach: ['Houd een audit trail bij zodat de eindclaim overeind blijft: waar elk getal vandaan kwam, wie het controleerde, welke versie en wat er gecorrigeerd is. In Control, de laatste fase, zal een sceptische controller erom vragen. Een getal zonder trail is een mening.'],
+          why: ['Een claim houdt stand als een ander de weg naar het getal kan nalopen. Zonder die weg moet de lezer jou op je woord geloven.'],
+          simpler: ['Denk aan een kassabon. Zonder bon kun je nergens aantonen wat je hebt gekocht en voor hoeveel. Met de bon kan een ander het nalopen. Zo werkt een audit trail voor een getal.'],
+          example: {
+            kind: 'faded',
+            text: 'Een leveranciersdashboard meldt 98% leverbetrouwbaarheid van kabelhaspels. Je volgt 20 leveringen van de laatste twee maanden terug met de ontvangstbonnen: 15 kwamen op of voor de datum die jij vroeg. Je sponsor staat op het punt “98% op tijd, geen probleem” in de businesscase te schrijven. Een verkeerde beslissing hier, zoals niet van leverancier wisselen, kost ongeveer 60.000 euro per jaar aan spoedkosten. Een gezamenlijke controle van 50 leveringen kost twee dagen van een inkoper, zo’n 800 euro.',
+            ask: 'Wat doe je, en is de gezamenlijke controle het waard?',
+            reveal: '15 van de 20 is 75%. Het dashboard telt waarschijnlijk tegen de datum die de leverancier na de order bevestigde, niet tegen jouw gevraagde datum: vraag om de definitie en vergelijk op dezelfde 20. Een gezamenlijke steekproef van 50 leveringen kost 800 euro tegen een beslissing van zo’n 60.000 euro per jaar, dus het loont.\n\nVertel de sponsor beide getallen, 98% en 75%, met de twee definities, en wat dat voor de businesscase betekent. Bewaar de trail: de 20 ontvangstbonnen, de export van het dashboard en de definities in de map voor de fasepoort. Verschillen de definities blijvend, spreek dan één maat af met de leverancier, want dit is een databevinding, geen ruzie.',
+          },
+          ask: ['r3', 'c1'],
+        },
+      ],
       said: 'Wat je hoort in projecten: “Het eigen dashboard van de leverancier zegt 98%. Waarom zouden we dat niet gebruiken?”',
       recall: [
         {
@@ -1800,6 +2002,25 @@ export default {
           options: ['Bewijs dat de claim klopt, waarmee de discussie met de controller is gesloten en niemand er meer aan kan twijfelen', 'Een manier om te laten zien hoe de getallen zijn gemaakt en gecorrigeerd, zodat de claim gecontroleerd kan worden', 'Een reden om correcties op de getallen te weigeren, ook eerlijke', 'De instemming van de controller vooraf, zodat niets betwist kan worden'],
           answer: 'Een manier om te laten zien hoe de getallen zijn gemaakt en gecorrigeerd, zodat de claim gecontroleerd kan worden',
           why: 'Een trail maakt het werk herhaalbaar, zodat een scepticus het kan volgen. Het bewijst niet dat de nulmeting juist is, het sluit de nulmeting niet af voor eerlijke correcties en het is geen instemming.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een leverancier toont een getal dat afwijkt van het jouwe. Zet de stappen om het te toetsen in de juiste volgorde.',
+          kind: 'order',
+          items: ['De definitie en de bron schriftelijk vragen', 'Een steekproef terugvolgen naar het echte werk', 'De definities vergelijken op dezelfde items', 'De opties met kosten aan de sponsor voorleggen'],
+          why: 'Je begint met definitie en bron, controleert dan een steekproef, vergelijkt de definities op dezelfde items en legt pas daarna de opties voor.',
+        },
+        {
+          q: 'Je ziet een verschil tussen twee cijfers. Koppel elke mogelijke oorzaak aan een voorbeeld.',
+          kind: 'match',
+          pairs: [
+            ['Andere definitie', 'Op tijd tegen de bevestigde of de gevraagde datum'],
+            ['Andere populatie', 'Alleen afgeronde orders in de telling'],
+            ['Andere periode', 'Het ene cijfer over een jaar, het andere over een kwartaal'],
+            ['Meetsysteem als bevinding', 'Twee systemen verschillen 20 punten en niemand kan op tijd definiëren'],
+          ],
+          why: 'Een verschil komt uit een andere definitie, populatie of periode. Als niemand kan zeggen wat er gemeten wordt, is het meetsysteem zelf de bevinding.',
         },
       ],
       situation: {

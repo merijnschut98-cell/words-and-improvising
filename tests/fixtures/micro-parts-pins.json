@@ -1091,6 +1091,30 @@
       "inventory",
       "capacity",
       "promise"
+    ],
+    "pm.measure.trust": [
+      "ways",
+      "check",
+      "result"
+    ],
+    "pm.measure.agree": [
+      "coding",
+      "threshold",
+      "fix",
+      "measured"
+    ],
+    "pm.measure.capability": [
+      "share",
+      "sigma",
+      "cpk",
+      "stable",
+      "small"
+    ],
+    "pm.measure.challenge": [
+      "test",
+      "msa",
+      "finding",
+      "trail"
     ]
   }
 }

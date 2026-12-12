@@ -1543,11 +1543,36 @@ export default {
           why: 'A status booked later than the work is the classic way a system date differs from the real one. A rounding error would not move a date by two days, and the customer’s receipt is another event.',
         },
       ],
-      teach: ['In DMAIC, Measure builds on data, so you first check that the data tell the truth. Data are made by people and systems, and they can lie without anybody lying. The system records what was booked, when it was booked, with the definitions of that day.', 'Typical ways data go wrong: manual bookings made later or in bulk; a status set at the end of the day or week instead of when the work was done; a definition that changed with a new system or a new manager; missing records, such as work done outside the system; a reason code chosen because it is first in the list.', 'The basic check is the trace-back check: follow ten records back to what really happened. Take ten items from the data, go to the people or the documents and see when the work was done and why. Count how many records are wrong, in which direction and by how much. Ten items take an afternoon and tell you more than a week of cleaning data.', 'What you do with the result. If the errors are small and random, note them and carry on. If they all lean one way, such as a close date set too late, correct for it or take another field. If the data are not usable, collect fresh data by hand, as in the data collection plan. Never build the baseline on data you have not checked.'],
-      example: {
-        kind: 'worked',
-        text: 'The planning system gives an average lead time of 9 working days for the last ten quotes, a total of 90 days. You trace the ten back through the mailbox. For three of them the quote was marked “sent” when it was finished, and it left the building 3, 4 and 2 days later, because it waited for a signature.\n\nThe real total is 90 + 9 = 99 days, an average of 9.9 days. The system is 0.9 days, about 9%, too short, and always in the same direction. You correct with a rule, or you use the mailbox date.',
-      },
+      parts: [
+        {
+          id: 'ways',
+          title: 'Why data can lie',
+          teach: ['Suppose the system says a quote was closed on Friday at 17:00, but the planner sent it on Wednesday. Nobody lies, and still the figure is wrong. In DMAIC, Measure builds on data, so you first check that the data tell the truth. Data are made by people and systems, and they can lie without anybody lying. The system records what was booked, when it was booked, with the definitions of that day.', 'Typical ways data go wrong: manual bookings made later or in bulk; a status set at the end of the day or week instead of when the work was done; a definition that changed with a new system or a new manager; missing records, such as work done outside the system; a reason code chosen because it is first in the list.'],
+          why: ['A system can only record what people or other systems put into it, at the moment they do so. The moment of booking is therefore not always the moment the work happened.', 'Every deviation comes from a booking habit, such as waiting until the end of the week or taking the first choice in a list. Such a habit carries through into every record it creates.'],
+          simpler: ['Think of a log on a boat that the skipper fills in at the end of the day. The log says where the boat was according to memory, not where it really sailed. The log does not lie, but it is not right either.', 'Think of a form with a drop-down menu that has a default option at the top. Whoever is in a hurry clicks the first option. The menu then mostly tells how hurried people are, not what happened.'],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'check',
+          title: 'Trace ten records back',
+          teach: ['The basic check is the trace-back check: follow ten records back to what really happened. Take ten items from the data, go to the people or the documents and see when the work was done and why. Count how many records are wrong, in which direction and by how much. Ten items take an afternoon and tell you more than a week of cleaning data.'],
+          why: ['A sample of the real work shows whether the bookings are right, without going through all the data. A gap between system and reality shows up with only a few records.'],
+          simpler: ['Think of a cook tasting a soup with one spoon. They do not have to eat the whole pan to know whether there is salt in it. A few bites of the real work tell you whether the rest is right.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'result',
+          title: 'What to do with the result',
+          teach: ['What you do with the result. If the errors are small and random, note them and carry on. If they all lean one way, such as a close date set too late, correct for it or take another field. If the data are not usable, collect fresh data by hand, for example with a tally sheet. Never build the baseline on data you have not checked.'],
+          why: ['Errors that point in all directions cancel each other out, but errors that point one way shift the whole average. The direction of the errors therefore decides what you do.'],
+          simpler: ['Think of a clock that runs a few minutes late every day. You simply set it back a little, because it errs in the same direction each time. A clock that jumps at random you do not trust.'],
+          example: {
+            kind: 'worked',
+            text: 'The planning system gives an average lead time of 9 working days for the last ten quotes, a total of 90 days. You trace the ten back through the mailbox. For three of them the quote was marked “sent” when it was finished, and it left the building 3, 4 and 2 days later, because it waited for a signature.\n\nThe real total is 90 + 9 = 99 days, an average of 9.9 days. The system is 0.9 days, about 9%, too short, and always in the same direction. You correct with a rule, or you use the mailbox date.',
+          },
+          ask: ['r1', 'c1'],
+        },
+      ],
       said: 'What you hear on projects: “The system says so, and the system does not lie.”',
       recall: [
         {
@@ -1575,6 +1600,21 @@ export default {
           options: ['The average lead time rose slightly this month, which can have many causes in the process', 'Dozens of requests get the status “sent” at 17:00 on the same Friday', 'Most requests are sent on a weekday', 'The lead times vary from two to twenty days'],
           answer: 'Dozens of requests get the status “sent” at 17:00 on the same Friday',
           why: 'Many records with the same date and time point to a bulk booking, not to work that finished all at once. The other patterns are normal for any process.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You trace ten records back to see whether the data are right. Put the steps in the right order.',
+          kind: 'order',
+          items: ['Take ten items from the data', 'Check with the people or documents when the work was really done', 'Count how many records are wrong, in which direction and by how much', 'Decide: note, correct or collect new data'],
+          why: 'First you pick the records, then you look up the truth, then you count the deviation and only then decide what to do with it.',
+        },
+        {
+          q: 'You build the baseline on system data. Which actions belong to the trace-back check? Select all that apply.',
+          kind: 'all',
+          options: ['Cleaning the system for a week', 'Taking ten items from the data', 'Checking with the people or documents when the work was really done', 'Having the average of the system recalculated', 'Counting how many records are wrong and in which direction'],
+          answers: ['Taking ten items from the data', 'Checking with the people or documents when the work was really done', 'Counting how many records are wrong and in which direction'],
+          why: 'The check consists of picking ten records, laying them next to the real work and counting the errors with their direction. Cleaning for a week or recalculating the average does not tell you whether the bookings are right.',
         },
       ],
       situation: {
@@ -1612,11 +1652,44 @@ export default {
           why: 'Agreement of 12 in 20 is 60%, so the codes mean different things to different people. Majority votes hide that, replacing planners blames the people, and more codes add more overlap.',
         },
       ],
-      teach: ['A category such as a delay reason, a defect type or a downtime code is a measurement made by a person. If two people give different codes to the same item, the data say more about the people than about the process. Check this before you analyse by reason.', 'The agreement check: take 20 items. Let two or three people classify them without talking, and again a few days later. Count the agreement: 17 of 20 the same is 85%. Between people it is reproducibility, with themselves it is repeatability. Many teams want 90% or more before they trust categories, and below about 80% they fix the definitions first; those are rules of thumb. With few categories some agreement happens by chance, and kappa corrects for that: it is taught in Engineering.', 'Where they differ, look at the items, not the people. Usually two codes overlap, such as “waiting for customer” and “waiting for information”, or one word means two things. Sharpen the definition with an example per code and a rule for border cases, drop codes nobody uses and add “other” with a note. Then test again with new items.', 'For measured values, such as a length, a time or a weight, the check is a gauge R&R study: it separates the variation of the measuring from the variation of the process. You ask for it and judge the result; the calculation is in the Engineering module on SPC. The usual AIAG rule: a %GRR under 10% is good, 10 to 30% may do depending on the use, over 30% is not acceptable.'],
-      example: {
-        kind: 'worked',
-        text: 'Three planners code the delay reason of the same 20 requests, from five codes. Planners A and B agree on 17 requests: 85%. A and C agree on 12 of 20: 60%. Looking at the 8 requests where A and C differ, you see that C uses “waiting for information” where A uses “waiting for customer”.\n\nYou write both definitions with an example each. The next test, on 20 new requests, gives 18 of 20 between A and C: 90%.',
-      },
+      parts: [
+        {
+          id: 'coding',
+          title: 'A code is a measurement',
+          teach: ['Suppose two planners give the same request a different delay reason. A category such as a delay reason, a defect type or a downtime code (the reason a machine stands still) is a measurement made by a person. If two people give different codes to the same item, the data say more about the people than about the process. Check this before you analyse by reason.', 'The agreement check: take 20 items. Let two or three people classify them without talking, and again a few days later. Count the agreement: 17 of 20 the same is 85%. Between people it is reproducibility, with the same person it is repeatability.'],
+          why: ['A code comes from a person’s judgement of an item. If that judgement differs from person to person, the outcome changes with whoever happens to classify the item.', 'Classifying the same items twice shows how stable a judgement is. The share of equal codes makes that difference countable.'],
+          simpler: ['Think of two judges giving marks for the same skating performance. If their marks differ strongly, the result says more about the judges than about the skater. You first check whether they see the same thing.', 'Think of a teacher who marks the same pile of essays twice. If they give other marks the second time, their judgement is not stable. Count how often the marks stay the same.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'threshold',
+          title: 'When to trust codes',
+          teach: ['Many teams want 90% or more before they trust categories, and below about 80% they fix the definitions first; those are rules of thumb, not a law. With few categories some agreement happens by chance: with two codes, people who guess already agree half of the time. The measure kappa corrects for that. You leave that to a specialist; you only need to know that a raw percentage is then too rosy.'],
+          why: ['A percentage only says something once you know how much chance is in it. With few codes guessing often hits already, so the same agreement proves less.'],
+          simpler: ['Think of guessing heads or tails. If you guess in turn, you are often right even without knowledge. Such a lucky hit does not belong to your knowledge, and that counts when you read a score.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'fix',
+          title: 'Fixing differences',
+          teach: ['Where they differ, look at the items, not the people. Usually two codes overlap, such as “waiting for customer” and “waiting for information”, or one word means two things. Sharpen the definition with an example per code and a rule for border cases, drop codes nobody uses and add “other” with a note. Then test again with new items.'],
+          why: ['A difference in codes usually arises because the definition leaves room, not because someone is careless. A sharper definition removes that room.'],
+          simpler: ['Think of two rules in a game that overlap. Players keep arguing about the same situation. The solution is not a penalty, but writing the rule more clearly, with an example, and trying the game again.'],
+          example: {
+            kind: 'worked',
+            text: 'Three planners code the delay reason of the same 20 requests, from five codes. Planners A and B agree on 17 requests: 85%. A and C agree on 12 of 20: 60%. Looking at the 8 requests where A and C differ, you see that C uses “waiting for information” where A uses “waiting for customer”.\n\nYou write both definitions with an example each. The next test, on 20 new requests, gives 18 of 20 between A and C: 90%.',
+          },
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'measured',
+          title: 'Measured values and gauges',
+          teach: ['For measured values, such as a length, a time or a weight, the check is a gauge R&R study (a measurement system study): several people measure the same parts repeatedly, and it separates the variation of the measuring from the variation of the process. You ask for it and judge the result; a specialist calculates it. The usual AIAG rule: a %GRR (the part of the variation that comes from measuring) under 10% is good, 10 to 30% may do depending on the use, over 30% is not acceptable.'],
+          why: ['Every measurement contains the real difference between parts and a bit of measuring error. By measuring parts more often and by several people, you can separate the two.'],
+          simpler: ['Think of a scale that shows something slightly different every time. If you weigh the same apple three times, you get three numbers. That way you see how much of the difference between apples comes from the scale and how much from the apples.'],
+          ask: ['r3', 'c1'],
+        },
+      ],
       said: 'What you hear on projects: “Our delay codes are fine. Everybody knows what they mean.”',
       recall: [
         {
@@ -1629,11 +1702,9 @@ export default {
         },
         {
           q: 'Planners A and C agreed on 12 of 20 items. After sharpening the definitions they agree on 18 of 20 new items. By how many percentage points did the agreement rise?',
-          number: 30,
-          tolerance: 0.1,
-          unit: 'percentage points',
-          why: '12 ÷ 20 = 60% and 18 ÷ 20 = 90%. The rise is 90 − 60 = 30 percentage points.',
-          hint: 'Work out both agreements as percentages first.',
+          options: ['10 percentage points', '30 percentage points', '6 percentage points', '50 percentage points'],
+          answer: '30 percentage points',
+          why: '12 of 20 is 60% and 18 of 20 is 90%, so the agreement rose 30 percentage points.',
         },
         {
           q: 'The agreement between two people is 60%. What is the best next step?',
@@ -1646,6 +1717,32 @@ export default {
           options: ['The same agreement check: the percentage of cables with the same measured value', 'No check, because measured values are objective', 'A gauge R&R, because measured values need a different study than categories', 'Take the average of the three measurers and use that'],
           answer: 'A gauge R&R, because measured values need a different study than categories',
           why: 'Two measurements of the same cable are rarely equal to the millimetre, so a percentage of equal values says little. A gauge R&R separates the measuring error from the real variation. Measured values are not automatically objective.',
+        },
+        {
+          q: 'Two planners classify items with a list of two codes and agree on 17 of 20. Why does that 85% say less here than with a list of ten codes?',
+          options: ['With two codes, two people who guess already agree about half of the time', 'With two codes the items count double in the percentage', 'Two codes are harder to tell apart, so 85% says little about the definitions', 'A percentage above 80% is fine once there are at least ten codes'],
+          answer: 'With two codes, two people who guess already agree about half of the time',
+          why: 'With few codes part of the agreement is due to chance. So the same percentage is less convincing than with many codes.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You discuss an agreement check with your team. Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Agreement', 'The share of items that got the same code'],
+            ['Reproducibility', 'Two people give the same code'],
+            ['Repeatability', 'The same person gives the same code after a few days'],
+            ['Gauge R&R', 'Study for measured values instead of categories'],
+          ],
+          why: 'Agreement is the share of equal codes, reproducibility compares people, repeatability compares the same person after a few days and gauge R&R belongs to measured values.',
+        },
+        {
+          q: 'A team wants to check its measurements. Which concern measured values, so that a gauge R&R fits? Select all that apply.',
+          kind: 'all',
+          options: ['The delay reason of a request', 'The length of a cable in millimetres', 'The defect type of a rejected part', 'The weight of a package', 'The time of an action in seconds'],
+          answers: ['The length of a cable in millimetres', 'The weight of a package', 'The time of an action in seconds'],
+          why: 'Length, weight and time are measured values. A delay reason and a defect type are categories, for which you count the agreement.',
         },
       ],
       situation: {
@@ -1683,13 +1780,54 @@ export default {
           why: 'A capability figure describes a stable process, and a drift means the level changes week by week. Choosing weeks to flatten the line is cherry-picking.',
         },
       ],
-      teach: ['A baseline can say how often the process meets the customer requirement. Take a requirement, such as a quote within 10 working days, and count: the percentage within it and the opposite, defects per million opportunities (DPMO). If 30 of 40 quotes are within, that is 75%, so 25% are defects: 250,000 per million.', 'The sigma level reads the same figure on a scale. With the usual convention of a 1.5 sigma shift, 66,807 DPMO is 3 sigma and 6,210 is 4 sigma; 250,000 is about 2.2 sigma. As a sentence for the sponsor: “three of four quotes are on time, which is about 2.2 sigma”.', 'Cpk reads a stable measured process against its limits: a Cpk of 1.0 means the nearer limit sits three standard deviations from the mean, 1.33 means four. Use it for measured values with a roughly bell-shaped spread, such as lengths and weights, and use the percentage within and DPMO for counted ones. The formulas are in the Engineering modules on quality and SPC.', 'Stable before capable. Every capability number assumes the process is stable. If the run chart drifts or jumps, the figure describes nothing. The project lead decides two things: which form the sponsor understands, usually the percentage within, and whether the measurement is good enough to compare against at all.', 'Small samples make the figure shaky. With 40 quotes and 75% within, the true share could be anywhere from about 62% to 88%. Say so in the report. A target such as 95% within is clear; a sigma level with two decimals suggests a precision that the data do not have.'],
-      example: {
-        kind: 'faded',
-        text: 'The baseline: 40 quotes in four weeks, 30 of them sent within 10 working days, and the run chart is stable. The sponsor asks: “What is our sigma level, so I can compare with the plant?” A colleague from the plant says their standard is a Cpk of 1.33.',
-        ask: 'How do you express the baseline, and what do you say about comparing?',
-        reveal: 'The percentage within is 30 ÷ 40 = 75%. The defects are 25%, or 250,000 per million, which is about 2.2 sigma with the 1.5 shift convention.\n\nCpk 1.33 is a scale for roughly bell-shaped measured values, and a lead time with a long tail is a poor fit, so do not compare the two. Tell the sponsor: “Three of four quotes are on time, about 2.2 sigma. With 40 quotes the true share is between about 62% and 88%. Our target is 95%.” Show the percentage first and the sigma as its translation.',
-      },
+      parts: [
+        {
+          id: 'share',
+          title: 'The share within the requirement',
+          teach: ['Suppose you measure whether quotes leave within 10 working days. The capability of a process is how often it meets the customer requirement. Count the percentage within the requirement and the opposite, defects per million opportunities (DPMO). If 30 of 40 quotes are within, that is 75%, so 25% are defects: 250,000 per million.'],
+          why: ['A requirement splits the outcomes into two groups: within and outside. Those two shares together make the whole, so one figure immediately gives the other.'],
+          simpler: ['Think of a test with forty questions of which you got thirty right. You say: seventy-five percent right. The mistakes are the opposite, and together they make up the whole mark.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'sigma',
+          title: 'Sigma level as a scale',
+          teach: ['The sigma level reads the same figure on a scale. Sigma is the measure of spread: the more sigmas fit between the mean and the requirement, the fewer defects. With the usual convention of a 1.5 sigma shift, 66,807 DPMO is 3 sigma and 6,210 is 4 sigma; 250,000 is about 2.2 sigma. As a sentence for the sponsor: “three of four quotes are on time, which is about 2.2 sigma”.'],
+          why: ['A scale lets you put processes with different requirements and units side by side. It translates a share of defects into the number of sigmas that fit between the mean and the requirement.'],
+          simpler: ['Think of a thermometer. The temperature is a reading on a scale everyone knows. The sigma level does the same with the share of errors: it converts it to a scale on which you can lay processes side by side.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'cpk',
+          title: 'Cpk for measured values',
+          teach: ['Cpk reads a stable measured process against its limits: a Cpk of 1.0 means the nearer limit sits three standard deviations (the typical distance from a measurement to the mean) from the mean, 1.33 means four. Higher is better. Use it for measured values with a roughly bell-shaped spread, such as lengths and weights, and use the percentage within and DPMO for counted ones. You leave the calculation to a specialist.'],
+          why: ['A measured value has a mean and a spread, and Cpk sets those two against the nearer limit. With a skewed distribution with a long tail, that ratio no longer holds.'],
+          simpler: ['Think of a car driving through a narrow tunnel. If it drives close to the wall, there is little room. Cpk measures how much room is left between the car and the nearest wall, set against how much the car wobbles from side to side.'],
+          ask: ['r5', 'c0'],
+        },
+        {
+          id: 'stable',
+          title: 'Stable first, then capable',
+          teach: ['Stable before capable. Every capability number assumes the process is stable. If the run chart drifts or jumps, the figure describes nothing. The project lead decides two things: which form the sponsor understands, usually the percentage within, and whether the measurement is good enough to compare against at all.'],
+          why: ['A capability figure predicts what the process keeps doing. If the process drifts or jumps, there is no lasting level to predict.'],
+          simpler: ['Think of the average school mark of a pupil who rose strongly this year. That average describes neither the start nor the end of the year. Only when the level stays flat is one figure fair.'],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'small',
+          title: 'Small samples wobble',
+          teach: ['Small samples make the figure shaky. With 40 quotes and 75% within, the true share could be anywhere from about 62% to 88%. Say so in the report. A target such as 95% within is clear; a sigma level with two decimals suggests a precision that the data do not have.'],
+          why: ['A sample is a grab from the process and every grab differs a little. The smaller the grab, the further the true share can lie from the result.'],
+          simpler: ['Think of a poll among a small group of people in the street. If you ask only a few people, a chance group can skew the picture. That is why you say it is a rough estimate.'],
+          example: {
+            kind: 'faded',
+            text: 'The baseline: 40 quotes in four weeks, 30 of them sent within 10 working days, and the run chart is stable. The sponsor asks: “What is our sigma level, so I can compare with the plant?” A colleague from the plant says their standard is a Cpk of 1.33.',
+            ask: 'How do you express the baseline, and what do you say about comparing?',
+            reveal: 'The percentage within is 30 ÷ 40 = 75%. The defects are 25%, or 250,000 per million, which is about 2.2 sigma with the 1.5 shift convention.\n\nCpk 1.33 is a scale for roughly bell-shaped measured values, and a lead time with a long tail is a poor fit, so do not compare the two. Tell the sponsor: “Three of four quotes are on time, about 2.2 sigma. With 40 quotes the true share is between about 62% and 88%. Our target is 95%.” Show the percentage first and the sigma as its translation.',
+          },
+          ask: ['r3', 'c1'],
+        },
+      ],
       said: 'What you hear on projects: “In the plant we talk Cpk. What is yours?”',
       recall: [
         {
@@ -1719,6 +1857,37 @@ export default {
           answer: 'Give the percentage first, add the sigma level of about 2.2 and say how uncertain 40 quotes are',
           close: 'Give just the sigma level, because the sponsor asked for it and the plant uses it in its own reports',
           why: 'The percentage can be acted on and the sigma level answers the plant’s question, with the uncertainty stated. The sigma level alone is close and wins when the sponsor has a fixed report format that takes only that figure.',
+        },
+        {
+          q: 'Two processes have 6,210 and 250,000 DPMO. What does the sigma level say about the two?',
+          options: ['The second process has the higher sigma level, because 250,000 is a bigger number', 'They have the same sigma level, because sigma measures the spread and not the defects', 'The first process has the higher sigma level: fewer defects per million gives more sigma', 'You cannot say without a Cpk for both processes'],
+          answer: 'The first process has the higher sigma level: fewer defects per million gives more sigma',
+          why: 'The sigma level is another scale for the same share of defects. Fewer defects per million go with more sigmas: 6,210 DPMO is about 4 sigma and 250,000 is about 2.2 sigma.',
+        },
+        {
+          q: 'The lead times of quotes have a long tail: most are short, a few are very long. Which measure suits the baseline best?',
+          options: ['A Cpk, because a lead time is a measured value', 'The percentage within the requirement, with DPMO and sigma level as translation', 'Just the average, because a long tail does not count', 'No measure, because a skewed distribution cannot be measured'],
+          answer: 'The percentage within the requirement, with DPMO and sigma level as translation',
+          why: 'Cpk fits a roughly bell-shaped spread and a long tail fits it badly. The percentage within the requirement works for any distribution, and DPMO and sigma level translate it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You explain a baseline to the sponsor. Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Capability', 'How often the process meets the customer requirement'],
+            ['DPMO', 'Defects per million opportunities'],
+            ['Sigma level', 'The same share of defects on a scale'],
+            ['Cpk', 'Measure for stable measured values against their limit'],
+          ],
+          why: 'Capability is how often you meet the requirement, DPMO counts defects per million, the sigma level puts that on a scale and Cpk belongs to measured values.',
+        },
+        {
+          q: 'You express a baseline as a percentage within the requirement and as DPMO. Put the steps in the right order.',
+          kind: 'order',
+          items: ['Check on the run chart that the process is stable', 'Count how many quotes stay within the requirement', 'Work out the percentage within the requirement', 'Convert the opposite to defects per million'],
+          why: 'First the process must be stable, then you count, then you work out the share and its opposite gives the defects per million.',
         },
       ],
       situation: {
@@ -1764,13 +1933,46 @@ export default {
           why: 'A gap of this size usually comes from a different definition, such as the requested date against a re-confirmed date. Calling the figure false or only trusting your own data ends the conversation, and a larger sample does not fix a definition.',
         },
       ],
-      teach: ['Most numbers in a project come from somebody else: a supplier, a system, a dashboard. They look official, and they are often made for another purpose. A senior neither accepts nor rejects them, but tests them. Typical differences are another definition (on time to the confirmed date or to the requested date), another population (completed orders only) or another period.', 'Test in three steps. Ask for the definition and the source in writing. Trace a sample back, as in the basic lesson on data: 20 items are often enough to see a gap. Compare the definitions on the same items. Do it in the spirit of “help me understand”, not “you are wrong”: the owner of the number is often the ally you need.', 'When is a full measurement system analysis (MSA) worth it? Weigh what a wrong decision costs against the cost of the study. A gauge study can take days of line time. If the decision rests on a small difference or triggers a large investment, the study pays; if the effect is large and easy to reverse, it does not. Write the reasoning down.', 'Sometimes the measurement system is the finding. If two systems disagree by 20 points, or nobody can define on time, the project becomes a data quality project. That is a tollgate decision for the sponsor: continue Measure with poorer data and wider error bars, or fix the measurement first and move the dates. Present the options with their cost; do not decide alone.', 'Keep an audit trail so that the final claim survives: where each number came from, who checked it, which version and what was corrected. In Control a sceptical controller will ask for it. A number without a trail is an opinion.'],
-      example: {
-        kind: 'faded',
-        text: 'A supplier’s dashboard reports 98% on-time delivery of cable drums. You trace 20 deliveries of the last two months with the goods-received notes: 15 arrived on or before the date you requested. Your sponsor is about to write “98% on time, no problem” in the business case. A wrong decision here, such as not changing supplier, costs about 60,000 euro a year in expediting. A joint check of 50 deliveries takes two days of a buyer, about 800 euro.',
-        ask: 'What do you do, and is the joint check worth it?',
-        reveal: '15 of 20 is 75%. The dashboard probably counts against the date the supplier confirmed after the order, not against your requested date: ask for the definition and compare on the same 20. A joint sample of 50 deliveries costs 800 euro against a decision of about 60,000 euro a year, so it pays.\n\nTell the sponsor both numbers, 98% and 75%, with the two definitions, and what that means for the business case. Keep the trail: the 20 goods-received notes, the dashboard export and the definitions in the tollgate folder. If the definitions differ for good, agree one measure with the supplier, because this is a data finding, not a quarrel.',
-      },
+      parts: [
+        {
+          id: 'test',
+          title: 'Testing other people’s numbers',
+          teach: ['Suppose a supplier’s dashboard reports 98% on time, but your own count gives 75%. Most numbers in a project come from somebody else: a supplier, a system, a dashboard. They look official, and they are often made for another purpose. A senior neither accepts nor rejects them, but tests them. Typical differences are another definition (on time to the confirmed date or to the requested date), another population (completed orders only) or another period.', 'Test in three steps. Ask for the definition and the source in writing. Trace a sample back to the real work: 20 items are often enough to see a gap. Compare the definitions on the same items. Do it in the spirit of “help me understand”, not “you are wrong”: the owner of the number is often the ally you need.'],
+          why: ['A number belongs to a definition, a population and a period. If those differ, you and the maker do not mean the same thing, even if both count honestly.', 'Whoever feels accused defends their number. Whoever helps to understand gets the definition and the source along, and those are exactly what you need to explain the difference.'],
+          simpler: ['Think of two people who each name a distance, one in kilometres and the other in miles. Both are right, but the numbers differ. First you ask which unit they mean.', 'Think of a colleague showing their figures from a new system. If you say it is wrong, they close up. If you ask how they count, they simply explain it.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'msa',
+          title: 'Is a measurement study worth it',
+          teach: ['When is a full measurement system analysis (MSA) worth it? Weigh what a wrong decision costs against the cost of the study. A gauge study can take days of line time. If the decision rests on a small difference or triggers a large investment, the study pays; if the effect is large and easy to reverse, it does not. Write the reasoning down.'],
+          why: ['A study costs time and money, and a wrong decision costs money too. Only when the chance and size of that mistake outweigh the study cost is investigating the right choice.'],
+          simpler: ['Think of the choice whether to have a car inspected before a long trip. An inspection takes an hour, a breakdown on the road takes a day. The bigger the trip, the sooner the inspection pays.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'finding',
+          title: 'When the measurement is the finding',
+          teach: ['Sometimes the measurement system is the finding. If two systems disagree by 20 points, or nobody can define on time, the project becomes a data quality project. That is a tollgate decision for the sponsor: continue Measure with poorer data and wider error bars, or fix the measurement first and move the dates. Present the options with their cost; do not decide alone.'],
+          why: ['A baseline on doubtful data can be disputed later, and then the whole result falls over. The sponsor bears the consequences, so they must choose with the cost of both routes in view.'],
+          simpler: ['Think of a renovation on a floor plan with errors. You can keep building and pay later, or have the plan corrected first and push back the handover. The client decides, with the cost of both in view.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'trail',
+          title: 'The audit trail',
+          teach: ['Keep an audit trail so that the final claim survives: where each number came from, who checked it, which version and what was corrected. In Control, the last phase, a sceptical controller will ask for it. A number without a trail is an opinion.'],
+          why: ['A claim holds up if someone else can follow the road to the number. Without that road the reader has to take your word for it.'],
+          simpler: ['Think of a till receipt. Without a receipt you cannot show anywhere what you bought and for how much. With the receipt someone else can check it. That is how an audit trail works for a number.'],
+          example: {
+            kind: 'faded',
+            text: 'A supplier’s dashboard reports 98% on-time delivery of cable drums. You trace 20 deliveries of the last two months with the goods-received notes: 15 arrived on or before the date you requested. Your sponsor is about to write “98% on time, no problem” in the business case. A wrong decision here, such as not changing supplier, costs about 60,000 euro a year in expediting. A joint check of 50 deliveries takes two days of a buyer, about 800 euro.',
+            ask: 'What do you do, and is the joint check worth it?',
+            reveal: '15 of 20 is 75%. The dashboard probably counts against the date the supplier confirmed after the order, not against your requested date: ask for the definition and compare on the same 20. A joint sample of 50 deliveries costs 800 euro against a decision of about 60,000 euro a year, so it pays.\n\nTell the sponsor both numbers, 98% and 75%, with the two definitions, and what that means for the business case. Keep the trail: the 20 goods-received notes, the dashboard export and the definitions in the tollgate folder. If the definitions differ for good, agree one measure with the supplier, because this is a data finding, not a quarrel.',
+          },
+          ask: ['r3', 'c1'],
+        },
+      ],
       said: 'What you hear on projects: “The supplier’s own dashboard says 98%. Why would we not use it?”',
       recall: [
         {
@@ -1800,6 +2002,25 @@ export default {
           options: ['Proof that the baseline is correct, which closes the discussion', 'A way to show how the numbers were made and corrected, so the claim can be checked', 'A reason to refuse changes to the baseline, even honest corrections', 'The controller’s agreement in advance, so that nothing in the baseline can be disputed later'],
           answer: 'A way to show how the numbers were made and corrected, so the claim can be checked',
           why: 'A trail makes the work repeatable, so a sceptic can follow it. It does not prove the baseline is right, it does not close the baseline to honest corrections and it is not an agreement.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A supplier shows a number that differs from yours. Put the steps to test it in the right order.',
+          kind: 'order',
+          items: ['Ask for the definition and the source in writing', 'Trace a sample back to the real work', 'Compare the definitions on the same items', 'Present the options with cost to the sponsor'],
+          why: 'You start with definition and source, then check a sample, compare the definitions on the same items and only then present the options.',
+        },
+        {
+          q: 'You see a difference between two figures. Match each possible cause to an example.',
+          kind: 'match',
+          pairs: [
+            ['Another definition', 'On time to the confirmed or the requested date'],
+            ['Another population', 'Only completed orders in the count'],
+            ['Another period', 'One figure over a year, the other over a quarter'],
+            ['Measurement system as finding', 'Two systems disagree by 20 points and nobody can define on time'],
+          ],
+          why: 'A difference comes from another definition, population or period. If nobody can say what is measured, the measurement system itself is the finding.',
         },
       ],
       situation: {
