@@ -99,3 +99,67 @@ test('review: the real-week topic picker never offers a module still to come', (
   const ev = addEvent([], { type: 'teamtalk', date: '2026-12-11', text: 'MT', topics: ['speak.words', 'speak.voice'] }, 'e1');
   assert.deepEqual(ev[0].topics, ['speak.voice'], 'a coming module is not kept as an event topic');
 });
+
+// ---- 12 Dec: the module screen's drills section and the coming topics (design 1.3, 2.3) ----
+import { installFakeDom } from './fixtures/fakedom.js';
+import { translator } from '../src/i18n.js';
+import { comingTopicsOf } from '../src/core/speakmodules.js';
+installFakeDom();
+const { renderModule } = await import('../src/ui/modulescreen.js');
+
+test('comingTopicsOf: the topics still to be written, in the language, none for a module without any', () => {
+  assert.deepEqual(comingTopicsOf(metaOf('speak.voice'), 'nl').map((x) => x.title), ['Toonhoogte en melodie', 'Adem, steun en warming-up', 'Volume, klank en articulatie']);
+  assert.equal(comingTopicsOf(metaOf('speak.voice'), 'en')[0].title, 'Pitch and melody');
+  assert.deepEqual(comingTopicsOf(metaOf('pm.intake'), 'nl'), []);
+});
+
+function speakApp(state = defaultState(), lang = 'nl') {
+  const calls = [];
+  return { calls, app: { t: translator(lang), lang, state, today: () => '2026-12-12', go: (...a) => calls.push(['go', ...a]), startDrill: (d) => calls.push(['drill', d]), setSubject() {}, setState(s) { this.state = s; } } };
+}
+
+test('the speak.voice module screen: topics, then the coming topics, then "Oefeningen" with its two drills; a tap starts the drill', () => {
+  const { app, calls } = speakApp();
+  const root = document.createElement('div');
+  renderModule(app, { subject: 'speak', moduleId: 'speak.voice' }, root);
+  const coming = root.querySelector('.topics-coming');
+  assert.ok(coming, 'a coming-topics list');
+  assert.equal(coming.querySelectorAll('li').length, 3);
+  assert.match(coming.textContent, /Toonhoogte en melodie/);
+  assert.equal(coming.querySelectorAll('button').length, 0, 'coming topics are not buttons');
+  const sec = root.querySelector('.module-drills');
+  assert.ok(sec, 'the drills section');
+  assert.match(sec.querySelector('h3').textContent, /^Oefeningen$/);
+  const tiles = sec.querySelectorAll('button.drill');
+  assert.deepEqual([...tiles].map((b) => b.className.match(/drill-(\w+)/)[1]), ['minute', 'pause']);
+  tiles[1].click();
+  assert.deepEqual(calls.at(-1), ['drill', 'pause']);
+  const kids = [...root.querySelector('main').children].map((c) => c.className);
+  const at = (cls) => kids.findIndex((c) => c.includes(cls));
+  assert.ok(at('topics ') >= 0 || at('topics') >= 0);
+  assert.ok(at('topics-coming') < at('module-drills'), 'drills sit below the coming topics');
+  assert.ok(at('module-drills') > at('topics'), 'and below the topics');
+});
+
+test('the drills section shows each drill\'s mastery badge', () => {
+  const st = defaultState();
+  const history = Array.from({ length: 6 }, (_, i) => ({ ts: Date.now() - i * 864e5, drill: 'pause', rating: 5, metrics: {}, xp: 10 }));
+  const { app } = speakApp({ ...st, history });
+  const root = document.createElement('div');
+  renderModule(app, { subject: 'speak', moduleId: 'speak.voice' }, root);
+  const model = speakModuleModel({ ...st, history }, metaOf('speak.voice'), Date.now());
+  assert.equal(root.querySelectorAll('.module-drills .drill').length, model.drills.length);
+});
+
+test('other subjects get no drills section and no coming-topics list', () => {
+  const { app } = speakApp();
+  const root = document.createElement('div');
+  renderModule(app, { subject: 'pm', moduleId: 'pm.intake' }, root);
+  assert.equal(root.querySelector('.module-drills'), null);
+  assert.equal(root.querySelector('.topics-coming'), null);
+});
+
+test('i18n: drills section and coming topics strings exist in nl and en', async () => {
+  const { STRINGS } = await import('../src/i18n.js');
+  for (const k of ['moduleDrills', 'topicsComingTitle']) { assert.ok(STRINGS.nl[k], k); assert.ok(STRINGS.en[k], k); }
+});

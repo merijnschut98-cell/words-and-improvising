@@ -65,3 +65,6 @@ export function speakModuleModel(state, meta, now = Date.now()) {
     medal: medal || null,
   };
 }
+
+// The topics of a module that are still to be written, in the language; none for a module without any.
+export const comingTopicsOf = (meta, lang = 'nl') => ((meta && meta.comingTopics) || []).map((x) => ({ id: x.id, title: x.title[lang] || x.title.en }));

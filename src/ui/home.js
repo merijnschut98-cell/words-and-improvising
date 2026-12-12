@@ -198,7 +198,7 @@ function programmeCard(app) {
 }
 
 // A drill tile: icon, name, mastery and level pips.
-function drillTile(app, d) {
+export function drillTile(app, d) {
   const t = app.t;
   const s = app.state;
   return h('button', { class: `drill drill-${d}`, onclick: () => app.startDrill(d) },

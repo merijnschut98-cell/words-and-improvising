@@ -13,6 +13,8 @@ import { openerInline } from './opener.js';
 import { pathModel } from './pathmap.js';
 import { filmStep, introFilm, closeFilms, filmButton } from './film.js';
 import { guideIntro, guideIntroSeen } from './flairui.js';
+import { drillTile } from './home.js';
+import { speakModuleModel, comingTopicsOf } from '../core/speakmodules.js';
 import { topicsSection, moduleEnd, levelTestRows, continueButton } from './coursehome.js';
 
 // The module of an id, or null (a deep link or a restored session may point at
@@ -72,6 +74,25 @@ function textIntro(app, meta, model, blurb) {
       introFold(app, ps, STRINGS[app.lang === 'en' ? 'en' : 'nl'].introStart(topic)));
   }, () => {});
   return sec;
+}
+
+// A Speaking module's topics still to be written: a quiet list under the written ones, never a button.
+export function comingTopicsList(app, meta) {
+  const list = comingTopicsOf(meta, app.lang);
+  if (!list.length) return null;
+  return h('section', { class: 'topics-coming', 'aria-labelledby': 'topics-coming-title' },
+    h('h3', { class: 'topic-title', id: 'topics-coming-title' }, app.t('topicsComingTitle')),
+    h('ul', { class: 'coming-list' }, list.map((x) => h('li', { class: 'coming-row muted' }, x.title))));
+}
+
+// The drills of a Speaking module under its topics, as on the old home: the same tile, the same round.
+export function moduleDrills(app, meta) {
+  if (meta.subject !== 'speak') return null;
+  const { drills } = speakModuleModel(app.state, meta);
+  if (!drills.length) return null;
+  return h('section', { class: 'module-drills', 'aria-labelledby': 'module-drills-title' },
+    h('h3', { class: 'topic-title', id: 'module-drills-title' }, app.t('moduleDrills')),
+    h('div', { class: 'drill-grid' }, drills.map((d) => drillTile(app, d.drill))));
 }
 
 export function renderModule(app, { subject, moduleId } = {}, root) {
@@ -134,6 +155,8 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
     // The next step sits right under the intro (UI phase 5, F8), not after the path and the tests.
     continueButton(app, meta, model.next, 'btn btn-primary module-continue'),
     topicsEl,
+    comingTopicsList(app, meta),
+    moduleDrills(app, meta),
     levelTestRows(app, meta),
     moduleEnd(app, meta)));
   // Leaving the screen closes an open film, as in a lesson.

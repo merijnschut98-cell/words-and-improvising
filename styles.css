@@ -798,6 +798,9 @@ details.finder summary::-webkit-details-marker { display: none; }
 .topics { display: flex; flex-direction: column; gap: 12px; margin: 8px 0 8px; }
 .topic-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .topic-title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-base); color: var(--heading); }
+.topics-coming, .module-drills { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
+.coming-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.coming-row { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px dashed var(--border-subtle); border-radius: var(--radius-sm); overflow-wrap: break-word; min-width: 0; }
 .topic-count { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); }
 .lesson .card { margin-bottom: 12px; }
 .teach-text { font-size: var(--text-base); line-height: 1.6; margin: 8px 0; }
