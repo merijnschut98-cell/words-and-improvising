@@ -432,7 +432,7 @@ export default {
       id: 'b38',
       topic: 'benefits',
       level: 3,
-      source: { lesson: 'pm.land.hansei', quote: 'Many guides based on army practice advise spending most of the time on the last question, often 25% for the first two, 25% for the third and 50% for the fourth.' },
+      source: { lesson: 'pm.land.hansei', quote: 'advise spending most of the time on the last question: often 50%. The first two questions get 25% together, the third also 25%.' },
       q: 'An after-action review lasts 60 minutes and follows the split that many guides advise: 25% for the first two questions, 25% for the third and 50% for the fourth. How many minutes go to the third and fourth questions together?',
       number: 45,
       tolerance: 0.5,

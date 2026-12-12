@@ -1505,6 +1505,28 @@
       "design",
       "findings",
       "fatigue"
+    ],
+    "pm.land.benefits": [
+      "chain",
+      "owner",
+      "claim"
+    ],
+    "pm.land.savings": [
+      "kinds",
+      "check",
+      "people",
+      "claim"
+    ],
+    "pm.land.hansei": [
+      "aar",
+      "a3",
+      "line",
+      "point"
+    ],
+    "pm.land.yokoten": [
+      "copy",
+      "model",
+      "ready"
     ]
   }
 }

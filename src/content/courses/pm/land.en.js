@@ -88,7 +88,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A grid operator brings in the joint photo. With the team leader you write a one-page instruction: six steps, photos of the app screens, and the key point "photograph the joint before the trench is closed again". A fitter who was not there tests it; he gets stuck at step 4, which you rewrite.\n\nTraining: 30 minutes in the morning meeting on the why, then the team leader goes along on each fitter’s first job.\n\nA week later you check 20 reports: 15 complete, 5 without a joint photo. All 5 come from crews that start at 6:00, before the team leader is in. Next week a team leader starts earlier.',
+            text: 'A grid operator brings in the joint photo. With the team leader you write a one-page instruction: six steps, photos of the app screens, and the key point "photograph the joint before the trench is closed again". A fitter who was not there tests it; they get stuck at step 4, which you rewrite.\n\nTraining: 30 minutes in the morning meeting on the why, then the team leader goes along on each fitter’s first job.\n\nA week later you check 20 reports: 15 complete, 5 without a joint photo. All 5 come from crews that start at 6:00, before the team leader is in. Next week a team leader starts earlier.',
           },
           ask: ['r1', 'c1'],
         },
@@ -378,7 +378,7 @@ export default {
           rubric: [
             'Takes the fear of being watched seriously',
             'Explains what the timings are and are not for',
-            'Gives the shift lead a concrete way to hold him to it',
+            'Gives the shift lead a concrete way to follow up on it',
           ],
         },
       },
@@ -979,7 +979,7 @@ export default {
           ],
           model: '“The app may well work fine, and training may be part of it. Before we spend another round, I want to know why half of them still call. I’ll ride along with two technicians this week. If it’s skills, we train. If it’s something else, training won’t fix it.”',
           rubric: [
-            'Acknowledges his view that the app works',
+            'Acknowledges their view that the app works',
             'Holds to finding the cause before more training',
             'Proposes a quick, concrete way to find out',
           ],
@@ -1336,7 +1336,7 @@ export default {
       situation: {
         scene: 'You’re at a food plant. The new shift pattern, which crews work which hours and days, starts in six weeks. The plant manager wants to announce it in a town hall next week and “then we’re done communicating”.',
         ask: 'What do you propose?',
-        model: '“The town hall is good for the why. But people will ask their shift lead what it means for their weekends. Can we brief the shift leads first, with an FAQ, a sheet of likely questions and answers, so they can answer? Then the town hall, then each shift lead talks to his team in the shift start. And in week three we ask a few operators what they understood.”',
+        model: '“The town hall is good for the why. But people will ask their shift lead what it means for their weekends. Can we brief the shift leads first, with an FAQ, a sheet of likely questions and answers, so they can answer? Then the town hall, then each shift lead talks to their team in the shift start. And in week three we ask a few operators what they understood.”',
         rubric: [
           'Keeps the town hall for the why but adds more moments',
           'Briefs and equips the shift leads before their teams',
@@ -1349,7 +1349,7 @@ export default {
           ],
           model: '“The town hall is a good start; everyone hears it from you. But people really make up their minds talking to their own shift lead. I’d like to give the shift leads a one-page Q and A and fifteen minutes at each shift start. That stirs up less than six weeks of rumours.”',
           rubric: [
-            'Acknowledges the value of the town hall and his concern',
+            'Acknowledges the value of the town hall and their concern',
             'Holds to more than one moment of communication',
             'Proposes a light, concrete follow-up through the shift leads',
           ],
@@ -1524,7 +1524,7 @@ export default {
       situation: {
         scene: 'You’re at a grid operator, the regional power network company. Your project ends in four weeks. The new readiness check works, but you still chair the weekly review. The team leader who should take over says: “It works fine like this, why change it?”',
         ask: 'What do you do?',
-        model: '“Because in four weeks I’m gone, and I want it to keep working without me.” Then I’d agree a short checklist of what he must be able to do alone, let him chair next week with me beside him, and ask what he needs to make time for it. If he can’t get that time, I’d raise it with the sponsor now, not in week four.',
+        model: '“Because in four weeks I’m gone, and I want it to keep working without me.” Then I’d agree a short checklist of what they must be able to do alone, let them chair next week with me beside them, and ask what they need to make time for it. If they can’t get that time, I’d raise it with the sponsor now, not in week four.',
         rubric: [
           'Makes the reason for handing over clear',
           'Starts a stepwise handover with a checklist',
@@ -1536,7 +1536,7 @@ export default {
             '“And when you’re gone and it falls apart, they’ll blame me, not you.”',
           ],
           model: '“Thank you, and that’s exactly the risk: it works because I chair it. In four weeks I’m gone. Let’s switch now: you chair from next week, and I sit next to you for three weeks. If something goes wrong, it happens while I’m still here to help fix it.”',
-          rubric: ['Acknowledges his workload and his fear of blame', 'Holds to handing over before he leaves', 'Proposes a concrete, supported transition'],
+          rubric: ['Acknowledges their workload and their fear of blame', 'Holds to handing over before they leave', 'Proposes a concrete, supported transition'],
         },
       },
       sayIt: 'Explain to a client manager in 60 seconds how you hand over a new process so it keeps running after you leave.',
@@ -1636,23 +1636,23 @@ export default {
         {
           q: 'At the handover the client proposes: “just call us if it goes wrong”. Why do you prefer to agree a trigger up front for coming back?',
           options: [
-            'So that the owner does not have to watch the KPI himself',
+            'So that the owner does not have to watch the KPI themselves',
             'Because a trigger guarantees that the result stays above the agreed level',
             'So that coming back is a plan and not a sign of failure',
             'So that you can step back in before the owner has noticed the dip',
           ],
           answer: 'So that coming back is a plan and not a sign of failure',
-          why: 'An agreed trigger, such as three weeks under 85%, makes coming back normal and on time. “Just call” leaves the owner unsure when he may call. A trigger replaces neither the owner’s own KPI review nor guarantees a result.',
+          why: 'An agreed trigger, such as three weeks under 85%, makes coming back normal and on time. “Just call” leaves the owner unsure when they may call. A trigger replaces neither the owner’s own KPI review nor guarantees a result.',
         },
         {
           q: 'At the follow-up after three months on-time delivery has slid from 90% to 81%. What do you do?',
           options: [
             'Take over the KPI review yourself until the result is back at 90%',
-            'Help the owner find out what has changed and let him act',
+            'Help the owner find out what has changed and let them act',
             'Tell the sponsor the results did not hold and offer a second phase',
             'Run a short improvement round on the slipping steps with your own team',
           ],
-          answer: 'Help the owner find out what has changed and let him act',
+          answer: 'Help the owner find out what has changed and let them act',
           why: 'Fixing it yourself takes ownership away from the person who must sustain it. Some slippage is normal; what matters is that the owner sees it and acts.',
         },
         {
@@ -1691,17 +1691,17 @@ export default {
       situation: {
         scene: 'You’re at a grid operator, the regional power network company, at the three-month follow-up of your readiness-check project. Cancelled jobs, as a share of planned jobs, went from 18% to 7% during the project, and are now 12%. The owner looks embarrassed.',
         ask: 'How do you run this conversation?',
-        model: '“Twelve is still a lot better than eighteen, and some slipping is normal. Let’s look at what changed since the summer.” Then go through it with him: new people, skipped checks, cancelled reviews. Let him pick the actions, agree when we look again, and agree a trigger for when he calls me in between.',
+        model: '“Twelve is still a lot better than eighteen, and some slipping is normal. Let’s look at what changed since the summer.” Then go through it with them: new people, skipped checks, cancelled reviews. Let them pick the actions, agree when we look again, and agree a trigger for when they call me in between.',
         rubric: [
           'Takes the embarrassment away and treats some slipping as normal',
-          'Looks for what changed together, without fixing it himself',
+          'Looks for what changed together, without fixing it yourself',
           'Lets the owner choose actions and agrees a next check and trigger',
         ],
         pushback: {
           lines: ['“It’s been busy, okay? The storms, the holidays. It’ll come back down on its own.”', '“I don’t need a lecture. I know it slipped.”'],
           model: '“No lecture; 12 is still far better than 18, and it’s been a busy quarter. I’m curious what changed: is the check still done every week? If we find the one step that dropped out, we fix it together today, and agree how you’ll spot it next time.”',
           rubric: [
-            'Acknowledges the busy period and his embarrassment',
+            'Acknowledges the busy period and their embarrassment',
             'Names the slip factually, without blame',
             'Proposes a joint look and a signal for next time',
           ],
@@ -1726,7 +1726,7 @@ export default {
           options: [
             'Finding out which operators do not do their work well and noting it',
             'Being visible on the floor, so people know the boss is watching',
-            'Collecting yesterday’s production figures on the spot for his own report',
+            'Collecting yesterday’s production figures on the spot for their own report',
             'Seeing whether the work runs to standard and helping where it sticks',
           ],
           answer: 'Seeing whether the work runs to standard and helping where it sticks',
@@ -1791,7 +1791,7 @@ export default {
       said: 'What you hear in projects: “I don’t have time to walk rounds. I’m in meetings all day.”',
       recall: [
         {
-          q: 'A supervisor works a 480-minute shift. Take the rough split quoted from Mann for this layer. Of that, 30 minutes go to the start-of-shift meeting and 60 minutes to the gemba walk. How many minutes of standard work are left for his other fixed checks?',
+          q: 'A supervisor works a 480-minute shift. Take the rough split quoted from Mann for this layer. Of that, 30 minutes go to the start-of-shift meeting and 60 minutes to the gemba walk. How many minutes of standard work are left for the other fixed checks?',
           number: 150,
           tolerance: 1,
           unit: 'min',
@@ -1867,9 +1867,9 @@ export default {
         ask: 'How do you raise this with Erik, and what do you propose?',
         model: '“Erik, the boards work, but the team leaders are watching you. They don’t see you there, so they think it doesn’t count. I propose: three times a week, twenty minutes past two boards, with one question per board: ‘What is holding you back?’ I’ll walk with you the first two times. Which meetings could get shorter for it?”',
         rubric: [
-          'Is honest about the effect of his absence on the team leaders',
+          'Is honest about the effect of their absence on the team leaders',
           'Proposes a small, doable rhythm with one concrete question',
-          'Helps him free up time instead of only asking for more',
+          'Helps them free up time instead of only asking for more',
         ],
         pushback: {
           lines: [
@@ -2055,13 +2055,13 @@ export default {
           ],
           model: '“That may work well there. Here the question is whether a 7:00 problem reaches you by 10:00. With four layers that gets hard. Let’s start with three and review after six weeks. Teams can work for the furthest crews, but a fixed board at the main depot keeps it visible for everyone.”',
           rubric: [
-            'Acknowledges his experience without just adopting it',
+            'Acknowledges their experience without just adopting it',
             'Tests the design against how fast escalation happens',
             'Proposes a trial with a review and a practical mix for spread-out crews',
           ],
         },
       },
-      sayIt: 'Explain to a plant manager in 60 seconds how tiered meetings get a 6 a.m. problem to him before 10.',
+      sayIt: 'Explain to a plant manager in 60 seconds how tiered meetings get a 6 a.m. problem to the plant manager before 10.',
       terms: [
         {
           term: 'Tiered meetings',
@@ -2153,7 +2153,7 @@ export default {
         {
           q: 'On a welding line complaints about welds rise, while the audit questions are about tidiness. Which question do you add?',
           options: [
-            '“Does the operator know the welding standard by heart and can he explain it?”',
+            '“Does the operator know the welding standard by heart and can they explain it?”',
             '“Is the workplace file of the welding line complete and signed by the team leader?”',
             '“Has the welding line been approved by quality this year?”',
             '“Are current and wire speed set to the values of the control plan?”',
@@ -2170,7 +2170,7 @@ export default {
           why: '4 × 21 = 84; 3 × 4 = 12; 1 × 2 = 2; 84 + 12 + 2 = 98 audits.',
         },
         {
-          q: 'During a layered audit the plant manager sees an operator skip a key step. What does he do first?',
+          q: 'During a layered audit the plant manager sees an operator skip a key step. What does the plant manager do first?',
           options: [
             'Note it and pass it to the department leader at the end of the day',
             'Plan a repeat training for the shift in the following week',
@@ -2232,7 +2232,7 @@ export default {
           ],
           model: '“Understandable. But thirty questions ticked off in three quarters of an hour cover less than eight that are really looked at. According to summaries, CQI-8 leaves the questions to us, based on risk. We record for every dropped question why, and the rest goes into the weekly audit. Then you can show the customer how we chose.”',
           rubric: [
-            'Acknowledges the customer’s demand and his personal risk',
+            'Acknowledges the customer’s demand and their personal risk',
             'Shows that fewer but better questions cover more',
             'Proposes justifying and recording the choices',
           ],
@@ -2251,27 +2251,78 @@ export default {
     {
       id: 'pm.land.benefits',
       gist: 'A project delivers output; the benefit is the measurable improvement afterwards, so measure it from a starting point and have someone steer it.',
-      pictures: [{ id: 'pm.land.benefits.chain', after: 1, alt: 'Chain from output via outcome to benefit, with an example at each step.' }],
       title: 'Benefits: from delivered to delivering',
       pre: [
         {
           q: 'Your project has delivered a new changeover process: standardised work, a changeover cart and trained operators. Is the benefit realised with that?',
-          options: ['No, the benefit is the measurable gain, such as shorter changeover times', 'Yes, because the whole scope has been delivered and signed', 'Yes, as soon as the operators do the new process right once', 'No, not until the controller has seen the saving in the books'],
+          options: [
+            'No, the benefit is the measurable gain, such as shorter changeover times',
+            'Yes, because the whole scope has been delivered and signed',
+            'Yes, as soon as the operators do the new process right once',
+            'No, not until the controller has seen the saving in the books',
+          ],
           answer: 'No, the benefit is the measurable gain, such as shorter changeover times',
           why: 'What you deliver is a means. The benefit is the measurable improvement the organisation gets from it afterwards; the controller only comes in at the money, and that is a next question.',
         },
       ],
-      teach: [
-        'Benefits realisation is the work of making sure the improvement a project promises actually arrives after delivery. The idea comes from programme management, among others from Gerald Bradley, who wrote a book on it in 2006.\n\nA simple chain helps: output, outcome, benefit. Output is what the project delivers: a standard, a board, a training. On its own it yields nothing yet.',
-        'The outcome is the change: people work differently, changeovers follow the standard, the team holds a start-of-shift meeting every morning. The benefit is the measurable improvement the organisation gets from that: 30% shorter changeovers, 2 percentage points less scrap, €40,000 a year.\n\nEvery benefit needs a baseline, the level before the project, and an agreed way and moment of measuring. How to tell a real effect from noise is in Close: proving results; here the point is who keeps measuring once you are gone.',
-        'Benefits usually come after go-live and grow slowly. A new changeover method is still awkward in week one; only after a few months do you see the full gain. That is why benefits realisation is often work for after the project.\n\nThe benefit owner is the person in the line responsible for the benefit coming in. Usually the sponsor or the manager of the process, never the consultant. You will be gone; the benefit must stay.',
-        'Record per benefit: what it is, how you measure it, the baseline, the target, when you expect it, and who owns it. One line per benefit in a table is enough. In DMAIC you measure them in Control against the baseline from Measure, with the same definition.\n\nThis fits Lean: in an A3, the problem-solving sheet on one A3 page, the target and the check are also set up front. You know beforehand what success is, rather than hunting for the nicest number afterwards.',
-        'What often goes wrong: all attention goes to delivery, and nobody measures six months later whether the benefit is there. Or the project claims a saving that really comes from higher volumes.\n\nExperts argue whether to express benefits in euros. Finance people want that; others say safety or quality are benefits too, even when the amount is hard to pin down. Sharp question for the sponsor: “Which number will show you in six months that this project was worth it?”',
+      parts: [
+        {
+          id: 'chain',
+          title: 'Output, outcome and benefit',
+          teach: [
+            'A project delivers a new changeover process: standardised work, a changeover cart and trained operators. Is the improvement in? Not yet. Benefits realisation is the work of making sure the improvement a project promises actually arrives after delivery. The idea comes from programme management, among others from Gerald Bradley, who wrote a book on it in 2006.',
+            'A simple chain helps: output, outcome, benefit. Output is what the project delivers: a standard, a board, a training. On its own it yields nothing yet. The outcome is the change: people work differently, changeovers follow the standard, the team holds a short meeting at the board every morning. The benefit is the measurable improvement the organisation gets from that: 30% shorter changeovers or €40,000 a year.',
+          ],
+          why: [
+            'A project promises an improvement and delivers means, but the improvement only arises when people start working differently. That is why the work stays open until after delivery.',
+            'A cart or training changes nothing while nobody uses it. Only the change in behaviour moves performance, and that movement is what you can measure as benefit.',
+          ],
+          simpler: [
+            'Think of new running shoes you get as a present. The present alone doesn’t make you fitter. Only when you go running every week do you notice a difference. The shoes are what you got, the running is what you do differently.',
+            'Think of a gardener with new raised beds and seeds. They have been delivered, but nothing grows. Only when the gardener waters and weeds every week does anything change, and the harvest they weigh is the measurable result.',
+          ],
+          pictures: [{ id: 'pm.land.benefits.chain', alt: 'Chain from output via outcome to benefit, with an example at each step.' }],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'owner',
+          title: 'Baseline and owner',
+          teach: [
+            'Every benefit needs a baseline, the level before the project, and an agreed way and moment of measuring. Without a starting point every claim is an opinion. Benefits usually come after go-live and grow slowly: a new changeover method is still awkward in week one; only after a few months do you see the full gain.',
+            'The benefit owner is the person in the line responsible for the benefit coming in. Usually the sponsor, the one who commissioned the project, or the manager of the process, never the consultant. You will be gone; the benefit must stay. Record per benefit: what it is, how you measure it, the baseline, the target, when you expect it and who owns it. One line per benefit in a table is enough.',
+          ],
+          why: [
+            'Without a starting point you cannot show a difference, and a starting point rebuilt afterwards leans on people with a stake in it. That is why you fix the measurement before the project changes the process.',
+            'Benefits come in once the project team has left. Someone who stays and runs the process has to steer them, otherwise nobody is responsible when the benefit falls short.',
+          ],
+          simpler: [
+            'Think of someone who wants to lose weight. If they don’t note their weight before they begin, they can only say later that they feel lighter. Only with the number from the first day can they show what the eating and exercise did.',
+            'Think of a builder who lays a roof and then leaves. The resident, not the builder, notices whether the roof keeps leaking and chases it up. In the same way a benefit belongs to someone who stays.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'claim',
+          title: 'Working out a benefit',
+          teach: [
+            'What often goes wrong: all attention goes to delivery, and nobody measures six months later whether the benefit is there. Or the project claims a saving that really comes from higher volumes. In DMAIC, the five-phase approach, you measure benefits in the last phase, Control, against the baseline from the second, Measure, with the same definition. An A3, the problem-solving sheet on one A3 page, also sets the target and the check up front.',
+            'Experts argue whether to express benefits in euros. Finance people want that; others say safety or quality are benefits too, even when the amount is hard to pin down. Sharp question for the sponsor: “Which number will show you in six months that this project was worth it?”',
+          ],
+          why: [
+            'After delivery attention moves to the next project, and nobody is appointed to keep measuring. A rise caused by volume looks like an improvement if you don’t use a baseline and the same definition.',
+            'What cannot be caught in euros, such as safety, then falls outside the weighing. A number named up front forces the sponsor to say what they actually want to achieve.',
+          ],
+          simpler: [
+            'Think of moving house. All attention goes to the removal van and the last box. Whether you really live better after half a year, nobody asks any more, and whatever happens to look better gets credited to the move.',
+            'Think of a baker who only counts turnover. What customers think of the bread is harder to count and drops out of sight. Whoever says up front which number shows success looks more honestly.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a packaging company your project delivered a new set-up procedure for the sealing machines.\n\nOutput: the procedure, a set-up card per product and ten trained operators.\nOutcome: every changeover follows the card; the team leader checks it on their round.\nBenefit: less scrap. Baseline over three months: 4.0% of 6,000,000 packs a year. Target: 2.5%.\n\nWork out the expected benefit if the target is met: 4.0% − 2.5% = 1.5 percentage points. 1.5% of 6,000,000 = 90,000 fewer scrapped packs a year. Material costs €0.30 per pack: 90,000 × €0.30 = €27,000 a year.\n\nBenefit owner: the production manager. Measurement: after three and after six months, in the monthly report.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a packaging company your project delivered a new set-up procedure for the sealing machines.\n\nOutput: the procedure, a set-up card per product and ten trained operators.\nOutcome: every changeover follows the card; the team leader checks it on his round.\nBenefit: less scrap. Baseline over three months: 4.0% of 6,000,000 packs a year. Target: 2.5%.\n\nWork out the expected benefit if the target is met: 4.0% − 2.5% = 1.5 percentage points. 1.5% of 6,000,000 = 90,000 fewer scrapped packs a year. Material costs €0.30 per pack: 90,000 × €0.30 = €27,000 a year.\n\nBenefit owner: the production manager. Measurement: after three and after six months, in the monthly report.',
-      },
       said: 'What you hear in projects: “The project is done, everything is delivered. What happens next is no longer our problem.”',
       recall: [
         {
@@ -2284,21 +2335,59 @@ export default {
         },
         {
           q: 'A changeover project delivers a cart, a training and a new standard and achieves a saving of € 30,000 a year. Which of these is the outcome, and not an output or benefit?',
-          options: ['The new changeover cart the project built for line 2 and handed over', 'A saving of € 30,000 a year on scrapped material, as the controller sees it', 'The training that the operators took last month in the classroom', 'That the operators do every changeover to the new standard'],
+          options: [
+            'The new changeover cart the project built for line 2 and handed over',
+            'A saving of € 30,000 a year on scrapped material, as the controller sees it',
+            'The training that the operators took last month in the classroom',
+            'That the operators do every changeover to the new standard',
+          ],
           answer: 'That the operators do every changeover to the new standard',
           why: 'An outcome is changed behaviour. The cart and the training are output; the saving is the benefit.',
         },
         {
           q: 'The project delivers in March, but the benefit only comes in over the months after. Who should be the benefit owner?',
-          options: ['The consultant who led the project and knows the figures best', 'The sponsor or manager in the line who steers the process', 'The controller, because he keeps the figures and reports on them', 'The steering group as a whole, so the benefit is widely supported'],
+          options: [
+            'The consultant who led the project and knows the figures best',
+            'The sponsor or manager in the line who steers the process',
+            'The controller, because they keep the figures and reports on them',
+            'The steering group as a whole, so the benefit is widely supported',
+          ],
           answer: 'The sponsor or manager in the line who steers the process',
           why: 'Benefits often only come after the project; someone who stays must steer them. The controller guards the figure, but does not steer the process.',
         },
         {
           q: 'The project is already under way and someone says: “we can reconstruct the baseline later”. Why do you prefer to record it now?',
-          options: ['Because the controller has made it mandatory for projects of this size', 'Because the steering group would otherwise not approve the project', 'Because otherwise you cannot show afterwards what the project delivered', 'Because the operators then still remember how the process ran before'],
+          options: [
+            'Because the controller has made it mandatory for projects of this size',
+            'Because the steering group would otherwise not approve the project',
+            'Because otherwise you cannot show afterwards what the project delivered',
+            'Because the operators then still remember how the process ran before',
+          ],
           answer: 'Because otherwise you cannot show afterwards what the project delivered',
           why: 'Without a starting point every claim is an opinion. A baseline reconstructed afterwards uses the memory of people who have a stake in it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A project for a new planning is finished. Match each example to its step in the chain.',
+          kind: 'match',
+          pairs: [
+            ['A planning board and a training for the planners', 'Output'],
+            ['The planners work from the board every day', 'Outcome'],
+            ['Two percentage points fewer late deliveries', 'Benefit'],
+          ],
+          why: 'What the project delivers is output, the changed way of working is the outcome, and the measurable improvement that follows is the benefit.',
+        },
+        {
+          q: 'You want a benefit to stick. Put the steps in the right order.',
+          kind: 'order',
+          items: [
+            'Record the baseline with a fixed definition',
+            'Agree the measurement moment and the benefit owner',
+            'Measure after three and after six months against the baseline',
+            'Have the benefit owner report the difference to the sponsor',
+          ],
+          why: 'First the starting point and the agreements, then the measurement, and only then the difference. Without a baseline or an owner there is nothing to compare or steer.',
         },
       ],
       situation: {
@@ -2319,7 +2408,7 @@ export default {
           rubric: [
             'Acknowledges the need for a number',
             'Turns the claim into an expectation with a measurement date',
-            'Points out the risk to the sponsor himself',
+            'Points out the risk to the sponsor directly',
           ],
         },
       },
@@ -2335,32 +2424,104 @@ export default {
     {
       id: 'pm.land.savings',
       gist: 'A hard saving shows in the profit and loss account; freed-up hours stay soft until you sell more with them or cut costs.',
-      pictures: [{ id: 'pm.land.savings.kinds', after: 1, alt: 'Outline of savings: hard savings, visible in the profit and loss account, and soft savings, split into cost avoidance and freed capacity.' }],
       title: 'Hard and soft savings',
       pre: [
         {
           q: 'After a SMED project a press can run 6 hours more per week, but there is no extra demand now. What is that gain financially?',
-          options: ['A hard saving, because the changeover time really is shorter', 'An extra cost, because the project has cost money and hours', 'A hard saving, as soon as the controller has seen the figure', 'Freed capacity, which only becomes money when you use it'],
+          options: [
+            'A hard saving, because the changeover time really is shorter',
+            'An extra cost, because the project has cost money and hours',
+            'A hard saving, as soon as the controller has seen the figure',
+            'Freed capacity, which only becomes money when you use it',
+          ],
           answer: 'Freed capacity, which only becomes money when you use it',
           why: 'Hours nobody needs do not lower the costs. They become money when you sell more with them or cut costs with them; the controller looks at costs, not at hours.',
         },
       ],
-      teach: [
-        'In Close you saw that freed hours only become money when something changes on the books. Controllers draw a sharp line here. Hard savings are money really no longer spent and visible in the profit and loss account: less material thrown away, less overtime paid, a rented warehouse given up.\n\nSoft savings are valuable but not directly visible in costs. Cost avoidance and freed capacity are the best-known forms.',
-        'Cost avoidance: money you don’t have to spend, such as a second machine you don’t need to buy because the first can now do enough. Real money, but it never shows as a fall in costs.\n\nFreed capacity: hours of people or machines that come free. They only become money when you use them: sell more, stop overtime, not renew a temp. Otherwise it is just room.',
-        'Have every saving checked by the controller, the finance person who guards the company’s numbers. He will ask two things. Recurring or one-off? A lower stock frees cash once; only the lower holding costs come back every year. And from when? If the Saturday shift stops in April, this year saves nine months; the run rate, the full-year amount from then on, is twelve.\n\nA saving the controller has approved survives the steering group; one from your own spreadsheet turns into a debate about assumptions.',
-        'A Lean principle belongs here: improving must not lead to layoffs of the people who improve. Many Lean authors, including James Womack and Daniel Jones in Lean Thinking (1996), advise promising that up front. Whoever loses his job through kaizen never joins in again.\n\nSo you deploy freed people on growth, on vacancies that arise anyway, or in an improvement team. The money then comes through growth or natural turnover, not layoffs.',
-        'What often goes wrong: a project adds up freed hours times an hourly rate and calls it savings. The controller sees no fall in costs, and the project loses credibility.\n\nExperts differ on soft savings: some leave them out of a project’s return, others include them, listed separately. Be open about which kind you mean. Sharp question to yourself: “Which cost line in the budget goes down because of this, and from when?”',
+      parts: [
+        {
+          id: 'kinds',
+          title: 'Hard and soft savings',
+          teach: [
+            'A metalworking company stops its Saturday shift. That money really stops going out. Controllers, the finance people, draw a sharp line here. Hard savings are money really no longer spent and visible in the profit and loss account: less material thrown away, less overtime paid, a rented warehouse given up.',
+            'Soft savings are valuable but not directly visible in costs. There are two forms. Cost avoidance: money you don’t have to spend, such as a second machine you don’t need to buy because the first can now do enough. Real money, but it never shows as a fall. Freed capacity: hours of people or machines that come free. Only money when you use them.',
+          ],
+          why: [
+            'Bookkeeping only shows what is really spent. So only what disappears from the costs shows up as profit on paper.',
+            'You don’t spend money you otherwise would have spent, or time frees up that earns nothing yet. The costs that were already there don’t fall, so the controller sees nothing of it.',
+          ],
+          simpler: [
+            'Think of a family that cancels a subscription. Every month less leaves the bank account, and you can see it. That is something quite different from a cupboard full of things you rarely use.',
+            'Think of a house with an empty guest room. You save nothing as long as you do nothing with it. Only when you rent the room out does money come in. And a room you don’t have to build keeps money in your pocket.',
+          ],
+          pictures: [
+            {
+              id: 'pm.land.savings.kinds',
+              alt: 'Outline of savings: hard savings, visible in the profit and loss account, and soft savings, split into cost avoidance and freed capacity.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'check',
+          title: 'The controller checks',
+          teach: [
+            'Have every saving checked by the controller, the finance person who guards the company’s numbers. They will ask two things. Recurring or one-off? A lower stock frees cash once; only the lower holding costs come back every year. And from when? If the Saturday shift stops in April, this year saves nine months; the run rate, the full-year amount from then on, is twelve.',
+            'A saving the controller has approved survives the steering group, the meeting of the people who commissioned the project; one from your own spreadsheet turns into a debate about assumptions. That way the project has a number that stays standing.',
+          ],
+          why: [
+            'A saving is only real when the books follow it. When the money comes in, and whether it comes back every year, decides what the saving is worth.',
+            'The controller knows the books and the assumptions, and the steering group trusts a number that has been checked. A number the finance side has approved does not need defending.',
+          ],
+          simpler: [
+            'Think of a wedding budget where the treasurer checks every item. A discount that applies only once you don’t count every year. And a discount from June counts for only half of this year. That gives you an honest number.',
+            'Think of counting the till at the end of the day. What the manager notes down can be disputed. What the cashier has counted and signed stays standing.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'people',
+          title: 'Freed people, no layoffs',
+          teach: [
+            'A Lean principle belongs here: improving must not lead to layoffs of the people who improve. Many Lean authors, including James Womack and Daniel Jones in Lean Thinking (1996), advise promising that up front. Whoever loses their job through kaizen, improving step by step, never joins in again. So you deploy freed people on growth, on vacancies that arise anyway, or in an improvement team. The money comes through growth or natural turnover, not layoffs.',
+          ],
+          why: [
+            'Whoever loses their job by improving sees improving as a danger and keeps their ideas to themselves. Without the people on the floor, improving stops.',
+          ],
+          simpler: [
+            'Think of a works fire brigade that uses water sparingly. If every firefighter were dismissed after a successful job, nobody would put out fires quickly any more. Give the people who have time left a new task instead.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'claim',
+          title: 'No hours times a rate',
+          teach: [
+            'What often goes wrong: a project adds up freed hours times an hourly rate and calls it savings. The controller sees no fall in costs, and the project loses credibility. Experts differ on soft savings: some leave them out of a project’s return, others include them, listed separately. Be open about which kind you mean. Sharp question to yourself: “Which cost line in the budget goes down because of this, and from when?”',
+          ],
+          why: [
+            'An hourly rate turns free time into money that has not been earned yet. As long as the costs don’t fall, the number is wrong, and a wrong number costs you trust in the rest.',
+          ],
+          simpler: [
+            'Think of someone who says they can save an hour a day on commuting and that it is worth money. Nothing more is on their account. Only when they use that hour for extra jobs does anything change.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a metalworking company a SMED project, quick changeover, has halved changeover time on the big press. The project wants to report “€150,000 savings”. You take it apart with the controller.\n\nHard: the Saturday shift to catch up on backlog is no longer needed. Four operators × 8 hours × €45 an hour = €1,440 per Saturday. That was 40 Saturdays a year: 40 × €1,440 = €57,600.\nCost avoidance: the planned second press of €400,000 is no longer needed. Real money, but listed separately.\nFreed capacity: 5 hours a week still spare on the press. No money until sales brings in orders for it.\n\nIn the steering group: €57,600 hard a year, an avoided investment, and capacity for growth.',
+          },
+          ask: ['r1', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a metalworking company a SMED project, quick changeover, has halved changeover time on the big press. The project wants to report “€150,000 savings”. You take it apart with the controller.\n\nHard: the Saturday shift to catch up on backlog is no longer needed. Four operators × 8 hours × €45 an hour = €1,440 per Saturday. That was 40 Saturdays a year: 40 × €1,440 = €57,600.\nCost avoidance: the planned second press of €400,000 is no longer needed. Real money, but listed separately.\nFreed capacity: 5 hours a week still spare on the press. No money until sales brings in orders for it.\n\nIn the steering group: €57,600 hard a year, an avoided investment, and capacity for growth.',
-      },
       said: 'What you hear in projects: “Surely we just count those freed hours as savings? Everyone does.”',
       recall: [
         {
           q: 'An improvement in the warehouse means a second forklift does not have to be bought. What kind of saving is that?',
-          options: ['A hard saving in this year’s profit and loss account', 'Freed capacity of the forklift drivers in the warehouse', 'Cost avoidance: real money, but no drop in existing costs', 'No saving, because the forklift had not been bought yet and so cost nothing'],
+          options: [
+            'A hard saving in this year’s profit and loss account',
+            'Freed capacity of the forklift drivers in the warehouse',
+            'Cost avoidance: real money, but no drop in existing costs',
+            'No saving, because the forklift had not been bought yet and so cost nothing',
+          ],
           answer: 'Cost avoidance: real money, but no drop in existing costs',
           why: 'You do not spend money you otherwise would have spent; current costs do not fall. That is why it is not a hard saving, but it is real money.',
         },
@@ -2374,15 +2535,50 @@ export default {
         },
         {
           q: 'The project wants to report a € 150,000 saving to the steering group. Why do you have the controller check it first?',
-          options: ['So that the figure is credible when someone in the steering group probes', 'Because the controller decides which projects get budget next year', 'So that the full-year amount can already be reported from the first month on', 'So that the controller can include the saving in his own budget'],
+          options: [
+            'So that the figure is credible when someone in the steering group probes',
+            'Because the controller decides which projects get budget next year',
+            'So that the full-year amount can already be reported from the first month on',
+            'So that the controller can include the saving in their own budget',
+          ],
           answer: 'So that the figure is credible when someone in the steering group probes',
           why: 'A figure that the finance side has approved survives critical questions; a figure from your own spreadsheet becomes a discussion about assumptions.',
         },
         {
           q: 'A kaizen frees two operators and the controller wants to make the saving hard. What fits Lean?',
-          options: ['Dismiss them, because then the saving is hard straight away', 'Deploy them on growth, open vacancies or an improvement team', 'Leave them where they are, so the line has a reserve of operators', 'Move them to a temp agency until there is work again'],
+          options: [
+            'Dismiss them, because then the saving is hard straight away',
+            'Deploy them on growth, open vacancies or an improvement team',
+            'Leave them where they are, so the line has a reserve of operators',
+            'Move them to a temp agency until there is work again',
+          ],
           answer: 'Deploy them on growth, open vacancies or an improvement team',
-          why: 'Whoever loses his job through improving stops improving. The money then comes through growth or natural turnover, not through dismissal.',
+          why: 'Whoever loses their job through improving stops improving. The money then comes through growth or natural turnover, not through dismissal.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You explain the kinds of saving to a project lead. Match each description to the term.',
+          kind: 'match',
+          pairs: [
+            ['Less overtime paid, visible in the profit and loss account', 'Hard savings'],
+            ['A machine you don’t have to buy', 'Cost avoidance'],
+            ['Hours on a machine that come free but earn nothing yet', 'Freed capacity'],
+          ],
+          why: 'What disappears from the costs is hard, what you don’t have to spend is cost avoidance, and what comes free but is not used is freed capacity.',
+        },
+        {
+          q: 'A project reduces scrap and overtime, cancels a rented warehouse and frees an hour of machine time a day. Which items are hard savings? Select all the right answers.',
+          kind: 'all',
+          options: [
+            'Less material thrown away through less scrap',
+            'An extra hour of machine time a day',
+            'Less overtime paid',
+            'The second press that no longer needs to be bought',
+            'The cancelled rent of the extra warehouse',
+          ],
+          answers: ['Less material thrown away through less scrap', 'Less overtime paid', 'The cancelled rent of the extra warehouse'],
+          why: 'Less material, less overtime and a cancelled rent really fall in the costs. Freed machine time and a press you don’t have to buy are soft savings.',
         },
       ],
       situation: {
@@ -2420,29 +2616,91 @@ export default {
     {
       id: 'pm.land.hansei',
       gist: 'Hansei is honest reflection on what you could have done better, even after success; a learning point counts only when it changes something lasting.',
-      pictures: [{ id: 'pm.land.hansei.review', after: 1, alt: 'The four questions of an after-action review, in order.' }],
       title: 'Reflecting: hansei and the after-action review',
       pre: [
         {
           q: 'The project nearly reached its goal and the client is satisfied. The sponsor wants to close without a review. What still belongs to it according to hansei?',
-          options: ['Nothing more, because reflecting is for projects that failed', 'Honestly looking at what could have been better, even if it went well', 'A party with the team to celebrate the result and thank everyone', 'A satisfaction survey with the client to prove the success'],
+          options: [
+            'Nothing more, because reflecting is for projects that failed',
+            'Honestly looking at what could have been better, even if it went well',
+            'A party with the team to celebrate the result and thank everyone',
+            'A satisfaction survey with the client to prove the success',
+          ],
           answer: 'Honestly looking at what could have been better, even if it went well',
           why: 'Hansei is reflection on your own shortcomings, especially after a success. A party or satisfaction survey celebrates or proves, but teaches nothing.',
         },
       ],
-      teach: [
-        'Hansei is Japanese for reflection: honestly looking at what you yourself could have done better, even when it went well. In The Toyota Way (2004) Jeffrey Liker describes it as a core of a learning organisation, next to kaizen.\n\nAt Toyota it is often said that “no problem” is itself a problem: whoever sees nothing to improve isn’t looking properly. After a project, hansei is the moment to apply that to your own work too.',
-        'A practical form is the after-action review, developed by the US Army. Four questions, worded a little differently from guide to guide: What was supposed to happen? What actually happened? Why was there a difference? What do we keep and what do we do differently?\n\nMany guides based on army practice advise spending most of the time on the last question, often 25% for the first two, 25% for the third and 50% for the fourth. It is about learning, not retelling the past.',
-        'In Lean you often record the story in an A3 report: the problem, the cause, the countermeasures and the result on one A3 sheet. The last boxes, the check and the follow-up, are the place for reflection: what worked, what didn’t, and what it means for next time.\n\nThat way reflection isn’t a loose chat but the last part of PDCA: the A of Act.',
-        'Hansei only lasts when the line owns it. The army holds short reviews straight after each exercise, with the people who were there. Do the same on the floor: fifteen minutes at the board after a changeover trial, a line stop or the first week of a new standard, led by the team leader.\n\nA learning point counts when it changes something that stays: the standard, the checklist, the training timetable. How to run a safe project retrospective and turn lessons into actions is in Close.',
-        'What often goes wrong: the review becomes a round of compliments, or a list of twenty learning points nobody reads again. Or only the project team reflects, without the line, who know the difference best.\n\nExperts argue whether to review a success as thoroughly as a failure. Whoever takes hansei seriously says yes. Sharp question for the team: “If we did this project again tomorrow, what would we change first?”',
+      parts: [
+        {
+          id: 'aar',
+          title: 'Four questions afterwards',
+          teach: [
+            'A project nearly reaches its goal and the client is satisfied. Still, looking at what could have been better is hansei, Japanese for reflection. It is honestly looking at what you yourself could have done better, even when it went well. In The Toyota Way (2004) Jeffrey Liker describes it as a core of a learning organisation, next to kaizen. At Toyota it is often said that “no problem” is itself a problem.',
+            'A practical form is the after-action review, developed by the US Army. Four questions, worded a little differently from guide to guide: What was supposed to happen? What actually happened? Why was there a difference? What do we keep and what do we do differently? Many guides based on army practice advise spending most of the time on the last question: often 50%. The first two questions get 25% together, the third also 25%.',
+          ],
+          why: [
+            'Whoever investigates nothing after a success doesn’t learn why it went well, and misses the small problems that were there anyway. That is why reflection belongs with a good result too.',
+            'The gap between plan and reality shows where you can learn, but only the last question changes anything. That is why it gets the most time.',
+          ],
+          simpler: [
+            'Think of a football team that wins but still watches the match back afterwards. Even in a won match things went wrong that an opponent could use. Whoever doesn’t look doesn’t notice.',
+            'Think of a chef who goes through the evening after dinner service. What was on the menu, what really went out, why doesn’t that match, and what do we do differently tomorrow? Most of the time goes to that last one.',
+          ],
+          pictures: [{ id: 'pm.land.hansei.review', alt: 'The four questions of an after-action review, in order.' }],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'a3',
+          title: 'Reflection in the A3',
+          teach: [
+            'In Lean you often record the story in an A3 report: the problem, the cause, the countermeasures and the result on one A3 sheet. The last boxes, the check and the follow-up, are the place for reflection: what worked, what didn’t, and what it means for next time. That way reflection isn’t a loose chat but the last part of PDCA (plan, do, check, act): the A of Act.',
+          ],
+          why: [
+            'Reflection belongs with Check and Act: seeing what the plan delivered and what you change because of it. On a separate sheet it comes loose from the story and is no longer read.',
+          ],
+          simpler: [
+            'Think of a recipe book with notes. If you write at the bottom of the recipe what should be different next time, it is there when you cook again. On a loose note you lose it.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'line',
+          title: 'Reflecting on the floor',
+          teach: [
+            'Hansei only lasts when the line owns it. The army holds short reviews straight after each exercise, with the people who were there. Do the same on the floor: fifteen minutes at the board after a changeover trial, a line stop or the first week of a new standard, led by the team leader.',
+          ],
+          why: [
+            'Straight after an event memory is fresh and the people who were there know what really happened. A short meeting on the floor makes looking back a habit of the line.',
+          ],
+          simpler: [
+            'Think of a gym where you chat with your trainer after every set. The story of the exercise is still clear. If you wait a year, nobody remembers how that one set went.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'point',
+          title: 'A learning point that lasts',
+          teach: [
+            'A learning point counts when it changes something that stays: the standard, the checklist, the training timetable. And it has an owner. What often goes wrong: the review becomes a round of compliments, or a list of twenty learning points nobody reads again. Or only the project team reflects, without the line, who know the difference best.',
+            'Experts argue whether to review a success as thoroughly as a failure. Whoever takes hansei seriously says yes. Sharp question for the team: “If we did this project again tomorrow, what would we change first?”',
+          ],
+          why: [
+            'An intention without an owner or a place in the standard disappears once it gets busy. Only what changes in the way of working itself stays standing after the next rush.',
+            'Whoever only discusses failures learns only after damage, and a success holds just as much to learn. A question about what you would do differently yourself makes the subject safe.',
+          ],
+          simpler: [
+            'Think of New Year’s resolutions. Without a place in your diary and someone who holds you to them, they are forgotten by mid-January. An agreement with a date stays standing.',
+            'Think of a cleaner who says something went wrong at a previous firm. Only when everyone, the boss included, says what they themselves would do differently does the rest dare to be honest too.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a grid operator you close the readiness check project in the North region: a checklist with which planners check beforehand whether a job can really go ahead. Target: the share of cancelled jobs from 20% to 8%. Result: 10%. The client is happy. Two things went differently from plan: the work preparers only came on board after they were allowed to revise the checklist themselves, which cost six weeks; and in the summer it slipped back for a while because the stand-in planners hadn’t been trained.\n\nYou run a one-hour after-action review with the planning team leader, two work preparers and the sponsor.',
+            ask: 'Go through the four questions: what would you expect to hear for each, and which learning points do you take away?',
+            reveal: 'What was supposed to happen: 8% cancelled jobs, with the check in use by week 6. What actually happened: 10%, and the check only settled into the work by week 12. Why: the work preparers were involved too late, and stand-ins weren’t in the training plan.\n\nWhat differently, half the hour: on the next project the people who do the work co-design the checklist from week 1; and stand-ins and holiday staff are in the training timetable by default. Each learning point gets an owner: the first you, the second the planning team leader. And you start yourself: “I should have gone to the work preparers sooner.”',
+          },
+          ask: ['r1', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a grid operator you close the readiness check project in the North region. Target: the share of cancelled jobs from 20% to 8%. Result: 10%. The client is happy. Two things went differently from plan: the work preparers only came on board after they were allowed to revise the checklist themselves, which cost six weeks; and in the summer it slipped back for a while because the stand-in planners hadn’t been trained.\n\nYou run a one-hour after-action review with the planning team leader, two work preparers and the sponsor.',
-        ask: 'Go through the four questions: what would you expect to hear for each, and which learning points do you take away?',
-        reveal: 'What was supposed to happen: 8% cancelled jobs, with the check in use by week 6. What actually happened: 10%, and the check only settled into the work by week 12. Why: the work preparers were involved too late, and stand-ins weren’t in the training plan.\n\nWhat differently, half the hour: on the next project the people who do the work co-design the checklist from week 1; and stand-ins and holiday staff are in the training timetable by default. Each learning point gets an owner: the first you, the second the planning team leader. And you start yourself: “I should have gone to the work preparers sooner.”',
-      },
       said: 'What you hear in projects: “We nearly hit the target, everyone’s happy. Why would we still review it?”',
       recall: [
         {
@@ -2453,21 +2711,60 @@ export default {
         },
         {
           q: 'After a project the review produces four proposals. Which learning point is the most usable?',
-          options: ['“Replacements go into the training timetable; owner: the team leader”', '“Communication with the shop floor must really be a lot better next time”', '“We must involve the people in the change a lot earlier on”', '“Everyone must feel a stronger ownership of the result itself”'],
+          options: [
+            '“Replacements go into the training timetable; owner: the team leader”',
+            '“Communication with the shop floor must really be a lot better next time”',
+            '“We must involve the people in the change a lot earlier on”',
+            '“Everyone must feel a stronger ownership of the result itself”',
+          ],
           answer: '“Replacements go into the training timetable; owner: the team leader”',
           why: 'Concrete, doable and with an owner. The other three are true, but too vague to change anything in the standard, the checklist or the timetable.',
         },
         {
           q: 'You are writing the project’s A3 report and are at the reflection on what worked and what did not. In which boxes do you put it?',
-          options: ['At the top, with the description of the problem and the goal', 'In the middle, with the analysis of the cause and the whys', 'In the boxes for the check and the follow-up, at the end', 'On a separate sheet that goes with the A3 but is not on it'],
+          options: [
+            'At the top, with the description of the problem and the goal',
+            'In the middle, with the analysis of the cause and the whys',
+            'In the boxes for the check and the follow-up, at the end',
+            'On a separate sheet that goes with the A3 but is not on it',
+          ],
           answer: 'In the boxes for the check and the follow-up, at the end',
           why: 'Reflection belongs to the Check and Act of PDCA: what worked, what did not, and what it means for next time. On a separate sheet it comes loose from the story.',
         },
         {
           q: 'After a two-hour line stop the team leader wants to hold an after-action review. When and with whom does the team get the most out of it?',
-          options: ['Once a year, in one big review with the departments together', 'Straight after the line stop, with the people who were there', 'At the end of the project, led by the consultant', 'As soon as the monthly report after the line stop shows a red KPI figure'],
+          options: [
+            'Once a year, in one big review with the departments together',
+            'Straight after the line stop, with the people who were there',
+            'At the end of the project, led by the consultant',
+            'As soon as the monthly report after the line stop shows a red KPI figure',
+          ],
           answer: 'Straight after the line stop, with the people who were there',
           why: 'Memory is still fresh and whoever was there knows what really happened. Short reviews after an event make reflection a habit of the line.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You lead an after-action review after a failed trial. Match each remark to the question it belongs to.',
+          kind: 'match',
+          pairs: [
+            ['We wanted to do the changeover in 30 minutes', 'What was supposed to happen?'],
+            ['It took 70 minutes', 'What actually happened?'],
+            ['The cart wasn’t ready, so we looked for material', 'Why was there a difference?'],
+            ['From now on the cart is on the checklist', 'What do we keep and what do we do differently?'],
+          ],
+          why: 'The four questions run from plan to reality, to the reason for the difference, and finally to what you change.',
+        },
+        {
+          q: 'After a line stop the team leader wants to learn. Put the steps of a short review in the right order.',
+          kind: 'order',
+          items: [
+            'Gather at the board with the people who were there',
+            'Compare what was supposed to happen with what really happened',
+            'Look together for why there was a difference',
+            'Put a learning point with an owner into the standard',
+          ],
+          why: 'First the people who were there, then the gap between plan and reality, then the cause, and only then the improvement that goes into the standard.',
         },
       ],
       situation: {
@@ -2477,13 +2774,10 @@ export default {
         rubric: [
           'Treats the failed trial as something to learn from, not to bury',
           'Proposes a short after-action review at the line with the people who were there',
-          'Lets the team leader lead it and owns his own part',
+          'Lets the team leader lead it and owns their own part',
         ],
         pushback: {
-          lines: [
-            '“We don’t have time to discuss every failure. The line has to run.”',
-            '“Sandra just shouldn’t have experimented without asking.”',
-          ],
+          lines: ['“We don’t have time to discuss every failure. The line has to run.”', '“Sandra just shouldn’t have experimented without asking.”'],
           model: '“Fifteen minutes at the board, while the line runs. I don’t want to know who is to blame, but why it took longer; maybe one step was in the wrong order. If we skip this, Sandra stops trying things, and the next idea dies too. What comes out goes into the next trial or into the standard.”',
           rubric: [
             'Acknowledges the time pressure',
@@ -2495,7 +2789,10 @@ export default {
       sayIt: 'Explain to a production manager in 60 seconds why a failed trial deserves a short after-action review, and how you run one in fifteen minutes.',
       terms: [
         { term: 'Hansei', def: 'Japanese for reflection: honestly looking at what you could have done better, also after a success.' },
-        { term: 'After-action review', def: 'A short review with four questions: what should have happened, what happened, why the difference, what we do differently.' },
+        {
+          term: 'After-action review',
+          def: 'A short review with four questions: what should have happened, what happened, why the difference, what we do differently.',
+        },
         { term: 'A3 report', def: 'A problem-solving story on one A3 sheet: problem, cause, countermeasures, result and follow-up.' },
         { term: 'Learning point', def: 'A concrete agreement on what you will do differently next time, with an owner.' },
       ],
@@ -2507,51 +2804,142 @@ export default {
       pre: [
         {
           q: 'The new changeover approach works on line 1. The director wants the other four lines to do exactly the same next month. What is the biggest risk?',
-          options: ['That the roll-out costs more time and money than planned', 'That line 1 loses its lead and the people there lose their motivation', 'That the solution is copied without the thinking and the local differences', 'That management can no longer measure the results of line 1 separately'],
+          options: [
+            'That the roll-out costs more time and money than planned',
+            'That line 1 loses its lead and the people there lose their motivation',
+            'That the solution is copied without the thinking and the local differences',
+            'That management can no longer measure the results of line 1 separately',
+          ],
           answer: 'That the solution is copied without the thinking and the local differences',
           why: 'What works on one line rarely fits another one to one. Copying without understanding falls over at the first difference.',
         },
       ],
-      teach: [
-        'Yokoten is a Japanese word the Lean Enterprise Institute describes as spreading ideas and improvements horizontally across a company. Horizontally means: from line to line and site to site, between peers, not only from the top down.\n\nAt Toyota it mainly means teams going to look at each other and learning how someone else solved a problem.',
-        'Lean writers stress: copy and improve, not cut and paste. The other line takes over the thinking, such as why the changeover was split into steps, and adapts the solution to its own machines, products and people.\n\nThat is why a roll-out by e-mail with a slide deck and a template rarely works. People must see it, understand why it works, and adapt it themselves.',
-        'A strong approach is the model line: one line where the new way runs fully and stably, as an example and a place to learn. Team leaders from other lines spend a few days there, and the model line’s team leader helps with the first steps on their line.\n\nOnly roll out once the model line is stable: a few months of good results, without the consultant stepping in. Otherwise you spread a half-working process.',
-        'Check each line’s roll-out readiness: is there a local owner, is there a baseline, are the differences from the model line known, and has time been freed for training? If one of the four is missing, better to wait a month.\n\nPlan the roll-out in waves, one or two lines at a time. What the first wave learns makes the next one faster.',
-        'What often goes wrong: management wants speed and rolls out everywhere at once, with a project team that demonstrates it everywhere. Six months later it only runs on the model line.\n\nExperts argue about pace. Some say a fast roll-out builds momentum; others, as Jim Womack describes at Toyota, say yokoten looks slow but sticks better because each line learns it itself. Sharp question for each new line: “What do you do differently from the model line, and why?”',
+      parts: [
+        {
+          id: 'copy',
+          title: 'Copy and improve',
+          teach: [
+            'Line 1 has a changeover method that works. How do you get it to lines 2, 3 and 4? Yokoten is a Japanese word the Lean Enterprise Institute describes as spreading ideas and improvements horizontally across a company. Horizontally means: from line to line and site to site, between peers, not only from the top down. At Toyota it mainly means teams going to look at each other.',
+            'Lean writers stress: copy and improve, not cut and paste. The other line takes over the thinking, such as why the changeover was split into steps, and adapts the solution to its own machines, products and people. That is why a roll-out by e-mail with a slide deck and a template rarely works. People must see it, understand why it works, and adapt it themselves.',
+          ],
+          why: [
+            'An idea that only comes from above misses what colleagues can learn from each other. Whoever sees with their own eyes how someone else solved it understands it better.',
+            'Each line has different machines, products and people. Whoever only copies the execution misses what doesn’t fit their own line, and whoever understands the thinking can adapt it.',
+          ],
+          simpler: [
+            'Think of a baker who learns a loaf from a colleague in another city. They could go and watch how that baker handles the dough, rather than send over a recipe. At home they adapt it to their own oven.',
+            'Think of a friend who shows you a good recipe. You take over not only the list of ingredients, but also why they let the sauce simmer so long. Then you can make it work on your own stove.',
+          ],
+          ask: ['r0', 'r3', 'c0'],
+        },
+        {
+          id: 'model',
+          title: 'A stable model line first',
+          teach: [
+            'A strong approach is the model line: one line where the new way runs fully and stably, as an example and a place to learn. Team leaders from other lines spend a few days there, and the model line’s team leader helps with the first steps on their line. Only roll out once the model line is stable: a few months of good results, without the consultant stepping in. Otherwise you spread a half-working process.',
+          ],
+          why: [
+            'What still depends on the consultant falls over as soon as they are gone. A few good weeks say little, so you check whether it holds for months without help.',
+          ],
+          simpler: [
+            'Think of a trial restaurant where the new kitchen runs for a while first. Only when it runs stably without the chef who devised it can you show it to the other branches. A kitchen that leans on one person works nowhere else.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'ready',
+          title: 'Ready for roll-out?',
+          teach: [
+            'Check each line’s roll-out readiness: is there a local owner, is there a baseline, are the differences from the model line known, and has time been freed for training? If one of the four is missing, better to wait a month. Plan the roll-out in waves, one or two lines at a time. What the first wave learns makes the next one faster.',
+            'What often goes wrong: management wants speed and rolls out everywhere at once, with a project team that demonstrates it everywhere. Six months later it only runs on the model line. Experts argue about pace. Some say a fast roll-out builds momentum; others, as Jim Womack describes at Toyota, say yokoten looks slow but sticks better because each line learns it itself. Sharp question for each new line: “What do you do differently from the model line, and why?”',
+          ],
+          why: [
+            'Without a local owner, baseline and time nobody knows whether it works on the new line or who steers it. Each wave learns what the next needs to know, so the next goes faster.',
+            'A project team that is everywhere cannot stay everywhere, and afterwards the line falls back. Only what a line has learned itself stays standing without the roll-out.',
+          ],
+          simpler: [
+            'Think of a removals firm that has to empty several houses. If nobody at the new house knows where everything goes, the boxes stay in the hall. Better one house at a time and learn what went wrong.',
+            'Think of a teacher who wants to demonstrate the new lesson to five classes at once. Once they are gone, no class does it itself. If each class works it out for itself, it sticks longer.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a grid operator the readiness check has worked well in the North region for five months: a checklist with which planners check beforehand whether a job can really go ahead. The share of cancelled jobs went from 20% to 10% and stays stable, without you. The director wants it “in all four other regions next month”. In South there is already a team leader who wants the check; in East and West nobody knows about it yet; the Central region has just got a new planning system and is behind with its work.',
+            ask: 'How would you set up the roll-out, and what do you tell the director?',
+            reveal: 'North is the model line: stable and without a consultant. Check readiness per region. South is ready: a local owner, and the baseline can be done this month. East and West: first an owner and a baseline. Central: wait until the new system is stable.\n\nWave 1: South. Their team leader and two work preparers spend three days in North and adapt the checklist to their own jobs. Wave 2: East and West, with North and South as examples. Wave 3: Central. To the director: “In two months South runs and two more start. That way it sticks, instead of half-working everywhere.”',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a grid operator the readiness check has worked well in the North region for five months: the share of cancelled jobs went from 20% to 10% and stays stable, without you. The director wants it “in all four other regions next month”. In South there is already a team leader who wants the check; in East and West nobody knows about it yet; the Central region has just got a new planning system and is behind with its work.',
-        ask: 'How would you set up the roll-out, and what do you tell the director?',
-        reveal: 'North is the model line: stable and without a consultant. Check readiness per region. South is ready: a local owner, and the baseline can be done this month. East and West: first an owner and a baseline. Central: wait until the new system is stable.\n\nWave 1: South. Their team leader and two work preparers spend three days in North and adapt the checklist to their own jobs. Wave 2: East and West, with North and South as examples. Wave 3: Central. To the director: “In two months South runs and two more start. That way it sticks, instead of half-working everywhere.”',
-      },
       said: 'What you hear in projects: “It works in North. Just send that checklist to the other regions and we’re done.”',
       recall: [
         {
           q: 'Region South wants to take over the readiness check from North. The planner says: “Then we simply send their sheet.” What do Lean people mean by “copy and improve”?',
-          options: ['Take over North’s checklist as it is, so the regions share one way of working', 'Take over the thinking behind it and adapt the checklist to your own jobs', 'Improve the checklist on the model line first and then send it to South', 'Take North as the norm and hold South to account if the figures lag'],
+          options: [
+            'Take over North’s checklist as it is, so the regions share one way of working',
+            'Take over the thinking behind it and adapt the checklist to your own jobs',
+            'Improve the checklist on the model line first and then send it to South',
+            'Take North as the norm and hold South to account if the figures lag',
+          ],
           answer: 'Take over the thinking behind it and adapt the checklist to your own jobs',
           why: 'Each line is different; whoever understands the why can adapt the solution well. Improving the model line first is sensible, but it is not what “copy and improve” means.',
         },
         {
           q: 'The director wants to roll out from line 1 next quarter, which has had green figures for two weeks. When is line 1 ready as a model line?',
-          options: ['Once the first good weeks are over and the figures stay green', 'When management has seen the results in a presentation', 'When the standardised work is written down and signed by the team leaders', 'When it has run stably for months without the consultant stepping in'],
+          options: [
+            'Once the first good weeks are over and the figures stay green',
+            'When management has seen the results in a presentation',
+            'When the standardised work is written down and signed by the team leaders',
+            'When it has run stably for months without the consultant stepping in',
+          ],
           answer: 'When it has run stably for months without the consultant stepping in',
           why: 'Spreading a half-working process produces a half-working process everywhere. Two good weeks with you there say nothing about what stays.',
         },
         {
           kind: 'best',
           q: 'Region East wants to join the readiness check but has no local owner. What is the best approach?',
-          options: ['First arrange an owner; until then the roll-out waits there', 'Start anyway; the owner will appear by himself once it works', 'Make the team leader of the model line owner for the time being', 'Let the project team run it there until someone is found'],
+          options: [
+            'First arrange an owner; until then the roll-out waits there',
+            'Start anyway; the owner will appear by themselves once it works',
+            'Make the team leader of the model line owner for the time being',
+            'Let the project team run it there until someone is found',
+          ],
           answer: 'First arrange an owner; until then the roll-out waits there',
           close: 'Make the team leader of the model line owner for the time being',
-          why: 'Without a local owner it falls over as soon as the project team leaves. The team leader of the model line (runner-up) wins when that is explicitly temporary, with an end date and a named local successor; otherwise he stays a loaned man.',
+          why: 'Without a local owner it falls over as soon as the project team leaves. The team leader of the model line (runner-up) wins when that is explicitly temporary, with an end date and a named local successor; otherwise they stay on loan.',
         },
         {
           q: 'The director proposes asking a central department to collect the improvements. According to the Lean Enterprise Institute, what is the core of yokoten?',
-          options: ['A central department that approves and prescribes improvements', 'A yearly contest in which lines present their best improvement', 'A database in which the company’s improvement projects are stored', 'Spreading improvements horizontally, between lines and sites'],
+          options: [
+            'A central department that approves and prescribes improvements',
+            'A yearly contest in which lines present their best improvement',
+            'A database in which the company’s improvement projects are stored',
+            'Spreading improvements horizontally, between lines and sites',
+          ],
           answer: 'Spreading improvements horizontally, between lines and sites',
           why: 'Yokoten goes sideways, between colleagues, not through a central prescriber. A database or contest can help, but does not teach anyone how another line did it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You explain yokoten to a director. Match each description to the term.',
+          kind: 'match',
+          pairs: [
+            ['Taking over the thinking behind a solution and adapting it to your own line', 'Copy and improve'],
+            ['A line where the new way runs stably, as an example', 'Model line'],
+            ['A local owner, a baseline and time for training', 'Roll-out readiness'],
+          ],
+          why: 'Copy and improve is about the thinking, the model line is the stable example, and roll-out readiness says whether a line is ready to join.',
+        },
+        {
+          q: 'The check runs stably on line 1. Put the steps to bring it to a next line in the right order.',
+          kind: 'order',
+          items: [
+            'Check whether the new line is ready: owner, baseline, known differences and time',
+            'Have the team leader spend a few days on the model line',
+            'Let the line adapt the solution to its own machines and products',
+            'Learn from this wave and plan the next one',
+          ],
+          why: 'First readiness, then seeing it on the model line, then adapting it to their own line, and only after that the next wave.',
         },
       ],
       situation: {
@@ -2564,10 +2952,7 @@ export default {
           'Proposes a roll-out in waves with owner, baseline and spending time on the model',
         ],
         pushback: {
-          lines: [
-            '“Six weeks is what management has promised head office.”',
-            '“You’ve already worked it all out here. Why should they reinvent the wheel?”',
-          ],
+          lines: ['“Six weeks is what management has promised head office.”', '“You’ve already worked it all out here. Why should they reinvent the wheel?”'],
           model: '“They don’t have to reinvent the wheel; they take over the thinking and adapt it to their lines. On the six weeks: in six weeks the first site can be live, with a plan for the second. You can show head office that, and it will last.”',
           rubric: [
             'Acknowledges the promise to head office',

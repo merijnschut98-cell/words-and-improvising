@@ -432,7 +432,7 @@ export default {
       id: 'b38',
       topic: 'benefits',
       level: 3,
-      source: { lesson: 'pm.land.hansei', quote: 'Veel handleidingen op basis van de legerpraktijk raden aan het grootste deel van de tijd aan de laatste vraag te besteden, vaak 25% voor de eerste twee, 25% voor de derde en 50% voor de vierde.' },
+      source: { lesson: 'pm.land.hansei', quote: 'raden aan het grootste deel van de tijd aan de laatste vraag te besteden: vaak 50%. De eerste twee vragen krijgen samen 25%, de derde ook 25%.' },
       q: 'Een after-action review duurt 60 minuten en volgt de verdeling die veel handleidingen aanraden: 25% voor de eerste twee vragen, 25% voor de derde en 50% voor de vierde. Hoeveel minuten gaan naar de derde en vierde vraag samen?',
       number: 45,
       tolerance: 0.5,

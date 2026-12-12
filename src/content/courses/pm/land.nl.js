@@ -2270,27 +2270,78 @@ export default {
     {
       id: 'pm.land.benefits',
       gist: 'Een project levert output; de baat is de meetbare verbetering daarna, dus meet die vanaf een vertrekpunt en laat iemand erop sturen.',
-      pictures: [{ id: 'pm.land.benefits.chain', after: 1, alt: 'Keten van output via uitkomst naar baat, met een voorbeeld bij elke stap.' }],
       title: 'Baten: van opleveren naar opbrengen',
       pre: [
         {
           q: 'Je project heeft een nieuw omstelproces opgeleverd: standaardwerk, een omstelkar en getrainde operators. Is daarmee de baat gerealiseerd?',
-          options: ['Nee, de baat is de meetbare winst, zoals kortere omsteltijden', 'Ja, want de hele scope is opgeleverd en door de sponsor getekend', 'Ja, zodra de operators het nieuwe proces één keer goed doen', 'Nee, pas als de controller de besparing in de boeken heeft gezien'],
+          options: [
+            'Nee, de baat is de meetbare winst, zoals kortere omsteltijden',
+            'Ja, want de hele scope is opgeleverd en door de sponsor getekend',
+            'Ja, zodra de operators het nieuwe proces één keer goed doen',
+            'Nee, pas als de controller de besparing in de boeken heeft gezien',
+          ],
           answer: 'Nee, de baat is de meetbare winst, zoals kortere omsteltijden',
           why: 'Wat je oplevert is een middel. De baat is de meetbare verbetering die de organisatie er daarna mee haalt; de controller komt pas bij het geld, en dat is een volgende vraag.',
         },
       ],
-      teach: [
-        'Batenrealisatie (benefits realisation) is het werk om ervoor te zorgen dat de verbetering die een project belooft er na de oplevering ook echt komt. Het begrip komt uit het programmamanagement, onder meer van Gerald Bradley, die er in 2006 een boek over schreef.\n\nEen simpele keten helpt: output, uitkomst, baat. Output is wat het project oplevert: een standaard, een bord, een training. Op zichzelf levert dat nog niks op.',
-        'De uitkomst (outcome) is de verandering: mensen werken anders, de omstellingen volgen de standaard, het team houdt elke ochtend een dagstart. De baat (benefit) is de meetbare verbetering die de organisatie daarvan heeft: 30% kortere omsteltijd, 2 procentpunt minder afkeur, € 40.000 per jaar.\n\nElke baat heeft een nulmeting (baseline) nodig, de stand van voor het project, en een afgesproken manier en moment van meten. Hoe je een echt effect van ruis onderscheidt, staat in Afsluiten: resultaat aantonen; hier gaat het om wie blijft meten als jij weg bent.',
-        'Baten komen meestal na de livegang en groeien langzaam. Een nieuwe omstelmethode is in week één nog onwennig; pas na een paar maanden zie je de volle winst. Daarom is batenrealisatie vaak werk voor na het project.\n\nDe baateigenaar (benefit owner) is degene in de lijn die verantwoordelijk is dat de baat binnenkomt. Meestal de sponsor of de manager van het proces, nooit de consultant. Jij bent straks weg; de baat moet blijven.',
-        'Leg per baat vast: wat het is, hoe je het meet, de nulmeting, het doel, wanneer je het verwacht, en wie de eigenaar is. Eén regel per baat in een tabel is genoeg. In DMAIC meet je ze in Control tegen de nulmeting uit Measure, met dezelfde definitie.\n\nDit sluit aan bij Lean: in een A3, het probleemoplosblad op één A3-vel, staan het doel en de check ook vooraf. Je weet dan vooraf wat succes is, en niet pas als je achteraf het mooiste cijfer zoekt.',
-        'Wat vaak misgaat: alle aandacht gaat naar de oplevering, en niemand meet een halfjaar later of de baat er is. Of het project claimt een besparing die eigenlijk door hogere volumes komt.\n\nExperts twisten of je baten in euro’s moet uitdrukken. Financiële mensen willen dat; anderen zeggen dat veiligheid of kwaliteit ook baten zijn, ook als het bedrag lastig is. Scherpe vraag aan de sponsor: “Aan welk getal zie jij over zes maanden dat dit project het waard was?”',
+      parts: [
+        {
+          id: 'chain',
+          title: 'Output, uitkomst en baat',
+          teach: [
+            'Een project levert een nieuw omstelproces op: standaardwerk, een omstelkar en getrainde operators. Is de verbetering daarmee binnen? Nog niet. Batenrealisatie (benefits realisation) is het werk om ervoor te zorgen dat de verbetering die een project belooft er na de oplevering ook echt komt. Het begrip komt uit het programmamanagement, onder meer van Gerald Bradley, die er in 2006 een boek over schreef.',
+            'Een simpele keten helpt: output, uitkomst, baat. Output is wat het project oplevert: een standaard, een bord, een training. Op zichzelf levert dat nog niks op. De uitkomst (outcome) is de verandering: mensen werken anders, de omstellingen volgen de standaard, het team houdt elke ochtend een korte bespreking bij het bord. De baat (benefit) is de meetbare verbetering die de organisatie daarvan heeft: 30% kortere omsteltijd of € 40.000 per jaar.',
+          ],
+          why: [
+            'Een project belooft een verbetering en levert middelen op, maar de verbetering ontstaat pas als mensen anders gaan werken. Daarom blijft het werk open tot na de oplevering.',
+            'Een kar of training verandert niets zolang niemand ze gebruikt. Pas de verandering in gedrag laat de prestatie bewegen, en die beweging kun je meten als baat.',
+          ],
+          simpler: [
+            'Denk aan nieuwe hardloopschoenen die je cadeau krijgt. Het cadeau zelf maakt je nog niet fitter. Pas als je er elke week mee gaat lopen, merk je verschil. De schoenen zijn wat je kreeg, het lopen is wat je anders doet.',
+            'Denk aan een tuinier met nieuwe moestuinbakken en zaadjes. Die zijn geleverd, maar er groeit niets. Pas als hij elke week water geeft en wiedt, verandert er iets, en de oogst die hij weegt is het meetbare resultaat.',
+          ],
+          pictures: [{ id: 'pm.land.benefits.chain', alt: 'Keten van output via uitkomst naar baat, met een voorbeeld bij elke stap.' }],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'owner',
+          title: 'Nulmeting en eigenaar',
+          teach: [
+            'Elke baat heeft een nulmeting (baseline) nodig, de stand van voor het project, en een afgesproken manier en moment van meten. Zonder vertrekpunt is elke claim een mening. Baten komen meestal na de livegang en groeien langzaam: een nieuwe omstelmethode is in week één nog onwennig, pas na een paar maanden zie je de volle winst.',
+            'De baateigenaar (benefit owner) is degene in de lijn die verantwoordelijk is dat de baat binnenkomt. Meestal de sponsor, de opdrachtgever, of de manager van het proces, nooit de consultant. Jij bent straks weg; de baat moet blijven. Leg per baat vast: wat het is, hoe je het meet, de nulmeting, het doel, wanneer je het verwacht en wie de eigenaar is. Eén regel per baat in een tabel is genoeg.',
+          ],
+          why: [
+            'Zonder vertrekpunt kun je geen verschil aantonen, en een achteraf gereconstrueerd vertrekpunt leunt op mensen met belang erbij. Daarom leg je de meting vast voordat het project het proces verandert.',
+            'Baten komen binnen als het projectteam al weg is. Iemand die blijft en het proces stuurt moet erop sturen, anders is niemand verantwoordelijk als de baat achterblijft.',
+          ],
+          simpler: [
+            'Denk aan iemand die wil afvallen. Wie zijn gewicht niet noteert voor hij begint, kan later alleen zeggen dat hij zich lichter voelt. Pas met het getal van de eerste dag kun je laten zien wat het eten en bewegen deed.',
+            'Denk aan een aannemer die een dak legt en daarna vertrekt. De bewoner, niet de aannemer, merkt of het dak blijft lekken en gaat erachteraan. Zo hoort ook een baat bij iemand die blijft.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'claim',
+          title: 'Een baat narekenen',
+          teach: [
+            'Wat vaak misgaat: alle aandacht gaat naar de oplevering, en niemand meet een halfjaar later of de baat er is. Of het project claimt een besparing die eigenlijk door hogere volumes komt. In DMAIC, de aanpak met vijf fases, meet je de baten in de laatste fase, Control, tegen de nulmeting uit de tweede, Measure, met dezelfde definitie. Een A3, het probleemoplosblad op één A3-vel, legt doel en check ook vooraf vast.',
+            'Experts twisten of je baten in euro’s moet uitdrukken. Financiële mensen willen dat; anderen zeggen dat veiligheid of kwaliteit ook baten zijn, ook als het bedrag lastig is. Scherpe vraag aan de sponsor: “Aan welk getal zie jij over zes maanden dat dit project het waard was?”',
+          ],
+          why: [
+            'Na de oplevering richt de aandacht zich op het volgende project, en niemand is aangewezen om te blijven meten. Een stijging door volume lijkt op een verbetering als je geen nulmeting en dezelfde definitie gebruikt.',
+            'Wat niet in euro’s te vangen is, zoals veiligheid, valt dan buiten de afweging. Een vooraf genoemd getal dwingt de sponsor te zeggen wat die eigenlijk wil bereiken.',
+          ],
+          simpler: [
+            'Denk aan een verhuizing. Alle aandacht gaat naar de verhuiswagen en de laatste doos. Of je na een halfjaar echt prettiger woont, vraagt niemand meer, en wat toevallig beter lijkt wordt aan de verhuizing toegeschreven.',
+            'Denk aan een bakker die alleen omzet telt. Wat klanten van het brood vinden is lastiger te tellen en verdwijnt dan uit beeld. Wie vooraf zegt aan welk getal hij succes herkent, kijkt eerlijker.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een verpakkingsbedrijf heeft je project een nieuwe instelprocedure voor de sealmachines opgeleverd.\n\nOutput: de procedure, een instelkaart per product en tien getrainde operators.\nUitkomst: elke omstelling volgt de kaart; de teamleider checkt het bij zijn ronde.\nBaat: minder afkeur. Nulmeting over drie maanden: 4,0% van 6.000.000 verpakkingen per jaar. Doel: 2,5%.\n\nReken de verwachte baat uit als het doel gehaald wordt: 4,0% − 2,5% = 1,5 procentpunt. 1,5% van 6.000.000 = 90.000 verpakkingen minder afkeur per jaar. Materiaal kost € 0,30 per stuk: 90.000 × € 0,30 = € 27.000 per jaar.\n\nBaateigenaar: de productiemanager. Meetmoment: na drie en na zes maanden, in het maandrapport.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een verpakkingsbedrijf heeft je project een nieuwe instelprocedure voor de sealmachines opgeleverd.\n\nOutput: de procedure, een instelkaart per product en tien getrainde operators.\nUitkomst: elke omstelling volgt de kaart; de teamleider checkt het bij zijn ronde.\nBaat: minder afkeur. Nulmeting over drie maanden: 4,0% van 6.000.000 verpakkingen per jaar. Doel: 2,5%.\n\nReken de verwachte baat uit als het doel gehaald wordt: 4,0% − 2,5% = 1,5 procentpunt. 1,5% van 6.000.000 = 90.000 verpakkingen minder afkeur per jaar. Materiaal kost € 0,30 per stuk: 90.000 × € 0,30 = € 27.000 per jaar.\n\nBaateigenaar: de productiemanager. Meetmoment: na drie en na zes maanden, in het maandrapport.',
-      },
       said: 'Wat je hoort in projecten: “Het project is af, alles is opgeleverd. Wat er daarna gebeurt, is niet meer ons probleem.”',
       recall: [
         {
@@ -2303,21 +2354,59 @@ export default {
         },
         {
           q: 'Een omstelproject levert een kar, een training en een nieuwe standaard op en haalt daarmee een besparing van € 30.000 per jaar. Welke van deze is de uitkomst, en geen output of baat?',
-          options: ['De nieuwe omstelkar die het project voor lijn 2 heeft gebouwd en opgeleverd', 'Een besparing van € 30.000 per jaar op afgekeurd materiaal volgens de controller', 'De training die de operators vorige maand in het klaslokaal hebben gevolgd', 'Dat de operators elke omstelling volgens de nieuwe standaard doen'],
+          options: [
+            'De nieuwe omstelkar die het project voor lijn 2 heeft gebouwd en opgeleverd',
+            'Een besparing van € 30.000 per jaar op afgekeurd materiaal volgens de controller',
+            'De training die de operators vorige maand in het klaslokaal hebben gevolgd',
+            'Dat de operators elke omstelling volgens de nieuwe standaard doen',
+          ],
           answer: 'Dat de operators elke omstelling volgens de nieuwe standaard doen',
           why: 'Een uitkomst is ander gedrag. De kar en de training zijn output; de besparing is de baat.',
         },
         {
           q: 'Het project levert in maart op, maar de baat komt pas in de maanden daarna binnen. Wie hoort baateigenaar te zijn?',
-          options: ['De consultant die het project heeft geleid en de cijfers het best kent', 'De sponsor of manager in de lijn die het proces stuurt', 'De controller, omdat die de cijfers bijhoudt en erover rapporteert', 'De stuurgroep als geheel, zodat de baat breed gedragen wordt'],
+          options: [
+            'De consultant die het project heeft geleid en de cijfers het best kent',
+            'De sponsor of manager in de lijn die het proces stuurt',
+            'De controller, omdat die de cijfers van de baat bijhoudt en erover rapporteert',
+            'De stuurgroep als geheel, zodat de baat breed gedragen wordt',
+          ],
           answer: 'De sponsor of manager in de lijn die het proces stuurt',
           why: 'Baten komen vaak pas na het project; iemand die blijft moet erop sturen. De controller bewaakt het getal, maar stuurt het proces niet.',
         },
         {
           q: 'Het project is al bezig en iemand zegt: “de nulmeting kunnen we straks wel reconstrueren”. Waarom leg je hem liever nu vast?',
-          options: ['Omdat de controller dat voor projecten van dit formaat verplicht heeft gesteld', 'Omdat de stuurgroep het project anders niet goedkeurt', 'Omdat je anders achteraf niet kunt laten zien wat het project opleverde', 'Omdat de operators dan nog weten hoe het proces ervoor liep'],
+          options: [
+            'Omdat de controller dat voor projecten van dit formaat verplicht heeft gesteld',
+            'Omdat de stuurgroep het project anders niet goedkeurt',
+            'Omdat je anders achteraf niet kunt laten zien wat het project opleverde',
+            'Omdat de operators dan nog weten hoe het proces ervoor liep',
+          ],
           answer: 'Omdat je anders achteraf niet kunt laten zien wat het project opleverde',
           why: 'Zonder vertrekpunt is elke claim een mening. Een achteraf gereconstrueerde nulmeting gebruikt het geheugen van mensen die er belang bij hebben.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een project voor een nieuwe planning is klaar. Koppel elk voorbeeld aan de stap in de keten.',
+          kind: 'match',
+          pairs: [
+            ['Een planbord en een training voor de planners', 'Output'],
+            ['De planners werken elke dag volgens het bord', 'Uitkomst'],
+            ['Twee procentpunt minder te late leveringen', 'Baat'],
+          ],
+          why: 'Wat het project oplevert is output, het andere werken is de uitkomst, en de meetbare verbetering die daaruit volgt is de baat.',
+        },
+        {
+          q: 'Je wilt een baat laten blijven. Zet de stappen in de juiste volgorde.',
+          kind: 'order',
+          items: [
+            'Leg de nulmeting vast met een vaste definitie',
+            'Spreek meetmoment en baateigenaar af',
+            'Meet na drie en na zes maanden tegen de nulmeting',
+            'Laat de baateigenaar het verschil aan de sponsor melden',
+          ],
+          why: 'Eerst het vertrekpunt en de afspraken, daarna de meting, en pas dan het verschil. Zonder nulmeting of eigenaar valt er niets te vergelijken of te sturen.',
         },
       ],
       situation: {
@@ -2335,18 +2424,17 @@ export default {
             '“Het staat in het voorstel dat ze zelf hebben goedgekeurd. Iedereen weet waar het vandaan komt.”',
           ],
           model: '“Een getal kun je noemen, als verwachting: ‘we verwachten rond de € 200.000, de eerste meting is in maart’. Dan klopt het, en in maart kun je het bewijzen. Als we nu zeggen dat het al oplevert en de meting valt lager uit, kost dat jou geloofwaardigheid.”',
-          rubric: [
-            'Erkent de behoefte aan een getal',
-            'Maakt van de claim een verwachting met een meetdatum',
-            'Wijst op het risico voor de sponsor zelf',
-          ],
+          rubric: ['Erkent de behoefte aan een getal', 'Maakt van de claim een verwachting met een meetdatum', 'Wijst op het risico voor de sponsor zelf'],
         },
       },
       sayIt: 'Leg een sponsor in 60 seconden uit wat het verschil is tussen output, uitkomst en baat, en waarom dat ertoe doet.',
       terms: [
         { term: 'Batenrealisatie', def: 'Het werk om te zorgen dat de beloofde verbetering na de oplevering echt binnenkomt.' },
         { term: 'Output', def: 'Wat een project oplevert: een standaard, een bord, een training.' },
-        { term: 'Uitkomst', def: 'De verandering die de output mogelijk maakt: mensen werken echt op de nieuwe manier, en de prestatie verandert mee.' },
+        {
+          term: 'Uitkomst',
+          def: 'De verandering die de output mogelijk maakt: mensen werken echt op de nieuwe manier, en de prestatie verandert mee.',
+        },
         { term: 'Baat', def: 'De meetbare verbetering die de organisatie haalt uit de uitkomst, bijvoorbeeld minder afkeur of euro’s per jaar.' },
         { term: 'Baateigenaar', def: 'De persoon in de lijn die verantwoordelijk is dat een baat binnenkomt; meestal de sponsor of procesmanager.' },
       ],
@@ -2354,32 +2442,104 @@ export default {
     {
       id: 'pm.land.savings',
       gist: 'Een harde besparing staat in de winst-en-verliesrekening; vrijgespeelde uren blijven zacht tot je er meer mee verkoopt of kosten schrapt.',
-      pictures: [{ id: 'pm.land.savings.kinds', after: 1, alt: 'Boomoverzicht van besparingen: een harde besparing, zichtbaar in de winst-en-verliesrekening, en een zachte besparing, met vermeden kosten en vrijgespeelde capaciteit.' }],
       title: 'Harde en zachte besparingen',
       pre: [
         {
           q: 'Na een SMED-project kan een pers 6 uur per week meer draaien, maar er is nu geen extra vraag. Wat is die winst financieel?',
-          options: ['Een harde besparing, want de omsteltijd is echt korter geworden', 'Een extra kostenpost, want het project heeft geld en uren gekost', 'Een harde besparing, zodra de controller het getal heeft gezien', 'Vrijgespeelde capaciteit, die pas geld wordt als je hem gebruikt'],
+          options: [
+            'Een harde besparing, want de omsteltijd is echt korter geworden',
+            'Een extra kostenpost, want het project heeft geld en uren gekost',
+            'Een harde besparing, zodra de controller het getal heeft gezien',
+            'Vrijgespeelde capaciteit, die pas geld wordt als je hem gebruikt',
+          ],
           answer: 'Vrijgespeelde capaciteit, die pas geld wordt als je hem gebruikt',
           why: 'Uren die niemand nodig heeft, verlagen de kosten niet. Ze worden geld als je er meer mee verkoopt of kosten mee schrapt; de controller kijkt naar de kosten, niet naar de uren.',
         },
       ],
-      teach: [
-        'In Afsluiten zag je dat vrijgespeelde uren pas geld worden als er in de boeken iets verandert. Controllers maken hier een scherp onderscheid. Een harde besparing (hard savings) is geld dat echt niet meer uitgegeven wordt en zichtbaar is in de winst-en-verliesrekening (profit and loss account): minder materiaal weggegooid, minder overwerk betaald, een ingehuurde opslag opgezegd.\n\nEen zachte besparing (soft savings) is waardevol, maar niet direct te zien in de kosten. Vermeden kosten en vrijgespeelde capaciteit zijn de bekendste vormen.',
-        'Vermeden kosten (cost avoidance): geld dat je niet hoeft uit te geven, zoals een tweede machine die je niet hoeft te kopen omdat de eerste nu genoeg kan. Echt geld, maar het staat nergens als daling in de kosten.\n\nVrijgespeelde capaciteit (freed capacity): uren van mensen of machines die vrijkomen. Die worden pas geld als je ze gebruikt: meer verkopen, overwerk stoppen, een uitzendkracht niet verlengen. Anders is het alleen ruimte.',
-        'Laat elke besparing narekenen door de controller, de financiële man of vrouw die de cijfers van het bedrijf bewaakt. Die vraagt twee dingen. Terugkerend of eenmalig? Minder voorraad maakt één keer geld vrij; alleen de lagere voorraadkosten komen elk jaar terug. En vanaf wanneer? Stopt de zaterdagdienst in april, dan bespaar je dit jaar negen maanden; op jaarbasis (run rate), het volle jaarbedrag vanaf dan, is het twaalf.\n\nEen besparing die de controller heeft goedgekeurd, overleeft de stuurgroep; een uit je eigen spreadsheet wordt een discussie over aannames.',
-        'Een Lean-principe hoort hier: verbeteren mag niet leiden tot ontslag van de mensen die verbeteren. Veel Lean-auteurs, onder wie James Womack en Daniel Jones in Lean Thinking (1996), raden aan dat vooraf te beloven. Wie zijn baan kwijtraakt door kaizen, doet nooit meer mee.\n\nVrijgespeelde mensen zet je dus in op groei, op vacatures die toch ontstaan, of in een verbeterteam. Het geld komt dan via groei of natuurlijk verloop, niet via ontslag.',
-        'Wat vaak misgaat: een project telt vrijgespeelde uren maal een uurtarief op en noemt dat besparing. De controller ziet de kosten niet dalen, en het project verliest zijn geloofwaardigheid.\n\nExperts verschillen over zachte besparingen: sommigen tellen ze niet mee in het rendement van een project, anderen wel, apart vermeld. Wees open over welke soort je bedoelt. Scherpe vraag aan jezelf: “Welke kostenregel in het budget gaat hierdoor omlaag, en per wanneer?”',
+      parts: [
+        {
+          id: 'kinds',
+          title: 'Hard en zacht besparen',
+          teach: [
+            'Een metaalbedrijf stopt met de zaterdagdienst. Dat geld gaat echt niet meer de deur uit. Controllers, de financiële mensen, maken hier een scherp onderscheid. Een harde besparing (hard savings) is geld dat echt niet meer uitgegeven wordt en zichtbaar is in de winst-en-verliesrekening (profit and loss account): minder materiaal weggegooid, minder overwerk betaald, een ingehuurde opslag opgezegd.',
+            'Een zachte besparing (soft savings) is waardevol, maar niet direct te zien in de kosten. Er zijn twee vormen. Vermeden kosten (cost avoidance): geld dat je niet hoeft uit te geven, zoals een tweede machine die je niet hoeft te kopen omdat de eerste nu genoeg kan. Echt geld, maar het staat nergens als daling. Vrijgespeelde capaciteit (freed capacity): uren van mensen of machines die vrijkomen. Pas geld als je ze gebruikt.',
+          ],
+          why: [
+            'Een boekhouding laat alleen zien wat er werkelijk uitgegeven wordt. Alleen wat in de kosten verdwijnt, staat dus als winst op papier.',
+            'Je geeft geld niet uit dat je anders wel had uitgegeven, of er komt tijd vrij die nog niets oplevert. De kosten die er al waren dalen niet, dus de controller ziet er niets van.',
+          ],
+          simpler: [
+            'Denk aan een gezin dat stopt met een abonnement. Elke maand staat er minder af op de bankrekening, en dat zie je. Dat is iets heel anders dan een kast vol spullen waar je weinig mee doet.',
+            'Denk aan een huis met een lege logeerkamer. Je bespaart niets zolang je er niets mee doet. Pas als je de kamer verhuurt, komt er geld binnen. En een kamer die je niet hoeft aan te bouwen, houdt geld in je zak.',
+          ],
+          pictures: [
+            {
+              id: 'pm.land.savings.kinds',
+              alt: 'Boomoverzicht van besparingen: een harde besparing, zichtbaar in de winst-en-verliesrekening, en een zachte besparing, met vermeden kosten en vrijgespeelde capaciteit.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'check',
+          title: 'De controller rekent na',
+          teach: [
+            'Laat elke besparing narekenen door de controller, de financiële man of vrouw die de cijfers van het bedrijf bewaakt. Die vraagt twee dingen. Terugkerend of eenmalig? Minder voorraad maakt één keer geld vrij; alleen de lagere voorraadkosten komen elk jaar terug. En vanaf wanneer? Stopt de zaterdagdienst in april, dan bespaar je dit jaar negen maanden; op jaarbasis (run rate), het volle jaarbedrag vanaf dan, is het twaalf.',
+            'Een besparing die de controller heeft goedgekeurd, overleeft de stuurgroep, het overleg van de opdrachtgevers; een uit je eigen spreadsheet wordt een discussie over aannames. Zo heeft het project een getal dat blijft staan.',
+          ],
+          why: [
+            'Een besparing is pas echt als de boeken haar volgen. Wanneer het geld erin komt, en of het elk jaar terugkomt, bepaalt wat de besparing waard is.',
+            'De controller kent de boeken en de aannames, en de stuurgroep gelooft wie dat getal al heeft gecontroleerd. Een getal dat de financiële kant heeft goedgekeurd, hoeft niet verdedigd te worden.',
+          ],
+          simpler: [
+            'Denk aan een bruiloftsbudget waarbij de penningmeester elke post nakijkt. Een korting die maar één keer geldt, tel je niet elk jaar mee. En een korting vanaf juni telt dit jaar maar half. Zo krijg je een eerlijk getal.',
+            'Denk aan een kassa-opname aan het eind van de dag. Wat de bedrijfsleider zelf noteert, kan iemand betwisten. Wat de kassier heeft geteld en getekend, blijft staan.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'people',
+          title: 'Vrije mensen, geen ontslag',
+          teach: [
+            'Een Lean-principe hoort hier: verbeteren mag niet leiden tot ontslag van de mensen die verbeteren. Veel Lean-auteurs, onder wie James Womack en Daniel Jones in Lean Thinking (1996), raden aan dat vooraf te beloven. Wie zijn baan kwijtraakt door kaizen, stap voor stap verbeteren, doet nooit meer mee. Vrijgespeelde mensen zet je dus in op groei, op vacatures die toch ontstaan, of in een verbeterteam. Het geld komt via groei of natuurlijk verloop, niet via ontslag.',
+          ],
+          why: [
+            'Wie door verbeteren zijn baan verliest, ziet verbeteren als gevaar en houdt zijn ideeën voor zich. Zonder de mensen op de vloer stopt het verbeteren.',
+          ],
+          simpler: [
+            'Denk aan een bedrijfsbrandweer die spaarzaam met water omgaat. Wordt elke brandweerman na een succesvolle blus ontslagen, dan blust niemand meer snel. Geef de mensen die tijd overhebben liever een nieuwe taak.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'claim',
+          title: 'Geen uren maal tarief',
+          teach: [
+            'Wat vaak misgaat: een project telt vrijgespeelde uren maal een uurtarief op en noemt dat besparing. De controller ziet de kosten niet dalen, en het project verliest zijn geloofwaardigheid. Experts verschillen over zachte besparingen: sommigen tellen ze niet mee in het rendement van een project, anderen wel, apart vermeld. Wees open over welke soort je bedoelt. Scherpe vraag aan jezelf: “Welke kostenregel in het budget gaat hierdoor omlaag, en per wanneer?”',
+          ],
+          why: [
+            'Een uurtarief rekent vrije tijd om in geld dat nog niet is verdiend. Zolang de kosten niet dalen, klopt het getal niet, en een getal dat niet klopt, kost je het vertrouwen in de rest.',
+          ],
+          simpler: [
+            'Denk aan iemand die zegt dat hij elke dag een uur kan sparen op het forenzen en dat dat geld waard is. Op zijn rekening staat niets meer. Pas als hij in dat uur extra klussen doet, verandert er iets.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een metaalbedrijf heeft een SMED-project, snel omstellen, de omsteltijd van de grote pers gehalveerd. Het project wil “€ 150.000 besparing” rapporteren. Je zet het met de controller uit elkaar.\n\nHard: de zaterdagdienst om achterstand in te halen is niet meer nodig. Vier operators × 8 uur × € 45 per uur = € 1.440 per zaterdag. Dat waren 40 zaterdagen per jaar: 40 × € 1.440 = € 57.600.\nVermeden kosten: de geplande tweede pers van € 400.000 is niet meer nodig. Echt geld, maar apart vermeld.\nVrijgespeelde capaciteit: nog 5 uur per week over op de pers. Geen geld tot verkoop er orders voor binnenhaalt.\n\nIn de stuurgroep: € 57.600 hard per jaar, een vermeden investering, en capaciteit voor groei.',
+          },
+          ask: ['r1', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een metaalbedrijf heeft een SMED-project, snel omstellen, de omsteltijd van de grote pers gehalveerd. Het project wil “€ 150.000 besparing” rapporteren. Je zet het met de controller uit elkaar.\n\nHard: de zaterdagdienst om achterstand in te halen is niet meer nodig. Vier operators × 8 uur × € 45 per uur = € 1.440 per zaterdag. Dat waren 40 zaterdagen per jaar: 40 × € 1.440 = € 57.600.\nVermeden kosten: de geplande tweede pers van € 400.000 is niet meer nodig. Echt geld, maar apart vermeld.\nVrijgespeelde capaciteit: nog 5 uur per week over op de pers. Geen geld tot verkoop er orders voor binnenhaalt.\n\nIn de stuurgroep: € 57.600 hard per jaar, een vermeden investering, en capaciteit voor groei.',
-      },
       said: 'Wat je hoort in projecten: “Die vrijgekomen uren tellen we toch gewoon als besparing? Dat doet iedereen.”',
       recall: [
         {
           q: 'Een verbetering in het magazijn zorgt dat een tweede vorkheftruck niet gekocht hoeft te worden. Wat voor besparing is dat?',
-          options: ['Een harde besparing in de winst-en-verliesrekening van dit jaar', 'Vrijgespeelde capaciteit van het personeel in het magazijn', 'Vermeden kosten: echt geld, maar geen daling van bestaande kosten', 'Geen besparing, want de heftruck was nog niet gekocht en kostte dus nog niets'],
+          options: [
+            'Een harde besparing in de winst-en-verliesrekening van dit jaar',
+            'Vrijgespeelde capaciteit van het personeel in het magazijn',
+            'Vermeden kosten: echt geld, maar geen daling van bestaande kosten',
+            'Geen besparing, want de heftruck was nog niet gekocht en kostte dus nog niets',
+          ],
           answer: 'Vermeden kosten: echt geld, maar geen daling van bestaande kosten',
           why: 'Je geeft geld niet uit dat je anders wel had uitgegeven; de huidige kosten dalen niet. Daarom is het geen harde besparing, maar het is wel echt geld.',
         },
@@ -2393,15 +2553,50 @@ export default {
         },
         {
           q: 'Het project wil € 150.000 besparing rapporteren aan de stuurgroep. Waarom laat je dat eerst narekenen door de controller?',
-          options: ['Zodat het getal geloofwaardig is als iemand in de stuurgroep doorvraagt', 'Omdat de controller bepaalt welke projecten volgend jaar budget krijgen', 'Zodat het volle jaarbedrag al vanaf de eerste maand gerapporteerd kan worden', 'Zodat de controller de besparing in zijn eigen budget kan opnemen'],
+          options: [
+            'Zodat het getal geloofwaardig is als iemand in de stuurgroep doorvraagt',
+            'Omdat de controller bepaalt welke projecten volgend jaar budget krijgen',
+            'Zodat het volle jaarbedrag al vanaf de eerste maand gerapporteerd kan worden',
+            'Zodat de controller de besparing in zijn eigen budget kan opnemen',
+          ],
           answer: 'Zodat het getal geloofwaardig is als iemand in de stuurgroep doorvraagt',
           why: 'Een getal dat de financiële kant heeft goedgekeurd overleeft kritische vragen; een getal uit je eigen spreadsheet wordt een discussie over aannames.',
         },
         {
           q: 'Een kaizen maakt twee operators vrij en de controller wil de besparing hard maken. Wat past bij Lean?',
-          options: ['Ze ontslaan, want dan is de besparing meteen hard', 'Ze inzetten op groei, open vacatures of een verbeterteam', 'Ze op hun plek laten, zodat de lijn een reserve aan operators heeft', 'Ze als operators bij een uitzendbureau onderbrengen tot er weer werk is'],
+          options: [
+            'Ze ontslaan, want dan is de besparing meteen hard',
+            'Ze inzetten op groei, open vacatures of een verbeterteam',
+            'Ze op hun plek laten, zodat de lijn een reserve aan operators heeft',
+            'Ze als operators bij een uitzendbureau onderbrengen tot er weer werk is',
+          ],
           answer: 'Ze inzetten op groei, open vacatures of een verbeterteam',
           why: 'Wie door verbeteren zijn baan verliest, stopt met verbeteren. Het geld komt dan via groei of natuurlijk verloop, niet via ontslag.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt de soorten besparing uit aan een projectleider. Koppel elke omschrijving aan het begrip.',
+          kind: 'match',
+          pairs: [
+            ['Minder overwerk dat je betaalt, zichtbaar in de winst-en-verliesrekening', 'Harde besparing'],
+            ['Een machine die je niet hoeft te kopen', 'Vermeden kosten'],
+            ['Uren op een machine die vrijkomen maar nog niets opleveren', 'Vrijgespeelde capaciteit'],
+          ],
+          why: 'Wat uit de kosten verdwijnt is hard, wat je niet hoeft uit te geven zijn vermeden kosten en wat vrijkomt maar niet gebruikt wordt is vrijgespeelde capaciteit.',
+        },
+        {
+          q: 'Een project vermindert afkeur en overwerk, zegt een huurmagazijn op en geeft een uur per dag machinetijd vrij. Welke posten zijn harde besparingen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Minder materiaal weggegooid door minder afkeur',
+            'Een uur per dag extra machinetijd',
+            'Minder betaald overwerk',
+            'De tweede pers die niet meer gekocht hoeft te worden',
+            'De opgezegde huur van het extra magazijn',
+          ],
+          answers: ['Minder materiaal weggegooid door minder afkeur', 'Minder betaald overwerk', 'De opgezegde huur van het extra magazijn'],
+          why: 'Minder materiaal, minder overwerk en een opgezegde huur dalen echt in de kosten. Vrijgekomen machinetijd en een pers die je niet hoeft te kopen zijn zachte besparingen.',
         },
       ],
       situation: {
@@ -2429,7 +2624,10 @@ export default {
       sayIt: 'Leg een projectleider in 60 seconden uit waarom vrijgespeelde uren nog geen besparing zijn, en wanneer ze dat wel worden.',
       terms: [
         { term: 'Harde besparing', def: 'Geld dat echt niet meer uitgegeven wordt en zichtbaar is in de winst-en-verliesrekening.' },
-        { term: 'Zachte besparing', def: 'Een waardevolle verbetering die niet direct zichtbaar is in de kosten, zoals vermeden kosten of vrije capaciteit.' },
+        {
+          term: 'Zachte besparing',
+          def: 'Een waardevolle verbetering die niet direct zichtbaar is in de kosten, zoals vermeden kosten of vrije capaciteit.',
+        },
         { term: 'Vermeden kosten', def: 'Geld dat je niet hoeft uit te geven, zoals een investering die niet meer nodig is.' },
         { term: 'Vrijgespeelde capaciteit', def: 'Uren van mensen of machines die vrijkomen; pas geld als je ze gebruikt.' },
         { term: 'Controller', def: 'De financiële functie die de cijfers van het bedrijf bewaakt en besparingen narekent.' },
@@ -2439,29 +2637,91 @@ export default {
     {
       id: 'pm.land.hansei',
       gist: 'Hansei is eerlijk kijken naar wat je zelf beter kon, ook na succes; een leerpunt telt pas als het iets blijvends verandert.',
-      pictures: [{ id: 'pm.land.hansei.review', after: 1, alt: 'De vier vragen van een after-action review in volgorde.' }],
       title: 'Reflecteren: hansei en de after-action review',
       pre: [
         {
           q: 'Het project haalde bijna zijn doel en de klant is tevreden. De sponsor wil de afsluiting zonder terugblik doen. Wat hoort er volgens hansei toch bij?',
-          options: ['Niets meer, want reflecteren is voor projecten die mislukt zijn', 'Eerlijk kijken wat beter had gekund, ook al ging het goed', 'Een feestje met het team om het resultaat te vieren en iedereen te bedanken', 'Een tevredenheidsonderzoek bij de klant om het succes te bewijzen'],
+          options: [
+            'Niets meer, want reflecteren is voor projecten die mislukt zijn',
+            'Eerlijk kijken wat beter had gekund, ook al ging het goed',
+            'Een feestje met het team om het resultaat te vieren en iedereen te bedanken',
+            'Een tevredenheidsonderzoek bij de klant om het succes te bewijzen',
+          ],
           answer: 'Eerlijk kijken wat beter had gekund, ook al ging het goed',
           why: 'Hansei is reflectie op je eigen tekortkomingen, juist ook na een succes. Een feest of tevredenheidsonderzoek viert of bewijst, maar leert niets.',
         },
       ],
-      teach: [
-        'Hansei is Japans voor reflectie: eerlijk kijken naar wat je zelf beter had kunnen doen, ook als het goed ging. In The Toyota Way (2004) beschrijft Jeffrey Liker het als een kern van een lerende organisatie, naast kaizen.\n\nBij Toyota wordt vaak gezegd dat “geen problemen” zelf een probleem is: wie niets ziet om te verbeteren, kijkt niet goed. Na een project is hansei het moment om dat ook op je eigen werk toe te passen.',
-        'Een praktische vorm is de after-action review, ontwikkeld door het Amerikaanse leger. Vier vragen, per handleiding net iets anders verwoord: Wat moest er gebeuren? Wat gebeurde er echt? Waarom was er verschil? Wat houden we vast en wat doen we anders?\n\nVeel handleidingen op basis van de legerpraktijk raden aan het grootste deel van de tijd aan de laatste vraag te besteden, vaak 25% voor de eerste twee, 25% voor de derde en 50% voor de vierde. Het gaat om leren, niet om het verleden navertellen.',
-        'In Lean leg je het verhaal vaak vast in een A3-rapport: het probleem, de oorzaak, de maatregelen en het resultaat op één A3-vel. De laatste vakken, de check en de follow-up, zijn de plek voor reflectie: wat werkte, wat niet, en wat betekent dat voor de volgende keer.\n\nZo wordt reflectie geen los praatje, maar het laatste deel van PDCA: de A van Act.',
-        'Hansei blijft alleen hangen als de lijn het zelf doet. Het leger houdt korte reviews direct na elke oefening, met de mensen die erbij waren. Doe dat ook op de vloer: een kwartier bij het bord na een omstelproef, een lijnstop of de eerste week van een nieuwe standaard, geleid door de teamleider.\n\nEen leerpunt (learning point) telt pas als het iets verandert dat blijft: de standaard, de checklist, het trainingsrooster. Hoe je een veilige terugblik op het project houdt en lessen tot acties maakt, staat in Afsluiten.',
-        'Wat vaak misgaat: de evaluatie wordt een rondje complimenten, of een lijst van twintig leerpunten die niemand meer leest. Of alleen het projectteam reflecteert, zonder de lijn, die het verschil het best kent.\n\nExperts twisten of je een succes net zo grondig moet bespreken als een mislukking. Wie hansei serieus neemt, zegt ja. Scherpe vraag aan het team: “Als we dit project morgen opnieuw deden, wat zouden we als eerste anders doen?”',
+      parts: [
+        {
+          id: 'aar',
+          title: 'Vier vragen na afloop',
+          teach: [
+            'Een project haalt bijna zijn doel en de klant is tevreden. Toch kijken naar wat beter kon: dat is hansei, Japans voor reflectie. Het is eerlijk kijken naar wat je zelf beter had kunnen doen, ook als het goed ging. In The Toyota Way (2004) beschrijft Jeffrey Liker het als een kern van een lerende organisatie, naast kaizen. Bij Toyota wordt vaak gezegd dat “geen problemen” zelf een probleem is.',
+            'Een praktische vorm is de after-action review, ontwikkeld door het Amerikaanse leger. Vier vragen, per handleiding net iets anders verwoord: Wat moest er gebeuren? Wat gebeurde er echt? Waarom was er verschil? Wat houden we vast en wat doen we anders? Veel handleidingen op basis van de legerpraktijk raden aan het grootste deel van de tijd aan de laatste vraag te besteden: vaak 50%. De eerste twee vragen krijgen samen 25%, de derde ook 25%.',
+          ],
+          why: [
+            'Wie na een succes niets onderzoekt, leert niet waarom het goed ging, en ziet de kleine problemen niet die er toch waren. Daarom hoort reflectie ook bij een goed resultaat.',
+            'Het verschil tussen plan en werkelijkheid laat zien waar je iets kunt leren, maar pas de laatste vraag verandert iets. Daarom krijgt die de meeste tijd.',
+          ],
+          simpler: [
+            'Denk aan een voetbalploeg die wint, maar na afloop toch de wedstrijd terugkijkt. Ook in een gewonnen wedstrijd gingen er dingen mis die de tegenstander nog kan gebruiken. Wie niet kijkt, merkt het niet.',
+            'Denk aan een kok die na het diner de avond doorloopt. Wat stond er op de kaart, wat is er echt uitgegaan, waarom klopt dat niet, en wat doen we morgen anders? Het meeste tijd gaat naar dat laatste.',
+          ],
+          pictures: [{ id: 'pm.land.hansei.review', alt: 'De vier vragen van een after-action review in volgorde.' }],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'a3',
+          title: 'Reflectie in het A3',
+          teach: [
+            'In Lean leg je het verhaal vaak vast in een A3-rapport (A3 report): het probleem, de oorzaak, de maatregelen en het resultaat op één A3-vel. De laatste vakken, de check en de follow-up, zijn de plek voor reflectie: wat werkte, wat niet, en wat betekent dat voor de volgende keer. Zo wordt reflectie geen los praatje, maar het laatste deel van PDCA (plan, do, check, act): de A van Act.',
+          ],
+          why: [
+            'Reflectie hoort bij Check en Act: kijken wat het plan opleverde en wat je daarmee verandert. Staat ze op een apart blad, dan raakt ze los van het verhaal en wordt ze niet meer gelezen.',
+          ],
+          simpler: [
+            'Denk aan een receptenboek met aantekeningen. Schrijf je onderaan het recept wat de volgende keer anders moet, dan staat het er als je weer gaat koken. Op een los briefje raak je het kwijt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'line',
+          title: 'Reflecteren op de vloer',
+          teach: [
+            'Hansei blijft alleen hangen als de lijn het zelf doet. Het leger houdt korte reviews direct na elke oefening, met de mensen die erbij waren. Doe dat ook op de vloer: een kwartier bij het bord na een omstelproef, een lijnstop of de eerste week van een nieuwe standaard, geleid door de teamleider.',
+          ],
+          why: [
+            'Direct na een gebeurtenis is het geheugen vers en weten de mensen die erbij waren wat er echt gebeurde. Een kort overleg op de vloer maakt van terugkijken een gewoonte van de lijn.',
+          ],
+          simpler: [
+            'Denk aan een sportschool waar je na elke serie even bijpraat met je trainer. Het verhaal van de oefening is dan nog helder. Wacht je een jaar, dan weet niemand meer hoe die ene serie ging.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'point',
+          title: 'Een leerpunt dat blijft',
+          teach: [
+            'Een leerpunt (learning point) telt pas als het iets verandert dat blijft: de standaard, de checklist, het trainingsrooster. En met een eigenaar. Wat vaak misgaat: de evaluatie wordt een rondje complimenten, of een lijst van twintig leerpunten die niemand meer leest. Of alleen het projectteam reflecteert, zonder de lijn, die het verschil het best kent.',
+            'Experts twisten of je een succes net zo grondig moet bespreken als een mislukking. Wie hansei serieus neemt, zegt ja. Scherpe vraag aan het team: “Als we dit project morgen opnieuw deden, wat zouden we als eerste anders doen?”',
+          ],
+          why: [
+            'Een voornemen zonder eigenaar of plek in de standaard verdwijnt zodra het druk wordt. Alleen wat in de werkwijze zelf verandert, blijft na de volgende drukte staan.',
+            'Wie alleen mislukkingen bespreekt, leert pas na schade, en een succes bevat even veel te leren. Zo’n vraag naar wat je zelf anders zou doen, maakt het onderwerp veilig.',
+          ],
+          simpler: [
+            'Denk aan goede voornemens op een oudejaarsavond. Zonder plek in je agenda en iemand die je erop aanspreekt, zijn ze half januari vergeten. Een afspraak met een datum blijft staan.',
+            'Denk aan een schoonmaker die zegt dat er iets mis was bij een vorig bedrijf. Pas als iedereen, ook de chef, vertelt wat zijzelf anders zouden doen, durft de rest ook eerlijk te zijn.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een netbeheerder sluit je het project met de gereedheidscheck (readiness check) in regio Noord af: een checklist waarmee planners vooraf nagaan of een klus echt kan doorgaan. Doel: het aandeel afgezegde klussen van 20% naar 8%. Resultaat: 10%. De klant is tevreden. Twee dingen liepen anders dan gepland: de werkvoorbereiders gingen pas mee nadat ze de checklist zelf mochten herzien, wat zes weken kostte; en in de zomer zakte het tijdelijk terug omdat de vervangende planners niet getraind waren.\n\nJe organiseert een after-action review van een uur met de teamleider planning, twee werkvoorbereiders en de sponsor.',
+            ask: 'Loop de vier vragen door: wat zou je per vraag verwachten te horen, en welke leerpunten neem je mee?',
+            reveal: 'Wat moest er gebeuren: 8% afgezegde klussen, met de check in week 6 in gebruik. Wat gebeurde er echt: 10%, en de check zat pas in week 12 goed in het werk. Waarom: de werkvoorbereiders werden te laat betrokken, en vervangers zaten niet in het trainingsplan.\n\nWat anders, de helft van het uur: bij een volgend project ontwerpen de mensen die het werk doen de checklist vanaf week 1 mee; en vervangers en vakantiekrachten staan standaard in het trainingsrooster. Elk leerpunt krijgt een eigenaar: de eerste jij, de tweede de teamleider planning. En je begint zelf: “Ik had de werkvoorbereiders eerder moeten opzoeken.”',
+          },
+          ask: ['r1', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een netbeheerder sluit je het project met de gereedheidscheck (readiness check) in regio Noord af. Doel: het aandeel afgezegde klussen van 20% naar 8%. Resultaat: 10%. De klant is tevreden. Twee dingen liepen anders dan gepland: de werkvoorbereiders gingen pas mee nadat ze de checklist zelf mochten herzien, wat zes weken kostte; en in de zomer zakte het tijdelijk terug omdat de vervangende planners niet getraind waren.\n\nJe organiseert een after-action review van een uur met de teamleider planning, twee werkvoorbereiders en de sponsor.',
-        ask: 'Loop de vier vragen door: wat zou je per vraag verwachten te horen, en welke leerpunten neem je mee?',
-        reveal: 'Wat moest er gebeuren: 8% afgezegde klussen, met de check in week 6 in gebruik. Wat gebeurde er echt: 10%, en de check zat pas in week 12 goed in het werk. Waarom: de werkvoorbereiders werden te laat betrokken, en vervangers zaten niet in het trainingsplan.\n\nWat anders, de helft van het uur: bij een volgend project ontwerpen de mensen die het werk doen de checklist vanaf week 1 mee; en vervangers en vakantiekrachten staan standaard in het trainingsrooster. Elk leerpunt krijgt een eigenaar: de eerste jij, de tweede de teamleider planning. En je begint zelf: “Ik had de werkvoorbereiders eerder moeten opzoeken.”',
-      },
       said: 'Wat je hoort in projecten: “We hebben het doel bijna gehaald, iedereen is blij. Waarom zouden we nog evalueren?”',
       recall: [
         {
@@ -2472,21 +2732,60 @@ export default {
         },
         {
           q: 'Na een project levert de review vier voorstellen op. Welk leerpunt is het bruikbaarst?',
-          options: ['“Vervangers komen in het trainingsrooster; eigenaar: de teamleider”', '“De communicatie met de werkvloer moet de volgende keer echt beter”', '“We moeten de mensen eerder bij de verandering betrekken”', '“Iedereen moet zich meer eigenaar voelen van het resultaat”'],
+          options: [
+            '“Vervangers komen in het trainingsrooster; eigenaar: de teamleider”',
+            '“De communicatie met de werkvloer moet de volgende keer echt beter”',
+            '“We moeten de mensen eerder bij de verandering betrekken”',
+            '“Iedereen moet zich meer eigenaar voelen van het resultaat”',
+          ],
           answer: '“Vervangers komen in het trainingsrooster; eigenaar: de teamleider”',
           why: 'Concreet, uitvoerbaar en met een eigenaar. De andere drie zijn waar, maar te vaag om iets aan de standaard, de checklist of het rooster te veranderen.',
         },
         {
           q: 'Je schrijft het A3-rapport van het project en bent bij de reflectie op wat werkte en wat niet. In welke vakken zet je die?',
-          options: ['Bovenaan, bij de beschrijving van het probleem en het doel', 'In het midden, bij de analyse van de oorzaak en de waaroms', 'In de vakken voor de check en de follow-up, aan het eind', 'Op een apart blad dat bij het A3 hoort maar er niet op staat'],
+          options: [
+            'Bovenaan, bij de beschrijving van het probleem en het doel',
+            'In het midden, bij de analyse van de oorzaak en de waaroms',
+            'In de vakken voor de check en de follow-up, aan het eind',
+            'Op een apart blad dat bij het A3 hoort maar er niet op staat',
+          ],
           answer: 'In de vakken voor de check en de follow-up, aan het eind',
           why: 'Reflectie hoort bij Check en Act van PDCA: wat werkte, wat niet, en wat het betekent voor de volgende keer. Op een apart blad raakt ze los van het verhaal.',
         },
         {
           q: 'Na een lijnstop van twee uur wil de teamleider een after-action review houden. Wanneer en met wie haalt het team er het meeste uit?',
-          options: ['Eens per jaar, in één grote review met de afdelingen samen', 'Direct na de lijnstop, met de mensen die erbij waren', 'Aan het eind van het project, geleid door de consultant', 'Zodra het maandrapport na de lijnstop een rood KPI-cijfer laat zien'],
+          options: [
+            'Eens per jaar, in één grote review met de afdelingen samen',
+            'Direct na de lijnstop, met de mensen die erbij waren',
+            'Aan het eind van het project, geleid door de consultant',
+            'Zodra het maandrapport na de lijnstop een rood KPI-cijfer laat zien',
+          ],
           answer: 'Direct na de lijnstop, met de mensen die erbij waren',
           why: 'Het geheugen is nog vers en wie erbij was weet wat er echt gebeurde. Korte reviews na een gebeurtenis maken reflectie een gewoonte van de lijn.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je leidt een after-action review na een mislukte proef. Koppel elke opmerking aan de vraag waar die bij hoort.',
+          kind: 'match',
+          pairs: [
+            ['We wilden de omstelling in 30 minuten doen', 'Wat moest er gebeuren?'],
+            ['Het duurde 70 minuten', 'Wat gebeurde er echt?'],
+            ['De kar stond niet klaar, dus we zochten materiaal', 'Waarom was er verschil?'],
+            ['Voortaan staat de kar in de checklist', 'Wat houden we vast en wat doen we anders?'],
+          ],
+          why: 'De vier vragen lopen van plan naar werkelijkheid, naar de reden van het verschil en tot slot naar wat je verandert.',
+        },
+        {
+          q: 'Na een lijnstop wil de teamleider leren. Zet de stappen van een korte review in de juiste volgorde.',
+          kind: 'order',
+          items: [
+            'Bij het bord verzamelen met de mensen die erbij waren',
+            'Vergelijken wat er moest gebeuren met wat er echt gebeurde',
+            'Samen zoeken waarom er verschil was',
+            'Een leerpunt met eigenaar in de standaard zetten',
+          ],
+          why: 'Eerst de mensen die erbij waren, dan het verschil tussen plan en werkelijkheid, daarna de oorzaak en pas dan de verbetering die in de standaard komt.',
         },
       ],
       situation: {
@@ -2504,17 +2803,16 @@ export default {
             '“Sandra had gewoon niet zonder te vragen moeten experimenteren.”',
           ],
           model: '“Een kwartier bij het bord, terwijl de lijn draait. Ik wil niet weten wie de schuld heeft, maar waarom het langer duurde; misschien stond één stap in de verkeerde volgorde. Slaan we dit over, dan stopt Sandra met dingen proberen, en sneuvelt het volgende idee ook. Wat eruit komt, gaat in de volgende proef of in de standaard.”',
-          rubric: [
-            'Erkent de tijdsdruk',
-            'Stuurt weg van schuld, naar de oorzaak',
-            'Koppelt de review aan levend verbeteren en aan de standaard',
-          ],
+          rubric: ['Erkent de tijdsdruk', 'Stuurt weg van schuld, naar de oorzaak', 'Koppelt de review aan levend verbeteren en aan de standaard'],
         },
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit waarom een mislukte proef een korte after-action review verdient, en hoe je die in een kwartier doet.',
       terms: [
         { term: 'Hansei', def: 'Japans voor reflectie: eerlijk kijken naar wat je zelf beter had kunnen doen, ook na een succes.' },
-        { term: 'After-action review', def: 'Een korte evaluatie met vier vragen: wat moest er gebeuren, wat gebeurde er, waarom het verschil, wat doen we anders.' },
+        {
+          term: 'After-action review',
+          def: 'Een korte evaluatie met vier vragen: wat moest er gebeuren, wat gebeurde er, waarom het verschil, wat doen we anders.',
+        },
         { term: 'A3-rapport', def: 'Een probleemoplosverhaal op één A3-vel: probleem, oorzaak, maatregelen, resultaat en follow-up.' },
         { term: 'Leerpunt', def: 'Een concrete afspraak over wat je de volgende keer anders doet, met een eigenaar.' },
       ],
@@ -2526,51 +2824,142 @@ export default {
       pre: [
         {
           q: 'De nieuwe omstelaanpak werkt op lijn 1. De directeur wil dat de andere vier lijnen het volgende maand precies zo doen. Wat is het grootste risico?',
-          options: ['Dat de uitrol meer tijd en geld kost dan er gepland was', 'Dat lijn 1 zijn voorsprong kwijtraakt en de mensen daar hun motivatie verliezen', 'Dat de oplossing gekopieerd wordt zonder het denken en de lokale verschillen', 'Dat het management de resultaten van lijn 1 niet meer apart kan meten'],
+          options: [
+            'Dat de uitrol meer tijd en geld kost dan er gepland was',
+            'Dat lijn 1 zijn voorsprong kwijtraakt en de mensen daar hun motivatie verliezen',
+            'Dat de oplossing gekopieerd wordt zonder het denken en de lokale verschillen',
+            'Dat het management de resultaten van lijn 1 niet meer apart kan meten',
+          ],
           answer: 'Dat de oplossing gekopieerd wordt zonder het denken en de lokale verschillen',
           why: 'Wat op de ene lijn werkt, past zelden een-op-een op een andere. Kopiëren zonder begrip valt om bij het eerste verschil.',
         },
       ],
-      teach: [
-        'Yokoten is een Japans woord dat het Lean Enterprise Institute omschrijft als het horizontaal verspreiden van ideeën en verbeteringen binnen een bedrijf. Horizontaal betekent: van lijn naar lijn en van vestiging naar vestiging, tussen collega’s, niet alleen van boven naar beneden.\n\nBij Toyota betekent het vooral dat teams bij elkaar gaan kijken en leren hoe een ander een probleem oploste.',
-        'Lean-schrijvers benadrukken: kopiëren en verbeteren (copy and improve), niet knippen en plakken. De andere lijn neemt het denken over, zoals waarom de omstelling in stappen is gesplitst, en past de oplossing aan op zijn eigen machines, producten en mensen.\n\nDaarom werkt een uitrol per e-mail met een PowerPoint en een sjabloon zelden. Mensen moeten het zien, begrijpen waarom het werkt, en het zelf aanpassen.',
-        'Een sterke aanpak is de modellijn (model line): één lijn waar de nieuwe manier volledig en stabiel draait, als voorbeeld en leerplek. Teamleiders van andere lijnen lopen daar een paar dagen mee, en de teamleider van de modellijn helpt bij de eerste stappen op hun lijn.\n\nPas uitrollen als de modellijn stabiel is: een paar maanden goede resultaten, zonder dat de consultant nog bijspringt. Anders verspreid je een half werkend proces.',
-        'Check per lijn de uitrolgereedheid (roll-out readiness): is er een lokale eigenaar, is er een nulmeting, zijn de verschillen met de modellijn bekend, en is er tijd vrijgemaakt voor training? Mist een van die vier, dan wacht je liever een maand.\n\nPlan de uitrol in golven, één of twee lijnen tegelijk. Wat de eerste golf leert, maakt de volgende sneller.',
-        'Wat vaak misgaat: de directie wil snelheid en rolt alles tegelijk uit, met een projectteam dat het overal voordoet. Na een halfjaar draait het alleen nog op de modellijn.\n\nExperts twisten over het tempo. Sommigen zeggen dat snel uitrollen momentum geeft; anderen, zoals Jim Womack bij Toyota beschrijft, dat yokoten langzaam lijkt maar beter blijft hangen omdat elke lijn het zelf leert. Scherpe vraag aan elke nieuwe lijn: “Wat doen jullie anders dan de modellijn, en waarom?”',
+      parts: [
+        {
+          id: 'copy',
+          title: 'Kopiëren en verbeteren',
+          teach: [
+            'Lijn 1 heeft een omstelmethode die werkt. Hoe krijg je die bij lijn 2, 3 en 4? Yokoten is een Japans woord dat het Lean Enterprise Institute omschrijft als het horizontaal verspreiden van ideeën en verbeteringen binnen een bedrijf. Horizontaal betekent: van lijn naar lijn en van vestiging naar vestiging, tussen collega’s, niet alleen van boven naar beneden. Bij Toyota betekent het vooral dat teams bij elkaar gaan kijken.',
+            'Lean-schrijvers benadrukken: kopiëren en verbeteren (copy and improve), niet knippen en plakken. De andere lijn neemt het denken over, zoals waarom de omstelling in stappen is gesplitst, en past de oplossing aan op zijn eigen machines, producten en mensen. Daarom werkt een uitrol per e-mail met een PowerPoint en een sjabloon zelden. Mensen moeten het zien, begrijpen waarom het werkt, en het zelf aanpassen.',
+          ],
+          why: [
+            'Een idee dat alleen van boven komt, mist wat collega’s van elkaar kunnen leren. Wie met eigen ogen ziet hoe een ander het opgelost heeft, begrijpt het beter.',
+            'Elke lijn heeft andere machines, producten en mensen. Wie alleen de uitvoering kopieert, mist wat bij de eigen lijn niet past, en wie het denken begrijpt kan het aanpassen.',
+          ],
+          simpler: [
+            'Denk aan een bakker die een brood leert van een collega uit een andere stad. Hij zou kunnen gaan kijken hoe die het deeg behandelt, in plaats van een recept op te sturen. Thuis past hij het aan zijn eigen oven aan.',
+            'Denk aan een vriend die je een goed recept laat zien. Je neemt niet alleen de lijst met ingrediënten over, maar ook waarom hij de saus zo lang laat inkoken. Dan kun je het met jouw fornuis laten werken.',
+          ],
+          ask: ['r0', 'r3', 'c0'],
+        },
+        {
+          id: 'model',
+          title: 'Eerst een stabiele modellijn',
+          teach: [
+            'Een sterke aanpak is de modellijn (model line): één lijn waar de nieuwe manier volledig en stabiel draait, als voorbeeld en leerplek. Teamleiders van andere lijnen lopen daar een paar dagen mee, en de teamleider van de modellijn helpt bij de eerste stappen op hun lijn. Pas uitrollen als de modellijn stabiel is: een paar maanden goede resultaten, zonder dat de consultant nog bijspringt. Anders verspreid je een half werkend proces.',
+          ],
+          why: [
+            'Wat nog afhangt van de consultant, valt om zodra die weg is. Een paar goede weken zeggen weinig, dus kijk je of het maanden standhoudt zonder hulp.',
+          ],
+          simpler: [
+            'Denk aan een proefrestaurant waar de nieuwe keuken eerst een tijd draait. Pas als het zonder de kok die het bedacht stabiel loopt, kun je hem in de andere zaken laten zien. Een keuken die steunt op één man werkt nergens anders.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'ready',
+          title: 'Klaar voor de uitrol?',
+          teach: [
+            'Check per lijn de uitrolgereedheid (roll-out readiness): is er een lokale eigenaar, is er een nulmeting, zijn de verschillen met de modellijn bekend, en is er tijd vrijgemaakt voor training? Mist een van die vier, dan wacht je liever een maand. Plan de uitrol in golven, één of twee lijnen tegelijk. Wat de eerste golf leert, maakt de volgende sneller.',
+            'Wat vaak misgaat: de directie wil snelheid en rolt alles tegelijk uit, met een projectteam dat het overal voordoet. Na een halfjaar draait het alleen nog op de modellijn. Experts twisten over het tempo. Sommigen zeggen dat snel uitrollen momentum geeft; anderen, zoals Jim Womack bij Toyota beschrijft, dat yokoten langzaam lijkt maar beter blijft hangen omdat elke lijn het zelf leert. Scherpe vraag aan elke nieuwe lijn: “Wat doen jullie anders dan de modellijn, en waarom?”',
+          ],
+          why: [
+            'Zonder lokale eigenaar, nulmeting en tijd weet niemand of het op de nieuwe lijn werkt of wie erop stuurt. Elke golf leert wat de volgende moet weten, dus gaat de volgende sneller.',
+            'Een projectteam dat overal aanwezig is, kan niet overal blijven, en daarna valt de lijn terug. Alleen wat een lijn zelf geleerd heeft, blijft zonder de uitrol staan.',
+          ],
+          simpler: [
+            'Denk aan een verhuisbedrijf dat meerdere huizen moet legen. Is er niemand bij het nieuwe huis die weet waar alles heen moet, dan blijven de dozen in de gang staan. Beter één huis tegelijk en leren wat fout ging.',
+            'Denk aan een leraar die vijf klassen tegelijk het nieuwe lesje wil voordoen. Is hij weg, dan doet geen klas het zelf. Als elke klas het zelf uitzoekt, blijft het langer hangen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een netbeheerder werkt de gereedheidscheck sinds vijf maanden goed in regio Noord: een checklist waarmee planners vooraf nagaan of een klus echt kan doorgaan. Het aandeel afgezegde klussen ging van 20% naar 10% en blijft stabiel, zonder jou. De directeur wil hem “volgende maand in alle vier de andere regio’s”. In Zuid zit al een teamleider die de check wil; in Oost en West weet nog niemand ervan; regio Midden heeft net een nieuw planningssysteem en loopt achter met zijn werk.',
+            ask: 'Hoe zou jij de uitrol opzetten, en wat zeg je tegen de directeur?',
+            reveal: 'Noord is de modellijn: stabiel en zonder consultant. Check de gereedheid per regio. Zuid is klaar: lokale eigenaar, en de nulmeting kan deze maand. Oost en West: eerst een eigenaar en een nulmeting. Midden: wachten tot het nieuwe systeem stabiel is.\n\nGolf 1: Zuid. Hun teamleider en twee werkvoorbereiders lopen drie dagen mee in Noord en passen de checklist aan op hun eigen klussen. Golf 2: Oost en West, met Noord én Zuid als voorbeeld. Golf 3: Midden. Tegen de directeur: “Over twee maanden draait Zuid en starten er twee. Zo blijft het hangen, in plaats van overal half.”',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een netbeheerder werkt de gereedheidscheck sinds vijf maanden goed in regio Noord: het aandeel afgezegde klussen ging van 20% naar 10% en blijft stabiel, zonder jou. De directeur wil hem “volgende maand in alle vier de andere regio’s”. In regio Zuid zit al een teamleider die de check wil; in Oost en West weet nog niemand ervan; regio Midden heeft net een nieuw planningssysteem en loopt achter met zijn werk.',
-        ask: 'Hoe zou jij de uitrol opzetten, en wat zeg je tegen de directeur?',
-        reveal: 'Noord is de modellijn: stabiel en zonder consultant. Check de gereedheid per regio. Zuid is klaar: lokale eigenaar, en de nulmeting kan deze maand. Oost en West: eerst een eigenaar en een nulmeting. Midden: wachten tot het nieuwe systeem stabiel is.\n\nGolf 1: Zuid. Hun teamleider en twee werkvoorbereiders lopen drie dagen mee in Noord en passen de checklist aan op hun eigen klussen. Golf 2: Oost en West, met Noord én Zuid als voorbeeld. Golf 3: Midden. Tegen de directeur: “Over twee maanden draait Zuid en starten er twee. Zo blijft het hangen, in plaats van overal half.”',
-      },
       said: 'Wat je hoort in projecten: “Het werkt in Noord. Stuur die checklist gewoon naar de andere regio’s, dan zijn we klaar.”',
       recall: [
         {
           q: 'Regio Zuid wil de gereedheidscheck van Noord overnemen. De planner zegt: “Dan sturen we gewoon hun sheet.” Wat bedoelen Lean-mensen met “kopiëren en verbeteren”?',
-          options: ['De checklist van Noord exact overnemen, zodat de regio’s dezelfde werkwijze hebben', 'Het denken erachter overnemen en de checklist aanpassen aan de eigen klussen', 'De checklist eerst op de modellijn verbeteren en pas daarna naar Zuid sturen', 'Noord als norm nemen en Zuid erop afrekenen als de cijfers achterblijven'],
+          options: [
+            'De checklist van Noord exact overnemen, zodat de regio’s dezelfde werkwijze hebben',
+            'Het denken erachter overnemen en de checklist aanpassen aan de eigen klussen',
+            'De checklist eerst op de modellijn verbeteren en pas daarna naar Zuid sturen',
+            'Noord als norm nemen en Zuid erop afrekenen als de cijfers achterblijven',
+          ],
           answer: 'Het denken erachter overnemen en de checklist aanpassen aan de eigen klussen',
           why: 'Elke lijn is anders; wie het waarom begrijpt, kan de oplossing goed aanpassen. De modellijn eerst verbeteren is verstandig, maar is niet wat “kopiëren en verbeteren” bedoelt.',
         },
         {
           q: 'De directeur wil volgend kwartaal vanaf lijn 1 uitrollen, die sinds twee weken groene cijfers heeft. Wanneer is lijn 1 klaar als modellijn?',
-          options: ['Zodra de eerste goede weken voorbij zijn en de cijfers groen blijven', 'Als de directie de resultaten in een presentatie heeft gezien', 'Als het standaardwerk is opgeschreven en door de teamleiders getekend', 'Als het maanden stabiel draait zonder dat de consultant bijspringt'],
+          options: [
+            'Zodra de eerste goede weken voorbij zijn en de cijfers groen blijven',
+            'Als de directie de resultaten in een presentatie heeft gezien',
+            'Als het standaardwerk is opgeschreven en door de teamleiders getekend',
+            'Als het maanden stabiel draait zonder dat de consultant bijspringt',
+          ],
           answer: 'Als het maanden stabiel draait zonder dat de consultant bijspringt',
           why: 'Een half werkend proces verspreiden levert overal een half werkend proces op. Twee goede weken met jou erbij zeggen niets over wat blijft.',
         },
         {
           kind: 'best',
           q: 'Regio Oost wil meedoen met de gereedheidscheck, maar heeft geen lokale eigenaar. Wat is de beste aanpak?',
-          options: ['Eerst een eigenaar regelen; tot die er is, wacht de uitrol daar', 'Toch starten; de eigenaar komt vanzelf als het werkt', 'De teamleider van de modellijn tijdelijk eigenaar maken', 'Het projectteam het daar laten draaien tot er iemand is'],
+          options: [
+            'Eerst een eigenaar regelen; tot die er is, wacht de uitrol daar',
+            'Toch starten; de eigenaar komt vanzelf als het werkt',
+            'De teamleider van de modellijn tijdelijk eigenaar maken',
+            'Het projectteam het daar laten draaien tot er iemand is',
+          ],
           answer: 'Eerst een eigenaar regelen; tot die er is, wacht de uitrol daar',
           close: 'De teamleider van de modellijn tijdelijk eigenaar maken',
           why: 'Zonder lokale eigenaar valt het om zodra het projectteam weggaat. De teamleider van de modellijn (tweede keus) wint als dat expliciet tijdelijk is, met een einddatum en een benoemde lokale opvolger; anders blijft hij een leenman.',
         },
         {
           q: 'De directeur stelt voor een centrale afdeling te vragen de verbeteringen te verzamelen. Wat is volgens het Lean Enterprise Institute de kern van yokoten?',
-          options: ['Een centrale afdeling die verbeteringen goedkeurt en voorschrijft', 'Een jaarlijkse wedstrijd waarin lijnen hun beste verbetering presenteren', 'Een database waarin de verbeterprojecten van het bedrijf worden opgeslagen', 'Verbeteringen horizontaal verspreiden, tussen lijnen en vestigingen'],
+          options: [
+            'Een centrale afdeling die verbeteringen goedkeurt en voorschrijft',
+            'Een jaarlijkse wedstrijd waarin lijnen hun beste verbetering presenteren',
+            'Een database waarin de verbeterprojecten van het bedrijf worden opgeslagen',
+            'Verbeteringen horizontaal verspreiden, tussen lijnen en vestigingen',
+          ],
           answer: 'Verbeteringen horizontaal verspreiden, tussen lijnen en vestigingen',
           why: 'Yokoten gaat zijwaarts, tussen collega’s, niet via een centrale voorschrijver. Een database of wedstrijd kan helpen, maar leert niemand hoe een ander het deed.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt yokoten uit aan een directeur. Koppel elke omschrijving aan het begrip.',
+          kind: 'match',
+          pairs: [
+            ['Het denken achter een oplossing overnemen en hem aanpassen aan je eigen lijn', 'Kopiëren en verbeteren'],
+            ['Een lijn waar de nieuwe manier stabiel draait, als voorbeeld', 'Modellijn'],
+            ['Een lokale eigenaar, een nulmeting en tijd voor training', 'Uitrolgereedheid'],
+          ],
+          why: 'Kopiëren en verbeteren draait om het denken, de modellijn is het stabiele voorbeeld en de uitrolgereedheid zegt of een lijn klaar is om mee te doen.',
+        },
+        {
+          q: 'De check werkt stabiel op lijn 1. Zet de stappen om hem naar een volgende lijn te brengen in de juiste volgorde.',
+          kind: 'order',
+          items: [
+            'Check of de nieuwe lijn klaar is: eigenaar, nulmeting, bekende verschillen en tijd',
+            'Laat de teamleider een paar dagen op de modellijn meelopen',
+            'Laat de lijn de oplossing aanpassen aan eigen machines en producten',
+            'Leer van deze golf en plan de volgende',
+          ],
+          why: 'Eerst de gereedheid, dan het zelf zien op de modellijn, dan het aanpassen aan de eigen lijn, en pas daarna de volgende golf.',
         },
       ],
       situation: {
@@ -2600,7 +2989,10 @@ export default {
         { term: 'Yokoten', def: 'Japans voor het horizontaal verspreiden van ideeën en verbeteringen, tussen lijnen en vestigingen.' },
         { term: 'Kopiëren en verbeteren', def: 'Het denken achter een oplossing overnemen en de oplossing aanpassen aan je eigen situatie.' },
         { term: 'Modellijn', def: 'Eén lijn waar de nieuwe manier volledig en stabiel draait, als voorbeeld en leerplek voor andere lijnen.' },
-        { term: 'Uitrolgereedheid', def: 'Of een lijn klaar is om mee te doen: een lokale eigenaar, een nulmeting, bekende verschillen en tijd voor training.' },
+        {
+          term: 'Uitrolgereedheid',
+          def: 'Of een lijn klaar is om mee te doen: een lokale eigenaar, een nulmeting, bekende verschillen en tijd voor training.',
+        },
       ],
     },
   ],
