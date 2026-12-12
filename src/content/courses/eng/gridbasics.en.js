@@ -1343,7 +1343,7 @@ export default {
           title: 'Outages and outage minutes',
           teach: [
             'Most outages happen in the MV and LV grid: a digger hits a cable, an old joint (the connection between two cable lengths) fails, a fuse blows.\n\nMV is medium voltage: the cables between substations in the area. LV is low voltage: the cables in the street to the houses. TenneT’s national high-voltage grid (380 kV) is much less often the reason a street is without power.',
-            'The Dutch grid is among the most reliable in Europe. In 2025 unplanned outages left a customer without power for about 23 minutes on average (23.4, according to Netbeheer Nederland, the industry association). Planned work added about 27 minutes (27.2).\n\nOperators track outage minutes per customer per year, officially the annual outage duration: how many minutes a customer is without power in a year, on average.',
+            'The Dutch grid is among the most reliable in Europe. Unplanned outages leave a customer without power for about twenty minutes a year on average, according to Netbeheer Nederland, the industry association of the grid operators. Planned work comes on top of that.\n\nOperators track outage minutes per customer per year, officially the annual outage duration: how many minutes a customer is without power in a year, on average.',
           ],
           example: {
             kind: 'worked',
@@ -1356,7 +1356,7 @@ export default {
           title: 'A regulated monopoly',
           teach: [
             'A grid operator is a monopoly: each has its own area and, as a customer, you cannot choose. There is only one set of cables in your street, so no competitor can offer a lower price. A monopoly could charge too much. That is why it is supervised: it is a regulated monopoly.',
-            'The regulator is the ACM (Authority for Consumers and Markets), a government body. It does three things: it sets how much money an operator may collect through tariffs, it fixes the rules for connection and transport in codes, and it checks quality.\n\nThe law underneath is, since 1 January 2026, the Energy Act, which replaced the Electricity Act of 1998. The next lesson shows what that means in practice.',
+            'The regulator is the ACM (Authority for Consumers and Markets), a government body. It does three things: it sets how much money an operator may collect through tariffs, it fixes the rules for connection and transport in codes, and it checks quality.\n\nThe law underneath is, since 1 January 2026, the Energy Act, which replaced the Electricity Act of 1998.',
           ],
           ask: ['r1', 'c0'],
         },
@@ -1527,7 +1527,7 @@ export default {
           id: 'codechange',
           title: 'Law, code or agreement?',
           teach: [
-            'Many improvement ideas run into a code. A new kind of contract, a different order in the queue or a different tariff structure are all set in the codes. The queue order follows the ACM’s prioritisation framework: the rules for who comes first. To change any of this, the route is a code change, and that takes months.',
+            'Many improvement ideas run into a code. The waiting list is the list of customers waiting for transport capacity in a full area. A new kind of contract, a different order in the queue or a different tariff structure are all set in the codes. The queue order follows the ACM’s prioritisation framework: the rules for who comes first. To change any of this, the route is a code change, and that takes months.',
             'Other things are the operator’s own, such as an internal checklist or an agreement on how work is planned. It can change those today.\n\nExperts argue whether the codes move fast enough with congestion. In recent years the ACM has fast-tracked many new rules.\n\nA sharp question: “Is this an internal agreement we can change ourselves, or is it in the code?”',
           ],
           example: {
@@ -1551,7 +1551,7 @@ export default {
           why: 'The Energy Act replaced the Electricity Act of 1998 and the Gas Act, so a rule from an old document has to be checked against it. Many rules carry over, but you cannot assume it.',
         },
         {
-          q: 'A tender from 2025 says congestion contracts follow “the Grid Code”. Under which name do you look for those rules now? The names are English renderings of the Dutch titles.',
+          q: 'A tender from 2025 says agreements on congestion management follow “the Grid Code”. Under which name do you look for those rules now? The names are English renderings of the Dutch titles.',
           options: ['Electricity Tariff Code 2026', 'Electricity Definitions Code 2026', 'Electricity System Code 2026', 'Electricity Connection Code 2026'],
           answer: 'Electricity System Code 2026',
           why: 'The rules for connection, transport and congestion management are now in the System Code. The Tariff Code is about tariffs and the Definitions Code about technical terms.',
@@ -1660,7 +1660,7 @@ export default {
           title: 'Waiting list and UIOLI',
           teach: [
             'In a congested area, where the grid is full at busy moments, a request for a higher CTC goes on the waiting list, even if the cable could carry it. The CTC is a right the operator must be able to deliver at the peak.\n\nWhoever does not use their CTC therefore keeps room occupied while others wait.',
-            'That is why operators in congested areas may take back unused capacity: use it or lose it (UIOLI).\n\nA customer who used at most half its CTC over twelve months, or left 1 MW or more unused, can get a lower CTC after a conversation (1 MW is 1,000 kW). Hospitals, among others, are exempt. Since 2026 this also hits existing customers, not only new ones.',
+            'That is why operators in congested areas may take back unused capacity: use it or lose it (UIOLI).\n\nA customer who used at most half its CTC over twelve months, or left 1 MW or more unused, can get a lower CTC after a conversation (1 MW is 1,000 kW). Hospitals and other vital functions are exempt. The rule also covers customers connected for years, not only new ones.',
           ],
           ask: ['r2', 'r3'],
         },
@@ -1729,7 +1729,7 @@ export default {
           kind: 'all',
           options: ['A hospital that used a third of its CTC', 'A warehouse that used at most half of its CTC over twelve months', 'A distribution centre that used about 80% of its CTC over twelve months', 'A plant that left 1 MW or more of its CTC unused over twelve months', 'A customer connected for twenty years that used at most half of its CTC over twelve months'],
           answers: ['A warehouse that used at most half of its CTC over twelve months', 'A plant that left 1 MW or more of its CTC unused over twelve months', 'A customer connected for twenty years that used at most half of its CTC over twelve months'],
-          why: 'The criterion is at most half over twelve months, or 1 MW or more unused, and since 2026 it also covers existing customers. Hospitals, among others, are exempt, and a customer that really uses its CTC has nothing to give back.',
+          why: 'The criterion is at most half over twelve months, or 1 MW or more unused, and it also covers customers connected for years. Hospitals, among others, are exempt, and a customer that really uses its CTC has nothing to give back.',
         },
         {
           q: 'A cold store in a congested area has a CTC of 600 kW and peaked at 480 kW last year. A new freezer line adds 150 kW. The manager wants to apply for 1,100 kW “to be safe”. What is the best advice?',
@@ -1822,7 +1822,7 @@ export default {
           title: 'From yardstick to actual costs',
           teach: [
             'Until 2026 the ACM used yardstick competition: the operators were compared with each other, and their tariffs followed the sector’s average costs. Whoever worked cheaper than average kept the difference as profit. Whoever worked more expensively lost out.',
-            'From 2027 that changes. Under cost-based regulation an operator gets back its actual efficient costs, plus a return the ACM sets in advance. Each year the tariffs are corrected from estimates to actual costs.\n\nThe reason: a price cap held back the investment the energy transition needs.',
+            'From 2027 that changes. Under cost-based regulation an operator gets back its actual efficient costs, plus a return the ACM sets in advance. Each year the tariffs are corrected from estimates to actual costs.\n\nThe reason: steering on average costs left too little room for the investment the energy transition needs.',
           ],
           ask: ['r1', 'c0'],
         },
@@ -1830,8 +1830,8 @@ export default {
           id: 'invest',
           title: 'Why tariffs are rising',
           teach: [
-            'Operators invest more than ever, in heavier cables and substations for solar panels, heat pumps and charge points. In 2024 that was over €8 billion. Towards 2040 it is expected to be about €15 billion a year.\n\nNetbeheer Nederland, the industry association, estimates the total up to 2040 at €195 to €235 billion, depending on assumptions.',
-            'Customers do not pay that money in one go. The operator borrows it and earns it back over decades through the tariffs, as depreciation and return.\n\nIn September 2026 the ACM expected a household to pay on average about €89 a year more in 2027 for the transport of electricity. The final tariffs are set at the end of 2026.',
+            'Operators invest more than ever, in heavier cables and substations for solar panels, heat pumps and charge points. In 2024 that was over €8 billion. Towards 2040 it is expected to be about €15 billion a year.\n\nAcross all years up to 2040, estimates range from about €195 to €235 billion, depending on assumptions.',
+            'Customers do not pay that money in one go. The operator borrows it and earns it back over decades through the tariffs, as depreciation and return.\n\nIn November 2026 the ACM set the tariffs for 2027. An average household then pays about €89 a year more for the transport of electricity.',
           ],
           ask: ['r2'],
         },
@@ -1840,7 +1840,7 @@ export default {
           title: 'How the ACM guards efficiency',
           teach: [
             'If an operator gets its actual costs back, someone must watch for needlessly high costs. That is the ACM. It reviews business processes and monitors costs, can demand an improvement plan, and does not pay back costs it judges evidently inefficient.\n\nIt will also review investment plans more closely.',
-            'The new method followed an agreement between operators, grid users and the ACM. The parties agreed not to go to court over the method, apart from one point: the value of old grid assets.\n\nMeanwhile the state and the shareholders are putting in extra capital, so the investments can be paid for.',
+            'The new method followed an agreement between operators, grid users and the ACM. The parties agreed not to go to court over the method, apart from one point: the depreciation of the existing grid.\n\nMeanwhile the state and the shareholders are putting in extra capital, so the investments can be paid for.',
           ],
           ask: ['r3'],
         },
@@ -1848,7 +1848,7 @@ export default {
           id: 'saving',
           title: 'What a saving is worth',
           teach: [
-            'For an improvement project this is the background of every business case. Under cost-based regulation a saving does not go to investors. Through the yearly correction it reaches customers, as lower tariffs or more work for the same money.',
+            'For an improvement project this counts in every business case. Under cost-based regulation a saving does not go to investors. Through the yearly correction it reaches customers, as lower tariffs or more work for the same money.',
             'Saving is still worthwhile. The operator gains capacity: the same people can connect and reinforce more while the waiting list grows. And costs well above the sector invite ACM questions.\n\nA typical trap: presenting a saving as profit. A sharp question: “How does this saving count in the regulation, and would the ACM expect it anyway?” Experts also argue whether the new method keeps enough pressure on costs.',
           ],
           example: {

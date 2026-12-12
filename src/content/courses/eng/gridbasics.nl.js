@@ -1343,7 +1343,7 @@ export default {
           title: 'Storingen en uitvalminuten',
           teach: [
             'De meeste storingen ontstaan in het MS- en LS-net: een graafmachine raakt een kabel, een oude mof (joint, de verbinding tussen twee kabelstukken) begeeft het, een zekering slaat door.\n\nMS is middenspanning: de kabels tussen de netstations in de wijk. LS is laagspanning: de kabels in de straat naar de huizen. Het landelijke hoogspanningsnet van TenneT (380 kV) is veel minder vaak de oorzaak dat een straat zonder stroom zit.',
-            'Het Nederlandse net is een van de betrouwbaarste van Europa. In 2025 zat een klant door onvoorziene onderbrekingen gemiddeld zo’n 23 minuten zonder stroom (23,4, volgens Netbeheer Nederland, de brancheorganisatie). Gepland werk kwam daar zo’n 27 minuten bovenop (27,2).\n\nNetbeheerders sturen op de jaarlijkse uitvalduur per klant, in de wandeling de uitvalminuten: hoeveel minuten een klant per jaar gemiddeld zonder stroom zit.',
+            'Het Nederlandse net is een van de betrouwbaarste van Europa. Een klant zit door onvoorziene storingen gemiddeld zo’n twintig minuten per jaar zonder stroom, volgens Netbeheer Nederland, de brancheorganisatie van de netbeheerders. Gepland werk komt daar nog bovenop.\n\nNetbeheerders sturen op de jaarlijkse uitvalduur per klant, in de wandeling de uitvalminuten: hoeveel minuten een klant per jaar gemiddeld zonder stroom zit.',
           ],
           example: {
             kind: 'worked',
@@ -1356,7 +1356,7 @@ export default {
           title: 'Een gereguleerd monopolie',
           teach: [
             'Een netbeheerder is een monopolist: elk heeft zijn eigen gebied en als klant kun je niet kiezen. Er ligt maar één stel kabels in je straat, dus een concurrent met lagere prijzen is er niet. Een monopolist zou te veel kunnen vragen. Daarom staat hij onder toezicht: hij is een gereguleerd monopolie.',
-            'De toezichthouder is de ACM (Autoriteit Consument & Markt), een overheidsorganisatie. Ze doet drie dingen: ze bepaalt hoeveel geld een netbeheerder via de tarieven mag ophalen, ze legt de spelregels voor aansluiten en transport vast in codes, en ze controleert de kwaliteit.\n\nDe wet daaronder is sinds 1 januari 2026 de Energiewet, die de Elektriciteitswet 1998 verving. De volgende les laat zien wat dat in de praktijk betekent.',
+            'De toezichthouder is de ACM (Autoriteit Consument & Markt), een overheidsorganisatie. Ze doet drie dingen: ze bepaalt hoeveel geld een netbeheerder via de tarieven mag ophalen, ze legt de spelregels voor aansluiten en transport vast in codes, en ze controleert de kwaliteit.\n\nDe wet daaronder is sinds 1 januari 2026 de Energiewet, die de Elektriciteitswet 1998 verving.',
           ],
           ask: ['r1', 'c0'],
         },
@@ -1527,7 +1527,7 @@ export default {
           id: 'codechange',
           title: 'Wet, code of afspraak?',
           teach: [
-            'Veel verbeterideeën botsen op een code. Een nieuw soort contract, een andere volgorde in de wachtrij of een andere tariefopbouw staan in de codes. De volgorde in de wachtrij volgt het prioriteringskader van de ACM: de regels voor wie eerst aan de beurt is. Wil je dit veranderen, dan is de route een codewijziging, en die duurt maanden.',
+            'Veel verbeterideeën botsen op een code. De wachtrij is de lijst van klanten die in een vol gebied wachten op transportcapaciteit. Een nieuw soort contract, een andere volgorde in de wachtrij of een andere tariefopbouw staan in de codes. De volgorde in de wachtrij volgt het prioriteringskader van de ACM: de regels voor wie eerst aan de beurt is. Wil je dit veranderen, dan is de route een codewijziging, en die duurt maanden.',
             'Andere dingen zijn van de netbeheerder zelf, zoals een interne checklist of een afspraak over hoe het werk wordt gepland. Die kan hij vandaag veranderen.\n\nExperts discussiëren of de codes snel genoeg meebewegen met de netcongestie. De ACM heeft de laatste jaren veel nieuwe regels versneld vastgesteld.\n\nEen scherpe vraag: “Is dit een interne afspraak die we zelf kunnen veranderen, of staat het in de code?”',
           ],
           example: {
@@ -1551,7 +1551,7 @@ export default {
           why: 'De Energiewet verving de Elektriciteitswet 1998 en de Gaswet, dus een regel uit een oud document toets je aan de nieuwe wet. Veel regels gelden nog, maar dat mag je niet aannemen.',
         },
         {
-          q: 'In een aanbesteding uit 2025 staat dat congestiecontracten de “Netcode” volgen. Onder welke naam zoek je die regels nu?',
+          q: 'In een aanbesteding uit 2025 staat dat afspraken over congestiemanagement de “Netcode” volgen. Onder welke naam zoek je die regels nu?',
           options: [
             'Tarievencode elektriciteit 2026',
             'Begrippencode elektriciteit 2026',
@@ -1665,7 +1665,7 @@ export default {
           title: 'Wachtrij en GOTORK',
           teach: [
             'In een congestiegebied, waar het net op drukke momenten vol zit, komt een verzoek om een hoger GTV op de wachtrij, ook als de kabel het fysiek aankan. Het GTV is een recht dat de netbeheerder in de piek moet kunnen waarmaken.\n\nWie zijn GTV niet gebruikt, houdt dus ruimte bezet terwijl anderen wachten.',
-            'Daarom mogen netbeheerders in congestiegebieden ongebruikt vermogen terugnemen: GOTORK, “gebruik op tijd of raak het kwijt” (use it or lose it).\n\nWie twaalf maanden hooguit de helft gebruikte, of 1 MW of meer liet liggen, kan na een gesprek een lager GTV krijgen (1 MW is 1.000 kW). Ziekenhuizen zijn onder meer uitgezonderd. Sinds 2026 geldt dat ook voor bestaande klanten, niet alleen voor nieuwe.',
+            'Daarom mogen netbeheerders in congestiegebieden ongebruikt vermogen terugnemen: GOTORK, “gebruik op tijd of raak het kwijt” (use it or lose it).\n\nWie twaalf maanden hooguit de helft gebruikte, of 1 MW of meer liet liggen, kan na een gesprek een lager GTV krijgen (1 MW is 1.000 kW). Ziekenhuizen en andere vitale functies zijn uitgezonderd. De regel geldt ook voor klanten die al jaren zijn aangesloten, niet alleen voor nieuwe.',
           ],
           ask: ['r2', 'r3'],
         },
@@ -1734,7 +1734,7 @@ export default {
           kind: 'all',
           options: ['Een ziekenhuis dat een derde van zijn GTV gebruikt', 'Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte', 'Een distributiecentrum dat twaalf maanden ongeveer 80% van zijn GTV gebruikte', 'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen', 'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte'],
           answers: ['Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte', 'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen', 'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte'],
-          why: 'Het criterium is hooguit de helft over twaalf maanden, of 1 MW of meer ongebruikt, en sinds 2026 geldt het ook voor bestaande klanten. Ziekenhuizen zijn onder meer uitgezonderd, en wie zijn GTV echt gebruikt, hoeft niets terug te geven.',
+          why: 'Het criterium is hooguit de helft over twaalf maanden, of 1 MW of meer ongebruikt, en het geldt ook voor klanten die al jaren zijn aangesloten. Ziekenhuizen zijn onder meer uitgezonderd, en wie zijn GTV echt gebruikt, hoeft niets terug te geven.',
         },
         {
           q: 'Een koelhuis in een congestiegebied heeft een GTV van 600 kW en haalde vorig jaar een piek van 480 kW. Een nieuwe vrieslijn voegt 150 kW toe. De bedrijfsleider wil 1.100 kW aanvragen “voor de zekerheid”. Wat is het beste advies?',
@@ -1827,7 +1827,7 @@ export default {
           title: 'Van maatstaf naar werkelijke kosten',
           teach: [
             'Tot en met 2026 werkte de ACM met maatstafconcurrentie (yardstick competition): de netbeheerders werden met elkaar vergeleken, en hun tarieven volgden de gemiddelde kosten van de sector. Wie goedkoper werkte dan het gemiddelde, hield het verschil als winst. Wie duurder werkte, leverde in.',
-            'Vanaf 2027 verandert dat. Bij kostengebaseerde regulering (cost-based regulation) krijgt een netbeheerder zijn werkelijke efficiënte kosten terug, plus een rendement dat de ACM vooraf vaststelt. Elk jaar worden de tarieven bijgesteld van schatting naar werkelijke kosten.\n\nDe reden: een prijsplafond remde de investeringen die de energietransitie vraagt.',
+            'Vanaf 2027 verandert dat. Bij kostengebaseerde regulering (cost-based regulation) krijgt een netbeheerder zijn werkelijke efficiënte kosten terug, plus een rendement dat de ACM vooraf vaststelt. Elk jaar worden de tarieven bijgesteld van schatting naar werkelijke kosten.\n\nDe reden: sturen op gemiddelde kosten liet te weinig ruimte voor de investeringen die de energietransitie vraagt.',
           ],
           ask: ['r1', 'c0'],
         },
@@ -1835,8 +1835,8 @@ export default {
           id: 'invest',
           title: 'Waarom tarieven stijgen',
           teach: [
-            'Netbeheerders investeren meer dan ooit, in zwaardere kabels en stations voor zonnepanelen, warmtepompen en laadpalen. In 2024 was dat ruim €8 miljard. Naar verwachting is het richting 2040 zo’n €15 miljard per jaar.\n\nNetbeheer Nederland, de brancheorganisatie, schat het totaal tot 2040 op €195 tot €235 miljard, afhankelijk van de aannames.',
-            'Dat geld betalen klanten niet in één keer. De netbeheerder leent het en verdient het over tientallen jaren terug via de tarieven, als afschrijving en rendement.\n\nIn september 2026 verwachtte de ACM dat een huishouden in 2027 gemiddeld zo’n €89 per jaar meer betaalt voor het transport van stroom. De definitieve tarieven komen eind 2026.',
+            'Netbeheerders investeren meer dan ooit, in zwaardere kabels en stations voor zonnepanelen, warmtepompen en laadpalen. In 2024 was dat ruim €8 miljard. Naar verwachting is het richting 2040 zo’n €15 miljard per jaar.\n\nOver alle jaren tot 2040 samen lopen de schattingen uiteen van zo’n €195 tot €235 miljard, afhankelijk van de aannames.',
+            'Dat geld betalen klanten niet in één keer. De netbeheerder leent het en verdient het over tientallen jaren terug via de tarieven, als afschrijving en rendement.\n\nIn november 2026 stelde de ACM de tarieven voor 2027 vast. Een gemiddeld huishouden betaalt dan zo’n €89 per jaar meer voor het transport van stroom.',
           ],
           ask: ['r2'],
         },
@@ -1845,7 +1845,7 @@ export default {
           title: 'Hoe de ACM efficiëntie bewaakt',
           teach: [
             'Krijgt een netbeheerder zijn werkelijke kosten terug, dan moet iemand letten op onnodig hoge kosten. Dat doet de ACM. Ze toetst de bedrijfsvoeringsprocessen en volgt de kosten, ze kan een verbeterplan eisen, en ze vergoedt geen kosten die ze evident inefficiënt vindt.\n\nOok de investeringsplannen gaat ze inhoudelijker toetsen.',
-            'De nieuwe methode kwam er na een akkoord tussen netbeheerders, netgebruikers en de ACM. Partijen spraken af niet naar de rechter te stappen over de methode, op één punt na: de waarde van oude netdelen.\n\nDaarnaast brengen de Staat en de aandeelhouders extra kapitaal in, zodat de investeringen betaald kunnen worden.',
+            'De nieuwe methode kwam er na een akkoord tussen netbeheerders, netgebruikers en de ACM. Partijen spraken af niet naar de rechter te stappen over de methode, op één punt na: de afschrijving van het bestaande net.\n\nDaarnaast brengen de Staat en de aandeelhouders extra kapitaal in, zodat de investeringen betaald kunnen worden.',
           ],
           ask: ['r3'],
         },
@@ -1853,7 +1853,7 @@ export default {
           id: 'saving',
           title: 'Wat een besparing waard is',
           teach: [
-            'Voor een verbeterproject is dit de achtergrond van elke businesscase. Bij kostengebaseerde regulering gaat een besparing niet naar beleggers. Via de jaarlijkse correctie komt ze bij de klanten terecht, als lagere tarieven of meer werk voor hetzelfde geld.',
+            'Voor een verbeterproject telt dit bij elke businesscase. Bij kostengebaseerde regulering gaat een besparing niet naar beleggers. Via de jaarlijkse correctie komt ze bij de klanten terecht, als lagere tarieven of meer werk voor hetzelfde geld.',
             'Besparen blijft toch zinvol. De netbeheerder wint capaciteit: dezelfde mensen kunnen meer aansluiten en verzwaren terwijl de wachtrij groeit. En kosten ruim boven de sector roepen vragen op bij de ACM.\n\nEen typische valkuil: een besparing presenteren als winst. Een scherpe vraag: “Hoe telt deze besparing mee in de regulering, en zou de ACM haar sowieso verwachten?” Experts discussiëren ook of de nieuwe methode genoeg druk op de kosten houdt.',
           ],
           example: {
