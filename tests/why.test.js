@@ -1,5 +1,5 @@
 // The why in a micro lesson (design 2026-12-12-why-design.md): the validator rule checkWhy, the ratchet
-// tests/fixtures/why-pending.json, and the lesson screen (the why before the teach text, the unfold).
+// tests/fixtures/why-pending.json, and the lesson screen (teach text, then the why fold, then help).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -31,12 +31,12 @@ test('checkWhy: a part with teach blocks needs a why of the same length', () => 
   assert.deepEqual(errsOf({ id: 'e', title: 'T', example: { kind: 'worked', text: 'x' }, ask: ['r0'] }), [], 'an example-only part needs no why');
 });
 
-test('checkWhy: 6 to 25 words, at most two sentences, a full stop', () => {
+test('checkWhy: 6 to 40 words, at most three sentences, a full stop', () => {
   assert.match(errsOf(part({ why: ['Te kort.'] })).join(), /why 0 has 2 words/);
-  assert.match(errsOf(part({ why: [`${W(26)}.`] })).join(), /why 0 has 26 words/);
-  assert.deepEqual(errsOf(part({ why: [`${W(25)}.`] })), []);
+  assert.match(errsOf(part({ why: [`${W(41)}.`] })).join(), /why 0 has 41 words/);
+  assert.deepEqual(errsOf(part({ why: [`${W(40)}.`] })), []);
   assert.deepEqual(errsOf(part({ why: [`${W(6)}.`] })), []);
-  assert.match(errsOf(part({ why: ['Een zin hier. Twee zin hier. Drie zin hier erbij.'] })).join(), /sentences \(at most 2\)/);
+  assert.match(errsOf(part({ why: ['Een zin hier. Twee zin hier. Drie zin hier erbij. Vier zin hier ook.'] })).join(), /sentences \(at most 3\)/);
   assert.match(errsOf(part({ why: [W(8)] })).join(), /end with/);
   assert.match(errsOf(part({ why: [''] })).join(), /why 0/);
   assert.deepEqual(errsOf(part({ why: ['Waarom zou je dit willen weten van een kabel?'] })), [], 'a question mark ends it too');
@@ -147,12 +147,12 @@ async function toTeach(root, n) {
 }
 
 test('the strings exist in both languages', () => {
-  for (const lang of ['nl', 'en']) { assert.ok(STRINGS[lang].whyLabel); assert.ok(STRINGS[lang].whyMore); }
-  assert.equal(translator('nl')('whyLabel'), 'Waarom');
-  assert.equal(translator('en')('whyMore'), 'Why exactly');
+  for (const lang of ['nl', 'en']) { assert.ok(STRINGS[lang].whyLabel); }
+  assert.equal(translator('nl')('whyLabel'), 'Waarom werkt het zo?');
+  assert.equal(translator('en')('whyLabel'), 'Why does it work this way?');
 });
 
-test('the why comes before the teach text; the gist is plain body text on the first screen', async () => {
+test('the why fold sits under the teach text and before the help; closed; the gist is bold again', async () => {
   const root = document.createElement('div');
   renderLesson(setup(), params, root);
   await tick();
@@ -161,15 +161,20 @@ test('the why comes before the teach text; the gist is plain body text on the fi
   assert.ok(card, 'a teach screen');
   const why = card.querySelector('.why');
   assert.ok(why);
-  assert.equal(why.querySelector('.why-label').textContent, 'Waarom');
-  assert.ok(why.textContent.includes(GOOD));
   const kids = card.children.map((c) => c.className.split(' ')[0]);
-  assert.ok(kids.indexOf('why') < kids.indexOf('teach-text'), `why before the teach text: ${kids}`);
-  assert.ok(card.querySelector('.gist.gist-plain') || !card.querySelector('.gist'), 'the gist is not the bold lead when a why is there');
-  assert.equal(card.querySelector('.why-btn'), null, 'no button when the block has no whyMore');
+  assert.ok(kids.indexOf('teach-text') < kids.indexOf('why'), `teach text before the why: ${kids}`);
+  if (kids.includes('help')) assert.ok(kids.indexOf('why') < kids.indexOf('help'), `why before help: ${kids}`);
+  const btn = why.querySelector('.why-btn');
+  assert.equal(btn.textContent.trim(), 'Waarom werkt het zo?');
+  assert.equal(btn.getAttribute('aria-expanded'), 'false');
+  const panel = why.querySelector('.why-more');
+  assert.equal(panel.hidden, true, 'closed by default');
+  assert.ok(panel.textContent.includes(GOOD));
+  assert.equal(root.querySelector('.gist-plain'), null, 'the gist is the bold lead again');
+  assert.ok(!card.querySelector('.gist') || card.querySelector('.gist').className === 'gist');
 });
 
-test('a block with a whyMore has a real button: aria-expanded, aria-controls, a toggle', async () => {
+test('the why fold is a real button: aria-expanded, aria-controls, a toggle', async () => {
   const root = document.createElement('div');
   renderLesson(setup(), params, root);
   await tick();
@@ -186,18 +191,18 @@ test('a block with a whyMore has a real button: aria-expanded, aria-controls, a 
   await tick();
   const card = root.querySelector('.teach-card');
   const btn = card.querySelector('.why-btn');
-  assert.ok(btn, 'part 2 block 1 has a deeper why');
+  assert.ok(btn, 'part 2 block 1 has a why fold');
   assert.equal(btn.tagName.toLowerCase(), 'button');
   assert.equal(btn.getAttribute('type'), 'button');
   assert.equal(btn.getAttribute('aria-expanded'), 'false');
-  assert.equal(btn.textContent.trim(), 'Waarom precies');
-  const panel = card.querySelectorAll('.why-more').find((e) => e.getAttribute('id') === btn.getAttribute('aria-controls'));
+    const panel = card.querySelectorAll('.why-more').find((e) => e.getAttribute('id') === btn.getAttribute('aria-controls'));
   assert.ok(panel, 'aria-controls points at the panel');
   assert.equal(panel.hidden, true);
   btn.click();
   assert.equal(btn.getAttribute('aria-expanded'), 'true');
   assert.equal(panel.hidden, false);
   assert.ok(panel.textContent.includes('Een lange tweede uitleg'));
+  assert.equal(panel.querySelectorAll('p').length, 2, 'the whyMore is a second paragraph');
   btn.click();
   assert.equal(btn.getAttribute('aria-expanded'), 'false');
   assert.equal(panel.hidden, true);
@@ -212,7 +217,6 @@ test('no why element when the part has none, and none on the example screen', as
   await toTeach(root, 0);
   assert.equal(root.querySelector('.why'), null);
   assert.ok(root.querySelector('.gist'), 'without a why the gist stays as it was');
-  assert.equal(root.querySelector('.gist-plain'), null);
 });
 
 test('why ids are unique per part and block', () => {
