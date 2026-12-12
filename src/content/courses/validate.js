@@ -291,7 +291,7 @@ export function checkVoiceModule(en, nl, meta) {
 // arrays, so the teach strings stay as film fingerprints and bank quotes pin them.
 export const WHY_FILE = 'tests/fixtures/why-pending.json';
 const WHY_MIN_WORDS = 6;
-const WHY_MAX_WORDS = 25;
+const WHY_MAX_WORDS = 40;
 const WHY_MORE_MAX_WORDS = 50;
 const sentences = (s) => String(s).trim().split(/(?<=[.!?])\s+/).filter(Boolean);
 const plain = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim();
@@ -312,10 +312,10 @@ export function checkWhy(p, w, errs, required = true) {
       const n = words(x);
       if (n < WHY_MIN_WORDS || n > WHY_MAX_WORDS) errs.push(`${w}: why ${k} has ${n} words (${WHY_MIN_WORDS}–${WHY_MAX_WORDS})`);
       const ss = sentences(x);
-      if (ss.length > 2) errs.push(`${w}: why ${k} has ${ss.length} sentences (at most 2)`);
+      if (ss.length > 3) errs.push(`${w}: why ${k} has ${ss.length} sentences (at most 3)`);
       if (!/[.?]$/.test(x.trim())) errs.push(`${w}: why ${k} must end with . or ?`);
       const first = sentences(String(teach[k]).split(/\n\s*\n/)[0])[0];
-      if (first && ss.some((y) => plain(y) === plain(first))) errs.push(`${w}: why ${k} repeats the first sentence of its block; say why it matters instead`);
+      if (first && ss.some((y) => plain(y) === plain(first))) errs.push(`${w}: why ${k} repeats the first sentence of its block; give the cause behind it instead`);
     });
   }
   if (p.whyMore !== undefined) {

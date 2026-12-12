@@ -537,3 +537,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Build AI ask client control | sonnet | 31 | 6 min | 184k | built on ask-client; held until deploy (Merijn: tomorrow) |
 | 2026-12-12 | Speaking items: bankless test rows, module drills + coming topics, speak reviews in dueFor | sonnet | 39 | 7 min | 158k | done |
 | 2026-12-12 | Review speaking items | sonnet | 15 | - | - | approved after fix: speak home reviews row now starts the due course questions |
+| 2026-12-12 | Why moved under the text as a fold 'Waarom werkt het zo?' | sonnet | 13 | 2 min | 120k | done; gist bold again, cap 40 words / 3 sentences |

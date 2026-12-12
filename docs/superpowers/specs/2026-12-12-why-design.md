@@ -204,4 +204,13 @@ The label is a block-level span inside the paragraph, so a screen reader reads l
 - B. Required on every block.
 - C. Leave it out: only the short why.
 
+## Revision (12 Dec, after Merijn tested the lead line)
+
+Merijn: "de waarom bovenaan vind ik niet helemaal logisch. Waarom legt de uitleg uit die daaronder staat. Waarom werkt hetgeen zo wat net is uitgelegd?" His choice, as multiple choice: under the explanation, as a button.
+
+- The why moves under the teach text and its pictures, and on a main-film screen under the film button. It is a quiet fold, "Waarom werkt het zo?" (en: "Why does it work this way?"), closed on every visit, nothing saved. It pairs with "Snap ik niet" beneath it, with the same weight.
+- The panel holds the why and, where present, the whyMore as a second paragraph. The separate "Waarom precies" button is gone: one fold.
+- The why now gives the cause behind what was just explained (the mechanism), no longer why it matters. The validator allows 6 to 40 words and up to 3 sentences.
+- D2 is reverted: the gist on a lesson's first screen is bold again.
+
 The audit method is unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.

@@ -1388,21 +1388,23 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 }
 /* the kernzin (17 Nov): the lesson in one line, above the reading or the film */
 .gist { font-weight: 600; font-size: var(--text-md); line-height: 1.45; margin: 0 0 16px; color: var(--ink, inherit); }
-.gist.gist-plain { font-weight: 400; }
-/* The why of a teach block (design 2026-12-12-why-design.md): label, display-face lead, hairline; the depth unfolds with a fade. */
-.why { margin: 0 0 4px; }
-.why-text { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-md); line-height: 1.4; color: var(--heading); }
-.why-label { display: block; margin-bottom: 4px; font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 400; line-height: 1.4; color: var(--muted); }
+/* The why of a teach block (design 2026-12-12-why-design.md, revised): a quiet fold under the text, a pair with .help.
+   Muted when closed, petrol once open; the panel fades in. */
+.why { margin: 16px 0 0; padding-top: 4px; border-top: 1px solid var(--border-subtle); }
+.why + .help { margin-top: 0; padding-top: 0; border-top: 0; }
 .why-btn {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 4px 0 0; padding: 0; background: none; border: 0; border-radius: var(--radius-sm);
-  font: 500 var(--text-sm)/1.4 var(--font-body); color: var(--accent-dark); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; margin: 0; padding: 0; background: none; border: 0; border-radius: var(--radius-sm);
+  font: 500 var(--text-sm)/1.4 var(--font-body); color: var(--muted); cursor: pointer; text-align: left;
 }
-.why-btn .ico { width: 16px; height: 16px; stroke-width: 1.5; transition: transform var(--motion-fast) var(--ease-standard); }
+.why-btn .ico { flex: none; width: 16px; height: 16px; stroke-width: 1.5; transition: transform var(--motion-fast) var(--ease-standard); }
+.why-btn[aria-expanded="true"] { color: var(--accent-dark); }
 .why-btn[aria-expanded="true"] .ico { transform: rotate(180deg); }
-.why-more { margin: 0 0 4px; padding: 12px 16px; background: var(--tint); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); animation: vp-why-in var(--motion-base) var(--ease-entrance) both; }
-.why-more p { margin: 0; }
+.why-more { margin: 0 0 4px; padding: 12px 16px; background: var(--tint); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); overflow-wrap: anywhere; animation: vp-why-in var(--motion-base) var(--ease-entrance) both; }
+.why-more[hidden] { display: none; }
+.why-more p { margin: 0 0 8px; }
+.why-more p:last-child { margin-bottom: 0; }
 @keyframes vp-why-in { from { opacity: 0; transform: translateY(4px); } }
-.why-rule { border: 0; border-top: 1px solid var(--border-subtle); margin: 12px 0 16px; }
+@media (prefers-reduced-motion: reduce) { .why-more, .help-panel { animation: none; } .why-btn .ico { transition: none; } }
 
 /* "Snap ik niet" (help ladder step 2, design 2026-12-12-help-ladder-design.md): a quiet cord under the teach text, behind a hairline.
    Muted when closed, petrol once open; the panel is the why panel. */
