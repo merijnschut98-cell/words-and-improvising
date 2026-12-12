@@ -1441,6 +1441,32 @@
       "msa",
       "finding",
       "trail"
+    ],
+    "pm.close.results": [
+      "baseline",
+      "noise",
+      "money",
+      "honest"
+    ],
+    "pm.close.runchart": [
+      "median",
+      "shift",
+      "trend",
+      "limits"
+    ],
+    "pm.close.attribution": [
+      "confounder",
+      "did",
+      "parallel",
+      "normalise",
+      "credit"
+    ],
+    "pm.close.claim": [
+      "annualise",
+      "oneoff",
+      "net",
+      "range",
+      "verdict"
     ]
   }
 }
