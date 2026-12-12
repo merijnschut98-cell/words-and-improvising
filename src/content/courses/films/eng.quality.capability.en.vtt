@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.833 --> 00:00:04.572
+In the rack lie 50 measured bores, between the two spec limits.
+
+2
+00:00:05.291 --> 00:00:08.217
+The question is whether the spread fits in the tolerance,
+
+3
+00:00:08.426 --> 00:00:10.469
+and whether the process sits in the middle.
+
+4
+00:00:11.742 --> 00:00:15.306
+Capability says whether a process can stay within the tolerance.
+
+5
+00:00:16.069 --> 00:00:19.355
+You compare the spread of the process with the width of the tolerance.
+
+6
+00:00:20.417 --> 00:00:23.528
+Cp is the tolerance width divided by six sigma,
+
+7
+00:00:23.656 --> 00:00:28.637
+because three sigma on either side holds 99.7 percent of the parts.
+
+8
+00:00:29.384 --> 00:00:34.435
+If the spread uses three quarters of the tolerance, the Cp is 1.33.
+
+9
+00:00:35.382 --> 00:00:36.253
+An example.
+
+10
+00:00:36.939 --> 00:00:40.782
+A bore of 30 millimetres with a tolerance of 0.04.
+
+11
+00:00:41.475 --> 00:00:43.971
+Fifty measured parts give a mean and a sigma.
+
+12
+00:00:44.980 --> 00:00:48.103
+Six sigma takes up only a small part of the tolerance.
+
+13
+00:00:48.874 --> 00:00:52.763
+The Cp of this bore is 1.67, so the spread is fine.
+
+14
+00:00:53.736 --> 00:00:57.172
+Cp looks only at the width, not at where the middle sits.
+
+15
+00:00:58.530 --> 00:01:00.597
+Cpk counts the centring too.
+
+16
+00:01:01.293 --> 00:01:06.029
+It is the distance from the mean to the nearest spec limit, divided by three sigma.
+
+17
+00:01:07.032 --> 00:01:10.817
+Shift the same process a quarter of the tolerance toward the upper limit.
+
+18
+00:01:11.603 --> 00:01:13.681
+Then too little is left for three sigma.
+
+19
+00:01:14.402 --> 00:01:20.718
+The Cpk drops to 0.67 while Cp stays at 1.33, and you make scrap.
+
+20
+00:01:21.437 --> 00:01:23.573
+Cpk is never higher than Cp.
+
+21
+00:01:24.218 --> 00:01:27.747
+They are only equal when the process sits exactly in the middle.
+
+22
+00:01:28.699 --> 00:01:29.535
+Back to the bore.
+
+23
+00:01:30.230 --> 00:01:34.561
+The mean sits close to the upper limit, so the Cpk is 1.17.
+
+24
+00:01:35.236 --> 00:01:38.754
+That is not good enough against a target of 1.33.
+
+25
+00:01:39.721 --> 00:01:42.264
+A small offset moves the mean back toward the middle.
+
+26
+00:01:42.937 --> 00:01:45.364
+Then the Cpk is 1.67.
+
+27
+00:01:46.053 --> 00:01:47.806
+One offset, no investment.
+
+28
+00:01:48.868 --> 00:01:53.221
+As a target, 1.33 is the usual minimum for running production.
+
+29
+00:01:53.905 --> 00:01:58.085
+Centred that is four sigma, with about 63 ppm out of spec.
+
+30
+00:01:58.841 --> 00:02:00.257
+That is parts per million.
+
+31
+00:02:00.942 --> 00:02:05.830
+For new processes and safety characteristics customers ask 1.67,
+
+32
+00:02:05.946 --> 00:02:08.164
+five sigma, with under 1 ppm.
+
+33
+00:02:09.127 --> 00:02:13.190
+At a Cpk of 1.0 that is about 2,700 ppm.
+
+34
+00:02:13.822 --> 00:02:18.756
+Below 1.0 you make scrap every day and usually need a hundred percent inspection.
+
+35
+00:02:20.045 --> 00:02:22.855
+Cp and Cpk use the short-term spread.
+
+36
+00:02:23.566 --> 00:02:27.699
+That is the spread within small groups of parts made directly one after another.
+
+37
+00:02:28.690 --> 00:02:31.755
+Ppk uses the overall spread of all measured parts,
+
+38
+00:02:31.883 --> 00:02:34.449
+including the drift between hours and days.
+
+39
+00:02:35.156 --> 00:02:40.482
+Customers ask for it in a launch study, often with a Ppk of at least 1.67.
+
+40
+00:02:41.469 --> 00:02:45.986
+If the Ppk is far below the Cpk, the process wanders over time.
+
+41
+00:02:46.646 --> 00:02:49.049
+And none of these numbers means anything if the
+
+42
+00:02:49.096 --> 00:02:51.522
+process was not stable during the measurement.
+
+43
+00:02:52.580 --> 00:02:56.017
+The difference between Cp and Cpk tells you the fix.
+
+44
+00:02:56.790 --> 00:03:01.039
+Cp high and Cpk low means centring, often with one offset.
+
+45
+00:03:01.756 --> 00:03:04.206
+Both low means the spread must come down.
+
+46
+00:03:04.905 --> 00:03:08.527
+That takes fixture, machine or method, and that costs real money.
+
+47
+00:03:09.540 --> 00:03:12.663
+A Cpk from 30 parts has a large margin of error.
+
+48
+00:03:13.362 --> 00:03:17.228
+For a machine study customers usually want at least 50 parts.
+
+49
+00:03:17.946 --> 00:03:22.370
+For a process study about 100 or more, in 25 subgroups.
+
+50
+00:03:23.136 --> 00:03:26.665
+So the sharp question is how many parts, over how many days.

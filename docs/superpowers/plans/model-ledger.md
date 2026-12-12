@@ -508,3 +508,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Review: film split step 6a | sonnet | 95 | 11 min | 338k | approved with fixes: spoken sums cut, 15 card overlaps fixed; condition film still ~2x the design length |
 | 2026-12-12 | Trim film eng.maintenance.condition | sonnet | 35 | 7 min | 180k | 237 s to 186 s, all 14 points kept, 2 overlaps fixed; merged |
 | 2026-12-12 | Render: eng.power.motors, eng.mechanics.stress, strength | sonnet | 23 | 57 min | 116k | all guards pass, no sentence changed; uploaded, bytes verified |
+| 2026-12-12 | Render: eng.maintenance.condition, eng.quality.variation, capability | sonnet | 33 | 62 min | 120k | all guards pass, no sentence changed; uploaded, bytes verified |

@@ -1,0 +1,221 @@
+WEBVTT
+
+1
+00:00:00.836 --> 00:00:02.357
+A pump runs on bearings.
+
+2
+00:00:03.121 --> 00:00:05.304
+A bearing does not fail all at once.
+
+3
+00:00:06.030 --> 00:00:08.213
+The defect starts small and grows.
+
+4
+00:00:09.619 --> 00:00:11.987
+At point P the defect becomes measurable.
+
+5
+00:00:12.679 --> 00:00:15.256
+At point F the pump no longer does its job.
+
+6
+00:00:15.936 --> 00:00:17.770
+That is called functional failure.
+
+7
+00:00:18.775 --> 00:00:21.735
+The time between P and F is the P-F interval.
+
+8
+00:00:22.445 --> 00:00:25.429
+That is your window to see the defect and plan the repair.
+
+9
+00:00:26.418 --> 00:00:29.367
+Your inspection interval must be shorter than the window,
+
+10
+00:00:29.588 --> 00:00:31.167
+as a rule of thumb half of it.
+
+11
+00:00:31.942 --> 00:00:34.810
+With 8 weeks you measure at least every 4 weeks.
+
+12
+00:00:35.590 --> 00:00:39.143
+A route every 12 weeks with a window of 10 regularly misses it.
+
+13
+00:00:39.918 --> 00:00:42.054
+One bearing in six still fails.
+
+14
+00:00:43.397 --> 00:00:46.485
+Each method sees the same defect at its own moment.
+
+15
+00:00:47.261 --> 00:00:51.557
+Ultrasound hears a dry bearing first, about 12 weeks before F.
+
+16
+00:00:52.255 --> 00:00:56.435
+Vibration analysis sees it 10 weeks ahead and oil analysis 6.
+
+17
+00:00:57.478 --> 00:01:02.250
+Thermography only sees it once the bearing runs warm, about 4 weeks ahead.
+
+18
+00:01:02.987 --> 00:01:05.622
+A hand feels it only 1 week before F.
+
+19
+00:01:06.345 --> 00:01:08.830
+So the P-F interval depends on the method.
+
+20
+00:01:10.192 --> 00:01:13.582
+In vibration analysis a sensor sits on the bearing housing.
+
+21
+00:01:14.297 --> 00:01:17.002
+A spectrum splits the vibration by frequency.
+
+22
+00:01:17.737 --> 00:01:19.386
+Unbalance and misalignment,
+
+23
+00:01:19.548 --> 00:01:23.507
+looseness, bearing damage and gear wear each have a frequency of their own.
+
+24
+00:01:24.450 --> 00:01:27.097
+The level is in millimetres per second RMS.
+
+25
+00:01:27.846 --> 00:01:30.481
+That is a kind of average vibration velocity.
+
+26
+00:01:31.194 --> 00:01:33.957
+For a medium-sized machine on a rigid base,
+
+27
+00:01:34.178 --> 00:01:41.469
+ISO 10816-3 puts the warning at 2.8 and the action limit at 4.5.
+
+28
+00:01:42.782 --> 00:01:45.383
+In thermography a thermal camera shows hotspots.
+
+29
+00:01:46.141 --> 00:01:48.254
+Think of loose electrical connections,
+
+30
+00:01:48.440 --> 00:01:52.341
+overloaded cables, unevenly loaded phases and blocked coolers.
+
+31
+00:01:53.417 --> 00:01:57.770
+You scan cabinets under load, at least 40 percent of the normal current.
+
+32
+00:01:58.529 --> 00:02:00.840
+If a connection is more than 15 degrees
+
+33
+00:02:00.886 --> 00:02:02.895
+warmer than the same one on the other phases,
+
+34
+00:02:03.057 --> 00:02:04.671
+that calls for quick action.
+
+35
+00:02:05.653 --> 00:02:10.842
+In oil analysis a lab tests a sample for wear metals particles, water and viscosity.
+
+36
+00:02:11.597 --> 00:02:15.904
+On slow gearboxes the oil often sees wear earlier than a vibration measurement.
+
+37
+00:02:17.272 --> 00:02:22.729
+An ultrasound detector listens at 20 to 100 kilohertz, far above our hearing.
+
+38
+00:02:23.414 --> 00:02:25.086
+This finds compressed-air leaks,
+
+39
+00:02:25.191 --> 00:02:28.697
+bearings with too little lubrication and partial discharges.
+
+40
+00:02:29.460 --> 00:02:31.910
+Those are small sparks in the insulation.
+
+41
+00:02:32.940 --> 00:02:37.839
+One leak of 3 millimetres at 7 bar costs about 4 kilowatts of compressor power.
+
+42
+00:02:38.562 --> 00:02:43.415
+That is €2,000 to €5,000 a year if it leaks day and night,
+
+43
+00:02:43.601 --> 00:02:46.190
+at 6 to 14 cents per kilowatt hour.
+
+44
+00:02:47.199 --> 00:02:49.834
+A sharp question for any monitoring system.
+
+45
+00:02:50.512 --> 00:02:54.645
+Who reads the measurements, and how many alarms led to a work order last month?
+
+46
+00:02:55.946 --> 00:02:58.628
+The monthly route on a cooling-water pump rises
+
+47
+00:02:58.674 --> 00:03:03.446
+from 1.8 mm/s in January to 3.4 in April,
+
+48
+00:03:03.597 --> 00:03:05.745
+with a bearing frequency in the spectrum.
+
+49
+00:03:06.680 --> 00:03:08.746
+The action limit is 4.5.
+
+50
+00:03:09.490 --> 00:03:12.404
+How fast does the level rise, and when does it pass it?
+
+51
+00:03:13.420 --> 00:03:18.447
+The level rises about 0.8 a month and passes the limit in about six weeks.
+
+52
+00:03:19.225 --> 00:03:23.892
+A new bearing costs €350 and the next stop is in mid-May.
+
+53
+00:03:24.883 --> 00:03:28.552
+The planner orders the bearing now and books four hours in the stop,
+
+54
+00:03:28.691 --> 00:03:31.210
+so the pump does not seize on a Friday night.
+
+55
+00:03:31.971 --> 00:03:34.781
+If the trend speeds up, measure every two weeks.

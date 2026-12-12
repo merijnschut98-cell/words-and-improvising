@@ -1,0 +1,229 @@
+WEBVTT
+
+1
+00:00:00.832 --> 00:00:02.190
+Een pomp draait op lagers.
+
+2
+00:00:02.878 --> 00:00:04.364
+Een lager gaat niet ineens stuk.
+
+3
+00:00:05.029 --> 00:00:06.701
+Het defect begint klein en groeit.
+
+4
+00:00:07.976 --> 00:00:09.694
+Bij punt P wordt het defect meetbaar.
+
+5
+00:00:10.330 --> 00:00:12.292
+Bij punt F doet de pomp zijn werk niet meer.
+
+6
+00:00:12.892 --> 00:00:14.339
+Dat heet functioneel falen.
+
+7
+00:00:15.297 --> 00:00:17.967
+De tijd tussen P en F is het P-F-interval (P-F interval).
+
+8
+00:00:18.638 --> 00:00:21.738
+Dat is je venster om het defect te zien en de reparatie te plannen.
+
+9
+00:00:22.711 --> 00:00:26.832
+Je inspectie-interval moet korter zijn dan het venster, als vuistregel de helft.
+
+10
+00:00:27.534 --> 00:00:29.647
+Bij 8 weken meet je minstens elke 4 weken.
+
+11
+00:00:30.325 --> 00:00:33.785
+Een ronde om de 12 weken bij een venster van 10 mist het regelmatig.
+
+12
+00:00:34.540 --> 00:00:36.142
+Eén lager op de zes valt toch uit.
+
+13
+00:00:37.447 --> 00:00:40.280
+Elke methode ziet hetzelfde defect op een eigen moment.
+
+14
+00:00:40.996 --> 00:00:43.689
+Ultrasoon (ultrasound) hoort een slecht gesmeerd lager het eerst,
+
+15
+00:00:43.887 --> 00:00:45.176
+zo’n 12 weken voor F.
+
+16
+00:00:45.856 --> 00:00:46.866
+Trillingsanalyse (vibration analysis)
+
+17
+00:00:46.948 --> 00:00:49.607
+ziet het 10 weken vooraf en olieanalyse (oil analysis) 6.
+
+18
+00:00:50.576 --> 00:00:52.944
+Thermografie (thermography) ziet het pas als het lager warm wordt,
+
+19
+00:00:53.211 --> 00:00:54.395
+zo’n 4 weken vooraf.
+
+20
+00:00:55.110 --> 00:00:56.770
+Een hand voelt het pas 1 week voor F.
+
+21
+00:00:57.451 --> 00:00:59.750
+Het P-F-interval hangt dus af van de methode.
+
+22
+00:01:01.060 --> 00:01:04.171
+Bij trillingsanalyse zit een sensor op het lagerhuis.
+
+23
+00:01:04.868 --> 00:01:07.190
+Een spectrum splitst de trilling naar frequentie.
+
+24
+00:01:07.890 --> 00:01:09.597
+Onbalans en uitlijnfouten,
+
+25
+00:01:09.968 --> 00:01:14.612
+losheid, lagerschade en tandwielslijtage hebben elk hun eigen frequentie.
+
+26
+00:01:15.557 --> 00:01:18.506
+Het niveau staat in millimeter per seconde RMS.
+
+27
+00:01:19.188 --> 00:01:21.359
+Dat is een soort gemiddelde trillingssnelheid.
+
+28
+00:01:22.039 --> 00:01:24.837
+Voor een middelgrote machine op een stijve fundatie legt
+
+29
+00:01:24.884 --> 00:01:30.817
+ISO 10816-3 de waarschuwing op 2,8 en de actiegrens op 4,5.
+
+30
+00:01:32.128 --> 00:01:35.100
+Bij thermografie laat een warmtebeeldcamera hotspots zien.
+
+31
+00:01:35.783 --> 00:01:37.873
+Denk aan losse elektrische verbindingen,
+
+32
+00:01:38.221 --> 00:01:42.389
+overbelaste kabels, ongelijk belaste fasen en verstopte koelers.
+
+33
+00:01:43.336 --> 00:01:47.292
+Kasten scan je onder belasting, minstens 40 procent van de normale stroom.
+
+34
+00:01:47.981 --> 00:01:51.731
+Is een verbinding meer dan 15 graden warmer dan dezelfde op de andere fasen,
+
+35
+00:01:51.998 --> 00:01:53.229
+dan vraagt dat snel actie.
+
+36
+00:01:54.211 --> 00:01:57.926
+Bij olieanalyse test een lab een monster op slijtagemetalen deeltjes,
+
+37
+00:01:58.159 --> 00:01:59.738
+water en viscositeit.
+
+38
+00:02:00.434 --> 00:02:02.640
+Bij langzame tandwielkasten ziet de olie
+
+39
+00:02:02.698 --> 00:02:05.054
+slijtage vaak eerder dan een trillingsmeting.
+
+40
+00:02:06.364 --> 00:02:11.054
+Een ultrasoon detector luistert op 20 tot 100 kilohertz, ver boven ons gehoor.
+
+41
+00:02:11.698 --> 00:02:16.307
+Zo vind je persluchtlekken, lagers met te weinig smering en partiële ontladingen.
+
+42
+00:02:16.946 --> 00:02:19.024
+Dat zijn kleine vonkjes in de isolatie.
+
+43
+00:02:20.026 --> 00:02:24.182
+Eén lek van 3 millimeter op 7 bar kost zo’n 4 kilowatt compressorvermogen.
+
+44
+00:02:24.845 --> 00:02:29.025
+Dat is €2.000 tot €5.000 per jaar als het dag en nacht lekt,
+
+45
+00:02:29.280 --> 00:02:31.567
+bij 6 tot 14 cent per kilowattuur.
+
+46
+00:02:32.545 --> 00:02:34.693
+Een scherpe vraag over elk meetsysteem.
+
+47
+00:02:35.416 --> 00:02:39.271
+Wie leest de metingen, en hoeveel alarmen leidden vorige maand tot een werkorder?
+
+48
+00:02:40.585 --> 00:02:42.919
+De maandelijkse ronde op een koelwaterpomp stijgt
+
+49
+00:02:42.965 --> 00:02:46.773
+van 1,8 mm/s in januari naar 3,4 in april,
+
+50
+00:02:47.098 --> 00:02:49.037
+met een lagerfrequentie in het spectrum.
+
+51
+00:02:50.017 --> 00:02:52.165
+De actiegrens ligt op 4,5.
+
+52
+00:02:52.816 --> 00:02:55.184
+Hoe snel stijgt het niveau, en wanneer gaat het erdoor?
+
+53
+00:02:56.158 --> 00:03:00.629
+Het niveau stijgt zo’n 0,8 per maand en gaat over ongeveer zes weken door de grens.
+
+54
+00:03:01.326 --> 00:03:05.273
+Een nieuw lager kost €350 en de volgende stop is half mei.
+
+55
+00:03:06.267 --> 00:03:09.657
+De planner bestelt het lager nu en reserveert vier uur in de stop,
+
+56
+00:03:09.947 --> 00:03:12.095
+zodat de pomp niet vrijdagnacht vastloopt.
+
+57
+00:03:12.810 --> 00:03:15.249
+Versnelt de trend, meet dan elke twee weken.
