@@ -395,7 +395,7 @@ export default {
           ],
           simpler: [
             'Think of moving house. You should have packed six boxes by now, four are ready, and you have already spent an afternoon on it. What was planned, what is really done and what it cost are three separate things.',
-            'Think of a baker who is supposed to bake fifty loaves an hour. If he bakes forty, he is behind. If those loaves use more flour than expected, it is more expensive. Two ratios, two different questions.',
+            'Think of a baker who is supposed to bake fifty loaves an hour. If the baker bakes forty, they are behind. If those loaves use more flour than expected, it is more expensive. Two ratios, two different questions.',
           ],
           pictures: [
             {
@@ -868,7 +868,7 @@ export default {
           ],
           simpler: [
             'Think of a shopping list. If it says what you need for dinner, you see at once that a tub of ice cream does not belong. Without a list you buy everything you come across. The goal sentence is that list.',
-            'Think of a restaurant where extra requests go on a slip. Small ones the waiter handles, for a big one he goes to the chef. That way the kitchen knows the cost and the order does not jam.',
+            'Think of a restaurant where extra requests go on a slip. Small ones the waiter handles, for a big one the waiter goes to the chef. That way the kitchen knows the cost and the order does not jam.',
           ],
           ask: ['r1'],
         },
@@ -2231,17 +2231,77 @@ export default {
           why: 'A risk may happen; an issue has already happened or is happening now. This delay is a fact.',
         },
       ],
-      teach: [
-        'An issue is a problem that is happening now and needs action: a late delivery, a key person off sick, a system that doesn’t work. A risk is something that may happen. You track risks in the risk register from the Plan module.\n\nWhen a risk comes true, it moves from the risk register to the issue log. An issue that changes the scope also becomes a change request. Issues arise in every phase of DMAIC, most in Improve, when the solution is brought in.',
-        'The issue log is the list of all open problems. For each issue: number, date, short description, consequence, priority, owner, the next action and a date. It is reviewed every week in the team meeting, not only in the steering group.\n\nPRINCE2 also distinguishes kinds of issues: a request for change, a product that doesn’t meet what was agreed, and other problems or concerns.',
-        'Every issue has one owner: the person who makes sure it gets solved, not necessarily the one doing the work. “The team” or “IT” is not an owner; a name is.\n\nGive every issue a priority. Look at the consequence (what happens if it stays put?) and the urgency (how fast does it get worse?). An issue that hits the next milestone goes first.',
-        'Track how old issues are. An issue that has been open for three weeks with no new action is no longer an issue, it is a decision nobody is taking. Then it belongs with the sponsor.\n\nA handy number: what share of open issues is past its date? If a quarter is past its date, the log isn’t working.',
-        'What goes wrong: a log with sixty lines where nobody knows which still matter. Or issues that live only in emails, so they disappear when someone goes on holiday.\n\nKeep it small: close issues out loud and visibly. A sharp question in every team meeting: “Which issue is holding us back most this week, and who is the owner?”',
+      parts: [
+        {
+          id: 'risk',
+          title: 'Risk or issue',
+          teach: [
+            'An issue is a problem that is happening now and needs action: a late delivery, a key person off sick, a system that doesn’t work. A risk is something that may happen. You track risks in the risk register, the list of possible problems you draw up while planning.',
+            'When a risk comes true, it moves from the risk register to the issue log. An issue that changes the scope also becomes a change request. Issues occur in every phase of DMAIC, the five steps of an improvement project (Define, Measure, Analyse, Improve, Control), most of all in Improve, when the solution is introduced.',
+          ],
+          why: [
+            'With a risk you can still prevent or prepare, with an issue it is too late to prevent and you have to solve. That is why each has its own list and approach.',
+            'Once the risk has happened, it needs an owner and an action instead of a probability. During introduction the most changes in practice, so that is where most problems surface.',
+          ],
+          simpler: [
+            'Think of the weather forecast: “chance of rain tomorrow” is a risk, you take an umbrella. Once your group stands in pouring rain, it is an issue: you must find shelter now.',
+            'Think of a list of things that could go wrong on holiday. If the car actually breaks down, you no longer keep it on the list of worries but on a list of what to arrange now. A risk then becomes an issue.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'log',
+          title: 'The issue log and its owner',
+          teach: [
+            'The issue log is the list of all open problems. For each issue: number, date, short description, consequence, priority, owner, the next action and a date. It is reviewed every week in the team meeting, not only in the steering group, the meeting with the sponsor.\n\nPRINCE2, a widely used project method, also distinguishes kinds of issues: a request for change, a product that does not meet the agreement, and other problems or concerns.',
+            'Every issue has one owner: the person who makes sure it gets solved, not necessarily the one doing the work. “The team” or “IT” is not an owner; a name is.\n\nGive each issue a priority. Look at the consequence (what happens if it stays?) and the urgency (how fast does it get worse?). An issue that hits the next milestone goes first.',
+          ],
+          why: [
+            'A log with all the fields shows who does what and by when, so nothing stays vague. Reviewing weekly keeps it current before a problem gets big.',
+            'What belongs to a group belongs to nobody: everyone expects someone else to call. One name makes clear who has to chase it, and whoever it is can be held to it.',
+          ],
+          simpler: [
+            'Think of a chores list on the fridge: what, who, by when. Every Saturday you go through it together. That way the dripping tap does not wait for months because everyone thinks someone else does it.',
+            'Think of a street where a lamppost is broken. If every neighbour thinks someone else will report it, nothing happens. If the neighbourhood association appoints one person, it is done within a day.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'old',
+          title: 'Old issues go to the sponsor',
+          teach: [
+            'Track how old issues are. An issue that has been open for three weeks with no new action is no longer an issue, it is a decision nobody is taking. Then it belongs with the sponsor, the senior manager who owns the goal and budget.',
+          ],
+          why: [
+            'If the team could not solve it in three weeks, something is missing that the team cannot give itself: a decision, money or a priority. Only the sponsor can supply that.',
+          ],
+          simpler: [
+            'Think of a leaking roof in a rented house. You call the landlord, call again, and after three weeks nothing has happened. A third call will not help; you must go to someone with the power to decide, the owner of the building.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'You are a junior Lean consultant at a soft-drinks plant, on a project to cut downtime on line 2. On Monday in the team meeting three problems come up.\n\nThe new counters on the filler give wrong numbers: consequence, the starting measurement is wrong. Owner: the head of maintenance, action: call the supplier, by Wednesday. The operator who logged the downtime is off sick for three weeks: owner the shift lead, action: train a stand-in, by Friday. The coffee machine in the canteen is broken: not a project issue.\n\nYou put the two in the issue log. The counters get high priority, because they hit the milestone “starting measurement done” in two weeks.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'health',
+          title: 'A healthy log, pitfalls',
+          teach: [
+            'A handy number: what share of the open issues is past its date? If a quarter is overdue, the log is not working.\n\nWhat goes wrong: a log with sixty lines where nobody knows which still matter. Or issues that live only in emails, so they disappear when someone goes on holiday.',
+            'Keep it small: close issues out loud and visibly. A sharp question in every team meeting: “Which issue holds us back most this week, and who is the owner?”',
+          ],
+          why: [
+            'The share past its date measures whether agreements are kept, without reading every line. A long log or loose emails hide that, so issues only stand out when it is too late.',
+            'Closing visibly shows the log works and keeps it short. The question forces one priority with one name, instead of a list from which everyone picks something.',
+          ],
+          simpler: [
+            'Think of a library: if a quarter of the books come back late, the system does not work. And a card box of sixty cards nobody knows which still apply does not help the visitor either.',
+            'Think of a cleaning rota where you cross off a job as soon as it is done. The list stays short and you see progress. And the question “what is most urgent today?” makes the choice easy.',
+          ],
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'You are a junior Lean consultant at a soft-drinks plant, on a project to cut downtime on line 2. On Monday in the team meeting three problems come up.\n\nThe new counters on the filler give wrong numbers: consequence, the starting measurement is wrong. Owner: the head of maintenance, action: call the supplier, by Wednesday. The operator who logged the downtime is off sick for three weeks: owner the shift lead, action: train a stand-in, by Friday. The coffee machine in the canteen is broken: not a project issue.\n\nYou put the two in the issue log. The counters get high priority, because they hit the milestone “starting measurement done” in two weeks.',
-      },
       said: 'What you hear in projects: “We’ve known about that problem for months. It’s being worked on.”',
       recall: [
         {
@@ -2269,6 +2329,30 @@ export default {
           options: ['To the sponsor, because a decision that nobody takes is missing', 'To the shift leader, who should follow the issue up better', 'To the team, with a new action for next week', 'To the risk register, because it evidently isn’t really happening yet'],
           answer: 'To the sponsor, because a decision that nobody takes is missing',
           why: 'An issue open for three weeks without action is a decision nobody takes; then it belongs with the sponsor. A new action for the team repeats what has not worked for three weeks.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You go through the project’s problems. Match each problem to what you do with it.',
+          kind: 'match',
+          pairs: [
+            ['A supplier may deliver late', 'Put it on the risk register'],
+            ['The supplier says the delivery will be two weeks late', 'Put it in the issue log, with an owner'],
+            ['The issue asks for an extension of the scope', 'Also file a change request'],
+            ['An issue has been open three weeks with no new action', 'Take it to the sponsor as an open decision'],
+          ],
+          why: 'A risk may still happen and stays on the risk register; an issue is happening now and goes in the log, with an owner.',
+        },
+        {
+          q: 'A new issue comes in. Put the steps in a sensible order.',
+          kind: 'order',
+          items: [
+            'Put the issue in the log with number and date',
+            'Assign one owner with a name',
+            'Set the priority on consequence and urgency',
+            'Agree the next action and a date',
+          ],
+          why: 'First you record it, then you make it someone’s, then you decide how important it is and what the next step is.',
         },
       ],
       situation: {
@@ -2314,17 +2398,77 @@ export default {
           why: 'It turns vague doubt into a concrete condition, or shows that no data would change the decision.',
         },
       ],
-      teach: [
-        'Bring options with a recommendation, not a problem. A recommendation is the option you advise, with your reason. Give two or three real options, the decision criteria that matter (cost, time, risk, impact on people), and the pros and cons. Add what happens if no decision is taken.\n\nOne page. A manager can decide in ten minutes on a good page; a vague question takes three meetings.',
-        'Keep a decision log: date, decision, who decided, why, and which alternatives were rejected. It takes two minutes per decision.\n\nIn month four, when someone says “who decided that?”, you open the log instead of reopening the discussion. Keep it where everyone can see it, for example as a tab in the project file.',
-        'Agree an escalation path at the start: the levels a stuck decision goes through, team, project owner, sponsor, with a time limit at each. “If we can’t agree by Friday, it goes to the sponsor.” Escalate the decision, not the person.\n\nTell the people involved before you escalate. And set a default, what happens if nobody decides: “If there’s no decision by the 15th, we continue with option A.”',
-        'The people side: managers postpone decisions because they fear being wrong, or because someone above them disagrees. Ask: “What would you need to see to decide?” If the answer is vague, ask: “Who else needs to be comfortable with this?”\n\nWhen you don’t know which option is best, say so and recommend a small test instead.',
-        'Not every decision deserves the same care. Jeff Bezos of Amazon (shareholder letter, 2015) split them into one-way doors, hard to reverse, and two-way doors, easy to undo. Take two-way doors fast, as low in the organisation as possible.\n\nA failure mode is the decision taken twice: agreed in the steering group, then quietly reopened in the corridor. Experts argue about consensus; many prefer “disagree and commit”, a phrase from Intel that Bezos made known at Amazon: argue openly, then everyone carries the decision.',
+      parts: [
+        {
+          id: 'note',
+          title: 'Options and a recommendation',
+          teach: [
+            'Bring options with a recommendation, not a problem. A recommendation is the option you advise, with your reason. Give two or three real options, the decision criteria that matter (cost, time, risk, impact on people), and the pros and cons. Add what happens if no decision is taken.',
+            'One page. On a good page a manager decides in ten minutes; a vague question costs three meetings.',
+          ],
+          why: [
+            'A manager has little time and chooses faster from a short list than they work out a problem. What delay costs makes doing nothing a choice with a price too.',
+            'Limited space forces you to choose what matters. A reader who sees everything on one page does not have to ask for more explanation.',
+          ],
+          simpler: [
+            'Think of a waiter who asks “What do you want to eat?” versus “Fish or meat, I recommend the fish.” With the second you choose within half a minute. And if you see the kitchen closes soon, you know waiting is a choice too.',
+            'Think of a one-page menu versus a book with a hundred dishes. With the page you order in a few minutes, with the book you spend an hour and still ask the waiter all sorts of things.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'log',
+          title: 'The decision log',
+          teach: [
+            'Keep a decision log: date, decision, who decided, why, and which alternatives were rejected. It takes two minutes per decision.\n\nIf in month four someone says “who actually decided that?”, you open the list instead of having the discussion again. Put it where everyone sees it, for instance as a tab in the project file.',
+          ],
+          why: [
+            'Without a written reason everyone later forgets why an option was rejected and it comes back. Whoever can point to it prevents closed discussions from starting again.',
+          ],
+          simpler: [
+            'Think of a club whose minutes say the fee does not go up because of the clubhouse. A year later a member asks again: the answer is there, and nobody has to fight it out again.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'escalate',
+          title: 'Escalating and the default option',
+          teach: [
+            'Agree an escalation path at the start: the levels a stuck decision goes through, team, project owner, sponsor (the senior manager who owns goal and budget), with a time limit at each. “If we can’t agree by Friday, it goes to the sponsor.” Escalate the decision, not the person.',
+            'Tell the people involved that you are going to escalate before you do it. And set a default option, what happens if nobody decides: “If there is no decision by the 15th, we go ahead with option A.”',
+          ],
+          why: [
+            'If the route is known beforehand, escalating feels like the agreement and not an attack. Moving the decision higher lets people keep face, a complaint about someone does not.',
+            'A default option keeps the project moving, because silence is then an outcome too. Warning beforehand shows you surprise or bypass nobody.',
+          ],
+          simpler: [
+            'Think of a game whose rules say: if we cannot agree, the referee decides. Nobody blames the referee. But if you call in the opposing coach, it is a fight.',
+            'Think of a group chat that says: “If nobody replies by Friday, we book the pizzeria.” Nobody has to answer and the evening goes ahead. Whoever prefers something else must speak up before Friday.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'people',
+          title: 'Doubting managers and doors',
+          teach: [
+            'The people side: managers postpone decisions because they fear being wrong, or because someone above them disagrees. Ask: “What would you need to see to decide?” If the answer is vague, ask: “Who else needs to be comfortable with this?”\n\nIf you don’t know which option is best, say so and recommend a small test.',
+            'Not every decision deserves the same care. Jeff Bezos of Amazon (shareholder letter, 2015) split them into one-way doors, hard to reverse, and two-way doors, easy to undo. Take two-way doors fast, as low in the organisation as possible.\n\nWhat goes wrong: the decision taken twice, agreed in the steering group and then reopened in the corridor. Experts differ on consensus; many choose “disagree and commit”, an expression from Intel that Bezos made known: discuss openly, then everyone carries the decision.',
+          ],
+          why: [
+            'Delay rarely comes from lack of data but from fear or an invisible opponent. The questions bring out the real condition or person, so you can respond to it.',
+            'A reversible decision costs little if wrong, so waiting costs more than erring. A decision that reopens later wastes the time of everyone who had already nodded.',
+          ],
+          simpler: [
+            'Think of someone who keeps saying “I’ll think about it” at a car purchase. Often they doubt not the car but what their partner will think. If you ask about that other person, the real objection comes up.',
+            'Think of choosing a restaurant for tonight versus choosing a house. The first you can do differently tomorrow, so decide fast. The second is fixed for years, so you take your time.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a plastics manufacturer the team can’t decide where to start: line 2 (most downtime, 14% of planned production hours) or line 5 (smaller losses, but a supervisor keen to start). You write one page.\n\nOption A, line 2: biggest saving, about 90,000 euro a year, but the shift lead there is sceptical. Option B, line 5: about 40,000, quick start, willing team. Option C: start line 5 for four weeks to prove the approach, then line 2.\n\nRecommendation: C, because a visible success on line 5 will help convince line 2. If no decision by Friday, the team starts with C. The operations manager picks C in the meeting, and you log it with the reason.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a plastics manufacturer the team can’t decide where to start: line 2 (most downtime, 14% of planned production hours) or line 5 (smaller losses, but a supervisor keen to start). You write one page.\n\nOption A, line 2: biggest saving, about 90,000 euro a year, but the shift lead there is sceptical. Option B, line 5: about 40,000, quick start, willing team. Option C: start line 5 for four weeks to prove the approach, then line 2.\n\nRecommendation: C, because a visible success on line 5 will help convince line 2. If no decision by Friday, the team starts with C. The operations manager picks C in the meeting, and you log it with the reason.',
-      },
       said: 'What you hear in projects: “Let’s take this offline and come back to it next week.”',
       recall: [
         {
@@ -2350,6 +2494,46 @@ export default {
           options: ['It shows what happens if nobody decides before the deadline', 'It replaces a decision by the sponsor, so she does not have to do anything', 'It keeps the note shorter, because the other options then drop out', 'It records who is responsible if option A turns out badly'],
           answer: 'It shows what happens if nobody decides before the deadline',
           why: 'A default keeps the project moving and makes delay visible. It does not replace the decision and does not point to anyone to blame.',
+        },
+        {
+          q: 'Which decision do you best take fast and as low in the organisation as possible?',
+          options: [
+            'A two-way door: a decision you can easily undo',
+            'A one-way door: a decision that is hard to reverse',
+            'A decision the sponsor already has a strong opinion about',
+            'A decision with large consequences for the project’s schedule',
+          ],
+          answer: 'A two-way door: a decision you can easily undo',
+          why: 'With a reversible decision a mistake costs little, so speed wins. Decisions that are hard to reverse deserve more care.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You prepare a decision for the steering group. Which things belong in or with the note? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'The problem and its causes, without options',
+            'Two or three real options with the decision criteria',
+            'Your own recommendation with the reason',
+            'What happens if no decision is taken',
+          ],
+          answers: [
+            'Two or three real options with the decision criteria',
+            'Your own recommendation with the reason',
+            'What happens if no decision is taken',
+          ],
+          why: 'A good page gives options, criteria, a recommendation and the price of delay. The problem alone is not a decision.',
+        },
+        {
+          q: 'You arrange how decisions run. Match each tool to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Decision log', 'Shows later who decided what and why'],
+            ['Escalation path', 'Says which level gets a stuck decision and after what time limit'],
+            ['Default option', 'Determines what happens if nobody decides'],
+            ['Decision note', 'Puts options, criteria and recommendation on one page'],
+          ],
+          why: 'Each tool removes another piece of delay: unclarity, getting stuck, standstill and vague questions.',
         },
       ],
       situation: {
@@ -2395,20 +2579,68 @@ export default {
           why: 'Tiered meetings are built on fixed escalation: what one tier cannot solve goes quickly to the next.',
         },
       ],
-      teach: [
-        'In Lean plants daily management runs on tiered meetings: short, linked meetings at fixed times. Tier 1 at the team board at the start of the shift, tier 2 for the department, tier 3 for plant leadership. Each meeting often lasts 10 to 20 minutes; sources differ.\n\nThe point is not talking but escalating: problems move up in hours, not weeks.',
-        'You can apply this to a project. Tier 1 is a workstream’s stand-up, tier 2 the project manager’s meeting with the workstream leads, tier 3 the sponsor or steering group.\n\nAt its heart is an escalation rule: how long an issue may stay at one tier. For example: one working day at tier 1, two at tier 2, then on to tier 3. An issue is then never stuck for more than three working days before the sponsor sees it.',
-        'Visual management makes this visible: boards on which everyone sees at a glance how things are going, with red and green, open actions and their age.\n\nAn obeya (Japanese for “big room”) is a room where all the boards of a project or programme hang together. Toyota developed it for product development; Prius chief engineer Takeshi Uchiyamada is credited as its creator. Teams can also do it digitally.',
-        'What keeps tier meetings working: tier 2 handles only what tier 1 could not solve, otherwise it becomes a second tier 1. And a higher tier always sends an answer back down, even if the answer is “no”. Without feedback, people stop escalating.\n\nMeasure how long it takes from escalation to solution. That number says more about the system than the number of meetings.',
-        'What goes wrong: boards nobody updates after three months, or a tier 3 that treats every escalation as tier 1 failing. Then nobody escalates any more and problems go into hiding.\n\nExperts differ on how strict the rules should be. Some work with fixed hours, others with “as soon as you’re stuck”. A sharp question to the team: “Which problem should have been one tier up yesterday?”',
+      parts: [
+        {
+          id: 'rule',
+          title: 'Tier meetings and the rule',
+          teach: [
+            'In Lean factories, daily management runs on tiered meetings: short, linked meetings at fixed times. Tier 1 at the team’s board at the start of the shift, tier 2 for the department, tier 3 for the plant management. Each meeting often lasts 10 to 20 minutes; sources differ.\n\nThe goal is not talking but escalating: problems go up in hours, not weeks.',
+            'You can apply that in a project. Tier 1 is a workstream’s stand-up, tier 2 the project manager’s meeting with the workstream leads, tier 3 the sponsor or steering group. (A stand-up is a short meeting, standing; a workstream a sub-team with its own goal; the steering group the meeting with the sponsor.)\n\nThe heart is an escalation rule: how long an issue may stay on a level. For example: one working day on tier 1, two on tier 2, then to tier 3.',
+          ],
+          why: [
+            'A fixed time means a problem is already a level higher the next round, even if nobody asks. That way it does not lie around until someone happens to mention it.',
+            'A time limit per level makes the maximum wait predictable: the days add up. Without a limit each level can try a little longer, and that is how a problem sinks for weeks.',
+          ],
+          simpler: [
+            'Think of a hospital with handover moments: the nurse reports to the doctor what they cannot solve themselves, and the doctor to the head of department. Each round it goes a step up, without anyone having to search.',
+            'Think of a customer service that says: first line solves it within a day, second line within two, otherwise it goes to the manager. You then know your complaint reaches someone with power after three days at the latest.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.tiers.escalation',
+              alt: 'Flow chart of the three escalation levels: a workstream’s stand-up, the project manager’s meeting with the workstream leads, and the sponsor or steering group.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'boards',
+          title: 'Boards and the obeya',
+          teach: [
+            'Visual management makes that visible: boards where everyone sees at a glance how things are going, with red and green, open actions and their age.\n\nAn obeya (Japanese for “big room”) is a room where all the boards of a project or programme hang together. Toyota developed it for product development; the Prius chief engineer Takeshi Uchiyamada is named as its originator. Teams can also do it digitally.',
+          ],
+          why: [
+            'A problem you see with your eyes needs no explaining. And when all the boards hang side by side, you also see how one workstream waits for another, without an extra meeting.',
+          ],
+          simpler: [
+            'Think of a car dashboard: one glance and you see the speed, the fuel and a warning light. You need not ask anyone what is going on. An obeya is that dashboard for a whole programme, in one room.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'You are a junior Lean consultant at a grid operator, on a programme with three workstreams. Problems now sit for weeks: a planner says in the stand-up that he has no access to the new system, and four weeks later it is still there. The sponsor only hears about it in the steering group. The project manager asks you for a proposal.',
+            ask: 'How do you set it up, with which escalation rule, and what do you see on the boards?',
+            reveal: 'Three tiers. Tier 1: the stand-up per workstream, at 08:30. Tier 2: at 09:00, fifteen minutes with the project manager and the workstream leads, only for what tier 1 couldn’t solve. Tier 3: twice a week, fifteen minutes with the sponsor.\n\nEscalation rule: one working day at tier 1, two at tier 2. The access problem would then have reached the sponsor after three working days. On the boards: open issues with owner and age, red when they break the rule, and every answer from a higher tier.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'feedback',
+          title: 'Feedback and pitfalls',
+          teach: [
+            'What keeps tier meetings working: tier 2 handles only what tier 1 could not solve, otherwise it becomes a second tier 1. And a higher level always sends an answer back down, even if the answer is “no”. Without feedback people stop escalating.\n\nMeasure how long it takes from escalation to solution. That number says more about the system than the number of meetings.',
+            'What goes wrong: boards nobody updates after three months, or a tier 3 that sees every escalation as a failure of tier 1. Then nobody escalates any more and problems go into hiding.\n\nExperts differ on how tight the rules should be. Some work with fixed hours, others with “as soon as you are stuck”. A sharp question to the team: “Which problem should already have been a level higher yesterday?”',
+          ],
+          why: [
+            'If tier 2 also does the small items, the real problem drowns in the list. And whoever never gets an answer concludes that reporting is pointless.',
+            'Whoever is looked at as if they failed when escalating keeps problems to themselves from then on. Management then notices them only when they are big, and that makes them more expensive.',
+          ],
+          simpler: [
+            'Think of a reporting line for broken streetlights. If you never hear back, not even “we won’t do this”, you stop reporting next time. A no with a reason keeps the reporting going.',
+            'Think of a child who breaks something and gets a scolding. Next time it hides the pieces. If the parent reacts calmly, the child comes right away next time to say something is broken.',
+          ],
+          ask: ['r1', 'r2', 'c1'],
+        },
       ],
-      pictures: [{ id: 'pm.run.tiers.escalation', after: 1, alt: 'Flow of the three escalation tiers: a workstream’s stand-up, the project manager’s meeting with the workstream leads, and the sponsor or steering group.' }],
-      example: {
-        kind: 'faded',
-        text: 'You are a junior Lean consultant at a grid operator, on a programme with three workstreams. Problems now sit for weeks: a planner says in the stand-up that he has no access to the new system, and four weeks later it is still there. The sponsor only hears about it in the steering group. The project manager asks you for a proposal.',
-        ask: 'How do you set it up, with which escalation rule, and what do you see on the boards?',
-        reveal: 'Three tiers. Tier 1: the stand-up per workstream, at 08:30. Tier 2: at 09:00, fifteen minutes with the project manager and the workstream leads, only for what tier 1 couldn’t solve. Tier 3: twice a week, fifteen minutes with the sponsor.\n\nEscalation rule: one working day at tier 1, two at tier 2. The access problem would then have reached the sponsor after three working days. On the boards: open issues with owner and age, red when they break the rule, and every answer from a higher tier.',
-      },
       said: 'What you hear in projects: “I didn’t want to make a fuss straight away, so I tried a bit longer myself.”',
       recall: [
         {
@@ -2436,6 +2668,30 @@ export default {
           options: ['An extra stand-up of fifteen minutes, per workstream', 'A shared archive in which the programme’s decisions are kept', 'A second steering group per workstream, with its own sponsor', 'An obeya: one room where all the programme’s boards hang together'],
           answer: 'An obeya: one room where all the programme’s boards hang together',
           why: 'An obeya, “big room”, shows everything in one place, so problems surface quickly. Extra meetings or archives do not make problems visible.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You explain a project’s tier meetings. Match each level to who or what belongs there.',
+          kind: 'match',
+          pairs: [
+            ['Tier 1', 'A workstream’s stand-up, daily at the board'],
+            ['Tier 2', 'The project manager with the workstream leads, only what tier 1 did not solve'],
+            ['Tier 3', 'The sponsor or steering group, who always send an answer back'],
+            ['Obeya', 'A room where all the programme’s boards hang together'],
+          ],
+          why: 'Each level picks up what the level below did not solve, and the obeya makes everything visible in one room.',
+        },
+        {
+          q: 'You make an issue in the project visible on the boards. Put the steps in the right order.',
+          kind: 'order',
+          items: [
+            'The team reports the issue in the workstream’s stand-up',
+            'After the agreed time it goes to the project manager and the workstream leads',
+            'Then it goes to the sponsor or steering group',
+            'The higher level sends an answer back down',
+          ],
+          why: 'Each level has a fixed time; only when it is over does it go up. The answer always comes back, even if it is no.',
         },
       ],
       situation: {
@@ -2481,20 +2737,79 @@ export default {
           why: 'Whoever goes straight to the top damages the relationship at the level where the work happens and has no step left afterwards.',
         },
       ],
-      teach: [
-        'Many projects cross company boundaries: a plant with an automation supplier, a grid operator with a contractor. The client buys the work; the contractor delivers it. Issues between them are harder, because each has its own interest, boss and contract.\n\nThe basis: one joint issue log that both parties can see and update, reviewed in the joint project meeting.',
-        'Agree an escalation matrix at the start: for each level, who talks to whom on both sides, and after how long an issue moves up a level. For example: project manager with project manager, five working days; then account manager with sponsor; then director with director.\n\nThat way both sides escalate at the same time and to their equals. A director calling a project manager throws the relationship off balance.',
-        'Know the contract, or ask someone who does. Many contracts have a penalty clause: an amount agreed in advance for late delivery, often a percentage per week with a cap. Dutch law has its own articles on it (Civil Code, BW 6:91–6:94); a court can reduce an excessive penalty, and the details differ per contract.\n\nExample: 0.5% per week late, at most 10% of the contract value. With 400,000 euros and six weeks late, that is 12,000 euros.',
-        'A notice of default (Dutch Civil Code, BW 6:82) is the formal letter giving the other party a final reasonable deadline. Often you need one before the supplier is in default (legally late, so the penalty starts to run); with a fixed delivery date the default can start without it (BW 6:83). And for delay the supplier can’t be blamed for, no penalty is due (BW 6:92).\n\nThat is legal work: bring in purchasing or lawyers, and don’t do it yourself by email. Knowing the clauses helps you negotiate calmly.',
-        'What goes wrong: each party keeps its own issue log with a different version of the truth. Or a client who waves the contract at every problem, so the supplier only does the minimum.\n\nExperts differ on how soon to bring in the contract. Many advise: solve it together first, with the contract as a safety net. A sharp question to the supplier: “What do you need from us to make this date?”',
+      parts: [
+        {
+          id: 'joint',
+          title: 'One joint issue log',
+          teach: [
+            'Many projects cross company borders: a factory with an automation supplier, a grid operator with a contractor. The client buys the work; the contractor delivers it. Issues between them are harder, because each has their own interest, boss and contract.\n\nThe basis: one joint issue log, the list of open problems, which both parties see and update, and which is reviewed in the joint project meeting.',
+          ],
+          why: [
+            'Two logs give two versions of the same delivery, and then the conversation is about who is right. One shared log fixes the facts, so it can be about the solution.',
+          ],
+          simpler: [
+            'Think of two people having a house renovated who each keep their own written agreement with the builder. They argue over what was promised. One shared document in which both sides write prevents that quarrel.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'matrix',
+          title: 'The escalation matrix',
+          teach: [
+            'Agree an escalation matrix at the start: per level who talks to whom on both sides, and after how much time an issue goes up a level. For example: project manager with project manager, five working days; then account manager with sponsor; then director with director.\n\nThat way both sides escalate at the same time and to each other’s equal. A director who calls a project manager skews the relationship.',
+          ],
+          why: [
+            'Talking with your equal keeps the conversation at one height, so nobody feels pressured. A fixed time limit makes going up an agreement instead of a threat.',
+          ],
+          simpler: [
+            'Think of two football clubs with a dispute over a player. The coaches talk first, then the secretaries, then the chairs. If a chair immediately calls the other club’s coach, the coach feels ambushed.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.multiparty.matrix',
+              alt: 'Flow chart of the escalation matrix between two companies: project manager with project manager within five working days, then account manager with sponsor, then director with director.',
+            },
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'penalty',
+          title: 'The contract and the penalty',
+          teach: [
+            'Know the contract, or ask someone who does. Many contracts have a penalty clause: an agreed amount for late delivery, often a percentage per week with a maximum. In Dutch law that is called a contractual penalty (BW 6:91–6:94); a court can moderate an excessive penalty, and the details differ per contract.\n\nCalculate the penalty like this: weeks late × percentage per week, and check the maximum.',
+          ],
+          why: [
+            'Agreeing a penalty beforehand prevents a quarrel afterwards about the damage, but it is meant as an incentive. Whoever knows how it is calculated can talk about it calmly instead of bluffing.',
+          ],
+          simpler: [
+            'Think of a library fine of fifty cents per day, with a maximum of ten euros. You know beforehand what returning late costs. Whoever knows the maximum need not be alarmed and can calculate what it will be.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'default',
+          title: 'Notice of default and solving together',
+          teach: [
+            'A notice of default (BW 6:82) is the formal letter in which you give the other party a last reasonable period. Often it is needed before the supplier is in default (legally late, so the penalty starts to run); with a fixed delivery date the default can start without it (BW 6:83). And for delay that the supplier is not to blame for, no penalty is due (BW 6:92).\n\nThat is legal work: involve purchasing or lawyers, and do not do this yourself by email.',
+            'What goes wrong: each party keeps its own issue log with a different truth. Or a client who waves the contract at every problem, so the supplier does only the minimum.\n\nExperts differ on how fast to bring in the contract. Many advise: solve it together first, with the contract as a safety net. A sharp question to the supplier: “What do you need from us to hit this date?”',
+          ],
+          why: [
+            'The law wants the other side to get a fair chance first, except when the date was fixed. A mistake in the letter or the period can void the whole penalty, so you let specialists do it.',
+            'Whoever cites the contract at every problem turns a partner into an opponent, who does only what is required. Solving together keeps the goodwill, and the contract stays as a safety net.',
+          ],
+          simpler: [
+            'Think of a tenant who is behind with the rent. The landlord first sends a last reminder with a period before taking measures. If the due date was fixed and nothing happened, it is already too late.',
+            'Think of a neighbour whose hedge you want trimmed. If you start with “according to the council regulation you must”, they do just enough. If you first ask kindly, they trim generously and you stay friends.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'You are a junior Lean consultant at a food manufacturer. An automation supplier is building a new packaging cell; contract value 400,000 euros, penalty clause 0.5% per week late, at most 10%. The cell arrives six weeks late. The production manager wants to “claim the penalty straight away” and call the supplier’s director. The joint issue log shows that two of the six weeks come from the plant sending the floor drawings late.',
+            ask: 'How large would the penalty be, and how do you handle this?',
+            reveal: '6 × 0.5% = 3% of 400,000 = 12,000 euros, well below the cap of 40,000. But two weeks come from the plant itself. For delay the supplier can’t be blamed for, no penalty is due, so it may come out nearer 4 × 0.5% = 2%, or 8,000 euros.\n\nFollow the escalation matrix: first the project managers, with the joint issue log on the table. Ask what the supplier needs to avoid slipping further. Hand the contract side to purchasing. Only escalate to the directors if the project managers can’t settle it within the agreed time.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      pictures: [{ id: 'pm.run.multiparty.matrix', after: 1, alt: 'Flow of the escalation matrix between two companies: project manager with project manager within five working days, then account manager with sponsor, then director with director.' }],
-      example: {
-        kind: 'faded',
-        text: 'You are a junior Lean consultant at a food manufacturer. An automation supplier is building a new packaging cell; contract value 400,000 euros, penalty clause 0.5% per week late, at most 10%. The cell arrives six weeks late. The production manager wants to “claim the penalty straight away” and call the supplier’s director. The joint issue log shows that two of the six weeks come from the plant sending the floor drawings late.',
-        ask: 'How large would the penalty be, and how do you handle this?',
-        reveal: '6 × 0.5% = 3% of 400,000 = 12,000 euros, well below the cap of 40,000. But two weeks come from the plant itself. For delay the supplier can’t be blamed for, no penalty is due, so it may come out nearer 4 × 0.5% = 2%, or 8,000 euros.\n\nFollow the escalation matrix: first the project managers, with the joint issue log on the table. Ask what the supplier needs to avoid slipping further. Hand the contract side to purchasing. Only escalate to the directors if the project managers can’t settle it within the agreed time.',
-      },
       said: 'What you hear in projects: “It’s in the contract. Let them sort it out.”',
       recall: [
         {
@@ -2522,6 +2837,35 @@ export default {
           options: ['The supplier also solves the issues that lie with the plant from now on', 'The plant sets the priority of the supplier’s issues from now on', 'The contract requires the log to be shared, so conflicts disappear', 'Both parties start from the same facts and talk about solutions'],
           answer: 'Both parties start from the same facts and talk about solutions',
           why: 'Two logs give two truths; one log makes the conversation about solutions. A joint log changes nothing about who solves an issue or about the contract.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You work with a supplier. Match each tool to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Joint issue log', 'Both parties work from the same facts'],
+            ['Escalation matrix', 'Both sides go up at the same time to each other’s equal'],
+            ['Penalty clause', 'Agreed amount for late delivery'],
+            ['Notice of default', 'Formal letter with a last period'],
+          ],
+          why: 'The log and matrix keep the conversation fair and level; the penalty and notice of default are the legal safety net.',
+        },
+        {
+          q: 'The supplier is late. Which steps are sensible? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'Call the supplier’s director straight away',
+            'Have the project managers talk first, following the escalation matrix',
+            'Have purchasing or a lawyer assess the contract part',
+            'Ask what the supplier needs to hit the date',
+          ],
+          answers: [
+            'Have the project managers talk first, following the escalation matrix',
+            'Have purchasing or a lawyer assess the contract part',
+            'Ask what the supplier needs to hit the date',
+          ],
+          why: 'Start at the level of the work, leave the contract to specialists and help the other side solve the problem. Calling a director comes later.',
         },
       ],
       situation: {

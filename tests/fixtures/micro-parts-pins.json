@@ -1327,6 +1327,29 @@
       "seams",
       "misses",
       "system"
+    ],
+    "pm.run.issues": [
+      "risk",
+      "log",
+      "old",
+      "health"
+    ],
+    "pm.run.decisions": [
+      "note",
+      "log",
+      "escalate",
+      "people"
+    ],
+    "pm.run.tiers": [
+      "rule",
+      "boards",
+      "feedback"
+    ],
+    "pm.run.multiparty": [
+      "joint",
+      "matrix",
+      "penalty",
+      "default"
     ]
   }
 }

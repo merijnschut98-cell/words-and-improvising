@@ -2231,17 +2231,77 @@ export default {
           why: 'Een risico kan gebeuren; een issue is al gebeurd of gebeurt nu. Deze vertraging is een feit.',
         },
       ],
-      teach: [
-        'Een issue is een probleem dat nu speelt en actie vraagt: een late levering, een zieke sleutelpersoon, een systeem dat niet werkt. Een risico is iets dat misschien gaat gebeuren. Risico’s houd je bij in de risicolijst uit de module Plannen.\n\nAls een risico werkelijkheid wordt, verhuist het van de risicolijst naar de issuelog. Een issue dat de scope verandert, wordt bovendien een wijzigingsverzoek. Issues spelen in elke fase van DMAIC, het meest in Improve, als de oplossing wordt ingevoerd.',
-        'De issuelog (issue log) is de lijst van alle open problemen. Per issue: nummer, datum, korte omschrijving, gevolg, prioriteit, eigenaar, de volgende actie en een datum. Hij wordt elke week in het teamoverleg doorgelopen, niet alleen in de stuurgroep.\n\nPRINCE2 maakt nog onderscheid tussen soorten issues: een verzoek tot wijziging, een product dat niet aan de afspraak voldoet, en overige problemen of zorgen.',
-        'Elk issue heeft één eigenaar: de persoon die zorgt dat het opgelost wordt, niet per se degene die het werk doet. “Het team” of “IT” is geen eigenaar; een naam wel.\n\nGeef elk issue een prioriteit. Kijk naar het gevolg (wat gebeurt er als het blijft liggen?) en de urgentie (hoe snel wordt het erger?). Een issue dat de volgende mijlpaal raakt, gaat voor.',
-        'Houd bij hoe oud issues zijn. Een issue dat drie weken openstaat zonder nieuwe actie, is geen issue meer, het is een besluit dat niemand neemt. Dan hoort het bij de sponsor.\n\nEen handig getal: welk deel van de open issues is over de datum? Staat een kwart over de datum, dan werkt de log niet.',
-        'Wat misgaat: een log met zestig regels waarvan niemand weet welke er nog toe doen. Of issues die alleen in mails staan, zodat ze verdwijnen als iemand op vakantie gaat.\n\nHoud het klein: sluit issues hardop en zichtbaar. Een scherpe vraag in elk teamoverleg: “Welk issue houdt ons deze week het meest tegen, en wie is de eigenaar?”',
+      parts: [
+        {
+          id: 'risk',
+          title: 'Risico of issue',
+          teach: [
+            'Een issue is een probleem dat nu speelt en actie vraagt: een late levering, een zieke sleutelpersoon, een systeem dat niet werkt. Een risico is iets dat misschien gaat gebeuren. Risico’s houd je bij in de risicolijst, de lijst van mogelijke problemen die je bij het plannen opstelt.',
+            'Als een risico werkelijkheid wordt, verhuist het van de risicolijst naar de issuelog. Een issue dat de scope verandert, wordt bovendien een wijzigingsverzoek. Issues spelen in elke fase van DMAIC, de vijf stappen van een verbeterproject (Define, Measure, Analyse, Improve, Control), het meest in Improve, als de oplossing wordt ingevoerd.',
+          ],
+          why: [
+            'Bij een risico kun je nog voorkomen of voorbereiden, bij een issue is het al te laat voor voorkomen en moet je oplossen. Daarom heeft elk een eigen lijst en aanpak.',
+            'Zodra het risico gebeurd is, heeft het een eigenaar en een actie nodig in plaats van een kans. Tijdens invoeren verandert er het meest in de praktijk, dus daar komen de meeste problemen boven.',
+          ],
+          simpler: [
+            'Denk aan het weerbericht: “morgen kans op regen” is een risico, je neemt een paraplu mee. Staat je gezelschap eenmaal in de stromende regen, dan is het een issue: je moet nu ergens schuilen.',
+            'Denk aan een lijst met dingen die mis kunnen gaan op vakantie. Als de auto echt stukgaat, schrijf je hem niet meer op de lijst van zorgen maar op een lijstje met wat je nu moet regelen. Een risico wordt dan een issue.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'log',
+          title: 'De issuelog en eigenaar',
+          teach: [
+            'De issuelog (issue log) is de lijst van alle open problemen. Per issue: nummer, datum, korte omschrijving, gevolg, prioriteit, eigenaar, de volgende actie en een datum. Hij wordt elke week in het teamoverleg doorgelopen, niet alleen in de stuurgroep, het overleg met de sponsor.\n\nPRINCE2, een veelgebruikte projectmethode, maakt nog onderscheid tussen soorten issues: een verzoek tot wijziging, een product dat niet aan de afspraak voldoet, en overige problemen of zorgen.',
+            'Elk issue heeft één eigenaar: de persoon die zorgt dat het opgelost wordt, niet per se degene die het werk doet. “Het team” of “IT” is geen eigenaar; een naam wel.\n\nGeef elk issue een prioriteit. Kijk naar het gevolg (wat gebeurt er als het blijft liggen?) en de urgentie (hoe snel wordt het erger?). Een issue dat de volgende mijlpaal raakt, gaat voor.',
+          ],
+          why: [
+            'Een log met alle velden laat zien wie wat doet en tot wanneer, dus niets blijft vaag. Wekelijks doorlopen houdt hem actueel voordat een probleem groot wordt.',
+            'Wat van een groep is, is van niemand: iedereen verwacht dat een ander opbelt. Eén naam maakt duidelijk wie het moet najagen, en wie dat is, kan erop worden aangesproken.',
+          ],
+          simpler: [
+            'Denk aan een klussenlijst op de koelkast: wat, wie, voor wanneer. Elke zaterdag loop je hem samen langs. Zo blijft het kapotte kraantje niet maanden liggen omdat iedereen denkt dat een ander het doet.',
+            'Denk aan een straat waar de lantaarnpaal kapot is. Als iedere buurman denkt dat een ander het meldt, gebeurt er niks. Wijst de buurtvereniging één persoon aan, dan is het binnen een dag geregeld.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'old',
+          title: 'Oude issues horen bij de sponsor',
+          teach: [
+            'Houd bij hoe oud issues zijn. Een issue dat drie weken openstaat zonder nieuwe actie, is geen issue meer, het is een besluit dat niemand neemt. Dan hoort het bij de sponsor, de senior manager die eigenaar is van doel en budget.',
+          ],
+          why: [
+            'Als het team het in drie weken niet kon oplossen, ontbreekt iets wat het team niet zelf kan geven: een besluit, geld of een prioriteit. Alleen de sponsor kan dat leveren.',
+          ],
+          simpler: [
+            'Denk aan een lekkend dak in een huurhuis. Je belt de verhuurder, belt nog eens, en na drie weken is er nog niets. Dan helpt een derde telefoontje niet; je moet naar iemand met de beslissingsmacht, de eigenaar van het pand.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je bent junior Lean-consultant bij een frisdrankfabriek, in een project om stilstand op lijn 2 te verminderen. Maandag in het teamoverleg komen drie problemen boven.\n\nDe nieuwe tellers op de vulmachine geven verkeerde cijfers: gevolg, de nulmeting klopt niet. Eigenaar: de chef technische dienst, actie: leverancier bellen, voor woensdag. De operator die de stilstand bijhield, is drie weken ziek: eigenaar de ploegleider, actie: een vervanger inwerken, voor vrijdag. De koffieautomaat in de kantine is kapot: geen projectissue.\n\nJe zet de twee in de issuelog. De tellers krijgen prioriteit hoog, want ze raken de mijlpaal “nulmeting klaar” over twee weken.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'health',
+          title: 'Gezonde log, valkuilen',
+          teach: [
+            'Een handig getal: welk deel van de open issues is over de datum? Staat een kwart over de datum, dan werkt de log niet.\n\nWat misgaat: een log met zestig regels waarvan niemand weet welke er nog toe doen. Of issues die alleen in mails staan, zodat ze verdwijnen als iemand op vakantie gaat.',
+            'Houd het klein: sluit issues hardop en zichtbaar. Een scherpe vraag in elk teamoverleg: “Welk issue houdt ons deze week het meest tegen, en wie is de eigenaar?”',
+          ],
+          why: [
+            'Het aandeel over de datum meet of afspraken worden nagekomen, zonder elke regel te lezen. Een lange log of losse mails verbergen dat, zodat issues pas opvallen als het te laat is.',
+            'Zichtbaar sluiten laat zien dat de log werkt en houdt hem kort. De vraag dwingt tot één prioriteit met één naam, in plaats van een lijst waar iedereen maar wat uitkiest.',
+          ],
+          simpler: [
+            'Denk aan een bibliotheek: telt een kwart van de boeken te laat terug, dan werkt het systeem niet. En een kaartenbak met zestig kaarten waarvan niemand weet welke nog gelden, helpt de bezoeker ook niet.',
+            'Denk aan een schoonmaakrooster waar je een klus doorstreept zodra hij klaar is. Het lijstje blijft kort en je ziet vooruitgang. En de vraag “wat is vandaag het meest dringend?” maakt de keuze eenvoudig.',
+          ],
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Je bent junior Lean-consultant bij een frisdrankfabriek, in een project om stilstand op lijn 2 te verminderen. Maandag in het teamoverleg komen drie problemen boven.\n\nDe nieuwe tellers op de vulmachine geven verkeerde cijfers: gevolg, de nulmeting klopt niet. Eigenaar: de chef technische dienst, actie: leverancier bellen, voor woensdag. De operator die de stilstand bijhield, is drie weken ziek: eigenaar de ploegleider, actie: een vervanger inwerken, voor vrijdag. De koffieautomaat in de kantine is kapot: geen projectissue.\n\nJe zet de twee in de issuelog. De tellers krijgen prioriteit hoog, want ze raken de mijlpaal “nulmeting klaar” over twee weken.',
-      },
       said: 'Wat je hoort in projecten: “Dat probleem kennen we al maanden. Daar wordt aan gewerkt.”',
       recall: [
         {
@@ -2269,6 +2329,30 @@ export default {
           options: ['Bij de sponsor, want er ontbreekt een besluit dat niemand neemt', 'Bij de ploegleider, die het issue beter moet opvolgen', 'Bij het team, met een nieuwe actie voor volgende week', 'In de risicolijst, want het speelt kennelijk nog niet echt'],
           answer: 'Bij de sponsor, want er ontbreekt een besluit dat niemand neemt',
           why: 'Een issue dat drie weken zonder actie openstaat is een besluit dat niemand neemt; dan hoort het bij de sponsor. Een nieuwe actie voor het team herhaalt wat al drie weken niet werkt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je loopt de problemen van het project langs. Koppel elk probleem aan wat je ermee doet.',
+          kind: 'match',
+          pairs: [
+            ['Een leverancier kan misschien later leveren', 'Op de risicolijst zetten'],
+            ['De leverancier meldt dat de levering twee weken later komt', 'In de issuelog zetten, met een eigenaar'],
+            ['Het issue vraagt een uitbreiding van de scope', 'Ook een wijzigingsverzoek indienen'],
+            ['Een issue staat drie weken open zonder nieuwe actie', 'Bij de sponsor neerleggen als open besluit'],
+          ],
+          why: 'Een risico kan nog gebeuren en blijft op de risicolijst; een issue gebeurt nu en gaat in de log, met een eigenaar.',
+        },
+        {
+          q: 'Er komt een nieuw issue binnen. Zet de stappen in een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Zet het issue in de log met nummer en datum',
+            'Wijs één eigenaar met een naam aan',
+            'Bepaal de prioriteit op gevolg en urgentie',
+            'Spreek de volgende actie en een datum af',
+          ],
+          why: 'Eerst leg je het vast, dan maak je het van iemand, dan bepaal je hoe belangrijk het is en wat de volgende stap is.',
         },
       ],
       situation: {
@@ -2314,17 +2398,77 @@ export default {
           why: 'Het maakt van vage twijfel een concrete voorwaarde, of laat zien dat geen enkele data het besluit verandert.',
         },
       ],
-      teach: [
-        'Kom met opties en een advies, niet met een probleem. Een advies is de optie die jij aanraadt, met de reden. Geef twee of drie echte opties, de besluitcriteria die tellen (kosten, tijd, risico, impact op mensen), en de voor- en nadelen. Zet erbij wat er gebeurt als er niet besloten wordt.\n\nEén A4. Op een goed A4 beslist een manager in tien minuten; een vage vraag kost drie overleggen.',
-        'Houd een besluitenlijst bij: datum, besluit, wie besliste, waarom, en welke alternatieven afvielen. Dat kost twee minuten per besluit.\n\nAls in maand vier iemand zegt “wie heeft dat eigenlijk besloten?”, open je de lijst in plaats van de discussie opnieuw te voeren. Zet hem waar iedereen hem ziet, bijvoorbeeld als tabblad in het projectbestand.',
-        'Spreek aan het begin een escalatieroute af: de niveaus waarlangs een vastgelopen besluit gaat, team, projecteigenaar, sponsor, met een termijn per niveau. “Als we er vrijdag niet uit zijn, gaat het naar de sponsor.” Escaleer het besluit, niet de persoon.\n\nVertel de betrokkenen dat je gaat escaleren voordat je het doet. En zet een standaardoptie, wat er gebeurt als niemand beslist: “Als er op de 15e geen besluit is, gaan we door met optie A.”',
-        'De mensenkant: managers schuiven besluiten door omdat ze bang zijn het fout te doen, of omdat iemand boven hen het er niet mee eens is. Vraag: “Wat zou je moeten zien om te beslissen?” Is het antwoord vaag, vraag dan: “Wie moet zich hier nog meer goed bij voelen?”\n\nWeet jij niet welke optie de beste is, zeg dat dan en adviseer een kleine test.',
-        'Niet elk besluit verdient evenveel zorg. Jeff Bezos van Amazon (aandeelhoudersbrief, 2015) deelde besluiten in als eenrichtingsdeuren, moeilijk terug te draaien, en tweerichtingsdeuren, makkelijk ongedaan te maken. Neem die laatste snel, zo laag mogelijk in de organisatie.\n\nWat misgaat: het besluit dat twee keer genomen wordt, in de stuurgroep afgesproken en daarna op de gang weer opengebroken. Experts verschillen over consensus; velen kiezen “disagree and commit” (oneens zijn en toch meegaan), een uitdrukking van Intel die Bezos bij Amazon bekend maakte: open discussiëren, daarna draagt iedereen het besluit.',
+      parts: [
+        {
+          id: 'note',
+          title: 'Opties en een advies',
+          teach: [
+            'Kom met opties en een advies, niet met een probleem. Een advies is de optie die jij aanraadt, met de reden. Geef twee of drie echte opties, de besluitcriteria die tellen (kosten, tijd, risico, impact op mensen), en de voor- en nadelen. Zet erbij wat er gebeurt als er niet besloten wordt.',
+            'Eén A4. Op een goed A4 beslist een manager in tien minuten; een vage vraag kost drie overleggen.',
+          ],
+          why: [
+            'Een manager heeft weinig tijd en kiest sneller uit een kort rijtje dan hij een probleem uitzoekt. Wat uitstel kost, maakt van niets doen ook een keuze met een prijs.',
+            'Beperkte ruimte dwingt jou tot kiezen wat telt. Een lezer die alles op één bladzijde ziet, hoeft niet om meer uitleg te vragen.',
+          ],
+          simpler: [
+            'Denk aan een ober die vraagt: “Wat wilt u eten?” tegenover “Vis of vlees, ik raad de vis aan”. Bij het tweede kies je in een halve minuut. En ziet u dat de keuken zo sluit, dan weet u dat wachten ook een keuze is.',
+            'Denk aan een menukaart van één kantje tegenover een boek met honderd gerechten. Met het kantje bestel je binnen een paar minuten, met het boek zit je er een uur over en vraag je de ober nog van alles.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'log',
+          title: 'De besluitenlijst',
+          teach: [
+            'Houd een besluitenlijst bij: datum, besluit, wie besliste, waarom, en welke alternatieven afvielen. Dat kost twee minuten per besluit.\n\nAls in maand vier iemand zegt “wie heeft dat eigenlijk besloten?”, open je de lijst in plaats van de discussie opnieuw te voeren. Zet hem waar iedereen hem ziet, bijvoorbeeld als tabblad in het projectbestand.',
+          ],
+          why: [
+            'Zonder opgeschreven reden vergeet iedereen later waarom een optie afviel en komt hij terug. Wie het kan aanwijzen, voorkomt dat afgesloten discussies opnieuw beginnen.',
+          ],
+          simpler: [
+            'Denk aan een vereniging die in de notulen heeft staan dat de contributie niet omhoog gaat vanwege het clubhuis. Een jaar later vraagt een lid er weer naar: het antwoord staat er, en niemand hoeft het opnieuw uit te vechten.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'escalate',
+          title: 'Escaleren en de standaardoptie',
+          teach: [
+            'Spreek aan het begin een escalatieroute af: de niveaus waarlangs een vastgelopen besluit gaat, team, projecteigenaar, sponsor (de senior manager die doel en budget beheert), met een termijn per niveau. “Als we er vrijdag niet uit zijn, gaat het naar de sponsor.” Escaleer het besluit, niet de persoon.',
+            'Vertel de betrokkenen dat je gaat escaleren voordat je het doet. En zet een standaardoptie, wat er gebeurt als niemand beslist: “Als er op de 15e geen besluit is, gaan we door met optie A.”',
+          ],
+          why: [
+            'Als de route vooraf bekend is, voelt escaleren als de afspraak en niet als een aanval. Het besluit hoger leggen laat de mensen hun gezicht houden, een klacht over iemand niet.',
+            'Een standaardoptie houdt het project in beweging, want zwijgen is dan ook een uitkomst. Vooraf waarschuwen laat zien dat je niemand verrast of omzeilt.',
+          ],
+          simpler: [
+            'Denk aan een spel waarbij de regels zeggen: komen we er niet uit, dan beslist de scheidsrechter. Niemand neemt het de scheidsrechter kwalijk. Maar roep je de trainer van de tegenpartij erbij, dan is het ruzie.',
+            'Denk aan een groepsapp die zegt: “Reageert niemand voor vrijdag, dan boeken we de pizzeria.” Niemand hoeft te antwoorden en de avond gaat door. Wie een andere voorkeur heeft, moet nu voor vrijdag iets zeggen.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'people',
+          title: 'Twijfelende managers en deuren',
+          teach: [
+            'De mensenkant: managers schuiven besluiten door omdat ze bang zijn het fout te doen, of omdat iemand boven hen het er niet mee eens is. Vraag: “Wat zou je moeten zien om te beslissen?” Is het antwoord vaag, vraag dan: “Wie moet zich hier nog meer goed bij voelen?”\n\nWeet jij niet welke optie de beste is, zeg dat dan en adviseer een kleine test.',
+            'Niet elk besluit vraagt evenveel zorg. Jeff Bezos van Amazon (aandeelhoudersbrief, 2015) deelde besluiten in als eenrichtingsdeuren, moeilijk terug te draaien, en tweerichtingsdeuren, makkelijk ongedaan te maken. Neem die laatste snel, zo laag mogelijk in de organisatie.\n\nWat misgaat: het besluit dat twee keer genomen wordt, in de stuurgroep (de sponsor en managers) afgesproken en daarna op de gang weer opengebroken. Experts verschillen over consensus; velen kiezen “disagree and commit” (oneens zijn en toch meegaan), een uitdrukking van Intel die Bezos bekend maakte: open discussiëren, daarna draagt iedereen het besluit.',
+          ],
+          why: [
+            'Uitstel komt zelden door gebrek aan data maar door angst of een onzichtbare tegenstander. De vragen halen de echte voorwaarde of persoon naar voren, zodat je daarop kunt inspelen.',
+            'Een omkeerbaar besluit kost bij een fout weinig, dus wachten kost meer dan vergissen. Een besluit dat later weer opengaat, verspilt de tijd van iedereen die al had geknikt.',
+          ],
+          simpler: [
+            'Denk aan iemand die steeds zegt “ik ga erover nadenken” bij een autokoop. Vaak twijfelt hij niet aan de auto maar aan wat zijn partner ervan vindt. Vraag je naar die ander, dan komt het eigenlijke bezwaar op tafel.',
+            'Denk aan het kiezen van een restaurant voor vanavond tegenover het kiezen van een huis. Het eerste kun je morgen anders doen, dus beslis snel. Het tweede ligt jaren vast, dus neem je er de tijd voor.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een kunststofverwerker komt het team er niet uit waar te beginnen: lijn 2 (meeste stilstand, 14% van de geplande productie-uren) of lijn 5 (kleinere verliezen, maar een teamleider die graag wil). Je schrijft één A4.\n\nOptie A, lijn 2: grootste besparing, ongeveer 90.000 euro per jaar, maar de ploegleider daar is sceptisch. Optie B, lijn 5: ongeveer 40.000, snelle start, gemotiveerd team. Optie C: vier weken op lijn 5 laten zien dat de aanpak werkt, dan lijn 2.\n\nAdvies: C, omdat een zichtbaar succes op lijn 5 helpt om lijn 2 te overtuigen. Geen besluit voor vrijdag, dan start het team met C. De operations manager kiest C in het overleg, en jij zet het met de reden in de besluitenlijst.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een kunststofverwerker komt het team er niet uit waar te beginnen: lijn 2 (meeste stilstand, 14% van de geplande productie-uren) of lijn 5 (kleinere verliezen, maar een teamleider die graag wil). Je schrijft één A4.\n\nOptie A, lijn 2: grootste besparing, ongeveer 90.000 euro per jaar, maar de ploegleider daar is sceptisch. Optie B, lijn 5: ongeveer 40.000, snelle start, gemotiveerd team. Optie C: vier weken op lijn 5 laten zien dat de aanpak werkt, dan lijn 2.\n\nAdvies: C, omdat een zichtbaar succes op lijn 5 helpt om lijn 2 te overtuigen. Geen besluit voor vrijdag, dan start het team met C. De operations manager kiest C in het overleg, en jij zet het met de reden in de besluitenlijst.',
-      },
       said: 'Wat je hoort in projecten: “Laten we dit even offline oppakken en er volgende week op terugkomen.”',
       recall: [
         {
@@ -2350,6 +2494,46 @@ export default {
           options: ['Het maakt zichtbaar wat er gebeurt als niemand voor de deadline beslist', 'Het vervangt een besluit van de sponsor, zodat die niets meer hoeft te doen', 'Het houdt de notitie korter, omdat de andere opties dan wegvallen', 'Het legt vast wie verantwoordelijk is als optie A verkeerd uitpakt'],
           answer: 'Het maakt zichtbaar wat er gebeurt als niemand voor de deadline beslist',
           why: 'Een standaardoptie houdt het project in beweging en maakt uitstel zichtbaar. Ze vervangt het besluit niet en wijst geen schuldige aan.',
+        },
+        {
+          q: 'Welk besluit neem je het best snel en zo laag mogelijk in de organisatie?',
+          options: [
+            'Een tweerichtingsdeur: een besluit dat je makkelijk ongedaan kunt maken',
+            'Een eenrichtingsdeur: een besluit dat moeilijk terug te draaien is',
+            'Een besluit waar de sponsor al een sterke mening over heeft',
+            'Een besluit met grote gevolgen voor de planning van het project',
+          ],
+          answer: 'Een tweerichtingsdeur: een besluit dat je makkelijk ongedaan kunt maken',
+          why: 'Bij een omkeerbaar besluit kost een vergissing weinig, dus snelheid wint. Moeilijk terug te draaien besluiten verdienen meer zorg.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je bereidt een besluit voor de stuurgroep voor. Welke dingen horen in de notitie of erbij? Kies alle goede.',
+          kind: 'all',
+          options: [
+            'Het probleem en de oorzaken, zonder opties',
+            'Twee of drie echte opties met de besluitcriteria',
+            'Je eigen advies met de reden',
+            'Wat er gebeurt als er niet besloten wordt',
+          ],
+          answers: [
+            'Twee of drie echte opties met de besluitcriteria',
+            'Je eigen advies met de reden',
+            'Wat er gebeurt als er niet besloten wordt',
+          ],
+          why: 'Een goed A4 geeft opties, criteria, advies en de prijs van uitstel. Alleen het probleem is nog geen besluit.',
+        },
+        {
+          q: 'Je regelt hoe besluiten lopen. Koppel elk hulpmiddel aan wat het doet.',
+          kind: 'match',
+          pairs: [
+            ['Besluitenlijst', 'Laat later zien wie wat besliste en waarom'],
+            ['Escalatieroute', 'Zegt welk niveau een vastgelopen besluit krijgt en na welke termijn'],
+            ['Standaardoptie', 'Bepaalt wat er gebeurt als niemand beslist'],
+            ['Besluitnotitie', 'Zet opties, criteria en advies op één A4'],
+          ],
+          why: 'Elk hulpmiddel haalt een ander stuk van het uitstel weg: onduidelijkheid, vastlopen, stilstand en vage vragen.',
         },
       ],
       situation: {
@@ -2395,20 +2579,68 @@ export default {
           why: 'Tier-overleg is gebouwd op vaste escalatie: wat de ene laag niet kan oplossen, gaat snel naar de volgende.',
         },
       ],
-      teach: [
-        'In Lean-fabrieken draait de dagelijkse sturing (daily management) op tier-overleg (tiered meetings): korte, gekoppelde overleggen op vaste tijden. Tier 1 bij het bord van het team aan het begin van de dienst, tier 2 voor de afdeling, tier 3 voor de fabrieksleiding. Elk overleg duurt vaak 10 tot 20 minuten; bronnen verschillen.\n\nHet doel is niet praten maar escaleren: problemen gaan in uren omhoog, niet in weken.',
-        'Je kunt dat in een project toepassen. Tier 1 is de stand-up van een werkstroom, tier 2 het overleg van de projectleider met de werkstroomleiders, tier 3 de sponsor of stuurgroep.\n\nHet hart is een escalatieregel: hoe lang een issue op een laag mag blijven. Bijvoorbeeld: één werkdag op tier 1, twee op tier 2, dan naar tier 3. Een issue zit dan nooit langer dan drie werkdagen vast voordat de sponsor het ziet.',
-        'Visueel management (visual management) maakt dat zichtbaar: borden waarop iedereen in één oogopslag ziet hoe het gaat, met rood en groen, open acties en hun ouderdom.\n\nEen obeya (Japans voor “grote kamer”) is een ruimte waar alle borden van een project of programma samen hangen. Toyota ontwikkelde het voor productontwikkeling; de Prius-hoofdingenieur Takeshi Uchiyamada wordt genoemd als bedenker. Teams kunnen het ook digitaal doen.',
-        'Wat het tier-overleg werkend houdt: tier 2 behandelt alleen wat tier 1 niet kon oplossen, anders wordt het een tweede tier 1. En een hogere laag stuurt altijd antwoord terug naar beneden, ook als het antwoord “nee” is. Zonder terugkoppeling stoppen mensen met escaleren.\n\nMeet hoe lang het duurt van escalatie tot oplossing. Dat getal zegt meer over het systeem dan het aantal overleggen.',
-        'Wat misgaat: borden die na drie maanden niemand meer bijwerkt, of een tier 3 die elke escalatie ziet als falen van tier 1. Dan escaleert niemand meer en verstoppen problemen zich.\n\nExperts verschillen over hoe strak de regels moeten zijn. Sommigen werken met vaste uren, anderen met “zodra je vastzit”. Een scherpe vraag aan het team: “Welk probleem had gisteren al een laag hoger moeten liggen?”',
+      parts: [
+        {
+          id: 'rule',
+          title: 'Tier-overleg en de regel',
+          teach: [
+            'In Lean-fabrieken draait de dagelijkse sturing (daily management) op tier-overleg (tiered meetings): korte, gekoppelde overleggen op vaste tijden. Tier 1 bij het bord van het team aan het begin van de dienst, tier 2 voor de afdeling, tier 3 voor de fabrieksleiding. Elk overleg duurt vaak 10 tot 20 minuten; bronnen verschillen.\n\nHet doel is niet praten maar escaleren: problemen gaan in uren omhoog, niet in weken.',
+            'Je kunt dat in een project toepassen. Tier 1 is de stand-up van een werkstroom, tier 2 het overleg van de projectleider met de werkstroomleiders, tier 3 de sponsor of stuurgroep. (Een stand-up is een kort overleg, staand; een werkstroom een deelteam met een eigen doel; de stuurgroep het overleg met de sponsor.)\n\nHet hart is een escalatieregel: hoe lang een issue op een laag mag blijven. Bijvoorbeeld: één werkdag op tier 1, twee op tier 2, dan naar tier 3.',
+          ],
+          why: [
+            'Een vast tijdstip betekent dat een probleem de volgende ronde al een laag hoger ligt, ook als niemand erom vraagt. Zo blijft het niet liggen tot iemand er toevallig over begint.',
+            'Een tijdslimiet per laag maakt het maximale wachten voorspelbaar: de dagen tellen op. Zonder limiet kan elke laag nog even proberen, en dat is hoe een probleem weken wegzakt.',
+          ],
+          simpler: [
+            'Denk aan een ziekenhuis met overdrachtsmomenten: de verpleegster meldt aan de arts wat ze niet zelf kan oplossen, en de arts aan de afdelingshoofd. Elke ronde gaat het een stap omhoog, zonder dat iemand hoeft te zoeken.',
+            'Denk aan een klantenservice die zegt: eerste lijn lost het binnen een dag op, tweede lijn binnen twee, anders gaat het naar de manager. Je weet dan dat je klacht uiterlijk na drie dagen bij iemand met macht ligt.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.tiers.escalation',
+              alt: 'Stroomschema van de drie escalatieniveaus: de stand-up van een werkstroom, het overleg van de projectleider met de werkstroomleiders, en de sponsor of stuurgroep.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'boards',
+          title: 'Borden en de obeya',
+          teach: [
+            'Visueel management (visual management) maakt dat zichtbaar: borden waarop iedereen in één oogopslag ziet hoe het gaat, met rood en groen, open acties en hun ouderdom.\n\nEen obeya (Japans voor “grote kamer”) is een ruimte waar alle borden van een project of programma samen hangen. Toyota ontwikkelde het voor productontwikkeling; de Prius-hoofdingenieur Takeshi Uchiyamada wordt genoemd als bedenker. Teams kunnen het ook digitaal doen.',
+          ],
+          why: [
+            'Een probleem dat je met je ogen ziet, hoef je niet uit te leggen. En als alle borden naast elkaar hangen, zie je ook hoe de ene werkstroom op de andere wacht, zonder een extra vergadering.',
+          ],
+          simpler: [
+            'Denk aan het dashboard van een auto: één blik en je ziet de snelheid, de brandstof en een waarschuwingslampje. Je hoeft niemand te vragen wat er aan de hand is. Een obeya is dat dashboard voor een heel programma, in één kamer.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant bij een netbeheerder, in een programma met drie werkstromen. Problemen blijven nu weken liggen: een planner meldt in de stand-up dat hij geen toegang heeft tot het nieuwe systeem, en vier weken later staat het er nog. De sponsor hoort het pas in de stuurgroep. De projectleider vraagt je om een voorstel.',
+            ask: 'Hoe richt je het in, met welke escalatieregel, en wat zie je op de borden?',
+            reveal: 'Drie lagen. Tier 1: de stand-up per werkstroom, om 08:30. Tier 2: om 09:00 een kwartier met de projectleider en de werkstroomleiders, alleen voor wat tier 1 niet kon oplossen. Tier 3: twee keer per week een kwartier met de sponsor.\n\nEscalatieregel: één werkdag op tier 1, twee op tier 2. Het toegangsprobleem had dan na drie werkdagen bij de sponsor gelegen. Op de borden: open issues met eigenaar en ouderdom, rood als ze de regel overschrijden, en elk antwoord van een hogere laag.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'feedback',
+          title: 'Terugkoppeling en valkuilen',
+          teach: [
+            'Wat het tier-overleg werkend houdt: tier 2 behandelt alleen wat tier 1 niet kon oplossen, anders wordt het een tweede tier 1. En een hogere laag stuurt altijd antwoord terug naar beneden, ook als het antwoord “nee” is. Zonder terugkoppeling stoppen mensen met escaleren.\n\nMeet hoe lang het duurt van escalatie tot oplossing. Dat getal zegt meer over het systeem dan het aantal overleggen.',
+            'Wat misgaat: borden die na drie maanden niemand meer bijwerkt, of een tier 3 die elke escalatie ziet als falen van tier 1. Dan escaleert niemand meer en verstoppen problemen zich.\n\nExperts verschillen over hoe strak de regels moeten zijn. Sommigen werken met vaste uren, anderen met “zodra je vastzit”. Een scherpe vraag aan het team: “Welk probleem had gisteren al een laag hoger moeten liggen?”',
+          ],
+          why: [
+            'Als tier 2 ook de kleine punten doet, verdrinkt het echte probleem in de lijst. En wie nooit antwoord krijgt, concludeert dat melden zinloos is.',
+            'Wie bij een escalatie wordt aangekeken alsof hij faalde, houdt problemen voortaan voor zich. Dan merkt de leiding ze pas als ze groot zijn, en dat maakt ze duurder.',
+          ],
+          simpler: [
+            'Denk aan een meldpunt voor kapotte straatlantaarns. Krijg je nooit bericht terug, ook geen “dit doen we niet”, dan meld je de volgende keer niets meer. Een nee met reden houdt het meldgedrag in stand.',
+            'Denk aan een kind dat iets kapotmaakt en een uitbrander krijgt. De volgende keer verstopt het de scherven. Reageert de ouder rustig, dan komt het kind de volgende keer meteen zeggen dat er iets stuk is.',
+          ],
+          ask: ['r1', 'r2', 'c1'],
+        },
       ],
-      pictures: [{ id: 'pm.run.tiers.escalation', after: 1, alt: 'Stroomschema van de drie escalatieniveaus: de stand-up van een werkstroom, het overleg van de projectleider met de werkstroomleiders, en de sponsor of stuurgroep.' }],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant bij een netbeheerder, in een programma met drie werkstromen. Problemen blijven nu weken liggen: een planner meldt in de stand-up dat hij geen toegang heeft tot het nieuwe systeem, en vier weken later staat het er nog. De sponsor hoort het pas in de stuurgroep. De projectleider vraagt je om een voorstel.',
-        ask: 'Hoe richt je het in, met welke escalatieregel, en wat zie je op de borden?',
-        reveal: 'Drie lagen. Tier 1: de stand-up per werkstroom, om 08:30. Tier 2: om 09:00 een kwartier met de projectleider en de werkstroomleiders, alleen voor wat tier 1 niet kon oplossen. Tier 3: twee keer per week een kwartier met de sponsor.\n\nEscalatieregel: één werkdag op tier 1, twee op tier 2. Het toegangsprobleem had dan na drie werkdagen bij de sponsor gelegen. Op de borden: open issues met eigenaar en ouderdom, rood als ze de regel overschrijden, en elk antwoord van een hogere laag.',
-      },
       said: 'Wat je hoort in projecten: “Ik wilde niet meteen moeilijk doen, dus ik heb het nog even zelf geprobeerd.”',
       recall: [
         {
@@ -2436,6 +2668,30 @@ export default {
           options: ['Een extra stand-up van vijftien minuten voor de werkstromen', 'Een gezamenlijk archief waarin de besluiten van het programma staan', 'Een tweede stuurgroep per werkstroom, met een eigen sponsor', 'Een obeya: één ruimte waar alle borden van het programma samen hangen'],
           answer: 'Een obeya: één ruimte waar alle borden van het programma samen hangen',
           why: 'Een obeya, “grote kamer”, laat alles op één plek zien, zodat problemen snel boven komen. Extra overleggen of archieven maken problemen niet zichtbaar.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt het tier-overleg van een project uit. Koppel elke laag aan wie of wat erbij hoort.',
+          kind: 'match',
+          pairs: [
+            ['Tier 1', 'De stand-up van een werkstroom, dagelijks bij het bord'],
+            ['Tier 2', 'De projectleider met de werkstroomleiders, alleen wat tier 1 niet oploste'],
+            ['Tier 3', 'De sponsor of stuurgroep, die altijd antwoord terugstuurt'],
+            ['Obeya', 'Een kamer waar alle borden van het programma samen hangen'],
+          ],
+          why: 'Elke laag pakt op wat de laag eronder niet oploste, en de obeya maakt alles in één kamer zichtbaar.',
+        },
+        {
+          q: 'Je maakt een issue in het project zichtbaar op de borden. Zet de stappen in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Het team meldt het issue in de stand-up van de werkstroom',
+            'Na de afgesproken tijd gaat het naar de projectleider en de werkstroomleiders',
+            'Daarna gaat het naar de sponsor of stuurgroep',
+            'De hogere laag stuurt een antwoord terug naar beneden',
+          ],
+          why: 'Elke laag heeft een vaste tijd; pas als die om is, gaat het omhoog. Het antwoord gaat altijd terug, ook als het nee is.',
         },
       ],
       situation: {
@@ -2481,20 +2737,79 @@ export default {
           why: 'Wie meteen naar de top gaat, beschadigt de relatie op het niveau waar het werk gebeurt en heeft daarna geen stap meer over.',
         },
       ],
-      teach: [
-        'Veel projecten lopen over bedrijfsgrenzen heen: een fabriek met een automatiseringsleverancier, een netbeheerder met een aannemer. De opdrachtgever (client) koopt het werk; de opdrachtnemer (contractor) levert het. Issues tussen hen zijn lastiger, omdat ieder zijn eigen belang, baas en contract heeft.\n\nDe basis: één gezamenlijke issuelog (joint issue log) die beide partijen zien en bijwerken, en die in het gezamenlijke projectoverleg wordt doorgelopen.',
-        'Spreek bij de start een escalatiematrix (escalation matrix) af: per niveau wie aan beide kanten met elkaar praat, en na hoeveel tijd een issue een niveau omhoog gaat. Bijvoorbeeld: projectleider met projectleider, vijf werkdagen; dan accountmanager met sponsor; dan directeur met directeur.\n\nZo escaleren beide kanten tegelijk en naar elkaars gelijke. Een directeur die een projectleider belt, zet de verhoudingen scheef.',
-        'Ken het contract, of vraag iemand die het kent. Veel contracten hebben een boeteclausule (penalty clause): een vooraf afgesproken bedrag bij te late levering, vaak een percentage per week met een maximum. In het Nederlands recht heet dat een boetebeding (BW 6:91–6:94); een rechter kan een buitensporige boete matigen, en de details verschillen per contract.\n\nVoorbeeld: 0,5% per week te laat, maximaal 10% van de contractwaarde. Bij 400.000 euro en zes weken te laat is dat 12.000 euro.',
-        'Een ingebrekestelling (notice of default, BW 6:82) is de formele brief waarin je de andere partij een laatste redelijke termijn geeft. Vaak is die nodig voordat de leverancier in verzuim is (juridisch te laat, zodat de boete gaat lopen); bij een vaste leverdatum kan het verzuim ook zonder ingaan (BW 6:83). En voor vertraging die de leverancier niet te verwijten is, is geen boete verschuldigd (BW 6:92).\n\nDat is juridisch werk: schakel inkoop of juristen in, en doe dit niet zelf per mail. Wie de clausules kent, onderhandelt vooral rustiger.',
-        'Wat misgaat: elke partij houdt een eigen issuelog met een andere waarheid. Of een opdrachtgever die bij elk probleem met het contract zwaait, zodat de leverancier alleen nog het minimum doet.\n\nExperts verschillen over hoe snel je het contract erbij haalt. Velen adviseren: eerst samen oplossen, het contract als vangnet. Een scherpe vraag aan de leverancier: “Wat heb jij van ons nodig om deze datum te halen?”',
+      parts: [
+        {
+          id: 'joint',
+          title: 'Eén gezamenlijke issuelog',
+          teach: [
+            'Veel projecten lopen over bedrijfsgrenzen heen: een fabriek met een automatiseringsleverancier, een netbeheerder met een aannemer. De opdrachtgever (client) koopt het werk; de opdrachtnemer (contractor) levert het. Issues tussen hen zijn lastiger, omdat ieder zijn eigen belang, baas en contract heeft.\n\nDe basis: één gezamenlijke issuelog (joint issue log), de lijst van open problemen, die beide partijen zien en bijwerken, en die in het gezamenlijke projectoverleg wordt doorgelopen.',
+          ],
+          why: [
+            'Twee logs geven twee versies van dezelfde levering, en dan gaat het gesprek over wie gelijk heeft. Eén gedeelde log legt de feiten vast, zodat het over de oplossing kan gaan.',
+          ],
+          simpler: [
+            'Denk aan twee mensen die samen een huis laten verbouwen en elk een eigen schriftelijke afspraak met de aannemer hebben. Ze twisten over wat er is toegezegd. Eén gedeeld document waarin beide kanten schrijven, voorkomt die ruzie.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'matrix',
+          title: 'De escalatiematrix',
+          teach: [
+            'Spreek bij de start een escalatiematrix (escalation matrix) af: per niveau wie aan beide kanten met elkaar praat, en na hoeveel tijd een issue een niveau omhoog gaat. Bijvoorbeeld: projectleider met projectleider, vijf werkdagen; dan accountmanager met sponsor; dan directeur met directeur.\n\nZo escaleren beide kanten tegelijk en naar elkaars gelijke. Een directeur die een projectleider belt, zet de verhoudingen scheef.',
+          ],
+          why: [
+            'Praten met je gelijke houdt het gesprek op één hoogte, zodat niemand zich onder druk gezet voelt. Een vaste termijn maakt het omhoog gaan een afspraak in plaats van een dreiging.',
+          ],
+          simpler: [
+            'Denk aan twee voetbalclubs met een geschil over een speler. De trainers praten eerst met elkaar, daarna de secretarissen, daarna de voorzitters. Belt de voorzitter meteen de trainer van de ander, dan voelt die zich overvallen.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.multiparty.matrix',
+              alt: 'Stroomschema van de escalatiematrix tussen twee bedrijven: projectleider met projectleider binnen vijf werkdagen, dan accountmanager met sponsor, dan directeur met directeur.',
+            },
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'penalty',
+          title: 'Het contract en de boete',
+          teach: [
+            'Ken het contract, of vraag iemand die het kent. Veel contracten hebben een boeteclausule (penalty clause): een vooraf afgesproken bedrag bij te late levering, vaak een percentage per week met een maximum. In het Nederlands recht heet dat een boetebeding (BW 6:91–6:94); een rechter kan een buitensporige boete matigen, en de details verschillen per contract.\n\nBereken de boete zo: aantal weken te laat × percentage per week, en controleer het maximum.',
+          ],
+          why: [
+            'Een boete vooraf afspreken voorkomt een ruzie achteraf over de schade, maar bedoeld is hij als prikkel. Wie weet hoe hij berekend wordt, kan er rustig over praten in plaats van bluffen.',
+          ],
+          simpler: [
+            'Denk aan een bibliotheekboete van vijftig cent per dag, met een maximum van tien euro. Je weet vooraf wat te laat inleveren kost. Wie het maximum kent, hoeft niet te schrikken en kan zelf uitrekenen wat het wordt.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'default',
+          title: 'Ingebrekestelling en samen oplossen',
+          teach: [
+            'Een ingebrekestelling (notice of default, BW 6:82) is de formele brief waarin je de andere partij een laatste redelijke termijn geeft. Vaak is die nodig voordat de leverancier in verzuim is (juridisch te laat, zodat de boete gaat lopen); bij een vaste leverdatum kan het verzuim ook zonder ingaan (BW 6:83). En voor vertraging die de leverancier niet te verwijten is, is geen boete verschuldigd (BW 6:92).\n\nDat is juridisch werk: schakel inkoop of juristen in, en doe dit niet zelf per mail.',
+            'Wat misgaat: elke partij houdt een eigen issuelog met een andere waarheid. Of een opdrachtgever die bij elk probleem met het contract zwaait, zodat de leverancier alleen nog het minimum doet.\n\nExperts verschillen over hoe snel je het contract erbij haalt. Velen adviseren: eerst samen oplossen, het contract als vangnet. Een scherpe vraag aan de leverancier: “Wat heb jij van ons nodig om deze datum te halen?”',
+          ],
+          why: [
+            'Het recht wil dat de ander eerst een eerlijke kans krijgt, behalve als de datum vaststond. Een fout in de brief of de termijn kan de hele boete laten vervallen, dus laat je het door vakmensen doen.',
+            'Wie bij elk probleem het contract noemt, maakt van een partner een tegenpartij, en die doet alleen wat moet. Samen oplossen houdt de goodwill, en het contract blijft als vangnet.',
+          ],
+          simpler: [
+            'Denk aan een huurder die achterloopt met de huur. De verhuurder stuurt eerst een laatste aanmaning met een termijn voordat hij maatregelen neemt. Stond de huurdatum vast en gebeurde er niets, dan is het al te laat.',
+            'Denk aan een buurman die je heg wil laten snoeien. Begin je met “volgens de gemeentelijke verordening ben je verplicht”, dan doet hij het maar net. Vraag je eerst vriendelijk of het kan, dan snoeit hij ruim en jullie blijven vrienden.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant bij een voedingsmiddelenfabriek. Een automatiseringsleverancier bouwt een nieuwe verpakkingscel; contractwaarde 400.000 euro, boeteclausule 0,5% per week te laat, maximaal 10%. De cel komt zes weken te laat. De productiemanager wil “meteen de boete eisen” en de directeur van de leverancier bellen. Uit de gezamenlijke issuelog blijkt dat twee van de zes weken komen doordat de fabriek de tekeningen van de vloer te laat aanleverde.',
+            ask: 'Hoe hoog zou de boete zijn, en hoe pak je dit aan?',
+            reveal: '6 × 0,5% = 3% van 400.000 = 12.000 euro, ruim onder het maximum van 40.000. Maar twee weken komen door de fabriek zelf. Voor vertraging die de leverancier niet te verwijten is, is geen boete verschuldigd, dus het kan eerder 4 × 0,5% = 2% worden, of 8.000 euro.\n\nVolg de escalatiematrix: eerst de projectleiders, met de gezamenlijke issuelog op tafel. Vraag wat de leverancier nodig heeft om niet verder uit te lopen. Leg het contractdeel bij inkoop. Escaleer pas naar de directeuren als de projectleiders er binnen de afgesproken termijn niet uitkomen.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      pictures: [{ id: 'pm.run.multiparty.matrix', after: 1, alt: 'Stroomschema van de escalatiematrix tussen twee bedrijven: projectleider met projectleider binnen vijf werkdagen, dan accountmanager met sponsor, dan directeur met directeur.' }],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant bij een voedingsmiddelenfabriek. Een automatiseringsleverancier bouwt een nieuwe verpakkingscel; contractwaarde 400.000 euro, boeteclausule 0,5% per week te laat, maximaal 10%. De cel komt zes weken te laat. De productiemanager wil “meteen de boete eisen” en de directeur van de leverancier bellen. Uit de gezamenlijke issuelog blijkt dat twee van de zes weken komen doordat de fabriek de tekeningen van de vloer te laat aanleverde.',
-        ask: 'Hoe hoog zou de boete zijn, en hoe pak je dit aan?',
-        reveal: '6 × 0,5% = 3% van 400.000 = 12.000 euro, ruim onder het maximum van 40.000. Maar twee weken komen door de fabriek zelf. Voor vertraging die de leverancier niet te verwijten is, is geen boete verschuldigd, dus het kan eerder 4 × 0,5% = 2% worden, of 8.000 euro.\n\nVolg de escalatiematrix: eerst de projectleiders, met de gezamenlijke issuelog op tafel. Vraag wat de leverancier nodig heeft om niet verder uit te lopen. Leg het contractdeel bij inkoop. Escaleer pas naar de directeuren als de projectleiders er binnen de afgesproken termijn niet uitkomen.',
-      },
       said: 'Wat je hoort in projecten: “Dat staat in het contract. Laat hun dat maar oplossen.”',
       recall: [
         {
@@ -2522,6 +2837,35 @@ export default {
           options: ['De leverancier lost voortaan ook de issues op die bij de fabriek liggen', 'De fabriek bepaalt voortaan de prioriteit van de issues van de leverancier', 'Het contract verplicht dat de log gedeeld wordt, dus conflicten verdwijnen', 'Beide partijen gaan uit van dezelfde feiten en praten over oplossingen'],
           answer: 'Beide partijen gaan uit van dezelfde feiten en praten over oplossingen',
           why: 'Twee logs geven twee waarheden; één log maakt het gesprek over oplossingen. Een gezamenlijke log verandert niets aan wie een issue oplost of aan het contract.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je werkt met een leverancier. Koppel elk hulpmiddel aan wat het doet.',
+          kind: 'match',
+          pairs: [
+            ['Gezamenlijke issuelog', 'Beide partijen werken met dezelfde feiten'],
+            ['Escalatiematrix', 'Beide kanten gaan tegelijk omhoog naar elkaars gelijke'],
+            ['Boeteclausule', 'Vooraf afgesproken bedrag bij te late levering'],
+            ['Ingebrekestelling', 'Formele brief met een laatste termijn'],
+          ],
+          why: 'De log en matrix houden het gesprek eerlijk en gelijk; boete en ingebrekestelling zijn het juridische vangnet.',
+        },
+        {
+          q: 'De leverancier is te laat. Welke stappen zijn verstandig? Kies alle goede.',
+          kind: 'all',
+          options: [
+            'Meteen de directeur van de leverancier bellen',
+            'Eerst de projectleiders laten praten, volgens de escalatiematrix',
+            'Het contractdeel door inkoop of een jurist laten beoordelen',
+            'Vragen wat de leverancier nodig heeft om de datum te halen',
+          ],
+          answers: [
+            'Eerst de projectleiders laten praten, volgens de escalatiematrix',
+            'Het contractdeel door inkoop of een jurist laten beoordelen',
+            'Vragen wat de leverancier nodig heeft om de datum te halen',
+          ],
+          why: 'Begin op het niveau van het werk, houd het contract bij vakmensen en help de ander het probleem op te lossen. Een directeur bellen komt later.',
         },
       ],
       situation: {
