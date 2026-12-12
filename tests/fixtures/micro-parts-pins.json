@@ -1138,6 +1138,126 @@
       "npv",
       "tell",
       "range"
+    ],
+    "pm.approach.route": [
+      "phases",
+      "products",
+      "start",
+      "gates",
+      "example"
+    ],
+    "pm.approach.takeover": [
+      "start",
+      "questions",
+      "documents",
+      "check",
+      "missing"
+    ],
+    "pm.approach.tailor": [
+      "size",
+      "merge",
+      "minimum",
+      "nosponsor",
+      "example"
+    ],
+    "pm.approach.clientroute": [
+      "client",
+      "ask",
+      "contract",
+      "change",
+      "example"
+    ],
+    "pm.approach.families": [
+      "four",
+      "predagile",
+      "lean",
+      "dmaic",
+      "framework",
+      "example"
+    ],
+    "pm.approach.dmaic": [
+      "case",
+      "define",
+      "analyse",
+      "control",
+      "gate",
+      "size"
+    ],
+    "pm.approach.choose": [
+      "five",
+      "read",
+      "hybrid",
+      "imposed",
+      "people",
+      "example"
+    ],
+    "pm.approach.translate": [
+      "language",
+      "tailor",
+      "theatre",
+      "pmo",
+      "experts",
+      "example"
+    ],
+    "pm.approach.toolfamilies": [
+      "pays",
+      "families",
+      "brands",
+      "human",
+      "example"
+    ],
+    "pm.approach.board": [
+      "buckets",
+      "card",
+      "labels",
+      "meeting",
+      "example"
+    ],
+    "pm.approach.toolchoice": [
+      "five",
+      "rules",
+      "oneper",
+      "grid",
+      "bend",
+      "example"
+    ],
+    "pm.approach.toolcost": [
+      "sprawl",
+      "residency",
+      "integration",
+      "ownership",
+      "ai",
+      "example"
+    ],
+    "pm.approach.systems": [
+      "jobs",
+      "record",
+      "codes",
+      "names",
+      "example"
+    ],
+    "pm.approach.guest": [
+      "four",
+      "items",
+      "read",
+      "hours",
+      "calendar",
+      "example"
+    ],
+    "pm.approach.recordof": [
+      "home",
+      "double",
+      "report",
+      "mismatch",
+      "example"
+    ],
+    "pm.approach.landscape": [
+      "owner",
+      "pmo",
+      "vendor",
+      "change",
+      "questions",
+      "example"
     ]
   }
 }

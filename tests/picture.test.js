@@ -122,8 +122,8 @@ test('pm.approach.families has the families table, nl and en', async () => {
     const les = (await loadModule('pm', 'pm.approach', lang)).lessons.find((x) => x.id === 'pm.approach.families');
     assert.equal(les.pictures.length, 1);
     assert.equal(les.pictures[0].id, 'pm.approach.families.map');
-    assert.equal(les.pictures[0].after, 3, 'after the DMAIC block, when every family has been named');
-    assert.equal(picturesAfter(les, 3).length, 1);
+    assert.equal(les.pictures[0].after, 5, 'after the last block of the DMAIC part, when every family has been named');
+    assert.equal(picturesAfter(les, 5).length, 1);
     const labels = pictureLabels(pic, lang);
     assert.equal(pic.rows.length, 5, 'four families and the mix');
     assert.equal(pic.rows.slice(0, 4).flatMap((r) => r[1]).length, 14, 'fourteen methods');

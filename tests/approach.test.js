@@ -21,7 +21,7 @@ test('pm.approach: a Projects module of level 1 on the project track with four t
   assert.equal(new Set(meta.lessons).size, 16);
   for (const t of meta.topics) assert.equal(t.levels.length, 4);
   assert.equal(meta.intro, undefined, 'no intro film since the 10 Dec film cleanup: a text introduction (introtext.js)');
-  for (const id of meta.lessons) assert.equal(meta.questions[id], 4, id);
+  for (const id of meta.lessons) assert.ok(meta.questions[id] >= 4 && meta.questions[id] <= 8, id);
 });
 
 test('pm.approach: both languages validate, lessons follow the plan, no film or figure yet', async () => {
@@ -198,7 +198,7 @@ test('v18 F4: DMAIC is a project structure for any improvement, in the teach blo
 
 test('v18 F4: the families lesson keeps its four recall slots (kind and answer position)', async () => {
   const [en, nl] = [await lessonOf('en', 'pm.approach.families'), await lessonOf('nl', 'pm.approach.families')];
-  for (const l of [en, nl]) assert.deepEqual(l.recall.map((q) => ('number' in q ? 'num' : q.options.indexOf(q.answer))), [2, 3, 0, 'num']);
+  for (const l of [en, nl]) assert.deepEqual(l.recall.slice(0, 4).map((q) => ('number' in q ? 'num' : q.options.indexOf(q.answer))), [2, 3, 0, 'num']);
   assert.equal(nl.pre[0].options.indexOf(nl.pre[0].answer), 2);
 });
 
