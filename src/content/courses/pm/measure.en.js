@@ -27,7 +27,7 @@ export default {
           title: 'The eight wastes',
           teach: ['Look through the lens of waste, in Lean the word muda: work that takes time or money and adds nothing the customer pays for. At a bottling plant a pallet of finished product drives to the warehouse, back to the packing hall and then to the dock. The customer gets nothing from those trips. That is transport: moving things without gaining anything.', 'There are eight wastes: transport, inventory (too much lying around), motion (people walking or reaching), waiting, overproduction (making more or earlier than needed), overprocessing (doing something twice or too elaborately), defects and unused talent. The first seven are the list from Ohno, the man behind the Toyota production system. The eighth, the ideas and skills of people that nobody asks for, was added later in the West.'],
           why: ['The customer is the yardstick. A step adds value if the customer would miss it when it was gone. What nobody wants to pay for costs time and money and yields nothing.', 'Ohno looked at material and machines in a factory, so his list is about those. That people have ideas that go unused was added later as a waste of its own.'],
-          simpler: ['Think of a restaurant bill. You pay for the meal you got, not for the plate that fell in the kitchen or the dish that was cooked twice. Whatever you would not have wanted to pay for is waste.', 'Think of a kitchen crew. You can count how much food went in the bin, but also how many good ideas from the dishwasher were never heard. The second is harder to see, but costs just as much.'],
+          simpler: ['Think of a restaurant bill. You pay for the meal you got, not for the plate that fell in the kitchen or the dish that was cooked twice. Whatever you would not have wanted to pay for is waste.', 'Think of a kitchen where the dishwasher has a quicker way to stack plates, but nobody ever asks. A dropped plate is easy to see, an unused idea is not. Still, the skill is paid for and does nothing.'],
           ask: ['r0', 'r3', 'c0'],
         },
         {
@@ -399,7 +399,7 @@ export default {
       title: 'What the map exposes',
       pre: [
         {
-          q: 'Your end-to-end map shows 40% of the waiting time in the hand-off to the design department, whose manager sits in the steering group. When should that manager first see the map?',
+          q: 'Your end-to-end map shows 40% of the lead time as waiting in the hand-off to the design department, whose manager sits in the steering group. When should that manager first see the map?',
           options: ['At the steering group, so that everyone sees the same map at the same moment', 'After the steering group, once the sponsor has decided what to do', 'Not before the Analyse phase has found the cause of the waiting', 'Before the steering group, in a one-to-one, with the numbers and the source'],
           answer: 'Before the steering group, in a one-to-one, with the numbers and the source',
           why: 'A manager who is surprised in front of peers defends instead of listens. A one-to-one first lets them check the numbers. Showing it after the sponsor decides, or never, takes away their say.',
@@ -409,7 +409,7 @@ export default {
         {
           id: 'political',
           title: 'Why a map is sensitive',
-          teach: ['Your map shows 3.6 of the 9 days of waiting in the hand-off to the design department. The design manager reads: design is slow. That is how a map across departments works: it shows who waits for whom, so it is not neutral. The data is about the system, but people read it as a verdict on their team.', 'The waiting in one lane is often the work of another lane. If 30% of the requests arrive incomplete from intake, part of the waiting at design is rework that began elsewhere. Draw that as a loop between intake and design: both lanes get their share of the waiting and nobody is blamed unfairly.'],
+          teach: ['Your map shows that 3.6 of the 9 days of lead time is waiting in the hand-off to the design department. The design manager reads: design is slow. That is how a map across departments works: it shows who waits for whom, so it is not neutral. The data is about the system, but people read it as a verdict on their team.', 'The waiting in one lane is often the work of another lane. If 30% of the requests arrive incomplete from intake, part of the waiting at design is rework that began elsewhere. Draw that as a loop between intake and design: both lanes get their share of the waiting and nobody is blamed unfairly.'],
           why: ['A number on a lane reads as a verdict on the people in that lane. People defend what they take as blame, even when nobody meant it that way.', 'Work lies where it piles up, but the cause is often earlier in the chain. Only when you draw the return do you see where the waiting began.'],
           simpler: ['Think of a delayed train shown on the board at a station. The station looks guilty, even though the train left late. A number at a place reads as blame on that place.', 'Think of a traffic jam at an exit. The exit looks like the cause, but the flow comes from an accident further back. Only when you draw the whole road do you see where it really began.'],
           ask: ['r0'],
@@ -418,7 +418,7 @@ export default {
           id: 'owner',
           title: 'Owner and order',
           teach: ['Decide who the map owner is. A map by the project leader is the adviser’s picture; a map the lane owners (the managers of the lanes) have checked is theirs too. Ask each owner: “Who works this step and has seen this map?” and “Whose number is this waiting time?” Corrections you accept make the map stronger.', 'Also decide the order of showing. The people in the map see it before the sponsor, one on one, with the numbers and where they come from. In the steering group, the meeting where the sponsor and managers discuss progress, nothing should be a surprise. A map shown to the sponsor first teaches the line that you report on them.'],
-          why: ['A map only you have checked stays your picture. Only when the people who do the work have gone through it do they recognise it as theirs.', 'Someone surprised with a number in front of colleagues starts defending. One on one he can check the numbers calmly and comes with substance.'],
+          why: ['A map only you have checked stays your picture. Only when the people who do the work have gone through it do they recognise it as theirs.', 'Someone surprised with a number in front of colleagues tends to start defending it. One on one they can check the numbers calmly and respond with substance.'],
           simpler: ['Think of a route description you write for your neighbours. Only when they have walked it and corrected it is it their route too. Without them it stays your story.', 'Think of a bad grade you first see in the classroom, in front of everyone. You start defending yourself. If you see it at home first, you can look at it calmly and respond.'],
           ask: ['r2', 'c0'],
         },
@@ -448,7 +448,7 @@ export default {
       said: 'What you hear on projects: “Why do I see this map for the first time in the steering group?”',
       recall: [
         {
-          q: 'Your map shows 3.6 of 9 days of waiting in the hand-off to design. The design manager says: “That is incomplete requests from intake, not our waiting.” You can show that 30% arrives incomplete. How do you draw it?',
+          q: 'Your map shows 3.6 of the 9 days of lead time as waiting in the hand-off to design. The design manager says: “That is incomplete requests from intake, not our waiting.” You can show that 30% arrives incomplete. How do you draw it?',
           options: ['Keep the waiting in the design lane, and add a note about the incomplete requests from intake', 'Split the wait: draw the incomplete-request return as a loop between intake and design', 'Remove the waiting from the map until the dispute is settled', 'Draw the waiting in the intake lane, because it is the source'],
           answer: 'Split the wait: draw the incomplete-request return as a loop between intake and design',
           why: 'The loop shows what really happens and gives both lanes their share. A note leaves the number under design, removing it hides a wait of 3.6 days, and moving it to intake only shifts the blame.',
@@ -478,8 +478,8 @@ export default {
         {
           q: 'Your map goes to the steering group on Thursday. Which steps do you take before then? Select all that apply.',
           kind: 'all',
-          options: ['Send the map to the steering group first and ask for comments', 'Show the manager of the lane with the most waiting the numbers and the source one on one', 'Accept that manager’s corrections if he can show them', 'Show the other lane owners the map, so that no lane is surprised', 'Change the map so the lane with the most waiting looks better'],
-          answers: ['Show the manager of the lane with the most waiting the numbers and the source one on one', 'Accept that manager’s corrections if he can show them', 'Show the other lane owners the map, so that no lane is surprised'],
+          options: ['Send the map to the steering group first and ask for comments', 'Show the manager of the lane with the most waiting the numbers and the source one on one', 'Accept that manager’s corrections if they can show them', 'Show the other lane owners the map, so that no lane is surprised', 'Change the map so the lane with the most waiting looks better'],
+          answers: ['Show the manager of the lane with the most waiting the numbers and the source one on one', 'Accept that manager’s corrections if they can show them', 'Show the other lane owners the map, so that no lane is surprised'],
           why: 'The people in the map see it first, one on one, and correct what they can show. The steering group gets it after that, and bending the map to spare someone makes it unreliable.',
         },
         {
@@ -655,9 +655,9 @@ export default {
         {
           id: 'table',
           title: 'The plan on one page',
-          teach: ['You are going to collect the lead time of quotes. Who records what, where does he get it from and for how long? The answer is the data collection plan: a table of one page, one row per measure. The columns: what exactly, with its definition; source; who collects it; how long and how many; and how it is recorded, on a check sheet by hand or as an extract. Next to the project metric, also record splits, such as request type or region.', 'System data is cheap and covers many items, but it records what people booked, with the definitions of that system. Collecting by hand costs days but follows your definition. Use system data when its definition matches yours and ten items you checked agree with it. A mix is usual: the system for the measure, by hand for the reasons behind it.'],
+          teach: ['You are going to collect the lead time of quotes. Who records what, where do they get it from and for how long? The answer is the data collection plan: a table of one page, one row per measure. The columns: what exactly, with its definition; source; who collects it; how long and how many; and how it is recorded, on a check sheet by hand or as an extract. Next to the project metric, also record splits, such as request type or region.', 'System data is cheap and covers many items, but it records what people booked, with the definitions of that system. Collecting by hand costs days but follows your definition. Use system data when its definition matches yours and ten items you checked agree with it. A mix is usual: the system for the measure, by hand for the reasons behind it.'],
           why: ['A split is a property of the item itself, such as its type. If you do not write it down with the item, you cannot find it again later and have to measure again.', 'A system is built for work, not for your question. It keeps what the work needed, so you must check whether that fits your definition.'],
-          simpler: ['Think of a shopping receipt. If you only write down the total at checkout, you can no longer see later what the vegetables cost. What you do not write down per item, you do not get back.', 'Think of the till receipt from the supermarket. It is free and complete, but it only says what was bought. If you want to know why someone bought it, you have to ask them yourself.'],
+          simpler: ['Think of a shopping receipt. If you only write down the total at checkout, you can no longer see later what the vegetables cost. What you do not write down per item, you do not get back.', 'Think of a bank statement. It lists every payment quickly and completely, but only what was paid. If you want to know the reason behind a payment, you have to ask the person who made it.'],
           ask: ['r1', 'c0'],
         },
         {
@@ -909,8 +909,8 @@ export default {
         {
           id: 'observer',
           title: 'People change when they are watched',
-          teach: ['If someone stands next to you with a stopwatch, you work differently: you pay attention and book neatly. People change what they do when they know they are observed: the observer effect, known from the Hawthorne studies. There workers performed better as soon as they noticed they were being watched. An observed baseline is therefore often better than normal, and then the later gain looks smaller or is disputed.', 'Measure long enough for the attention to fade and compare with system data from earlier. People can also tinker with the numbers, such as booking a task as done early. Tell them what the data is for: improving the process, not judging individuals. Work out the difference as a percentage of the system average: (observed minus system) divided by system.'],
-          why: ['People adapt their behaviour to who is looking. Attention alone is a stimulus, even when nothing changes in the work itself.', 'The attention fades when people get used to the observer. System data from earlier was measured without an observer, so it shows the ordinary level.'],
+          teach: ['If someone stands next to you with a stopwatch, you work differently: you pay attention and book neatly. People change what they do when they know they are observed: the observer effect, known from the Hawthorne studies. Those were factory experiments from the 1920s and 1930s; later re-analyses found the famous result weaker than the legend, so its size is debated. Still, people hurry and book neatly when watched. An observed baseline can therefore be better than normal, and then the later gain looks smaller or is disputed.', 'Measure long enough for the attention to fade and compare with system data from earlier. People can also tinker with the numbers, such as booking a task as done early. Tell them what the data is for: improving the process, not judging individuals. Work out the difference as a percentage of the system average: (observed minus system) divided by system.'],
+          why: ['People who know they are watched tend to pay more attention to how they work and what they book. Researchers disagree on how large the effect is, but the risk is reason enough to check.', 'The attention fades when people get used to the observer. System data from earlier was measured without an observer, so it shows the ordinary level.'],
           simpler: ['Think of a police officer walking past a roundabout. Everyone suddenly drives neatly. As soon as they are gone, everyone drives as usual again. The officer therefore does not measure your driving as it normally is.', 'Think of a camera in the classroom. On the first day the pupils are very quiet. After a week they forget it and you see the usual behaviour. That usual behaviour is what you want to measure.'],
           example: {
             kind: 'faded',
@@ -925,7 +925,7 @@ export default {
           title: 'Stable and signed',
           teach: ['Plot the points of your baseline in time order before you compare against it. A drift, a jump or a one-off week, such as an outage, a holiday or a storm, makes it two baselines instead of one. A drift is a slow rise or fall. Mark one-off weeks with their reason and decide with the process owner: leave them out with a note, show with and without, or measure longer.', 'Good enough for the tollgate is: definition written down, source checked, normal swing visible, one-off weeks explained and a starting line sponsor and process owner agree on. A one-page note with the definition, period, source, known issues and the signatures of sponsor and process owner protects the project and the people. Without signatures the baseline is disputed at the end.'],
           why: ['A baseline must describe one process. If the level shifts halfway, you measure two processes, and the average of both is a number neither of them matches.', 'Whoever has not signed the starting line can argue it away later if the result disappoints. The signature fixes that both sides accepted it now.'],
-          simpler: ['Think of your savings. Since you have a new job, you put in more each month. If you take the average of the whole time, that number describes neither period. You have to look at them separately.', 'Think of a rental contract. Without a signature the landlord says later “we never agreed that”. With a signature the agreement stands, even if the result disappoints.'],
+          simpler: ['Think of your savings. Since you have a new job, you put in more each month. If you take the average of the whole time, that number describes neither period. You have to look at them separately.', 'Think of a bet with a friend where you never agreed the stakes. Afterwards each of you remembers it differently. Writing it down beforehand ends the argument, even when the result disappoints.'],
           ask: ['r2'],
         },
       ],
@@ -948,14 +948,14 @@ export default {
         {
           q: 'The sponsor wants the baseline signed at the tollgate. The process owner refuses because the period contained an unusual month. What is the best step?',
           kind: 'best',
-          options: ['Measure four more weeks, until the process owner accepts the period', 'Agree what makes the month unusual, mark it, and sign the baseline with and without it', 'Sign it without the process owner and note his objection in the report to the steering group', 'Drop the signature, because the data are what they are'],
+          options: ['Measure four more weeks, until the process owner accepts the period', 'Agree what makes the month unusual, mark it, and sign the baseline with and without it', 'Sign it without the process owner and note the objection in the report to the steering group', 'Drop the signature, because the data are what they are'],
           answer: 'Agree what makes the month unusual, mark it, and sign the baseline with and without it',
           close: 'Measure four more weeks, until the process owner accepts the period',
           why: 'Marking the month saves time and keeps both numbers visible, so the objection is settled with a fact. Measuring longer is close and wins when the unusual month cannot be shown in the data and four weeks cost little.',
         },
         {
           q: 'How do you best limit the observer effect in your baseline?',
-          options: ['Observe the people who volunteer, so they feel at ease', 'Use the best observed week as the baseline, because it shows what the team can do when it tries', 'Tell people the observation is just for the baseline, so that they act normally', 'Measure long enough for the attention to fade, and compare against system data from before'],
+          options: ['Observe the people who volunteer, so they feel at ease', 'Use the best observed week as the baseline, because it shows what the team can do when it tries', 'Tell people to act normally while you observe', 'Measure long enough for the attention to fade, and compare against system data from before'],
           answer: 'Measure long enough for the attention to fade, and compare against system data from before',
           why: 'Attention fades with time and system data from before give an unwatched reference. Volunteers are not typical, the best week overstates normal and telling people to act normally does not make them.',
         },
@@ -1161,7 +1161,7 @@ export default {
           id: 'law',
           title: 'Little’s law',
           teach: ['A team has 120 open requests and finishes 30 a week. How long does a request take on average? Little’s law, after John Little (1961), says: on average lead time = work in progress ÷ throughput. With 120 open requests and 30 finished per week, the lead time is 120 ÷ 30 = 4 weeks. It holds for any stable process: a workshop, a queue, an office, a Kanban board. To shorten the lead time at the same throughput, you must lower the work in progress.', 'The conditions: the process is stable, you use averages over the same period, and work in progress and throughput count the same items. It is a relation between averages, not a promise for one request: one may take 2 weeks and another 8. If you know two of the three numbers, you can work out the third and use it as a check on your data.'],
-          why: ['A new item only moves on once the items ahead of it are finished. The bigger the queue and the slower the finishing, the longer it takes before a new item gets its turn.', 'The formula only holds if on average as much comes in as leaves. If the pile grows or shrinks, an average says nothing more about one request.'],
+          why: ['If as much leaves as arrives, the pile empties at the speed of the throughput. A pile of 120 clearing at 30 a week takes four weeks, so the wait is the pile divided by the rate.', 'The formula only holds if on average as much comes in as leaves. If the pile grows or shrinks, an average says nothing more about one request.'],
           simpler: ['Think of a bath with a tap and a drain. The more water is in it and the slower it drains, the longer a drop stays in the bath.', 'Think of an average waiting time at the doctor of a quarter of an hour. One person waits five minutes, another three quarters. The average is right, but it does not say how long you wait.'],
           ask: ['r0', 'c0'],
         },
@@ -1427,7 +1427,7 @@ export default {
           title: 'From time to money',
           teach: ['A packing line brings the lead time from 4 to 2.5 days. Is that worth money? Not automatically. At the start, agree with the controller (the client’s finance person) how it becomes money and which numbers count; otherwise the final claim is a discussion about definitions. Routes: working capital (the money tied up in stock and work in progress), capacity for extra output, fewer overtime hours or temporary staff, and a customer promise you can keep.', 'Work in progress ties up money. At constant throughput Little’s law says that cutting the lead time cuts the work in progress by the same share, and the stock you no longer hold is cash freed once. You report two things: a one-off release and the yearly cost of capital on it (the interest that tied-up money costs). It is not a yearly saving.'],
           why: ['The money sits in started, unfinished items. If the lead time is shorter at the same output, fewer items are in the process at any moment and that tied-up money is released.', 'You can reduce the stock only once. After that only the interest you no longer pay remains, so the yearly effect is much smaller than the one-off amount.'],
-          simpler: ['Think of a baker with a freezer full of dough balls. If they bake faster, the freezer need not be so full: the money in the frozen dough comes back.', 'Think of a loan you pay off. The money you get back at once is a one-off. What you save each year after that is only the interest you no longer pay.'],
+          simpler: ['Think of a baker with a freezer full of dough balls. If they bake faster, the freezer need not be so full: the money in the frozen dough comes back.', 'Think of selling a spare car you hardly drive. The sale money comes once. What you save every year after that is only what the car cost to keep, such as insurance and tax.'],
           ask: ['r0', 'r1', 'c0'],
         },
         {
@@ -1548,7 +1548,7 @@ export default {
           id: 'ways',
           title: 'Why data can lie',
           teach: ['Suppose the system says a quote was closed on Friday at 17:00, but the planner sent it on Wednesday. Nobody lies, and still the figure is wrong. In DMAIC, Measure builds on data, so you first check that the data tell the truth. Data are made by people and systems, and they can lie without anybody lying. The system records what was booked, when it was booked, with the definitions of that day.', 'Typical ways data go wrong: manual bookings made later or in bulk; a status set at the end of the day or week instead of when the work was done; a definition that changed with a new system or a new manager; missing records, such as work done outside the system; a reason code chosen because it is first in the list.'],
-          why: ['A system can only record what people or other systems put into it, at the moment they do so. The moment of booking is therefore not always the moment the work happened.', 'Every deviation comes from a booking habit, such as waiting until the end of the week or taking the first choice in a list. Such a habit carries through into every record it creates.'],
+          why: ['A system can only record what people or other systems put into it, at the moment they do so. The moment of booking is therefore not always the moment the work happened.', 'Many deviations come from a booking habit, such as waiting until the end of the week or taking the first choice in a list. Such a habit carries through into every record it creates.'],
           simpler: ['Think of a log on a boat that the skipper fills in at the end of the day. The log says where the boat was according to memory, not where it really sailed. The log does not lie, but it is not right either.', 'Think of a form with a drop-down menu that has a default option at the top. Whoever is in a hurry clicks the first option. The menu then mostly tells how hurried people are, not what happened.'],
           ask: ['r2', 'r3'],
         },
@@ -1565,7 +1565,7 @@ export default {
           title: 'What to do with the result',
           teach: ['What you do with the result. If the errors are small and random, note them and carry on. If they all lean one way, such as a close date set too late, correct for it or take another field. If the data are not usable, collect fresh data by hand, for example with a tally sheet. Never build the baseline on data you have not checked.'],
           why: ['Errors that point in all directions cancel each other out, but errors that point one way shift the whole average. The direction of the errors therefore decides what you do.'],
-          simpler: ['Think of a clock that runs a few minutes late every day. You simply set it back a little, because it errs in the same direction each time. A clock that jumps at random you do not trust.'],
+          simpler: ['Think of a clock that runs a few minutes late every day. You simply set it back a little, because it errs in the same direction each time. A clock that now runs fast and now slow cannot be fixed with one correction.'],
           example: {
             kind: 'worked',
             text: 'The planning system gives an average lead time of 9 working days for the last ten quotes, a total of 90 days. You trace the ten back through the mailbox. For three of them the quote was marked “sent” when it was finished, and it left the building 3, 4 and 2 days later, because it waited for a signature.\n\nThe real total is 90 + 9 = 99 days, an average of 9.9 days. The system is 0.9 days, about 9%, too short, and always in the same direction. You correct with a rule, or you use the mailbox date.',
@@ -1666,7 +1666,7 @@ export default {
           title: 'When to trust codes',
           teach: ['Many teams want 90% or more before they trust categories, and below about 80% they fix the definitions first; those are rules of thumb, not a law. With few categories some agreement happens by chance: with two codes, people who guess already agree half of the time. The measure kappa corrects for that. You leave that to a specialist; you only need to know that a raw percentage is then too rosy.'],
           why: ['A percentage only says something once you know how much chance is in it. With few codes guessing often hits already, so the same agreement proves less.'],
-          simpler: ['Think of guessing heads or tails. If you guess in turn, you are often right even without knowledge. Such a lucky hit does not belong to your knowledge, and that counts when you read a score.'],
+          simpler: ['Think of guessing heads or tails. Even with no knowledge you are right half of the time. Such a lucky hit says nothing about what you know, and that counts when you read an agreement score.'],
           ask: ['r4'],
         },
         {
@@ -1684,9 +1684,9 @@ export default {
         {
           id: 'measured',
           title: 'Measured values and gauges',
-          teach: ['For measured values, such as a length, a time or a weight, the check is a gauge R&R study (a measurement system study): several people measure the same parts repeatedly, and it separates the variation of the measuring from the variation of the process. You ask for it and judge the result; a specialist calculates it. The usual AIAG rule: a %GRR (the part of the variation that comes from measuring) under 10% is good, 10 to 30% may do depending on the use, over 30% is not acceptable.'],
+          teach: ['For measured values, such as a length, a time or a weight, the check is a gauge R&R study (a measurement system study): several people measure the same parts repeatedly, and it separates the variation of the measuring from the variation of the process. You ask for it and judge the result; a specialist calculates it. The usual AIAG rule: a %GRR (the part of the variation that comes from measuring) under 10% is acceptable, 10 to 30% may do depending on the use, over 30% is not acceptable.'],
           why: ['Every measurement contains the real difference between parts and a bit of measuring error. By measuring parts more often and by several people, you can separate the two.'],
-          simpler: ['Think of a scale that shows something slightly different every time. If you weigh the same apple three times, you get three numbers. That way you see how much of the difference between apples comes from the scale and how much from the apples.'],
+          simpler: ['Think of a scale that shows something slightly different every time. Weigh several apples, each one more than once. The repeats show how much the scale wobbles, and the gaps between apples show how much comes from the apples themselves.'],
           ask: ['r3', 'c1'],
         },
       ],
@@ -1792,7 +1792,7 @@ export default {
         {
           id: 'sigma',
           title: 'Sigma level as a scale',
-          teach: ['The sigma level reads the same figure on a scale. Sigma is the measure of spread: the more sigmas fit between the mean and the requirement, the fewer defects. With the usual convention of a 1.5 sigma shift, 66,807 DPMO is 3 sigma and 6,210 is 4 sigma; 250,000 is about 2.2 sigma. As a sentence for the sponsor: “three of four quotes are on time, which is about 2.2 sigma”.'],
+          teach: ['The sigma level reads the same figure on a scale. Sigma is the measure of spread: the more sigmas fit between the mean and the requirement, the fewer defects. With the usual convention, which assumes a process drifts by up to 1.5 sigma over time (a debated assumption), 66,807 DPMO is 3 sigma and 6,210 is 4 sigma; 250,000 is about 2.2 sigma. As a sentence for the sponsor: “three of four quotes are on time, which is about 2.2 sigma”.'],
           why: ['A scale lets you put processes with different requirements and units side by side. It translates a share of defects into the number of sigmas that fit between the mean and the requirement.'],
           simpler: ['Think of a thermometer. The temperature is a reading on a scale everyone knows. The sigma level does the same with the share of errors: it converts it to a scale on which you can lay processes side by side.'],
           ask: ['r4'],
@@ -1938,7 +1938,7 @@ export default {
           id: 'test',
           title: 'Testing other people’s numbers',
           teach: ['Suppose a supplier’s dashboard reports 98% on time, but your own count gives 75%. Most numbers in a project come from somebody else: a supplier, a system, a dashboard. They look official, and they are often made for another purpose. A senior neither accepts nor rejects them, but tests them. Typical differences are another definition (on time to the confirmed date or to the requested date), another population (completed orders only) or another period.', 'Test in three steps. Ask for the definition and the source in writing. Trace a sample back to the real work: 20 items are often enough to see a gap. Compare the definitions on the same items. Do it in the spirit of “help me understand”, not “you are wrong”: the owner of the number is often the ally you need.'],
-          why: ['A number belongs to a definition, a population and a period. If those differ, you and the maker do not mean the same thing, even if both count honestly.', 'Whoever feels accused defends their number. Whoever helps to understand gets the definition and the source along, and those are exactly what you need to explain the difference.'],
+          why: ['A number belongs to a definition, a population and a period. If those differ, you and the maker do not mean the same thing, even if both count honestly.', 'People who feel accused tend to defend their number. Whoever helps to understand gets the definition and the source along, and those are exactly what you need to explain the difference.'],
           simpler: ['Think of two people who each name a distance, one in kilometres and the other in miles. Both are right, but the numbers differ. First you ask which unit they mean.', 'Think of a colleague showing their figures from a new system. If you say it is wrong, they close up. If you ask how they count, they simply explain it.'],
           ask: ['r1'],
         },
@@ -1963,7 +1963,7 @@ export default {
           title: 'The audit trail',
           teach: ['Keep an audit trail so that the final claim survives: where each number came from, who checked it, which version and what was corrected. In Control, the last phase, a sceptical controller will ask for it. A number without a trail is an opinion.'],
           why: ['A claim holds up if someone else can follow the road to the number. Without that road the reader has to take your word for it.'],
-          simpler: ['Think of a till receipt. Without a receipt you cannot show anywhere what you bought and for how much. With the receipt someone else can check it. That is how an audit trail works for a number.'],
+          simpler: ['Think of an expense claim. With the receipts attached, finance can check every line. Without them they have to take your word for it. An audit trail does the same for a number.'],
           example: {
             kind: 'faded',
             text: 'A supplier’s dashboard reports 98% on-time delivery of cable drums. You trace 20 deliveries of the last two months with the goods-received notes: 15 arrived on or before the date you requested. Your sponsor is about to write “98% on time, no problem” in the business case. A wrong decision here, such as not changing supplier, costs about 60,000 euro a year in expediting. A joint check of 50 deliveries takes two days of a buyer, about 800 euro.',
