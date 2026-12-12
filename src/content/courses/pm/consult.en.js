@@ -758,17 +758,79 @@ export default {
           why: 'Clients rarely judge your method early on; they judge whether you are dependable.',
         },
       ],
-      teach: [
-        'The trust equation comes from Maister, Green and Galford’s book The Trusted Advisor (2000): trust = (credibility + reliability + intimacy) / self-orientation.\n\nCredibility: do you know what you’re talking about? Reliability: do you do what you say? Intimacy: can they tell you what really worries them? Self-orientation: are you focused on them, or on yourself, your fee and looking clever? Because it is the divisor, high self-orientation cancels out the rest.',
-        'Reliability is built in small things, early. Send the minutes the same day. Bring the numbers you promised. If you said Thursday, it is Thursday, or you call on Wednesday.\n\nClients judge this first, because they can’t yet judge your method. Ten small promises kept do more than one brilliant analysis. The same equation, used when you lack the content knowledge, is in Leading projects outside your field (Credible without the content).',
-        'Intimacy is the hardest part and the most valuable. It shows when the sponsor says: “Between us, I’m not sure my plant manager can carry this.”\n\nYou earn it by keeping confidences, by being honest about your own doubts, and by taking an interest in them as a person: “What would make this a good year for you?” Never use what they tell you against anyone.',
-        'Self-orientation shows in small ways: steering every conversation to your next phase, talking about Vantage, needing to be right, finishing their sentences. The fix is easy to say and hard to do: listen longer, ask one more question, and sometimes advise less work than you could sell.\n\n“You don’t need us for this part; your planner can do it.” That sentence pays back many times.',
-        'The equation is a way to think, not a measurement: the scores you put in are guesses. Its use is diagnostic: when trust is low, ask which part is weak.\n\nWhat junior consultants most often get wrong: they invest in credibility, more slides and more analysis, while the client is waiting for reliability and a listening ear.\n\nA sharp question to ask yourself after a meeting: “Who talked most, and about whose problem?”',
+      parts: [
+        {
+          id: 'equation',
+          title: 'What trust is made of',
+          teach: [
+            'What is trust made of? The book The Trusted Advisor (2000) by Maister, Green and Galford offers a way of thinking, the trust equation: trust = (credibility + reliability + intimacy) divided by self-orientation.\n\nThe scores you put in are estimates. You use the formula to see which part is weak.',
+            'Four words, four questions. Credibility: do you know what you are talking about? Reliability: do you do what you say? Intimacy: do they dare tell you what really worries them? Self-orientation: are you busy with them, or with yourself, your fee and looking clever?\n\nSelf-orientation is under the line. If it is large, it makes everything else small.',
+          ],
+          why: [
+            'Trust is the feeling that someone means well by you and is able to deliver. That is why skill and deeds count, and self-interest acts as a brake.',
+            'A divisor acts as a brake: even if the rest is high, the total gets small once self-orientation is large. People forgive mistakes sooner than the impression that you mainly think of yourself.',
+          ],
+          simpler: [
+            'Think of your car mechanic. You trust him when he knows his trade, does what he promises and is honest about what is needed. But if you suspect he mainly wants to sell extra parts, his skill suddenly stops counting.',
+            'Think of a neighbour who keeps the key to your house. He knows the house, gives the key back and listens to your worries. But if he keeps talking about himself and what he gets out of it, those three things weigh far less.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'reliable',
+          title: 'Reliable in small things',
+          teach: [
+            'You build reliability in small things, and early. Send the minutes the same day. Come with the numbers you promised. If you said Thursday, it is Thursday, or you call on Wednesday.\n\nClients judge this first, because they cannot yet judge your method. Ten small kept promises do more than one brilliant analysis.',
+          ],
+          why: [
+            'A client cannot yet judge your analysis, but can see whether you promise and deliver. Every kept promise is a small proof, and proofs add up.',
+          ],
+          simpler: [
+            'A new neighbour who brings your parcel at the agreed time every time wins your trust faster than a neighbour who gives one lovely gift. Small, repeated proofs weigh more than one big gesture.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'intimacy',
+          title: 'Intimacy: what they confide',
+          teach: [
+            'Intimacy is the hardest and the most valuable. You notice it when the sponsor says: “Between us, I do not know whether my plant manager can handle this.”\n\nYou earn it by keeping things to yourself, by being honest about your own doubts, and by genuine interest in the person: “When would this be a good year for you?” Never use what they tell you against anyone.',
+          ],
+          why: [
+            'People tell something vulnerable only to someone who will not use it against them. One repeated secret closes the door on everything else.',
+          ],
+          simpler: [
+            'A hairdresser or a neighbour you can tell things because you know they stay there: that is intimacy. Whoever repeats a secret once hears nothing afterwards. Being able to talk safely is the core.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'self',
+          title: 'Self-orientation and the remedy',
+          teach: [
+            'You see self-orientation in small things: steering every conversation to your next phase, talking about Vantage, wanting to be right, finishing their sentences. The remedy is easy to say and hard to do: listen longer, ask one more question, and sometimes advise less work than you could sell.\n\n“You do not need us for this part; your planner can do it.” That sentence pays itself back many times.',
+            'The formula is a way of thinking, not a measurement. Use it to diagnose: if trust is low, ask which part is weak.\n\nWhat junior consultants get wrong most often: they invest in credibility, more slides and more analysis, while the client is waiting for reliability and a listening ear. A sharp question after a meeting: “Who talked the most, and about whose problem?”',
+          ],
+          why: [
+            'The other person feels self-orientation when they notice the conversation is really about you. Someone thinking mainly of his next phase listens less, and the client hears it.',
+            'You prefer to invest in what you already do well, such as analysis. But the weakest link sets the total, so that is where the gain is.',
+          ],
+          simpler: [
+            'A salesperson who keeps pushing the most expensive model, even when you ask for something simple, you notice at once. A salesperson who says: you do not need to buy this, gets your trust. That second one is what builds trust.',
+            'If a car will not start, you do not replace the nicest part but look for the broken link. The trust equation works the same: see which part is weak and invest there, not in what you already do well.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'case',
+          title: 'A relationship that wobbles',
+          example: {
+            kind: 'worked',
+            text: 'Six weeks into a project at a grid operator. Your analysis is strong. But the sponsor has cancelled two of your fortnightly meetings, and a team leader tells you she called your last report “a lot of slides”. Looking back, you sent 25-page presentations two days late, and in meetings you mostly presented.\n\nWhat you do now. Credibility is not the problem; reliability and intimacy are, and in those presentations sits self-orientation.\n\nChange the rhythm: a one-page update, the same day, every time. Ask for 30 minutes, not to present but to listen: “I have the feeling our updates are not helping you. What would be useful?” Then ask what is on her mind outside this project. Keep the next three promises small and on time. Ask her again in a month.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Six weeks into a project at a grid operator. Your analysis is strong.\n\nBut the sponsor has cancelled two of your fortnightly meetings, and a team lead tells you she called your last report “a lot of slides”. Looking back, you have been sending 25-page decks (slide presentations) two days late, and in meetings you mostly presented.\n\nWhat to do next. Credibility is not the problem; reliability and intimacy are, and the decks show self-orientation.\n\nChange the rhythm: a one-page update, sent the same day, every time. Ask for 30 minutes, not to present but to listen: “I have the feeling our updates aren’t helping you. What would be useful?” Then ask what is on her mind beyond this project.\n\nKeep the next three promises small and on time. In a month, ask her again.',
-      },
       said: 'What you hear in projects: “He’s clever, but I’m never quite sure whose side he’s on.”',
       recall: [
         {
@@ -804,6 +866,24 @@ export default {
           ],
           answer: 'It shows the client’s interest comes before your fee',
           why: 'Low self-orientation is visible and rare, and clients remember it.',
+        },
+        {
+          q: 'Which part of the trust equation goes with which question?',
+          kind: 'match',
+          pairs: [
+            ['Credibility', 'Do you know what you are talking about?'],
+            ['Reliability', 'Do you do what you say?'],
+            ['Intimacy', 'Do they dare tell you what worries them?'],
+            ['Self-orientation', 'Are you busy with yourself instead of with them?'],
+          ],
+          why: 'Credibility is about knowing what you talk about, reliability about doing what you say, intimacy about daring to tell, and self-orientation about who is at the centre.',
+        },
+        {
+          q: 'Which habits build reliability? Select all that apply.',
+          kind: 'all',
+          options: ['Send the minutes the same day', 'Deliver a brilliant 25-page analysis', 'Call on Wednesday if you will miss the number on Thursday', 'Show your knowledge in the presentation', 'Come with the numbers you promised'],
+          answers: ['Send the minutes the same day', 'Call on Wednesday if you will miss the number on Thursday', 'Come with the numbers you promised'],
+          why: 'Minutes the same day, the promised numbers and a call when you will miss a deadline are small promises kept. A brilliant analysis or showing your knowledge in every meeting builds credibility, not reliability.',
         },
       ],
       situation: {
@@ -856,17 +936,65 @@ export default {
           why: 'He hands you the problem and expects the answer, which leaves the solution yours rather than his.',
         },
       ],
-      teach: [
-        'Peter Block (Flawless Consulting, first edition 1981) names three roles. In the expert role the client hands you the problem and you solve it. As a pair of hands you do what the client asks; he keeps control and you add capacity.\n\nIn the collaborative role you solve it together: the client brings knowledge of the business, you bring the method, and decisions are shared. Block argues the collaborative role leaves the most behind.',
-        'Edgar Schein (Helping, 2009) sees three modes of helping. The expert provides information or a service. In the doctor role you diagnose and prescribe. As a process consultant you help the client see and solve the problem himself.\n\nSchein advises starting in the process mode, asking more than telling, because at the start you don’t yet know what is really wrong. Close (Leaving without dependency) shows why that also leaves less dependency.',
-        'Each role has a price. The expert’s solution often isn’t owned by the client. A pair of hands becomes hired capacity with little influence. The doctor risks a diagnosis the client doesn’t accept.\n\nThe collaborative role starts slower, because you involve people, but more stays when you leave.',
-        'Listen for which role you’re being offered. “Just tell us what to do” asks for the expert. “We need someone to fill in the report” asks for a pair of hands.\n\nSay it out loud and agree the role, in the contracting conversation from Intake (Agreements with the sponsor): “I can do this for you, or we do it together. Together takes a bit more of your people’s time, and they’ll be able to run it after I’ve left.”',
-        'Where people disagree: Block clearly favours collaboration. Others say the expert role is fine when the client lacks the knowledge and the time, as in a crisis or a one-off technical question. Most assignments mix roles over time.\n\nA common junior mistake: accepting the pair-of-hands role to be liked, then being surprised that nobody follows your advice.\n\nA sharp question: “Who will own this solution when I am gone?”',
+      parts: [
+        {
+          id: 'block',
+          title: 'Block’s three roles',
+          teach: [
+            'Peter Block, author of Flawless Consulting, distinguishes three roles. In the expert role the client hands you the problem and you solve it. As a pair of hands you do what the client asks: he keeps the direction, you supply capacity. In the collaborative role you solve it together: the client brings knowledge of his business, you bring the method, and you decide together.',
+            'Every role has a price. The expert’s solution is often not owned by the client. A pair of hands becomes hired capacity with little influence. The collaborative role starts slower, because you involve people, but more stays when you leave. According to Block that role leaves the most behind.',
+          ],
+          why: [
+            'People who work out the solution themselves feel they own it. The role decides who does the thinking, and so who makes sure it keeps working afterwards.',
+            'What the client helped build, he can run and adjust himself after you leave. What was handed to him remains yours and disappears with you.',
+          ],
+          simpler: [
+            'Think of a garden. A gardener can lay it out for you (expert), carry out your instructions (pair of hands) or design and plant it together with you (collaborating). The more you take part yourself, the better you know the garden.',
+            'Someone who helped build a cabinet knows how it is made and can repair it later. A cabinet delivered ready-made you can only phone about. A solution the client builds with you stays with him.',
+          ],
+          ask: ['r0', 'r2', 'r4'],
+        },
+        {
+          id: 'schein',
+          title: 'How you help, according to Schein',
+          teach: [
+            'Edgar Schein (Helping, 2009) sees three ways of helping. The expert supplies information or a service. In the doctor role you make a diagnosis and prescribe something. As a process consultant you help the client see and solve the problem himself.\n\nSchein advises starting as a process consultant: ask more than you tell, because at the start you do not yet know what is really wrong. The doctor risks a diagnosis the client does not accept.',
+          ],
+          why: [
+            'Someone who gives a verdict early builds it on too little knowledge. And a diagnosis the client did not take part in feels imposed on him, so he resists it.',
+          ],
+          simpler: [
+            'A good family doctor starts with questions: since when, where, what helps? Only once he has the picture does he prescribe. Someone who hands out a prescription at once often misses the real cause. A process consultant does in a company what that doctor does in his consulting room.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'offered',
+          title: 'Which role are you offered?',
+          teach: [
+            'Listen for the role you are being offered. “Just tell us what to do” asks for the expert. “We are looking for someone to fill in the report” asks for a pair of hands. Say it aloud and agree the role: “I can do this for you, or we do it together. Together takes a bit more time from your people, and then they can run it when I am gone.”',
+            'Where people differ: Block clearly chooses collaboration. Others find the expert role fine when the client lacks the knowledge and the time, as in a crisis. Most assignments mix roles over time.\n\nA common junior mistake: taking the pair-of-hands role to be liked, and then being surprised that nobody follows your advice. A sharp question: “Who owns this solution when I am gone?”',
+          ],
+          why: [
+            'A client seldom says which role he wants, but his sentences give it away. If you do not agree the role, you slide into the role he expects, and that is usually the one with the least influence.',
+            'Someone taking the pair-of-hands role is in effect saying the client is right. A client follows the advice of someone he sees as an equal or a specialist, not of a hired hand.',
+          ],
+          simpler: [
+            'Someone who walks into a garage and says: replace the brakes gets exactly that. If he says: the car pulls to one side, what do you think?, he gets an opinion. The sentence you open with decides which role the other expects of you.',
+            'A stand-in who says yes to everything is treated as a stand-in. Someone who presents himself as a partner is taken seriously. In consulting it is the same: the role you accept decides how much weight your words get.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'case',
+          title: 'A dashboard request',
+          example: {
+            kind: 'worked',
+            text: 'A plant manager at a metalworking company asks Vantage: “Just build us an OEE dashboard. Then we take over.” OEE (overall equipment effectiveness) is the share of planned time that a machine makes good pieces at full speed. On your first walk-round you see that nobody discusses the figures they already have.\n\nThis is a request for a pair of hands, for a problem a dashboard alone does not solve. You say so: “I can build the dashboard. My concern is that it ends up like the current reports: unread.”\n\nYou propose the collaborative role: two sessions in which you build the first version with the line 3 team leader, who then runs a weekly 15-minute meeting with it. You attend the first three. The price barely changes. The plant manager agrees, because the team leader can sustain it.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A plant manager at a metal parts maker asks Vantage: “Just build us an OEE dashboard. We’ll take it from there.” OEE, overall equipment effectiveness, is the share of planned time a machine makes good parts at full speed. In your first walk round you notice that nobody discusses the numbers they already have.\n\nThis is a pair-of-hands request for a problem that a dashboard alone won’t solve. You name it: “I can build the dashboard. My worry is that it ends up like the current reports, unread.”\n\nYou propose the collaborative role: two sessions building the first version with the team leader of line 3, who then leads a 15-minute weekly review with it; you join the first three. The price hardly changes. The plant manager agrees, because the team leader can keep it going.',
-      },
       said: 'What you hear in projects: “We don’t need a workshop. Just tell us what to do.”',
       recall: [
         {
@@ -897,6 +1025,48 @@ export default {
           options: ['The client gets too involved in the analysis', 'You get no room to give your own opinion', 'A diagnosis the client won’t accept or own', 'The client expects you to arrange the implementation too'],
           answer: 'A diagnosis the client won’t accept or own',
           why: 'A diagnosis handed over without the client’s part in it is easy to reject.',
+        },
+        {
+          q: 'Which role goes with which description?',
+          kind: 'match',
+          pairs: [
+            ['Expert role', 'The client hands you the problem and you solve it'],
+            ['Pair of hands', 'You do what the client asks; he keeps the direction'],
+            [
+              'Collaborative role',
+              'You solve it together: the client brings the business, you the method',
+            ],
+            ['Doctor role', 'You diagnose and prescribe'],
+          ],
+          why: 'The expert gets the problem and solves it, a pair of hands does what is asked, the collaborative role solves it together, and the doctor diagnoses and prescribes.',
+        },
+        {
+          q: 'A director says: “We are looking for someone to fill in this report for us.” What is the best response?',
+          kind: 'best',
+          options: [
+            'First ask who will continue with the report afterwards',
+            'Fill in the report and deliver it as fast as possible',
+            'Say you can also make the report together, so they can run it when you are gone',
+            'Refuse, because filling in a report is not real consulting work',
+          ],
+          answer: 'Say you can also make the report together, so they can run it when you are gone',
+          close: 'First ask who will continue with the report afterwards',
+          why: 'You recognise the request for a pair of hands, say so aloud and offer to collaborate so they can run it themselves. Asking first who continues with the report helps, but does not yet name the role.',
+        },
+        {
+          q: 'Which statements about the dashboard request are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The request is a request for a pair of hands',
+            'The dashboard solves by itself the problem that nobody discusses the figures',
+            'With the collaborative role the team leader can keep leading the weekly meeting',
+            'The collaborative role makes the assignment much more expensive',
+          ],
+          answers: [
+            'The request is a request for a pair of hands',
+            'With the collaborative role the team leader can keep leading the weekly meeting',
+          ],
+          why: 'The request asks for a pair of hands, a dashboard alone does not fix the unread problem, and the collaborative role has the team leader lead the meeting. The price barely changes.',
         },
       ],
       situation: {
@@ -953,19 +1123,73 @@ export default {
           why: 'When answered questions keep returning, the issue is usually emotional, not factual.',
         },
       ],
-      teach: [
-        'Block (Flawless Consulting) treats resistance as a predictable, emotional reaction when a client must face something difficult: a fear of losing control or of looking vulnerable. It is not a logical objection, so more logic tends to make it worse.\n\nA genuine objection goes away when you answer it. Resistance comes back in another form. For a blocker on the project, see When you’re stuck (The person who blocks); for resistance on the floor, Land (Working with resistance).',
-        'Block lists many forms. A flood of detail, or a request for more detail. Time: “not now”. Impracticality: “it won’t work here”. Silence. Moralising: “people should just do their job”. Pressing for solutions: “just tell us what to do”. Attack.\n\nOne of the hardest to see is compliance: yes to everything, then nothing changes.',
-        'Block’s three steps. First, identify in your own mind which form the resistance takes. Second, name it in neutral language: describe what you see, without blame. “We’ve gone back to the data three times. My sense is the conclusion itself is uncomfortable.”\n\nThird, be quiet. Let the client respond, however long the silence feels. Most people then say what is really bothering them.',
-        'What comes up is often about control: “If this is true, my meeting is the problem.” Then recontract, as in Intake (Agreements with the sponsor): give the client real choices about how to test or introduce the change.\n\nDon’t take it personally. Resistance is aimed at the situation, not at you, even when it sounds like an attack on your method.',
-        'Where people disagree: some find naming too blunt in hierarchical settings and first raise it alone, over coffee. Block would say a quiet one-to-one is still naming, as long as you describe the behaviour plainly.\n\nA common mistake is to answer the tenth request for data with the tenth analysis.\n\nA sharp question to ask yourself: “What is this person afraid of losing?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'What resistance is',
+          teach: [
+            'Block sees resistance as a predictable, emotional reaction when a client has to face something difficult: fear of losing control or of looking vulnerable. It is not a logical objection, so more logic often makes it worse.\n\nA genuine objection disappears when you answer it. Resistance comes back in another form.',
+          ],
+          why: [
+            'Resistance comes from a feeling of threat, not from a lack of information. You cannot argue a fear away: new facts only give the fear a new subject.',
+          ],
+          simpler: [
+            'Someone afraid of the dentist does not ask for more information about drilling. He says: not right now, my diary is full. Answer the diary, and the next reason arrives. It is not about the reason but about the fear behind it.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'forms',
+          title: 'The forms of resistance',
+          teach: [
+            'Block names many forms. A flood of detail, or a request for yet more detail. Time: “not right now”. Impracticality: “that will not work here”. Silence. Moralising: “people should just do their jobs”. Pressing for solutions: “just tell us what to do”. Attack.\n\nOne of the hardest is compliance: saying yes to everything, and then nothing changes.',
+          ],
+          why: [
+            'A fear looks for a way out that is socially acceptable. Detail, lack of time or “that will not work here” sound reasonable, but keep the change at a distance.',
+          ],
+          simpler: [
+            'A child who does not want to go to bed asks for another glass of water, one more story, or says it is still light outside. Each request sounds reasonable, but they all do the same thing: postpone. Resistance also has many faces with one aim.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'steps',
+          title: 'Three steps and silence',
+          teach: [
+            'Block’s three steps. One: recognise in your own head which form the resistance takes. Two: name it in neutral language: describe what you see, without blame. “We have gone back to the data three times. My feeling is that the conclusion itself is uncomfortable.”\n\nThree: be silent. Let the client respond, however long the silence feels. Most people then say what is really bothering them.',
+            'What surfaces is often about control: “If this is right, my meeting is the problem.” Then give the client real choices in how he tests or introduces the change, so he keeps the direction.\n\nDo not take it personally. Resistance is aimed at the situation, not at you, even when it sounds like an attack on your method.',
+          ],
+          why: [
+            'If you describe what you see without judgement, the other does not have to defend himself. A silence leaves room to voice the discomfort himself, and that brings relief.',
+            'Fear of losing control eases when the client has something to choose again. Someone who may decide how the change goes feels less that something is being done to him.',
+          ],
+          simpler: [
+            'When someone gets angry, “do not be like that” does not help. If you say calmly: you sound angry, do you want to tell me why?, and then wait, the story often comes out by itself. Naming without blame and then staying silent works that way.',
+            'A patient afraid of a treatment dares to say yes more readily when he may choose between two ways. Someone who still has something to choose feels he keeps control. That largely removes the fear of losing it.',
+          ],
+          ask: ['r0', 'r2'],
+        },
+        {
+          id: 'case',
+          title: 'A sponsor wanting more data',
+          teach: [
+            'Where people differ: some find naming too blunt in a hierarchical setting and raise it one-to-one first, over coffee. Block would say that a quiet one-to-one conversation is also naming, as long as you simply describe the behaviour.\n\nA common mistake: delivering the tenth analysis in answer to the tenth request for data. A sharp question to yourself: “What is this person afraid of losing?”',
+          ],
+          why: [
+            'It is not about the form but about the room the other gets to say what is going on. One-to-one that room is often larger, because nobody has to fear losing face.',
+          ],
+          simpler: [
+            'A coach who keeps giving a new drill to a player afraid of the match solves nothing. He had better talk to him on his own. The same with a client who keeps asking for data: look for what lies behind it, not for the next answer.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Week 6 at a food factory. Your data shows that most planning changes come from the sponsor’s own weekly production meeting: decisions there throw the schedule three days ahead. You presented it two weeks ago.\n\nSince then the sponsor has twice asked for more data, and last Friday he said: “Interesting, but not workable here. Our customers are different.” The team leaders no longer ask you about it.',
+            ask: 'What would you do now?',
+            reveal: 'Recognise the form: more detail, then impracticality. The finding touches his own meeting, so control and face are at stake.\n\nAsk for half an hour with him alone. Name it neutrally: “This is the third time we have gone back to the data. My feeling is that the conclusion is uncomfortable, because it is about your meeting. Is that right?” Then be silent.\n\nIf he answers, give him the direction: “How would you like to test it? For example freeze the schedule two days ahead for four weeks, and you decide what counts as an exception.”',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Week 6 at a food plant. Your data shows that most planning changes come from the sponsor’s own weekly production meeting: decisions there reshuffle the plan three days out. You presented it two weeks ago.\n\nSince then the sponsor has asked twice for more data, and last Friday he said: “Interesting, but impractical here. Our customers are different.” The team leads have stopped asking you about it.',
-        ask: 'What would you do next?',
-        reveal: 'Identify the form: more detail, then impracticality. The finding touches his own meeting, so control and face are at stake.\n\nAsk for half an hour alone. Name it neutrally: “This is the third time we’ve gone back to the data. My sense is the conclusion is uncomfortable, because it is about your meeting. Is that right?” Then be quiet.\n\nWhen he answers, give him control: “How would you want to test it? For example, freeze the plan two days out for four weeks, and you decide what counts as an exception.”',
-      },
       said: 'What you hear in projects: “Interesting theory. But it won’t work here.”',
       recall: [
         {
@@ -1001,6 +1225,34 @@ export default {
           options: ['Attack: open criticism of your method and your data', 'Moralising about how other people ought to behave', 'A flood of detail about how the process really works', 'Compliance: yes to everything, then nothing changes'],
           answer: 'Compliance: yes to everything, then nothing changes',
           why: 'It sounds like support, so you only notice it when nothing happens.',
+        },
+        {
+          q: 'Which form of resistance goes with which remark?',
+          kind: 'match',
+          pairs: [
+            ['“Not right now”', 'Time'],
+            ['“That will not work here”', 'Impracticality'],
+            ['“Just tell us what to do”', 'Pressing for a solution'],
+            ['Saying yes to everything, then doing nothing', 'Compliance'],
+          ],
+          why: '“Not right now” is time, “that will not work here” is impracticality, “just tell us what to do” is pressing for a solution, and saying yes without acting is compliance.',
+        },
+        {
+          q: 'According to Block, which responses to resistance help? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Recognise which form it is',
+            'Deliver another analysis to convince him',
+            'Name it in neutral language and then stay silent',
+            'Take it personally and defend your method',
+            'Give the client real choices in how he introduces the change',
+          ],
+          answers: [
+            'Recognise which form it is',
+            'Name it in neutral language and then stay silent',
+            'Give the client real choices in how he introduces the change',
+          ],
+          why: 'You recognise the form, name it neutrally and stay silent, and you give the client real choices. Delivering another analysis or taking it personally does not solve the resistance.',
         },
       ],
       situation: {
@@ -1046,19 +1298,73 @@ export default {
           why: 'Level 1 is the classic professional relationship: roles, a transaction and professional distance.',
         },
       ],
-      teach: [
-        'In Humble Consulting (2016) Schein argues that many client problems are messes, not puzzles: they keep changing, have many causes and no single fix. Expert diagnosis followed by prescription often fails there, because the situation shifts while you write your report.\n\nWhat helps instead is a different relationship, and small steps taken together.',
-        'Schein describes levels of relationship. A Level 1 relationship is role-based and transactional, with professional distance: the classic consultant. A Level 2 relationship is personal: you see each other as whole people, so it is open and trusting.\n\nHe argues for building Level 2 from the very first contact, because clients then tell you sooner what is really going on. It ties to intimacy in the trust equation from The trusted advisor.',
-        'How? Personization: show something of yourself and take an interest in the other person, not just in the role. And humble inquiry: asking questions you don’t know the answer to, out of real curiosity. Schein sums up the attitude as commitment to help, curiosity and caring.\n\nListening skills such as MORE PIES are in Intake (The first conversation); naive questions outside your field in Leading projects outside your field (Curious and humble).',
-        'Instead of a full plan, Schein proposes adaptive moves: a small step you take together, after which you watch the effect and decide the next one. In a mess, consequences are hard to predict, so the step itself is the diagnosis.\n\nIt resembles the safe-to-fail probe in When you’re stuck (What kind of problem is this? Cynefin).',
-        'The limits: the evidence is mostly case stories from Schein’s own practice. A Level 2 relationship takes time that purchasing may not pay for. And closeness can blur boundaries: it is harder to bring bad news to someone who feels like a friend.\n\nSo stay personal and independent at once. A sharp question after a first meeting: “What did I learn about this person, and not just about the problem?”',
+      parts: [
+        {
+          id: 'mess',
+          title: 'A mess is not a puzzle',
+          teach: [
+            'In Humble Consulting (2016) Schein writes that many client problems are a mess, not a puzzle. A puzzle has one solution that you can find. A mess keeps changing, has many causes and no ready-made solution. A diagnosis by the expert followed by a prescription then often fails: the situation shifts while you write your report.',
+          ],
+          why: [
+            'In a puzzle the pieces stay where they are while you search. In a mess the situation reacts to every intervention and to time itself, so a snapshot ages quickly.',
+          ],
+          simpler: [
+            'A jigsaw lies still while you search. A family arguing about money, school and work at once moves along with everything you say. A mess is like that family: you do not solve it in one go, you move along and see what happens.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'levels',
+          title: 'Two levels of relationship',
+          teach: [
+            'Schein describes levels of relationships. A Level 1 relationship is role-bound and businesslike, with professional distance: the classic consultant. A Level 2 relationship is personal: you see each other as whole people and are open and trusting.\n\nHe argues for building Level 2 from the very first contact, because clients then tell you sooner what is really going on.',
+          ],
+          why: [
+            'People speak openly to someone who sees them as a person, not as a role. What they then tell you is often exactly the piece that stays out of a businesslike conversation.',
+          ],
+          simpler: [
+            'To the cashier you say nothing personal, to a good colleague you do. That is the difference between a businesslike and a personal relationship. What someone tells you depends on whether he sees you as a person or as a function.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'how',
+          title: 'Humble asking and small steps',
+          teach: [
+            'How do you build a Level 2 relationship? Personization: show something of yourself and show interest in the other as a person, not only in his role. And humble inquiry: ask questions you do not know the answer to, out of real curiosity. Schein sums up the attitude as the wish to help, curiosity and care for the other.',
+            'Instead of a complete plan Schein proposes the adaptive move: a small step you take together, after which you look at the effect and choose the next. In a mess consequences are hard to predict, so the step itself is the diagnosis.',
+          ],
+          why: [
+            'A truly open question lets the other tell his own story instead of confirming yours. Interest in the person makes him feel safe enough to do so.',
+            'In a mess you cannot calculate the effect of an intervention in advance. A small step costs little if it fails and yields a lot of information, so you learn faster than with a big plan.',
+          ],
+          simpler: [
+            'Someone discovering a new village does not pick a route on the map but walks into a street and sees what is there. Then he picks the next street. That is an adaptive move: walking a bit together and looking, instead of planning everything in advance.',
+            'A taster at the baker shows whether you like it before you order the whole cake. A small step is such a taster: little risk, much information. Afterwards you decide together whether and how to go on.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'limits',
+          title: 'The limits of Level 2',
+          teach: [
+            'The limits: the evidence consists mostly of case stories from Schein’s own practice. A Level 2 relationship takes time that purchasing may not pay for. And closeness can blur boundaries: bringing bad news is harder to someone who feels like a friend.\n\nSo stay personal and independent at the same time. A sharp question after a first conversation: “What did I learn about this person, and not only about the problem?”',
+          ],
+          why: [
+            'The more you care about someone, the more it costs to disappoint him. So you unconsciously delay or soften bad news, which is exactly what an independent consultant must not do.',
+          ],
+          simpler: [
+            'A doctor who is also a good friend finds it hard to give you a bad result. Closeness makes honesty harder. A consultant with a personal bond must therefore take extra care to stay independent.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'The director of a plastics company with 220 employees calls Vantage: “Our performance culture is broken. Can you design a KPI system for us?” A KPI is a key performance indicator: a number you use to track performance. Next week you have a first 45-minute conversation.\n\nFrom his tone you suspect that the KPIs are not the real problem: two directors left this year, and the monthly figures are “discussed but nothing ever happens with them”.',
+            ask: 'How do you run the first conversation in Schein’s way?',
+            reveal: 'Do not sell a KPI system. Start personal and curious: “Why are you calling just now?” and “What have you already tried?” Say briefly why you do this work. Listen more than you talk.\n\nYou will probably hear a mess: departed directors, figures nobody owns, a director who carries too much alone.\n\nPropose an adaptive move instead of a plan: “Let me attend your next two monthly meetings as an observer, and afterwards we talk for half an hour about what we both saw.” Then choose the next step together.',
+          },
+          ask: ['r3', 'r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The CEO of a plastics firm with 220 employees calls Vantage: “Our performance culture is broken. Can you design a KPI system for us?” A KPI is a key performance indicator. You have a first meeting of 45 minutes next week.\n\nFrom his tone you suspect the KPIs are not the real issue: two directors left this year, and the monthly figures are “discussed but never acted on”.',
-        ask: 'How would you run the first meeting, Schein’s way?',
-        reveal: 'Don’t pitch a KPI system. Start personal and curious: “What made you call now?” and “What have you tried so far?” Tell him briefly why you do this work. Listen more than you talk.\n\nYou will probably hear a mess: departing directors, figures nobody owns, a CEO carrying too much alone.\n\nPropose an adaptive move instead of a plan: “Let me join your next two monthly reviews as an observer, and we spend half an hour afterwards on what we both saw.” Decide the next step together after that.',
-      },
       said: 'What you hear in projects: “I don’t need a chat. I need a plan.”',
       recall: [
         {
@@ -1094,6 +1400,39 @@ export default {
           ],
           answer: 'Closeness can make bad news harder to deliver',
           why: 'Being personal must not cost you your independence.',
+        },
+        {
+          q: 'Which of Schein’s terms goes with which description?',
+          kind: 'match',
+          pairs: [
+            [
+              'Personization',
+              'Showing something of yourself and seeing the other as a person',
+            ],
+            ['Humble inquiry', 'Asking questions you do not know the answer to'],
+            ['Adaptive move', 'A small step together, then looking at the effect'],
+            [
+              'Mess',
+              'A changing problem with many causes and no ready-made solution',
+            ],
+          ],
+          why: 'Personization is seeing the other as a person, humble inquiry is asking out of real curiosity, the adaptive move is a small joint step and a mess is a changing problem without a ready-made solution.',
+        },
+        {
+          q: 'In the first conversation with the director, which things follow Schein’s approach? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Ask why he is calling just now and what he has already tried',
+            'Offer a KPI system straight away, because that is what he asked for',
+            'Show something of yourself and show interest in him as a person',
+            'Propose an adaptive move, such as attending two meetings',
+          ],
+          answers: [
+            'Ask why he is calling just now and what he has already tried',
+            'Show something of yourself and show interest in him as a person',
+            'Propose an adaptive move, such as attending two meetings',
+          ],
+          why: 'You ask out of curiosity, show something of yourself and propose a small step. Selling a KPI system straight away follows the question literally and leaves the mess untouched.',
         },
       ],
       situation: {
@@ -1147,17 +1486,71 @@ export default {
           why: 'Money from a third party bends advice, and the client can no longer tell whether it has.',
         },
       ],
-      teach: [
-        'Your advice is only worth paying for if it is independent: no money from anyone but the client for the advice you give. A referral fee, money from a vendor for each client you send them, breaks that, because the client can no longer tell whether it bent you.\n\nIf you have a link with a vendor, a partner or a former employer, say so in writing before you advise. That disclosure costs nothing; being found out later costs you the client and your name.',
-        'Telling the client what they don’t want to hear. Prepare it: facts first, then your conclusion, then what you recommend. Say it to the sponsor alone before any group.\n\nScript: “I have to tell you something you won’t like. The data shows the planning tool isn’t why cancellations are high; the materials process is. I’d rather tell you now than in front of the board.” Then stop and let them react.',
-        'A conflict of interest, where your own gain could bend your advice, also comes in quieter forms. Working for two competing manufacturers on the same topic. Being hired to “confirm” a decision already taken. Advising on a follow-up project you would deliver yourself.\n\nThe test: would you be comfortable if the client read your reasoning and your invoice side by side? If not, disclose it or step back.',
-        'Confidentiality: what you learn at one client stays there. Share lessons anonymously, never names, numbers or documents. Ask permission before using a client as a case, and show them the text.\n\nAt grid operators, expect rules on network data and security too; ask on day one what you may store and where. Personal data, the GDPR and where you may store files come in the next lesson, Client data and confidentiality.',
-        'Professional bodies put this in writing: the Dutch association of management consultants (Ooa) has a code of conduct on independence and confidentiality, and large clients add their own rules to the contract.\n\nWhere practitioners differ: some refuse work for a client’s competitor for a year; others accept it with separate teams and clear walls.\n\nA sharp question to ask yourself: “Would I give the same advice if it earned me nothing?”',
+      parts: [
+        {
+          id: 'independent',
+          title: 'Staying independent',
+          teach: [
+            'Your advice is only worth something if it is independent: for your advice you get money from nobody but the client. A referral fee is money from a supplier for every client you send him. It breaks your independence, because the client can no longer see whether it bent your advice.\n\nIf you have a tie to a supplier, a partner or a former employer, disclose it in writing before you advise. Disclosure up front costs nothing. Being caught later costs you the client and your name.',
+          ],
+          why: [
+            'A client cannot look inside your head. Whether your advice is sound or bent by money he can only infer from what you tell him in advance, so trust depends on openness.',
+          ],
+          simpler: [
+            'An estate agent who looks for a house for you but also gets a bonus from the seller can no longer advise purely. You do not know whether he recommends the house because it suits you or because it pays him. That is why such a tie must be on the table beforehand.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'badnews',
+          title: 'Bad news first to the sponsor',
+          teach: [
+            'Telling the client what he does not want to hear: prepare it. First the facts, then your conclusion, then your advice. Say it first to the sponsor alone, before any group.\n\nThis is how: “I have to tell you something you will not like. The data shows the planning tool is not the reason for the many cancellations; the materials process is. I would rather tell you now than later with the board present.” Then stop and let him react.',
+          ],
+          why: [
+            'Someone hearing bad news in front of a group has to save face and react at the same time. One-to-one he can first take it in, so he listens better and stays an ally.',
+          ],
+          simpler: [
+            'A doctor gives a bad result in the consulting room, not in the waiting room. That way the patient can be shocked, ask questions and recover without others watching. Bad news for a sponsor needs the same protected space.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'conflict',
+          title: 'Recognising conflicts of interest',
+          teach: [
+            'A conflict of interest is a situation in which your own gain can bend your advice. It also comes in quieter forms. Working for two competing manufacturers on the same subject. Being hired to “confirm” a decision already made. Advising on a follow-up project you would carry out yourself.\n\nThe test: would you be fine with the client putting your reasoning and your invoice side by side? If not, disclose it or step back.',
+            'Professional bodies put this on paper. The Ooa, the Dutch professional association of organisation consultants, has a code of conduct on independence and confidentiality, and large clients put their own rules in the contract.\n\nWhere consultants differ: one will not work for a client’s competitor for a year; another does, with separate teams and clear walls. A sharp question: “Would I advise the same if it earned me nothing?”',
+          ],
+          why: [
+            'Self-interest often works unconsciously: you believe you are being honest while your choices bend towards your own gain. That is why an outside test helps, such as laying your reasoning next to your invoice.',
+            'A rule on paper works like an agreement you made beforehand with your profession. That makes it easier to say no under pressure, because it is not only your own choice.',
+          ],
+          simpler: [
+            'A referee who happens to support one of the clubs can whistle ever so fairly, it still looks suspect. So he reports it beforehand or leaves the match to someone else. A conflict of interest works like that: the appearance matters as much as the intention.',
+            'A football association has rules about players betting, so that not every player has to decide for himself where the line is. A code of conduct does that for consultants: it names beforehand what is not acceptable, so a no under pressure is easier.',
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'secret',
+          title: 'Confidentiality',
+          teach: [
+            'Confidentiality: what you learn at one client stays there. Share lessons anonymously, never names, figures or documents. Ask permission before you use a client as a case, and let them see the text.\n\nGrid operators also have rules for grid data and security; ask on day one what you may store where.',
+          ],
+          why: [
+            'Clients only share sensitive information with someone they expect not to pass it on. One leak at one client makes the next client hold back, even if it concerns a different company.',
+          ],
+          simpler: [
+            'A hairdresser hears a lot, and does not tell the next customer what the last one said. If he did, nobody would tell him anything any more. A consultant is in the same position: what he hears at one client does not go to another.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A plant director has hired Vantage to “roll out” a new shift schedule he has already announced. Your analysis shows it costs about 6% output on the bottleneck line, the line that limits the output of the whole factory, because the handovers between shifts fall in the busiest hour. He pays your invoice, and he has asked you to present “support for the plan” to the works council (the body elected by employees) next week.\n\nWhat you do now. Present nothing you do not believe in yourself, and do not ambush him either. The works council must agree to a new working-hours arrangement. If he introduces it without that agreement, the decision can be annulled. A flawed plan sold as sound is therefore a risk for him too.\n\nAsk for an hour alone with him this week. Show the data: the timing of the handover and the 6% loss. Then offer a way out: move the handover 45 minutes, or let the shifts overlap on the bottleneck, and the schedule can still work.\n\nSimply say: “I can present the plan with this change. I cannot present it as it is and tell the works council it is sound.” If he does not accept that, you had better lose this assignment than your name.',
+          },
+          ask: ['r3', 'r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A plant director hired Vantage to “roll out” a new shift pattern he has already announced. Your analysis shows it will cost about 6% of output on the bottleneck line, the line that limits the output of the whole plant, because the handovers between shifts fall in the busiest hour. He pays your invoice, and he has asked you to present “support for the plan” to the works council, the elected employee body, next week.\n\nWhat to do next. Don’t present something you don’t believe, and don’t ambush him either. Remember that the works council has a consent right on working-hours schemes (Article 27 of the Dutch Works Councils Act): if he goes ahead without its consent, the council can make the decision void by invoking that in writing (Article 27(5)). So a flawed plan sold as sound is a risk for him too.\n\nAsk for an hour alone with him this week. Show the data: the handover timing and the 6% loss. Then offer a way forward: move the handover by 45 minutes, or overlap the shifts on the bottleneck, and the pattern can still work.\n\nSay plainly: “I can present the plan with this change. I can’t present it as it stands and tell the works council it’s sound.” If he doesn’t accept that, it is better to lose this assignment than your name.\n\nHow to say a clear no and offer a trade is in Negotiating and holding your ground (Saying no and offering a trade).',
-      },
       said: 'What you hear in projects: “We just need you to confirm what we’ve already decided.”',
       recall: [
         {
@@ -1193,6 +1586,29 @@ export default {
           ],
           answer: 'Ask permission and show them the text first',
           why: 'The story is partly theirs; permission keeps the relationship and the confidentiality intact.',
+        },
+        {
+          q: 'Which situations are a conflict of interest? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Working for two competing manufacturers on the same subject',
+            'Sending an invoice after the project',
+            'Being hired to confirm a decision already made',
+            'Advising a client in a sector you know a lot about',
+            'Advising on a follow-up project you would carry out yourself',
+          ],
+          answers: [
+            'Working for two competing manufacturers on the same subject',
+            'Being hired to confirm a decision already made',
+            'Advising on a follow-up project you would carry out yourself',
+          ],
+          why: 'Working for two competitors on the same subject, being hired to confirm a decision and advising on a project you carry out yourself all bend your advice. An invoice after the job or a client in his own sector do not.',
+        },
+        {
+          q: 'Put the steps with the plant director in the order in which you take them.',
+          kind: 'order',
+          items: ['Ask for an hour alone with him', 'Show the data: timing of the handover and the loss', 'Offer a way out, such as moving the handover', 'Say what you can and cannot present'],
+          why: 'First a one-to-one conversation, then show the data, then offer a way out, and finally say what you can and cannot present.',
         },
       ],
       situation: {
@@ -1250,17 +1666,71 @@ export default {
           why: 'Anything about an identifiable person is personal data, also work data.',
         },
       ],
-      teach: [
-        'You handle a lot of client data: production figures, costs, customer names, and often personal data: anything about a person you can identify, such as an operator’s stop times, a planner’s output or someone’s absence.\n\nPersonal data falls under the GDPR, the European data protection regulation. It applies to work data too, not only to private details.',
-        'When you process personal data on the client’s behalf, the client usually remains responsible and you act for him. The GDPR then requires a processor agreement (Article 28): what you may do with the data, how you protect it and when you delete it.\n\nMany clients also ask you to sign a non-disclosure agreement, NDA, on all their information. Read both before week 1, not after.',
-        'Data minimisation: ask only for the data the question needs. To see whether changeovers cause the stops, you need stops per shift, not per named operator.\n\nWhere you need detail, pseudonymise: replace names with codes such as “operator A”. Store data where the agreement says, usually the client’s own systems, not your private laptop or a free cloud tool, and delete it at the end.',
-        'Watch the works council too. A system that can monitor staff performance, or rules on processing staff data, may need its consent (Dutch Works Councils Act, Article 27(1) under k and l).\n\nSo before you build a performance dashboard per person, ask HR whether the works council needs to be involved. Grid operators add security rules for network data; ask on day one.',
-        'When you share lessons later, anonymise properly: in a small sector “a cable maker in Twente” may identify the client. And don’t paste client data into a public AI tool unless the client has agreed.\n\nWhere people disagree: some clients want all data to stay on their premises; others accept a secure shared folder.\n\nA sharp question: “If this file leaked tomorrow, who would be harmed?”',
+      parts: [
+        {
+          id: 'personal',
+          title: 'Personal data and the GDPR',
+          teach: [
+            'You work with a lot of client data: production figures, costs, customer names and often personal data. That is anything about a person you can identify, such as an operator’s stop times, a planner’s output or someone’s sickness absence.\n\nPersonal data falls under the GDPR, the General Data Protection Regulation (AVG in Dutch). It applies to work data too, not just to private matters.',
+            'If you process personal data on behalf of the client, the client usually stays responsible and you work for him. The GDPR then requires a processor agreement: what you may do with the data, how you protect it and when you delete it.\n\nMany clients also ask you to sign a non-disclosure agreement (NDA) covering all their information. Read both before week 1, not after.',
+          ],
+          why: [
+            'A person deserves protection because data about him can harm him: a low score can affect his job. That is why everything traceable to him counts, even if it consists only of work figures.',
+            'The client decides why and how the data is used, so he stays responsible. When you work on his behalf, he must be able to show you handle it with care, and you record that in an agreement.',
+          ],
+          simpler: [
+            'A photo of a queue is not sensitive, but a photo in which you recognise someone you know is. It is about recognisability. Stop times without a name say nothing about a person, stop times with a name do, and the stricter rules then apply.',
+            'A plumber in your house works under your rules: he may not rummage in your drawers and must return the key. A processor agreement fixes that for data: what you may do with it, how you keep it and when you hand it back.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'minimum',
+          title: 'Ask for less data',
+          teach: [
+            'Data minimisation: ask only for the data your question needs. To see whether changeovers cause the stops, you need stops per shift, not per named operator.\n\nIf you do need detail, pseudonymise: replace names with codes such as “operator A”. Keep data where the agreement says, usually in the client’s systems, not on your own laptop or in a free cloud tool, and delete it at the end.',
+          ],
+          why: [
+            'Data you do not have cannot leak or be misused. A code instead of a name still lets you see patterns, while the person is not directly recognisable.',
+          ],
+          simpler: [
+            'Someone delivering a parcel does not need to know what is inside, only the address. In the same way you ask only for the data your question needs. What you do not have you cannot lose, and that protects the client and the people in the data.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'works',
+          title: 'The works council and security',
+          teach: [
+            'Also watch the works council, the elected representation of employees. A system that can track employee performance, or an arrangement for processing personnel data, may need the council’s consent.\n\nSo ask HR, before you build a performance dashboard per person, whether the council has to be involved. Grid operators also have security rules for grid data; ask on day one.',
+          ],
+          why: [
+            'A system that tracks employees changes the balance of power on the shop floor. That is why the law wants their representatives to co-decide before it is introduced.',
+          ],
+          simpler: [
+            'If a shop wants to hang cameras above the tills, it first discusses it with the staff, because it affects their work. A dashboard with scores per employee works the same: talk to their representatives before you build.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'share',
+          title: 'What you share later',
+          teach: [
+            'If you share lessons later, anonymise well: in a small sector “a cable maker in Twente” can already give the client away. And do not paste client data into a public AI tool unless the client has agreed.\n\nWhere people differ: some clients want all data to stay in house; others accept a secure shared folder. A sharp question: “If this file leaks tomorrow, who gets harmed?”',
+          ],
+          why: [
+            'A description is already recognisable if only a few companies match it. A public AI tool keeps what you enter in a place the client does not control, so control is gone.',
+          ],
+          simpler: [
+            'In a small village everybody knows who “the baker with the red car” is, even without a name. A description that is too precise gives away a client in a small sector. And pasting something into a public tool is like leaving a letter lying in the street.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A food factory asks Vantage to analyse three months of stop logs “per operator, so we see who is slow”. The file contains names, shifts and every stop.\n\nThe names make this personal data, and a ranking per person looks like tracking performance. You raise it before you start: “I would like to sign a processor agreement, and I suggest we first look at stops per shift and per cause. If we later do need individual data, we pseudonymise it and check with HR whether the works council has to be involved.”\n\nThe plant manager agrees. You work in the client’s own environment. The analysis shows that 70% of the stop time is around changeovers, a process problem, not a people problem. The question “who is slow” disappears, and with it the need for names.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A food plant asks Vantage to analyse three months of stop logs “per operator, so we can see who is slow”. The file has names, shifts and every stop.\n\nThe names make this personal data, and a ranking per person looks like performance monitoring. You raise it before you start: “I’d like to sign a processor agreement, and I suggest we look at stops per shift and per cause first. If we need individual data later, we pseudonymise it and check with HR whether the works council has to be involved.”\n\nThe plant manager agrees. You work in the client’s own environment. The analysis shows that 70% of stop time falls around changeovers, a process issue, not a people issue. The question “who is slow” disappears, and so does the need for names.',
-      },
       said: 'What you hear in projects: “Here’s the HR file with names. Just see what you can find.”',
       recall: [
         {
@@ -1286,6 +1756,24 @@ export default {
           options: ['On your own laptop, so you can keep working offline', 'In a free cloud tool that is easy to share with the client', 'In an e-mail folder, sorted per client', 'Where agreed, such as on the client’s own systems'],
           answer: 'Where agreed, such as on the client’s own systems',
           why: 'The processor agreement or NDA sets where data may live; private tools are a common leak.',
+        },
+        {
+          q: 'Which term goes with which description?',
+          kind: 'match',
+          pairs: [
+            ['Personal data', 'Anything about a person you can identify'],
+            ['GDPR', 'The European privacy law, also for work data'],
+            ['Processor agreement', 'Sets out what you may do with the client’s data'],
+            ['Non-disclosure agreement', 'You sign that you keep all the client’s information secret'],
+          ],
+          why: 'Personal data is identifiable data about a person, the GDPR is the privacy law, the processor agreement sets what you may do with the data, and an NDA keeps information secret.',
+        },
+        {
+          q: 'Which things does the consultant do well in the stop-log example? Select all that apply.',
+          kind: 'all',
+          options: ['Sign a processor agreement beforehand', 'Build a ranking per named operator', 'Work in the client’s own environment', 'Take the file on your own laptop'],
+          answers: ['Sign a processor agreement beforehand', 'Work in the client’s own environment'],
+          why: 'A processor agreement beforehand, looking first per shift and working in the client’s environment limit the data and the risk. Building a ranking per person does not answer the question any better.',
         },
       ],
       situation: {
@@ -1347,19 +1835,73 @@ export default {
           why: 'With a plain wrong you know what to do; with a dilemma every option costs something.',
         },
       ],
-      teach: [
-        'An ethical dilemma is a choice where two legitimate values clash: loyalty to the sponsor against honesty to the team, helping fast against staying independent. Rules rarely settle it, so you need a way to think it through.\n\nA plain wrong, such as falsifying data, is not a dilemma. You simply don’t do it, as in Independence and ethics.',
-        'Four steps. Name the dilemma in one sentence. List who is affected: the sponsor, the staff, another client, you. Find at least three options, not just yes or no.\n\nThen test each option. Could I explain it to the person most affected? The newspaper test: would I be at ease reading it in the paper tomorrow? And the invoice test from Independence and ethics. Decide, and write down why.',
-        'Common cases. The sponsor asks which team lead should go: you weren’t hired to assess individuals, so say so and describe what the roles need. A supplier you may recommend offers hospitality, such as match tickets or a dinner: decline while the advice is open.\n\nYou see a safety rule broken: that isn’t a dilemma. You stop it and report it.',
-        'Quieter cases: a success fee that rewards a high savings figure you help calculate, covered in Value pricing and its critics; a competitor of your client asking for the same project; being asked to present a decision as more open than it is.\n\nIn each, disclose early and offer the client a real choice.',
-        'Talk to a peer before you decide. Peer consultation, a structured talk with fellow consultants about a case, exposes blind spots and the stories we tell ourselves. Professional bodies such as the Ooa, the Dutch association of management consultants, promote it.\n\nWhere people disagree: some want detailed rules for every case; others say judgement can’t be written down.\n\nA sharp question: “Which option would I choose if everyone could watch?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'What a dilemma is',
+          teach: [
+            'An ethical dilemma is a choice in which two legitimate values collide: loyalty to the sponsor against honesty towards the team, helping fast against staying independent. No option is clean. Rules seldom settle it, so you need a way to think it through.\n\nSomething that is simply wrong, such as falsifying data, is not a dilemma. You just do not do it.',
+          ],
+          why: [
+            'In a dilemma every choice gains something and costs something, because both values are justified. That is why a rule does not settle it: you must choose which loss you can best defend.',
+          ],
+          simpler: [
+            'You promised a friend to help with a move and your child falls ill that day. Both duties are justified, and choosing one costs you something with the other. Such a choice is a dilemma. Pocketing a till receipt is not: you simply do not do it.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'steps',
+          title: 'Four steps to think it through',
+          teach: [
+            'Four steps. Name the dilemma in one sentence. List who is affected: the sponsor, the employees, another client, you. Look for at least three options, not just yes or no.\n\nThen test each option. Can I explain it to the person hit hardest? The newspaper test: could I calmly read it in tomorrow’s paper? And the invoice test: can the client lay my reasoning next to my invoice? Decide, and write down why.',
+          ],
+          why: [
+            'Under pressure you see only two ways out, yes or no. One sentence forces you to be precise, and a list of those affected shows whom you forget. Three options break the either-or open.',
+          ],
+          simpler: [
+            'Someone facing a difficult choice writes on a sheet: what is the problem, who does it affect, what can I do? On paper you see more options than in your head. Then you ask: can I explain this to whoever is hit hardest? That question is the test.',
+          ],
+          ask: ['r0', 'r5'],
+        },
+        {
+          id: 'cases',
+          title: 'Common cases',
+          teach: [
+            'The sponsor asks which team leader should go: you were not hired to assess people, so say so and describe what the roles demand. A supplier you might recommend offers hospitality, such as tickets for a match or a dinner: decline them while the advice is running.\n\nYou see a safety rule being broken: that is not a dilemma. You step in and report it.',
+            'Quieter cases: a success fee that rewards a high savings figure you help calculate yourself; a competitor of your client who wants the same project; being asked to present a decision as more open than it is.\n\nIn any case, raise it early and give the client a real choice.',
+          ],
+          why: [
+            'A gift creates a feeling of obligation, even when you do not want it. That works unconsciously, so the only safe time to accept anything is after your advice has ended.',
+            'Quiet cases only become a problem when they surface later. Raising them early gives the client the chance to decide with you, instead of discovering afterwards that you kept something quiet.',
+          ],
+          simpler: [
+            'A teacher who accepts a present from a pupil just before the grade is no longer unbiased, even if he says he is. So he declines or waits until after the assessment. A consultant does the same with tickets or a dinner.',
+            'A quiet mistake in your accounts gets bigger if you hide it and smaller if you report it at once. Interests work the same: name them early and the client decides along. Whoever waits lets the client find out afterwards that there was something.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'peer',
+          title: 'Talk to a peer',
+          teach: [
+            'Talk to a peer before you decide. Peer consultation is a structured conversation with fellow consultants about a case. It exposes blind spots and the stories we tell ourselves. Professional bodies such as the Ooa, the Dutch professional association of organisation consultants, encourage it.\n\nWhere people differ: one wants detailed rules for every case; another says judgement does not fit on paper. A sharp question: “Which option would I choose if everyone could watch?”',
+          ],
+          why: [
+            'Explaining aloud forces you to put your reasoning in order, and another person sees what your own interest hides from you. Your own story always sounds more reasonable from the inside than from the outside.',
+          ],
+          simpler: [
+            'Someone writing a text no longer sees his own mistakes and has someone else read it. That person sees at once what you skim over. A colleague on an ethical choice does the same: he sees the gap in your reasoning that you no longer see yourself.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Week 9 at a plastics factory. The plant director asks you over coffee: “Between us, which of my three team leaders should I keep after the reorganisation? You have seen them work.”\n\nThe team leaders have been open with you for two months, also about their doubts. Your assignment is about changeover times, not about people. The director pays your invoice and could extend your assignment.',
+            ask: 'What would you do?',
+            reveal: 'Name the dilemma: loyalty to the director who hired you against the trust of the team leaders who opened up to you.\n\nOptions: refuse flatly; give him your ranking in confidence; describe what the new roles demand and what you saw in the joint work, and tell the team leaders what you share; recommend a proper assessment through HR.\n\nTest: could you explain a secret ranking to the team leaders? No. Choose the third and fourth options together: “I was not hired to assess people, and they spoke to me in confidence. I can describe what the roles demand and what worked on the floor, and suggest how HR can assess fairly.”',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Week 9 at a plastics plant. The plant director asks you over coffee: “Between us, which of my three team leaders should I keep after the reorganisation? You’ve seen them work.”\n\nThe team leaders have been open with you for two months, including about their doubts. Your contract is about changeover times, not about people. The director pays your invoice and could extend your assignment.',
-        ask: 'What would you do?',
-        reveal: 'Name the dilemma: loyalty to the director who hired you against the trust of the team leaders who opened up to you.\n\nOptions: refuse outright; give him your ranking in confidence; describe what the new roles need and what you saw in shared work, and tell the team leaders what you share; recommend a proper assessment through HR.\n\nTest: could you explain a secret ranking to the team leaders? No. Choose the third and fourth options together: “I wasn’t hired to judge people, and they spoke to me in trust. I can describe what the roles need and what worked on the floor, and suggest how HR can assess it fairly.”',
-      },
       said: 'What you hear in projects: “Between us, who would you keep?”',
       recall: [
         {
@@ -1385,6 +1927,19 @@ export default {
           options: ['Yes; weigh the sponsor’s interest against the operators’', 'No; safety comes first, so you stop it and report it', 'Yes; put the choice to the operators themselves', 'No; that is the client’s business, so you leave it to him'],
           answer: 'No; safety comes first, so you stop it and report it',
           why: 'Safety is not something you trade off; you act at once.',
+        },
+        {
+          q: 'Which situations are a real dilemma, with two good values colliding? Select all that apply.',
+          kind: 'all',
+          options: ['Loyalty to the sponsor against honesty towards the team', 'Falsifying data to keep the sponsor happy', 'Helping fast against staying independent', 'Hiding a mistake in your own calculations'],
+          answers: ['Loyalty to the sponsor against honesty towards the team', 'Helping fast against staying independent'],
+          why: 'Loyalty against honesty and helping fast against staying independent are dilemmas. Falsifying data or hiding a mistake is simply wrong, so not a dilemma.',
+        },
+        {
+          q: 'Put the four steps for an ethical dilemma in the right order.',
+          kind: 'order',
+          items: ['Name the dilemma in one sentence', 'List who is affected', 'Look for at least three options', 'Test each option and decide, with the reason written down'],
+          why: 'First name the dilemma in one sentence, then list who is affected, then look for at least three options, and then test each option and decide.',
         },
       ],
       situation: {
@@ -1430,19 +1985,84 @@ export default {
           why: 'Disagreement is normal; being asked to put your name to something false is the line.',
         },
       ],
-      teach: [
-        'Sometimes the right ethical choice is to end the assignment: withdrawal. Typical reasons: the client insists you misrepresent data, your report is used to justify a decision your evidence contradicts, or you can no longer add value.\n\nStopping a project for business reasons is in Close (Stopping early). This lesson is about you stepping out.',
-        'Walking away is the last step, not the first. Raise it alone with the sponsor. Put your concern in writing, factually. Offer an alternative you can stand behind. Give a reasonable moment to decide.\n\nTalk to a peer before the final step. Most conflicts end earlier, because a clear, calm “I can’t sign this; I can sign that” is often enough.',
-        'If you do withdraw, check the termination clause in your contract: the notice period and what is paid for work done. Hand over what you have, so the client loses nothing. Write a short, factual letter, without accusations.\n\nConfidentiality continues after you leave. No public fight, no stories at the next networking event.',
-        'Professional codes help you hold the line. In the Netherlands the Ooa, the association of management consultants, has a code of conduct and a disciplinary procedure. It also offers the international Certified Management Consultant title, CMC, certified in the Netherlands by the body CIIO.\n\nMembership is voluntary: unlike lawyer or chartered accountant, management consultant is not a protected title. Check the current code on ooa.nl.',
-        'Protect yourself too. Professional liability insurance covers claims for mistakes in your advice. A liability cap in your general terms limits what a client can claim, often to the fee of the assignment.\n\nWhere people disagree: some walk early to protect their name; others stay longer to limit the damage for the client.\n\nA sharp question: “What would I have to sign that I couldn’t defend?”',
+      parts: [
+        {
+          id: 'when',
+          title: 'When you withdraw',
+          teach: [
+            'Sometimes the right ethical choice is to end the assignment: withdrawal. Typical reasons: the client keeps demanding that you misrepresent data, your report is used to justify a decision your evidence contradicts, or you can no longer add value.\n\nStopping a project for business reasons is something else. Here it is about you stepping out.',
+          ],
+          why: [
+            'Your name and your judgement are what a client buys. If you have to vouch for something that is not true, you damage that for all clients, and leaving costs less than staying.',
+          ],
+          simpler: [
+            'An accountant who must sign annual accounts that are not right refuses. His signature is his worth. A consultant puts his name under a report. If he has to defend something the data contradicts, he would rather step out of the assignment.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'steps',
+          title: 'Withdrawing is the last step',
+          teach: [
+            'Withdrawing is the last step, not the first. First raise it one-to-one with the sponsor. Put your concern in writing, factually. Offer an alternative you can stand behind. Give a reasonable moment to decide.\n\nTalk to a peer before the last step. Most conflicts end earlier, because a clear, calm “I cannot sign this; I can sign that” is often enough.',
+          ],
+          why: [
+            'A sponsor given a way out one-to-one does not have to lose face and can come round. Putting it in writing makes it serious and later shows what you said when.',
+          ],
+          simpler: [
+            'A manager who wants to let a poorly performing colleague go first talks to him, then records in writing what is wrong and allows a chance to improve. Only then comes dismissal. Withdrawing from an assignment follows the same staircase: first talk, then write, only then leave.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'leave',
+          title: 'How you leave',
+          teach: [
+            'If you do withdraw, look at the termination clause in your contract: the notice period and what you get for work done. Hand over what you have, so the client loses nothing. Write a short, factual letter, without accusations.\n\nConfidentiality continues after you have gone. No public fight, no stories at the next networking event.',
+          ],
+          why: [
+            'The client has done nothing to deserve the loss of the work with your departure. A handover limits his damage, and staying factual protects your name when he tells the story later.',
+          ],
+          simpler: [
+            'Someone leaving a rented house keeps to the notice period, leaves the house tidy and does not speak badly of the landlord afterwards. That keeps a door open. A consultant who withdraws hands over his work and stays confidential.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'codes',
+          title: 'Professional codes and titles',
+          teach: [
+            'Professional codes help you hold the line. In the Netherlands the Ooa, the professional association of organisation consultants, has a code of conduct and a disciplinary scheme. It also offers the international title Certified Management Consultant (CMC), certified in the Netherlands by the institute CIIO.\n\nMembership is voluntary: unlike lawyer or registered accountant, organisation consultant is not a protected title. See ooa.nl for the current code.',
+          ],
+          why: [
+            'A protected title rests on a law, a voluntary code on the will of the profession itself. Without legal force the code works mainly through reputation and mutual agreement.',
+          ],
+          simpler: [
+            'A family doctor may only use that title with a degree and registration. Someone calling himself a coach need not prove anything. Organisation consultant is like that second case: anyone may say it. A code of conduct is then proof that you bind yourself to rules voluntarily.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'protect',
+          title: 'Protect yourself',
+          teach: [
+            'Protect yourself too. Professional liability insurance covers claims for mistakes in your advice. A liability cap in your general terms limits what a client can claim, often to the fee of the assignment.\n\nWhere people differ: one leaves early to protect his name; another stays longer to limit the damage for the client. A sharp question: “What would I have to sign that I cannot defend?”',
+          ],
+          why: [
+            'One big claim can destroy a one-person firm, even for a small mistake. Insurance and a cap make the outcome of a mistake limited and predictable.',
+          ],
+          simpler: [
+            'A cyclist with insurance and a helmet knows that a fall will not cost him all his savings. Insurance and a cap in the terms do that for a consultant: the damage of one mistake stays limited, and he can keep working calmly.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Week 10 at a grid operator. Your diagnosis shows that the contractor in the field causes about a third of the cancelled jobs. The sponsor wants to use your report to give exactly that contractor all the field planning. He asks you to drop that chapter: “Otherwise I will find a more flexible consultant.”\n\nYour contract has a 30-day notice period and payment for days worked. Twelve of the 20 days are done.',
+            ask: 'What would you do?',
+            reveal: 'First the steps: ask for an hour alone with him, show the data, offer a factual wording that also mentions the contractor’s recent improvement. Put your position in writing.\n\nIf he sticks to it: talk to a peer, and then withdraw. A short letter: “I cannot deliver the report without this chapter.” Give notice according to the contract, hand over the data and the analysis done, invoice the twelve days worked.\n\nAfterwards keep everything confidential. Losing the last eight days of work costs less than a report with your name on it that you cannot defend.',
+          },
+          ask: ['r3', 'r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Week 10 at a grid operator. Your diagnosis shows the field contractor causes about a third of the cancelled jobs. The sponsor wants to use your report to justify giving that same contractor all field planning. He asks you to drop that chapter: “Or I’ll find a consultant who is more flexible.”\n\nYour contract has a 30-day notice period and payment for days worked. Twelve of 20 days are done.',
-        ask: 'What would you do?',
-        reveal: 'First the steps: ask for an hour alone, show the data, offer a factual wording that also names the contractor’s recent improvement. Put your position in writing.\n\nIf he still insists: talk to a peer, then withdraw. A short letter: “I can’t deliver the report without this chapter.” Give notice under the contract, hand over the data and the analysis done, invoice the twelve days worked.\n\nAfterwards, keep everything confidential. Losing the last eight days of work costs less than a report with your name on it that you can’t defend.',
-      },
       said: 'What you hear in projects: “If you won’t change it, I’ll find someone who will.”',
       recall: [
         {
@@ -1473,6 +2093,29 @@ export default {
           options: ['It limits what the client can claim from you', 'It caps the number of days you may bill the client', 'It sets the most the client must ever pay you', 'It also applies to damage caused by your gross negligence'],
           answer: 'It limits what the client can claim from you',
           why: 'It sets a ceiling on damages, often the fee of the assignment.',
+        },
+        {
+          q: 'Which reasons are good grounds for withdrawing? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The client keeps demanding that you misrepresent data',
+            'The sponsor disagrees with one of your findings',
+            'Your report is used for a decision your evidence contradicts',
+            'The project is a week behind schedule',
+            'You can no longer add value',
+          ],
+          answers: [
+            'The client keeps demanding that you misrepresent data',
+            'Your report is used for a decision your evidence contradicts',
+            'You can no longer add value',
+          ],
+          why: 'Misrepresenting data, a report used against your own evidence and no longer being able to add value are grounds. A finding the sponsor disagrees with or a week’s delay are not.',
+        },
+        {
+          q: 'Put the steps of withdrawing in the right order.',
+          kind: 'order',
+          items: ['Raise it one-to-one with the sponsor', 'Put your concern in writing, factually', 'Talk to a peer', 'Give notice according to the termination clause', 'Hand over the work done'],
+          why: 'First one-to-one with the sponsor, then your concern in writing, then a peer, then give notice according to the contract, and finally hand over the work done.',
         },
       ],
       situation: {
@@ -1529,17 +2172,71 @@ export default {
           why: 'People hire who they have seen work, or who someone they trust has seen work.',
         },
       ],
-      teach: [
-        'An account is a client organisation you work with over time, across several projects and people. Growing it is not selling: it is doing the work so well, and so visibly, that the next problem comes to you.\n\nA second project at a client you know costs a few hours of conversation; a new client can take months of meetings and proposals. That is why most established consultants get most of their work from people who already know them.',
-        'Do a follow-up after the project ends: a call at 3 months and a visit at 6. “How is the cancellation rate holding? Anything slipping?” No invoice, no pitch.\n\nIt protects the result, and it is often when clients mention the next problem: “Now that planning works, our warehouse is the mess.” You heard it first. The follow-up routine itself is in Close (Follow-up and the next project).',
-        'That is an adjacent problem: close to the one you solved, and seen while doing the work, like the maintenance backlog (repairs still waiting) behind the line stops, or the poor data behind the planning issues. Adjacent problems are the honest route to more work.\n\nNote them, and raise them once, usually at close-out, the final meeting where you hand over the results: “Two things I saw outside our scope that you should know about.” Then let the client decide whether they want help, and from whom.',
-        'Widen the relationships. If you only know the sponsor, the account ends when she changes jobs.\n\nBuild real contact with two or three others: the controller who checks the numbers, the line manager who owns the benefit, the IT lead. Not over lunches, but by being useful to them in the project.\n\nAnd when someone you worked with moves to another company, congratulate them; that is often where your next client comes from.',
-        'The other source is a referral: a client who tells a colleague elsewhere “call her”. Referrals come from results people can repeat in one sentence, so give them that sentence: “cancellations from 14% to 9%”.\n\nWhat goes wrong: disappearing after the last invoice, or pitching at every meeting. Opinions differ on free follow-up; an hour is goodwill, a week is unpaid work.\n\nA sharp question at close-out: “Who else should hear about this result?”',
+      parts: [
+        {
+          id: 'source',
+          title: 'Where new work comes from',
+          teach: [
+            'An account is a client organisation you work with over a longer time, across several projects and people. Growing an account is not selling: it is doing the work so well and so visibly that the next problem comes to you by itself.\n\nA second project at a client you know takes a few hours of talking. A new client can take months of conversations and proposals. That is why most established consultants get the bulk of their work from people who already know them.',
+            'The other source is a referral: a client telling a colleague elsewhere “call her”. Those come from results people can repeat in one sentence, so give them that sentence: “cancellations from 14% to 9%”.\n\nWhat goes wrong: vanishing after the last invoice, or selling something in every meeting.',
+          ],
+          why: [
+            'A client who already knows your work no longer has to guess whether you are good. That saves him searching and you selling, so the next project is cheaper for both sides.',
+            'People only recommend what they can easily retell. A result in one sentence is so easy to pass on that it spreads by itself.',
+          ],
+          simpler: [
+            'A baker you know you choose again without asking around. A new baker takes effort to find out about. A second project at a known client works like that: it takes a few hours of talking, a new client takes months of conversations.',
+            'You recommend a restaurant with a sentence that sticks: the best pasta in town. A consultant is passed on in the same way: with a result in one sentence that a client can easily retell to a colleague.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'followup',
+          title: 'Following up after the project',
+          teach: [
+            'Arrange follow-up when the project is done: a call after 3 months and a visit after 6. “How is the cancellation rate holding? Is anything slipping back?” No invoice, no pitch.\n\nIt protects the result, and it is often the moment when clients name the next problem: “Now the planning works, our warehouse is a mess.” You heard it first.',
+          ],
+          why: [
+            'A result nobody maintains often slides back to the old habit. Looking in after a while protects the work, and the client notices it is about him and not about the invoice.',
+          ],
+          simpler: [
+            'A gardener who comes back after planting to see whether everything has taken shows that he cares about the garden. That is follow-up: checking that the result lasts, without an invoice. And often the owner then tells him what else he wants.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'adjacent',
+          title: 'Raising an adjacent problem',
+          teach: [
+            'An adjacent problem lies close to what you solved and was something you saw during the work, such as the maintenance backlog (waiting repairs) behind the line stops, or the poor data behind the planning problems. It is the honest route to more work.\n\nNote them, and raise them once, usually at the close-out, the last meeting in which you hand over the results: “Two things I saw outside our scope that you should know.” Then let the client decide whether he wants help, and from whom.',
+          ],
+          why: [
+            'During the work you see things the client does not see from within his busyness. Naming them once at the close-out feels like a service, while pressing again and again feels like a sales pitch.',
+          ],
+          simpler: [
+            'A plumber who fixes a broken tap and sees a pipe further on rusting says so once and lets you decide. That is not selling but helping. An adjacent problem works like that: seen during the work, mentioned once.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'broaden',
+          title: 'Knowing more people',
+          teach: [
+            'Broaden the relationships. If you know only the sponsor, the client relationship ends when she changes jobs. Build real contact with two or three others: the controller who guards the figures, the line manager who must deliver the yield, the IT lead. Not with lunches, but by being useful to them in the project.\n\nAnd when someone you worked with moves to another company, congratulate him: your next client often comes from there.',
+          ],
+          why: [
+            'A relationship with only the sponsor is as strong as her job. Each extra contact is a second thread that holds when the first snaps, and being useful in the project builds that thread.',
+          ],
+          simpler: [
+            'A bridge on one pillar collapses when that pillar goes. With more pillars it stays up. A client relationship with several people is stronger than one with only the sponsor: if one person leaves, the other contacts still exist.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'In June Vantage closed a successful project at a food producer: changeover times (the time to convert a line to the next product) 40% shorter. Since then, nothing. It is now October.\n\nYour sponsor, the operations manager, has just been promoted to plant director. During the project you saw that their maintenance is mostly reactive: repairing only when something breaks. About 60% of the maintenance hours go to breakdowns.\n\nWhat you do now. Congratulate her personally on the promotion and ask her for a coffee, not for a meeting. Start with the old result: “How are the changeovers holding?” If they have slipped, offer an hour of help, free.\n\nThen, if the moment is right: “When we worked on the lines, I saw that about 60% of the maintenance hours go to breakdowns. Is that on your list now?” Bring no proposal. If she is interested, propose a short diagnosis, like last time. And get to know the new operations manager who has taken over her old job.',
+          },
+          ask: ['r2', 'r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Vantage closed a successful project at a food producer in June: changeover times (the time to switch a line to the next product) down 40%. Since then, nothing. It is now October.\n\nYour sponsor, the operations manager, has just been promoted to plant director. During the project you noticed that their maintenance is mostly reactive, fixing things after they break: about 60% of maintenance hours go to breakdowns.\n\nWhat to do next. Congratulate her on the promotion, personally, and ask her for a coffee, not a meeting. Start with the old result: “How are the changeovers holding?” If they’ve slipped, offer an hour of help, free.\n\nThen, if the moment is right: “When we worked on the lines, I noticed about 60% of maintenance hours go to breakdowns. Is that on your list now?” Don’t bring a proposal.\n\nIf she is interested, suggest a short diagnostic, as last time. And get to know the new operations manager who took her old job.',
-      },
       said: 'What you hear in projects: “Funny you should call. We were just talking about our warehouse.”',
       recall: [
         {
@@ -1570,6 +2267,19 @@ export default {
           options: ['A problem near the one you solved, seen in the work', 'A problem you saw at the client’s competitor', 'Any new sales opportunity you spot at the client', 'A problem the client has already solved on its own'],
           answer: 'A problem near the one you solved, seen in the work',
           why: 'You have evidence for it and context the client trusts, so raising it is advice, not a pitch.',
+        },
+        {
+          q: 'Why is a second project at a known client more attractive than finding a new client? Select all that apply.',
+          kind: 'all',
+          options: ['A second project takes a few hours of talking', 'With an existing client you do not need to show results', 'The client already knows your work', 'An existing client automatically pays a higher rate', 'A new client takes months of conversations and proposals'],
+          answers: ['A second project takes a few hours of talking', 'The client already knows your work', 'A new client takes months of conversations and proposals'],
+          why: 'A second project takes a few hours of talking, the client already knows your work, and a new client takes months of conversations and proposals. Showing results is needed with every client.',
+        },
+        {
+          q: 'Put the steps from the example in order.',
+          kind: 'order',
+          items: ['Congratulate her and ask her for a coffee', 'Ask how the changeovers are holding', 'Mention the maintenance problem you saw', 'If she is interested, propose a short diagnosis'],
+          why: 'First congratulate and coffee, then discuss the old result, then mention the adjacent problem, and only if she is interested propose a short diagnosis.',
         },
       ],
       situation: {
@@ -1622,17 +2332,82 @@ export default {
           why: 'Selling, admin, writing and learning take 30–40% of the time, and nobody pays for those days.',
         },
       ],
-      teach: [
-        'Do the capacity maths first. About 200 working days remain after holidays, public holidays and sickness. Selling, admin, writing and learning take 30–40%. That leaves 120–140 billable days, the days a client pays for: a utilisation of 60–70%.\n\nAt €1,200 a day and 130 days, revenue is €156k before costs and tax. Plan on fewer in your first years, because you will sell more. It also means three or four clients at once, not eight.',
-        'Positioning is a choice of who you are for: “I help grid operators and manufacturers turn their performance numbers into steering that management acts on.”\n\nNarrow feels risky, but a narrow position is easier to remember and to recommend. A plant director won’t remember “a consultant”; he remembers “the one who fixed our cancellation rate”. How a narrow position becomes a visible point of view is in Thought leadership, level 3 of this topic.',
-        'A case history is your strongest material. One page each: the situation in numbers, what you did, the result in numbers, and a sentence from the client, with permission. “Cancellations from 14% to 9% in six months.”\n\nThree solid cases beat a website full of services. Collect the numbers and the permission at close-out; later is too late.',
-        'Build the network on purpose: former colleagues, clients who moved on, two or three partners who refer work to you and you to them.\n\nThen watch your pipeline: the conversations and proposals that will become work. If your win rate, the share of proposals that become work, is one in three and you need six projects a year, you need about 18 proposals. Track it monthly; when it dips, the empty months come about a quarter later.',
-        'Say no to the wrong work: outside your position, a sponsor who wants confirmation rather than change, or a price that only works if everything goes well. Script: “This isn’t where I’m strongest; I’d recommend someone who is.” A wrong project costs not just the days, but the case you could have built instead.\n\nA sharp question before you say yes: “Will this become a case I want to tell?”',
+      parts: [
+        {
+          id: 'capacity',
+          title: 'Work out your capacity',
+          teach: [
+            'First work out your capacity. After holidays, public holidays and sickness about 200 working days remain. Acquisition (finding new work), administration, writing and learning take 30 to 40%. That leaves 120 to 140 billable days, the days a client pays for: a utilisation (occupancy rate) of 60 to 70%.\n\nAt € 1,200 a day and 130 days your revenue is € 156k, before costs and tax. Count on less in the first years. It also means three or four clients at a time, not eight.',
+          ],
+          why: [
+            'A day of acquisition, writing a proposal or learning earns nothing that day but is needed to keep work coming. So only part of your working days ends up on an invoice.',
+          ],
+          simpler: [
+            'A taxi driver does not drive with a customer all day: he waits, fuels up and books rides. He earns only on the rides driven. A consultant also earns only on billable days, not on all working days.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'position',
+          title: 'Choose who you are for',
+          teach: [
+            'Positioning is choosing who you are for: “I help grid operators and manufacturers turn their performance figures into steering that management acts on.”\n\nNarrow feels risky, but a narrow position is easier to remember and to pass on. A plant director does not remember “a consultant”; he remembers “the one who got our cancellation rate down”.',
+          ],
+          why: [
+            'People remember a sharp picture and forget a broad one. Whoever gives the client one sentence is passed on; whoever does everything remains a name without a face.',
+          ],
+          simpler: [
+            'A restaurant known for one dish gets recommended, a restaurant that serves everything does not. A narrow position works like that: people know at once what to call you for, and pass it on.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'cases',
+          title: 'A one-page case',
+          teach: [
+            'A case history is your strongest material. One page per case: the situation in numbers, what you did, the result in numbers, and a sentence from the client, with permission. “Cancellations from 14% to 9% in six months.”\n\nThree solid cases beat a website full of services. Collect the numbers and the permission at close-out; later is too late.',
+          ],
+          why: [
+            'A before-and-after number persuades because it is not an opinion. A sentence from the client adds someone with no stake in your sales, and that makes it credible.',
+          ],
+          simpler: [
+            'A renovator shows before-and-after photos, plus a message from the resident. You believe it at once, because you see it and because someone else says it. A one-page case is such a before-and-after photo in words.',
+          ],
+          ask: ['r2', 'c2'],
+        },
+        {
+          id: 'network',
+          title: 'Network and pipeline',
+          teach: [
+            'Build your network deliberately: former colleagues, clients who moved on, two or three partners who send work to you and you to them.\n\nThen watch your pipeline: the conversations and proposals that will become work. If your win rate, the share of your proposals that become work, is one in three and you need six projects a year, you need about 18 proposals. Track it monthly; if it drops, the empty months arrive about a quarter later.',
+          ],
+          why: [
+            'What you put into the pipeline now only pays months later. A dip in proposals therefore shows in your diary only when it is already too late, which is why you count ahead.',
+          ],
+          simpler: [
+            'A farmer who sows today harvests only months later. If he sows too little he notices only at harvest. Proposals are like that: what you write now gives work only later, so you must calculate well in advance.',
+          ],
+          ask: ['r1', 'c3'],
+        },
+        {
+          id: 'no',
+          title: 'Saying no to the wrong work',
+          teach: [
+            'Say no to the wrong work: outside your position, a sponsor who wants confirmation instead of change, or a price that only works if everything goes right. This is how: “I am not the strongest at this; I will recommend someone who is.”\n\nA wrong project costs not only the days but also the case you could have built in that time. A sharp question before you say yes: “Will this be a case I want to tell?”',
+          ],
+          why: [
+            'A wrong project occupies days you could have spent on good work and yields no case that takes you further. Saying no therefore protects your position in the long run.',
+          ],
+          simpler: [
+            'A shop that takes every product becomes a junk shop. Whoever says no to what does not fit keeps a clear name. A consultant thus protects his position and the room for work that helps him on.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Your first year as Vantage. You have booked 60 billable days for the next six months, at two clients.\n\nA large engineering firm offers you 100 days of subcontracting, work under their contract with the end client, at € 850 a day, for general project administration on an IT migration over the coming year. A grid operator you would love to work for is talking about a diagnosis in three months, maybe 15 days at € 1,200.\n\nThis is how you weigh it up. Work it out. The subcontracting is € 85,000 and fills your diary: steady income, but at € 850, outside your position, and with almost no room left for the grid operator or for acquisition. With 60 days already booked, 100 more make 160 within about a year, more than the 120 to 140 you can really bill, and with no time to build cases.\n\nOptions: negotiate it down, for example two days a week for four months, about 35 days or € 29,750, which leaves room for the diagnosis and your network. Or say no and put the time into winning the grid operator. If money is tight, the half deal is the honest middle. Either way: decide on your position, not just on your diary.',
+          },
+          ask: ['r4', 'r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Your first year as Vantage. You have 60 billable days booked for the next six months, at two clients.\n\nA large engineering firm offers you 100 days of subcontract work, under their contract with the end client, at €850 a day, doing general project administration on an IT migration over the coming year. A grid operator you would love to work for is talking about a diagnostic in three months, perhaps 15 days at €1,200.\n\nHow to weigh it. Do the sums. The subcontract is €85,000 and fills your diary: steady income, but at €850, outside your position, and with almost no room left for the grid operator or for selling. With 60 days already booked, 100 more makes 160 within about a year, above the 120–140 you can really bill, with no time to build cases.\n\nOptions: negotiate it down, for example two days a week for four months, about 35 days or €29,750, which keeps room for the diagnostic and your network. Or decline and put the time into landing the grid operator.\n\nIf cash is tight, the partial deal is the honest middle. Either way, decide by your position, not only by the diary.',
-      },
       said: 'What you hear in projects: “So what is it exactly that you do?”',
       recall: [
         {
@@ -1667,6 +2442,62 @@ export default {
           options: ['It means fewer clients, so less work', 'It keeps any type of client and problem open to you', 'It lets you charge any price you like', 'It is easier to remember and to recommend'],
           answer: 'It is easier to remember and to recommend',
           why: 'Referrals depend on people knowing exactly when to think of you.',
+        },
+        {
+          q: 'When do you say no to an assignment? Select all that apply.',
+          kind: 'all',
+          options: ['The work falls outside your position', 'The client is big and has a well-known name', 'The sponsor wants confirmation instead of change', 'The price works if the project goes perfectly'],
+          answers: ['The work falls outside your position', 'The sponsor wants confirmation instead of change', 'The price works if the project goes perfectly'],
+          why: 'Outside your position, a sponsor who wants confirmation and a price that only works if everything goes right are reasons. A tight diary is not automatically one: decide on your position.',
+        },
+        {
+          q: 'In the example you have 60 days booked and an engineering firm offers 100 days. Why is that a problem?',
+          options: [
+            'Subcontracting is not allowed by law',
+            'You would work for a large firm instead of a small one',
+            'Together that is 160 days, more than the 120 to 140 you can bill',
+            '€ 850 a day is higher than your normal rate',
+          ],
+          answer: '€ 850 a day is higher than your normal rate',
+          why: 'Together that is 160 days within about a year, more than the 120 to 140 you can bill, and then there is no time left for acquisition or cases.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A colleague says he bills 200 days a year, because that is how much he works. What does he miss in his sum?',
+          options: [
+            'Public holidays and holidays do not count as working days',
+            'Acquisition and administration cost days that are not billable',
+            'A freelancer puts in more days than an employee',
+            'His day rate is too low for 200 days',
+          ],
+          answer: 'Acquisition and administration cost days that are not billable',
+          why: 'Acquisition, administration, writing and learning take 30 to 40% of his working days, so part of those 200 days is not billable.',
+        },
+        {
+          q: 'Which sentence is the best positioning for a new practice?',
+          kind: 'best',
+          options: [
+            'I help grid operators bring down the cancellation rate of their jobs',
+            'I help industrial companies become more efficient',
+            'I am building a broad practice in performance management',
+            'I am a consultant and can help many clients',
+          ],
+          answer: 'I help grid operators bring down the cancellation rate of their jobs',
+          close: 'I help industrial companies become more efficient',
+          why: 'The first sentence is narrow and shows who you work for and which problem you solve, so it is easy to remember and pass on. A broad sentence stays vague.',
+        },
+        {
+          q: 'Put the parts of a one-page case in the right order.',
+          kind: 'order',
+          items: ['The situation in numbers', 'What you did', 'The result in numbers', 'A sentence from the client, with permission'],
+          why: 'First the situation in numbers, then what you did, then the result in numbers, and finally a sentence from the client.',
+        },
+        {
+          q: 'Fewer of your proposals are being won and your pipeline dropped last month. When will you notice that in your diary?',
+          options: ['You do not notice; a dip in the pipeline has no effect', 'About a quarter later, when the empty months arrive', 'At once, the next day, because a proposal is immediate work', 'Not until your pipeline is full again'],
+          answer: 'At once, the next day, because a proposal is immediate work',
+          why: 'What you put in the pipeline now pays only months later, so the empty months arrive about a quarter after the dip.',
         },
       ],
       situation: {
@@ -1723,19 +2554,73 @@ export default {
           why: 'A point of view is a claim; a summary of trends is not.',
         },
       ],
-      teach: [
-        'Thought leadership means sharing a clear, useful point of view on a problem your clients have, so they think of you before they need you. A point of view says something people could disagree with.\n\n“Performance management matters” is not one. “Most OEE dashboards fail because nobody owns the weekly conversation, not because of the data” is.',
-        'Formats, from small to large: a short article once a month; a talk at a sector event; a breakfast session for clients; a small benchmark study, for example five questions to twenty planners on how they handle cancellations.\n\nMany advisers, following writers on professional firms such as David Maister, recommend generosity: give your ideas away. People hire you to apply them, not to hear them.',
-        'Build every piece from your own cases, anonymised and with permission, as in Client data and confidentiality. With three cases, write about what you saw in those cases and where it might not hold. Don’t sell a grand theory.\n\nThat is also the difference with a case history, from Building your own practice: the case proves a result; thought leadership explains a pattern.',
-        'It costs time. Writing and speaking come out of the 30–40% of non-billable time, alongside selling and admin. Budget it: two days a month is 24 days a year, roughly an eighth of your working days.\n\nMeasure conversations, not likes: clients who mention a piece, invitations to speak, calls that start with “I read your article”. It can take a year before that grows.',
-        'Where people disagree: some say every independent needs a weekly online presence; others find one strong piece a quarter, shared personally with twenty clients, works better.\n\nCommon failures: recycled trends, posting about yourself instead of the client’s problem, and stopping after three months.\n\nA sharp question before you publish: “Would a plant manager forward this to a colleague?”',
+      parts: [
+        {
+          id: 'pov',
+          title: 'A view people can argue with',
+          teach: [
+            'Thought leadership means sharing a clear, usable point of view on a problem your clients have, so that they think of you before they need you. A point of view says something people can disagree with.\n\n“Performance management is important” is not one. “Most OEE dashboards fail because nobody owns the weekly conversation, not because of the data” is.',
+          ],
+          why: [
+            'A point of view forces the reader to choose: yes or no. Only then does it stick and a conversation start. A general truth provokes no reaction, so it is forgotten at once.',
+          ],
+          simpler: [
+            'A reviewer who says a film was nice enough does not stick. One who says the second half ruins the film gets reactions. A point of view is a claim someone can argue against.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'build',
+          title: 'Give away, build on cases',
+          teach: [
+            'Forms, from small to large: a short article a month; a talk at an industry meeting; a breakfast session for clients; a small benchmark study (a comparison between companies), for example five questions to twenty planners about how they handle cancellations.\n\nMany consultants, following authors on consulting firms such as David Maister, recommend generosity: give your ideas away. People hire you to apply them, not to hear them.',
+            'Build every piece on your own cases, anonymised and with permission. With three cases you write about what you saw in those cases and where it may not hold. Do not sell a grand theory.\n\nThat is also the difference with a case: it proves a result. Thought leadership explains a pattern.',
+          ],
+          why: [
+            'Someone who shares his ideas shows how he thinks, which is exactly what a client wants to know before hiring anyone. The execution in his own company he cannot do himself anyway.',
+            'Your own cases are the only thing you have real evidence for. About what you saw yourself you speak honestly, while a grand theory promises more than three cases can carry.',
+          ],
+          simpler: [
+            'A chef who shares his recipes gets guests who want to eat at his place. The recipe itself does not make a dinner. Free ideas attract clients who want you there to make them work in their own kitchen.',
+            'A traveller who writes about the three countries where he lived is credible. A traveller who describes the whole world is not. Build on what you saw yourself, and say where it may not hold.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'cost',
+          title: 'It costs time: budget and measure',
+          teach: [
+            'It costs time. Writing and speaking come out of the 30 to 40% non-billable time, next to acquisition and administration. Budget it: two days a month is 24 days a year, about an eighth of your working days.\n\nMeasure conversations, not likes: clients who mention a piece, invitations to speak, calls that start with “I read your article”. It can take a year before that grows.',
+          ],
+          why: [
+            'Building attention works like saving: it pays off only when people see you more often. Likes say little about who might hire you, a call from a client says it works.',
+          ],
+          simpler: [
+            'A baker who hands out samples every Saturday sees more customers only after months. Counting how many people took a sample says little. How many new customers come says a lot. So measure conversations, not clicks.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'case',
+          title: 'Common mistakes and a plan',
+          teach: [
+            'Where people differ: one says every independent should be visible online weekly; another finds one strong piece a quarter, shared personally with twenty clients, works better.\n\nCommon mistakes: reheated trends, posting about yourself instead of about the client’s problem, and stopping after three months. A sharp question before you publish: “Would a plant manager forward this to a colleague?”',
+          ],
+          why: [
+            'A story gets forwarded when it says something useful about the reader’s problem. Whoever writes about himself or reheats a trend gives nobody a reason to forward it.',
+          ],
+          simpler: [
+            'A neighbour who keeps talking about himself is not invited. Someone who gives handy tips is. An article is for the reader: a tip he can pass on to a colleague, without it being about the writer.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Vantage, year 2. You have three solid cases: cancelled jobs at two grid operators, and changeovers at a food factory. Outside those clients few people know your name. A trade magazine for grid operators takes guest articles, and in spring there is an industry meeting.\n\nYou can spend about two days a month on it.',
+            ask: 'What would you plan for the next six months?',
+            reveal: 'Choose one point of view from your cases: “Cancelled jobs are a readiness problem, not a planning problem: the job is released before materials and permits are confirmed.”\n\nPlan: every month an article that builds on it, each with one anonymised example. In month 3 a guest article in the trade magazine. Offer a 20-minute talk for the spring meeting. A small benchmark: five questions to ten planners at different grid operators, with the results shared with everyone who took part.\n\nMeasure conversations, not clicks: aim for three new conversations with planning managers in month 6.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Vantage, year 2. You have three solid cases: cancelled jobs at two grid operators, and changeovers at a food plant. Few people outside those clients know your name. A trade magazine for grid operators accepts guest articles, and there is a sector event in the spring.\n\nYou can spare about two days a month.',
-        ask: 'What would you plan for the next six months?',
-        reveal: 'Choose one point of view from your cases: “Cancelled jobs are a readiness problem, not a planning problem: the job is released before materials and permits are confirmed.”\n\nPlan: one article a month built on it, each with one anonymised example. A guest article in the magazine in month 3. Offer a 20-minute talk for the spring event. A small benchmark: five questions to ten planners at different grid operators, results shared with everyone who took part.\n\nMeasure conversations, not clicks: aim for three new talks with planning managers by month 6.',
-      },
       said: 'What you hear in projects: “I read your piece on cancelled jobs. That’s exactly us.”',
       recall: [
         {
@@ -1763,6 +2648,38 @@ export default {
           options: ['A general theory of performance management', 'A claim about cases you have not yet done', 'What you saw in those cases, and its limits', 'A guarantee that your method works for others too'],
           answer: 'What you saw in those cases, and its limits',
           why: 'Claim no more than your evidence supports; it keeps you credible.',
+        },
+        {
+          q: 'Which statements are a point of view clients can argue against? Select all that apply.',
+          kind: 'all',
+          options: [
+            '“Performance management is important.”',
+            '“Most OEE dashboards fail because nobody owns the weekly conversation.”',
+            '“Cancelled jobs are a readiness problem, not a planning problem.”',
+            '“Good listening is important in consulting work.”',
+          ],
+          answers: [
+            '“Most OEE dashboards fail because nobody owns the weekly conversation.”',
+            '“Cancelled jobs are a readiness problem, not a planning problem.”',
+          ],
+          why: 'A point of view takes a side: a claim about why dashboards fail or why jobs are cancelled. “Performance management is important” and “listening matters” are truths nobody disagrees with.',
+        },
+        {
+          q: 'Which parts belong in the plan for the next six months? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A monthly article around one point of view, with an anonymised example',
+            'Track the number of likes per article as success',
+            'A guest article in the trade magazine in month 3',
+            'Write a general theory of performance management',
+            'Measure by new conversations with planning managers',
+          ],
+          answers: [
+            'A monthly article around one point of view, with an anonymised example',
+            'A guest article in the trade magazine in month 3',
+            'Measure by new conversations with planning managers',
+          ],
+          why: 'An article a month around one point of view, a guest article, a talk and a small benchmark, and measuring by conversations. Counting likes or writing a general theory does not fit the plan.',
         },
       ],
       situation: {
@@ -1811,19 +2728,84 @@ export default {
           why: 'For known, repeatable work the client buys efficiency, not new thinking.',
         },
       ],
-      teach: [
-        'David Maister (Managing the Professional Service Firm, 1993) splits work into three kinds. Brains work: new, complex problems, high fees, few people. Grey-hair work: problems the client has seen elsewhere, so he pays for experience. Procedure work: known, repeatable problems where the client buys efficiency.\n\nAs a type of work becomes well known, it moves from brains towards procedure, and prices fall.',
-        'Leverage is how much work you deliver through others: in large firms, the number of juniors per partner. Procedure work leverages well, brains work hardly.\n\nFor a one-person firm, leverage means associates, other independents who work under your contract; a packaged offer, such as a fixed three-week diagnostic; or tools that save hours. With an associate you might bill €1,150 a day, pay €900 and keep €250 for selling, quality and the risk you carry.',
-        'Client concentration is the share of your revenue that comes from your biggest client. Many advisers use a rule of thumb that one client above about a third, certainly above half, is a risk: losing it hurts, and saying no to it gets hard, which costs independence.\n\nIt is a rule of thumb, not a law. Track it every quarter.',
-        'In the Netherlands there is a second risk: false self-employment, working as an independent while the relationship looks like employment. Signals: long work for one client, under its direction, embedded in its team.\n\nThe tax authority resumed enforcing these rules (under the DBA Act) on 1 January 2025, with fines phased in, and many clients now limit how long they hire the same independent. Check the current rules with a tax adviser; they keep changing.',
-        'The choice: stay solo with brains and grey-hair work at a high rate, or build a small firm with associates and procedure work at a lower rate and more volume. Both work; mixing them without choosing usually doesn’t.\n\nWhere people disagree: some say an independent should never take associates, because quality is your name; others see it as the only way to grow.\n\nA sharp question: “Which part of my work could someone else do just as well?”',
+      parts: [
+        {
+          id: 'maister',
+          title: 'Maister’s three kinds of work',
+          teach: [
+            'David Maister (Managing the Professional Service Firm, 1993) divides work into three kinds. Brains work: new, complex problems, high rates, few people. Grey-hair work: problems the client has seen elsewhere, so he pays for experience. Procedure work: known, repeatable problems where the client buys efficiency.\n\nAs a kind of work becomes better known, it shifts from brains to procedure work, and prices fall.',
+          ],
+          why: [
+            'What is new almost nobody can do, so it costs a lot. As more firms know it, the client can compare and the cheapest wins, so the price falls.',
+          ],
+          simpler: [
+            'A new gadget is expensive because almost nobody can make it. As soon as many shops sell it, the price falls. Consulting work goes the same way: first new and expensive, later known and cheaper, and then routine takes its place.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'leverage',
+          title: 'Leverage and what you keep',
+          teach: [
+            'Leverage is how much work you deliver through others: at large firms the number of juniors per partner. Procedure work lends itself well to leverage, brains work hardly.\n\nFor a one-person firm leverage means: associates, other freelancers working under your contract; a fixed product, such as a three-week diagnosis; or tools that save hours. With an associate you might charge € 1,150 a day, pay € 900 and keep € 250 for acquisition, quality and the risk you carry.',
+          ],
+          why: [
+            'An associate delivers work you do not have to do yourself, at a lower rate than yours. The difference is your margin for the client contact, the quality and the risk.',
+          ],
+          simpler: [
+            'A hairdresser who hires an employee keeps part of what that employee earns for the chair, the customers and the quality. That difference is not profit for nothing but the price of being responsible for someone else’s work.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'concentration',
+          title: 'Too dependent on one client',
+          teach: [
+            'Client concentration is the share of your revenue that comes from your largest client. Many consultants use the rule of thumb that one client above about a third, and certainly above half, is a risk: if you lose him it hurts, and saying no to him becomes hard, which costs your independence.\n\nIt is a rule of thumb, not a law. Track it every quarter.',
+          ],
+          why: [
+            'Someone whose income depends on one client can say no only at a price he cannot afford. So he goes along sooner, even when the advice does not improve.',
+          ],
+          simpler: [
+            'A shop that gets half its revenue from one big buyer does everything to keep him happy, even when he becomes unreasonable. So your freedom to say no depends on how big your largest client is.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'fake',
+          title: 'False self-employment',
+          teach: [
+            'In the Netherlands there is a second risk: false self-employment, working as a freelancer while the relationship resembles employment. Signals: working long for one client, under his direction, embedded in his team.\n\nThe tax authority enforces these rules (under the DBA Act) again since 1 January 2025, with fines coming back step by step, and many clients now limit how long they hire the same freelancer. Check the current rules with a tax adviser; they keep changing.',
+          ],
+          why: [
+            'The rules look at how the relationship is in practice, not at what the contract says. Someone who works long, under direction and embedded looks like an employee, even if he sends an invoice.',
+          ],
+          simpler: [
+            'A duck is a duck, even if you call it a chicken. Someone working for years in a fixed place under the direction of the client behaves like an employee, even with his own company. Practice counts, not the name on the contract.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'choice',
+          title: 'Solo or a small firm',
+          teach: [
+            'The choice: stay solo with brains and grey-hair work at a high rate, or build a small firm with associates and procedure work at a lower rate and more volume. Both work; mixing without choosing usually does not.\n\nWhere people differ: one says a freelancer should never take on associates, because quality is your name; another sees it as the only way to grow. A sharp question: “Which part of my work could someone else do just as well?”',
+          ],
+          why: [
+            'A high rate suits few, experienced people; low rates require volume and a fixed way of working. Those are two different organisations, so being both at once gets in your way.',
+          ],
+          simpler: [
+            'A three-star restaurant has few tables and high prices, a snack bar turns over volume at low prices. A mix rarely works, because the kitchen, the staff and the way of working differ. So you choose a side.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Vantage, year 3. Revenue is € 170k, of which € 95k from one grid operator, where you have worked four days a week in the planning team for 14 months. You have a desk there and join their stand-ups.\n\nA food producer wants a three-week diagnosis, but you have no room. The grid operator offers another year on the same terms.',
+            ask: 'What do you weigh up, and what do you do?',
+            reveal: 'Concentration: € 95k of € 170k is about 56%, above half. Saying no to that client is now hard, and the pattern, long, four days, embedded, under their direction, is exactly what the rules on false self-employment look at.\n\nOptions: go back to two or three days with a clear deliverable instead of a place in the team; hand the routine planning support, by now procedure work, to an associate under your contract; set the diagnosis up as a fixed product, so you can sell it to the food producer in the freed-up days.\n\nTalk to a tax adviser before you sign another year.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Vantage, year 3. Revenue is €170k, of which €95k comes from one grid operator, where you have worked four days a week in the planning team for 14 months. You have a desk there and join their stand-ups.\n\nA food producer wants a three-week diagnostic, but you have no room. The grid operator offers another year on the same terms.',
-        ask: 'What would you weigh, and what would you do?',
-        reveal: 'Concentration: €95k of €170k is about 56%, above half. Saying no to that client is now hard, and the pattern, long, four days, embedded, under their direction, is exactly what the false self-employment rules look at.\n\nOptions: reduce to two or three days with a clear deliverable rather than a seat in the team; hand the routine planning support, by now procedure work, to an associate under your contract; package the diagnostic so you can sell it to the food producer in the freed days.\n\nTalk to a tax adviser before you sign another year.',
-      },
       said: 'What you hear in projects: “You’re practically part of the team. Why not just stay another year?”',
       recall: [
         {
@@ -1856,6 +2838,35 @@ export default {
           options: ['It moves from procedure towards brains, and prices rise', 'It moves from brains towards procedure, and prices fall', 'It stays brains work for as long as clients pay', 'It then mainly stays with large firms'],
           answer: 'It moves from brains towards procedure, and prices fall',
           why: 'Known work can be repeated by more people, so clients pay for efficiency.',
+        },
+        {
+          q: 'Which kind of work goes with which description?',
+          kind: 'match',
+          pairs: [
+            ['Brains work', 'New, complex problems, high rates'],
+            ['Grey-hair work', 'Problems the client saw elsewhere; he pays for experience'],
+            ['Procedure work', 'Known, repeatable problems; the client buys efficiency'],
+            ['Leverage', 'Delivering work through others, such as associates'],
+          ],
+          why: 'Brains work is new and complex, grey-hair work is what the client saw elsewhere and procedure work is known and repeatable, with leverage as the way to deliver work through others.',
+        },
+        {
+          q: 'Which points do you weigh up in the year 3 example? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The concentration is about 56%, above half',
+            'The pattern resembles false self-employment',
+            'One large client is safe, so signing another year is a given',
+            'You can hand routine planning work to an associate',
+            'You can offer the diagnosis as a fixed product in the freed-up days',
+          ],
+          answers: [
+            'The concentration is about 56%, above half',
+            'The pattern resembles false self-employment',
+            'You can hand routine planning work to an associate',
+            'You can offer the diagnosis as a fixed product in the freed-up days',
+          ],
+          why: 'The concentration of about 56% makes saying no hard, the pattern looks like false self-employment and routine work can go to an associate. That one client pays € 95k is in itself a risk, not safety.',
         },
       ],
       situation: {

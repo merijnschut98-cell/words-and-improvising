@@ -764,17 +764,79 @@ export default {
           why: 'In het begin beoordelen klanten zelden je methode; ze beoordelen of ze op je kunnen bouwen.',
         },
       ],
-      teach: [
-        'De vertrouwensformule (trust equation) komt uit het boek The Trusted Advisor (2000) van Maister, Green en Galford: vertrouwen = (geloofwaardigheid + betrouwbaarheid + intimiteit) / zelfgerichtheid.\n\nGeloofwaardigheid: weet je waar je het over hebt? Betrouwbaarheid: doe je wat je zegt? Intimiteit: durven ze je te vertellen wat ze echt dwarszit? Zelfgerichtheid: ben je met hen bezig, of met jezelf, je fee en slim overkomen? Omdat zelfgerichtheid de deler is, maakt veel ervan de rest teniet.',
-        'Betrouwbaarheid bouw je in kleine dingen, en vroeg. Stuur de notulen dezelfde dag. Kom met de getallen die je beloofde. Zei je donderdag, dan is het donderdag, of je belt woensdag.\n\nKlanten beoordelen dit als eerste, omdat ze je methode nog niet kunnen beoordelen. Tien kleine nagekomen beloftes doen meer dan één briljante analyse. Dezelfde formule, gebruikt als je de vakkennis mist, staat in Projecten leiden buiten je vakgebied (Geloofwaardig zonder vakkennis).',
-        'Intimiteit is het moeilijkst en het waardevolst. Je merkt het als de sponsor zegt: “Onder ons, ik weet niet of mijn plantmanager dit kan dragen.”\n\nJe verdient het door dingen voor je te houden, door eerlijk te zijn over je eigen twijfels, en door oprecht interesse te tonen in de persoon: “Wanneer is dit voor jou een goed jaar?” Gebruik wat ze je vertellen nooit tegen iemand.',
-        'Zelfgerichtheid zie je in kleine dingen: elk gesprek naar je volgende fase sturen, over Vantage praten, gelijk willen hebben, hun zinnen afmaken. De oplossing is makkelijk gezegd en lastig gedaan: langer luisteren, nog één vraag stellen, en soms minder werk adviseren dan je zou kunnen verkopen.\n\n“Voor dit stuk heb je ons niet nodig; dat kan je planner.” Die zin verdient zich vele keren terug.',
-        'De formule is een manier van denken, geen meting: de scores die je invult zijn schattingen. Je gebruikt hem om te diagnosticeren: is het vertrouwen laag, vraag dan welk deel zwak is.\n\nWat junior adviseurs het vaakst verkeerd doen: ze investeren in geloofwaardigheid, meer slides en meer analyse, terwijl de klant wacht op betrouwbaarheid en een luisterend oor.\n\nEen scherpe vraag aan jezelf na een overleg: “Wie praatte het meest, en over wiens probleem?”',
+      parts: [
+        {
+          id: 'equation',
+          title: 'Waar vertrouwen uit bestaat',
+          teach: [
+            'Waar bestaat vertrouwen uit? Het boek The Trusted Advisor (2000) van Maister, Green en Galford geeft een denkmodel, de vertrouwensformule (trust equation): vertrouwen = (geloofwaardigheid + betrouwbaarheid + intimiteit) gedeeld door zelfgerichtheid.\n\nDe cijfers die je invult zijn schattingen. Je gebruikt de formule om te zien welk deel zwak is.',
+            'Vier woorden, vier vragen. Geloofwaardigheid: weet je waar je het over hebt? Betrouwbaarheid: doe je wat je zegt? Intimiteit: durven ze je te vertellen wat hen echt dwarszit? Zelfgerichtheid: ben je bezig met hen, of met jezelf, je fee en slim overkomen?\n\nZelfgerichtheid staat onder de streep. Is die groot, dan maakt dat de rest klein.',
+          ],
+          why: [
+            'Vertrouwen is het gevoel dat iemand het goed met je voorheeft én het kan. Daarom tellen kunde en daden mee, en werkt eigenbelang als een rem.',
+            'Een deler werkt als een rem: ook als de rest hoog is, wordt het totaal klein zodra zelfgerichtheid groot is. Mensen vergeven fouten eerder dan de indruk dat jij vooral aan jezelf denkt.',
+          ],
+          simpler: [
+            'Denk aan de monteur van je auto. Je vertrouwt hem als hij zijn vak kent, doet wat hij belooft en eerlijk is over wat nodig is. Maar vermoed je dat hij vooral extra onderdelen wil verkopen, dan telt zijn kunde ineens niet meer.',
+            'Denk aan een buurman die de sleutel van je huis bewaart. Hij kent het huis, geeft de sleutel terug en luistert naar je zorgen. Maar praat hij steeds over zichzelf en wat hem oplevert, dan wegen die drie dingen veel minder zwaar.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'reliable',
+          title: 'Betrouwbaar in kleine dingen',
+          teach: [
+            'Betrouwbaarheid bouw je in kleine dingen, en vroeg. Stuur de notulen dezelfde dag. Kom met de getallen die je beloofde. Zei je donderdag, dan is het donderdag, of je belt woensdag.\n\nKlanten beoordelen dit als eerste, omdat ze je methode nog niet kunnen beoordelen. Tien kleine nagekomen beloftes doen meer dan één briljante analyse.',
+          ],
+          why: [
+            'Een klant kan je analyse nog niet beoordelen, maar wel zien of je belooft en doet. Elke nagekomen belofte is een klein bewijs, en bewijsjes tellen op.',
+          ],
+          simpler: [
+            'Een nieuwe buurman die elke keer op de afgesproken tijd je pakketje komt brengen, wint je vertrouwen sneller dan een buurman die één keer een prachtig cadeau geeft. Kleine, herhaalde bewijzen wegen zwaarder dan één groot gebaar.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'intimacy',
+          title: 'Intimiteit: wat ze je toevertrouwen',
+          teach: [
+            'Intimiteit is het moeilijkst en het waardevolst. Je merkt het als de sponsor zegt: “Onder ons, ik weet niet of mijn plantmanager dit kan dragen.”\n\nJe verdient het door dingen voor je te houden, door eerlijk te zijn over je eigen twijfels, en door oprechte interesse in de persoon: “Wanneer is dit voor jou een goed jaar?” Gebruik wat ze je vertellen nooit tegen iemand.',
+          ],
+          why: [
+            'Mensen vertellen iets kwetsbaars alleen aan wie het niet tegen hen gebruikt. Eén doorverteld geheim sluit de deur voor al het andere.',
+          ],
+          simpler: [
+            'Een kapper of een buurvrouw aan wie je dingen kwijt kunt omdat je weet dat het daar blijft: dat is intimiteit. Wie één keer een geheim doorvertelt, hoort daarna niets meer. Veilig kunnen praten is de kern.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'self',
+          title: 'Zelfgerichtheid en wat je eraan doet',
+          teach: [
+            'Zelfgerichtheid zie je in kleine dingen: elk gesprek naar je volgende fase sturen, over Vantage praten, gelijk willen hebben, hun zinnen afmaken. De oplossing is makkelijk gezegd en lastig gedaan: langer luisteren, nog één vraag stellen, en soms minder werk adviseren dan je zou kunnen verkopen.\n\n“Voor dit stuk heb je ons niet nodig; dat kan je planner.” Die zin verdient zich vele keren terug.',
+            'De formule is een manier van denken, geen meting. Gebruik hem om te diagnosticeren: is het vertrouwen laag, vraag dan welk deel zwak is.\n\nWat junior adviseurs het vaakst verkeerd doen: ze investeren in geloofwaardigheid, meer slides en meer analyse, terwijl de klant wacht op betrouwbaarheid en een luisterend oor. Een scherpe vraag na een overleg: “Wie praatte het meest, en over wiens probleem?”',
+          ],
+          why: [
+            'Zelfgerichtheid voel je als de ander merkt dat het gesprek eigenlijk over jou gaat. Wie vooral aan zijn volgende fase denkt, luistert minder, en dat hoort de klant.',
+            'Je investeert het liefst in wat je al goed kunt, zoals analyse. Maar de zwakste schakel bepaalt het totaal, dus daar zit de winst.',
+          ],
+          simpler: [
+            'Een verkoper die steeds het duurste model aanprijst, ook als je naar iets simpels vraagt, merk je meteen. Een verkoper die zegt: dit hoeft u niet te kopen, krijgt je vertrouwen. Dat tweede is wat vertrouwen bouwt.',
+            'Start een auto niet, dan vervang je niet het mooiste onderdeel maar zoek je de kapotte schakel. Met de vertrouwensformule is het net zo: kijk welk deel zwak is en investeer daar, niet in wat je toch al goed doet.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'case',
+          title: 'Een relatie die wankelt',
+          example: {
+            kind: 'worked',
+            text: 'Zes weken in een project bij een netbeheerder. Je analyse is sterk. Maar de sponsor heeft twee van je tweewekelijkse overleggen afgezegd, en een teamleider vertelt je dat ze je laatste rapport “een hoop slides” noemde. Terugkijkend heb je presentaties van 25 pagina’s twee dagen te laat gestuurd, en in overleggen vooral gepresenteerd.\n\nWat je nu doet. Geloofwaardigheid is het probleem niet; betrouwbaarheid en intimiteit wel, en in die presentaties zit zelfgerichtheid.\n\nVerander het ritme: een update van één A4, dezelfde dag, elke keer. Vraag om 30 minuten, niet om te presenteren maar om te luisteren: “Ik heb het gevoel dat onze updates je niet helpen. Wat zou wel nuttig zijn?” Vraag dan wat haar bezighoudt buiten dit project. Houd de volgende drie beloftes klein en op tijd. Vraag het haar over een maand nog eens.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Zes weken in een project bij een netbeheerder. Je analyse is sterk.\n\nMaar de sponsor heeft twee van je tweewekelijkse overleggen afgezegd, en een teamleider vertelt je dat ze je laatste rapport “een hoop slides” noemde. Terugkijkend heb je decks (presentaties) van 25 pagina’s twee dagen te laat gestuurd, en in overleggen vooral gepresenteerd.\n\nWat je nu doet. Geloofwaardigheid is het probleem niet; betrouwbaarheid en intimiteit wel, en in die decks zit zelfgerichtheid.\n\nVerander het ritme: een update van één A4, dezelfde dag, elke keer. Vraag om 30 minuten, niet om te presenteren maar om te luisteren: “Ik heb het gevoel dat onze updates je niet helpen. Wat zou wel nuttig zijn?” Vraag dan wat haar bezighoudt buiten dit project.\n\nHoud de volgende drie beloftes klein en op tijd. Vraag het haar over een maand nog eens.',
-      },
       said: 'Wat je hoort in projecten: “Slimme vent, maar ik weet nooit helemaal aan wiens kant hij staat.”',
       recall: [
         {
@@ -815,6 +877,24 @@ export default {
           ],
           answer: 'Het klantbelang gaat dan zichtbaar vóór je fee',
           why: 'Lage zelfgerichtheid is zichtbaar en zeldzaam, en klanten onthouden het.',
+        },
+        {
+          q: 'Welk deel van de vertrouwensformule hoort bij welke vraag?',
+          kind: 'match',
+          pairs: [
+            ['Geloofwaardigheid', 'Weet je waar je het over hebt?'],
+            ['Betrouwbaarheid', 'Doe je wat je zegt?'],
+            ['Intimiteit', 'Durven ze je te vertellen wat hen dwarszit?'],
+            ['Zelfgerichtheid', 'Ben je bezig met jezelf in plaats van met hen?'],
+          ],
+          why: 'Geloofwaardigheid gaat over weten waar je het over hebt, betrouwbaarheid over doen wat je zegt, intimiteit over durven vertellen, en zelfgerichtheid over wie er centraal staat.',
+        },
+        {
+          q: 'Welke gewoontes bouwen betrouwbaarheid op? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De notulen dezelfde dag sturen', 'Een briljante analyse van 25 pagina’s leveren', 'Woensdag bellen als je het getal donderdag niet haalt', 'Je kennis laten zien in de presentatie', 'Komen met de getallen die je beloofde'],
+          answers: ['De notulen dezelfde dag sturen', 'Woensdag bellen als je het getal donderdag niet haalt', 'Komen met de getallen die je beloofde'],
+          why: 'Notulen dezelfde dag, de beloofde getallen en een telefoontje als je een afspraak niet haalt zijn kleine beloftes die je nakomt. Een briljante analyse of in elk overleg je kennis laten zien bouwt geloofwaardigheid, niet betrouwbaarheid.',
         },
       ],
       situation: {
@@ -875,17 +955,65 @@ export default {
           why: 'Hij geeft je het probleem en verwacht het antwoord, zodat de oplossing van jou is en niet van hem.',
         },
       ],
-      teach: [
-        'Peter Block (Flawless Consulting, eerste druk 1981) onderscheidt drie rollen. In de expertrol (expert role) geeft de klant je het probleem en los jij het op. Als extra handen (pair of hands) doe je wat de klant vraagt; hij houdt de regie en jij levert capaciteit.\n\nIn de samenwerkingsrol (collaborative role) los je het samen op: de klant brengt kennis van het bedrijf, jij de methode, en besluiten neem je samen. Volgens Block laat de samenwerkingsrol het meest achter.',
-        'Edgar Schein (Helping, 2009) ziet drie manieren van helpen. De expert levert informatie of een dienst. In de doktersrol (doctor role) stel je een diagnose en schrijf je iets voor. Als procesadviseur (process consultant) help je de klant het probleem zelf te zien en op te lossen.\n\nSchein raadt aan te beginnen als procesadviseur, meer vragen dan vertellen, omdat je aan het begin nog niet weet wat er echt mis is. Afsluiten (Weggaan zonder afhankelijkheid) laat zien waarom dat ook minder afhankelijkheid oplevert.',
-        'Elke rol heeft een prijs. De oplossing van de expert is vaak niet van de klant. Extra handen worden ingehuurde capaciteit met weinig invloed. De dokter riskeert een diagnose die de klant niet accepteert.\n\nDe samenwerkingsrol start trager, omdat je mensen betrekt, maar er blijft meer hangen als je weggaat.',
-        'Luister welke rol je wordt aangeboden. “Zeg ons gewoon wat we moeten doen” vraagt om de expert. “We zoeken iemand die het rapport invult” vraagt om extra handen.\n\nZeg het hardop en spreek de rol af, in het contracteergesprek uit Intake (Afspraken met de sponsor): “Ik kan dit voor jullie doen, of we doen het samen. Samen kost iets meer tijd van jullie mensen, en dan kunnen zij het draaien als ik weg ben.”',
-        'Waar mensen verschillen: Block kiest duidelijk voor samenwerken. Anderen vinden de expertrol prima als de klant de kennis en de tijd mist, zoals in een crisis of bij een eenmalige technische vraag. De meeste opdrachten mengen rollen in de loop van de tijd.\n\nEen veelgemaakte fout van juniors: de rol van extra handen aannemen om aardig gevonden te worden, en dan verbaasd zijn dat niemand je advies volgt.\n\nEen scherpe vraag: “Wie is eigenaar van deze oplossing als ik weg ben?”',
+      parts: [
+        {
+          id: 'block',
+          title: 'De drie rollen van Block',
+          teach: [
+            'Peter Block, auteur van Flawless Consulting, onderscheidt drie rollen. In de expertrol (expert role) geeft de klant je het probleem en los jij het op. Als extra handen (pair of hands) doe je wat de klant vraagt: hij houdt de regie, jij levert capaciteit. In de samenwerkingsrol (collaborative role) los je het samen op: de klant brengt kennis van zijn bedrijf, jij de methode, en besluiten neem je samen.',
+            'Elke rol heeft een prijs. De oplossing van de expert is vaak niet van de klant. Extra handen worden ingehuurde capaciteit met weinig invloed. De samenwerkingsrol start trager, omdat je mensen betrekt, maar er blijft meer hangen als je weggaat. Volgens Block laat die rol het meeste achter.',
+          ],
+          why: [
+            'Wie de oplossing zelf bedenkt, voelt zich er eigenaar van. De rol bepaalt dus wie het denkwerk doet, en daarmee wie er straks voor zorgt dat het blijft werken.',
+            'Wat de klant zelf heeft meegebouwd, kan hij na jouw vertrek zelf draaien en bijsturen. Wat hij kreeg aangereikt, blijft van jou en verdwijnt met je mee.',
+          ],
+          simpler: [
+            'Denk aan een tuin. Een hovenier kan de tuin voor je aanleggen (expert), jouw instructies uitvoeren (extra handen) of samen met jou ontwerpen en planten (samenwerken). Hoe meer je zelf meedoet, hoe beter je de tuin kent.',
+            'Wie zelf een kast heeft helpen bouwen, weet hoe hij gemaakt is en kan hem later repareren. Een kast die kant-en-klaar werd bezorgd, kun je alleen terugbellen om te laten maken. Een oplossing die de klant meebouwt, blijft bij hem.',
+          ],
+          ask: ['r0', 'r2', 'r4'],
+        },
+        {
+          id: 'schein',
+          title: 'Hoe je helpt, volgens Schein',
+          teach: [
+            'Edgar Schein (Helping, 2009) ziet drie manieren van helpen. De expert levert informatie of een dienst. In de doktersrol (doctor role) stel je een diagnose en schrijf je iets voor. Als procesadviseur (process consultant) help je de klant het probleem zelf te zien en op te lossen.\n\nSchein raadt aan te beginnen als procesadviseur: meer vragen dan vertellen, omdat je aan het begin nog niet weet wat er echt mis is. De dokter riskeert een diagnose die de klant niet accepteert.',
+          ],
+          why: [
+            'Wie vroeg een oordeel geeft, bouwt dat op te weinig kennis. En een diagnose die de klant niet zelf heeft meegemaakt, voelt als iets wat hem wordt opgelegd, dus hij verzet zich ertegen.',
+          ],
+          simpler: [
+            'Een goede huisarts begint met vragen: sinds wanneer, waar, wat helpt? Pas als hij het beeld heeft, schrijft hij iets voor. Wie meteen een recept uitdeelt, mist vaak de echte oorzaak. Een procesadviseur doet in een bedrijf wat die arts in zijn spreekkamer doet.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'offered',
+          title: 'Welke rol wordt je aangeboden?',
+          teach: [
+            'Luister welke rol je wordt aangeboden. “Zeg ons gewoon wat we moeten doen” vraagt om de expert. “We zoeken iemand die het rapport invult” vraagt om extra handen. Zeg het hardop en spreek de rol af: “Ik kan dit voor jullie doen, of we doen het samen. Samen kost iets meer tijd van jullie mensen, en dan kunnen zij het draaien als ik weg ben.”',
+            'Waar mensen verschillen: Block kiest duidelijk voor samenwerken. Anderen vinden de expertrol prima als de klant de kennis en de tijd mist, zoals in een crisis. De meeste opdrachten mengen rollen in de loop van de tijd.\n\nEen veelgemaakte fout van juniors: de rol van extra handen aannemen om aardig gevonden te worden, en dan verbaasd zijn dat niemand je advies volgt. Een scherpe vraag: “Wie is eigenaar van deze oplossing als ik weg ben?”',
+          ],
+          why: [
+            'Een klant zegt zelden welke rol hij wil, maar zijn zinnen verraden het. Spreek je de rol niet af, dan glijd je vanzelf in de rol die hij verwacht, en dat is meestal de rol met de minste invloed.',
+            'Wie de rol van extra handen neemt, zegt in feite dat de klant gelijk heeft. Een klant volgt het advies van iemand die hij als gelijke of als vakman ziet, niet van een inhuurkracht.',
+          ],
+          simpler: [
+            'Wie bij een garage binnenloopt en zegt: vervang de remmen, krijgt precies dat. Zegt hij: de auto trekt scheef, wat denk je?, dan krijgt hij een mening. De zin die je opent, bepaalt welke rol de ander van je verwacht.',
+            'Een invalkracht die alles ja zegt, wordt behandeld als invalkracht. Wie zich als maat opstelt, wordt serieus genomen. In advieswerk is dat hetzelfde: de rol die je accepteert, bepaalt hoeveel gewicht je woorden krijgen.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'case',
+          title: 'Een dashboard als verzoek',
+          example: {
+            kind: 'worked',
+            text: 'Een plantmanager bij een metaalbewerker vraagt Vantage: “Bouw voor ons gewoon een OEE-dashboard. Daarna nemen wij het over.” OEE (overall equipment effectiveness) is het deel van de geplande tijd dat een machine goede stuks maakt op volle snelheid. Bij je eerste rondgang zie je dat niemand de cijfers bespreekt die ze al hebben.\n\nDit is een vraag om extra handen, voor een probleem dat een dashboard alleen niet oplost. Je benoemt het: “Ik kan het dashboard bouwen. Mijn zorg is dat het eindigt als de huidige rapporten: ongelezen.”\n\nJe stelt de samenwerkingsrol voor: twee sessies waarin je de eerste versie bouwt met de teamleider van lijn 3, die er daarna een wekelijks overleg van 15 minuten mee leidt. De eerste drie ben je erbij. De prijs verandert nauwelijks. De plantmanager stemt in, omdat de teamleider het kan volhouden.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een plantmanager bij een metaalbewerker vraagt Vantage: “Bouw voor ons gewoon een OEE-dashboard. Daarna nemen wij het over.” OEE (overall equipment effectiveness) is het deel van de geplande tijd dat een machine goede stuks maakt op volle snelheid. Bij je eerste rondgang zie je dat niemand de cijfers bespreekt die ze al hebben.\n\nDit is een vraag om extra handen, voor een probleem dat een dashboard alleen niet oplost. Je benoemt het: “Ik kan het dashboard bouwen. Mijn zorg is dat het eindigt als de huidige rapporten: ongelezen.”\n\nJe stelt de samenwerkingsrol voor: twee sessies waarin je de eerste versie bouwt met de teamleider van lijn 3, die er daarna een wekelijks overleg van 15 minuten mee leidt; de eerste drie ben je erbij. De prijs verandert nauwelijks. De plantmanager stemt in, omdat de teamleider het kan volhouden.',
-      },
       said: 'Wat je hoort in projecten: “We hebben geen workshop nodig. Zeg ons gewoon wat we moeten doen.”',
       recall: [
         {
@@ -916,6 +1044,48 @@ export default {
           options: ['De klant bemoeit zich te veel met de analyse', 'Je krijgt geen ruimte om je eigen mening te geven', 'Een diagnose die de klant niet accepteert', 'De klant verwacht dat jij ook de uitvoering regelt'],
           answer: 'Een diagnose die de klant niet accepteert',
           why: 'Een diagnose die wordt overhandigd zonder dat de klant eraan meedeed, is makkelijk af te wijzen.',
+        },
+        {
+          q: 'Welke rol hoort bij welke beschrijving?',
+          kind: 'match',
+          pairs: [
+            ['Expertrol', 'De klant geeft je het probleem en jij lost het op'],
+            ['Extra handen', 'Je doet wat de klant vraagt; hij houdt de regie'],
+            [
+              'Samenwerkingsrol',
+              'Je lost het samen op: de klant brengt het bedrijf, jij de methode',
+            ],
+            ['Doktersrol', 'Je stelt een diagnose en schrijft iets voor'],
+          ],
+          why: 'De expert krijgt het probleem en lost het op, extra handen doen wat gevraagd wordt, de samenwerkende rol lost het samen op, en de dokter stelt een diagnose en schrijft voor.',
+        },
+        {
+          q: 'Een directeur zegt: “We zoeken iemand die dit rapport voor ons invult.” Wat is de beste reactie?',
+          kind: 'best',
+          options: [
+            'Eerst vragen wie na afloop met het rapport verder gaat',
+            'Het rapport invullen en zo snel mogelijk opleveren',
+            'Zeggen dat je het rapport ook samen kunt maken, zodat zij het kunnen draaien als jij weg bent',
+            'Weigeren, want een rapport invullen is geen echt adviseurswerk',
+          ],
+          answer: 'Zeggen dat je het rapport ook samen kunt maken, zodat zij het kunnen draaien als jij weg bent',
+          close: 'Eerst vragen wie na afloop met het rapport verder gaat',
+          why: 'Je herkent de vraag naar extra handen, zegt dat hardop en biedt samenwerken aan zodat zij het zelf kunnen draaien. Eerst vragen wie verder gaat met het rapport helpt, maar benoemt de rol nog niet.',
+        },
+        {
+          q: 'Welke uitspraken over het dashboardverzoek kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het verzoek is een vraag om extra handen',
+            'Het dashboard lost het probleem dat niemand de cijfers bespreekt vanzelf op',
+            'Met de samenwerkingsrol kan de teamleider het wekelijkse overleg zelf blijven leiden',
+            'De samenwerkingsrol maakt de opdracht veel duurder',
+          ],
+          answers: [
+            'Het verzoek is een vraag om extra handen',
+            'Met de samenwerkingsrol kan de teamleider het wekelijkse overleg zelf blijven leiden',
+          ],
+          why: 'Het verzoek vraagt om extra handen, een dashboard alleen lost het ongelezen-probleem niet op, en de samenwerkingsrol laat de teamleider het overleg leiden. De prijs verandert nauwelijks.',
         },
       ],
       situation: {
@@ -977,19 +1147,73 @@ export default {
           why: 'Als beantwoorde vragen steeds terugkomen, is het probleem meestal emotioneel, niet feitelijk.',
         },
       ],
-      teach: [
-        'Block (Flawless Consulting) ziet weerstand (resistance) als een voorspelbare, emotionele reactie wanneer een klant iets lastigs onder ogen moet zien: angst om controle te verliezen of kwetsbaar over te komen. Het is geen logisch bezwaar, dus meer logica maakt het vaak erger.\n\nEen echt bezwaar (genuine objection) verdwijnt als je het beantwoordt. Weerstand komt terug in een andere vorm. Voor iemand die het project blokkeert, zie Als je vastzit (De persoon die blokkeert); voor weerstand op de vloer, Landen (Werken met weerstand).',
-        'Block noemt veel vormen. Een stroom details, of de vraag om meer details. Tijd: “nu even niet”. Onuitvoerbaarheid: “dat werkt hier niet”. Stilte. Moraliseren: “mensen moeten gewoon hun werk doen”. Aandringen op oplossingen: “zeg ons gewoon wat we moeten doen”. Aanval.\n\nEen van de lastigste om te zien is meegaandheid (compliance): overal ja op zeggen, en dan verandert er niks.',
-        'De drie stappen van Block. Eén: herken in je eigen hoofd welke vorm de weerstand heeft. Twee: benoem hem in neutrale taal (neutral language): beschrijf wat je ziet, zonder verwijt. “We zijn drie keer teruggegaan naar de data. Mijn gevoel is dat de conclusie zelf ongemakkelijk is.”\n\nDrie: zwijg. Laat de klant reageren, hoe lang de stilte ook voelt. De meeste mensen zeggen dan wat hen echt dwarszit.',
-        'Wat bovenkomt, gaat vaak over controle: “Als dit klopt, is mijn overleg het probleem.” Contracteer dan opnieuw, zoals in Intake (Afspraken met de sponsor): geef de klant echte keuzes in hoe hij de verandering test of invoert.\n\nNeem het niet persoonlijk. Weerstand richt zich op de situatie, niet op jou, ook als het klinkt als een aanval op je methode.',
-        'Waar mensen verschillen: sommigen vinden benoemen te bot in een hiërarchische omgeving en brengen het eerst onder vier ogen in, bij de koffie. Block zou zeggen dat een rustig gesprek onder vier ogen ook benoemen is, zolang je het gedrag gewoon beschrijft.\n\nEen veelgemaakte fout: op de tiende vraag om data de tiende analyse leveren.\n\nEen scherpe vraag aan jezelf: “Wat is deze persoon bang om kwijt te raken?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat weerstand is',
+          teach: [
+            'Block ziet weerstand (resistance) als een voorspelbare, emotionele reactie wanneer een klant iets lastigs onder ogen moet zien: angst om controle te verliezen of kwetsbaar over te komen. Het is geen logisch bezwaar, dus meer logica maakt het vaak erger.\n\nEen echt bezwaar (genuine objection) verdwijnt als je het beantwoordt. Weerstand komt terug in een andere vorm.',
+          ],
+          why: [
+            'Weerstand komt voort uit een gevoel van dreiging, niet uit een gebrek aan informatie. Je kunt een angst niet weg-argumenteren: nieuwe feiten geven de angst alleen een nieuw onderwerp.',
+          ],
+          simpler: [
+            'Iemand die bang is voor de tandarts, vraagt niet om meer informatie over boren. Hij zegt: nu even niet, mijn agenda zit vol. Antwoord je op de agenda, dan komt de volgende reden. Het gaat niet om de reden, maar om de angst erachter.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'forms',
+          title: 'De vormen van weerstand',
+          teach: [
+            'Block noemt veel vormen. Een stroom details, of de vraag om nog meer details. Tijd: “nu even niet”. Onuitvoerbaarheid: “dat werkt hier niet”. Stilte. Moraliseren: “mensen moeten gewoon hun werk doen”. Aandringen op oplossingen: “zeg ons gewoon wat we moeten doen”. Aanval.\n\nEen van de lastigste is meegaandheid (compliance): overal ja op zeggen, en dan verandert er niks.',
+          ],
+          why: [
+            'Een angst zoekt een uitweg die sociaal acceptabel is. Details, tijdgebrek of “dat werkt hier niet” klinken redelijk, maar houden de verandering op afstand.',
+          ],
+          simpler: [
+            'Een kind dat niet naar bed wil, vraagt om nog een glaasje water, nog één verhaaltje, of zegt dat het buiten licht is. Elke vraag klinkt redelijk, maar ze doen allemaal hetzelfde: uitstellen. Weerstand heeft ook vele gezichten met één doel.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'steps',
+          title: 'Drie stappen en zwijgen',
+          teach: [
+            'De drie stappen van Block. Eén: herken in je eigen hoofd welke vorm de weerstand heeft. Twee: benoem hem in neutrale taal (neutral language): beschrijf wat je ziet, zonder verwijt. “We zijn drie keer teruggegaan naar de data. Mijn gevoel is dat de conclusie zelf ongemakkelijk is.”\n\nDrie: zwijg. Laat de klant reageren, hoe lang de stilte ook voelt. De meeste mensen zeggen dan wat hen echt dwarszit.',
+            'Wat bovenkomt, gaat vaak over controle: “Als dit klopt, is mijn overleg het probleem.” Geef de klant dan echte keuzes in hoe hij de verandering test of invoert, zodat hij de regie houdt.\n\nNeem het niet persoonlijk. Weerstand richt zich op de situatie, niet op jou, ook als het klinkt als een aanval op je methode.',
+          ],
+          why: [
+            'Beschrijf je wat je ziet zonder oordeel, dan hoeft de ander zich niet te verdedigen. Een stilte laat ruimte om het ongemak zelf uit te spreken, en dat lucht op.',
+            'Angst voor controleverlies zakt als de klant weer iets te kiezen heeft. Wie zelf mag bepalen hoe de verandering gaat, voelt minder dat hij iets wordt aangedaan.',
+          ],
+          simpler: [
+            'Als iemand boos wordt, helpt “doe niet zo” niet. Zeg je rustig: je klinkt kwaad, wil je vertellen waarom?, en wacht je daarna, dan komt het verhaal er vaak vanzelf uit. Benoemen zonder verwijt en dan zwijgen werkt zo.',
+            'Een patiënt die bang is voor een behandeling, durft eerder ja te zeggen als hij mag kiezen tussen twee manieren. Wie nog iets te kiezen heeft, voelt dat hij de regie houdt. Dat haalt de angst voor controleverlies grotendeels weg.',
+          ],
+          ask: ['r0', 'r2'],
+        },
+        {
+          id: 'case',
+          title: 'Een sponsor die meer data wil',
+          teach: [
+            'Waar mensen verschillen: sommigen vinden benoemen te bot in een hiërarchische omgeving en brengen het eerst onder vier ogen in, bij de koffie. Block zou zeggen dat een rustig gesprek onder vier ogen ook benoemen is, zolang je het gedrag gewoon beschrijft.\n\nEen veelgemaakte fout: op de tiende vraag om data de tiende analyse leveren. Een scherpe vraag aan jezelf: “Wat is deze persoon bang om kwijt te raken?”',
+          ],
+          why: [
+            'Het gaat niet om de vorm, maar om de ruimte die de ander krijgt om te zeggen wat er speelt. Onder vier ogen is die ruimte vaak groter, omdat niemand gezichtsverlies hoeft te vrezen.',
+          ],
+          simpler: [
+            'Een trainer die elke keer een nieuwe oefening geeft aan een speler die bang is voor de wedstrijd, lost niets op. Hij praat beter even apart met hem. Zo ook bij een klant die steeds om data vraagt: zoek wat erachter zit, niet het volgende antwoord.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Week 6 bij een levensmiddelenfabriek. Je data laat zien dat de meeste planningswijzigingen uit het eigen wekelijkse productieoverleg van de sponsor komen: besluiten daar gooien de planning drie dagen vooruit om. Je presenteerde het twee weken geleden.\n\nSindsdien vroeg de sponsor twee keer om meer data, en afgelopen vrijdag zei hij: “Interessant, maar hier niet uitvoerbaar. Onze klanten zijn anders.” De teamleiders vragen je er niet meer naar.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Herken de vorm: meer details, daarna onuitvoerbaarheid. De bevinding raakt zijn eigen overleg, dus controle en gezicht staan op het spel.\n\nVraag een halfuur met hem alleen. Benoem het neutraal: “Dit is de derde keer dat we teruggaan naar de data. Mijn gevoel is dat de conclusie ongemakkelijk is, omdat hij over jouw overleg gaat. Klopt dat?” Zwijg dan.\n\nAls hij antwoordt, geef hem de regie: “Hoe zou jij het willen testen? Bijvoorbeeld de planning vier weken lang twee dagen vooruit bevriezen, en jij bepaalt wat een uitzondering is.”',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Week 6 bij een levensmiddelenfabriek. Je data laat zien dat de meeste planningswijzigingen uit het eigen wekelijkse productieoverleg van de sponsor komen: besluiten daar gooien de planning drie dagen vooruit om. Je presenteerde het twee weken geleden.\n\nSindsdien vroeg de sponsor twee keer om meer data, en afgelopen vrijdag zei hij: “Interessant, maar hier niet uitvoerbaar. Onze klanten zijn anders.” De teamleiders vragen je er niet meer naar.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Herken de vorm: meer details, daarna onuitvoerbaarheid. De bevinding raakt zijn eigen overleg, dus controle en gezicht staan op het spel.\n\nVraag een halfuur met hem alleen. Benoem het neutraal: “Dit is de derde keer dat we teruggaan naar de data. Mijn gevoel is dat de conclusie ongemakkelijk is, omdat hij over jouw overleg gaat. Klopt dat?” Zwijg dan.\n\nAls hij antwoordt, geef hem de regie: “Hoe zou jij het willen testen? Bijvoorbeeld de planning vier weken lang twee dagen vooruit bevriezen, en jij bepaalt wat een uitzondering is.”',
-      },
       said: 'Wat je hoort in projecten: “Interessante theorie. Maar hier werkt dat niet.”',
       recall: [
         {
@@ -1025,6 +1249,34 @@ export default {
           options: ['Aanval: openlijke kritiek op je methode en je data', 'Moraliseren over hoe anderen zich horen te gedragen', 'Een stroom details over hoe het proces echt werkt', 'Meegaandheid: overal ja op, en er verandert niks'],
           answer: 'Meegaandheid: overal ja op, en er verandert niks',
           why: 'Het klinkt als steun, dus je merkt het pas als er niets gebeurt.',
+        },
+        {
+          q: 'Welke vorm van weerstand hoort bij welke uitspraak?',
+          kind: 'match',
+          pairs: [
+            ['“Nu even niet”', 'Tijd'],
+            ['“Dat werkt hier niet”', 'Onuitvoerbaarheid'],
+            ['“Zeg ons gewoon wat we moeten doen”', 'Aandringen op een oplossing'],
+            ['Overal ja op zeggen, daarna niks doen', 'Meegaandheid'],
+          ],
+          why: '“Nu even niet” is tijd, “dat werkt hier niet” is onuitvoerbaarheid, “zeg ons gewoon wat we moeten doen” is aandringen op een oplossing en ja zeggen zonder iets te doen is meegaandheid.',
+        },
+        {
+          q: 'Wat doe je volgens Block bij weerstand? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Herkennen welke vorm het is',
+            'Nog een analyse leveren om hem te overtuigen',
+            'Het in neutrale taal benoemen en dan zwijgen',
+            'Het persoonlijk nemen en je methode verdedigen',
+            'De klant echte keuzes geven in hoe hij de verandering invoert',
+          ],
+          answers: [
+            'Herkennen welke vorm het is',
+            'Het in neutrale taal benoemen en dan zwijgen',
+            'De klant echte keuzes geven in hoe hij de verandering invoert',
+          ],
+          why: 'Je herkent de vorm, benoemt hem neutraal en zwijgt, en je geeft de klant echte keuzes. Nog een analyse leveren of het persoonlijk nemen lost de weerstand niet op.',
         },
       ],
       situation: {
@@ -1070,19 +1322,73 @@ export default {
           why: 'Niveau 1 is de klassieke professionele relatie: rollen, een transactie en professionele afstand.',
         },
       ],
-      teach: [
-        'In Humble Consulting (2016) stelt Schein dat veel problemen van klanten een warboel (mess) zijn, geen puzzel: ze veranderen steeds, hebben veel oorzaken en geen pasklare oplossing. Een diagnose door de expert met een voorschrift erachteraan mislukt dan vaak, omdat de situatie verschuift terwijl jij je rapport schrijft.\n\nWat dan wel helpt, is een ander soort relatie, en kleine stappen die je samen zet.',
-        'Schein beschrijft niveaus van relaties. Een niveau 1-relatie (Level 1 relationship) is rolgebonden en zakelijk, met professionele afstand: de klassieke adviseur. Een niveau 2-relatie is persoonlijk: je ziet elkaar als hele mensen, dus is ze open en vol vertrouwen.\n\nHij pleit ervoor niveau 2 vanaf het allereerste contact op te bouwen, omdat klanten je dan eerder vertellen wat er echt speelt. Het sluit aan op intimiteit in de vertrouwensformule uit De vertrouwde adviseur.',
-        'Hoe? Personaliseren (personization): laat iets van jezelf zien en toon interesse in de ander als mens, niet alleen in zijn rol. En nederig vragen (humble inquiry): vragen stellen waarop je het antwoord niet weet, uit echte nieuwsgierigheid. Schein vat de houding samen als de wil om te helpen, nieuwsgierigheid en zorg voor de ander.\n\nLuistervaardigheden zoals MORE PIES staan in Intake (Het eerste gesprek); naïeve vragen buiten je vak in Projecten leiden buiten je vakgebied (Nieuwsgierig en bescheiden).',
-        'In plaats van een volledig plan stelt Schein de adaptieve stap (adaptive move) voor: een kleine stap die je samen zet, waarna je het effect bekijkt en de volgende kiest. In een warboel zijn gevolgen moeilijk te voorspellen, dus de stap zelf is de diagnose.\n\nHet lijkt op de safe-to-fail-proef uit Als je vastzit (Welk soort probleem is dit? Cynefin).',
-        'De grenzen: het bewijs bestaat vooral uit casusverhalen uit Scheins eigen praktijk. Een relatie op niveau 2 kost tijd waar inkoop misschien niet voor betaalt. En nabijheid kan grenzen vervagen: slecht nieuws brengen is lastiger bij iemand die als een vriend voelt.\n\nBlijf dus persoonlijk en onafhankelijk tegelijk. Een scherpe vraag na een eerste gesprek: “Wat leerde ik over deze persoon, en niet alleen over het probleem?”',
+      parts: [
+        {
+          id: 'mess',
+          title: 'Een warboel is geen puzzel',
+          teach: [
+            'In Humble Consulting (2016) schrijft Schein dat veel problemen van klanten een warboel (mess) zijn, geen puzzel. Een puzzel heeft één oplossing die je kunt vinden. Een warboel verandert steeds, heeft veel oorzaken en geen pasklare oplossing. Een diagnose door de expert met een voorschrift erachteraan mislukt dan vaak: de situatie verschuift terwijl jij je rapport schrijft.',
+          ],
+          why: [
+            'Bij een puzzel blijven de stukjes liggen terwijl jij zoekt. Bij een warboel reageert de situatie op elke ingreep en op de tijd zelf, dus een momentopname veroudert snel.',
+          ],
+          simpler: [
+            'Een legpuzzel ligt stil terwijl je zoekt. Een gezin met ruzie over geld, school en werk tegelijk beweegt mee met alles wat je zegt. Een warboel lijkt op dat gezin: je lost hem niet in één keer op, je beweegt mee en kijkt wat er gebeurt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'levels',
+          title: 'Twee niveaus van relatie',
+          teach: [
+            'Schein beschrijft niveaus van relaties. Een niveau 1-relatie (Level 1 relationship) is rolgebonden en zakelijk, met professionele afstand: de klassieke adviseur. Een niveau 2-relatie is persoonlijk: je ziet elkaar als hele mensen en bent open en vol vertrouwen.\n\nHij pleit ervoor niveau 2 vanaf het allereerste contact op te bouwen, omdat klanten je dan eerder vertellen wat er echt speelt.',
+          ],
+          why: [
+            'Mensen praten openhartig tegen iemand die hen als mens ziet, niet als rol. Wat ze je dan vertellen, is vaak precies het stuk dat in een zakelijk gesprek wegblijft.',
+          ],
+          simpler: [
+            'Tegen de kassamedewerker zeg je niets persoonlijks, tegen een goede collega wel. Dat is het verschil tussen een zakelijke en een persoonlijke relatie. Wat iemand je vertelt, hangt af van de vraag of hij je als mens ziet of als functie.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'how',
+          title: 'Nederig vragen en kleine stappen',
+          teach: [
+            'Hoe bouw je een niveau 2-relatie? Personaliseren (personization): laat iets van jezelf zien en toon interesse in de ander als mens, niet alleen in zijn rol. En nederig vragen (humble inquiry): stel vragen waarop je het antwoord niet weet, uit echte nieuwsgierigheid. Schein vat de houding samen als de wil om te helpen, nieuwsgierigheid en zorg voor de ander.',
+            'In plaats van een volledig plan stelt Schein de adaptieve stap (adaptive move) voor: een kleine stap die je samen zet, waarna je het effect bekijkt en de volgende kiest. In een warboel zijn gevolgen moeilijk te voorspellen, dus de stap zelf is de diagnose.',
+          ],
+          why: [
+            'Een vraag die echt open is, laat de ander zijn eigen verhaal vertellen in plaats van het jouwe te bevestigen. Interesse in de mens maakt dat hij zich veilig genoeg voelt om dat te doen.',
+            'In een warboel kun je het effect van een ingreep niet vooraf uitrekenen. Een kleine stap kost weinig als hij mislukt en levert veel informatie op, dus je leert sneller dan met een groot plan.',
+          ],
+          simpler: [
+            'Wie een nieuw dorp ontdekt, kiest geen route op de kaart maar loopt een straat in en kijkt wat er is. Dan kiest hij de volgende straat. Dat is een adaptieve stap: samen een stukje lopen en kijken, in plaats van alles vooraf plannen.',
+            'Een proefportie bij de bakker laat je zien of je het lekker vindt, voordat je een hele taart bestelt. Een kleine stap is zo’n proefportie: weinig risico, veel informatie. Daarna bepaal je samen of en hoe je verdergaat.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'limits',
+          title: 'De grenzen van niveau 2',
+          teach: [
+            'De grenzen: het bewijs bestaat vooral uit casusverhalen uit Scheins eigen praktijk. Een niveau 2-relatie kost tijd waar inkoop misschien niet voor betaalt. En nabijheid kan grenzen vervagen: slecht nieuws brengen is lastiger bij iemand die als een vriend voelt.\n\nBlijf dus persoonlijk en onafhankelijk tegelijk. Een scherpe vraag na een eerste gesprek: “Wat leerde ik over deze persoon, en niet alleen over het probleem?”',
+          ],
+          why: [
+            'Hoe meer je om iemand geeft, hoe meer het kost om hem teleur te stellen. Daardoor ga je onbewust slecht nieuws uitstellen of verzachten, en dat is precies wat een onafhankelijk adviseur niet moet doen.',
+          ],
+          simpler: [
+            'Een arts die ook een goede vriend is, vindt het moeilijk om je een slechte uitslag te geven. Nabijheid maakt eerlijk zijn zwaarder. Een adviseur met een persoonlijke band moet daarom extra bewaken dat hij nog onafhankelijk blijft.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'De directeur van een kunststofbedrijf met 220 medewerkers belt Vantage: “Onze prestatiecultuur is kapot. Kun je een KPI-systeem voor ons ontwerpen?” Een KPI is een kritieke prestatie-indicator (key performance indicator): een getal waarmee je de prestatie volgt. Volgende week heb je een eerste gesprek van 45 minuten.\n\nUit zijn toon vermoed je dat de KPI’s niet het echte probleem zijn: er vertrokken dit jaar twee directeuren, en de maandcijfers worden “besproken maar er gebeurt nooit iets mee”.',
+            ask: 'Hoe voer je het eerste gesprek op de manier van Schein?',
+            reveal: 'Verkoop geen KPI-systeem. Begin persoonlijk en nieuwsgierig: “Waarom bel je juist nu?” en “Wat heb je al geprobeerd?” Vertel kort waarom jij dit werk doet. Luister meer dan je praat.\n\nWaarschijnlijk hoor je een warboel: vertrokken directeuren, cijfers waar niemand eigenaar van is, een directeur die te veel alleen draagt.\n\nStel een adaptieve stap voor in plaats van een plan: “Laat mij je volgende twee maandoverleggen bijwonen als toeschouwer, en daarna praten we een halfuur over wat we allebei zagen.” Kies de volgende stap daarna samen.',
+          },
+          ask: ['r3', 'r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'De directeur van een kunststofbedrijf met 220 medewerkers belt Vantage: “Onze prestatiecultuur is kapot. Kun je een KPI-systeem voor ons ontwerpen?” Een KPI is een kritieke prestatie-indicator (key performance indicator). Volgende week heb je een eerste gesprek van 45 minuten.\n\nUit zijn toon vermoed je dat de KPI’s niet het echte probleem zijn: er vertrokken dit jaar twee directeuren, en de maandcijfers worden “besproken maar er gebeurt nooit iets mee”.',
-        ask: 'Hoe voer je het eerste gesprek op de manier van Schein?',
-        reveal: 'Verkoop geen KPI-systeem. Begin persoonlijk en nieuwsgierig: “Waarom bel je juist nu?” en “Wat heb je al geprobeerd?” Vertel kort waarom jij dit werk doet. Luister meer dan je praat.\n\nWaarschijnlijk hoor je een warboel: vertrokken directeuren, cijfers waar niemand eigenaar van is, een directeur die te veel alleen draagt.\n\nStel een adaptieve stap voor in plaats van een plan: “Laat mij je volgende twee maandoverleggen bijwonen als toeschouwer, en daarna praten we een halfuur over wat we allebei zagen.” Kies de volgende stap daarna samen.',
-      },
       said: 'Wat je hoort in projecten: “Ik hoef geen praatje. Ik wil een plan.”',
       recall: [
         {
@@ -1123,6 +1429,36 @@ export default {
           ],
           answer: 'Nabijheid kan slecht nieuws brengen lastiger maken',
           why: 'Persoonlijk zijn mag je je onafhankelijkheid niet kosten.',
+        },
+        {
+          q: 'Welk begrip van Schein hoort bij welke beschrijving?',
+          kind: 'match',
+          pairs: [
+            ['Personaliseren', 'Iets van jezelf laten zien en de ander als mens zien'],
+            ['Nederig vragen', 'Vragen stellen waarop je het antwoord niet weet'],
+            ['Adaptieve stap', 'Een kleine stap samen, daarna het effect bekijken'],
+            [
+              'Warboel',
+              'Veranderend probleem met veel oorzaken, geen pasklare oplossing',
+            ],
+          ],
+          why: 'Personaliseren is de ander als mens zien, nederig vragen is vragen uit echte nieuwsgierigheid, de adaptieve stap is een kleine gezamenlijke stap en een warboel is een veranderend probleem zonder pasklare oplossing.',
+        },
+        {
+          q: 'Wat doe je in het eerste gesprek met de directeur, volgens de aanpak van Schein? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Vragen waarom hij juist nu belt en wat hij al heeft geprobeerd',
+            'Meteen een KPI-systeem aanbieden, want dat vroeg hij',
+            'Iets van jezelf laten zien en interesse tonen in hem als mens',
+            'Een adaptieve stap voorstellen, zoals twee overleggen bijwonen',
+          ],
+          answers: [
+            'Vragen waarom hij juist nu belt en wat hij al heeft geprobeerd',
+            'Iets van jezelf laten zien en interesse tonen in hem als mens',
+            'Een adaptieve stap voorstellen, zoals twee overleggen bijwonen',
+          ],
+          why: 'Je vraagt uit nieuwsgierigheid, laat iets van jezelf zien en stelt een kleine stap voor. Direct een KPI-systeem verkopen volgt de vraag letterlijk en laat de warboel liggen.',
         },
       ],
       situation: {
@@ -1183,17 +1519,71 @@ export default {
           why: 'Geld van een derde buigt advies, en de klant kan niet meer zien of dat gebeurd is.',
         },
       ],
-      teach: [
-        'Je advies is alleen geld waard als het onafhankelijk is: voor je advies krijg je van niemand anders geld dan van de klant. Een aanbrengfee (referral fee), geld van een leverancier voor elke klant die je naar hem stuurt, breekt dat, want de klant kan niet meer zien of het je advies gebogen heeft.\n\nHeb je een band met een leverancier, een partner of een oud-werkgever, meld dat dan schriftelijk voordat je adviseert. Vooraf melden kost niks; later betrapt worden kost je de klant en je naam.',
-        'De klant vertellen wat hij niet wil horen. Bereid het voor: eerst de feiten, dan je conclusie, dan je advies. Zeg het eerst alleen tegen de sponsor, vóór welke groep dan ook.\n\nZo zeg je het: “Ik moet je iets vertellen wat je niet leuk gaat vinden. De data laat zien dat de planningstool niet de reden is van de vele afzeggingen; het materiaalproces wel. Ik vertel het je liever nu dan straks waar de directie bij zit.” Stop dan en laat hem reageren.',
-        'Belangenverstrengeling (conflict of interest), waarbij je eigen voordeel je advies kan buigen, komt ook in stillere vormen. Voor twee concurrerende fabrikanten aan hetzelfde onderwerp werken. Ingehuurd worden om een al genomen besluit te “bevestigen”. Adviseren over een vervolgproject dat je zelf zou uitvoeren.\n\nDe test: zou je het prima vinden als de klant je redenering en je factuur naast elkaar legt? Zo niet, meld het of stap terug.',
-        'Vertrouwelijkheid: wat je bij de ene klant leert, blijft daar. Deel lessen anoniem, nooit namen, getallen of documenten. Vraag toestemming voordat je een klant als case gebruikt, en laat ze de tekst zien.\n\nBij netbeheerders gelden ook regels voor netdata en beveiliging; vraag op dag één wat je waar mag opslaan. Persoonsgegevens, de AVG en waar je bestanden mag bewaren, komen in de volgende les, Klantdata en vertrouwelijkheid.',
-        'Beroepsverenigingen leggen dit vast: de Ooa, de Nederlandse beroepsvereniging van organisatieadviseurs, heeft een gedragscode over onafhankelijkheid en vertrouwelijkheid, en grote klanten zetten hun eigen regels in het contract.\n\nWaar adviseurs verschillen: de een werkt een jaar lang niet voor een concurrent van een klant; de ander doet het wel, met gescheiden teams en duidelijke muren.\n\nEen scherpe vraag aan jezelf: “Zou ik hetzelfde adviseren als het me niks opleverde?”',
+      parts: [
+        {
+          id: 'independent',
+          title: 'Onafhankelijk blijven',
+          teach: [
+            'Je advies is alleen iets waard als het onafhankelijk is: voor je advies krijg je van niemand anders geld dan van de klant. Een aanbrengfee (referral fee) is geld van een leverancier voor elke klant die je naar hem stuurt. Die breekt je onafhankelijkheid, want de klant kan niet meer zien of het je advies gebogen heeft.\n\nHeb je een band met een leverancier, een partner of een oud-werkgever, meld dat dan schriftelijk voordat je adviseert. Vooraf melden kost niets. Later betrapt worden kost je de klant en je naam.',
+          ],
+          why: [
+            'Een klant kan in je hoofd niet kijken. Of je advies klopt of door geld gebogen is, kan hij alleen afleiden uit wat je hem vooraf vertelt, dus vertrouwen hangt aan openheid.',
+          ],
+          simpler: [
+            'Een makelaar die voor jou een huis zoekt maar ook een bonus van de verkoper krijgt, kan niet meer zuiver adviseren. Je weet niet of hij het huis aanraadt omdat het past of omdat het hem iets oplevert. Daarom moet zo’n band vooraf op tafel.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'badnews',
+          title: 'Slecht nieuws eerst aan de sponsor',
+          teach: [
+            'De klant vertellen wat hij niet wil horen: bereid het voor. Eerst de feiten, dan je conclusie, dan je advies. Zeg het eerst alleen tegen de sponsor, vóór welke groep dan ook.\n\nZo zeg je het: “Ik moet je iets vertellen wat je niet leuk gaat vinden. De data laat zien dat de planningstool niet de reden is van de vele afzeggingen; het materiaalproces wel. Ik vertel het je liever nu dan straks waar de directie bij zit.” Stop dan en laat hem reageren.',
+          ],
+          why: [
+            'Wie slecht nieuws voor een groep hoort, moet tegelijk zijn gezicht redden en reageren. Onder vier ogen kan hij het eerst verwerken, dus hij luistert beter en blijft een bondgenoot.',
+          ],
+          simpler: [
+            'Een arts vertelt een slechte uitslag in de spreekkamer, niet in de wachtkamer. Zo kan de patiënt schrikken, vragen stellen en bijkomen zonder dat anderen meekijken. Slecht nieuws voor een sponsor heeft diezelfde beschermde ruimte nodig.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'conflict',
+          title: 'Belangenverstrengeling herkennen',
+          teach: [
+            'Belangenverstrengeling (conflict of interest) is een situatie waarin je eigen voordeel je advies kan buigen. Ze komt ook in stillere vormen voor. Voor twee concurrerende fabrikanten aan hetzelfde onderwerp werken. Ingehuurd worden om een al genomen besluit te “bevestigen”. Adviseren over een vervolgproject dat je zelf zou uitvoeren.\n\nDe test: zou je het prima vinden als de klant je redenering en je factuur naast elkaar legt? Zo niet, meld het of stap terug.',
+            'Beroepsverenigingen leggen dit vast. De Ooa, de Nederlandse beroepsvereniging van organisatieadviseurs, heeft een gedragscode over onafhankelijkheid en vertrouwelijkheid, en grote klanten zetten hun eigen regels in het contract.\n\nWaar adviseurs verschillen: de een werkt een jaar lang niet voor een concurrent van een klant; de ander doet het wel, met gescheiden teams en duidelijke muren. Een scherpe vraag: “Zou ik hetzelfde adviseren als het me niks opleverde?”',
+          ],
+          why: [
+            'Eigenbelang werkt vaak onbewust: je gelooft dat je eerlijk bent terwijl je keuzes naar je eigen voordeel buigen. Daarom helpt een test van buitenaf, zoals je redenering naast je factuur leggen.',
+            'Een regel op papier werkt als een afspraak die je vooraf hebt gemaakt met je beroepsgroep. Dat maakt nee zeggen onder druk makkelijker, omdat het niet alleen jouw keuze is.',
+          ],
+          simpler: [
+            'Een scheidsrechter die toevallig supporter is van een van de clubs kan nog zo eerlijk fluiten, het blijft verdacht. Daarom meldt hij het vooraf of laat hij de wedstrijd aan een ander. Belangenverstrengeling werkt zo: de schijn doet er net zo toe als de bedoeling.',
+            'Een voetbalbond heeft regels over gokken door spelers, zodat niet elke speler zelf hoeft te beslissen waar de grens ligt. Een gedragscode doet dat voor adviseurs: ze noemt vooraf wat niet kan, zodat een nee onder druk makkelijker is.',
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'secret',
+          title: 'Vertrouwelijkheid',
+          teach: [
+            'Vertrouwelijkheid: wat je bij de ene klant leert, blijft daar. Deel lessen anoniem, nooit namen, getallen of documenten. Vraag toestemming voordat je een klant als case gebruikt, en laat ze de tekst zien.\n\nBij netbeheerders gelden ook regels voor netdata en beveiliging; vraag op dag één wat je waar mag opslaan.',
+          ],
+          why: [
+            'Klanten delen alleen gevoelige informatie met iemand van wie ze verwachten dat hij die niet doorgeeft. Eén lek bij de een maakt de volgende klant terughoudend, ook als het om een ander bedrijf gaat.',
+          ],
+          simpler: [
+            'Een kapper hoort veel, en vertelt de volgende klant niet wat de vorige zei. Zou hij het doen, dan vertelt niemand hem nog iets. Een adviseur zit in dezelfde positie: wat hij hoort bij de ene klant gaat niet naar de andere.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een plantdirecteur heeft Vantage ingehuurd om een nieuw rooster “uit te rollen” dat hij al heeft aangekondigd. Uit jouw analyse blijkt dat het zo’n 6% output kost op de bottlenecklijn, de lijn die de output van de hele fabriek begrenst, omdat de overdrachten tussen de diensten in het drukste uur vallen. Hij betaalt je factuur, en hij heeft je gevraagd volgende week bij de OR (de ondernemingsraad, gekozen door de medewerkers) “draagvlak voor het plan” te presenteren.\n\nWat je nu doet. Presenteer niets waar je zelf niet in gelooft, en overval hem ook niet. De OR moet instemmen met een nieuwe werktijdenregeling. Voert hij het zonder instemming in, dan kan het besluit nietig worden. Een gebrekkig plan dat als degelijk wordt verkocht, is dus ook voor hem een risico.\n\nVraag deze week een uur met hem alleen. Laat de data zien: de timing van de overdracht en de 6% verlies. Bied dan een uitweg: schuif de overdracht 45 minuten op, of laat de diensten op de bottleneck overlappen, en het rooster kan alsnog werken.\n\nZeg het gewoon: “Ik kan het plan presenteren met deze aanpassing. Ik kan het niet presenteren zoals het nu is en de OR vertellen dat het klopt.” Accepteert hij dat niet, dan kun je beter deze opdracht kwijtraken dan je naam.',
+          },
+          ask: ['r3', 'r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een plantdirecteur heeft Vantage ingehuurd om een nieuw rooster “uit te rollen” dat hij al heeft aangekondigd. Uit jouw analyse blijkt dat het zo’n 6% output kost op de bottlenecklijn, de lijn die de output van de hele fabriek begrenst, omdat de overdrachten tussen de diensten in het drukste uur vallen. Hij betaalt je factuur, en hij heeft je gevraagd volgende week bij de OR (de ondernemingsraad, gekozen door de medewerkers) “draagvlak voor het plan” te presenteren.\n\nWat je nu doet. Presenteer niets waar je zelf niet in gelooft, en overval hem ook niet. Bedenk dat de OR instemmingsrecht heeft op een werktijdenregeling (artikel 27 WOR): voert hij hem zonder instemming in, dan kan de OR schriftelijk een beroep doen op de nietigheid, en dan is het besluit nietig (artikel 27 lid 5). Een gebrekkig plan dat als degelijk wordt verkocht, is dus ook voor hem een risico.\n\nVraag deze week een uur met hem alleen. Laat de data zien: de timing van de overdracht en de 6% verlies. Bied dan een uitweg: schuif de overdracht 45 minuten op, of laat de diensten op de bottleneck overlappen, en het rooster kan alsnog werken.\n\nZeg het gewoon: “Ik kan het plan presenteren met deze aanpassing. Ik kan het niet presenteren zoals het nu is en de OR vertellen dat het klopt.” Accepteert hij dat niet, dan kun je beter deze opdracht kwijtraken dan je naam.\n\nHoe je helder nee zegt en een ruil aanbiedt, staat in Onderhandelen en voet bij stuk houden (Nee zeggen en een ruil aanbieden).',
-      },
       said: 'Wat je hoort in projecten: “We willen eigenlijk alleen dat je bevestigt wat we al besloten hebben.”',
       recall: [
         {
@@ -1229,6 +1619,29 @@ export default {
           ],
           answer: 'Toestemming vragen en eerst de tekst laten zien',
           why: 'Het verhaal is deels van hen; met toestemming blijven de relatie en de vertrouwelijkheid heel.',
+        },
+        {
+          q: 'Welke situaties zijn belangenverstrengeling? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Voor twee concurrerende fabrikanten aan hetzelfde onderwerp werken',
+            'Na afloop van het project een factuur sturen',
+            'Ingehuurd worden om een al genomen besluit te bevestigen',
+            'Een klant adviseren in een sector waar je veel van weet',
+            'Adviseren over een vervolgproject dat je zelf zou uitvoeren',
+          ],
+          answers: [
+            'Voor twee concurrerende fabrikanten aan hetzelfde onderwerp werken',
+            'Ingehuurd worden om een al genomen besluit te bevestigen',
+            'Adviseren over een vervolgproject dat je zelf zou uitvoeren',
+          ],
+          why: 'Voor twee concurrenten aan hetzelfde onderwerp werken, ingehuurd worden om een besluit te bevestigen en adviseren over een project dat je zelf uitvoert buigen je advies. Een factuur na afloop of een klant in zijn eigen sector doen dat niet.',
+        },
+        {
+          q: 'Zet de stappen met de plantdirecteur in de volgorde waarin je ze zet.',
+          kind: 'order',
+          items: ['Vraag een uur met hem alleen', 'Laat de data zien: timing van de overdracht en het verlies', 'Bied een uitweg, zoals de overdracht opschuiven', 'Zeg wat je wel en niet kunt presenteren'],
+          why: 'Eerst een gesprek onder vier ogen, dan de data laten zien, dan een uitweg bieden, en tot slot zeggen wat je wel en niet kunt presenteren.',
         },
       ],
       situation: {
@@ -1281,17 +1694,71 @@ export default {
           why: 'Alles over een herkenbaar persoon is een persoonsgegeven, ook werkdata.',
         },
       ],
-      teach: [
-        'Je werkt met veel klantdata: productiecijfers, kosten, klantnamen, en vaak persoonsgegevens (personal data): alles over een persoon die je kunt herkennen, zoals de stoptijden van een operator, de output van een planner of iemands verzuim.\n\nPersoonsgegevens vallen onder de AVG, de Algemene verordening gegevensbescherming (GDPR). Die geldt ook voor werkdata, niet alleen voor privézaken.',
-        'Verwerk je persoonsgegevens in opdracht van de klant, dan blijft de klant meestal verantwoordelijk en werk jij voor hem. De AVG eist dan een verwerkersovereenkomst (processor agreement, artikel 28): wat je met de data mag, hoe je ze beschermt en wanneer je ze wist.\n\nVeel klanten vragen je ook een geheimhoudingsovereenkomst (NDA) te tekenen voor al hun informatie. Lees ze allebei vóór week 1, niet erna.',
-        'Dataminimalisatie (data minimisation): vraag alleen de data die je vraag nodig heeft. Om te zien of omstellingen de stops veroorzaken, heb je stops per dienst nodig, niet per operator met naam.\n\nHeb je toch detail nodig, dan is pseudonimiseren de route: vervang namen door codes zoals “operator A”. Bewaar data waar de afspraak zegt, meestal in de systemen van de klant, niet op je eigen laptop of in een gratis cloudtool, en wis ze aan het eind.',
-        'Let ook op de OR. Een systeem dat prestaties van medewerkers kan volgen, of een regeling over het verwerken van personeelsgegevens, kan instemming van de ondernemingsraad vragen (Wet op de ondernemingsraden, artikel 27 lid 1 onder k en l).\n\nVraag dus HR, voordat je een prestatiedashboard per persoon bouwt, of de OR erbij moet. Netbeheerders hebben daarnaast beveiligingsregels voor netdata; vraag dat op dag één.',
-        'Deel je later lessen, anonimiseer dan goed: in een kleine sector kan “een kabelfabrikant in Twente” de klant al verraden. En plak geen klantdata in een openbare AI-tool, tenzij de klant ermee heeft ingestemd.\n\nWaar mensen verschillen: sommige klanten willen dat alle data in huis blijft; andere accepteren een beveiligde gedeelde map.\n\nEen scherpe vraag: “Als dit bestand morgen uitlekt, wie wordt er dan geschaad?”',
+      parts: [
+        {
+          id: 'personal',
+          title: 'Persoonsgegevens en de AVG',
+          teach: [
+            'Je werkt met veel klantdata: productiecijfers, kosten, klantnamen en vaak persoonsgegevens (personal data). Dat is alles over een persoon die je kunt herkennen, zoals de stoptijden van een operator, de output van een planner of iemands verzuim.\n\nPersoonsgegevens vallen onder de AVG, de Algemene verordening gegevensbescherming (GDPR). Die geldt ook voor werkdata, niet alleen voor privézaken.',
+            'Verwerk je persoonsgegevens in opdracht van de klant, dan blijft de klant meestal verantwoordelijk en werk jij voor hem. De AVG eist dan een verwerkersovereenkomst (processor agreement): wat je met de data mag, hoe je ze beschermt en wanneer je ze wist.\n\nVeel klanten vragen je ook een geheimhoudingsovereenkomst (NDA) te tekenen voor al hun informatie. Lees ze allebei vóór week 1, niet erna.',
+          ],
+          why: [
+            'Een persoon verdient bescherming omdat gegevens over hem hem kunnen schaden: een lage score kan zijn baan raken. Daarom telt alles wat tot hem herleidbaar is, ook als het alleen uit werkcijfers bestaat.',
+            'De klant bepaalt waarom en hoe de data worden gebruikt, dus hij blijft verantwoordelijk. Als jij namens hem werkt, moet hij kunnen aantonen dat jij er zorgvuldig mee omgaat, en dat leg je vast in een overeenkomst.',
+          ],
+          simpler: [
+            'Een foto van een wachtrij is niet gevoelig, maar een foto waarop je een bekende herkent wel. Het gaat om herkenbaarheid. Stoptijden zonder naam zeggen niets over een persoon, stoptijden met naam wel, en dan gelden de strengere regels.',
+            'Een loodgieter in jouw huis werkt onder jouw regels: hij mag niet in je laden snuffelen en moet de sleutel terugbrengen. Een verwerkersovereenkomst legt dat vast voor data: wat je ermee mag doen, hoe je ze bewaart en wanneer je ze teruggeeft.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'minimum',
+          title: 'Vraag minder data',
+          teach: [
+            'Dataminimalisatie (data minimisation): vraag alleen de data die je vraag nodig heeft. Om te zien of omstellingen de stops veroorzaken, heb je stops per dienst nodig, niet per operator met naam.\n\nHeb je toch detail nodig, dan is pseudonimiseren de route: vervang namen door codes zoals “operator A”. Bewaar data waar de afspraak zegt, meestal in de systemen van de klant, niet op je eigen laptop of in een gratis cloudtool, en wis ze aan het eind.',
+          ],
+          why: [
+            'Data die je niet hebt, kan niet uitlekken of verkeerd gebruikt worden. Een code in plaats van een naam laat je toch patronen zien, terwijl de persoon niet direct herkenbaar is.',
+          ],
+          simpler: [
+            'Wie een pakketje bezorgt, hoeft niet te weten wat erin zit, alleen het adres. Zo vraag je ook alleen de gegevens die je voor je vraag nodig hebt. Wat je niet hebt, kun je niet kwijtraken, en dat beschermt de klant en de mensen in de data.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'works',
+          title: 'De ondernemingsraad en beveiliging',
+          teach: [
+            'Let ook op de OR, de ondernemingsraad: de gekozen medewerkersvertegenwoordiging. Een systeem dat prestaties van medewerkers kan volgen, of een regeling over het verwerken van personeelsgegevens, kan instemming van de OR vragen.\n\nVraag dus HR, voordat je een prestatiedashboard per persoon bouwt, of de OR erbij moet. Netbeheerders hebben daarnaast beveiligingsregels voor netdata; vraag dat op dag één.',
+          ],
+          why: [
+            'Een systeem dat medewerkers volgt, verandert de machtsverhouding op de werkvloer. Daarom wil de wet dat hun vertegenwoordigers meebeslissen voordat het wordt ingevoerd.',
+          ],
+          simpler: [
+            'Wil een winkel camera’s ophangen boven de kassa’s, dan bespreekt hij dat eerst met het personeel, omdat het hun werk beïnvloedt. Een dashboard met scores per medewerker werkt zo: eerst met de vertegenwoordigers praten voor je bouwt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'share',
+          title: 'Wat je later deelt',
+          teach: [
+            'Deel je later lessen, anonimiseer dan goed: in een kleine sector kan “een kabelfabrikant in Twente” de klant al verraden. En plak geen klantdata in een openbare AI-tool, tenzij de klant ermee heeft ingestemd.\n\nWaar mensen verschillen: sommige klanten willen dat alle data in huis blijft; andere accepteren een beveiligde gedeelde map. Een scherpe vraag: “Als dit bestand morgen uitlekt, wie wordt er dan geschaad?”',
+          ],
+          why: [
+            'Een beschrijving is al herkenbaar als er maar weinig bedrijven aan voldoen. Een openbare AI-tool bewaart wat je invoert op een plek die de klant niet beheert, dus de controle is weg.',
+          ],
+          simpler: [
+            'In een klein dorp weet iedereen wie bedoeld wordt met “de bakker met de rode auto”, ook zonder naam. Zo verraadt een te precieze beschrijving een klant in een kleine sector. En iets in een openbare tool plakken lijkt op een brief op straat laten liggen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een levensmiddelenfabriek vraagt Vantage drie maanden stoplogboeken te analyseren “per operator, zodat we zien wie traag is”. Het bestand bevat namen, diensten en elke stop.\n\nDe namen maken dit persoonsgegevens, en een ranglijst per persoon lijkt op het volgen van prestaties. Je brengt het in voordat je begint: “Ik wil graag een verwerkersovereenkomst tekenen, en ik stel voor dat we eerst naar stops per dienst en per oorzaak kijken. Hebben we later toch individuele data nodig, dan pseudonimiseren we die en checken we met HR of de OR erbij moet.”\n\nDe plantmanager stemt in. Je werkt in de eigen omgeving van de klant. De analyse laat zien dat 70% van de stoptijd rond omstellingen valt, een procesprobleem, geen mensenprobleem. De vraag “wie is traag” verdwijnt, en daarmee ook de behoefte aan namen.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een levensmiddelenfabriek vraagt Vantage drie maanden stoplogboeken te analyseren “per operator, zodat we zien wie traag is”. Het bestand bevat namen, diensten en elke stop.\n\nDe namen maken dit persoonsgegevens, en een ranglijst per persoon lijkt op het volgen van prestaties. Je brengt het in voordat je begint: “Ik wil graag een verwerkersovereenkomst tekenen, en ik stel voor dat we eerst naar stops per dienst en per oorzaak kijken. Hebben we later toch individuele data nodig, dan pseudonimiseren we die en checken we met HR of de OR erbij moet.”\n\nDe plantmanager stemt in. Je werkt in de eigen omgeving van de klant. De analyse laat zien dat 70% van de stoptijd rond omstellingen valt, een procesprobleem, geen mensenprobleem. De vraag “wie is traag” verdwijnt, en daarmee ook de behoefte aan namen.',
-      },
       said: 'Wat je hoort in projecten: “Hier is het HR-bestand met namen. Kijk maar wat je vindt.”',
       recall: [
         {
@@ -1322,6 +1789,24 @@ export default {
           options: ['Op je eigen laptop, zodat je ook offline kunt werken', 'In een gratis cloudtool die makkelijk te delen is', 'In een mailmap, gesorteerd per klant', 'Waar afgesproken, bijvoorbeeld in de systemen van de klant'],
           answer: 'Waar afgesproken, bijvoorbeeld in de systemen van de klant',
           why: 'De verwerkersovereenkomst of NDA bepaalt waar data mag staan; privétools zijn een bekend lek.',
+        },
+        {
+          q: 'Welk begrip hoort bij welke beschrijving?',
+          kind: 'match',
+          pairs: [
+            ['Persoonsgegevens', 'Alles over een persoon die je kunt herkennen'],
+            ['AVG', 'De Europese privacywet, ook voor werkdata'],
+            ['Verwerkersovereenkomst', 'Legt vast wat je met de data van de klant mag'],
+            ['Geheimhoudingsovereenkomst', 'Je tekent dat je alle informatie van de klant geheim houdt'],
+          ],
+          why: 'Persoonsgegevens zijn herkenbare gegevens over een persoon, de AVG is de privacywet, de verwerkersovereenkomst regelt wat je met de data mag, en een NDA houdt informatie geheim.',
+        },
+        {
+          q: 'Welke dingen doet de adviseur goed in het stoplogboek-voorbeeld? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Vooraf een verwerkersovereenkomst tekenen', 'Een ranglijst per operator met naam bouwen', 'In de eigen omgeving van de klant werken', 'Het bestand op je eigen laptop meenemen'],
+          answers: ['Vooraf een verwerkersovereenkomst tekenen', 'In de eigen omgeving van de klant werken'],
+          why: 'Een verwerkersovereenkomst vooraf, eerst per dienst kijken en in de omgeving van de klant werken beperken de data en het risico. Een ranglijst per persoon bouwen lost de vraag niet beter op.',
         },
       ],
       situation: {
@@ -1378,19 +1863,73 @@ export default {
           why: 'Bij iets wat gewoon fout is, weet je wat je moet doen; bij een dilemma kost elke optie iets.',
         },
       ],
-      teach: [
-        'Een ethisch dilemma is een keuze waarin twee legitieme waarden botsen: loyaliteit aan de sponsor tegenover eerlijkheid naar het team, snel helpen tegenover onafhankelijk blijven. Regels beslissen dat zelden, dus je hebt een manier nodig om het te doordenken.\n\nIets wat gewoon fout is, zoals data vervalsen, is geen dilemma. Dat doe je simpelweg niet, zoals in Onafhankelijkheid en ethiek.',
-        'Vier stappen. Benoem het dilemma in één zin. Zet op een rij wie erdoor geraakt wordt: de sponsor, de medewerkers, een andere klant, jij. Zoek minstens drie opties, niet alleen ja of nee.\n\nToets dan elke optie. Kan ik het uitleggen aan wie het hardst geraakt wordt? De krantentest (newspaper test): zou ik het rustig in de krant van morgen kunnen lezen? En de factuurtest uit Onafhankelijkheid en ethiek. Beslis, en schrijf op waarom.',
-        'Veelvoorkomende gevallen. De sponsor vraagt welke teamleider weg moet: je bent niet ingehuurd om mensen te beoordelen, dus zeg dat en beschrijf wat de rollen vragen. Een leverancier die je misschien aanraadt, biedt relatiegeschenken (hospitality) aan, zoals kaartjes voor een wedstrijd of een diner: sla ze af zolang het advies loopt.\n\nJe ziet een veiligheidsregel overtreden worden: dat is geen dilemma. Je grijpt in en meldt het.',
-        'Stillere gevallen: een succesfee die een hoog besparingscijfer beloont dat je zelf helpt berekenen, uit Prijzen op waarde, en de kritiek erop; een concurrent van je klant die hetzelfde project wil; gevraagd worden een besluit opener te presenteren dan het is.\n\nMeld het in elk geval vroeg en geef de klant een echte keuze.',
-        'Praat met een vakgenoot voordat je beslist. Intervisie (peer consultation), een gestructureerd gesprek met collega-adviseurs over een casus, legt blinde vlekken bloot en de verhalen die we onszelf vertellen. Beroepsverenigingen zoals de Ooa, de Nederlandse beroepsvereniging van organisatieadviseurs, stimuleren het.\n\nWaar mensen verschillen: de een wil gedetailleerde regels voor elk geval; de ander zegt dat oordeelsvermogen niet op papier past.\n\nEen scherpe vraag: “Welke optie zou ik kiezen als iedereen kon meekijken?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat een dilemma is',
+          teach: [
+            'Een ethisch dilemma is een keuze waarin twee legitieme waarden botsen: loyaliteit aan de sponsor tegenover eerlijkheid naar het team, snel helpen tegenover onafhankelijk blijven. Geen optie is schoon. Regels beslissen dat zelden, dus je hebt een manier nodig om het te doordenken.\n\nIets wat gewoon fout is, zoals data vervalsen, is geen dilemma. Dat doe je simpelweg niet.',
+          ],
+          why: [
+            'Bij een dilemma wint elke keuze iets en kost iets, omdat beide waarden terecht zijn. Daarom lost een regel het niet op: je moet kiezen welk verlies je het best kunt verdedigen.',
+          ],
+          simpler: [
+            'Je belooft een vriend te helpen verhuizen en je kind wordt die dag ziek. Beide verplichtingen zijn terecht, en kiezen voor het ene kost je iets bij het andere. Zo’n keuze is een dilemma. Een kassabon in je zak steken is dat niet: dat doe je gewoon niet.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'steps',
+          title: 'Vier stappen om te doordenken',
+          teach: [
+            'Vier stappen. Benoem het dilemma in één zin. Zet op een rij wie erdoor geraakt wordt: de sponsor, de medewerkers, een andere klant, jij. Zoek minstens drie opties, niet alleen ja of nee.\n\nToets dan elke optie. Kan ik het uitleggen aan wie het hardst geraakt wordt? De krantentest (newspaper test): zou ik het rustig in de krant van morgen kunnen lezen? En de factuurtest: kan de klant mijn redenering naast mijn factuur leggen? Beslis, en schrijf op waarom.',
+          ],
+          why: [
+            'Onder druk zie je maar twee uitwegen, ja of nee. Eén zin dwingt je scherp te zijn, en een lijst van geraakten laat zien wie je vergeet. Drie opties breken de tweedeling open.',
+          ],
+          simpler: [
+            'Wie in een lastige keuze zit, schrijft op een papier: wat is het probleem, wie raakt het, wat kan ik doen? Op papier zie je meer opties dan in je hoofd. Daarna vraag je: kan ik dit uitleggen aan wie het hardst geraakt wordt? Die vraag is de toets.',
+          ],
+          ask: ['r0', 'r5'],
+        },
+        {
+          id: 'cases',
+          title: 'Veelvoorkomende gevallen',
+          teach: [
+            'De sponsor vraagt welke teamleider weg moet: je bent niet ingehuurd om mensen te beoordelen, dus zeg dat en beschrijf wat de rollen vragen. Een leverancier die je misschien aanraadt, biedt relatiegeschenken (hospitality) aan, zoals kaartjes voor een wedstrijd of een diner: sla ze af zolang het advies loopt.\n\nJe ziet een veiligheidsregel overtreden worden: dat is geen dilemma. Je grijpt in en meldt het.',
+            'Stillere gevallen: een succesfee die een hoog besparingscijfer beloont dat je zelf helpt berekenen; een concurrent van je klant die hetzelfde project wil; gevraagd worden een besluit opener te presenteren dan het is.\n\nMeld het in elk geval vroeg en geef de klant een echte keuze.',
+          ],
+          why: [
+            'Een geschenk schept een gevoel van verplichting, ook als je het niet wilt. Dat werkt onbewust, dus de enige veilige tijd om iets aan te nemen is nadat je advies is afgelopen.',
+            'Stille gevallen worden pas een probleem als ze later opduiken. Vroeg melden geeft de klant de kans om mee te beslissen, in plaats van achteraf te ontdekken dat je iets verzweeg.',
+          ],
+          simpler: [
+            'Een leraar die een cadeau van een leerling aanneemt vlak voor het cijfer, is niet meer onbevangen, ook al zegt hij van wel. Daarom wijst hij het af of wacht tot na de beoordeling. Een adviseur doet hetzelfde met kaartjes of een diner.',
+            'Een stille fout in je boekhouding wordt groter als je hem verzwijgt en kleiner als je hem meteen meldt. Zo ook bij belangen: noem ze vroeg, dan beslist de klant mee. Wie wacht, laat de klant achteraf pas weten dat er iets was.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'peer',
+          title: 'Praat met een vakgenoot',
+          teach: [
+            'Praat met een vakgenoot voordat je beslist. Intervisie (peer consultation) is een gestructureerd gesprek met collega-adviseurs over een casus. Het legt blinde vlekken bloot en de verhalen die we onszelf vertellen. Beroepsverenigingen zoals de Ooa, de Nederlandse beroepsvereniging van organisatieadviseurs, stimuleren het.\n\nWaar mensen verschillen: de een wil gedetailleerde regels voor elk geval; de ander zegt dat oordeelsvermogen niet op papier past. Een scherpe vraag: “Welke optie zou ik kiezen als iedereen kon meekijken?”',
+          ],
+          why: [
+            'Hardop uitleggen dwingt je je redenering ordelijk te maken, en een ander ziet wat jij door je eigen belang niet ziet. Je eigen verhaal klinkt vanbinnen altijd redelijker dan vanbuiten.',
+          ],
+          simpler: [
+            'Wie een tekst schrijft, ziet zijn eigen fouten niet meer en laat hem door een ander lezen. Die ziet direct wat jij overleest. Een collega bij een ethische keuze doet hetzelfde: hij ziet het gat in je redenering dat jij zelf niet meer ziet.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Week 9 bij een kunststoffabriek. De plantdirecteur vraagt je bij de koffie: “Onder ons, welke van mijn drie teamleiders moet ik houden na de reorganisatie? Jij hebt ze zien werken.”\n\nDe teamleiders zijn twee maanden open tegen je geweest, ook over hun twijfels. Je opdracht gaat over omsteltijden, niet over mensen. De directeur betaalt je factuur en zou je opdracht kunnen verlengen.',
+            ask: 'Wat zou jij doen?',
+            reveal: 'Benoem het dilemma: loyaliteit aan de directeur die je inhuurde tegenover het vertrouwen van de teamleiders die zich voor je openstelden.\n\nOpties: botweg weigeren; hem in vertrouwen je ranglijst geven; beschrijven wat de nieuwe rollen vragen en wat je zag in het gezamenlijke werk, en de teamleiders vertellen wat je deelt; een goede beoordeling via HR aanraden.\n\nToets: kun je een geheime ranglijst uitleggen aan de teamleiders? Nee. Kies de derde en vierde optie samen: “Ik ben niet ingehuurd om mensen te beoordelen, en ze spraken me in vertrouwen. Ik kan beschrijven wat de rollen vragen en wat op de vloer werkte, en voorstellen hoe HR het eerlijk kan beoordelen.”',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Week 9 bij een kunststoffabriek. De plantdirecteur vraagt je bij de koffie: “Onder ons, welke van mijn drie teamleiders moet ik houden na de reorganisatie? Jij hebt ze zien werken.”\n\nDe teamleiders zijn twee maanden open tegen je geweest, ook over hun twijfels. Je opdracht gaat over omsteltijden, niet over mensen. De directeur betaalt je factuur en zou je opdracht kunnen verlengen.',
-        ask: 'Wat zou jij doen?',
-        reveal: 'Benoem het dilemma: loyaliteit aan de directeur die je inhuurde tegenover het vertrouwen van de teamleiders die zich voor je openstelden.\n\nOpties: botweg weigeren; hem in vertrouwen je ranglijst geven; beschrijven wat de nieuwe rollen vragen en wat je zag in het gezamenlijke werk, en de teamleiders vertellen wat je deelt; een goede beoordeling via HR aanraden.\n\nToets: kun je een geheime ranglijst uitleggen aan de teamleiders? Nee. Kies de derde en vierde optie samen: “Ik ben niet ingehuurd om mensen te beoordelen, en ze spraken me in vertrouwen. Ik kan beschrijven wat de rollen vragen en wat op de vloer werkte, en voorstellen hoe HR het eerlijk kan beoordelen.”',
-      },
       said: 'Wat je hoort in projecten: “Onder ons, wie zou jij houden?”',
       recall: [
         {
@@ -1431,6 +1970,27 @@ export default {
           ],
           answer: 'Nee; veiligheid gaat voor, dus je grijpt in en meldt het',
           why: 'Veiligheid ruil je niet af; je handelt meteen.',
+        },
+        {
+          q: 'Welke situaties zijn een echt dilemma, waarin twee goede waarden botsen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Loyaliteit aan de sponsor tegenover eerlijkheid naar het team',
+            'Data vervalsen om de sponsor tevreden te houden',
+            'Snel helpen tegenover onafhankelijk blijven',
+            'Een fout in je eigen rekenwerk verzwijgen',
+          ],
+          answers: [
+            'Loyaliteit aan de sponsor tegenover eerlijkheid naar het team',
+            'Snel helpen tegenover onafhankelijk blijven',
+          ],
+          why: 'Loyaliteit tegenover eerlijkheid en snel helpen tegenover onafhankelijk blijven zijn dilemma’s. Data vervalsen of een fout verzwijgen is gewoon fout, dus geen dilemma.',
+        },
+        {
+          q: 'Zet de vier stappen voor een ethisch dilemma in de goede volgorde.',
+          kind: 'order',
+          items: ['Benoem het dilemma in één zin', 'Zet op een rij wie erdoor geraakt wordt', 'Zoek minstens drie opties', 'Toets elke optie en beslis, met opgeschreven reden'],
+          why: 'Eerst het dilemma in één zin benoemen, dan op een rij zetten wie geraakt wordt, dan minstens drie opties zoeken, en dan elke optie toetsen en beslissen.',
         },
       ],
       situation: {
@@ -1483,19 +2043,84 @@ export default {
           why: 'Onenigheid is normaal; gevraagd worden je naam onder iets onwaars te zetten is de grens.',
         },
       ],
-      teach: [
-        'Soms is de juiste ethische keuze de opdracht te beëindigen: terugtreden (withdrawal). Typische redenen: de klant blijft eisen dat je data verkeerd voorstelt, je rapport wordt gebruikt om een besluit te rechtvaardigen dat je bewijs tegenspreekt, of je kunt geen waarde meer toevoegen.\n\nEen project stoppen om zakelijke redenen staat in Afsluiten (Voortijdig stoppen). Deze les gaat over jou die eruit stapt.',
-        'Terugtreden is de laatste stap, niet de eerste. Breng het eerst onder vier ogen in bij de sponsor. Zet je zorg feitelijk op papier. Bied een alternatief waar je wel achter staat. Geef een redelijk moment om te beslissen.\n\nPraat met een vakgenoot vóór de laatste stap. De meeste conflicten eindigen eerder, omdat een helder, rustig “Dit kan ik niet tekenen; dat wel” vaak genoeg is.',
-        'Treed je toch terug, kijk dan naar de opzegclausule (termination clause) in je contract: de opzegtermijn en wat je krijgt voor verricht werk. Draag over wat je hebt, zodat de klant niets kwijtraakt. Schrijf een korte, feitelijke brief, zonder beschuldigingen.\n\nDe vertrouwelijkheid loopt door nadat je weg bent. Geen publieke ruzie, geen verhalen op de volgende netwerkbijeenkomst.',
-        'Beroepscodes helpen je de lijn te houden. In Nederland heeft de Ooa, de beroepsvereniging van organisatieadviseurs, een gedragscode (code of conduct) en een tuchtregeling. Ook biedt ze de internationale titel Certified Management Consultant (CMC) aan, in Nederland gecertificeerd door de instelling CIIO.\n\nLidmaatschap is vrijwillig: anders dan advocaat of registeraccountant is organisatieadviseur geen beschermde titel. Kijk voor de actuele code op ooa.nl.',
-        'Bescherm ook jezelf. Een beroepsaansprakelijkheidsverzekering (professional liability insurance) dekt claims voor fouten in je advies. Een aansprakelijkheidsbeperking (liability cap) in je algemene voorwaarden begrenst wat een klant kan claimen, vaak tot het honorarium van de opdracht.\n\nWaar mensen verschillen: de een stapt vroeg op om zijn naam te beschermen; de ander blijft langer om de schade voor de klant te beperken.\n\nEen scherpe vraag: “Wat zou ik moeten tekenen dat ik niet kan verdedigen?”',
+      parts: [
+        {
+          id: 'when',
+          title: 'Wanneer je terugtreedt',
+          teach: [
+            'Soms is de juiste ethische keuze de opdracht te beëindigen: terugtreden (withdrawal). Typische redenen: de klant blijft eisen dat je data verkeerd voorstelt, je rapport wordt gebruikt om een besluit te rechtvaardigen dat je bewijs tegenspreekt, of je kunt geen waarde meer toevoegen.\n\nEen project stoppen om zakelijke redenen is iets anders. Hier gaat het om jou die eruit stapt.',
+          ],
+          why: [
+            'Je naam en je oordeel zijn wat een klant koopt. Moet je instaan voor iets wat niet klopt, dan beschadig je dat voor alle klanten, en dan kost weggaan minder dan blijven.',
+          ],
+          simpler: [
+            'Een accountant die zijn handtekening onder een jaarrekening moet zetten die niet klopt, weigert. Zijn handtekening is zijn waarde. Een adviseur zet zijn naam onder een rapport. Moet hij iets verdedigen wat de data tegenspreekt, dan stapt hij liever uit de opdracht.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'steps',
+          title: 'Terugtreden is de laatste stap',
+          teach: [
+            'Terugtreden is de laatste stap, niet de eerste. Breng het eerst onder vier ogen in bij de sponsor. Zet je zorg feitelijk op papier. Bied een alternatief waar je wel achter staat. Geef een redelijk moment om te beslissen.\n\nPraat met een vakgenoot vóór de laatste stap. De meeste conflicten eindigen eerder, omdat een helder, rustig “Dit kan ik niet tekenen; dat wel” vaak genoeg is.',
+          ],
+          why: [
+            'Een sponsor die onder vier ogen een uitweg krijgt, hoeft geen gezicht te verliezen en kan bijdraaien. Schriftelijk vastleggen maakt het serieus en laat later zien wat je wanneer hebt gezegd.',
+          ],
+          simpler: [
+            'Wie een slecht werkende collega wil laten gaan, praat eerst met hem, legt dan op papier vast wat er mis is en geeft kans tot verbetering. Pas dan komt ontslag. Terugtreden uit een opdracht volgt dezelfde trap: eerst gesprek, dan schrijven, dan pas weggaan.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'leave',
+          title: 'Hoe je weggaat',
+          teach: [
+            'Treed je toch terug, kijk dan naar de opzegclausule (termination clause) in je contract: de opzegtermijn en wat je krijgt voor verricht werk. Draag over wat je hebt, zodat de klant niets kwijtraakt. Schrijf een korte, feitelijke brief, zonder beschuldigingen.\n\nDe vertrouwelijkheid loopt door nadat je weg bent. Geen publieke ruzie, geen verhalen op de volgende netwerkbijeenkomst.',
+          ],
+          why: [
+            'De klant heeft niets gedaan om jouw vertrek te verdienen als het werk verloren gaat. Overdracht beperkt de schade voor hem, en feitelijk blijven beschermt jouw naam als hij het verhaal later vertelt.',
+          ],
+          simpler: [
+            'Wie uit een huurhuis vertrekt, houdt zich aan de opzegtermijn, laat het huis netjes achter en praat daarna niet slecht over de verhuurder. Zo laat je een deur open. Een adviseur die terugtreedt, draagt zijn werk over en blijft vertrouwelijk.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'codes',
+          title: 'Beroepscodes en titels',
+          teach: [
+            'Beroepscodes helpen je de lijn te houden. In Nederland heeft de Ooa, de beroepsvereniging van organisatieadviseurs, een gedragscode (code of conduct) en een tuchtregeling. Ook biedt ze de internationale titel Certified Management Consultant (CMC) aan, in Nederland gecertificeerd door de instelling CIIO.\n\nLidmaatschap is vrijwillig: anders dan advocaat of registeraccountant is organisatieadviseur geen beschermde titel. Kijk voor de actuele code op ooa.nl.',
+          ],
+          why: [
+            'Een beschermde titel hangt aan een wet, een vrijwillige code aan de wil van het beroep zelf. Zonder wettelijke dwang werkt de code vooral via reputatie en onderlinge afspraken.',
+          ],
+          simpler: [
+            'Een huisarts mag zich pas zo noemen met een diploma en registratie. Wie zich coach noemt, hoeft niets te bewijzen. Organisatieadviseur lijkt op dat tweede: iedereen mag het zeggen. Een gedragscode is dan het bewijs dat je je vrijwillig aan regels bindt.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'protect',
+          title: 'Bescherm jezelf',
+          teach: [
+            'Bescherm ook jezelf. Een beroepsaansprakelijkheidsverzekering (professional liability insurance) dekt claims voor fouten in je advies. Een aansprakelijkheidsbeperking (liability cap) in je algemene voorwaarden begrenst wat een klant kan claimen, vaak tot het honorarium van de opdracht.\n\nWaar mensen verschillen: de een stapt vroeg op om zijn naam te beschermen; de ander blijft langer om de schade voor de klant te beperken. Een scherpe vraag: “Wat zou ik moeten tekenen dat ik niet kan verdedigen?”',
+          ],
+          why: [
+            'Eén grote claim kan een eenmanszaak om zeep helpen, ook bij een kleine fout. Een verzekering en een plafond maken de uitkomst van een fout begrensd en voorspelbaar.',
+          ],
+          simpler: [
+            'Een fietser met een verzekering en een helm weet dat een val niet zijn hele spaargeld kost. Een verzekering en een plafond in de voorwaarden doen dat voor een adviseur: de schade van één fout blijft beperkt, en hij kan rustig blijven werken.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Week 10 bij een netbeheerder. Je diagnose laat zien dat de aannemer in het veld zo’n derde van de afgezegde klussen veroorzaakt. De sponsor wil je rapport gebruiken om juist die aannemer de hele veldplanning te geven. Hij vraagt je dat hoofdstuk te schrappen: “Anders zoek ik een adviseur die wat flexibeler is.”\n\nJe contract heeft een opzegtermijn van 30 dagen en betaling voor gewerkte dagen. Twaalf van de 20 dagen zijn gedaan.',
+            ask: 'Wat zou jij doen?',
+            reveal: 'Eerst de stappen: vraag een uur met hem alleen, laat de data zien, bied een feitelijke formulering die ook de recente verbetering van de aannemer noemt. Zet je standpunt op papier.\n\nBlijft hij erbij: praat met een vakgenoot, en treed dan terug. Een korte brief: “Ik kan het rapport niet leveren zonder dit hoofdstuk.” Zeg op volgens het contract, draag de data en de gedane analyse over, factureer de twaalf gewerkte dagen.\n\nHoud daarna alles vertrouwelijk. De laatste acht dagen werk kwijtraken kost minder dan een rapport met jouw naam erop dat je niet kunt verdedigen.',
+          },
+          ask: ['r3', 'r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Week 10 bij een netbeheerder. Je diagnose laat zien dat de aannemer in het veld zo’n derde van de afgezegde klussen veroorzaakt. De sponsor wil je rapport gebruiken om juist die aannemer de hele veldplanning te geven. Hij vraagt je dat hoofdstuk te schrappen: “Anders zoek ik een adviseur die wat flexibeler is.”\n\nJe contract heeft een opzegtermijn van 30 dagen en betaling voor gewerkte dagen. Twaalf van de 20 dagen zijn gedaan.',
-        ask: 'Wat zou jij doen?',
-        reveal: 'Eerst de stappen: vraag een uur met hem alleen, laat de data zien, bied een feitelijke formulering die ook de recente verbetering van de aannemer noemt. Zet je standpunt op papier.\n\nBlijft hij erbij: praat met een vakgenoot, en treed dan terug. Een korte brief: “Ik kan het rapport niet leveren zonder dit hoofdstuk.” Zeg op volgens het contract, draag de data en de gedane analyse over, factureer de twaalf gewerkte dagen.\n\nHoud daarna alles vertrouwelijk. De laatste acht dagen werk kwijtraken kost minder dan een rapport met jouw naam erop dat je niet kunt verdedigen.',
-      },
       said: 'Wat je hoort in projecten: “Als jij het niet aanpast, zoek ik iemand die het wel doet.”',
       recall: [
         {
@@ -1531,6 +2156,29 @@ export default {
           options: ['Het begrenst wat de klant van je kan claimen', 'Het begrenst het aantal dagen dat je mag factureren', 'Het legt vast hoeveel de klant je maximaal betaalt', 'Het geldt ook voor schade door grove nalatigheid van jou'],
           answer: 'Het begrenst wat de klant van je kan claimen',
           why: 'Het legt een plafond op schadeclaims, vaak het honorarium van de opdracht.',
+        },
+        {
+          q: 'Welke redenen zijn een goede grond om terug te treden? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De klant blijft eisen dat je data verkeerd voorstelt',
+            'De sponsor is het oneens met een van je bevindingen',
+            'Je rapport wordt gebruikt voor een besluit dat je bewijs tegenspreekt',
+            'Het project loopt een week achter op schema',
+            'Je kunt geen waarde meer toevoegen',
+          ],
+          answers: [
+            'De klant blijft eisen dat je data verkeerd voorstelt',
+            'Je rapport wordt gebruikt voor een besluit dat je bewijs tegenspreekt',
+            'Je kunt geen waarde meer toevoegen',
+          ],
+          why: 'Data verkeerd voorstellen, een rapport misbruiken tegen je eigen bewijs en geen waarde meer kunnen toevoegen zijn gronden. Een bevinding waar de sponsor het niet mee eens is of een week achterstand zijn dat niet.',
+        },
+        {
+          q: 'Zet de stappen van terugtreden in de goede volgorde.',
+          kind: 'order',
+          items: ['Breng het onder vier ogen in bij de sponsor', 'Zet je zorg feitelijk op papier', 'Praat met een vakgenoot', 'Zeg op volgens de opzegclausule', 'Draag het gedane werk over'],
+          why: 'Eerst onder vier ogen met de sponsor, dan je zorg op papier, dan een vakgenoot, dan opzeggen volgens het contract, en tot slot het gedane werk overdragen.',
         },
       ],
       situation: {
@@ -1587,17 +2235,71 @@ export default {
           why: 'Mensen huren in wie ze hebben zien werken, of wie iemand die ze vertrouwen heeft zien werken.',
         },
       ],
-      teach: [
-        'Een klantrelatie is een klantorganisatie waar je langere tijd mee werkt, over meerdere projecten en mensen. Die laten groeien is geen verkopen: het is het werk zo goed en zo zichtbaar doen dat het volgende probleem vanzelf naar je toe komt.\n\nEen tweede project bij een klant die je kent, kost een paar uur praten; een nieuwe klant kan maanden aan gesprekken en offertes kosten. Daarom halen de meeste gevestigde adviseurs het grootste deel van hun werk bij mensen die hen al kennen.',
-        'Zorg voor opvolging (follow-up) als het project klaar is: een belletje na 3 maanden en een bezoek na 6. “Hoe houdt het afzegpercentage zich? Zakt er iets terug?” Geen factuur, geen pitch.\n\nHet beschermt het resultaat, en het is vaak het moment waarop klanten het volgende probleem noemen: “Nu de planning loopt, is ons magazijn een puinhoop.” Jij hoorde het als eerste. De opvolging zelf staat in Afsluiten (Opvolging en het volgende project).',
-        'Dat is een aangrenzend probleem: dicht bij wat je oploste, en gezien tijdens het werk, zoals de onderhoudsachterstand (maintenance backlog: wachtende reparaties) achter de lijnstops, of de slechte data achter de planningsproblemen. Aangrenzende problemen zijn de eerlijke route naar meer werk.\n\nNoteer ze, en breng ze één keer in, meestal bij de afsluiting, het laatste overleg waarin je de resultaten overdraagt: “Twee dingen die ik buiten onze scope zag en die je moet weten.” Laat de klant dan beslissen of hij hulp wil, en van wie.',
-        'Verbreed de relaties. Ken je alleen de sponsor, dan stopt de klantrelatie als zij van baan wisselt.\n\nBouw echt contact op met twee of drie anderen: de controller die de cijfers bewaakt, de lijnmanager die de opbrengst moet waarmaken, de IT-lead. Niet met lunches, maar door in het project nuttig voor ze te zijn.\n\nEn als iemand met wie je werkte naar een ander bedrijf gaat, feliciteer hem; daar komt je volgende klant vaak vandaan.',
-        'De andere bron is een doorverwijzing (referral): een klant die een collega elders zegt “bel haar maar”. Die komen van resultaten die mensen in één zin kunnen navertellen, dus geef ze die zin: “afzeggingen van 14% naar 9%”.\n\nWat misgaat: verdwijnen na de laatste factuur, of in elk overleg iets verkopen. Over gratis opvolging verschillen de meningen; een uur is goodwill, een week is onbetaald werk.\n\nEen scherpe vraag bij de afsluiting: “Wie moet dit resultaat nog meer horen?”',
+      parts: [
+        {
+          id: 'source',
+          title: 'Waar nieuw werk vandaan komt',
+          teach: [
+            'Een klantrelatie is een klantorganisatie waar je langere tijd mee werkt, over meerdere projecten en mensen. Die laten groeien is geen verkopen: het is het werk zo goed en zo zichtbaar doen dat het volgende probleem vanzelf naar je toe komt.\n\nEen tweede project bij een klant die je kent, kost een paar uur praten. Een nieuwe klant kan maanden aan gesprekken en offertes kosten. Daarom halen de meeste gevestigde adviseurs het grootste deel van hun werk bij mensen die hen al kennen.',
+            'De andere bron is een doorverwijzing (referral): een klant die een collega elders zegt “bel haar maar”. Die komen van resultaten die mensen in één zin kunnen navertellen, dus geef ze die zin: “afzeggingen van 14% naar 9%”.\n\nWat misgaat: verdwijnen na de laatste factuur, of in elk overleg iets verkopen.',
+          ],
+          why: [
+            'Een klant die je werk al kent, hoeft niet meer te raden of je goed bent. Dat bespaart hem zoeken en jou verkopen, dus het volgende project is voor beide kanten goedkoper.',
+            'Mensen bevelen alleen iets aan wat ze eenvoudig kunnen navertellen. Een resultaat in één zin is zo makkelijk door te geven dat het vanzelf rondgaat.',
+          ],
+          simpler: [
+            'Een bakker die je kent, kies je weer zonder rond te vragen. Een nieuwe bakker kost moeite om uit te zoeken. Een tweede project bij een bekende klant werkt zo: het kost een paar uur praten, een nieuwe klant kost maanden gesprekken.',
+            'Je raadt een restaurant aan met een zin die blijft hangen: de lekkerste pasta van de stad. Zo wordt een adviseur doorverteld: met een resultaat in één zin dat een klant makkelijk aan een collega kan navertellen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'followup',
+          title: 'Opvolging na het project',
+          teach: [
+            'Zorg voor opvolging (follow-up) als het project klaar is: een belletje na 3 maanden en een bezoek na 6. “Hoe houdt het afzegpercentage zich? Zakt er iets terug?” Geen factuur, geen pitch.\n\nHet beschermt het resultaat, en het is vaak het moment waarop klanten het volgende probleem noemen: “Nu de planning loopt, is ons magazijn een puinhoop.” Jij hoorde het als eerste.',
+          ],
+          why: [
+            'Een resultaat dat niemand onderhoudt, zakt vaak terug naar de oude gewoonte. Kijken na een tijd beschermt het werk, en de klant merkt dat het je om hem gaat en niet om de factuur.',
+          ],
+          simpler: [
+            'Een tuinman die na het planten nog eens langskomt om te kijken of alles aanslaat, laat zien dat het hem om de tuin gaat. Dat is opvolging: kijken of het resultaat blijft, zonder factuur. En vaak vertelt de eigenaar dan wat hij nog wil.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'adjacent',
+          title: 'Een aangrenzend probleem inbrengen',
+          teach: [
+            'Een aangrenzend probleem ligt dicht bij wat je oploste en zag je tijdens het werk, zoals de onderhoudsachterstand (wachtende reparaties) achter de lijnstops, of de slechte data achter de planningsproblemen. Het is de eerlijke route naar meer werk.\n\nNoteer ze, en breng ze één keer in, meestal bij de afsluiting, het laatste overleg waarin je de resultaten overdraagt: “Twee dingen die ik buiten onze scope zag en die je moet weten.” Laat de klant dan beslissen of hij hulp wil, en van wie.',
+          ],
+          why: [
+            'Je ziet tijdens het werk dingen die de klant vanuit zijn drukte niet ziet. Eén keer noemen bij de afsluiting voelt als een dienst, terwijl steeds aandringen op een verkooppraatje lijkt.',
+          ],
+          simpler: [
+            'Een loodgieter die een kapotte kraan repareert en ziet dat een buis verderop roest, zegt dat één keer en laat jou beslissen. Dat is geen verkoop maar hulp. Een aangrenzend probleem werkt zo: gezien tijdens het werk, eenmaal genoemd.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'broaden',
+          title: 'Meer mensen kennen',
+          teach: [
+            'Verbreed de relaties. Ken je alleen de sponsor, dan stopt de klantrelatie als zij van baan wisselt. Bouw echt contact op met twee of drie anderen: de controller die de cijfers bewaakt, de lijnmanager die de opbrengst moet waarmaken, de IT-lead. Niet met lunches, maar door in het project nuttig voor ze te zijn.\n\nEn als iemand met wie je werkte naar een ander bedrijf gaat, feliciteer hem: daar komt je volgende klant vaak vandaan.',
+          ],
+          why: [
+            'Een relatie met alleen de sponsor is zo sterk als haar baan. Elk extra contact is een tweede draad die blijft hangen als de eerste knapt, en nuttig zijn in het project bouwt die draad op.',
+          ],
+          simpler: [
+            'Een brug op één pijler stort in als die pijler wegvalt. Met meer pijlers blijft hij staan. Zo is een klantrelatie met meerdere mensen sterker dan een met alleen de sponsor: als één persoon vertrekt, bestaan de andere contacten nog.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Vantage sloot in juni een succesvol project af bij een levensmiddelenproducent: omsteltijden (de tijd om een lijn om te bouwen naar het volgende product) 40% korter. Sindsdien niks. Het is nu oktober.\n\nJe sponsor, de operationeel manager, is net gepromoveerd tot plantdirecteur. Tijdens het project zag je dat hun onderhoud vooral reactief is: pas repareren als iets kapot is. Zo’n 60% van de onderhoudsuren gaat naar storingen.\n\nWat je nu doet. Feliciteer haar persoonlijk met de promotie en vraag haar voor een kop koffie, niet voor een afspraak. Begin bij het oude resultaat: “Hoe houden de omstellingen zich?” Zijn ze teruggezakt, bied dan een uurtje hulp aan, gratis.\n\nDan, als het moment goed is: “Toen we aan de lijnen werkten, zag ik dat zo’n 60% van de onderhoudsuren naar storingen gaat. Staat dat nu op je lijstje?” Neem geen offerte mee. Heeft ze interesse, stel dan een korte diagnose voor, net als de vorige keer. En leer de nieuwe operationeel manager kennen die haar oude baan heeft overgenomen.',
+          },
+          ask: ['r2', 'r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Vantage sloot in juni een succesvol project af bij een levensmiddelenproducent: omsteltijden (de tijd om een lijn om te bouwen naar het volgende product) 40% korter. Sindsdien niks. Het is nu oktober.\n\nJe sponsor, de operationeel manager, is net gepromoveerd tot plantdirecteur. Tijdens het project zag je dat hun onderhoud vooral reactief is, pas repareren als iets kapot is: zo’n 60% van de onderhoudsuren gaat naar storingen.\n\nWat je nu doet. Feliciteer haar persoonlijk met de promotie en vraag haar voor een kop koffie, niet voor een afspraak. Begin bij het oude resultaat: “Hoe houden de omstellingen zich?” Zijn ze teruggezakt, bied dan een uurtje hulp aan, gratis.\n\nDan, als het moment goed is: “Toen we aan de lijnen werkten, zag ik dat zo’n 60% van de onderhoudsuren naar storingen gaat. Staat dat nu op je lijstje?” Neem geen offerte mee.\n\nHeeft ze interesse, stel dan een korte diagnose voor, net als de vorige keer. En leer de nieuwe operationeel manager kennen die haar oude baan heeft overgenomen.',
-      },
       said: 'Wat je hoort in projecten: “Grappig dat je belt. We hadden het net over ons magazijn.”',
       recall: [
         {
@@ -1633,6 +2335,25 @@ export default {
           ],
           answer: 'Een probleem naast wat je oploste, gezien tijdens het werk',
           why: 'Je hebt er bewijs voor en context die de klant vertrouwt, dus inbrengen is advies, geen pitch.',
+        },
+        {
+          q: 'Waarom is een tweede project bij een bekende klant aantrekkelijker dan een nieuwe klant zoeken? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een tweede project kost een paar uur praten',
+            'Bij een bestaande klant hoef je geen resultaat te laten zien',
+            'De klant kent je werk al',
+            'Een bestaande klant betaalt automatisch een hoger tarief',
+            'Een nieuwe klant kost maanden aan gesprekken en offertes',
+          ],
+          answers: ['Een tweede project kost een paar uur praten', 'De klant kent je werk al', 'Een nieuwe klant kost maanden aan gesprekken en offertes'],
+          why: 'Een tweede project kost een paar uur praten, de klant kent je werk al, en een nieuwe klant kost maanden aan gesprekken en offertes. Resultaat laten zien blijft nodig bij elke klant.',
+        },
+        {
+          q: 'Zet de stappen van de directeur-in-spe uit het voorbeeld in volgorde.',
+          kind: 'order',
+          items: ['Feliciteer haar en vraag haar voor een koffie', 'Vraag hoe de omstellingen zich houden', 'Noem het onderhoudsprobleem dat je zag', 'Stel bij interesse een korte diagnose voor'],
+          why: 'Eerst feliciteren en koffie, dan het oude resultaat bespreken, dan het aangrenzende probleem noemen, en pas bij interesse een korte diagnose voorstellen.',
         },
       ],
       situation: {
@@ -1689,17 +2410,82 @@ export default {
           why: 'Acquisitie, administratie, schrijven en bijleren kosten 30 tot 40% van je tijd, en die dagen betaalt niemand.',
         },
       ],
-      teach: [
-        'Reken eerst je capaciteit uit. Na vakantie, feestdagen en ziekte blijven er zo’n 200 werkdagen over. Acquisitie (nieuw werk zoeken), administratie, schrijven en bijleren kosten 30 tot 40%. Dan houd je 120 tot 140 declarabele dagen over, de dagen die een klant betaalt: een bezettingsgraad van 60 tot 70%.\n\nBij € 1.200 per dag en 130 dagen is je omzet € 156k, vóór kosten en belasting. Reken de eerste jaren op minder. Het betekent ook: drie of vier klanten tegelijk, geen acht.',
-        'Positionering is kiezen voor wie je er bent: “Ik help netbeheerders en fabrikanten hun prestatiecijfers om te zetten in sturing waar het management op handelt.”\n\nSmal voelt riskant, maar een smalle positie is makkelijker te onthouden en door te vertellen. Een plantdirecteur onthoudt geen “adviseur”; hij onthoudt “degene die ons afzegpercentage omlaag kreeg”. Hoe een smalle positie een zichtbaar standpunt wordt, staat in Thought leadership, niveau 3 van dit onderwerp.',
-        'Een case (case history) is je sterkste materiaal. Eén A4 per case: de situatie in getallen, wat je deed, het resultaat in getallen, en een zin van de klant, met toestemming. “Afzeggingen van 14% naar 9% in zes maanden.”\n\nDrie stevige cases zijn beter dan een website vol diensten. Verzamel de getallen en de toestemming bij de afsluiting; later is te laat.',
-        'Bouw je netwerk bewust op: oud-collega’s, klanten die verder zijn gegaan, twee of drie partners die werk naar jou doorsturen en jij naar hen.\n\nHoud dan je pijplijn (pipeline) in de gaten: de gesprekken en offertes die werk gaan worden. Is je hitrate, het deel van je offertes dat werk wordt, één op de drie en heb je zes projecten per jaar nodig, dan heb je zo’n 18 offertes nodig. Houd het maandelijks bij; zakt het, dan komen de lege maanden ongeveer een kwartaal later.',
-        'Zeg nee tegen het verkeerde werk: buiten je positie, een sponsor die bevestiging wil in plaats van verandering, of een prijs die alleen werkt als alles meezit. Zo zeg je het: “Hier ben ik niet het sterkst in; ik raad je iemand aan die dat wel is.” Een verkeerd project kost niet alleen de dagen, maar ook de case die je in die tijd had kunnen bouwen.\n\nEen scherpe vraag voordat je ja zegt: “Wordt dit een case die ik wil vertellen?”',
+      parts: [
+        {
+          id: 'capacity',
+          title: 'Reken je capaciteit uit',
+          teach: [
+            'Reken eerst je capaciteit uit. Na vakantie, feestdagen en ziekte blijven er zo’n 200 werkdagen over. Acquisitie (nieuw werk zoeken), administratie, schrijven en bijleren kosten 30 tot 40%. Dan houd je 120 tot 140 declarabele dagen over, de dagen die een klant betaalt: een bezettingsgraad van 60 tot 70%.\n\nBij € 1.200 per dag en 130 dagen is je omzet € 156k, vóór kosten en belasting. Reken de eerste jaren op minder. Het betekent ook: drie of vier klanten tegelijk, geen acht.',
+          ],
+          why: [
+            'Een dag acquireren, een offerte schrijven of bijleren brengt niets op die dag maar is nodig om werk te houden. Daardoor staat maar een deel van je werkdagen op een factuur.',
+          ],
+          simpler: [
+            'Een taxichauffeur rijdt niet de hele dag met een klant: hij wacht, tankt en boekt ritten. Hij verdient alleen op de gereden ritten. Een adviseur verdient ook alleen op de declarabele dagen, niet op alle werkdagen.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'position',
+          title: 'Kies voor wie je er bent',
+          teach: [
+            'Positionering is kiezen voor wie je er bent: “Ik help netbeheerders en fabrikanten hun prestatiecijfers om te zetten in sturing waar het management op handelt.”\n\nSmal voelt riskant, maar een smalle positie is makkelijker te onthouden en door te vertellen. Een plantdirecteur onthoudt geen “adviseur”; hij onthoudt “degene die ons afzegpercentage omlaag kreeg”.',
+          ],
+          why: [
+            'Mensen onthouden een scherp beeld en vergeten een breed. Wie de klant één zin geeft, wordt doorverteld; wie alles doet, blijft een naam zonder gezicht.',
+          ],
+          simpler: [
+            'Een restaurant dat bekend is om één gerecht wordt aanbevolen, een restaurant dat alles serveert niet. Een smalle positie werkt zo: mensen weten meteen waarvoor ze je moeten bellen, en vertellen dat door.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'cases',
+          title: 'Een case van één A4',
+          teach: [
+            'Een case (case history) is je sterkste materiaal. Eén A4 per case: de situatie in getallen, wat je deed, het resultaat in getallen, en een zin van de klant, met toestemming. “Afzeggingen van 14% naar 9% in zes maanden.”\n\nDrie stevige cases zijn beter dan een website vol diensten. Verzamel de getallen en de toestemming bij de afsluiting; later is te laat.',
+          ],
+          why: [
+            'Een getal ervoor en erna overtuigt omdat het geen mening is. Een zin van de klant voegt iemand toe zonder belang bij jouw verkoop, en dat maakt het geloofwaardig.',
+          ],
+          simpler: [
+            'Een verbouwer laat foto’s van voor en na zien, plus een bericht van de bewoner. Je gelooft het meteen, omdat je het ziet en omdat iemand anders het zegt. Een case van één A4 is zo’n voor-en-nafoto in woorden.',
+          ],
+          ask: ['r2', 'c2'],
+        },
+        {
+          id: 'network',
+          title: 'Netwerk en pijplijn',
+          teach: [
+            'Bouw je netwerk bewust op: oud-collega’s, klanten die verder zijn gegaan, twee of drie partners die werk naar jou doorsturen en jij naar hen.\n\nHoud dan je pijplijn (pipeline) in de gaten: de gesprekken en offertes die werk gaan worden. Is je hitrate, het deel van je offertes dat werk wordt, één op de drie en heb je zes projecten per jaar nodig, dan heb je zo’n 18 offertes nodig. Houd het maandelijks bij; zakt het, dan komen de lege maanden ongeveer een kwartaal later.',
+          ],
+          why: [
+            'Wat je nu in de pijplijn stopt, betaalt pas maanden later. Een dip in offertes merk je dus pas in je agenda als het al te laat is, daarom reken je vooruit.',
+          ],
+          simpler: [
+            'Een boer die vandaag zaait, oogst pas over maanden. Zaait hij te weinig, dan merkt hij dat pas bij de oogst. Zo is het met offertes: wat je nu schrijft, geeft pas later werk, dus je moet er ruim van tevoren mee rekenen.',
+          ],
+          ask: ['r1', 'c3'],
+        },
+        {
+          id: 'no',
+          title: 'Nee zeggen tegen verkeerd werk',
+          teach: [
+            'Zeg nee tegen het verkeerde werk: buiten je positie, een sponsor die bevestiging wil in plaats van verandering, of een prijs die alleen werkt als alles meezit. Zo zeg je het: “Hier ben ik niet het sterkst in; ik raad je iemand aan die dat wel is.”\n\nEen verkeerd project kost niet alleen de dagen, maar ook de case die je in die tijd had kunnen bouwen. Een scherpe vraag voordat je ja zegt: “Wordt dit een case die ik wil vertellen?”',
+          ],
+          why: [
+            'Een verkeerd project bezet dagen die je aan goed werk had kunnen besteden en levert geen case op waarmee je verder komt. Nee zeggen beschermt dus je positie op de lange termijn.',
+          ],
+          simpler: [
+            'Een winkel die elk product aanneemt, wordt een rommelwinkel. Wie nee zegt tegen wat niet past, houdt een duidelijke naam. Een adviseur beschermt zo zijn positie en de ruimte voor werk dat hem verder helpt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je eerste jaar als Vantage. Je hebt voor de komende zes maanden 60 declarabele dagen geboekt, bij twee klanten.\n\nEen groot ingenieursbureau biedt je 100 dagen onderaanneming aan, werk onder hun contract met de eindklant, tegen € 850 per dag, voor algemene projectadministratie bij een IT-migratie in het komende jaar. Een netbeheerder waar je heel graag voor wilt werken, heeft het over een diagnose over drie maanden, misschien 15 dagen à € 1.200.\n\nZo weeg je het af. Reken het uit. De onderaanneming is € 85.000 en vult je agenda: vaste inkomsten, maar tegen € 850, buiten je positie, en met bijna geen ruimte meer voor de netbeheerder of voor acquisitie. Met 60 dagen al geboekt maken 100 extra er 160 binnen ongeveer een jaar, meer dan de 120 tot 140 die je echt kunt declareren, en zonder tijd om cases te bouwen.\n\nOpties: onderhandel het omlaag, bijvoorbeeld twee dagen per week gedurende vier maanden, zo’n 35 dagen of € 29.750, dan blijft er ruimte voor de diagnose en je netwerk. Of zeg nee en steek de tijd in het binnenhalen van de netbeheerder. Is het geld krap, dan is de halve deal het eerlijke midden. Hoe dan ook: besluit op je positie, niet alleen op je agenda.',
+          },
+          ask: ['r4', 'r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Je eerste jaar als Vantage. Je hebt voor de komende zes maanden 60 declarabele dagen geboekt, bij twee klanten.\n\nEen groot ingenieursbureau biedt je 100 dagen onderaanneming aan, werk onder hun contract met de eindklant, tegen € 850 per dag, voor algemene projectadministratie bij een IT-migratie in het komende jaar. Een netbeheerder waar je heel graag voor wilt werken, heeft het over een diagnose over drie maanden, misschien 15 dagen à € 1.200.\n\nZo weeg je het af. Reken het uit. De onderaanneming is € 85.000 en vult je agenda: vaste inkomsten, maar tegen € 850, buiten je positie, en met bijna geen ruimte meer voor de netbeheerder of voor acquisitie. Met 60 dagen al geboekt maken 100 extra er 160 binnen ongeveer een jaar, meer dan de 120 tot 140 die je echt kunt declareren, en zonder tijd om cases te bouwen.\n\nOpties: onderhandel het omlaag, bijvoorbeeld twee dagen per week gedurende vier maanden, zo’n 35 dagen of € 29.750, dan blijft er ruimte voor de diagnose en je netwerk. Of zeg nee en steek de tijd in het binnenhalen van de netbeheerder.\n\nIs het geld krap, dan is de halve deal het eerlijke midden. Hoe dan ook: besluit op je positie, niet alleen op je agenda.',
-      },
       said: 'Wat je hoort in projecten: “Dus wat doe je nou precies?”',
       recall: [
         {
@@ -1734,6 +2520,67 @@ export default {
           options: ['Dan heb je minder klanten, dus ook minder werk te doen', 'Dan houd je ieder soort klant en ieder soort probleem open', 'Dan kun je voortaan de prijs vragen die je maar wilt', 'Je bent makkelijker te onthouden en door te vertellen'],
           answer: 'Je bent makkelijker te onthouden en door te vertellen',
           why: 'Doorverwijzingen hangen ervan af dat mensen precies weten wanneer ze aan je moeten denken.',
+        },
+        {
+          q: 'Wanneer zeg je nee tegen een opdracht? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het werk valt buiten je positie', 'De klant is groot en heeft een bekende naam', 'De sponsor wil bevestiging in plaats van verandering', 'De prijs werkt bij een perfect verloop'],
+          answers: ['Het werk valt buiten je positie', 'De sponsor wil bevestiging in plaats van verandering', 'De prijs werkt bij een perfect verloop'],
+          why: 'Buiten je positie, een sponsor die bevestiging wil en een prijs die alleen werkt als alles meezit zijn redenen. Een krappe agenda alleen is dat niet automatisch: besluit op je positie.',
+        },
+        {
+          q: 'In het voorbeeld heb je al 60 dagen geboekt en biedt een ingenieursbureau 100 dagen aan. Waarom is dat een probleem?',
+          options: [
+            'Een onderaanneming is bij wet niet toegestaan',
+            'Je zou voor een groot bureau werken in plaats van voor een klein bureau',
+            'Samen zijn het 160 dagen, meer dan de 120 tot 140 die je kunt declareren',
+            '€ 850 per dag is hoger dan je gewone tarief',
+          ],
+          answer: '€ 850 per dag is hoger dan je gewone tarief',
+          why: 'Samen zijn het 160 dagen binnen ongeveer een jaar, meer dan de 120 tot 140 die je kunt declareren, en dan is er geen tijd meer voor acquisitie of cases.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een collega zegt dat hij 200 dagen per jaar factureert, want zo veel werkt hij. Wat mist hij in zijn rekensom?',
+          options: [
+            'Feestdagen en vakantie tellen niet als werkdagen',
+            'Acquisitie en administratie kosten dagen die niet declarabel zijn',
+            'Een zelfstandige maakt meer dagen dan een werknemer',
+            'Zijn dagtarief is te laag voor 200 dagen',
+          ],
+          answer: 'Acquisitie en administratie kosten dagen die niet declarabel zijn',
+          why: 'Acquisitie, administratie, schrijven en bijleren kosten 30 tot 40% van zijn werkdagen, dus een deel van die 200 dagen is niet declarabel.',
+        },
+        {
+          q: 'Welke zin is de beste positionering voor een nieuwe praktijk?',
+          kind: 'best',
+          options: [
+            'Ik help netbeheerders het afzegpercentage van hun klussen omlaag te brengen',
+            'Ik help industriële bedrijven efficiënter te worden',
+            'Ik bouw een brede praktijk in prestatiemanagement',
+            'Ik ben adviseur en kan veel klanten helpen',
+          ],
+          answer: 'Ik help netbeheerders het afzegpercentage van hun klussen omlaag te brengen',
+          close: 'Ik help industriële bedrijven efficiënter te worden',
+          why: 'De eerste zin is smal en laat zien voor wie je werkt en welk probleem je oplost, dus is hij makkelijk te onthouden en door te vertellen. Een brede zin blijft vaag.',
+        },
+        {
+          q: 'Zet de onderdelen van een case van één A4 in de goede volgorde.',
+          kind: 'order',
+          items: ['De situatie in getallen', 'Wat je deed', 'Het resultaat in getallen', 'Een zin van de klant, met toestemming'],
+          why: 'Eerst de situatie in getallen, dan wat je deed, dan het resultaat in getallen, en tot slot een zin van de klant.',
+        },
+        {
+          q: 'Je offertes worden minder vaak gegund en je pijplijn is vorige maand gezakt. Wanneer merk je dat in je agenda?',
+          options: [
+            'Je merkt het niet; een dip in de pijplijn heeft geen gevolgen',
+            'Ongeveer een kwartaal later, als de lege maanden aanbreken',
+            'Meteen, de volgende dag, want een offerte is direct werk',
+            'Zodra je pijplijn weer vol zit, niet eerder',
+          ],
+          answer: 'Meteen, de volgende dag, want een offerte is direct werk',
+          why: 'Wat je nu in de pijplijn stopt, betaalt pas maanden later, dus de lege maanden komen ongeveer een kwartaal na de dip.',
         },
       ],
       situation: {
@@ -1794,19 +2641,73 @@ export default {
           why: 'Een standpunt is een bewering; een samenvatting van trends niet.',
         },
       ],
-      teach: [
-        'Thought leadership betekent een helder, bruikbaar standpunt (point of view) delen over een probleem dat je klanten hebben, zodat ze aan je denken voordat ze je nodig hebben. Een standpunt zegt iets waar mensen het oneens mee kunnen zijn.\n\n“Prestatiemanagement is belangrijk” is er geen. “De meeste OEE-dashboards mislukken omdat niemand eigenaar is van het wekelijkse gesprek, niet door de data” wel.',
-        'Vormen, van klein naar groot: een kort artikel per maand; een praatje op een sectorbijeenkomst; een ontbijtsessie voor klanten; een klein benchmarkonderzoek, bijvoorbeeld vijf vragen aan twintig planners over hoe zij met afzeggingen omgaan.\n\nVeel adviseurs raden, in het spoor van auteurs over adviesbureaus zoals David Maister, vrijgevigheid (generosity) aan: geef je ideeën weg. Mensen huren je in om ze toe te passen, niet om ze te horen.',
-        'Bouw elk stuk op je eigen cases, geanonimiseerd en met toestemming, zoals in Klantdata en vertrouwelijkheid. Met drie cases schrijf je over wat je in die cases zag en waar het misschien niet opgaat. Verkoop geen grote theorie.\n\nDat is ook het verschil met een case uit Je eigen praktijk opbouwen: de case bewijst een resultaat; thought leadership verklaart een patroon.',
-        'Het kost tijd. Schrijven en spreken gaan af van de 30 tot 40% niet-declarabele tijd, naast acquisitie en administratie. Begroot het: twee dagen per maand is 24 dagen per jaar, ongeveer een achtste van je werkdagen.\n\nMeet gesprekken, geen likes: klanten die een stuk noemen, uitnodigingen om te spreken, telefoontjes die beginnen met “ik las je artikel”. Het kan een jaar duren voordat dat groeit.',
-        'Waar mensen verschillen: de een zegt dat elke zelfstandige wekelijks online zichtbaar moet zijn; de ander vindt één sterk stuk per kwartaal, persoonlijk gedeeld met twintig klanten, beter werken.\n\nVeelgemaakte fouten: opgewarmde trends, posten over jezelf in plaats van over het probleem van de klant, en na drie maanden stoppen.\n\nEen scherpe vraag voordat je publiceert: “Zou een plantmanager dit doorsturen naar een collega?”',
+      parts: [
+        {
+          id: 'pov',
+          title: 'Een standpunt dat prikkelt',
+          teach: [
+            'Thought leadership betekent een helder, bruikbaar standpunt (point of view) delen over een probleem dat je klanten hebben, zodat ze aan je denken voordat ze je nodig hebben. Een standpunt zegt iets waar mensen het oneens mee kunnen zijn.\n\n“Prestatiemanagement is belangrijk” is er geen. “De meeste OEE-dashboards mislukken omdat niemand eigenaar is van het wekelijkse gesprek, niet door de data” wel.',
+          ],
+          why: [
+            'Een standpunt dwingt de lezer te kiezen: ja of nee. Alleen dan blijft het hangen en begint er een gesprek. Een algemene waarheid roept geen reactie op, dus wordt ze gelijk vergeten.',
+          ],
+          simpler: [
+            'Een recensent die zegt dat een film wel leuk was, blijft niet hangen. Eentje die zegt dat de tweede helft de film verpest, krijgt reacties. Een standpunt is zo’n stelling waar iemand tegenin kan gaan.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'build',
+          title: 'Geef weg, bouw op cases',
+          teach: [
+            'Vormen, van klein naar groot: een kort artikel per maand; een praatje op een sectorbijeenkomst; een ontbijtsessie voor klanten; een klein benchmarkonderzoek (een vergelijking tussen bedrijven), bijvoorbeeld vijf vragen aan twintig planners over hoe zij met afzeggingen omgaan.\n\nVeel adviseurs raden, in het spoor van auteurs over adviesbureaus zoals David Maister, vrijgevigheid (generosity) aan: geef je ideeën weg. Mensen huren je in om ze toe te passen, niet om ze te horen.',
+            'Bouw elk stuk op je eigen cases, geanonimiseerd en met toestemming. Met drie cases schrijf je over wat je in die cases zag en waar het misschien niet opgaat. Verkoop geen grote theorie.\n\nDat is ook het verschil met een case: die bewijst een resultaat. Thought leadership verklaart een patroon.',
+          ],
+          why: [
+            'Wie zijn ideeën deelt, laat zien hoe hij denkt, en dat is precies wat een klant wil weten voor hij iemand inhuurt. De uitvoering in zijn eigen bedrijf kan hij toch niet zelf doen.',
+            'Je eigen cases zijn het enige waar je echt bewijs voor hebt. Over wat je zelf zag, praat je eerlijk, terwijl een grote theorie meer belooft dan drie cases dragen.',
+          ],
+          simpler: [
+            'Een kok die zijn recepten deelt, krijgt gasten die bij hem willen eten. Het recept zelf maakt nog geen diner. Gratis ideeën trekken klanten aan die jou erbij willen hebben om ze in hun eigen keuken te laten werken.',
+            'Een reiziger die schrijft over de drie landen waar hij woonde, is geloofwaardig. Een reiziger die de hele wereld beschrijft niet. Bouw op wat je zelf hebt gezien, en zeg waar het misschien niet opgaat.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'cost',
+          title: 'Het kost tijd: begroot en meet',
+          teach: [
+            'Het kost tijd. Schrijven en spreken gaan af van de 30 tot 40% niet-declarabele tijd, naast acquisitie en administratie. Begroot het: twee dagen per maand is 24 dagen per jaar, ongeveer een achtste van je werkdagen.\n\nMeet gesprekken, geen likes: klanten die een stuk noemen, uitnodigingen om te spreken, telefoontjes die beginnen met “ik las je artikel”. Het kan een jaar duren voordat dat groeit.',
+          ],
+          why: [
+            'Aandacht opbouwen werkt als sparen: het rendeert pas als mensen je vaker zien. Likes zeggen weinig over wie je kan inhuren, een telefoontje van een klant zegt dat het werkt.',
+          ],
+          simpler: [
+            'Een bakker die elke zaterdag proefstukjes uitdeelt, ziet pas na maanden meer klanten. Tellen hoeveel mensen een proefstukje namen zegt weinig. Hoeveel nieuwe klanten komen, zegt het wel. Meet dus gesprekken, niet kliks.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'case',
+          title: 'Veelgemaakte fouten en een plan',
+          teach: [
+            'Waar mensen verschillen: de een zegt dat elke zelfstandige wekelijks online zichtbaar moet zijn; de ander vindt één sterk stuk per kwartaal, persoonlijk gedeeld met twintig klanten, beter werken.\n\nVeelgemaakte fouten: opgewarmde trends, posten over jezelf in plaats van over het probleem van de klant, en na drie maanden stoppen. Een scherpe vraag voordat je publiceert: “Zou een plantmanager dit doorsturen naar een collega?”',
+          ],
+          why: [
+            'Een verhaal wordt doorgestuurd als het iets nuttigs zegt over het probleem van de lezer. Wie over zichzelf schrijft of een trend opwarmt, geeft niemand een reden om het door te sturen.',
+          ],
+          simpler: [
+            'Een buurman die steeds over zichzelf praat, wordt niet uitgenodigd. Iemand die handige tips geeft wel. Een artikel is er voor de lezer: een tip die hij aan een collega kan doorgeven, zonder dat het om de schrijver gaat.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Vantage, jaar 2. Je hebt drie stevige cases: afgezegde klussen bij twee netbeheerders, en omstellen bij een levensmiddelenfabriek. Buiten die klanten kennen weinig mensen je naam. Een vakblad voor netbeheerders neemt gastartikelen aan, en in het voorjaar is er een sectorbijeenkomst.\n\nJe kunt er zo’n twee dagen per maand aan besteden.',
+            ask: 'Wat zou jij voor de komende zes maanden plannen?',
+            reveal: 'Kies één standpunt uit je cases: “Afgezegde klussen zijn een gereedheidsprobleem, geen planningsprobleem: de klus wordt vrijgegeven voordat materiaal en vergunningen bevestigd zijn.”\n\nPlan: elke maand een artikel dat daarop voortbouwt, elk met één geanonimiseerd voorbeeld. In maand 3 een gastartikel in het vakblad. Bied een praatje van 20 minuten aan voor de bijeenkomst in het voorjaar. Een kleine benchmark: vijf vragen aan tien planners bij verschillende netbeheerders, met de uitkomsten gedeeld met iedereen die meedeed.\n\nMeet gesprekken, geen kliks: mik op drie nieuwe gesprekken met planningsmanagers in maand 6.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Vantage, jaar 2. Je hebt drie stevige cases: afgezegde klussen bij twee netbeheerders, en omstellen bij een levensmiddelenfabriek. Buiten die klanten kennen weinig mensen je naam. Een vakblad voor netbeheerders neemt gastartikelen aan, en in het voorjaar is er een sectorbijeenkomst.\n\nJe kunt er zo’n twee dagen per maand aan besteden.',
-        ask: 'Wat zou jij voor de komende zes maanden plannen?',
-        reveal: 'Kies één standpunt uit je cases: “Afgezegde klussen zijn een gereedheidsprobleem, geen planningsprobleem: de klus wordt vrijgegeven voordat materiaal en vergunningen bevestigd zijn.”\n\nPlan: elke maand een artikel dat daarop voortbouwt, elk met één geanonimiseerd voorbeeld. In maand 3 een gastartikel in het vakblad. Bied een praatje van 20 minuten aan voor de bijeenkomst in het voorjaar. Een kleine benchmark: vijf vragen aan tien planners bij verschillende netbeheerders, met de uitkomsten gedeeld met iedereen die meedeed.\n\nMeet gesprekken, geen kliks: mik op drie nieuwe gesprekken met planningsmanagers in maand 6.',
-      },
       said: 'Wat je hoort in projecten: “Ik las je stuk over afgezegde klussen. Dat zijn wij precies.”',
       recall: [
         {
@@ -1834,6 +2735,38 @@ export default {
           options: ['Een algemene theorie van prestatiemanagement', 'Een uitspraak over cases die je nog niet hebt gedaan', 'Wat je in die cases zag, met de grenzen', 'Een garantie dat je methode ook bij anderen werkt'],
           answer: 'Wat je in die cases zag, met de grenzen',
           why: 'Beweer niet meer dan je bewijs draagt; zo blijf je geloofwaardig.',
+        },
+        {
+          q: 'Welke uitspraken zijn een standpunt waar klanten tegenin kunnen gaan? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            '“Prestatiemanagement is belangrijk.”',
+            '“De meeste OEE-dashboards mislukken omdat niemand eigenaar is van het wekelijkse gesprek.”',
+            '“Afgezegde klussen zijn een gereedheidsprobleem, geen planningsprobleem.”',
+            '“Goed luisteren is belangrijk in advieswerk.”',
+          ],
+          answers: [
+            '“De meeste OEE-dashboards mislukken omdat niemand eigenaar is van het wekelijkse gesprek.”',
+            '“Afgezegde klussen zijn een gereedheidsprobleem, geen planningsprobleem.”',
+          ],
+          why: 'Een standpunt kiest een kant: een stelling over waarom dashboards mislukken of waarom klussen worden afgezegd. “Prestatiemanagement is belangrijk” en “luisteren is belangrijk” zijn waarheden waar niemand het mee oneens is.',
+        },
+        {
+          q: 'Welke onderdelen horen in het plan voor de komende zes maanden? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Maandelijks een artikel rond één standpunt, met een geanonimiseerd voorbeeld',
+            'Het aantal likes per artikel bijhouden als succes',
+            'Een gastartikel in het vakblad in maand 3',
+            'Een algemene theorie van prestatiemanagement schrijven',
+            'Meten aan nieuwe gesprekken met planningsmanagers',
+          ],
+          answers: [
+            'Maandelijks een artikel rond één standpunt, met een geanonimiseerd voorbeeld',
+            'Een gastartikel in het vakblad in maand 3',
+            'Meten aan nieuwe gesprekken met planningsmanagers',
+          ],
+          why: 'Een artikel per maand rond één standpunt, een gastartikel, een praatje en een kleine benchmark, en meten aan gesprekken. Likes tellen of een algemene theorie schrijven past niet bij het plan.',
         },
       ],
       situation: {
@@ -1886,19 +2819,84 @@ export default {
           why: 'Bij bekend, herhaalbaar werk koopt de klant efficiëntie, geen nieuw denkwerk.',
         },
       ],
-      teach: [
-        'David Maister (Managing the Professional Service Firm, 1993) deelt werk in drie soorten in. Denkwerk (brains): nieuwe, complexe problemen, hoge tarieven, weinig mensen. Ervaringswerk (grey hair): problemen die de klant elders al zag, dus hij betaalt voor ervaring. Procedurewerk (procedure): bekende, herhaalbare problemen waarbij de klant efficiëntie koopt.\n\nNaarmate een soort werk bekender wordt, schuift het van denkwerk naar procedurewerk, en dalen de prijzen.',
-        'Hefboom (leverage) is hoeveel werk je via anderen levert: bij grote bureaus het aantal juniors per partner. Procedurewerk leent zich goed voor een hefboom, denkwerk nauwelijks.\n\nVoor een eenmanszaak betekent hefboom: associates, andere zelfstandigen die onder jouw contract werken; een vast product, zoals een diagnose van drie weken; of tools die uren schelen. Met een associate reken je bijvoorbeeld € 1.150 per dag, betaal je € 900 en houd je € 250 voor acquisitie, kwaliteit en het risico dat je draagt.',
-        'Klantconcentratie (client concentration) is het deel van je omzet dat van je grootste klant komt. Veel adviseurs hanteren de vuistregel dat één klant boven ongeveer een derde, en zeker boven de helft, een risico is: als je hem verliest doet dat pijn, en nee zeggen tegen hem wordt lastig, wat je onafhankelijkheid kost.\n\nHet is een vuistregel, geen wet. Houd het elk kwartaal bij.',
-        'In Nederland is er een tweede risico: schijnzelfstandigheid (false self-employment), werken als zelfstandige terwijl de relatie op een dienstverband lijkt. Signalen: lang voor één klant werken, onder diens leiding, ingebed in diens team.\n\nDe Belastingdienst handhaaft deze regels (onder de Wet DBA) sinds 1 januari 2025 weer, met boetes die stap voor stap terugkomen, en veel opdrachtgevers beperken nu hoe lang ze dezelfde zelfstandige inhuren. Check de actuele regels bij een belastingadviseur; ze veranderen steeds.',
-        'De keuze: solo blijven met denk- en ervaringswerk tegen een hoog tarief, of een klein bureau bouwen met associates en procedurewerk tegen een lager tarief en meer volume. Allebei werkt; mengen zonder te kiezen meestal niet.\n\nWaar mensen verschillen: de een zegt dat een zelfstandige nooit associates moet nemen, omdat kwaliteit je naam is; de ander ziet het als de enige manier om te groeien.\n\nEen scherpe vraag: “Welk deel van mijn werk kan iemand anders net zo goed?”',
+      parts: [
+        {
+          id: 'maister',
+          title: 'Drie soorten werk volgens Maister',
+          teach: [
+            'David Maister (Managing the Professional Service Firm, 1993) deelt werk in drie soorten in. Denkwerk (brains): nieuwe, complexe problemen, hoge tarieven, weinig mensen. Ervaringswerk (grey hair): problemen die de klant elders al zag, dus hij betaalt voor ervaring. Procedurewerk (procedure): bekende, herhaalbare problemen waarbij de klant efficiëntie koopt.\n\nNaarmate een soort werk bekender wordt, schuift het van denkwerk naar procedurewerk, en dalen de prijzen.',
+          ],
+          why: [
+            'Wat nieuw is, kan bijna niemand en kost daarom veel. Naarmate meer bureaus het kennen, kan de klant vergelijken en wint de goedkoopste, waardoor de prijs daalt.',
+          ],
+          simpler: [
+            'Een nieuw gadget is duur omdat bijna niemand het kan maken. Zodra veel winkels het verkopen, daalt de prijs. Zo gaat het met adviesstukken: eerst nieuw en duur, later bekend en goedkoper, en dan komt er routine voor in de plaats.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'leverage',
+          title: 'Hefboom en wat je eraan overhoudt',
+          teach: [
+            'Hefboom (leverage) is hoeveel werk je via anderen levert: bij grote bureaus het aantal juniors per partner. Procedurewerk leent zich goed voor een hefboom, denkwerk nauwelijks.\n\nVoor een eenmanszaak betekent hefboom: associates, andere zelfstandigen die onder jouw contract werken; een vast product, zoals een diagnose van drie weken; of tools die uren schelen. Met een associate reken je bijvoorbeeld € 1.150 per dag, betaal je € 900 en houd je € 250 voor acquisitie, kwaliteit en het risico dat je draagt.',
+          ],
+          why: [
+            'Een associate levert werk dat jij niet zelf hoeft te doen, tegen een lager tarief dan het jouwe. Het verschil is jouw marge voor het contact met de klant, de kwaliteit en het risico.',
+          ],
+          simpler: [
+            'Een kapper die een medewerker inhuurt, houdt een deel van wat die medewerker verdient voor de stoel, de klanten en de kwaliteit. Dat verschil is geen winst voor niets maar de prijs van verantwoordelijkheid dragen voor andermans werk.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'concentration',
+          title: 'Te afhankelijk van één klant',
+          teach: [
+            'Klantconcentratie (client concentration) is het deel van je omzet dat van je grootste klant komt. Veel adviseurs hanteren de vuistregel dat één klant boven ongeveer een derde, en zeker boven de helft, een risico is: als je hem verliest doet dat pijn, en nee zeggen tegen hem wordt lastig, wat je onafhankelijkheid kost.\n\nHet is een vuistregel, geen wet. Houd het elk kwartaal bij.',
+          ],
+          why: [
+            'Wie voor zijn inkomen van één klant afhangt, kan nee zeggen alleen tegen een prijs die hij zich niet kan veroorloven. Daardoor gaat hij sneller mee, ook als het advies daar niet beter van wordt.',
+          ],
+          simpler: [
+            'Een winkel die de helft van zijn omzet van één grootafnemer haalt, doet alles om hem tevreden te houden, ook als die onredelijk wordt. Zo hangt je vrijheid om nee te zeggen af van hoe groot je grootste klant is.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'fake',
+          title: 'Schijnzelfstandigheid',
+          teach: [
+            'In Nederland is er een tweede risico: schijnzelfstandigheid (false self-employment), werken als zelfstandige terwijl de relatie op een dienstverband lijkt. Signalen: lang voor één klant werken, onder diens leiding, ingebed in diens team.\n\nDe Belastingdienst handhaaft deze regels (onder de Wet DBA) sinds 1 januari 2025 weer, met boetes die stap voor stap terugkomen, en veel opdrachtgevers beperken nu hoe lang ze dezelfde zelfstandige inhuren. Check de actuele regels bij een belastingadviseur; ze veranderen steeds.',
+          ],
+          why: [
+            'De regels kijken naar hoe de relatie in de praktijk is, niet naar wat het contract zegt. Wie lang, onder leiding en ingebed werkt, lijkt op een medewerker, ook als hij een factuur stuurt.',
+          ],
+          simpler: [
+            'Een eend is een eend, ook als je hem een kip noemt. Wie jaren op een vaste plek werkt onder leiding van de opdrachtgever, gedraagt zich als een medewerker, ook met een eigen bedrijf. De praktijk telt, niet de naam op het contract.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'choice',
+          title: 'Solo of een klein bureau',
+          teach: [
+            'De keuze: solo blijven met denk- en ervaringswerk tegen een hoog tarief, of een klein bureau bouwen met associates en procedurewerk tegen een lager tarief en meer volume. Allebei werkt; mengen zonder te kiezen meestal niet.\n\nWaar mensen verschillen: de een zegt dat een zelfstandige nooit associates moet nemen, omdat kwaliteit je naam is; de ander ziet het als de enige manier om te groeien. Een scherpe vraag: “Welk deel van mijn werk kan iemand anders net zo goed?”',
+          ],
+          why: [
+            'Een hoog tarief past bij weinig, ervaren mensen; lage tarieven vragen volume en een vaste werkwijze. Dat zijn twee verschillende organisaties, dus het zit je in de weg om beide tegelijk te zijn.',
+          ],
+          simpler: [
+            'Een restaurant met drie sterren heeft weinig tafels en hoge prijzen, een snackbar draait volume tegen lage prijs. Een mix lukt zelden, want de keuken, het personeel en de werkwijze zijn anders. Je kiest dus een kant.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Vantage, jaar 3. De omzet is € 170k, waarvan € 95k van één netbeheerder, waar je al 14 maanden vier dagen per week in het planningsteam werkt. Je hebt er een bureau en schuift aan bij hun stand-ups.\n\nEen levensmiddelenproducent wil een diagnose van drie weken, maar je hebt geen ruimte. De netbeheerder biedt nog een jaar aan op dezelfde voorwaarden.',
+            ask: 'Wat weeg je af, en wat doe je?',
+            reveal: 'Concentratie: € 95k van € 170k is zo’n 56%, boven de helft. Nee zeggen tegen die klant is nu lastig, en het patroon, lang, vier dagen, ingebed, onder hun leiding, is precies waar de regels rond schijnzelfstandigheid naar kijken.\n\nOpties: terug naar twee of drie dagen met een helder op te leveren resultaat in plaats van een plek in het team; de routinematige planningsondersteuning, inmiddels procedurewerk, overdragen aan een associate onder jouw contract; de diagnose als vast product neerzetten, zodat je die in de vrijgekomen dagen aan de levensmiddelenproducent kunt verkopen.\n\nPraat met een belastingadviseur voordat je nog een jaar tekent.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Vantage, jaar 3. De omzet is € 170k, waarvan € 95k van één netbeheerder, waar je al 14 maanden vier dagen per week in het planningsteam werkt. Je hebt er een bureau en schuift aan bij hun stand-ups.\n\nEen levensmiddelenproducent wil een diagnose van drie weken, maar je hebt geen ruimte. De netbeheerder biedt nog een jaar aan op dezelfde voorwaarden.',
-        ask: 'Wat weeg je af, en wat doe je?',
-        reveal: 'Concentratie: € 95k van € 170k is zo’n 56%, boven de helft. Nee zeggen tegen die klant is nu lastig, en het patroon, lang, vier dagen, ingebed, onder hun leiding, is precies waar de regels rond schijnzelfstandigheid naar kijken.\n\nOpties: terug naar twee of drie dagen met een helder op te leveren resultaat in plaats van een plek in het team; de routinematige planningsondersteuning, inmiddels procedurewerk, overdragen aan een associate onder jouw contract; de diagnose als vast product neerzetten, zodat je die in de vrijgekomen dagen aan de levensmiddelenproducent kunt verkopen.\n\nPraat met een belastingadviseur voordat je nog een jaar tekent.',
-      },
       said: 'Wat je hoort in projecten: “Je hoort er eigenlijk gewoon bij. Waarom blijf je niet nog een jaar?”',
       recall: [
         {
@@ -1936,6 +2934,38 @@ export default {
           ],
           answer: 'Het schuift van denkwerk naar procedurewerk, en de prijzen dalen',
           why: 'Bekend werk kan door meer mensen herhaald worden, dus klanten betalen voor efficiëntie.',
+        },
+        {
+          q: 'Welke soort werk hoort bij welke beschrijving?',
+          kind: 'match',
+          pairs: [
+            ['Denkwerk', 'Nieuwe, complexe problemen, hoge tarieven'],
+            [
+              'Ervaringswerk',
+              'Problemen die de klant elders zag; hij betaalt voor ervaring',
+            ],
+            ['Procedurewerk', 'Bekende, herhaalbare problemen; de klant koopt efficiëntie'],
+            ['Hefboom', 'Werk leveren via anderen, zoals associates'],
+          ],
+          why: 'Denkwerk is nieuw en complex, ervaringswerk is wat de klant elders zag en procedurewerk is bekend en herhaalbaar, met hefboom als manier om werk via anderen te leveren.',
+        },
+        {
+          q: 'Welke punten weeg je af in het voorbeeld van jaar 3? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De concentratie is zo’n 56%, boven de helft',
+            'Het patroon lijkt op schijnzelfstandigheid',
+            'Eén grote klant is veilig, dus nog een jaar tekenen is vanzelfsprekend',
+            'Routinematig planningswerk kun je aan een associate overdragen',
+            'Je kunt de diagnose als vast product aanbieden in de vrijgekomen dagen',
+          ],
+          answers: [
+            'De concentratie is zo’n 56%, boven de helft',
+            'Het patroon lijkt op schijnzelfstandigheid',
+            'Routinematig planningswerk kun je aan een associate overdragen',
+            'Je kunt de diagnose als vast product aanbieden in de vrijgekomen dagen',
+          ],
+          why: 'De concentratie van zo’n 56% maakt nee zeggen lastig, het patroon lijkt op schijnzelfstandigheid en routinewerk kun je aan een associate overdragen. Dat één klant € 95k betaalt, is op zichzelf juist een risico, geen veiligheid.',
         },
       ],
       situation: {

@@ -864,6 +864,82 @@
       "terms",
       "floor",
       "case"
+    ],
+    "pm.consult.trust": [
+      "equation",
+      "reliable",
+      "intimacy",
+      "self",
+      "case"
+    ],
+    "pm.consult.roles": [
+      "block",
+      "schein",
+      "offered",
+      "case"
+    ],
+    "pm.consult.resistance": [
+      "what",
+      "forms",
+      "steps",
+      "case"
+    ],
+    "pm.consult.humble": [
+      "mess",
+      "levels",
+      "how",
+      "limits"
+    ],
+    "pm.consult.independence": [
+      "independent",
+      "badnews",
+      "conflict",
+      "secret"
+    ],
+    "pm.consult.data": [
+      "personal",
+      "minimum",
+      "works",
+      "share"
+    ],
+    "pm.consult.dilemmas": [
+      "what",
+      "steps",
+      "cases",
+      "peer"
+    ],
+    "pm.consult.walkaway": [
+      "when",
+      "steps",
+      "leave",
+      "codes",
+      "protect"
+    ],
+    "pm.consult.account": [
+      "source",
+      "followup",
+      "adjacent",
+      "broaden"
+    ],
+    "pm.consult.practice": [
+      "capacity",
+      "position",
+      "cases",
+      "network",
+      "no"
+    ],
+    "pm.consult.thought": [
+      "pov",
+      "build",
+      "cost",
+      "case"
+    ],
+    "pm.consult.scale": [
+      "maister",
+      "leverage",
+      "concentration",
+      "fake",
+      "choice"
     ]
   }
 }
