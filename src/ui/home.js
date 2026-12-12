@@ -19,7 +19,7 @@ import { currentQuests, questTarget } from '../core/quests.js';
 import { bossAvailable } from '../core/boss.js';
 import { makePrompt } from '../core/lesson.js';
 import { subjectBar, SUBJECT_TABS } from './subjectbar.js';
-import { levelsDone } from '../core/course.js';
+import { levelsDone, dueSignal } from '../core/course.js';
 import { courseHome, openPick, pickWhy, placeLabel, modSummary, moduleMeta } from './coursehome.js';
 import { listenEntry } from './listenback.js';
 
@@ -255,6 +255,7 @@ function speakBands(app) {
   const doneToday = (s.days[today] || 0) >= 3;
   const weak = weekFocus(s, new Date()) || weakestDrill(s.history, ownedDrills(s.history));
   const dueCount = app.dueReviews().length;
+  const courseDue = dueSignal(s, 'speak', app.lang, today);
   const open = openGroups(s.ui);
   const ITEMS = {
     next: () => todayCard(app),
@@ -263,7 +264,11 @@ function speakBands(app) {
       cls: 'btn-hero', icon: 'layers', label: doneToday ? t('lessonDone') : t('todayLesson'),
       meta: weak ? `${t('lessonSub')} · ${t('lessonFocus', t(`drill_${weak}`))}` : t('lessonSub'), onclick: () => app.startLesson(),
     }),
-    reviews: () => (dueCount ? rowCard({ cls: 'review-card', icon: 'repeat', label: t('reviewTitle'), meta: t('reviewSub', Math.min(3, dueCount)), onclick: () => app.startReviews() }) : null),
+    // Prompt re-takes, and (as on the other subjects) the due questions of speaking lessons: what dueFor counts can be started here.
+    reviews: () => [
+      dueCount ? rowCard({ cls: 'review-card', icon: 'repeat', label: t('reviewTitle'), meta: t('reviewSub', Math.min(3, dueCount)), onclick: () => app.startReviews() }) : null,
+      courseDue ? rowCard({ cls: 'review-card course-due-card', icon: 'repeat', label: t('dueTitle'), meta: t('dueCard', courseDue), onclick: () => app.go('due', { subject: 'speak' }) }) : null,
+    ].filter(Boolean),
     quick: () => rowCard({ cls: 'quick-btn', icon: 'timer', label: t('quickRound'), onclick: () => app.startQuick() }),
     modules: () => speakModules(app),
     allDrills: (o) => speakFold(app, 'practice', 'card practice-fold', o,
@@ -293,7 +298,7 @@ function speakBands(app) {
     listen: () => listenEntry(app),
   };
   return speakLayout(s).map((b) => {
-    const items = b.items.map((i) => ITEMS[i.id](i.open)).filter(Boolean);
+    const items = b.items.flatMap((i) => ITEMS[i.id](i.open)).filter(Boolean);
     return items.length ? h('section', { class: `band band-${b.id}`, 'aria-labelledby': `band-${b.id}` },
       h('h2', { class: 'band-title', id: `band-${b.id}` }, t(`band_${b.id}`)), items) : null;
   });
