@@ -8,7 +8,10 @@ import { execFileSync } from 'node:child_process';
 import { parseCsv, parseKey, threshold, buildQueue, renderQueue, contentFinder } from '../scripts/unclear-queue.mjs';
 import { unclearKey } from '../src/core/unclear.js';
 
-const find = await contentFinder();
+const realFind = await contentFinder();
+// every block of the voltage lesson has a simpler text now (12 Dec); the "Write simpler" cases need one that has none,
+// so the first block of "drop" is shown without it here
+const find = (...a) => { const r = realFind(...a); return r && a[2] === 'drop' && a[3] === 0 ? { ...r, simpler: false } : r; };
 const L = 'eng.gridbasics.voltage';
 const keyOf = (part, k, lang = 'nl') => { const i = find(lang, L, part, k); return unclearKey(lang, L, part, k, i.text); };
 

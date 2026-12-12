@@ -170,7 +170,7 @@ const whySection = (width, { scheme = 'light', reduced = false } = {}) => async 
 };
 
 // "Snap ik niet" (help ladder step 2): the real eng.gridbasics.voltage lesson at its band part. Block 1 has a simpler text,
-// block 2 has none. A tap shows the simpler text (or "Genoteerd") and records the flag at once, even offline; a second
+// block 2 has one too (every pilot block has since 12 Dec). A tap shows the simpler text (or "Genoteerd") and records the flag at once, even offline; a second
 // tap folds the panel and keeps the flag; 44 px; no horizontal scroll with the panel open; reduced motion; dark mode.
 const helpSection = (width, { scheme = 'light', reduced = false, shot = false } = {}) => async ({ browser, server, out }) => {
   const errors = [];
@@ -224,7 +224,7 @@ const helpSection = (width, { scheme = 'light', reduced = false, shot = false } 
   check(await page.evaluate(() => document.activeElement && document.activeElement.classList.contains('help-btn')), 'focus stays on the button');
   await page.keyboard.press('Space');
   check(await btn.getAttribute('aria-expanded') === 'false', 'Space folds it');
-  // block 2 of the band part: no simpler text
+  // block 2 of the band part
   await page.locator('.teach-card ~ .btn-primary').click();
   await page.waitForTimeout(100);
   const btn2 = page.locator('.help-btn');
@@ -232,10 +232,11 @@ const helpSection = (width, { scheme = 'light', reduced = false, shot = false } 
   check(await btn2.count() === 1 && await panel2.getAttribute('id') !== panelId, 'the next block has its own button and panel');
   await btn2.click();
   const t2 = await panel2.textContent();
-  check(t2.includes('Genoteerd. Voor dit stuk is nog geen eenvoudiger uitleg') && !t2.includes('Eenvoudiger gezegd'), 'a block without a simpler text shows "Genoteerd" and the way forward');
-  check(t2.includes('onderstreept woord') === await page.locator('.teach-card .term').count() > 0, 'the underlined-words line shows only when the block has terms');
+  // since 12 Dec every block of the pilot has a simpler text, so block 2 shows one too
+  check(t2.includes('Eenvoudiger gezegd') && t2.includes('gedeelde taart'), 'block 2 of the band part also shows its simpler text');
+  check(!t2.includes('onderstreept woord'), 'the underlined-words line belongs to the no-simpler path and is absent here');
   f = await flags();
-  check(Object.keys(f).length === 2 && Object.values(f).map((e) => e.s).sort().join() === '0,1', `the second flag has s = 0 (${JSON.stringify(f)})`);
+  check(Object.keys(f).length === 2 && Object.values(f).map((e) => e.s).sort().join() === '1,1', `the second flag has s = 1 (${JSON.stringify(f)})`);
   await noOverflow(page, 'band block 2, open', check);
   if (shot) await page.screenshot({ path: `${out}/help-voltage-band-nosimpler-${width}${scheme === 'dark' ? '-dark' : ''}.png`, fullPage: true });
   const persisted = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).unclear);

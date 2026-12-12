@@ -286,7 +286,7 @@ export function checkVoiceModule(en, nl, meta) {
 }
 
 // ---- The why (design 2026-12-12-why-design.md, sections 5 and 6) ----
-// Every teach block of a split lesson opens with a why: `why[k]`, one or two sentences of 6 to 25 words, and
+// Every teach block of a split lesson opens with a why: `why[k]`, one to three sentences of 6 to 40 words, and
 // optionally `whyMore[k]` (null or up to 50 words) behind "Waarom precies". They sit next to `teach` as parallel
 // arrays, so the teach strings stay as film fingerprints and bank quotes pin them.
 export const WHY_FILE = 'tests/fixtures/why-pending.json';
