@@ -3052,13 +3052,6 @@ export default {
     {
       id: 'pm.formats.floor',
       gist: 'Outside the meeting room you see what happens: gemba walk and interviews in Define and Measure, demo in Improve, kaizen event for one area.',
-      pictures: [
-        {
-          id: 'pm.formats.floor.four',
-          after: 2,
-          alt: 'Table of the four formats outside the meeting room, gemba walk, interview round, demo and kaizen event, with what each produces.',
-        },
-      ],
       title: 'Four formats outside the meeting room',
       pre: [
         {
@@ -3073,16 +3066,91 @@ export default {
           why: 'Reports and meetings show what people say; the floor shows what happens. A meeting with the employees gives insight, but second-hand.',
         },
       ],
-      teach: [
-        'Reports and meetings show what people say; the shop floor shows what happens. A project lead has four formats outside the meeting room: the gemba walk, the interview round, the demo and the kaizen event. Each has a purpose, participants, a duration and an output, and each fits a different moment in the route.',
-        'The gemba walk is a leader’s fixed round of the floor. As project lead you join one: looking and asking where the work happens. The Lean Enterprise Institute describes it as direct observation and inquiry to understand the current situation before you act. Duration: 30 to 60 minutes. Output: notes and a list of questions.\n\nHow to look is in Go and see: the gemba in the module Engineering problem solving in Engineering; the fixed round in Leader standard work and the gemba walk in Land.',
-        'The interview round: conversations with people at different levels. Eight to ten conversations of 45 minutes; output: themes and quotes. The demo: showing the working result to its users, where they use it; 30 to 60 minutes; output: a list of reactions.\n\nThe kaizen event: a team improves one area for a few days, often three to five; output: a changed area and a follow-up list. See Kaizen: every day and in events in the module Engineering problem solving in Engineering.',
-        'When does which format fit? Gemba walk and interview round at the start, in Define and Measure: learning what exists. The demo in Improve: showing what has been built. The kaizen event when an area is understood and a team can change it.\n\nThey complement each other: first look, then ask, then build and show, then improve with a team.',
+      parts: [
+        {
+          id: 'walk',
+          title: 'The floor and the gemba walk',
+          teach: [
+            'Reports and meetings show what people say; the shop floor shows what happens. A project lead has four formats outside the meeting room: the gemba walk, the interview round, the demo and the kaizen event. Each has a purpose, participants, a duration and an output, and each fits a different moment in the route.',
+            'The gemba walk is a leader’s fixed round of the floor. As project lead you join one: looking and asking where the work happens. The Lean Enterprise Institute describes it as direct observation and inquiry to understand the current situation before you act. Duration: 30 to 60 minutes. Output: notes and a list of questions.',
+          ],
+          why: [
+            'What people say comes from their memory and habits, and those have gaps. On the floor you see the work itself, with all the detours nobody mentions any more.',
+            'You see the work as it is, before anyone tidies it up for you. A question on the spot gets an answer you can point at.',
+          ],
+          simpler: [
+            'Think of directions to a house and then walking down the street yourself. The directions say turn right, but on the street you see the road is dug up. Only walking shows that.',
+            'Think of a curator who judges a museum by walking through the rooms and asking visitors questions, before a room is rebuilt. Looking comes before changing.',
+          ],
+          ask: [
+            'r0',
+            'c0',
+          ],
+        },
+        {
+          id: 'talk',
+          title: 'Conversations and the demo',
+          teach: [
+            'The interview round: conversations with people at different levels. Eight to ten conversations of 45 minutes; output: themes and quotes.',
+            'The demo: showing the working result to its users, where they use it; 30 to 60 minutes; output: a list of reactions.',
+          ],
+          why: [
+            'In a separate conversation someone says things they would swallow in a group. By speaking to different levels you see where one person’s picture differs from another’s.',
+            'On the spot you see at once whether something works in real conditions: the space, the pace and the hands that use it. People then react to the real thing instead of a picture.',
+          ],
+          simpler: [
+            'Think of a journalist who talks to separate people for an article: a baker, a teacher, a police officer. Each tells the same stretch of street differently, and together you get the whole story.',
+            'Think of a new wheelchair ramp that you test on the pavement where people really ride, not in a showroom. In the showroom everything fits; on the pavement the slope turns out too steep.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'event',
+          title: 'The kaizen event and the outputs',
+          teach: [
+            'The kaizen event: a team improves one area for a few days, often three to five; output: a changed area and a follow-up list. The team tries things on the spot and changes the area directly. What is not finished at the end goes on the follow-up list as an action.',
+          ],
+          why: [
+            'A team that improves one area for a few days tries things and adjusts directly without waiting for meetings. What is not finished then stands on the follow-up list.',
+          ],
+          simpler: [
+            'Think of a renovation day at a community centre: for a few days everyone works on one room. At the end the room looks different, and a short list hangs there with what still has to be done.',
+          ],
+          pictures: [
+            {
+              id: 'pm.formats.floor.four',
+              alt: 'Table of the four formats outside the meeting room, gemba walk, interview round, demo and kaizen event, with what each produces.',
+            },
+          ],
+          ask: [
+            'r2',
+            'r4',
+            'r5',
+          ],
+        },
+        {
+          id: 'when',
+          title: 'Which format when',
+          teach: [
+            'When does which format fit? Gemba walk and interview round at the start, in Define and Measure: learning what exists. The demo in Improve: showing what has been built. The kaizen event when an area is understood and a team can change it. They complement each other: first look, then ask, then build and show, then improve with a team.',
+          ],
+          why: [
+            'You can only show something once it is built, and improve something once you understand the area. So you learn first, then build, then improve with a team.',
+          ],
+          simpler: [
+            'Think of writing a travel guide: you walk through the city and talk to people, then write a chapter, then let readers read it, and only after that improve it together with the editors.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'The first ten weeks of an improvement project at a manufacturer, with the four formats in order.\n\nWeek 1: gemba walk of 45 minutes on two shifts with the shift leader; output: a list of nine questions. Weeks 2 and 3: interview round, nine conversations of 45 minutes. Week 4: playback of the themes to the team. Weeks 6 and 8: demo of the new planning board at the line, for the operators and the shift leader; output: twelve reactions, five changes. Weeks 9 and 10: a four-day kaizen event on the packing department; output: a new layout and a follow-up list of eleven actions.',
+          },
+          ask: [
+            'r1',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'The first ten weeks of an improvement project at a manufacturer, with the four formats in order.\n\nWeek 1: gemba walk of 45 minutes on two shifts with the shift leader; output: a list of nine questions. Weeks 2 and 3: interview round, nine conversations of 45 minutes. Week 4: playback of the themes to the team. Weeks 6 and 8: demo of the new planning board at the line, for the operators and the shift leader; output: twelve reactions, five changes. Weeks 9 and 10: a four-day kaizen event on the packing department; output: a new layout and a follow-up list of eleven actions.',
-      },
       said: 'What you hear in projects: “Come and see for yourself, then you will understand.”',
       recall: [
         {
@@ -3128,6 +3196,59 @@ export default {
           ],
           answer: 'At the place where the users use the result',
           why: 'On the spot you see at once whether it works for the people who use it. At the office or in the canteen people react to a picture, not to the board.',
+        },
+        {
+          q: 'Match each format outside the meeting room with how it runs.',
+          kind: 'match',
+          pairs: [
+            [
+              'Gemba walk',
+              'You look and ask on the spot, before you change anything',
+            ],
+            [
+              'Interview round',
+              'You talk to people from different levels separately',
+            ],
+            [
+              'Demo',
+              'Users try out the working result',
+            ],
+            [
+              'Kaizen event',
+              'A team changes one area for a few days',
+            ],
+          ],
+          why: 'Each format runs its own way: looking, talking, trying out or changing with a team.',
+        },
+        {
+          q: 'Which things belong to a kaizen event? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A team improves one area for a few days',
+            'It consists of separate conversations with people at different levels',
+            'It produces a changed area',
+            'It produces a follow-up list',
+            'It shows a working result to users',
+          ],
+          answers: [
+            'A team improves one area for a few days',
+            'It produces a changed area',
+            'It produces a follow-up list',
+          ],
+          why: 'An event is a team improving one area for a few days, with a changed area and a follow-up list as output. Separate conversations are an interview round, showing a result is a demo.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A colleague says: “The figures in the report are clear, a gemba walk adds nothing.” What do you answer?',
+          options: [
+            'You are right, a report is more accurate than looking',
+            'Figures show what is reported; on the floor you see what really happens',
+            'A gemba walk is for leaders; a project lead does not join',
+            'Figures and a gemba walk show the same, so it makes no difference',
+          ],
+          answer: 'Figures show what is reported; on the floor you see what really happens',
+          why: 'Reports show what people report, the floor shows what happens. As project lead you join a gemba walk before you do anything.',
         },
       ],
       situation: {
@@ -3189,27 +3310,109 @@ export default {
           why: 'A spread across levels and roles prevents you from hearing one side of the story; you add two names of your own to the sponsor’s list.',
         },
       ],
-      teach: [
-        'An interview round at the start of a project produces themes you find nowhere in documents. Choose eight to ten people across levels and roles, a sample across levels: operators, planners, a team lead, a manager, someone from the process before or after. Ask the sponsor for a list and add two yourself. A common practice in consulting assignments; there is no fixed standard. An interview round belongs in Define and Measure.',
-        'Make an interview guide with five open questions. For example: What does a normal week look like? What do you run into? What goes well and should stay? What would you change first? Whom else should I talk to? Duration: 45 minutes. Listen, ask follow-up questions and do not propose solutions yourself.',
-        'Write in the other person’s words, not in your own interpretation. Agree beforehand how anonymous it is: you report themes and quotes without names, and only you read the notes. Plan 30 minutes after each conversation to finish the notes.\n\nBe honest if you cannot promise something, for example that in the case of a crime or a safety risk you must report something.',
-        'Then theming: put each point on a note, group them into about five themes, count how many people named each theme and pick one quote per theme. Present this in one playback session of an hour to the whole group: themes, counts, quotes. Ask: what do you recognise, what do you miss? No solutions yet.\n\nFor a review with interviews in an independent examination: see Leading a project review in When you’re stuck.',
+      parts: [
+        {
+          id: 'who',
+          title: 'Whom you interview',
+          teach: [
+            'An interview round at the start of a project produces themes you find nowhere in documents. Choose eight to ten people across levels and roles, a sample across levels: operators, planners, a team lead, a manager, someone from the process before or after. Ask the sponsor for a list and add two yourself. A common practice in consulting assignments; there is no fixed standard. An interview round belongs in Define and Measure.',
+          ],
+          why: [
+            'A list from the sponsor mostly shows whom the sponsor knows. By adding names and other levels yourself, you also hear what the sponsor does not get to see.',
+          ],
+          simpler: [
+            'Think of tasting a pan of soup: you stir it well and take a spoonful from the middle, not just from the edge. That way you taste what is really in it.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'guide',
+          title: 'The interview guide',
+          teach: [
+            'Make an interview guide with five open questions. For example: What does a normal week look like? What do you run into? What goes well and should stay? What would you change first? Whom else should I talk to? Duration: 45 minutes. Listen, ask follow-up questions and do not propose solutions yourself.',
+          ],
+          why: [
+            'An open question lets the other person decide what is said. A solution of your own steers the conversation to your idea, while you want to hear what they see.',
+          ],
+          simpler: [
+            'Think of a job interview in which the interviewer has five questions ready, but then curiously keeps asking about what the candidate says. The questions give structure, the follow-up questions deliver the story.',
+          ],
+          ask: [
+            'r5',
+            'c0',
+          ],
+        },
+        {
+          id: 'notes',
+          title: 'Writing down and anonymity',
+          teach: [
+            'Write in the other person’s words, not in your own interpretation. Agree beforehand how anonymous it is: you report themes and quotes without names, and only you read the notes. Plan 30 minutes after each conversation to finish the notes.',
+            'Be honest if you cannot promise something, for example that in the case of a crime or a safety risk you must report something.',
+          ],
+          why: [
+            'An interpretation is your conclusion, and you can no longer trace it back to what was really said. The words themselves stay checkable, and finishing straight away stops the details from fading.',
+            'A promise you break later costs more trust than a limit you name beforehand. Whoever knows beforehand where confidentiality ends can choose what to tell.',
+          ],
+          simpler: [
+            'Think of a secretary taking dictation: they write down the words, not what they think of them. Only when everything is on paper can someone check that it is right.',
+            'Think of a GP who promises confidentiality, but says beforehand that in acute danger they must call for help anyway. That way the patient knows beforehand where the trust ends.',
+          ],
+          ask: [
+            'r0',
+            'r2',
+          ],
+        },
+        {
+          id: 'theme',
+          title: 'Theming',
+          teach: [
+            'Then theming: put each point on a note, group them into about five themes, count how many people named each theme and pick one quote per theme.',
+          ],
+          why: [
+            'Grouping turns separate points into a pattern. The number of people shows what comes up often, and a quote gives the theme a voice the group recognises.',
+          ],
+          simpler: [
+            'Think of sorting laundry: start with everything on the floor, then piles by type, then counting how much is in each pile, and from each pile you pick one telling item to show.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'playback',
+          title: 'The playback session',
+          teach: [
+            'Present this in one playback session of an hour to the whole group: themes, counts, quotes. Ask: what do you recognise, what do you miss? No solutions yet.',
+          ],
+          why: [
+            'Recognising first keeps the group with what was said, and shows whether you understood it. A solution on top would have the group choosing before everyone shares the same picture.',
+          ],
+          simpler: [
+            'Think of a neighbourhood evening where the neighbourhood team shows what it has gathered and then asks: do you recognise this, do you miss anything? Only after that are solutions discussed.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'An interview round at the planning department of a grid operator: nine interviews.\n\nSample: two planners, two work preparers, a technician, a buyer, a team lead, a manager, a colleague from customer service. A guide with five questions, 45 minutes per conversation. Time: 9 × 45 + 9 × 30 minutes of notes = 675 minutes, about 11 hours.\n\nTheming yields five themes. The biggest: “we hear too late about changes in the order”, named by 7 of 9. The playback session takes an hour; the group recognises four of the five themes and adds one.',
+          },
+          ask: [
+            'r3',
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An interview round at the planning department of a grid operator: nine interviews.\n\nSample: two planners, two work preparers, a technician, a buyer, a team lead, a manager, a colleague from customer service. A guide with five questions, 45 minutes per conversation. Time: 9 × 45 + 9 × 30 minutes of notes = 675 minutes, about 11 hours.\n\nTheming yields five themes. The biggest: “we hear too late about changes in the order”, named by 7 of 9. The playback session takes an hour; the group recognises four of the five themes and adds one.',
-      },
       said: 'What you hear in projects: “We have never told this to anyone before.”',
       recall: [
         {
           q: 'In an interview a planner says: “The changes reach us when the work has already been scheduled.” You note: “Poor communication from the client.” What is wrong here?',
           options: [
-            'You note your own interpretation instead of his words',
+            'You note your own interpretation instead of the planner’s words',
             'Your note is too short: the full sentence should have been there word for word',
             'Your note is too negative: an interview should put positive points first',
             'You note something the planner may not want to be read',
           ],
-          answer: 'You note your own interpretation instead of his words',
+          answer: 'You note your own interpretation instead of the planner’s words',
           why: 'Write in the other person’s words: an interpretation colours the picture later and you can no longer check it against the source.',
         },
         {
@@ -3235,12 +3438,72 @@ export default {
           q: 'In the one-hour playback session a manager proposes to solve the three main themes right away. What do you do?',
           options: [
             'You go along with the proposal, because the group is together and the momentum is there',
-            'You note his idea and first ask what the group recognises and misses',
+            'You note the idea and first ask what the group recognises and misses',
             'You ask the manager to send the proposal to the sponsor in writing',
             'You first let the group vote on the themes it finds most important',
           ],
-          answer: 'You note his idea and first ask what the group recognises and misses',
+          answer: 'You note the idea and first ask what the group recognises and misses',
           why: 'First recognise, then solve: in the playback session you show themes, counts and quotes and ask what the group recognises or misses, without solutions. Voting is already choosing.',
+        },
+        {
+          q: 'Whom do you choose for an interview round? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Operators on the floor',
+            'A team lead and a manager',
+            'A list from the sponsor with no names you add yourself',
+            'Someone from the process before or after',
+            'Twenty people from the same level, because that is faster',
+          ],
+          answers: [
+            'Operators on the floor',
+            'A team lead and a manager',
+            'Someone from the process before or after',
+          ],
+          why: 'You choose across levels and roles, including someone from the process before or after, and you add names to the sponsor’s list yourself.',
+        },
+        {
+          q: 'Which question fits best in an interview guide of open questions?',
+          options: [
+            'What do you run into in your work?',
+            'Do you think the planning should be better?',
+            'Would a different layout of the week help you?',
+            'Are you satisfied with the planning?',
+          ],
+          answer: 'What do you run into in your work?',
+          why: 'An open question lets the other person tell. The other three steer towards yes or no, or towards your own solution.',
+        },
+        {
+          q: 'Match what you present in the playback session with what it shows.',
+          kind: 'match',
+          pairs: [
+            [
+              'Themes',
+              'What the conversations were about',
+            ],
+            [
+              'Counts',
+              'How many people named it',
+            ],
+            [
+              'Quotes',
+              'What people said in their own words',
+            ],
+          ],
+          why: 'Themes, counts and quotes together show what it was about, how often and how people put it themselves.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Halfway through the conversation a planner says the planning should simply be replaced. What do you do as interviewer?',
+          options: [
+            'You agree with the planner and note that the planning must be replaced',
+            'You ask what the planner runs into now and what they notice of it',
+            'You explain why the planning cannot simply be replaced',
+            'You move on to the next question from the guide',
+          ],
+          answer: 'You ask what the planner runs into now and what they notice of it',
+          why: 'You listen and ask follow-up questions, without discussing solutions yourself. It is about what the planner sees, not about the solution.',
         },
       ],
       situation: {
@@ -3302,18 +3565,85 @@ export default {
           why: 'On the spot and with their hands on the board you notice what works and what does not, and at the shift change you reach both shifts. A presentation, an email or one shift leaves the use out of view.',
         },
       ],
-      teach: [
-        'A review outside software shows the working result where it is used, for example a pilot cell, a new board or a new form. Invite the users and the decider, 30 to 45 minutes, and let a user really try it. Output: a list of reactions. The Scrum Guide (2020) says the Sprint Review is a working session and never a gate to releasing value; that starting point applies here too. See The five Scrum events and Stage-gate and agile in manufacturing.',
-        'The difference is feedback versus approval. Ask for feedback, not for approval. “What would stop you from using this?” yields more than “Is this good?”. Approval is a decision that falls elsewhere, with the sponsor or at a gate. The demo asks what can be better. Within a week write down what you change and what not, and why, and send it back to the participants. In DMAIC the demo belongs in Improve.',
-        'Choose the format by the question and the phase. What actually happens here? Gemba walk. What do people find and miss? Interview round. Does this work for you? Demo. Can a team now improve this area? Kaizen event. In the early phase you learn (gemba walk, interviews), in the middle you show (demo), once an area is understood you improve with a team.',
-        'Exceptions on the floor. Shift work: do the demo with each shift or at the shift change; once is not enough and the night shift counts. Safety rules: agree with the supervisor what is allowed and what not, such as protective equipment and forbidden zones. A works council that must be informed: tell it beforehand if something changes the work or the measurement of people. Remote sites: let a local leader run the demo or do it by video with someone on the spot.',
+      parts: [
+        {
+          id: 'review',
+          title: 'A review outside software',
+          teach: [
+            'A review outside software shows the working result where it is used, for example a pilot cell, a new board or a new form. Invite the users and the decider, 30 to 45 minutes, and let a user really try it. Output: a list of reactions. The Scrum Guide (2020) says the Sprint Review is a working session and never a gate to releasing value; that starting point applies here too.',
+          ],
+          why: [
+            'A user who really tries it runs into things no picture shows. If the review is a working session it produces adjustments; if it is a gate it produces only a yes or no.',
+          ],
+          simpler: [
+            'Think of buying shoes: in the photo they look good, but only when you walk in them do you notice they pinch. A photo does not say that.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'feedback',
+          title: 'Feedback versus approval',
+          teach: [
+            'The difference is feedback versus approval. Ask for feedback, not for approval. “What would stop you from using this?” yields more than “Is this good?”. Approval is a decision that falls elsewhere, with the sponsor or at a gate. The demo asks what can be better. Within a week write down what you change and what not, and why, and send it back to the participants.',
+          ],
+          why: [
+            'To “Is this good?” you can nod yes without saying anything. “What would stop you?” asks for a concrete obstacle, and you can remove that.',
+          ],
+          simpler: [
+            'Think of a cook who asks: “Is it tasty?” Everyone says yes. If the cook asks: “What would you do differently?”, they hear that it needs more salt.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+            'c0',
+          ],
+        },
+        {
+          id: 'choose',
+          title: 'Choosing the format by the question',
+          teach: [
+            'Choose the format by the question and the phase. What actually happens here? Gemba walk. What do people find and miss? Interview round. Does this work for you? Demo. Can a team now improve this area? Kaizen event. In the early phase you learn (gemba walk, interviews), in the middle you show (demo), once an area is understood you improve with a team.',
+          ],
+          why: [
+            'Each question has its own source of answers: your eyes, the people themselves, a trial version or a team that changes the area. A format that belongs to another question answers the wrong question.',
+          ],
+          simpler: [
+            'Think of a library where you go to a different section for each question: the map room for a route, the archive for a date, the cookbooks for a recipe. The section follows the question.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Three moments in one project at a manufacturer.\n\nA. Week 2: you do not know what the planners, shift leaders and operators think of and miss in the current meeting.\nB. Week 7: a new form for fault reports is used in a pilot cell on line 3 by one shift.\nC. Week 12: the packing department is full of waiting time and the team wants to improve it themselves.',
+            ask: 'Choose the format for each moment and design the demo for B: where, who, how long and what do you let the user do?',
+            reveal: 'A: an interview round: conversations with people at different levels; the question is what people think and miss. B: a demo at the form in the pilot cell, for the operators, the shift leader and the production manager, 30 minutes. You let an operator really fill in the form and write down the reactions. You tell the works council beforehand if it touches the measurement of people. C: a kaizen event, provided there is an owner for the improvements; without an owner, make that agreement first.',
+          },
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'floor',
+          title: 'Exceptions on the floor',
+          teach: [
+            'Exceptions on the floor. Shift work: do the demo with each shift or at the shift change; once is not enough and the night shift counts. Safety rules: agree with the supervisor what is allowed and what not, such as protective equipment and forbidden zones.',
+            'A works council that must be informed: tell it beforehand if something changes the work or the measurement of people. Remote sites: let a local leader run the demo or do it by video with someone on the spot.',
+          ],
+          why: [
+            'Each shift uses the result, so each shift must be able to react to it. The supervisor knows the dangers of the place and can say what is safe.',
+            'Whoever is not told beforehand that their work or measurement changes feels ambushed. And someone on the spot can point at the thing and let it be used, which a video alone cannot do.',
+          ],
+          simpler: [
+            'Think of a fire drill at a school: you hold it for the morning group and the afternoon group, and you check with the caretaker which stairs are safe.',
+            'Think of a letter to tenants: you tell them beforehand that the lift is out for a day and what that means for them. If the owner lives abroad, you let a neighbour hand over the key.',
+          ],
+          ask: [
+            'r2',
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Three moments in one project at a manufacturer.\n\nA. Week 2: nobody agrees why scrap on line 3 is rising.\nB. Week 7: a new board for shift handover hangs in a pilot cell on line 3. Two shifts work there.\nC. Week 12: the packing department is full of waiting time and the team wants to improve it itself.',
-        ask: 'Choose the format for each moment and design the demo for B: where, who, how long and what do you ask?',
-        reveal: 'A: a gemba walk at line 3 on both shifts, possibly supplemented with a few conversations; the question is what happens, not what people think. B: a demo at the board during shift handover, on both shifts, for the operators, the shift leader and the production manager, 30 minutes. You let an operator really use the board and ask: “What would stop you from using this?” You inform the works council beforehand if it touches the measurement of people. C: a kaizen event, provided there is an owner for the improvements; if not, first that agreement (see the next lesson).',
-      },
       said: 'What you hear in projects: “Nice that you show it. But now we are not allowed to change it?”',
       recall: [
         {
@@ -3361,6 +3691,78 @@ export default {
           ],
           answer: 'That a review is a working session and not a gate to release value',
           why: 'The Scrum Guide (2020) calls the review a working session and not a gate to release value; we take that principle over here, as a principle and not as a rule.',
+        },
+        {
+          q: 'Match each question with what this lesson says it asks of the participants.',
+          kind: 'match',
+          pairs: [
+            [
+              'What would stop you from using this?',
+              'Feedback: what can be better?',
+            ],
+            [
+              'Is this good?',
+              'Approval: a yes or a no',
+            ],
+            [
+              'Can we introduce this?',
+              'Approval: a decision that falls elsewhere',
+            ],
+          ],
+          why: 'Feedback asks what can be better. Approval asks for a yes or no, and that decision falls with the sponsor or at a gate.',
+        },
+        {
+          q: 'Match each question from the lesson with the format that fits that question.',
+          kind: 'match',
+          pairs: [
+            [
+              'What actually happens here?',
+              'Gemba walk',
+            ],
+            [
+              'What do people find and miss?',
+              'Interview round',
+            ],
+            [
+              'Does this work for you?',
+              'Demo',
+            ],
+            [
+              'Can a team now improve this area?',
+              'Kaizen event',
+            ],
+          ],
+          why: 'The format follows the question: looking, asking, showing or improving with a team.',
+        },
+        {
+          q: 'Beforehand, which steps do you take for a demo on the floor? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Agree with the supervisor which protective equipment is required',
+            'Hold the demo once, since the night shift will read the outcome',
+            'Tell the works council if the demo changes the measurement of people',
+            'Let a local leader help at a remote site',
+            'Skip the safety talk, because a demo is a short visit',
+          ],
+          answers: [
+            'Agree with the supervisor which protective equipment is required',
+            'Tell the works council if the demo changes the measurement of people',
+            'Let a local leader help at a remote site',
+          ],
+          why: 'Safety, the works council and a local leader are part of the preparation. One demo leaves a shift out, and even a short visit needs safety agreements.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A sponsor wants the demo to end with a signature of approval from the users. What do you say?',
+          options: [
+            'Fine, a signature shows that the result has been accepted',
+            'That is possible if the users sign the reactions too',
+            'The demo asks for feedback; approval is a decision that falls elsewhere',
+            'A signature is not needed because a demo produces no result',
+          ],
+          answer: 'The demo asks for feedback; approval is a decision that falls elsewhere',
+          why: 'A demo produces a list of reactions. Approval is a decision that falls with the sponsor or at a gate, not in the demo.',
         },
       ],
       situation: {
@@ -3422,18 +3824,96 @@ export default {
           why: 'An event stands or falls with freeing people up and taking over: without an owner afterwards the improvements stay on the shelf. Target, facilitator and room are the execution of that.',
         },
       ],
-      teach: [
-        'How a kaizen event runs is in Kaizen: every day and in events in the module Engineering problem solving in Engineering. Here the subject is commissioning an event: the decision to commission one. Costs: six to ten people, three to five days, lost production, overtime and replacement. Count in person-hours: 8 people × 4 days × 8 hours = 256 hours, still without lost production. In DMAIC a kaizen event squeezes Analyse and Improve into one week, for one area.',
-        'Who frees up the people? The owner of the area, usually the production manager. The sponsor opens the event, protects the week (no phone calls to the team) and attends the close-out report-out to hear what the team found and proposed. They decide as much as possible on the spot.\n\nWithout that role the close-out becomes an explanation with no consequences.',
-        'The follow-up list makes or breaks the event: every action with an owner and a date, a quarter of an hour together every week for the first 30 days (see 30-day action list in Kaizen: every day and in events). One person owns the list afterwards.\n\nNo owner, and the improvements stay on the shelf and the department learns that events are a lot of effort without results.',
-        'When no event? When there is no owner afterwards, when the problem needs measurements over months (rare failures, variation) or when the area is about to reorganise. Choose daily kaizen or a smaller event instead.\n\nThe gemba walk of directors is also a trap: it easily becomes an inspection tour where people tidy up and fall silent. Agree the walk is for learning, walk with the line leader, ask questions instead of judging, give no orders on the spot except for safety and tell people afterwards what you learned.',
+      parts: [
+        {
+          id: 'cost',
+          title: 'What an event costs',
+          teach: [
+            'A kaizen event is a short, focused improvement week by a team for one area. Here the subject is commissioning an event: the decision to commission one. Costs: six to ten people, three to five days, lost production, overtime and replacement. Count in person-hours: 8 people × 4 days × 8 hours = 256 hours, still without lost production. In DMAIC a kaizen event squeezes Analyse and Improve into one week, for one area.',
+          ],
+          why: [
+            'Each person counts for each day, so the hours grow with people and days. Lost production and overtime come on top, so the bill is bigger than the hours alone.',
+          ],
+          simpler: [
+            'Think of volunteers putting up a party tent: more people and more days mean more hours. What they could have done elsewhere is left undone and counts too.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'sponsor',
+          title: 'The role of owner and sponsor',
+          teach: [
+            'Who frees up the people? The owner of the area, usually the production manager. The sponsor opens the event, protects the week (no phone calls to the team) and attends the close-out report-out to hear what the team found and proposed. The sponsor decides as much as possible on the spot. Without that role the close-out becomes an explanation with no consequences.',
+          ],
+          why: [
+            'Only the owner of the area can free up people and time. And a proposal that gets a decision at once gets carried out; a proposal sent to a later meeting cools down.',
+          ],
+          simpler: [
+            'Think of a building project: the landowner makes the site available, the client gives the start signal and keeps the building week calm, and the site manager decides on the spot what changes.',
+          ],
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'follow',
+          title: 'The follow-up list',
+          teach: [
+            'The follow-up list makes or breaks the event: every action with an owner and a date, a quarter of an hour together every week for the first 30 days. One person owns the list afterwards. No owner, and the improvements stay on the shelf and the department learns that events are a lot of effort without results.',
+          ],
+          why: [
+            'After the event everyone falls back into normal work. An action with an owner and a date is then on someone’s list, and the short weekly meeting keeps it visible.',
+          ],
+          simpler: [
+            'Think of a new gym: after the first enthusiastic week the resolution fades. With a fixed training partner and a weekly schedule you keep going, because someone counts on you.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'The production manager of a manufacturer wants “a kaizen week next month” on a line where seven people work. The line leader is willing to take part, but has hardly any time for the improvements afterwards and the manager says: “The team will arrange that itself.” The line is running at full capacity and the shift leader fears for the delivery.',
+            ask: 'What do you agree about the follow-up before the event takes place? What does it cost and who pays for it?',
+            reveal: 'First an owner with mandate and time, for example the line leader with two hours a week for 30 days, and one problem in one number (the changeover time). The follow-up list goes to one person, with an owner and a date per action. Costs: 7 people × 4 days × 8 hours = 224 person-hours, plus production that is lost in those days; agree who pays for that and which delivery they bring forward first.',
+          },
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'no',
+          title: 'When not to hold an event',
+          teach: [
+            'When no event? When there is no owner afterwards, when the problem needs measurements over months (rare failures, variation) or when the area is about to reorganise. Choose daily kaizen or a smaller event instead.',
+          ],
+          why: [
+            'An event lasts a few days, so it only sees what happens in those days. Without an owner, with a problem that needs months of measurements, or in an area that is changing, the result disappears or does not fit.',
+          ],
+          simpler: [
+            'Think of making a weather report after one rainy afternoon. An afternoon does not show the climate. An event of a few days also sees only a small piece of a problem that runs for months.',
+          ],
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'inspection',
+          title: 'The directors’ gemba walk',
+          teach: [
+            'The gemba walk of directors is also a trap: it easily becomes an inspection tour where people tidy up and fall silent. Agree the walk is for learning, walk with the line leader, ask questions instead of judging, give no orders on the spot except for safety and tell people afterwards what you learned.',
+          ],
+          why: [
+            'People watch what a visit from management can mean for them. If the walk looks like a check, they show only the tidy parts and say nothing. Questions instead of judgments show that learning is the goal.',
+          ],
+          simpler: [
+            'Think of a school inspector who walks into the classroom unannounced. The teacher makes an extra effort and shows only the good lesson. A parent who asks with interest how the lesson goes hears much more.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The production manager of a manufacturer wants “a kaizen week next month” on a line where seven people work. Nobody will take over the improvements afterwards; the line leader has no time for it and the manager says: “The team will arrange that itself.” The line is running at full capacity and the shift leader fears for the delivery.',
-        ask: 'What do you agree before the event takes place? What does it cost and when do you say no?',
-        reveal: 'First an owner with mandate and time, for example the line leader with two hours a week for 30 days, and one problem in one number (the changeover time). Costs: 7 people × 4 days × 8 hours = 224 person-hours, plus production that is lost in those days; agree who pays for that and which delivery they bring forward first. The sponsor opens and attends the close-out, and the follow-up list goes to one person.\n\nIf the manager says there is nobody for the follow-up, you say no to the event and offer daily kaizen or a smaller event. You decide within a week.',
-      },
       said: 'What you hear in projects: “The event was great, but nothing happened afterwards.”',
       recall: [
         {
@@ -3445,15 +3925,15 @@ export default {
           why: '8 × 3 × 8 = 192 person-hours.',
         },
         {
-          q: 'The sponsor of a four-day kaizen event asks what he himself has to do. What do you say?',
+          q: 'The sponsor of a four-day kaizen event asks what the sponsor has to do personally. What do you say?',
           options: [
             'Open the event, protect the week and decide as much as possible at the close-out',
-            'Lead the event himself, so his authority gives the whole team more speed',
+            'Lead the event personally, so the sponsor’s authority gives the whole team more speed',
             'Stay out of it and read the report afterwards, to leave the team free to work',
             'Ask for a daily progress report, so management stays informed of the week',
           ],
           answer: 'Open the event, protect the week and decide as much as possible at the close-out',
-          why: 'The sponsor gives the mandate: he opens, protects the week and decides at the close-out report-out. Without that role the close-out becomes an explanation without consequences; leading it himself or checking daily breaks the team’s room.',
+          why: 'The sponsor gives the mandate: opens, protects the week and decides at the close-out report-out. Without that role the close-out becomes an explanation without consequences; leading it personally or checking daily breaks the team’s room.',
         },
         {
           q: 'A manager wants an event in a department that reorganises in two months, and nobody wants to take on the follow-up. What do you do?',
@@ -3476,6 +3956,55 @@ export default {
           ],
           answer: 'That the walk is for learning, with questions instead of judgements',
           why: 'A directors’ gemba walk quickly becomes an inspection tour in which people tidy up and fall silent. Agree: the walk is for learning, walk with the line leader, ask questions instead of judging and give no instructions on the spot except for safety.',
+        },
+        {
+          q: 'Match each role in a kaizen event with what that person does around the event.',
+          kind: 'match',
+          pairs: [
+            [
+              'Owner of the area',
+              'Frees up the people',
+            ],
+            [
+              'Sponsor at the opening',
+              'Opens the event and protects the week',
+            ],
+            [
+              'Sponsor at the close-out',
+              'Hears the proposals and decides as much as possible on the spot',
+            ],
+          ],
+          why: 'The owner frees up, the sponsor opens and protects, and the sponsor decides at the close-out. That gives the team room and mandate.',
+        },
+        {
+          q: 'Which things belong to a good follow-up list after a kaizen event? Select all that apply.',
+          kind: 'all',
+          options: [
+            'An owner and a date are fixed per action',
+            'One person owns the list afterwards',
+            'The sponsor works out the actions personally in the week after the event',
+            'For the first 30 days the team meets briefly once a week',
+            'The list is kept for the evaluation at the end of the year',
+          ],
+          answers: [
+            'An owner and a date are fixed per action',
+            'One person owns the list afterwards',
+            'For the first 30 days the team meets briefly once a week',
+          ],
+          why: 'An owner and a date per action, one owner of the list and a fixed weekly moment keep the list alive. A yearly evaluation comes too late.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A department wants to hold an event for a failure that occurs twice a year. What do you say about that?',
+          options: [
+            'Fine, an event of one week also solves rare failures',
+            'Do it, but plan it in the week in which the failure usually occurs',
+            'Do it, but skip the follow-up list to save time',
+            'An event fits badly: this problem needs measurements over months',
+          ],
+          answer: 'An event fits badly: this problem needs measurements over months',
+          why: 'An event only sees what happens in a few days. A rare failure needs measurements over months, so you choose another approach.',
         },
       ],
       situation: {

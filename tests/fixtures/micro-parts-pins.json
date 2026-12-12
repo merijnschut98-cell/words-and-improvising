@@ -1722,6 +1722,32 @@
       "prewire",
       "loop",
       "question"
+    ],
+    "pm.formats.floor": [
+      "walk",
+      "talk",
+      "event",
+      "when"
+    ],
+    "pm.formats.interviews": [
+      "who",
+      "guide",
+      "notes",
+      "theme",
+      "playback"
+    ],
+    "pm.formats.demo": [
+      "review",
+      "feedback",
+      "choose",
+      "floor"
+    ],
+    "pm.formats.kaizenevent": [
+      "cost",
+      "sponsor",
+      "follow",
+      "no",
+      "inspection"
     ]
   }
 }

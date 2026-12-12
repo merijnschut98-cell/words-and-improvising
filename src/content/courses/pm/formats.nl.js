@@ -3052,13 +3052,6 @@ export default {
     {
       id: 'pm.formats.floor',
       gist: 'Buiten de vergaderzaal zie je wat er gebeurt: gembawalk en interviews in Define en Measure, demo in Improve, kaizen-event voor één gebied.',
-      pictures: [
-        {
-          id: 'pm.formats.floor.four',
-          after: 2,
-          alt: 'Tabel van de vier werkvormen buiten de vergaderzaal, gembawalk, interviewronde, demo en kaizen-event, met wat elk oplevert.',
-        },
-      ],
       title: 'Vier werkvormen buiten de vergaderzaal',
       pre: [
         {
@@ -3073,16 +3066,91 @@ export default {
           why: 'Rapporten en overleg laten zien wat mensen zeggen; de vloer laat zien wat er gebeurt. Een overleg met medewerkers geeft wel inzicht, maar uit de tweede hand.',
         },
       ],
-      teach: [
-        'Rapporten en overleg laten zien wat mensen zeggen; de werkvloer laat zien wat er gebeurt. Een projectleider heeft vier werkvormen buiten de vergaderzaal: de gembawalk, de interviewronde, de demo en het kaizen-event. Elk heeft een doel, deelnemers, een duur en een opbrengst, en elk past bij een ander moment in de route.',
-        'De gembawalk (gemba walk) is de vaste ronde van een leidinggevende over de vloer. Als projectleider loop je er een mee: kijken en vragen waar het werk gebeurt, voordat je iets doet. Het Lean Enterprise Institute omschrijft het als direct kijken en vragen om de huidige situatie te begrijpen vóór je handelt. Duur: 30 tot 60 minuten. Opbrengst: notities en een lijst vragen.\n\nHoe je kijkt, staat in Ga kijken: de gemba in de module Technisch probleemoplossen in Engineering; de vaste ronde in Leiderstandaardwerk en de gembawalk in Landen.',
-        'De interviewronde (interview round): losse gesprekken met mensen uit verschillende lagen. Acht tot tien gesprekken van 45 minuten; opbrengst: thema’s en citaten. De demo: het werkende resultaat laten zien aan de mensen die ermee gaan werken, op de plek waar ze het gebruiken; 30 tot 60 minuten; opbrengst: een lijst met reacties.\n\nHet kaizen-event: een team verbetert een paar dagen, vaak drie tot vijf, één gebied; opbrengst: een veranderd gebied en een opvolglijst. Zie Kaizen: elke dag en in events in de module Technisch probleemoplossen in Engineering.',
-        'Wanneer past welke werkvorm? Gembawalk en interviewronde aan het begin, in Define en Measure: leren wat er is. De demo in Improve: laten zien wat er gebouwd is. Het kaizen-event als een gebied begrepen is en een team het kan veranderen.\n\nZe vullen elkaar aan: eerst kijken, dan vragen, dan bouwen en laten zien, dan met een team verbeteren.',
+      parts: [
+        {
+          id: 'walk',
+          title: 'De vloer en de gembawalk',
+          teach: [
+            'Rapporten en overleg laten zien wat mensen zeggen; de werkvloer laat zien wat er gebeurt. Een projectleider heeft vier werkvormen buiten de vergaderzaal: de gembawalk, de interviewronde, de demo en het kaizen-event. Elk heeft een doel, deelnemers, een duur en een opbrengst, en elk past bij een ander moment in de route.',
+            'De gembawalk (gemba walk) is de vaste ronde van een leidinggevende over de vloer. Als projectleider loop je er een mee: kijken en vragen waar het werk gebeurt, voordat je iets doet. Het Lean Enterprise Institute omschrijft het als direct kijken en vragen om de huidige situatie te begrijpen vóór je handelt. Duur: 30 tot 60 minuten. Opbrengst: notities en een lijst vragen.',
+          ],
+          why: [
+            'Wat mensen zeggen komt uit hun geheugen en gewoontes, en daar zitten gaten in. Op de vloer zie je het werk zelf, met alle omwegen die niemand meer noemt.',
+            'Je ziet het werk zoals het is, voordat iemand het voor jou netjes maakt. Een vraag ter plekke krijgt meteen een antwoord waar je naar kunt wijzen.',
+          ],
+          simpler: [
+            'Denk aan een routebeschrijving naar een huis en daarna zelf de straat inlopen. De beschrijving zegt rechtsaf, maar op straat zie je dat de weg is opengebroken. Alleen lopen laat dat zien.',
+            'Denk aan een conservator die een museum beoordeelt door zelf door de zalen te lopen en bezoekers vragen te stellen, voordat een zaal wordt verbouwd. Eerst kijken, dan pas iets veranderen.',
+          ],
+          ask: [
+            'r0',
+            'c0',
+          ],
+        },
+        {
+          id: 'talk',
+          title: 'Gesprekken en de demo',
+          teach: [
+            'De interviewronde (interview round): losse gesprekken met mensen uit verschillende lagen. Acht tot tien gesprekken van 45 minuten; opbrengst: thema’s en citaten.',
+            'De demo: het werkende resultaat laten zien aan de mensen die ermee gaan werken, op de plek waar ze het gebruiken; 30 tot 60 minuten; opbrengst: een lijst met reacties.',
+          ],
+          why: [
+            'In een apart gesprek zegt iemand dingen die hij in een groep inslikt. Door verschillende lagen te spreken zie je waar het beeld van de een afwijkt van dat van de ander.',
+            'Op de plek zie je meteen of iets werkt in de echte omstandigheden: de ruimte, het tempo en de handen die het gebruiken. Mensen reageren dan op het echte ding in plaats van op een plaatje.',
+          ],
+          simpler: [
+            'Denk aan een journalist die voor een artikel losse mensen spreekt: een bakker, een leraar, een agent. Elk vertelt hetzelfde stuk straat anders, en samen krijg je het hele verhaal.',
+            'Denk aan een nieuwe oprit voor rolstoelen die je test op de stoep waar mensen echt rijden, niet in een showroom. In de showroom past alles; op de stoep blijkt de helling te steil.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'event',
+          title: 'Het kaizen-event en de opbrengsten',
+          teach: [
+            'Het kaizen-event: een team verbetert een paar dagen, vaak drie tot vijf, één gebied; opbrengst: een veranderd gebied en een opvolglijst. Het team probeert dingen ter plekke uit en past het gebied direct aan. Wat aan het eind nog niet af is, komt als actie op de opvolglijst.',
+          ],
+          why: [
+            'Een team dat een paar dagen één gebied verbetert, probeert en past direct aan zonder te wachten op overleg. Wat niet af is, staat daarna op de opvolglijst.',
+          ],
+          simpler: [
+            'Denk aan een verbouwdag in een buurthuis: een paar dagen lang werkt iedereen aan één kamer. Op het eind ziet de kamer er anders uit, en er hangt een lijstje met wat nog moet.',
+          ],
+          pictures: [
+            {
+              id: 'pm.formats.floor.four',
+              alt: 'Tabel van de vier werkvormen buiten de vergaderzaal, gembawalk, interviewronde, demo en kaizen-event, met wat elk oplevert.',
+            },
+          ],
+          ask: [
+            'r2',
+            'r4',
+            'r5',
+          ],
+        },
+        {
+          id: 'when',
+          title: 'Welke werkvorm wanneer',
+          teach: [
+            'Wanneer past welke werkvorm? Gembawalk en interviewronde aan het begin, in Define en Measure: leren wat er is. De demo in Improve: laten zien wat er gebouwd is. Het kaizen-event als een gebied begrepen is en een team het kan veranderen. Ze vullen elkaar aan: eerst kijken, dan vragen, dan bouwen en laten zien, dan met een team verbeteren.',
+          ],
+          why: [
+            'Je kunt pas iets laten zien als het gebouwd is, en pas iets verbeteren als je het gebied begrijpt. Dus leer je eerst, dan bouw je, dan verbeter je met een team.',
+          ],
+          simpler: [
+            'Denk aan een reisgids schrijven: je loopt eerst door de stad en praat met mensen, dan schrijf je een hoofdstuk, dan laat je het lezers lezen, en pas daarna verbeter je het samen met de redactie.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'De eerste tien weken van een verbeterproject bij een maakbedrijf met de vier werkvormen in volgorde.\n\nWeek 1: gembawalk van 45 minuten op twee ploegen met de ploegleider; opbrengst: een lijst met negen vragen. Week 2 en 3: interviewronde, negen gesprekken van 45 minuten. Week 4: terugkoppeling van de thema’s aan het team. Week 6 en 8: demo van het nieuwe planbord bij de lijn, voor de operators en de ploegleider; opbrengst: twaalf reacties, vijf aanpassingen. Week 9 en 10: een kaizen-event van vier dagen op de verpakkingsafdeling; opbrengst: een nieuwe opstelling en een opvolglijst van elf acties.',
+          },
+          ask: [
+            'r1',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'De eerste tien weken van een verbeterproject bij een maakbedrijf met de vier werkvormen in volgorde.\n\nWeek 1: gembawalk van 45 minuten op twee ploegen met de ploegleider; opbrengst: een lijst met negen vragen. Week 2 en 3: interviewronde, negen gesprekken van 45 minuten. Week 4: terugkoppeling van de thema’s aan het team. Week 6 en 8: demo van het nieuwe planbord bij de lijn, voor de operators en de ploegleider; opbrengst: twaalf reacties, vijf aanpassingen. Week 9 en 10: een kaizen-event van vier dagen op de verpakkingsafdeling; opbrengst: een nieuwe opstelling en een opvolglijst van elf acties.',
-      },
       said: 'Wat je hoort in projecten: “Kom het zelf eens kijken, dan snap je het.”',
       recall: [
         {
@@ -3128,6 +3196,59 @@ export default {
           ],
           answer: 'Op de plek waar de gebruikers het resultaat gebruiken',
           why: 'Op de plek zie je meteen of het werkt voor de mensen die het gebruiken. Op kantoor of in de kantine reageren mensen op een plaatje, niet op het bord.',
+        },
+        {
+          q: 'Koppel elke werkvorm buiten de vergaderzaal aan hoe die verloopt.',
+          kind: 'match',
+          pairs: [
+            [
+              'Gembawalk',
+              'Je kijkt en vraagt ter plekke, voordat je iets verandert',
+            ],
+            [
+              'Interviewronde',
+              'Je spreekt mensen uit verschillende lagen apart',
+            ],
+            [
+              'Demo',
+              'Gebruikers proberen het werkende resultaat uit',
+            ],
+            [
+              'Kaizen-event',
+              'Een team verandert een paar dagen één gebied',
+            ],
+          ],
+          why: 'Elke werkvorm heeft een eigen verloop: kijken, spreken, uitproberen of met een team veranderen.',
+        },
+        {
+          q: 'Welke dingen horen bij een kaizen-event? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een team verbetert een paar dagen één gebied',
+            'Het bestaat uit losse gesprekken met mensen uit verschillende lagen',
+            'Het levert een veranderd gebied op',
+            'Het levert een opvolglijst op',
+            'Het laat een werkend resultaat zien aan gebruikers',
+          ],
+          answers: [
+            'Een team verbetert een paar dagen één gebied',
+            'Het levert een veranderd gebied op',
+            'Het levert een opvolglijst op',
+          ],
+          why: 'Een event is een team dat een paar dagen één gebied verbetert, met een veranderd gebied en een opvolglijst als opbrengst. Losse gesprekken zijn een interviewronde, een resultaat laten zien is een demo.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een collega zegt: “De cijfers in het rapport zijn duidelijk, een gembawalk voegt niets toe.” Wat antwoord je?',
+          options: [
+            'Je hebt gelijk, een rapport is nauwkeuriger dan kijken',
+            'Cijfers laten zien wat er gemeld wordt; op de vloer zie je wat er echt gebeurt',
+            'Een gembawalk is voor leidinggevenden; een projectleider loopt niet mee',
+            'Cijfers en een gembawalk laten hetzelfde zien, dus het maakt niet uit',
+          ],
+          answer: 'Cijfers laten zien wat er gemeld wordt; op de vloer zie je wat er echt gebeurt',
+          why: 'Rapporten laten zien wat mensen melden, de vloer laat zien wat er gebeurt. Als projectleider loop je een gembawalk mee voordat je iets doet.',
         },
       ],
       situation: {
@@ -3189,16 +3310,98 @@ export default {
           why: 'Een spreiding over lagen en rollen voorkomt dat je één kant van het verhaal hoort; de lijst van de sponsor vul je zelf met twee namen aan.',
         },
       ],
-      teach: [
-        'Een interviewronde aan het begin van een project levert thema’s op die je nergens in documenten vindt. Kies acht tot tien mensen over lagen en rollen heen, een steekproef over lagen (sample across levels): uitvoerders, planners, een teamleider, een manager, iemand uit het proces ervoor of erna. Vraag de sponsor om een lijst en voeg er twee zelf aan toe. Een gangbare werkwijze in adviesopdrachten; er is geen vaste norm. Een interviewronde hoort in Define en Measure.',
-        'Maak een interviewleidraad (interview guide) met vijf open vragen. Bijvoorbeeld: Hoe ziet een gewone week eruit? Waar loop je tegenaan? Wat gaat goed en moet blijven? Wat zou je als eerste veranderen? Met wie moet ik nog praten? Duur: 45 minuten. Luister, stel vervolgvragen en stel zelf geen oplossingen voor.',
-        'Schrijf op in de woorden van de ander, niet in je eigen interpretatie. Spreek vooraf af hoe anoniem het is: je rapporteert thema’s en citaten zonder namen, en alleen jij leest de notities. Plan na elk gesprek 30 minuten om de notities af te maken.\n\nZeg het eerlijk als je iets niet kunt beloven, bijvoorbeeld dat je bij strafbare feiten of een veiligheidsrisico iets moet melden.',
-        'Daarna thematiseren (theming): zet elk punt op een geeltje, groepeer ze in ongeveer vijf thema’s, tel hoeveel mensen elk thema noemden en kies bij elk thema één citaat. Presenteer dit in één terugkoppelsessie (playback session) van een uur aan de hele groep: thema’s, aantallen, citaten. Vraag: wat herkennen jullie, wat missen jullie? Doe nog geen oplossingen.\n\nVoor een review met interviews in een onafhankelijke doorlichting: zie Een projectreview leiden in Als je vastzit.',
+      parts: [
+        {
+          id: 'who',
+          title: 'Wie je interviewt',
+          teach: [
+            'Een interviewronde aan het begin van een project levert thema’s op die je nergens in documenten vindt. Kies acht tot tien mensen over lagen en rollen heen, een steekproef over lagen (sample across levels): uitvoerders, planners, een teamleider, een manager, iemand uit het proces ervoor of erna. Vraag de sponsor om een lijst en voeg er twee zelf aan toe. Een gangbare werkwijze in adviesopdrachten; er is geen vaste norm. Een interviewronde hoort in Define en Measure.',
+          ],
+          why: [
+            'Een lijst van de sponsor laat vooral zien wie die kent. Door er zelf namen en andere lagen aan toe te voegen, hoor je ook wat de sponsor niet te zien krijgt.',
+          ],
+          simpler: [
+            'Denk aan een pan soep proeven: je roert eerst goed door en neemt dan een lepel uit het midden, niet alleen van de rand. Zo proef je wat er echt in zit.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'guide',
+          title: 'De interviewleidraad',
+          teach: [
+            'Maak een interviewleidraad (interview guide) met vijf open vragen. Bijvoorbeeld: Hoe ziet een gewone week eruit? Waar loop je tegenaan? Wat gaat goed en moet blijven? Wat zou je als eerste veranderen? Met wie moet ik nog praten? Duur: 45 minuten. Luister, stel vervolgvragen en stel zelf geen oplossingen voor.',
+          ],
+          why: [
+            'Een open vraag laat de ander bepalen wat er gezegd wordt. Een eigen oplossing stuurt het gesprek naar jouw idee, terwijl je juist wilt horen wat zij zien.',
+          ],
+          simpler: [
+            'Denk aan een sollicitatiegesprek waarin de interviewer vijf vragen klaar heeft, maar daarna nieuwsgierig doorvraagt op wat de kandidaat zegt. De vragen geven houvast, het doorvragen levert het verhaal.',
+          ],
+          ask: [
+            'r5',
+            'c0',
+          ],
+        },
+        {
+          id: 'notes',
+          title: 'Opschrijven en anonimiteit',
+          teach: [
+            'Schrijf op in de woorden van de ander, niet in je eigen interpretatie. Spreek vooraf af hoe anoniem het is: je rapporteert thema’s en citaten zonder namen, en alleen jij leest de notities. Plan na elk gesprek 30 minuten om de notities af te maken.',
+            'Zeg het eerlijk als je iets niet kunt beloven, bijvoorbeeld dat je bij strafbare feiten of een veiligheidsrisico iets moet melden.',
+          ],
+          why: [
+            'Een interpretatie is jouw conclusie, en die kun je later niet meer terugbrengen naar wat er echt is gezegd. De woorden zelf blijven controleerbaar, en direct afmaken voorkomt dat de details vervagen.',
+            'Een belofte die je later breekt, kost meer vertrouwen dan een grens die je vooraf noemt. Wie vooraf weet waar de vertrouwelijkheid ophoudt, kan zelf kiezen wat hij vertelt.',
+          ],
+          simpler: [
+            'Denk aan een secretaresse die een dictee opschrijft: ze schrijft de woorden op, niet wat ze er zelf van vindt. Pas als alles op papier staat, kan iemand nalezen of het klopt.',
+            'Denk aan een huisarts die vertrouwelijkheid belooft, maar vooraf zegt dat ze bij acuut gevaar toch hulp moet inschakelen. Zo weet de patiënt vooraf waar het vertrouwen ophoudt.',
+          ],
+          ask: [
+            'r0',
+            'r2',
+          ],
+        },
+        {
+          id: 'theme',
+          title: 'Thematiseren',
+          teach: [
+            'Daarna thematiseren (theming): zet elk punt op een geeltje, groepeer ze in ongeveer vijf thema’s, tel hoeveel mensen elk thema noemden en kies bij elk thema één citaat.',
+          ],
+          why: [
+            'Groeperen maakt van losse punten een patroon. Het aantal mensen laat zien wat vaak voorkomt, en een citaat geeft het thema een stem die de groep herkent.',
+          ],
+          simpler: [
+            'Denk aan wasgoed sorteren: eerst alles op de vloer, dan stapels per soort, dan tellen hoeveel er in elke stapel zit, en bij elke stapel pak je één sprekend stuk om te laten zien.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'playback',
+          title: 'De terugkoppelsessie',
+          teach: [
+            'Presenteer dit in één terugkoppelsessie (playback session) van een uur aan de hele groep: thema’s, aantallen, citaten. Vraag: wat herkennen jullie, wat missen jullie? Doe nog geen oplossingen.',
+          ],
+          why: [
+            'Eerst herkennen houdt de groep bij wat er is gezegd, en laat zien of je het goed hebt begrepen. Een oplossing erbovenop zou de groep al laten kiezen voordat iedereen hetzelfde beeld heeft.',
+          ],
+          simpler: [
+            'Denk aan een wijkavond waar het wijkteam laat zien wat het in de buurt heeft opgehaald en dan vraagt: herkennen jullie dit, missen jullie iets? Pas daarna wordt er over oplossingen gepraat.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een interviewronde bij de afdeling planning van een netbeheerder: negen interviews.\n\nSteekproef: twee planners, twee werkvoorbereiders, een monteur, een inkoper, een teamleider, een manager, een collega van klantenservice. Leidraad met vijf vragen, 45 minuten per gesprek. Tijd: 9 × 45 + 9 × 30 minuten notities = 675 minuten, ongeveer 11 uur.\n\nThematiseren geeft vijf thema’s. Het grootste: “we horen te laat over wijzigingen in de opdracht”, genoemd door 7 van de 9. De terugkoppelsessie duurt een uur; de groep herkent vier van de vijf thema’s en voegt er een toe.',
+          },
+          ask: [
+            'r3',
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een interviewronde bij de afdeling planning van een netbeheerder: negen interviews.\n\nSteekproef: twee planners, twee werkvoorbereiders, een monteur, een inkoper, een teamleider, een manager, een collega van klantenservice. Leidraad met vijf vragen, 45 minuten per gesprek. Tijd: 9 × 45 + 9 × 30 minuten notities = 675 minuten, ongeveer 11 uur.\n\nThematiseren geeft vijf thema’s. Het grootste: “we horen te laat over wijzigingen in de opdracht”, genoemd door 7 van de 9. De terugkoppelsessie duurt een uur; de groep herkent vier van de vijf thema’s en voegt er een toe.',
-      },
       said: 'Wat je hoort in projecten: “Dit hebben we nooit eerder aan iemand verteld.”',
       recall: [
         {
@@ -3241,6 +3444,66 @@ export default {
           ],
           answer: 'Je noteert zijn idee en vraagt eerst wat de groep herkent en mist',
           why: 'Eerst herkennen, dan oplossen: in de terugkoppelsessie laat je thema’s, aantallen en citaten zien en vraag je wat de groep herkent of mist, zonder oplossingen. Stemmen is al kiezen.',
+        },
+        {
+          q: 'Wie kies je voor een interviewronde? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Uitvoerders aan de vloer',
+            'Een teamleider en een manager',
+            'Een lijst van de sponsor zonder namen die je zelf toevoegt',
+            'Iemand uit het proces ervoor of erna',
+            'Twintig mensen uit dezelfde laag, want dat is sneller',
+          ],
+          answers: [
+            'Uitvoerders aan de vloer',
+            'Een teamleider en een manager',
+            'Iemand uit het proces ervoor of erna',
+          ],
+          why: 'Je kiest over lagen en rollen heen, ook iemand uit het proces ervoor of erna, en je voegt zelf namen toe aan de lijst van de sponsor.',
+        },
+        {
+          q: 'Welke vraag past het best in een interviewleidraad met open vragen?',
+          options: [
+            'Waar loop je in je werk tegenaan?',
+            'Vind je dat de planning beter moet?',
+            'Zou een andere indeling van de week jou helpen?',
+            'Ben je tevreden over de planning?',
+          ],
+          answer: 'Waar loop je in je werk tegenaan?',
+          why: 'Een open vraag laat de ander vertellen. De andere drie sturen naar ja of nee, of naar jouw eigen oplossing.',
+        },
+        {
+          q: 'Koppel wat je presenteert in de terugkoppelsessie aan wat het laat zien.',
+          kind: 'match',
+          pairs: [
+            [
+              'Thema’s',
+              'Waar de gesprekken over gingen',
+            ],
+            [
+              'Aantallen',
+              'Hoeveel mensen het noemden',
+            ],
+            [
+              'Citaten',
+              'Wat mensen in hun eigen woorden zeiden',
+            ],
+          ],
+          why: 'Thema’s, aantallen en citaten laten samen zien waarover het ging, hoe vaak en hoe mensen het zelf zeiden.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een planner zegt halverwege het gesprek dat de planning gewoon moet worden vervangen. Wat doe je als interviewer?',
+          options: [
+            'Je valt de planner bij en noteert dat de planning moet worden vervangen',
+            'Je vraagt door waar de planner nu tegenaan loopt en wat die ervan merkt',
+            'Je legt uit waarom de planning niet zomaar vervangen kan worden',
+            'Je gaat door naar de volgende vraag uit de leidraad',
+          ],
+          answer: 'Je vraagt door waar de planner nu tegenaan loopt en wat die ervan merkt',
+          why: 'Je luistert en stelt vervolgvragen, zonder zelf oplossingen te bespreken. Het gaat om wat de planner ziet, niet om de oplossing.',
         },
       ],
       situation: {
@@ -3302,18 +3565,85 @@ export default {
           why: 'Op de plek en met de handen aan het bord merk je wat werkt en wat niet, en bij de ploegwissel bereik je beide ploegen. Een presentatie, een mail of één ploeg laat het gebruik buiten beeld.',
         },
       ],
-      teach: [
-        'Een review buiten software laat een werkend resultaat zien waar het gebruikt wordt, bijvoorbeeld een pilotcel, een nieuw bord of een nieuw formulier. Nodig de gebruikers en de beslisser uit, 30 tot 45 minuten, en laat een gebruiker het echt proberen. Opbrengst: een lijst met reacties. De Scrum Guide (2020) zegt dat de Sprint Review een werksessie is en nooit een poort om waarde vrij te geven; dat uitgangspunt geldt ook hier. Zie De vijf events van Scrum en Stage-gate en agile in de maakindustrie.',
-        'Het verschil is feedback versus goedkeuring (feedback versus approval). Vraag om feedback, niet om goedkeuring. “Wat zou je tegenhouden dit te gebruiken?” levert meer op dan “Is dit goed?”. Goedkeuring is een beslissing die ergens anders valt, bij de sponsor of een gate. De demo vraagt wat er beter kan. Schrijf binnen een week op wat je aanpast en wat niet, en waarom, en stuur het terug aan de deelnemers. In DMAIC hoort de demo in Improve.',
-        'Kies de werkvorm naar de vraag en de fase. Wat gebeurt hier eigenlijk? Gembawalk. Wat vinden en missen mensen? Interviewronde. Werkt dit voor jou? Demo. Kan dit gebied nu door een team beter worden? Kaizen-event. In de vroege fase leer je (gembawalk, interviews), in het midden laat je zien (demo), als een gebied begrepen is verbeter je met een team.',
-        'Uitzonderingen op de vloer. Ploegendienst: doe de demo bij elke ploeg of bij de ploegwissel; één keer is niet genoeg en de nachtploeg telt mee. Veiligheidsregels: spreek met de leidinggevende wat mag en wat niet, zoals beschermingsmiddelen en verboden zones. Een ondernemingsraad die geïnformeerd moet worden: meld het vooraf als iets het werk of de meting van mensen verandert. Locaties op afstand: laat een lokale leider de demo doen of doe haar via beeld met iemand ter plekke.',
+      parts: [
+        {
+          id: 'review',
+          title: 'Een review buiten software',
+          teach: [
+            'Een review buiten software laat een werkend resultaat zien waar het gebruikt wordt, bijvoorbeeld een pilotcel, een nieuw bord of een nieuw formulier. Nodig de gebruikers en de beslisser uit, 30 tot 45 minuten, en laat een gebruiker het echt proberen. Opbrengst: een lijst met reacties. De Scrum Guide (2020) zegt dat de Sprint Review een werksessie is en nooit een poort om waarde vrij te geven; dat uitgangspunt geldt ook hier.',
+          ],
+          why: [
+            'Een gebruiker die het echt probeert, loopt tegen dingen aan die geen plaatje laat zien. Is de review een werksessie, dan levert ze aanpassingen op; is ze een poort, dan levert ze alleen een ja of nee.',
+          ],
+          simpler: [
+            'Denk aan schoenen kopen: op de foto zien ze er goed uit, maar pas als je erop loopt merk je dat ze knellen. Een foto zegt dat niet.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'feedback',
+          title: 'Feedback versus goedkeuring',
+          teach: [
+            'Het verschil is feedback versus goedkeuring (feedback versus approval). Vraag om feedback, niet om goedkeuring. “Wat zou je tegenhouden dit te gebruiken?” levert meer op dan “Is dit goed?”. Goedkeuring is een beslissing die ergens anders valt, bij de sponsor of een gate. De demo vraagt wat er beter kan. Schrijf binnen een week op wat je aanpast en wat niet, en waarom, en stuur het terug aan de deelnemers.',
+          ],
+          why: [
+            'Op “Is dit goed?” kun je ja knikken zonder iets te zeggen. “Wat zou je tegenhouden?” vraagt om een concrete drempel, en die kun je weghalen.',
+          ],
+          simpler: [
+            'Denk aan een kok die vraagt: “Is het lekker?” Iedereen zegt ja. Vraagt hij: “Wat zou je anders doen?”, dan hoort hij dat er te weinig zout in zit.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+            'c0',
+          ],
+        },
+        {
+          id: 'choose',
+          title: 'De werkvorm kiezen naar de vraag',
+          teach: [
+            'Kies de werkvorm naar de vraag en de fase. Wat gebeurt hier eigenlijk? Gembawalk. Wat vinden en missen mensen? Interviewronde. Werkt dit voor jou? Demo. Kan dit gebied nu door een team beter worden? Kaizen-event. In de vroege fase leer je (gembawalk, interviews), in het midden laat je zien (demo), als een gebied begrepen is verbeter je met een team.',
+          ],
+          why: [
+            'Elke vraag heeft een eigen bron van antwoord: je ogen, de mensen zelf, een proefversie of een team dat het gebied verandert. Een werkvorm die bij een andere vraag hoort, geeft een antwoord op de verkeerde vraag.',
+          ],
+          simpler: [
+            'Denk aan een bibliotheek waar je bij elke vraag naar een andere afdeling gaat: de kaartenzaal voor een route, het archief voor een jaartal, de kookboeken voor een recept. De afdeling volgt de vraag.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Drie momenten in één project bij een maakbedrijf.\n\nA. Week 2: je weet niet wat de planners, ploegleiders en operators van het huidige overleg vinden en missen.\nB. Week 7: een nieuw formulier voor storingsmeldingen wordt in een pilotcel van lijn 3 gebruikt door één ploeg.\nC. Week 12: de verpakkingsafdeling is vol wachttijd en het team wil dat zelf verbeteren.',
+            ask: 'Kies voor elk moment de werkvorm en ontwerp de demo voor B: waar, wie, hoe lang en wat laat je de gebruiker doen?',
+            reveal: 'A: een interviewronde: losse gesprekken met mensen uit verschillende lagen; de vraag is wat mensen vinden en missen. B: een demo bij het formulier in de pilotcel, voor de operators, de ploegleider en de productiemanager, 30 minuten. Je laat een operator het formulier echt invullen en schrijft de reacties op. Je meldt het vooraf aan de ondernemingsraad als het de meting van mensen raakt. C: een kaizen-event, mits er een eigenaar is voor de verbeteringen; zonder eigenaar eerst die afspraak maken.',
+          },
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'floor',
+          title: 'Uitzonderingen op de vloer',
+          teach: [
+            'Uitzonderingen op de vloer. Ploegendienst: doe de demo bij elke ploeg of bij de ploegwissel; één keer is niet genoeg en de nachtploeg telt mee. Veiligheidsregels: spreek met de leidinggevende wat mag en wat niet, zoals beschermingsmiddelen en verboden zones.',
+            'Een ondernemingsraad die geïnformeerd moet worden: meld het vooraf als iets het werk of de meting van mensen verandert. Locaties op afstand: laat een lokale leider de demo doen of doe haar via beeld met iemand ter plekke.',
+          ],
+          why: [
+            'Elke ploeg gebruikt het resultaat, dus elke ploeg moet erop kunnen reageren. De leidinggevende kent de gevaren van de plek en kan zeggen wat er veilig kan.',
+            'Wie vooraf niet hoort dat zijn werk of meting verandert, voelt zich overvallen. En iemand ter plekke kan het ding aanwijzen en laten gebruiken, wat via beeld alleen niet lukt.',
+          ],
+          simpler: [
+            'Denk aan een brandweeroefening in een school: je houdt haar voor de ochtendgroep én de middaggroep, en je overlegt met de conciërge welke trappen veilig zijn.',
+            'Denk aan een brief aan huurders: je laat vooraf weten dat de lift een dag uitvalt en wat dat voor hen betekent. Woont de eigenaar in het buitenland, dan laat je een buurman de sleutel overhandigen.',
+          ],
+          ask: [
+            'r2',
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Drie momenten in één project bij een maakbedrijf.\n\nA. Week 2: niemand is het eens over waarom de uitval op lijn 3 stijgt.\nB. Week 7: een nieuw bord voor de ploegwissel hangt in een pilotcel van lijn 3. Er werken twee ploegen.\nC. Week 12: de verpakkingsafdeling is vol wachttijd en het team wil dat zelf verbeteren.',
-        ask: 'Kies voor elk moment de werkvorm en ontwerp de demo voor B: waar, wie, hoe lang en wat vraag je?',
-        reveal: 'A: een gembawalk bij lijn 3 op beide ploegen, eventueel aangevuld met een paar gesprekken; de vraag is wat er gebeurt, niet wat mensen vinden. B: een demo bij het bord tijdens de ploegwissel, op beide ploegen, voor de operators, de ploegleider en de productiemanager, 30 minuten. Je laat een operator het bord echt gebruiken en vraagt: “Wat zou je tegenhouden dit te gebruiken?” Je meldt het vooraf aan de ondernemingsraad als het de meting van mensen raakt. C: een kaizen-event, mits er een eigenaar is voor de verbeteringen; zo niet, dan eerst die afspraak (zie de volgende les).',
-      },
       said: 'Wat je hoort in projecten: “Mooi dat jullie het laten zien. Maar nu mogen we het niet meer veranderen?”',
       recall: [
         {
@@ -3361,6 +3691,78 @@ export default {
           ],
           answer: 'Dat een review een werksessie is en geen poort om waarde vrij te geven',
           why: 'De Scrum Guide (2020) noemt de review een werksessie en geen poort om waarde vrij te geven; dat uitgangspunt nemen we hier over, als uitgangspunt en niet als voorschrift.',
+        },
+        {
+          q: 'Koppel elke vraag aan wat die vraag volgens deze les van de deelnemers vraagt.',
+          kind: 'match',
+          pairs: [
+            [
+              'Wat zou je tegenhouden dit te gebruiken?',
+              'Feedback: wat kan er beter?',
+            ],
+            [
+              'Is dit goed?',
+              'Goedkeuring: een ja of een nee',
+            ],
+            [
+              'Kunnen we dit invoeren?',
+              'Goedkeuring: een besluit dat elders valt',
+            ],
+          ],
+          why: 'Feedback vraagt wat er beter kan. Goedkeuring vraagt om een ja of nee, en die beslissing valt bij de sponsor of een gate.',
+        },
+        {
+          q: 'Koppel elke vraag uit de les aan de werkvorm die bij die vraag past.',
+          kind: 'match',
+          pairs: [
+            [
+              'Wat gebeurt hier eigenlijk?',
+              'Gembawalk',
+            ],
+            [
+              'Wat vinden en missen mensen?',
+              'Interviewronde',
+            ],
+            [
+              'Werkt dit voor jou?',
+              'Demo',
+            ],
+            [
+              'Kan dit gebied nu door een team beter worden?',
+              'Kaizen-event',
+            ],
+          ],
+          why: 'De werkvorm volgt de vraag: kijken, vragen, laten zien of met een team verbeteren.',
+        },
+        {
+          q: 'Welke stappen neem je vooraf voor een demo op de vloer? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Met de leidinggevende afspreken welke beschermingsmiddelen verplicht zijn',
+            'De demo één keer houden, want de nachtploeg leest de uitkomst wel',
+            'De ondernemingsraad melden als de demo de meting van mensen verandert',
+            'Bij een locatie op afstand een lokale leider laten helpen',
+            'Het veiligheidsgesprek overslaan, want een demo is maar een kort bezoek',
+          ],
+          answers: [
+            'Met de leidinggevende afspreken welke beschermingsmiddelen verplicht zijn',
+            'De ondernemingsraad melden als de demo de meting van mensen verandert',
+            'Bij een locatie op afstand een lokale leider laten helpen',
+          ],
+          why: 'Veiligheid, de ondernemingsraad en een lokale leider horen bij de voorbereiding. Eén keer demonstreren laat een ploeg buiten, en ook een kort bezoek heeft veiligheidsafspraken nodig.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een sponsor wil de demo laten eindigen met een handtekening voor akkoord van de gebruikers. Wat zeg je?',
+          options: [
+            'Prima, een handtekening laat zien dat het resultaat is aanvaard',
+            'Dat kan als de gebruikers ook de reacties tekenen',
+            'De demo vraagt om feedback; goedkeuring is een besluit dat elders valt',
+            'Een handtekening is niet nodig omdat een demo geen resultaat oplevert',
+          ],
+          answer: 'De demo vraagt om feedback; goedkeuring is een besluit dat elders valt',
+          why: 'Een demo levert een lijst met reacties op. Goedkeuring is een beslissing die bij de sponsor of een gate valt, niet in de demo.',
         },
       ],
       situation: {
@@ -3422,18 +3824,96 @@ export default {
           why: 'Een event staat of valt met vrijmaken en overnemen: zonder eigenaar na afloop blijven de verbeteringen liggen. Doel, facilitator en zaal zijn de uitvoering daarvan.',
         },
       ],
-      teach: [
-        'Hoe een kaizen-event verloopt, staat in Kaizen: elke dag en in events in de module Technisch probleemoplossen in Engineering. Hier gaat het om het kaizen-event laten doen (commissioning an event): de beslissing erover. Kosten: zes tot tien mensen, drie tot vijf dagen, gemiste productie, overwerk en vervanging. Reken in persoonsuren: 8 mensen × 4 dagen × 8 uur = 256 uur, nog zonder productieverlies. In DMAIC perst een kaizen-event Analyse en Improve in één week samen, voor één gebied.',
-        'Wie maakt de mensen vrij? Dat is de eigenaar van het gebied, meestal de productiemanager. De sponsor opent het event, beschermt de week (geen telefoontjes naar het team) en is bij de afsluitpresentatie (close-out report-out) om te horen wat het team vond en voorstelde. Hij besluit daar zoveel mogelijk meteen.\n\nZonder zo’n rol wordt de afsluiting een toelichting zonder gevolgen.',
-        'De opvolglijst (follow-up list) maakt of breekt het event: elke actie met eigenaar en datum, in de eerste 30 dagen elke week een kwartier bij elkaar (zie 30-dagenactielijst in Kaizen: elke dag en in events). Eén persoon bezit de lijst na afloop.\n\nGeen eigenaar, dan blijven de verbeteringen liggen en leert de afdeling dat events een hoop moeite zonder resultaat zijn.',
-        'Wanneer geen event? Als er geen eigenaar na afloop is, als het probleem metingen over maanden nodig heeft (zeldzame storingen, variatie) of als het gebied binnenkort reorganiseert. Kies dan dagelijkse kaizen of een kleiner event.\n\nOok de gembawalk van directeuren is een valkuil: die wordt snel een inspectieronde (inspection tour) waarbij mensen opruimen en zwijgen. Spreek af dat de ronde om te leren is, loop mee met de lijnleider, stel vragen in plaats van oordelen, geef ter plekke geen opdrachten behalve bij veiligheid en vertel achteraf wat je leerde.',
+      parts: [
+        {
+          id: 'cost',
+          title: 'Wat een event kost',
+          teach: [
+            'Een kaizen-event is een korte, gerichte verbeterweek van een team voor één gebied. Hier gaat het om het kaizen-event laten doen (commissioning an event): de beslissing erover. Kosten: zes tot tien mensen, drie tot vijf dagen, gemiste productie, overwerk en vervanging. Reken in persoonsuren: 8 mensen × 4 dagen × 8 uur = 256 uur, nog zonder productieverlies. In DMAIC perst een kaizen-event Analyse en Improve in één week samen, voor één gebied.',
+          ],
+          why: [
+            'Elke persoon telt voor elke dag mee, dus de uren groeien met mensen én dagen. Verlies aan productie en overwerk komen daar nog bij, dus de rekening is groter dan de uren alleen.',
+          ],
+          simpler: [
+            'Denk aan vrijwilligers die een feesttent opbouwen: meer mensen en meer dagen betekent meer uren. Wat ze elders hadden kunnen doen, blijft liggen en telt ook mee.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'sponsor',
+          title: 'De rol van eigenaar en sponsor',
+          teach: [
+            'Wie maakt de mensen vrij? Dat is de eigenaar van het gebied, meestal de productiemanager. De sponsor opent het event, beschermt de week (geen telefoontjes naar het team) en is bij de afsluitpresentatie (close-out report-out) om te horen wat het team vond en voorstelde. De sponsor besluit daar zoveel mogelijk meteen. Zonder zo’n rol wordt de afsluiting een toelichting zonder gevolgen.',
+          ],
+          why: [
+            'Alleen de eigenaar van het gebied kan mensen en tijd vrijmaken. En een voorstel dat meteen een besluit krijgt, wordt uitgevoerd; een voorstel dat naar een volgend overleg gaat, koelt af.',
+          ],
+          simpler: [
+            'Denk aan een bouwproject: de grondeigenaar stelt het terrein beschikbaar, de opdrachtgever geeft het startsein en houdt de bouwweek rustig, en de bouwleider beslist ter plekke wat er verandert.',
+          ],
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'follow',
+          title: 'De opvolglijst',
+          teach: [
+            'De opvolglijst (follow-up list) maakt of breekt het event: elke actie met eigenaar en datum, in de eerste 30 dagen elke week een kwartier bij elkaar. Eén persoon bezit de lijst na afloop. Geen eigenaar, dan blijven de verbeteringen liggen en leert de afdeling dat events een hoop moeite zonder resultaat zijn.',
+          ],
+          why: [
+            'Na het event valt iedereen terug in het gewone werk. Een actie met een eigenaar en een datum staat dan op iemands lijst, en de wekelijkse korte afspraak houdt haar zichtbaar.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe sportschool: na de eerste enthousiaste week verdwijnt het voornemen. Met een vaste trainingsmaat en een weekschema blijf je gaan, want iemand rekent op je.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'De productiemanager van een maakbedrijf wil “volgende maand een kaizenweek” op een lijn waar zeven mensen werken. De lijnleider wil wel meedoen, maar heeft na afloop nauwelijks tijd voor de verbeteringen en de manager zegt: “Het team regelt dat zelf wel.” De lijn draait op volle orde en de ploegleider vreest voor de levering.',
+            ask: 'Wat spreek je af over de opvolging voordat het event plaatsvindt? Wat kost het en wie betaalt dat?',
+            reveal: 'Eerst een eigenaar met mandaat en tijd, bijvoorbeeld de lijnleider met twee uur per week voor 30 dagen, en één probleem in één getal (de omsteltijd). De opvolglijst gaat naar één persoon, met een eigenaar en een datum per actie. Kosten: 7 mensen × 4 dagen × 8 uur = 224 persoonsuren, plus productie die in die dagen wegvalt; spreek af wie dat betaalt en welke levering ze eerst naar voren halen.',
+          },
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'no',
+          title: 'Wanneer geen event',
+          teach: [
+            'Wanneer geen event? Als er geen eigenaar na afloop is, als het probleem metingen over maanden nodig heeft (zeldzame storingen, variatie) of als het gebied binnenkort reorganiseert. Kies dan dagelijkse kaizen of een kleiner event.',
+          ],
+          why: [
+            'Een event duurt een paar dagen, dus het ziet alleen wat in die dagen gebeurt. Zonder eigenaar, bij een probleem dat maanden metingen nodig heeft of in een gebied dat verandert, verdwijnt het resultaat of past het niet.',
+          ],
+          simpler: [
+            'Denk aan een weerbericht maken na één regenachtige middag. Een middag laat het klimaat niet zien. Een event van een paar dagen ziet ook maar een klein stuk van een probleem dat maanden loopt.',
+          ],
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'inspection',
+          title: 'De gembawalk van directeuren',
+          teach: [
+            'Ook de gembawalk van directeuren is een valkuil: die wordt snel een inspectieronde (inspection tour) waarbij mensen opruimen en zwijgen. Spreek af dat de ronde om te leren is, loop mee met de lijnleider, stel vragen in plaats van oordelen, geef ter plekke geen opdrachten behalve bij veiligheid en vertel achteraf wat je leerde.',
+          ],
+          why: [
+            'Mensen letten op wat een bezoek van de directie voor hen kan betekenen. Lijkt de ronde op een controle, dan tonen ze het nette en zwijgen ze. Vragen in plaats van oordelen laat zien dat leren het doel is.',
+          ],
+          simpler: [
+            'Denk aan een schoolinspecteur die onaangekondigd de klas binnenstapt. De leraar doet extra zijn best en laat alleen de goede les zien. Een ouder die belangstellend vraagt hoe de les gaat, hoort veel meer.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'De productiemanager van een maakbedrijf wil “volgende maand een kaizenweek” op een lijn waar zeven mensen werken. Er is niemand die de verbeteringen na afloop overneemt; de lijnleider heeft er geen tijd voor en de manager zegt: “Het team regelt dat zelf wel.” De lijn draait op volle orde en de ploegleider vreest voor de levering.',
-        ask: 'Wat spreek je af voordat het event plaatsvindt? Wat kost het en wanneer zeg je nee?',
-        reveal: 'Eerst een eigenaar met mandaat en tijd, bijvoorbeeld de lijnleider met twee uur per week voor 30 dagen, en één probleem in één getal (de omsteltijd). Kosten: 7 mensen × 4 dagen × 8 uur = 224 persoonsuren, plus productie die in die dagen wegvalt; spreek af wie dat betaalt en welke levering ze eerst naar voren halen. De sponsor opent en bezoekt de afsluiting, en de opvolglijst gaat naar één persoon.\n\nZegt de manager dat er niemand is voor de opvolging, dan zeg je nee tegen het event en bied je dagelijkse kaizen of een kleiner event aan. Je beslist binnen een week.',
-      },
       said: 'Wat je hoort in projecten: “Het event was geweldig, maar daarna is er niets meer gebeurd.”',
       recall: [
         {
@@ -3476,6 +3956,55 @@ export default {
           ],
           answer: 'Dat de ronde om te leren is, met vragen in plaats van oordelen',
           why: 'Een gembawalk van directeuren wordt snel een inspectieronde waarbij mensen opruimen en zwijgen. Afspraken: de ronde is om te leren, loop mee met de lijnleider, stel vragen in plaats van oordelen en geef ter plekke geen opdrachten behalve bij veiligheid.',
+        },
+        {
+          q: 'Koppel elke rol bij een kaizen-event aan wat die persoon doet rond het event.',
+          kind: 'match',
+          pairs: [
+            [
+              'Eigenaar van het gebied',
+              'Maakt de mensen vrij',
+            ],
+            [
+              'Sponsor bij de opening',
+              'Opent het event en beschermt de week',
+            ],
+            [
+              'Sponsor bij de afsluiting',
+              'Hoort de voorstellen en besluit zoveel mogelijk meteen',
+            ],
+          ],
+          why: 'De eigenaar maakt vrij, de sponsor opent en beschermt, en de sponsor besluit bij de afsluiting. Zo krijgt het team ruimte en mandaat.',
+        },
+        {
+          q: 'Welke dingen horen bij een goede opvolglijst na een kaizen-event? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Per actie staan een eigenaar en een datum vast',
+            'Eén persoon bezit de lijst na afloop',
+            'De sponsor werkt de acties zelf uit in de week na het event',
+            'De eerste 30 dagen komt het team wekelijks kort bij elkaar',
+            'De lijst wordt bewaard voor de evaluatie aan het eind van het jaar',
+          ],
+          answers: [
+            'Per actie staan een eigenaar en een datum vast',
+            'Eén persoon bezit de lijst na afloop',
+            'De eerste 30 dagen komt het team wekelijks kort bij elkaar',
+          ],
+          why: 'Eigenaar en datum per actie, één bezitter en een vast wekelijks moment houden de lijst levend. Een jaarlijkse evaluatie komt te laat.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een afdeling wil een event houden voor een storing die twee keer per jaar optreedt. Wat zeg je daarover?',
+          options: [
+            'Prima, een event van een week lost ook zeldzame storingen op',
+            'Doen, maar plan het in de week waarin de storing meestal optreedt',
+            'Doen, maar sla de opvolglijst over om tijd te winnen',
+            'Een event past slecht: dit probleem heeft metingen over maanden nodig',
+          ],
+          answer: 'Een event past slecht: dit probleem heeft metingen over maanden nodig',
+          why: 'Een event ziet alleen wat in een paar dagen gebeurt. Een zeldzame storing heeft metingen over maanden nodig, dus kies je een andere aanpak.',
         },
       ],
       situation: {
