@@ -3042,24 +3042,94 @@ export default {
           "why": "Senior mensen willen eerst het antwoord; de rest is onderbouwing."
         }
       ],
-      "teach": [
-        "Het eindrapport (closing report): één A4, dan bijlagen. Op het A4: het doel zoals afgesproken, het resultaat daartegen in cijfers, wat er veranderd is in hoe mensen werken, wat er nog openstaat en wie de eigenaar is, en wat je adviseert als volgende stap.\n\nWie alleen dit A4 leest, moet weten wat het project heeft opgeleverd. Een bijlage bevat het detail, de analyses en data, voor wie het wil checken. In DMAIC vertelt het eindrapport het verhaal van Define tot Control, zoals een A3 dat doet.",
-        "Antwoord eerst: begin met de conclusie. “De afzeggingen gingen van 18 naar 7%, en de nieuwe check wordt nu door de planningsteams zelf gedraaid.” Onderbouw het daarna.\n\nDit is het piramideprincipe van Barbara Minto, oud-consultant bij McKinsey: de hoofdboodschap bovenaan, een stuk of drie onderbouwende punten daaronder, het bewijs daar weer onder. Gebruik één grafiek die voor en na laat zien, geen twaalf.",
-        "Vertel het als een verhaal: waar we stonden, wat in de weg zat, wat we deden, waar we nu staan.\n\nDan de volgende stap: een helder advies, gebaseerd op wat je zag, niet op wat je wilt verkopen. “Het grootste resterende verlies zit in de beschikbaarheid van materiaal; dat zou ik als volgende aanpakken.” Noem wat de klant zonder jou kan doen. Dat maakt het advies geloofwaardig.",
-        "Waar experts over discussiëren: een deck, een set slides, of een geschreven memo? Amazon staat erom bekend dat het slides in topoverleggen verbiedt en begint met een memo van zes pagina’s die iedereen in stilte leest; de meeste adviesbureaus leven in slides.\n\nEen gangbaar midden: het A4 twee dagen vooraf sturen, dan vijf tot acht slides in de zaal. Typische fout: 30 analyseslides met het resultaat op slide 27, als de directeur al weg is.",
-        "De mensenkant: laat de eigenaar bij de klant een deel presenteren, liefst het resultaat en hoe het nu draait. Dat laat eigenaarschap zien en geeft hem de eer tegenover zijn bazen.\n\nVraagt een directeur iets wat je niet weet, zeg dan: “Dat weet ik niet precies; ik zoek het uit en stuur het je morgen.” Een scherpe vraag bij de voorbereiding: “Als ze één zin onthouden, welke moet dat zijn?”"
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.close.report.pyramid",
-          "after": 1,
-          "alt": "Boom van het piramideprincipe: bovenaan de hoofdboodschap, daaronder een stuk of drie onderbouwende punten en daaronder het bewijs."
+          "id": "page",
+          "title": "Het A4 en de bijlagen",
+          "teach": [
+            "Het eindrapport (closing report): één A4, dan bijlagen. Op het A4: het doel zoals afgesproken, het resultaat daartegen in cijfers, wat er veranderd is in hoe mensen werken, wat er nog openstaat en wie de eigenaar is, en wat je adviseert als volgende stap.",
+            "Wie alleen dit A4 leest, moet weten wat het project heeft opgeleverd. Een bijlage bevat het detail, de analyses en data, voor wie het wil checken. In DMAIC vertelt het eindrapport het verhaal van Define tot Control, zoals een A3 dat doet."
+          ],
+          "why": [
+            "Een directeur leest één pagina en beslist daarop. Zet je daar alles op, dan verdrinkt de boodschap; zo weet de lezer wat er is bereikt en wat er nu moet gebeuren.",
+            "Wie het wil nagaan, wil controleren en heeft daarvoor het detail nodig. Dat staat in de bijlage, zodat het A4 kort blijft en niemand hoeft te geloven op gezag."
+          ],
+          "simpler": [
+            "Denk aan de voorkant van een medicijndoos: wat het is, wat het doet en waar je op moet letten. De volledige bijsluiter met alle detail zit erbij voor wie het wil nalezen.",
+            "Denk aan de uitslag van een ziekenhuisonderzoek. De arts vertelt wat eruit komt en wat jij nu doet. De volledige meetgegevens liggen in je dossier voor wie ze wil zien."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Afsluiting van een stilstandproject bij een zuivelfabriek. Je A4: Doel: ongeplande stilstand, stops die niemand had ingepland, op lijn 1 tot 3 van 15% naar onder de 10% van de geplande uren. Resultaat: 9% gedurende tien weken, ongeveer 160.000 euro per jaar aan extra output, nagerekend door de controller.\n\nWat er veranderd is: dagelijkse stopreview van 15 minuten geleid door de ploegleiders; de top drie oorzaken opgelost. Open: sensor lijn 3 vervangen (onderhoudsmanager, juni). Volgende stap: omstellen (changeover), een lijn ombouwen van het ene product naar het volgende, is nu het grootste verlies; advies is een gericht project, of het team begint zelf met de aanpak die ze nu kennen.\n\nIn de presentatie vertelt de productiemanager het resultaat en de dagelijkse review; jij vertelt de volgende stap."
+          },
+          "ask": [
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "pyramid",
+          "title": "Antwoord eerst",
+          "teach": [
+            "Antwoord eerst: begin met de conclusie. “De afzeggingen gingen van 18 naar 7%, en de nieuwe check wordt nu door de planningsteams zelf gedraaid.” Onderbouw het daarna. Dit is het piramideprincipe van Barbara Minto, oud-consultant bij McKinsey: de hoofdboodschap bovenaan, een stuk of drie onderbouwende punten daaronder, het bewijs daar weer onder. Gebruik één grafiek die voor en na laat zien, geen twaalf.",
+            "Vertel het als een verhaal: waar we stonden, wat in de weg zat, wat we deden, waar we nu staan."
+          ],
+          "why": [
+            "De lezer wil eerst weten wat je vindt en leest daarna alleen verder als hij onderbouwing wil. Begin je met het bewijs, dan moet hij zelf raden waar het heen gaat.",
+            "Een verhaal met een begin, een obstakel en een uitkomst blijft hangen, omdat de lezer oorzaak en gevolg ziet. Bij losse feiten moet hij zelf de verbinding leggen."
+          ],
+          "simpler": [
+            "Denk aan een krant. De kop zegt wat er gebeurde, de eerste alinea geeft de belangrijkste feiten en onderaan staan de details. Wie na de kop stopt, weet al het belangrijkste.",
+            "Denk aan een vakantieverhaal: we wilden naar het strand, de weg was afgesloten, we namen de trein en kwamen er toch. Dat onthoud je beter dan een lijstje met plaatsen en tijden."
+          ],
+          "pictures": [
+            {
+              "id": "pm.close.report.pyramid",
+              "alt": "Boom van het piramideprincipe: bovenaan de hoofdboodschap, daaronder een stuk of drie onderbouwende punten en daaronder het bewijs."
+            }
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        },
+        {
+          "id": "next",
+          "title": "Het advies voor daarna",
+          "teach": [
+            "Dan de volgende stap: een helder advies, gebaseerd op wat je zag, niet op wat je wilt verkopen. “Het grootste resterende verlies zit in de beschikbaarheid van materiaal; dat zou ik als volgende aanpakken.” Noem wat de klant zonder jou kan doen. Dat maakt het advies geloofwaardig."
+          ],
+          "why": [
+            "Advies dat alleen naar meer werk voor jou wijst, klinkt als verkoop. Noem je ook wat de klant zonder jou kan doen, dan ziet hij dat het uit wat je zag komt."
+          ],
+          "simpler": [
+            "Denk aan een fietsenmaker die zegt: “Je ketting is nog goed, alleen de banden moeten vervangen; dat kun je zelf, anders doe ik het.” Daardoor geloof je hem ook als hij later een grotere reparatie adviseert."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "room",
+          "title": "Presenteren en vragen",
+          "teach": [
+            "Waar experts over discussiëren: een deck, een set slides, of een geschreven memo? Amazon staat erom bekend dat het slides in topoverleggen verbiedt en begint met een memo van zes pagina’s die iedereen in stilte leest; de meeste adviesbureaus leven in slides. Een gangbaar midden: het A4 twee dagen vooraf sturen, dan vijf tot acht slides in de zaal. Typische fout: 30 analyseslides met het resultaat op slide 27, als de directeur al weg is.",
+            "De mensenkant: laat de eigenaar bij de klant een deel presenteren, liefst het resultaat en hoe het nu draait. Dat laat eigenaarschap zien en geeft hem de eer tegenover zijn bazen. Vraagt een directeur iets wat je niet weet, zeg dan: “Dat weet ik niet precies; ik zoek het uit en stuur het je morgen.” Een scherpe vraag bij de voorbereiding: “Als ze één zin onthouden, welke moet dat zijn?”"
+          ],
+          "why": [
+            "Een memo dwingt tot volledige zinnen en geeft iedereen even lang om te lezen; slides werken sneller in de zaal. Welke beter is, hangt af van de cultuur, en daarover wordt gediscussieerd.",
+            "Een eigenaar die het resultaat zelf vertelt, laat zijn bazen zien dat het zijn werk is, en daarom blijft het van hem. Een gok die fout blijkt kost vertrouwen; eerlijk zeggen dat je het zoekt, niet."
+          ],
+          "simpler": [
+            "Denk aan twee manieren om een route uit te leggen: een geschreven routebeschrijving die je thuis rustig leest, of een kaart waar je samen naar wijst. De kaart is snel, de beschrijving nauwkeuriger.",
+            "Denk aan een ceremoniemeester die het woord geeft aan de getuige. De getuige krijgt de eer en iedereen ziet dat hij erbij hoort. Weet hij een antwoord niet, dan zegt hij liever dat hij het uitzoekt dan dat hij iets verzint."
+          ],
+          "ask": [
+            "r1",
+            "r3"
+          ]
         }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Afsluiting van een stilstandproject bij een zuivelfabriek. Je A4: Doel: ongeplande stilstand, stops die niemand had ingepland, op lijn 1 tot 3 van 15% naar onder de 10% van de geplande uren. Resultaat: 9% gedurende tien weken, ongeveer 160.000 euro per jaar aan extra output, nagerekend door de controller.\n\nWat er veranderd is: dagelijkse stopreview van 15 minuten geleid door de ploegleiders; de top drie oorzaken opgelost. Open: sensor lijn 3 vervangen (onderhoudsmanager, juni). Volgende stap: omstellen (changeover), een lijn ombouwen van het ene product naar het volgende, is nu het grootste verlies; advies is een gericht project, of het team begint zelf met de aanpak die ze nu kennen.\n\nIn de presentatie vertelt de productiemanager het resultaat en de dagelijkse review; jij vertelt de volgende stap."
-      },
       "said": "Wat je hoort in projecten: “Kun je het allemaal in een deck zetten? Het management wil graag het hele verhaal zien.”",
       "recall": [
         {
@@ -3105,6 +3175,45 @@ export default {
           ],
           "answer": "Zeggen dat je het niet zeker weet en het de volgende dag stuurt",
           "why": "Eerlijk en betrouwbaar wint van een zeker klinkend fout antwoord."
+        },
+        {
+          "q": "Je opent het eindrapport. Wat zet je bovenaan?",
+          "options": [
+            "De conclusie: wat het project bereikte, in een zin",
+            "De projectgeschiedenis, zodat de lezer eerst de context kent",
+            "De gebruikte methode, zodat de lezer de aanpak kan beoordelen",
+            "De bijlagen, zodat het bewijs direct te zien is"
+          ],
+          "answer": "De conclusie: wat het project bereikte, in een zin",
+          "why": "De lezer wil eerst het antwoord weten en leest daarna verder voor de onderbouwing. Wie met context begint, laat hem zoeken."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Zet de lagen van het piramideprincipe van boven naar beneden.",
+          "kind": "order",
+          "items": [
+            "De hoofdboodschap",
+            "Een stuk of drie onderbouwende punten",
+            "Het bewijs onder die punten"
+          ],
+          "why": "De piramide begint met de conclusie, geeft daaronder de ondersteuning en eindigt met het bewijs, zodat de lezer kan stoppen waar hij genoeg weet."
+        },
+        {
+          "q": "Wat hoort op het A4 van het eindrapport? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "De analyses en ruwe data van het project",
+            "Het doel zoals afgesproken en het resultaat daartegen in cijfers",
+            "Een verslag van het project, week voor week",
+            "Wat er nog openstaat met eigenaren, en de volgende stap",
+            "De slides van de presentatie in het klein"
+          ],
+          "answers": [
+            "Het doel zoals afgesproken en het resultaat daartegen in cijfers",
+            "Wat er nog openstaat met eigenaren, en de volgende stap"
+          ],
+          "why": "Het A4 geeft wie alleen dit leest genoeg om te weten wat het project opleverde. Analyses en data horen in een bijlage."
         }
       ],
       "situation": {
@@ -3170,17 +3279,87 @@ export default {
           "why": "Vertrouwen dat je opbouwt door te leveren is de sterkste bron van nieuw werk. Een doorverwijzing is een klant die je bij een ander introduceert."
         }
       ],
-      "teach": [
-        "Het volgende project groeit uit dit project. De openpuntenlijst, de verliezen die je zag maar niet aanpakte, en de mensen met wie je werkte: daar begint het.\n\nJe hoeft niet te verkopen; je moet in contact en nuttig blijven. Bij de meeste adviesbureaus komt het meeste werk van bestaande klanten, plus af en toe een doorverwijzing (referral): een klant die je bij iemand anders introduceert. Koude acquisitie, onbekenden bellen, werkt zelden.",
-        "Blijf in contact zonder op te dringen. Een follow-up is een gepland contact na het project, bijvoorbeeld na één, drie en zes maanden, om te checken of de resultaten blijven. Dat zijn natuurlijke momenten om te praten.\n\nStuur daartussen af en toe iets nuttigs: een kort artikel dat bij hun probleem past, een benchmark (hoe vergelijkbare bedrijven scoren op dezelfde maat), een introductie bij iemand die iets vergelijkbaars oploste. Vraag naar hun volgende uitdaging, en luister.",
-        "Doe alleen een voorstel als er een echt probleem is dat de klant herkent. “Bij de follow-up na drie maanden zei je dat materiaaltekorten nu je grootste hoofdpijn zijn. Zou het helpen als ik schets hoe we daarnaar kunnen kijken?”\n\nEen voorstel bij een probleem dat zij noemden is hulp; een voorstel bij een probleem dat jij noemde is verkopen. Zeggen ze nee, laat het dan los en blijf nuttig.",
-        "Waar experts over discussiëren. The Trusted Advisor (Maister, Green en Galford, 2000) zegt dat vertrouwen groeit uit geloofwaardigheid, betrouwbaarheid en nabijheid, en krimpt door eigenbelang: zichtbaar aan je eigen verkoop denken. Wie zo vertrouwd wordt, is een trusted advisor. Anderen vinden dat junioren gewoon moeten leren verkopen, met targets.\n\nTypische fout: een jaar geen contact, dan bellen met een offerte. Scherpe vraag bij een follow-up: “Waardoor zou dit resultaat weer kunnen wegzakken?”",
-        "De mensenkant: als junior voelt accountmanagement, een blijvende relatie met een klant opbouwen voorbij één project, misschien ongemakkelijk. Zie het als iemand die je kent helpen met een probleem dat je snapt.\n\nVraag om feedback en, als ze tevreden waren, om een referentie: dat je hun naam mag noemen, of dat een nieuwe klant hen mag bellen. Weet je niet of er een volgend project is, vraag dan gewoon: “Wat staat er volgend jaar op je bord?”"
+      "parts": [
+        {
+          "id": "grow",
+          "title": "Waar het volgende werk begint",
+          "teach": [
+            "Het volgende project groeit uit dit project. De openpuntenlijst, de verliezen die je zag maar niet aanpakte, en de mensen met wie je werkte: daar begint het. Je hoeft niet te verkopen; je moet in contact en nuttig blijven. Bij de meeste adviesbureaus komt het meeste werk van bestaande klanten, plus af en toe een doorverwijzing (referral): een klant die je bij iemand anders introduceert. Koude acquisitie, onbekenden bellen, werkt zelden."
+          ],
+          "why": [
+            "Bij een bestaande klant ken je de problemen en de mensen al, en zij kennen jou. Die voorsprong van vertrouwen heb je bij een onbekende niet."
+          ],
+          "simpler": [
+            "Denk aan een tuinier die al jaren bij de buren werkt. Als de buurvrouw haar heg wil laten knippen, belt ze hem, en vertelt ze het door aan een vriendin. Een onbekende aan de deur krijgt dat vertrouwen niet."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "Contact houden",
+          "teach": [
+            "Blijf in contact zonder op te dringen en zonder reclame voor je diensten. Een follow-up is een gepland contact na het project, bijvoorbeeld na één, drie en zes maanden, om te checken of de resultaten blijven. Dat zijn natuurlijke momenten om te praten.",
+            "Stuur daartussen af en toe iets nuttigs: een kort artikel dat bij hun probleem past, een benchmark (hoe vergelijkbare bedrijven scoren op dezelfde maat), een introductie bij iemand die iets vergelijkbaars oploste. Vraag naar hun volgende uitdaging, en luister."
+          ],
+          "why": [
+            "Een afgesproken moment is geen opdringen, omdat de klant het verwacht. Zo kun je bovendien zien of resultaten wegzakken, voordat de klant het merkt.",
+            "Iets nuttigs sturen laat zien dat je meedenkt over hun probleem. Een mail over je eigen diensten laat zien dat je aan jezelf denkt."
+          ],
+          "simpler": [
+            "Denk aan een tandarts die na de behandeling een controle afspreekt. Je weet dat die komt, dus het voelt niet als verkoop, en problemen vinden ze zo vroeg.",
+            "Denk aan een buurman die een knipsel over jouw type tuin door de brievenbus doet. Je merkt dat hij aan jou dacht. Een folder over zijn eigen tuincentrum voelt anders."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "proposal",
+          "title": "Wanneer een voorstel hulp is",
+          "teach": [
+            "Doe alleen een voorstel als er een echt probleem is dat de klant herkent. “Bij de follow-up na drie maanden zei je dat materiaaltekorten nu je grootste hoofdpijn zijn. Zou het helpen als ik schets hoe we daarnaar kunnen kijken?”",
+            "Een voorstel bij een probleem dat zij noemden is hulp; een voorstel bij een probleem dat jij noemde is verkopen. Zeggen ze nee, laat het dan los en blijf nuttig."
+          ],
+          "why": [
+            "Een probleem dat de klant zelf noemt, voelt hij al; dan komt jouw voorstel als antwoord. Noem jij het probleem, dan wil jij iets verkopen en hij moet het nog overtuigend vinden.",
+            "Wie bij een nee blijft aandringen, laat zien dat het om de opdracht ging. Loslaten laat het vertrouwen intact, en het gesprek kan later weer open."
+          ],
+          "simpler": [
+            "Denk aan een buurvrouw die klaagt over een lekkende dakgoot. Jij biedt aan er naar te kijken, en dat is hulp. Roep je over haar schutting dat die nodig vervangen moet, dan klinkt het als verkoop.",
+            "Denk aan een ober die een extra dessert voorstelt. Zegt de gast nee, dan laat de ober het los en schenkt gewoon het water bij. Zo blijft de gast terugkomen."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Na een planningsproject bij een netbeheerder spraken jullie follow-ups af na één, drie en zes maanden. Na een maand check je de KPI, het kerngetal waar het project op stuurde, met de eigenaar.\n\nIn maand twee stuur je de planningsmanager een kort artikel over materiaalreserveringen, omdat ze dat in de terugblik noemde. Na drie maanden zegt ze: “De planning loopt nu, maar de helft van onze vertraging is materiaal.” Je vraagt wat ze al geprobeerd heeft en of het zou helpen als je een aanpak schetst.\n\nZe zegt ja; een week later stuur je een opzet van één A4. Het wordt een project in het volgende kwartaal, met haar als sponsor."
+          },
+          "ask": [
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "trust",
+          "title": "Vertrouwen en referenties",
+          "teach": [
+            "Waar experts over discussiëren. The Trusted Advisor (Maister, Green en Galford, 2000) zegt dat vertrouwen groeit uit geloofwaardigheid, betrouwbaarheid en nabijheid, en krimpt door eigenbelang: zichtbaar aan je eigen verkoop denken. Wie zo vertrouwd wordt, is een trusted advisor. Anderen vinden dat junioren gewoon moeten leren verkopen, met targets. Typische fout: een jaar geen contact, dan bellen met een offerte. Scherpe vraag bij een follow-up: “Waardoor zou dit resultaat weer kunnen wegzakken?”",
+            "De mensenkant: als junior voelt accountmanagement, een blijvende relatie met een klant opbouwen voorbij één project, misschien ongemakkelijk. Zie het als iemand die je kent helpen met een probleem dat je snapt. Vraag om feedback en, als ze tevreden waren, om een referentie: dat je hun naam mag noemen, of dat een nieuwe klant hen mag bellen. Weet je niet of er een volgend project is, vraag dan gewoon: “Wat staat er volgend jaar op je bord?”"
+          ],
+          "why": [
+            "Wie je vertrouwt, geloof je omdat je ziet dat het hem niet om zijn eigen gewin gaat. Onderzoekers en praktijkmensen verschillen: sommigen vinden dat je ook gewoon targets moet halen.",
+            "Een open vraag zonder aanbod geeft de klant ruimte om zelf te vertellen wat speelt. Een tevreden klant noemen als referentie werkt omdat een nieuwe klant liever een bekende dan een brochure gelooft."
+          ],
+          "simpler": [
+            "Denk aan een huisarts die je kent. Je vertrouwt zijn advies, omdat hij uitlegt wat hij weet en zegt wat hij niet weet, en niet op het meeste verdient. Eén keer dat hij een onnodige behandeling voorstelt, en dat vertrouwen is weg.",
+            "Denk aan een restaurant waar je zegt: “Mijn vrienden vragen waar ik at, mag ik jullie noemen?” De eigenaar vraagt dan ook gewoon: “Wat wil je graag de volgende keer proeven?” Beide vragen laten de ander aan het woord."
+          ],
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Na een planningsproject bij een netbeheerder spraken jullie follow-ups af na één, drie en zes maanden. Na een maand check je de KPI, het kerngetal waar het project op stuurde, met de eigenaar.\n\nIn maand twee stuur je de planningsmanager een kort artikel over materiaalreserveringen, omdat ze dat in de terugblik noemde. Na drie maanden zegt ze: “De planning loopt nu, maar de helft van onze vertraging is materiaal.” Je vraagt wat ze al geprobeerd heeft en of het zou helpen als je een aanpak schetst.\n\nZe zegt ja; een week later stuur je een opzet van één A4. Het wordt een project in het volgende kwartaal, met haar als sponsor."
-      },
       "said": "Wat je hoort in projecten: “Leuk dat je belt. Er speelt eigenlijk nog iets anders waar we mee worstelen.”",
       "recall": [
         {
@@ -3226,6 +3405,46 @@ export default {
           ],
           "answer": "Gewoon vragen: “Wat staat er volgend jaar op je bord?”, en luisteren",
           "why": "Een simpele open vraag geeft de klant ruimte om het je te vertellen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Wat is nuttig blijven bij een klant na het project? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Een kort artikel sturen dat bij hun probleem past",
+            "Een standaardofferte voor je volgende project sturen",
+            "Een benchmark delen van hoe vergelijkbare bedrijven scoren",
+            "Een algemene mail over de diensten van je bureau sturen",
+            "Vragen naar hun volgende uitdaging en luisteren",
+            "Een introductie regelen bij iemand die iets vergelijkbaars oploste"
+          ],
+          "answers": [
+            "Een kort artikel sturen dat bij hun probleem past",
+            "Een benchmark delen van hoe vergelijkbare bedrijven scoren",
+            "Vragen naar hun volgende uitdaging en luisteren",
+            "Een introductie regelen bij iemand die iets vergelijkbaars oploste"
+          ],
+          "why": "Nuttig blijven is hulp die bij hun probleem past: een artikel, een benchmark, een introductie en een vraag met luisteren. Een standaardofferte of een algemene mail is verkopen."
+        },
+        {
+          "q": "Koppel elke situatie aan wat je doet.",
+          "kind": "match",
+          "pairs": [
+            [
+              "De klant noemt zelf een probleem dat hij herkent",
+              "Een voorstel is hulp"
+            ],
+            [
+              "Jij bent degene die het probleem noemt",
+              "Een voorstel is verkopen"
+            ],
+            [
+              "De klant zegt nee op je voorstel",
+              "Loslaten en nuttig blijven"
+            ]
+          ],
+          "why": "Een voorstel bij een probleem dat de klant zelf noemt is hulp, bij een probleem dat jij noemt is het verkopen, en bij een nee laat je het los zodat het vertrouwen blijft."
         }
       ],
       "situation": {
@@ -3295,26 +3514,96 @@ export default {
           "why": "Het waarom achter een score leert je meer dan de score zelf. Verdedigen stopt de feedback, en de klantcase komt pas later in het gesprek."
         }
       ],
-      "teach": [
-        "Na de afsluiting hoort een klantevaluatie (client evaluation): een gesprek van een half uur tot drie kwartier met de sponsor over hoe het project ging. Niet over jou persoonlijk, dat is je eigen reflectie, maar over wat het bureau leverde en hoe.\n\nVier vragen volstaan vaak: hebben we geleverd wat we afspraken? Hoe was de samenwerking? Wat moeten we de volgende keer anders doen? Zou je ons aanbevelen, en waarom?",
-        "Die laatste vraag komt uit de Net Promoter Score (NPS), bekend gemaakt door Fred Reichheld in de Harvard Business Review (2003). “Hoe waarschijnlijk is het dat je ons aanbeveelt, op een schaal van 0 tot 10?”\n\nWie 9 of 10 geeft is een promotor (promoter); 7 of 8 is passief; 0 tot en met 6 is een criticus (detractor). De NPS is het percentage promotors min het percentage critici, dus een getal tussen −100 en +100.",
-        "Reichheld noemde het “het ene getal dat je nodig hebt om te groeien”. Keiningham en collega’s (2007) konden in Noorse data niet bevestigen dat de NPS groei beter voorspelt dan andere maten van klanttevredenheid.\n\nVoor een adviesbureau met twintig klanten per jaar is het getal bovendien heel onrustig: één klant meer of minder verschuift het flink. Het waarom achter een score leert je meer dan de score zelf.",
-        "Sluit de lus: vertel de klant wat je met zijn feedback doet. “Je zei dat onze rapportages te lang waren; vanaf nu krijg je één A4.” Dat bouwt meer vertrouwen dan het gesprek zelf.\n\nVraag ook of je het project als klantcase (case study) mag gebruiken: een kort verhaal van het probleem, de aanpak en het resultaat, voor je website of voor andere klanten. Spreek af of de naam erin mag, laat de klant de tekst goedkeuren, en leg dat schriftelijk vast.",
-        "Waar experts over discussiëren: een vaste schaal maakt klanten vergelijkbaar, open vragen geven bruikbaardere antwoorden. Veel bureaus doen allebei: één score en drie open vragen.\n\nTypische fout: de evaluatie wordt een verkoopgesprek. Houd die twee apart; als de klant zelf over een volgend probleem begint, plan je daar een ander gesprek voor. Een scherpe vraag in de evaluatie: “Wat zou een 7 een 9 gemaakt hebben?”"
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.close.evaluation.nps",
-          "after": 1,
-          "alt": "Tabel van de Net Promoter Score: een 9 of 10 is een promotor, een 7 of 8 passief en 0 tot en met 6 een criticus."
+          "id": "talk",
+          "title": "Het evaluatiegesprek",
+          "teach": [
+            "Na de afsluiting hoort een klantevaluatie (client evaluation): een gesprek van een half uur tot drie kwartier met de sponsor over hoe het project ging. Niet over jou persoonlijk, dat is je eigen reflectie, maar over wat het bureau leverde en hoe.",
+            "Vier vragen volstaan vaak: hebben we geleverd wat we afspraken? Hoe was de samenwerking? Wat moeten we de volgende keer anders doen? Zou je ons aanbevelen, en waarom?"
+          ],
+          "why": [
+            "De sponsor heeft het project betaald en de uitkomst gezien. Hij kan zeggen of het bureau leverde wat is afgesproken, wat een intern gesprek niet kan.",
+            "Vier vragen houden het gesprek kort en eerlijk. Meer vragen maken er een enquête van en dan geeft de sponsor beleefde antwoorden."
+          ],
+          "simpler": [
+            "Denk aan een aannemer die na de oplevering bij de bewoners langsgaat. Hij vraagt niet hoe hij het voelde, maar of het huis is wat is afgesproken en hoe de samenwerking ging.",
+            "Denk aan een kapper die na het knippen twee of drie gerichte vragen stelt. Een lange vragenlijst invullen voelt als werk, waardoor je alleen zegt dat het goed was."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "nps",
+          "title": "De Net Promoter Score",
+          "teach": [
+            "Die laatste vraag komt uit de Net Promoter Score (NPS), bekend gemaakt door Fred Reichheld in de Harvard Business Review (2003). “Hoe waarschijnlijk is het dat je ons aanbeveelt, op een schaal van 0 tot 10?”",
+            "Wie 9 of 10 geeft is een promotor (promoter); 7 of 8 is passief; 0 tot en met 6 is een criticus (detractor). De NPS is het percentage promotors min het percentage critici, dus een getal tussen −100 en +100."
+          ],
+          "why": [
+            "Een aanbeveling zegt iets over wat iemand echt zou doen. Je vraagt daarom naar gedrag in plaats van tevredenheid, wat mensen eerlijker beantwoorden.",
+            "Passieven zijn tevreden maar niet enthousiast, en geven een aanbeveling niet zomaar door. Alleen de uitersten tellen daarom mee in de aftreksom van promotors min critici."
+          ],
+          "simpler": [
+            "Denk aan een bakker. Wie zegt: “Ik neem altijd een brood mee voor mijn vrienden”, is een fan. Wie zegt: “Het is prima”, is tevreden maar vertelt het niet door. Wie klaagt, praat er negatief over.",
+            "Denk aan een school die ouders vraagt of ze die aan een vriend zouden aanraden. Ouders die dat enthousiast doen en ouders die dat afraden vertellen het meest over de school."
+          ],
+          "pictures": [
+            {
+              "id": "pm.close.evaluation.nps",
+              "alt": "Tabel van de Net Promoter Score: een 9 of 10 is een promotor, een 7 of 8 passief en 0 tot en met 6 een criticus."
+            }
+          ],
+          "ask": [
+            "r0",
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Wat de NPS niet zegt",
+          "teach": [
+            "Reichheld noemde het “het ene getal dat je nodig hebt om te groeien”. Keiningham en collega’s (2007) konden in Noorse data niet bevestigen dat de NPS groei beter voorspelt dan andere maten van klanttevredenheid. Voor een adviesbureau met twintig klanten per jaar is het getal bovendien heel onrustig: één klant meer of minder verschuift het flink. Het waarom achter een score leert je meer dan de score zelf."
+          ],
+          "why": [
+            "Bij weinig antwoorden bepaalt toeval veel: één klant meer of minder verschuift het getal. De redenen achter de scores vertellen wat je moet veranderen, en over de voorspellende kracht wordt ook gediscussieerd."
+          ],
+          "simpler": [
+            "Denk aan een restaurant met weinig tafels. Eén tafel die klaagt, verandert het gemiddelde cijfer flink. Wat die tafel zei over de soep, helpt de kok meer dan het gemiddelde."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "loop",
+          "title": "De lus sluiten en een klantcase",
+          "teach": [
+            "Sluit de lus: vertel de klant wat je met zijn feedback doet. “Je zei dat onze rapportages te lang waren; vanaf nu krijg je één A4.” Dat bouwt meer vertrouwen dan het gesprek zelf. Vraag ook of je het project als klantcase (case study) mag gebruiken: een kort verhaal van het probleem, de aanpak en het resultaat, voor je website of voor andere klanten. Spreek af of de naam erin mag, laat de klant de tekst goedkeuren, en leg dat schriftelijk vast.",
+            "Waar experts over discussiëren: een vaste schaal maakt klanten vergelijkbaar, open vragen geven bruikbaardere antwoorden. Veel bureaus doen allebei: één score en drie open vragen. Typische fout: de evaluatie wordt een verkoopgesprek. Houd die twee apart; als de klant zelf over een volgend probleem begint, plan je daar een ander gesprek voor. Een scherpe vraag in de evaluatie: “Wat zou een 7 een 9 gemaakt hebben?”"
+          ],
+          "why": [
+            "Een klant die ziet dat zijn feedback tot iets leidt, geeft de volgende keer meer. Een klantcase gaat over een naam en resultaten van de klant, dus je hebt toestemming en een goedgekeurde tekst nodig.",
+            "Een score maakt klanten vergelijkbaar, open vragen laten zien waarom. Wie in de evaluatie verkoopt, maakt de feedback minder eerlijk, omdat de klant voelt dat hij nu iets moet kopen."
+          ],
+          "simpler": [
+            "Denk aan een restaurant dat zegt: “U zei dat de soep te zout was; vanaf vandaag proeven we vooraf.” Die gast komt terug. Een kok die niets terugzegt, krijgt de volgende keer geen eerlijke mening.",
+            "Denk aan een tevreden klant die zegt dat je zijn verhaal mag vertellen. Je stuurt hem de tekst; hij kan er iets aan veranderen voor het online komt. Een kapper die de naam van een klant zomaar op zijn raam zet, krijgt gedoe."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Na een 5S-project bij een kunststofverwerker, waarin elk gereedschap een vaste plek kreeg, belt een partner van je bureau de plantmanager voor een evaluatie van een half uur. De plantmanager geeft op de aanbevelingsvraag een 7 en zegt: “Het resultaat is goed, maar jullie rapportages waren lang en ik moest steeds achter de planning aan.”\n\nHet bureau wil het project ook als klantcase op de website zetten.",
+            "ask": "Hoe gaat de partner verder in het gesprek, en wat gebeurt er daarna?",
+            "reveal": "Een 7 is passief, geen promotor. De partner vraagt door: “Wat had er een 9 van gemaakt?” en “Waar moest je achter de planning aan?” Hij verdedigt niets en schrijft het op.\n\nDaarna vraagt hij of het project als klantcase mag, met of zonder naam, en belooft de tekst eerst ter goedkeuring te sturen. Na het gesprek: het bureau besluit tot één A4 per stuurgroep en een vaste planningsupdate. De partner mailt de plantmanager wat er met zijn feedback gebeurt."
+          },
+          "ask": [
+            "r3",
+            "c1"
+          ]
         }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Na een 5S-project bij een kunststofverwerker, waarin elk gereedschap een vaste plek kreeg, belt een partner van je bureau de plantmanager voor een evaluatie van een half uur. De plantmanager geeft op de aanbevelingsvraag een 7 en zegt: “Het resultaat is goed, maar jullie rapportages waren lang en ik moest steeds achter de planning aan.”\n\nHet bureau wil het project ook als klantcase op de website zetten.",
-        "ask": "Hoe gaat de partner verder in het gesprek, en wat gebeurt er daarna?",
-        "reveal": "Een 7 is passief, geen promotor. De partner vraagt door: “Wat had er een 9 van gemaakt?” en “Waar moest je achter de planning aan?” Hij verdedigt niets en schrijft het op.\n\nDaarna vraagt hij of het project als klantcase mag, met of zonder naam, en belooft de tekst eerst ter goedkeuring te sturen. Na het gesprek: het bureau besluit tot één A4 per stuurgroep en een vaste planningsupdate. De partner mailt de plantmanager wat er met zijn feedback gebeurt."
-      },
       "said": "Wat je hoort in projecten: “Een evaluatieformulier? Ik heb er deze maand al vier gekregen.”",
       "recall": [
         {
@@ -3357,6 +3646,55 @@ export default {
           ],
           "answer": "Schriftelijke toestemming, en de klant keurt de tekst goed",
           "why": "Klantgegevens en resultaten zijn vaak vertrouwelijk. Schriftelijke toestemming en een goedgekeurde tekst voorkomen problemen."
+        },
+        {
+          "q": "De sponsor vraagt waar de klantevaluatie eigenlijk over gaat. Wat antwoord je?",
+          "options": [
+            "Over wat het bureau leverde en hoe de samenwerking ging",
+            "Over jouw persoonlijke functioneren tijdens het project",
+            "Over de volgende opdracht en wat die moet kosten",
+            "Over de interne afspraken van het bureau met de klant"
+          ],
+          "answer": "Over wat het bureau leverde en hoe de samenwerking ging",
+          "why": "Je eigen functioneren is je reflectie. De evaluatie gaat over wat het bureau leverde en hoe, en een volgende opdracht is een ander gesprek."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke score op de aanbevelingsvraag aan de groep.",
+          "kind": "match",
+          "pairs": [
+            [
+              "9 of 10",
+              "Promotor"
+            ],
+            [
+              "7 of 8",
+              "Passief"
+            ],
+            [
+              "0 tot en met 6",
+              "Criticus"
+            ]
+          ],
+          "why": "Een 9 of 10 telt als promotor, een 7 of 8 als passief en een 6 of lager als criticus. Alleen promotors en critici gaan in de aftreksom."
+        },
+        {
+          "q": "Het project wordt een klantcase op de website. Wat regel je? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Het verhaal publiceren zonder overleg, want het resultaat is van het bureau",
+            "Schriftelijk toestemming vragen",
+            "De klant de tekst laten goedkeuren",
+            "De naam weglaten en daarna geen toestemming meer vragen",
+            "De klant vertellen wat je met zijn feedback doet"
+          ],
+          "answers": [
+            "Schriftelijk toestemming vragen",
+            "De klant de tekst laten goedkeuren",
+            "De klant vertellen wat je met zijn feedback doet"
+          ],
+          "why": "Resultaten van een klant zijn vaak vertrouwelijk, dus je hebt schriftelijke toestemming en een goedgekeurde tekst nodig. Terugkoppelen over de feedback sluit de lus."
         }
       ],
       "situation": {
@@ -3422,19 +3760,108 @@ export default {
           "why": "Bij procesadvies bouwt de klant zelf het vermogen op. Na het project kan hij verder zonder de adviseur."
         }
       ],
-      "teach": [
-        "Peter Block beschrijft in Flawless Consulting (eerste druk 1981) vijf fases van een adviesopdracht. De laatste heet verlengen, opnieuw beginnen of beëindigen (extension, recycle or termination). Kies daar bewust, in plaats van het project te laten doorsudderen.\n\nDe toets is eenvoudig: kan de klant het zonder jou? Hoe je de lijn klaarmaakt om het werk over te nemen, staat in de module Landen. Hier gaat het om jouw vertrek als adviseur.",
-        "Edgar Schein maakte in Process Consultation (1969) onderscheid tussen de expert die het probleem voor de klant oplost en procesadvies (process consultation): de klant helpen zijn eigen probleem te zien en op te lossen. Bij de tweede blijft er meer achter als jij weg bent.\n\nKennisoverdracht (knowledge transfer) is dan geen bijzaak maar een doel: wie kan na jou de analyse doen, het overleg leiden, de standaard aanpassen?",
-        "Afhankelijkheid (dependency) is het omgekeerde: het werk loopt alleen als jij er bent. Signalen: het dagelijkse overleg valt uit als jij ziek bent, de klant belt jou in plaats van zijn eigen eigenaar, niemand anders snapt het rekenblad.\n\nMariana Mazzucato en Rosie Collington stellen in The Big Con (2023) dat langdurig leunen op adviesbureaus organisaties kennis kan kosten. Adviesbureaus bestrijden dat beeld, maar de vraag is terecht.",
-        "Een belangenconflict (conflict of interest) ligt op de loer als je een vervolgproject adviseert dat jij zelf zou uitvoeren. Dat mag, maar wees open: noem het, en geef ook de optie dat de klant het zelf doet of een ander bureau vraagt.\n\nKomt er een verzoek om te verlengen, vraag dan eerst wat er mis zou gaan zonder jou. Vaak is een afbouw beter: elke paar weken minder aanwezig, tot de eigenaar het alleen doet, volgens de stapsgewijze overdracht uit de module Landen.",
-        "Waar experts over discussiëren: is langdurige begeleiding slecht? Sommigen zeggen dat coaching over een jaar echt waarde kan hebben, als het vermogen van de klant zichtbaar groeit. Anderen zien elke verlenging als teken dat de overdracht mislukte.\n\nNeem netjes afscheid: bedank het team, laat je contactgegevens achter, en zeg wanneer de afgesproken follow-up is. Een scherpe vraag aan jezelf: “Wat gebeurt er als ik morgen niet meer kom?”"
+      "parts": [
+        {
+          "id": "choice",
+          "title": "Verlengen, opnieuw of stoppen",
+          "teach": [
+            "Peter Block beschrijft in Flawless Consulting (eerste druk 1981) vijf fases van een adviesopdracht. De laatste heet verlengen, opnieuw beginnen of beëindigen (extension, recycle or termination). Verlengen is doorgaan met dezelfde opdracht, opnieuw beginnen is een nieuwe opdracht met een nieuw doel, beëindigen is afscheid nemen. Kies daar bewust, in plaats van het project te laten doorsudderen.",
+            "De toets is eenvoudig: kan de klant het zonder jou? Dan is de lijn klaar om het werk over te nemen. Hier gaat het om jouw vertrek als adviseur."
+          ],
+          "why": [
+            "Een opdracht die niemand afsluit, loopt door zonder doel en kost de klant geld. Kiezen dwingt je te zeggen wat de volgende periode moet opleveren.",
+            "Kan de klant het zonder jou, dan zit het vermogen bij hen. Kan hij het niet, dan blijft hij van jou afhankelijk."
+          ],
+          "simpler": [
+            "Denk aan een zomerhuurcontract dat afloopt. Je kunt verlengen, een nieuw contract voor een ander huis sluiten, of de sleutel teruggeven. Laat je het stilzwijgend doorlopen, dan weet niemand meer wat de afspraak was.",
+            "Denk aan een zwemleraar die vraagt of het kind ook zonder hem zwemt. Kan het kind dat, dan is de les klaar; zo niet, dan is er nog werk."
+          ],
+          "ask": [
+            "r2",
+            "c1"
+          ]
+        },
+        {
+          "id": "process",
+          "title": "Procesadvies en kennisoverdracht",
+          "teach": [
+            "Edgar Schein maakte in Process Consultation (1969) onderscheid tussen de expert die het probleem voor de klant oplost en procesadvies (process consultation): de klant helpen zijn eigen probleem te zien en op te lossen. Bij de tweede blijft er meer achter als jij weg bent.",
+            "Kennisoverdracht (knowledge transfer) is dan geen bijzaak maar een doel: wie kan na jou de analyse doen, het overleg leiden, de standaard aanpassen?"
+          ],
+          "why": [
+            "Een expert die het probleem oplost, neemt het vermogen mee als hij vertrekt. Wie de klant helpt het zelf te zien, laat de vaardigheid achter.",
+            "Zonder iemand die het overneemt, valt het werk om als jij weggaat. Daarom vraag je bij elke taak: wie kan dit na mij?"
+          ],
+          "simpler": [
+            "Denk aan een fietsenmaker die een band plakt voor een kind of die laat zien hoe je het zelf doet. De tweede zorgt dat het kind de volgende lekke band zelf oplost.",
+            "Denk aan een kok die het recept alleen zelf kan. Gaat hij weg, dan is het gerecht weg. Schrijft hij het op en leert hij het een collega, dan blijft het op de kaart."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "dependency",
+          "title": "Afhankelijkheid herkennen",
+          "teach": [
+            "Afhankelijkheid (dependency) is het omgekeerde: het werk loopt alleen als jij er bent. Signalen: het dagelijkse overleg valt uit als jij ziek bent, de klant belt jou in plaats van zijn eigen eigenaar, niemand anders snapt het rekenblad.",
+            "Mariana Mazzucato en Rosie Collington stellen in The Big Con (2023) dat langdurig leunen op adviesbureaus organisaties kennis kan kosten. Adviesbureaus bestrijden dat beeld, maar de vraag is terecht."
+          ],
+          "why": [
+            "Als het werk alleen met jou loopt, heeft de klant het vermogen niet overgenomen. Dat zie je aan wat er gebeurt als jij er een dag niet bent.",
+            "Wie lang op een bureau leunt, leert minder zelf te doen. Het debat gaat erover of dat vaak gebeurt, omdat bureaus en critici verschillende voorbeelden noemen."
+          ],
+          "simpler": [
+            "Denk aan een bakkerij waar alleen de eigenaar het deeg kan maken. Is hij ziek, dan ligt het werk stil. Dat is een teken dat het vermogen niet is gedeeld.",
+            "Denk aan een gezin dat steeds de hulp van een buurman inroept voor elke klus. Na een paar jaar weet niemand in huis nog hoe de kraan werkt."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "conflict",
+          "title": "Belangenconflict",
+          "teach": [
+            "Een belangenconflict (conflict of interest) ligt op de loer als je een vervolgproject adviseert dat jij zelf zou uitvoeren. Dat mag, maar wees open: noem het, en geef ook de optie dat de klant het zelf doet of een ander bureau vraagt."
+          ],
+          "why": [
+            "De klant weet dat je aan een vervolgproject verdient. Door het te noemen en alternatieven te geven, laat je zien dat je advies niet door dat belang wordt gestuurd."
+          ],
+          "simpler": [
+            "Denk aan een makelaar die je een huis aanraadt waarvan hij ook de verkoper is. Zegt hij dat erbij en noemt hij ook andere huizen, dan kun je zijn advies beter wegen."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "extend",
+          "title": "Verlenging en afbouw",
+          "teach": [
+            "Komt er een verzoek om te verlengen, vraag dan eerst wat er mis zou gaan zonder jou. Vaak is een afbouw beter: elke paar weken minder aanwezig, bijvoorbeeld telkens de helft van de dagen, tot de eigenaar het alleen doet, in stappen en met een afgesproken succescriterium.",
+            "Waar experts over discussiëren: is langdurige begeleiding slecht? Sommigen zeggen dat coaching over een jaar echt waarde kan hebben, als het vermogen van de klant zichtbaar groeit. Anderen zien elke verlenging als teken dat de overdracht mislukte. Neem netjes afscheid: bedank het team, laat je contactgegevens achter, en zeg wanneer de afgesproken follow-up is. Een scherpe vraag aan jezelf: “Wat gebeurt er als ik morgen niet meer kom?”"
+          ],
+          "why": [
+            "Wat er zonder jou misgaat, laat zien waar de klant nog niet zelfstandig is. Stapsgewijs afbouwen geeft de eigenaar tijd te oefenen terwijl jij nog kunt bijsturen.",
+            "Coaching kan het vermogen zichtbaar laten groeien, maar dezelfde verlenging kan ook een teken zijn dat de overdracht niet werkte. Welke van de twee het is, verschilt per geval."
+          ],
+          "simpler": [
+            "Denk aan een rijinstructeur die eerst naast je zit, dan op de achterbank en dan thuis blijft. Zo oefen je met hulp in de buurt tot je het alleen kunt.",
+            "Denk aan een ouder die een kind langzaam meer loslaat bij het fietsen naar school. De eerste week erachteraan, dan een stukje voor, tot het kind zelf gaat. Blijft hij elk jaar meefietsen, dan zegt dat iets over de overdracht."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Bij een zuivelfabriek is het project afgesloten. De sponsor vraagt je drie maanden te blijven, drie dagen per week, “om een oogje in het zeil te houden”. In de praktijk leid jij nog steeds het dagelijkse stopoverleg, waarin het team de stops van gisteren bespreekt; de productiemanager schuift aan maar zegt weinig. Je bureau zou de verlenging graag hebben.",
+            "ask": "Wat stel je de sponsor voor?",
+            "reveal": "Eerst vragen wat er volgens hem misgaat zonder jou. Het eerlijke antwoord: het stopoverleg valt dan om, en dat is een teken van afhankelijkheid.\n\nVoorstel: een afbouw van zes weken in plaats van drie maanden. Week 1 en 2 leidt de productiemanager het overleg en zit jij ernaast; week 3 tot 6 kom je één dag per week; daarna alleen de afgesproken follow-up. Succes is: het overleg loopt twee weken zonder jou. Je zegt erbij dat dit voor het bureau minder omzet is, en dat je het toch zo adviseert."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Bij een zuivelfabriek is het project afgesloten. De sponsor vraagt je drie maanden te blijven, drie dagen per week, “om een oogje in het zeil te houden”. In de praktijk leid jij nog steeds het dagelijkse stopoverleg, waarin het team de stops van gisteren bespreekt; de productiemanager schuift aan maar zegt weinig. Je bureau zou de verlenging graag hebben.",
-        "ask": "Wat stel je de sponsor voor?",
-        "reveal": "Eerst vragen wat er volgens hem misgaat zonder jou. Het eerlijke antwoord: het stopoverleg valt dan om, en dat is een teken van afhankelijkheid.\n\nVoorstel: een afbouw van zes weken in plaats van drie maanden. Week 1 en 2 leidt de productiemanager het overleg en zit jij ernaast; week 3 tot 6 kom je één dag per week; daarna alleen de afgesproken follow-up. Succes is: het overleg loopt twee weken zonder jou. Je zegt erbij dat dit voor het bureau minder omzet is, en dat je het toch zo adviseert."
-      },
       "said": "Wat je hoort in projecten: “Kun je niet gewoon nog een paar maanden blijven? Dan weten we zeker dat het goed gaat.”",
       "recall": [
         {
@@ -3477,6 +3904,55 @@ export default {
           "unit": "periodes",
           "why": "3 → 1,5 → 0,75 → 0,375 dag per week. Pas na de derde halvering zit je onder een halve dag.",
           "hint": "Halveer de drie dagen telkens en tel hoe vaak tot je onder een halve dag zit."
+        },
+        {
+          "q": "Een collega vraagt wat het verschil is tussen procesadvies en een expert die het probleem oplost. Wat antwoord je?",
+          "options": [
+            "De klant helpen zijn eigen probleem te zien en op te lossen",
+            "Een procesbeschrijving schrijven van de procedures van de klant",
+            "Het probleem oplossen en het aan het eind uitleggen",
+            "De klant laten kiezen welke expert het oplost"
+          ],
+          "answer": "De klant helpen zijn eigen probleem te zien en op te lossen",
+          "why": "Procesadvies laat het vermogen bij de klant. De expert die het probleem oplost, neemt het mee als hij vertrekt."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Welke signalen wijzen op afhankelijkheid van jou als adviseur? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "De klant stelt kritische vragen over je aanpak",
+            "Het dagelijkse overleg valt uit als jij ziek bent",
+            "Niemand anders snapt het rekenblad",
+            "De sponsor wil drie maanden later een follow-up",
+            "De klant belt jou in plaats van zijn eigen eigenaar"
+          ],
+          "answers": [
+            "Het dagelijkse overleg valt uit als jij ziek bent",
+            "Niemand anders snapt het rekenblad",
+            "De klant belt jou in plaats van zijn eigen eigenaar"
+          ],
+          "why": "Signalen van afhankelijkheid zijn dat het werk alleen loopt met jou. Kritische vragen en een follow-up zijn gewoon goed klantgedrag."
+        },
+        {
+          "q": "Koppel elke keuze aan wat ze betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Verlengen",
+              "Doorgaan met dezelfde opdracht"
+            ],
+            [
+              "Opnieuw beginnen",
+              "Een nieuwe opdracht met een nieuw doel"
+            ],
+            [
+              "Beëindigen",
+              "Afscheid nemen en de klant zelfstandig laten werken"
+            ]
+          ],
+          "why": "Verlengen is doorgaan met dezelfde opdracht, opnieuw beginnen een nieuwe opdracht met nieuw doel en beëindigen afscheid nemen."
         }
       ],
       "situation": {

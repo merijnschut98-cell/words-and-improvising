@@ -1516,6 +1516,31 @@
       "build",
       "loops",
       "stories"
+    ],
+    "pm.close.report": [
+      "page",
+      "pyramid",
+      "next",
+      "room"
+    ],
+    "pm.close.followup": [
+      "grow",
+      "contact",
+      "proposal",
+      "trust"
+    ],
+    "pm.close.evaluation": [
+      "talk",
+      "nps",
+      "limits",
+      "loop"
+    ],
+    "pm.close.exit": [
+      "choice",
+      "process",
+      "dependency",
+      "conflict",
+      "extend"
     ]
   }
 }

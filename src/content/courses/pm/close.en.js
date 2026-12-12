@@ -3042,24 +3042,94 @@ export default {
           "why": "Senior people want the answer first; the rest is support."
         }
       ],
-      "teach": [
-        "The closing report: one page, then appendices. The page holds the goal as agreed, the result against it in numbers, what changed in how people work, what is still open and who owns it, and what you recommend next.\n\nAnyone who reads only this page should know what the project delivered. An appendix holds the detail, the analyses and data, for whoever wants to check. In DMAIC the closing report tells the story from Define to Control, like an A3.",
-        "Answer first: start with the conclusion. “Cancellations went from 18 to 7%, and the new check is now run by the planning teams themselves.” Then support it.\n\nThis is the pyramid principle of Barbara Minto, a former McKinsey consultant: the main message on top, about three supporting points under it, the evidence under those. Use one chart that shows before and after, not twelve.",
-        "Tell it as a story: where we were, what was in the way, what we did, where we are now.\n\nThen what’s next: a clear recommendation, based on what you saw, not on what you want to sell. “The biggest remaining loss is material availability; I’d tackle that next.” Name what the client can do without you. That makes the recommendation credible.",
-        "What experts argue about: a deck, a set of slides, or a written memo? Amazon is known for banning slides in senior meetings and starting with a six-page memo read in silence; most consulting firms live in slides.\n\nA common middle: the one page sent two days ahead, then five to eight slides in the room. Typical failure: 30 slides of analysis with the result on slide 27, by which time the director has left.",
-        "The people side: let the client owner present part of it, ideally the result and how it now runs. It shows ownership and gives them credit in front of their bosses.\n\nWhen a director asks something you don’t know, say: “I don’t know exactly; I’ll check and send it to you tomorrow.” A sharp question while preparing: “If they remember one sentence, which one should it be?”"
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.close.report.pyramid",
-          "after": 1,
-          "alt": "Tree of the pyramid principle: the main message on top, about three supporting points under it and the evidence under those."
+          "id": "page",
+          "title": "The A4 and the appendices",
+          "teach": [
+            "The closing report: one A4 page, then appendices. The page holds the goal as agreed, the result against it in numbers, what has changed in how people work, what is still open and who owns it, and what you advise as the next step.",
+            "Whoever reads only this page must know what the project delivered. An appendix holds the detail, the analyses and data, for whoever wants to check. In DMAIC the closing report tells the story from Define to Control, as an A3 does."
+          ],
+          "why": [
+            "A director reads one page and decides on it. Put everything on it and the message drowns; this way the reader knows what was achieved and what must happen now.",
+            "Someone who wants to verify needs the detail to do so. It sits in the appendix, so the A4 stays short and nobody has to take it on authority."
+          ],
+          "simpler": [
+            "Think of the front of a medicine box: what it is, what it does and what to watch for. The full leaflet with all the detail comes with it for whoever wants to read it.",
+            "Think of the result of a hospital test. The doctor tells you what came out and what to do now. The full measurement data sits in your file for whoever wants to see it."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Closing a downtime project at a dairy plant. Your A4: Goal: unplanned downtime, stops nobody had scheduled, on lines 1 to 3 from 15% to under 10% of planned hours. Result: 9% for ten weeks, about 160,000 euro a year in extra output, checked by the controller.\n\nWhat changed: a daily 15-minute stop review led by the shift leads; the top three causes fixed. Open: replace sensor on line 3 (maintenance manager, June). Next step: changeover, converting a line from one product to the next, is now the biggest loss; advice is a focused project, or the team starts itself with the approach they now know.\n\nIn the presentation the production manager tells the result and the daily review; you tell the next step."
+          },
+          "ask": [
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "pyramid",
+          "title": "Answer first",
+          "teach": [
+            "Answer first: start with the conclusion. “Cancellations went from 18 to 7%, and the planning teams now run the new check themselves.” Support it afterwards. This is the pyramid principle of Barbara Minto, a former McKinsey consultant: the main message on top, about three supporting points under it, the evidence under those. Use one chart that shows before and after, not twelve.",
+            "Tell it as a story: where we stood, what got in the way, what we did, where we are now."
+          ],
+          "why": [
+            "The reader wants to know first what you think and reads on only if they want support. Start with the evidence and they must guess where it is heading.",
+            "A story with a beginning, an obstacle and an outcome sticks, because the reader sees cause and effect. With loose facts they must make the link themselves."
+          ],
+          "simpler": [
+            "Think of a newspaper. The headline says what happened, the first paragraph gives the key facts and the details are at the bottom. Whoever stops after the headline already knows the most important thing.",
+            "Think of a holiday story: we wanted to go to the beach, the road was closed, we took the train and got there anyway. You remember that better than a list of places and times."
+          ],
+          "pictures": [
+            {
+              "id": "pm.close.report.pyramid",
+              "alt": "Tree of the pyramid principle: the main message on top, about three supporting points under it and the evidence under those."
+            }
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        },
+        {
+          "id": "next",
+          "title": "The advice for afterwards",
+          "teach": [
+            "Then the next step: clear advice, based on what you saw, not on what you want to sell. “The biggest remaining loss is in material availability; I would tackle that next.” Say what the client can do without you. That makes the advice credible."
+          ],
+          "why": [
+            "Advice that only points to more work for you sounds like selling. If you also say what the client can do without you, they see it comes from what you saw."
+          ],
+          "simpler": [
+            "Think of a bike mechanic who says: “Your chain is still good, only the tyres need replacing; you can do that yourself, or I will.” That makes you believe them when they later advise a bigger repair."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "room",
+          "title": "Presenting and questions",
+          "teach": [
+            "What experts argue about: a deck, a set of slides, or a written memo? Amazon is known for banning slides in top meetings and starting with a six-page memo that everyone reads in silence; most consultancies live in slides. A common middle: send the A4 two days ahead, then five to eight slides in the room. Typical mistake: 30 analysis slides with the result on slide 27, when the director has already left.",
+            "The people side: let the owner at the client present a part, preferably the result and how it now runs. That shows ownership and gives them the credit in front of their bosses. If a director asks something you don’t know, say: “I don’t know exactly; I’ll find out and send it tomorrow.” A sharp question when preparing: “If they remember one sentence, which should it be?”"
+          ],
+          "why": [
+            "A memo forces full sentences and gives everyone the same time to read; slides work faster in a room. Which is better depends on the culture, and that is debated.",
+            "An owner who tells the result themselves shows their bosses it is their work, and so it stays theirs. A guess that proves wrong costs trust; honestly saying you will look it up does not."
+          ],
+          "simpler": [
+            "Think of two ways to explain a route: a written description you read calmly at home, or a map you point at together. The map is quick, the description more exact.",
+            "Think of a master of ceremonies who hands the floor to the best man. The best man gets the credit and everyone sees they belong. If they don’t know an answer, they would rather say they will find out than invent something."
+          ],
+          "ask": [
+            "r1",
+            "r3"
+          ]
         }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Closing a downtime project at a dairy plant. Your one page: Goal: cut unplanned downtime, stops nobody scheduled, on lines 1 to 3 from 15% to under 10% of planned hours. Result: 9% for ten weeks, about 160,000 euro a year in extra output, checked by the controller.\n\nWhat changed: daily 15-minute stop review led by the shift leads; top-three causes fixed. Open: line 3 sensor replacement (maintenance manager, June). Next: changeovers, switching a line from one product to the next, are now the biggest loss; recommend a focused project, or the team can start with the method they now know.\n\nIn the presentation, the production manager presents the result and the daily review; you present what’s next."
-      },
       "said": "What you hear in projects: “Can you put it all in a deck? Management likes to see the whole story.”",
       "recall": [
         {
@@ -3105,6 +3175,45 @@ export default {
           ],
           "answer": "Say you are not sure and send it the next day",
           "why": "Honest and reliable beats a confident-sounding wrong answer."
+        },
+        {
+          "q": "You open the closing report. What do you put at the top?",
+          "options": [
+            "The conclusion: what the project achieved, in one sentence",
+            "The project history, so the reader knows the context first",
+            "The method used, so the reader can judge the approach",
+            "The appendices, so the evidence is visible straight away"
+          ],
+          "answer": "The conclusion: what the project achieved, in one sentence",
+          "why": "The reader wants the answer first and reads on for the support. Starting with context makes them search."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Put the layers of the pyramid principle in order from top to bottom.",
+          "kind": "order",
+          "items": [
+            "The main message",
+            "About three supporting points",
+            "The evidence under those points"
+          ],
+          "why": "The pyramid starts with the conclusion, gives the support under it and ends with the evidence, so the reader can stop where they know enough."
+        },
+        {
+          "q": "What belongs on the A4 of the closing report? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "The analyses and raw data of the project",
+            "The goal as agreed and the result against it in numbers",
+            "A week-by-week account of the project",
+            "What is still open with owners, and the next step",
+            "The slides of the presentation in miniature"
+          ],
+          "answers": [
+            "The goal as agreed and the result against it in numbers",
+            "What is still open with owners, and the next step"
+          ],
+          "why": "The A4 gives whoever reads only this enough to know what the project delivered. Analyses and data belong in an appendix."
         }
       ],
       "situation": {
@@ -3170,17 +3279,87 @@ export default {
           "why": "Trust that you build by delivering is the strongest source of new work. A referral is a client who introduces you to someone else."
         }
       ],
-      "teach": [
-        "The next project grows from this one. The open points list, the losses you saw but didn’t tackle, and the people you worked with are where it starts.\n\nYou don’t need to sell; you need to stay in touch and stay useful. In most consulting firms, existing clients bring in most of the work, plus a referral now and then: a client introducing you to someone else. Cold calls rarely work.",
-        "Stay in touch without being pushy. A follow-up is a planned contact after the project, for example at one, three and six months, to check that results hold. Those are natural moments to talk.\n\nIn between, send something useful once in a while: a short article that fits their problem, a benchmark (how comparable companies score on the same measure), an introduction to someone who solved something similar. Ask about their next challenge, and listen.",
-        "Propose only when there is a real problem the client recognises. “At the three-month follow-up you mentioned material shortages are now your biggest headache. Would it help if I sketched how we could look at that?”\n\nA proposal to a problem they named is help; a proposal to a problem you named is selling. If they say no, drop it and stay useful.",
-        "What experts argue about. The Trusted Advisor (Maister, Green and Galford, 2000) says trust grows from credibility, reliability and intimacy, and shrinks with self-orientation: visibly thinking about your own sale. Someone trusted like that is a trusted advisor. Others say juniors should simply learn to sell and track targets.\n\nA typical failure: no contact for a year, then a call with an offer. A sharp question at a follow-up: “What could make this result fall apart?”",
-        "The people side: as a junior, account management, building a lasting client relationship beyond one project, may feel uncomfortable. Think of it as helping someone you know with a problem you understand.\n\nAsk for feedback and, if they were happy, for a reference: permission to name them, or to let a new prospect call them. When you don’t know whether there’s a next project, simply ask: “What’s on your plate for next year?”"
+      "parts": [
+        {
+          "id": "grow",
+          "title": "Where the next work begins",
+          "teach": [
+            "The next project grows out of this one. The open points list, the losses you saw but did not tackle, and the people you worked with: that is where it starts. You do not have to sell; you have to stay in touch and be useful. At most consultancies most work comes from existing clients, plus the occasional referral: a client who introduces you to someone else. Cold calling, phoning strangers, rarely works."
+          ],
+          "why": [
+            "With an existing client you already know the problems and the people, and they know you. That head start of trust you do not have with a stranger."
+          ],
+          "simpler": [
+            "Think of a gardener who has worked next door for years. When the neighbour wants her hedge cut, she calls him, and tells a friend. A stranger at the door does not get that trust."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "Staying in touch",
+          "teach": [
+            "Stay in touch without pushing and without advertising your services. A follow-up is a planned contact after the project, for example at one, three and six months, to check that results hold. Those are natural moments to talk.",
+            "In between, send something useful once in a while: a short article that fits their problem, a benchmark (how comparable companies score on the same measure), an introduction to someone who solved something similar. Ask about their next challenge, and listen."
+          ],
+          "why": [
+            "A moment you agreed on is not pushing, because the client expects it. It also lets you see whether results slip, before the client notices.",
+            "Sending something useful shows you think along on their problem. A mail about your own services shows you think about yourself."
+          ],
+          "simpler": [
+            "Think of a dentist who books a check-up after the treatment. You know it is coming, so it does not feel like selling, and they catch problems early.",
+            "Think of a neighbour who puts a clipping about your type of garden through the letterbox. You notice they thought of you. A leaflet about their own garden centre feels different."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "proposal",
+          "title": "When a proposal is help",
+          "teach": [
+            "Only make a proposal when there is a real problem the client recognises. “At the three-month follow-up you said material shortages are now your biggest headache. Would it help if I sketched how we could look at that?”",
+            "A proposal for a problem they named is help; a proposal for a problem you named is selling. If they say no, let it go and stay useful."
+          ],
+          "why": [
+            "A problem the client names themselves is already felt; your proposal then comes as an answer. If you name the problem, you want to sell and they still have to be convinced.",
+            "Pushing after a no shows it was about the assignment. Letting go keeps the trust intact, and the conversation can open again later."
+          ],
+          "simpler": [
+            "Think of a neighbour who complains about a leaking gutter. You offer to look at it, and that is help. Call out over her fence that it needs replacing, and it sounds like selling.",
+            "Think of a waiter who suggests an extra dessert. If the guest says no, the waiter lets it go and just pours the water. That is how the guest keeps coming back."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "After a planning project at a grid operator you agreed follow-ups at one, three and six months. After one month you check the KPI, the key number the project steered on, with the owner.\n\nIn month two you send the planning manager a short article on material reservations, because she mentioned it in the retro. At three months she says: “Planning runs now, but half of our delay is material.” You ask what she has already tried and whether it would help if you sketched an approach.\n\nShe says yes; a week later you send an outline of one A4. It becomes a project in the next quarter, with her as sponsor."
+          },
+          "ask": [
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "trust",
+          "title": "Trust and references",
+          "teach": [
+            "What experts argue about. The Trusted Advisor (Maister, Green and Galford, 2000) says trust grows from credibility, reliability and closeness, and shrinks through self-interest: visibly thinking of your own sales. Someone trusted like that is a trusted advisor. Others think juniors should simply learn to sell, with targets. Typical mistake: no contact for a year, then calling with a quote. Sharp question at a follow-up: “What could make this result slip again?”",
+            "The people side: as a junior, account management, building a lasting relationship with a client beyond one project, may feel awkward. See it as helping someone you know with a problem you understand. Ask for feedback and, if they were happy, for a reference: that you may use their name, or that a new client may call them. If you don’t know whether there is a next project, just ask: “What is on your plate next year?”"
+          ],
+          "why": [
+            "You believe someone you trust because you see it is not about their own gain. Researchers and practitioners differ: some think you simply have to meet targets as well.",
+            "An open question with no offer gives the client room to say what is going on. Naming a satisfied client as a reference works because a new client believes someone they know more than a brochure."
+          ],
+          "simpler": [
+            "Think of a family doctor you know. You trust their advice because they explain what they know and say what they don’t, and they do not earn most from it. One unnecessary treatment suggested, and that trust is gone.",
+            "Think of a restaurant where you say: “My friends ask where I ate, may I mention you?” The owner then simply asks: “What would you like to taste next time?” Both questions let the other person talk."
+          ],
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "After a planning project at a grid operator, you agreed follow-ups at one, three and six months. At one month you check the KPI, the key number the project steered on, with the owner.\n\nIn month two you send the planning manager a short article about material reservations, because she mentioned it in the retro. At three months she says: “Planning is fine now, but half our delays are materials.” You ask what she’s tried and whether it would help if you sketched an approach.\n\nShe says yes; you send a one-page outline a week later. It becomes a project in the next quarter, with her as sponsor."
-      },
       "said": "What you hear in projects: “Good to hear from you. Actually, there’s something else we’re struggling with.”",
       "recall": [
         {
@@ -3226,6 +3405,46 @@ export default {
           ],
           "answer": "Simply ask: “What is on your plate next year?”, and listen",
           "why": "A simple open question gives the client room to tell you."
+        }
+      ],
+      "practice": [
+        {
+          "q": "What counts as staying useful to a client after the project? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Send a short article that fits their problem",
+            "Send a standard quote for your next project",
+            "Share a benchmark of how comparable companies score",
+            "Send a general mail about your firm’s services",
+            "Ask about their next challenge and listen",
+            "Arrange an introduction to someone who solved something similar"
+          ],
+          "answers": [
+            "Send a short article that fits their problem",
+            "Share a benchmark of how comparable companies score",
+            "Ask about their next challenge and listen",
+            "Arrange an introduction to someone who solved something similar"
+          ],
+          "why": "Staying useful is help that fits their problem: an article, a benchmark, an introduction and a question with listening. A standard quote or a general mail is selling."
+        },
+        {
+          "q": "Match each situation to what you do.",
+          "kind": "match",
+          "pairs": [
+            [
+              "The client names a problem they recognise themselves",
+              "A proposal is help"
+            ],
+            [
+              "You are the one who names the problem",
+              "A proposal is selling"
+            ],
+            [
+              "The client says no to your proposal",
+              "Let it go and stay useful"
+            ]
+          ],
+          "why": "A proposal for a problem the client named is help, for a problem you named it is selling, and after a no you let it go so the trust stays."
         }
       ],
       "situation": {
@@ -3295,26 +3514,96 @@ export default {
           "why": "The why behind a score teaches you more than the score itself. Defending stops the feedback, and the client case comes later in the talk."
         }
       ],
-      "teach": [
-        "After closing comes a client evaluation: a conversation of half an hour to forty-five minutes with the sponsor about how the project went. Not about you personally, that is your own reflection, but about what the firm delivered and how.\n\nFour questions are often enough: did we deliver what we agreed? How was the collaboration? What should we do differently next time? Would you recommend us, and why?",
-        "That last question comes from the Net Promoter Score (NPS), made famous by Fred Reichheld in the Harvard Business Review (2003). “How likely is it that you would recommend us, on a scale from 0 to 10?”\n\nWhoever gives 9 or 10 is a promoter; 7 or 8 is passive; 0 to 6 is a detractor. The NPS is the percentage of promoters minus the percentage of detractors, so a number between −100 and +100.",
-        "Reichheld called it “the one number you need to grow”. Keiningham and colleagues (2007) could not confirm in Norwegian data that the NPS predicts growth better than other measures of customer satisfaction.\n\nFor a consultancy with twenty clients a year the number is also very jumpy: one client more or less moves it a lot. The why behind a score teaches you more than the score itself.",
-        "Close the loop: tell the client what you do with his feedback. “You said our reports were too long; from now on you get one page.” That builds more trust than the conversation itself.\n\nAlso ask whether you may use the project as a client case study: a short story of the problem, the approach and the result, for your website or for other clients. Agree whether the name may be used, let the client approve the text, and put it in writing.",
-        "What experts argue about: a fixed scale makes clients comparable, open questions give more usable answers. Many firms do both: one score and three open questions.\n\nTypical mistake: the evaluation turns into a sales conversation. Keep the two apart; if the client brings up a next problem himself, plan a separate conversation for it. A sharp question in the evaluation: “What would have turned a 7 into a 9?”"
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.close.evaluation.nps",
-          "after": 1,
-          "alt": "Table of the Net Promoter Score: a 9 or 10 is a promoter, 7 or 8 passive and 0 to 6 a detractor."
+          "id": "talk",
+          "title": "The evaluation conversation",
+          "teach": [
+            "After closing comes a client evaluation: a conversation of half an hour to three quarters with the sponsor about how the project went. Not about you personally, that is your own reflection, but about what the firm delivered and how.",
+            "Four questions are often enough: did we deliver what we agreed? How was the collaboration? What should we do differently next time? Would you recommend us, and why?"
+          ],
+          "why": [
+            "The sponsor paid for the project and saw the outcome. They can say whether the firm delivered what was agreed, which an internal conversation cannot.",
+            "Four questions keep the conversation short and honest. More questions turn it into a survey and the sponsor gives polite answers."
+          ],
+          "simpler": [
+            "Think of a builder who visits the residents after handover. They do not ask how they felt, but whether the house is what was agreed and how the collaboration went.",
+            "Think of a hairdresser who asks two or three targeted questions after the cut. Filling in a long questionnaire feels like work, so you just say it was fine."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "nps",
+          "title": "The Net Promoter Score",
+          "teach": [
+            "That last question comes from the Net Promoter Score (NPS), made known by Fred Reichheld in the Harvard Business Review (2003). “How likely are you to recommend us, on a scale from 0 to 10?”",
+            "Whoever gives 9 or 10 is a promoter; 7 or 8 is passive; 0 to 6 is a detractor. The NPS is the percentage of promoters minus the percentage of detractors, so a number between −100 and +100."
+          ],
+          "why": [
+            "A recommendation says something about what someone would really do. So you ask about behaviour instead of satisfaction, which people answer more honestly.",
+            "Passives are satisfied but not enthusiastic, and do not simply pass a recommendation on. Only the extremes therefore count in the subtraction of promoters minus detractors."
+          ],
+          "simpler": [
+            "Think of a baker. Someone who says “I always take a loaf for my friends” is a fan. Someone who says “it is fine” is satisfied but does not pass it on. Someone who complains speaks badly of it.",
+            "Think of a school that asks parents whether they would recommend it to a friend. Parents who do so enthusiastically and parents who advise against it tell you the most about the school."
+          ],
+          "pictures": [
+            {
+              "id": "pm.close.evaluation.nps",
+              "alt": "Table of the Net Promoter Score: a 9 or 10 is a promoter, a 7 or 8 passive and 0 to 6 a detractor."
+            }
+          ],
+          "ask": [
+            "r0",
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "What the NPS does not say",
+          "teach": [
+            "Reichheld called it “the one number you need to grow”. Keiningham and colleagues (2007) could not confirm in Norwegian data that the NPS predicts growth better than other measures of customer satisfaction. For a consultancy with twenty clients a year the number is also very unstable: one client more or less shifts it a lot. The why behind a score teaches you more than the score itself."
+          ],
+          "why": [
+            "With few answers chance decides a lot: one client more or less shifts the number. The reasons behind the scores tell you what to change, and the predictive power is debated too."
+          ],
+          "simpler": [
+            "Think of a restaurant with few tables. One table that complains changes the average grade a lot. What that table said about the soup helps the cook more than the average."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "loop",
+          "title": "Closing the loop, case study",
+          "teach": [
+            "Close the loop: tell the client what you do with their feedback. “You said our reports were too long; from now on you get one A4.” That builds more trust than the conversation itself. Also ask whether you may use the project as a client case study: a short story of the problem, the approach and the result, for your website or for other clients. Agree whether the name may appear, let the client approve the text, and put that in writing.",
+            "What experts argue about: a fixed scale makes clients comparable, open questions give more usable answers. Many firms do both: one score and three open questions. Typical mistake: the evaluation becomes a sales call. Keep the two apart; if the client brings up a next problem themselves, plan a separate conversation for it. A sharp question in the evaluation: “What would have made a 7 a 9?”"
+          ],
+          "why": [
+            "A client who sees that their feedback leads to something gives more next time. A case study involves the client’s name and results, so you need permission and an approved text.",
+            "A score makes clients comparable, open questions show why. Selling in the evaluation makes the feedback less honest, because the client feels they now have to buy something."
+          ],
+          "simpler": [
+            "Think of a restaurant that says: “You said the soup was too salty; from today we taste it first.” That guest comes back. A cook who says nothing back gets no honest opinion next time.",
+            "Think of a happy client who says you may tell their story. You send them the text; they can change it before it goes online. A hairdresser who just puts a client’s name on the window gets into trouble."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "After a 5S project at a plastics processor, in which every tool got a fixed place, a partner of your firm phones the plant manager for a half-hour evaluation. On the recommendation question the plant manager gives a 7 and says: “The result is good, but your reports were long and I had to keep chasing the planning.”\n\nThe firm also wants to put the project on the website as a client case.",
+            "ask": "How does the partner continue the conversation, and what happens afterwards?",
+            "reveal": "A 7 is passive, not a promoter. The partner asks further: “What would have made it a 9?” and “Where did you have to chase the planning?” They defend nothing and write it down.\n\nThen they ask whether the project may be a client case, with or without the name, and promise to send the text for approval first. After the conversation: the firm decides on one A4 per steering group and a fixed planning update. The partner mails the plant manager what happens with their feedback."
+          },
+          "ask": [
+            "r3",
+            "c1"
+          ]
         }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "After a 5S project at a plastics processor, in which every tool got a fixed place, a partner from your firm calls the plant manager for a half-hour evaluation. The plant manager gives a 7 on the recommendation question and says: “The result is good, but your reports were long and I kept having to chase the schedule.”\n\nThe firm also wants to put the project on its website as a client case study.",
-        "ask": "How does the partner continue the conversation, and what happens afterwards?",
-        "reveal": "A 7 is passive, not a promoter. The partner probes: “What would have made it a 9?” and “Where did you have to chase the schedule?” He defends nothing and writes it down.\n\nThen he asks whether the project may become a client case study, with or without the name, and promises to send the text for approval first. After the call: the firm decides on one page per steering group and a fixed schedule update. The partner mails the plant manager what happens with his feedback."
-      },
       "said": "What you hear on projects: “An evaluation form? I’ve had four already this month.”",
       "recall": [
         {
@@ -3357,6 +3646,55 @@ export default {
           ],
           "answer": "Written permission, and the client approves the text",
           "why": "Client data and results are often confidential. Written permission and an approved text prevent problems."
+        },
+        {
+          "q": "The sponsor asks what the client evaluation is actually about. What do you answer?",
+          "options": [
+            "About what the firm delivered and how the collaboration went",
+            "About your personal performance during the project",
+            "About the next assignment and what it should cost",
+            "About the firm’s internal agreements with the client"
+          ],
+          "answer": "About what the firm delivered and how the collaboration went",
+          "why": "Your own performance is your reflection. The evaluation is about what the firm delivered and how, and a next assignment is a different conversation."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each score on the recommendation question to the group.",
+          "kind": "match",
+          "pairs": [
+            [
+              "9 or 10",
+              "Promoter"
+            ],
+            [
+              "7 or 8",
+              "Passive"
+            ],
+            [
+              "0 to 6",
+              "Detractor"
+            ]
+          ],
+          "why": "A 9 or 10 counts as a promoter, a 7 or 8 as passive and a 6 or lower as a detractor. Only promoters and detractors go into the subtraction."
+        },
+        {
+          "q": "The project becomes a client case on the website. What do you arrange? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Publish the story without consulting, because the result belongs to the firm",
+            "Ask for written permission",
+            "Let the client approve the text",
+            "Leave out the name and then stop asking for permission",
+            "Tell the client what you do with their feedback"
+          ],
+          "answers": [
+            "Ask for written permission",
+            "Let the client approve the text",
+            "Tell the client what you do with their feedback"
+          ],
+          "why": "A client’s results are often confidential, so you need written permission and an approved text. Feeding back what you do with their feedback closes the loop."
         }
       ],
       "situation": {
@@ -3422,19 +3760,108 @@ export default {
           "why": "In process consultation the client builds the capability himself. After the project he can carry on without the adviser."
         }
       ],
-      "teach": [
-        "Peter Block describes five phases of a consulting assignment in Flawless Consulting (first edition 1981). The last is called extension, recycle or termination. Choose there deliberately, instead of letting the project simmer on.\n\nThe test is simple: can the client do it without you? How you prepare the line to take over the work is covered in the Land module. Here it is about your departure as adviser.",
-        "In Process Consultation (1969) Edgar Schein distinguished the expert who solves the problem for the client from process consultation: helping the client see and solve his own problem. With the second, more remains when you leave.\n\nKnowledge transfer is then not a side issue but a goal: who can do the analysis after you, lead the meeting, adapt the standard?",
-        "Dependency is the opposite: the work only runs when you are there. Signs: the daily meeting drops when you are ill, the client calls you instead of his own owner, nobody else understands the spreadsheet.\n\nMariana Mazzucato and Rosie Collington argue in The Big Con (2023) that leaning on consultancies for a long time can cost organisations their own know-how. Consultancies dispute that picture, but the question is fair.",
-        "A conflict of interest lurks when you advise a follow-on project that you would deliver yourself. That is allowed, but be open: name it, and also give the option that the client does it himself or asks another firm.\n\nIf a request to extend comes, first ask what would go wrong without you. Often a phase-out is better: less presence every few weeks, until the owner does it alone, following the stepwise handover from the Land module.",
-        "What experts argue about: is long-term support bad? Some say coaching over a year can add real value, if the client’s capability visibly grows. Others see every extension as a sign the handover failed.\n\nSay goodbye properly: thank the team, leave your contact details, and say when the agreed follow-up is. A sharp question to ask yourself: “What happens if I don’t come in tomorrow?”"
+      "parts": [
+        {
+          "id": "choice",
+          "title": "Extend, recycle or stop",
+          "teach": [
+            "Peter Block describes five phases of a consulting assignment in Flawless Consulting (first edition 1981). The last is called extension, recycle or termination. Extension is carrying on with the same assignment, recycle is a new assignment with a new goal, termination is saying goodbye. Choose consciously there, instead of letting the project simmer on.",
+            "The test is simple: can the client do it without you? Then the line is ready to take the work over. Here it is about your own exit as an adviser."
+          ],
+          "why": [
+            "An assignment nobody closes keeps running without a goal and costs the client money. Choosing forces you to say what the next period must deliver.",
+            "If the client can do it without you, the capability sits with them. If they cannot, they stay dependent on you."
+          ],
+          "simpler": [
+            "Think of a summer rental contract that ends. You can extend, sign a new contract for another house, or hand back the key. Let it run on silently and nobody remembers what the agreement was.",
+            "Think of a swimming teacher who asks whether the child swims without them. If the child can, the lesson is done; if not, there is still work."
+          ],
+          "ask": [
+            "r2",
+            "c1"
+          ]
+        },
+        {
+          "id": "process",
+          "title": "Process advice and knowledge transfer",
+          "teach": [
+            "Edgar Schein distinguished in Process Consultation (1969) between the expert who solves the problem for the client and process consultation: helping the client see and solve their own problem. With the second, more is left behind when you go.",
+            "Knowledge transfer is then not a side issue but a goal: who can do the analysis after you, lead the meeting, adjust the standard?"
+          ],
+          "why": [
+            "An expert who solves the problem takes the capability along on leaving. Helping the client see it themselves leaves the skill behind.",
+            "Without someone to take over, the work collapses when you leave. So for every task you ask: who can do this after me?"
+          ],
+          "simpler": [
+            "Think of a bike mechanic who patches a tyre for a child or who shows how to do it yourself. The second makes sure the child fixes the next puncture alone.",
+            "Think of a cook who is the only one who can make the recipe. When they leave, the dish is gone. If they write it down and teach a colleague, it stays on the menu."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "dependency",
+          "title": "Recognising dependency",
+          "teach": [
+            "Dependency is the opposite: the work only runs when you are there. Signs: the daily meeting drops when you are ill, the client calls you instead of their own owner, nobody else understands the spreadsheet.",
+            "Mariana Mazzucato and Rosie Collington argue in The Big Con (2023) that leaning on consultancies for long can cost organisations knowledge. Consultancies dispute that picture, but the question is a fair one."
+          ],
+          "why": [
+            "If the work only runs with you, the client has not taken over the capability. You see it in what happens when you are away for a day.",
+            "Whoever leans on a firm for long learns to do less themselves. The debate is whether that happens often, because firms and critics cite different examples."
+          ],
+          "simpler": [
+            "Think of a bakery where only the owner can make the dough. When they are ill, the work stands still. That is a sign the skill was not shared.",
+            "Think of a household that keeps calling the neighbour for every job. After a few years nobody in the house knows how the tap works."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "conflict",
+          "title": "Conflict of interest",
+          "teach": [
+            "A conflict of interest lurks when you advise a follow-up project that you would carry out yourself. That is allowed, but be open: name it, and also give the option that the client does it themselves or asks another firm."
+          ],
+          "why": [
+            "The client knows you earn from a follow-up project. By naming it and giving alternatives you show your advice is not steered by that interest."
+          ],
+          "simpler": [
+            "Think of an estate agent who recommends a house they are also selling. If they say so and also name other houses, you can weigh their advice better."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "extend",
+          "title": "Extension and phasing out",
+          "teach": [
+            "If a request to extend comes, first ask what would go wrong without you. Often a phase-out is better: be present less every few weeks, for example half the days each time, until the owner does it alone, in steps and with an agreed success criterion.",
+            "What experts argue about: is long-term support bad? Some say coaching over a year can really add value, if the client’s capability visibly grows. Others see every extension as a sign the handover failed. Say goodbye properly: thank the team, leave your contact details, and say when the agreed follow-up is. A sharp question to yourself: “What happens if I don’t come tomorrow?”"
+          ],
+          "why": [
+            "What goes wrong without you shows where the client is not yet independent. Phasing out in steps gives the owner time to practise while you can still adjust.",
+            "Coaching can make capability visibly grow, but the same extension can also be a sign the handover did not work. Which of the two it is differs per case."
+          ],
+          "simpler": [
+            "Think of a driving instructor who first sits next to you, then in the back and then stays home. That way you practise with help nearby until you can do it alone.",
+            "Think of a parent who gradually lets a child cycle to school alone. The first week behind them, then a little ahead, until the child goes alone. If they still ride along every year, that says something about the handover."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "At a dairy plant the project has been closed. The sponsor asks you to stay three months, three days a week, “to keep an eye on things”. In practice you still lead the daily stop meeting, in which the team discusses yesterday’s stops; the production manager joins but says little. Your firm would like the extension.",
+            "ask": "What do you propose to the sponsor?",
+            "reveal": "First ask what, according to them, goes wrong without you. The honest answer: the stop meeting would collapse, and that is a sign of dependency.\n\nProposal: a six-week phase-out instead of three months. In weeks 1 and 2 the production manager leads the meeting and you sit beside them; in weeks 3 to 6 you come one day a week; after that only the agreed follow-up. Success is: the meeting runs for two weeks without you. You add that this is less revenue for the firm, and that you advise it anyway."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "At a dairy plant the project has been closed. The sponsor asks you to stay three months, three days a week, “to keep an eye on things”. In practice you still lead the daily stop meeting, where the team discusses yesterday’s stops; the production manager attends but says little. Your firm would like the extension.",
-        "ask": "What do you propose to the sponsor?",
-        "reveal": "First ask what he thinks goes wrong without you. The honest answer: the stop meeting would collapse, and that is a sign of dependency.\n\nProposal: a six-week phase-out instead of three months. In weeks 1 and 2 the production manager leads the meeting with you beside him; in weeks 3 to 6 you come one day a week; after that only the agreed follow-up. Success is: the meeting runs two weeks without you. You add that this means less revenue for the firm, and that you advise it anyway."
-      },
       "said": "What you hear on projects: “Can’t you just stay a few more months? Then we know for sure it’s going well.”",
       "recall": [
         {
@@ -3477,6 +3904,55 @@ export default {
           "unit": "periods",
           "why": "3 → 1.5 → 0.75 → 0.375 days a week. Only after the third halving are you below half a day.",
           "hint": "Keep halving the three days and count how often until you are below half a day."
+        },
+        {
+          "q": "A colleague asks how process consultation differs from an expert who solves the problem. What do you answer?",
+          "options": [
+            "Helping the client see and solve their own problem",
+            "Writing a process description for the client’s procedures",
+            "Solving the problem and then explaining it at the end",
+            "Letting the client choose which expert solves it"
+          ],
+          "answer": "Helping the client see and solve their own problem",
+          "why": "Process consultation leaves the capability with the client. The expert who solves the problem takes it along when leaving."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Which signs point to dependency on you as an adviser? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "The client asks critical questions about your approach",
+            "The daily meeting drops when you are ill",
+            "Nobody else understands the spreadsheet",
+            "The sponsor wants a follow-up three months later",
+            "The client calls you instead of their own owner"
+          ],
+          "answers": [
+            "The daily meeting drops when you are ill",
+            "Nobody else understands the spreadsheet",
+            "The client calls you instead of their own owner"
+          ],
+          "why": "Signs of dependency are that the work only runs with you. Critical questions and a follow-up are just good client behaviour."
+        },
+        {
+          "q": "Match each choice to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Extension",
+              "Carrying on with the same assignment"
+            ],
+            [
+              "Recycle",
+              "A new assignment with a new goal"
+            ],
+            [
+              "Termination",
+              "Saying goodbye and letting the client work independently"
+            ]
+          ],
+          "why": "Extension is carrying on with the same assignment, recycle a new assignment with a new goal and termination is saying goodbye."
         }
       ],
       "situation": {
