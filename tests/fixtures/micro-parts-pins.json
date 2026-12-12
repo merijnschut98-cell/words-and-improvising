@@ -1934,6 +1934,31 @@
       "follow",
       "no",
       "inspection"
+    ],
+    "eng.drawings.views": [
+      "projection",
+      "section",
+      "scale",
+      "stamp"
+    ],
+    "eng.drawings.assembly": [
+      "lines",
+      "types",
+      "list",
+      "notes"
+    ],
+    "eng.drawings.callouts": [
+      "thread",
+      "holes",
+      "roughness",
+      "weld",
+      "az"
+    ],
+    "eng.drawings.change": [
+      "steps",
+      "effectivity",
+      "model",
+      "default"
     ]
   }
 }

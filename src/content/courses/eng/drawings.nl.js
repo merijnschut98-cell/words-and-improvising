@@ -9,22 +9,81 @@ export default {
       pre: [
         {
           q: 'Je pakt een tekening bij een machine. Waar kijk je eerst om te weten of het de geldige versie is?',
-          options: ['Het grootste aanzicht op het blad, meestal het vooraanzicht', 'De maat met de nauwste tolerantie', 'De revisie in de stempel', 'De afdrukdatum in de kop van de print'],
+          options: [
+            'Het grootste aanzicht op het blad, meestal het vooraanzicht',
+            'De maat met de nauwste tolerantie',
+            'De revisie in de stempel',
+            'De afdrukdatum in de kop van de print',
+          ],
           answer: 'De revisie in de stempel',
           why: 'De stempel is het vak rechtsonder; de revisieletter erin zegt welke versie je hebt. Veel afkeur door tekeningen komt doordat iemand werkt met een oude revisie.',
         },
       ],
-      teach: [
-        'Een onderdeel staat getekend in aanzichten (views): platte plaatjes recht van voren, van boven en van opzij, elk vanuit één richting, zonder perspectief.\n\nEuropa gebruikt de Europese projectie, de VS de Amerikaanse (third angle); ISO 5456-2 beschrijft beide. Een klein kegelsymbool zegt welke. Haal je ze door elkaar, dan spiegel je het onderdeel: in de Europese projectie staat het bovenaanzicht ónder het vooraanzicht, in de Amerikaanse erboven.',
-        'Een doorsnede laat de binnenkant zien: een denkbeeldige snede langs een lijn A-A met pijlen. Arcering (hatching), dunne schuine lijntjes, markeert het materiaal waar de snede doorheen gaat.\n\nEen detail vergroot een klein stuk, bijvoorbeeld “Detail B, schaal 5:1”. Een isometrisch aanzicht, het 3D-achtige plaatje in een hoek, is alleen voor de oriëntatie; daar haal je nooit maten uit.',
-        'De schaal zegt hoe groot de tekening is vergeleken met het echte onderdeel: 1:2 betekent op halve grootte getekend, 2:1 op dubbele grootte.\n\nMeet nooit met een liniaal op een print: papier rekt en prints worden verkleind om op het papier te passen. Lees de maten, de getallen op de tekening. Op veel tekeningen staat het er gewoon op: “niet schalen”.',
-        'De stempel (title block) rechtsonder is waar je begint: tekeningnummer, benaming, materiaal, schaal, projectiesymbool, de algemene tolerantie, getekend, gecontroleerd en vrijgegeven door, en de revisieletter. De revisietabel laat zien wat er per revisie veranderd is, en wanneer.\n\nDe algemene tolerantie geldt voor elke maat zonder eigen tolerantie. Volgens ISO 2768-m mag een maat van 50 mm tussen 49,7 en 50,3 mm liggen.',
-        'Wat misgaat is zelden het lezen; het is versiebeheer. Een oude print in een plastic hoesje bij de machine wint van elke procedure. Goede bedrijven tonen tekeningen op een scherm, uit het PDM-systeem (de database met de vrijgegeven tekeningen).\n\nEngineers discussiëren nu over 2D-tekeningen vervangen door een 3D-model dat zijn eigen toleranties bevat. Een scherpe vraag: als er een nieuwe revisie vrijkomt, hoe verdwijnen de oude prints van de vloer?',
+      parts: [
+        {
+          id: 'projection',
+          title: 'Aanzichten en projectie',
+          teach: [
+            'Een onderdeel staat getekend in aanzichten (views): platte plaatjes recht van voren, van boven en van opzij, elk vanuit één richting, zonder perspectief.\n\nEuropa gebruikt de Europese projectie, de VS de Amerikaanse (third angle); beide zijn geldig. Een klein kegelsymbool in de stempel, het vak rechtsonder op de tekening, zegt welke. Haal je ze door elkaar, dan spiegel je het onderdeel: in de Europese projectie staat het bovenaanzicht ónder het vooraanzicht, in de Amerikaanse erboven.',
+          ],
+          why: [
+            'Een aanzicht is wat je krijgt als je het onderdeel op een plat vlak projecteert. Europa zet dat vlak achter het onderdeel, de VS ervoor, als de wand van een glazen doos. Daardoor komt het bovenaanzicht op een andere plek.',
+          ],
+          simpler: [
+            'Denk aan de schaduw van een stoel op een muur. Zo’n schaduw is plat en laat maar één kant zien. Een aanzicht is ook zo’n platte schaduw van het onderdeel, van voren, van boven of van opzij. Welke afspraak er geldt voor de plek op het blad, staat als symbool op de tekening.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'section',
+          title: 'Doorsnede, detail, isometrisch',
+          teach: [
+            'Een doorsnede laat de binnenkant zien: een denkbeeldige snede langs een lijn A-A met pijlen. Arcering (hatching), dunne schuine lijntjes, markeert het materiaal waar de snede doorheen gaat.\n\nEen detail vergroot een klein stuk, bijvoorbeeld “Detail B, schaal 5:1”. Een isometrisch aanzicht, het 3D-achtige plaatje in een hoek, is alleen voor de oriëntatie; daar haal je nooit maten uit.',
+          ],
+          why: [
+            'Een doorsnede is een denkbeeldige zaagsnede: het voorste stuk gaat weg en je kijkt in het gat. Alleen wat de snede raakt is massief materiaal, dus alleen dat krijgt arcering. Holle ruimtes blijven leeg.',
+          ],
+          simpler: [
+            'Denk aan een brood dat je opensnijdt. Aan het snijvlak zie je hoe het van binnen is, en de korst blijft aan de buitenkant. Een doorsnede doet dat met het onderdeel: je kijkt naar wat er onder de buitenkant zit, en het doorgesneden materiaal krijgt schuine lijntjes.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'scale',
+          title: 'Schaal en maten',
+          teach: [
+            'De schaal zegt hoe groot de tekening is vergeleken met het echte onderdeel: 1:2 betekent op halve grootte getekend, 2:1 op dubbele grootte.\n\nMeet nooit met een liniaal op een print: papier rekt en prints worden verkleind om op het papier te passen. Lees de maten, de getallen op de tekening. Op veel tekeningen staat het er gewoon op: “niet schalen”.',
+          ],
+          why: [
+            'Een groot onderdeel past niet op ware grootte op een blad, dus de tekening wordt verkleind of vergroot. De schaal zegt hoeveel. Een print kan daarna zelf krimpen of rekken, dus alleen het getal op de tekening klopt.',
+          ],
+          simpler: [
+            'Denk aan de plattegrond van een huis. Een kamer past niet op ware grootte op een blad, dus alles is kleiner getekend en de schaal zegt hoeveel kleiner. Toch lees je de maat die erbij staat en pak je geen liniaal, want een print kan krimpen.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'stamp',
+          title: 'Stempel en versiebeheer',
+          teach: [
+            'De stempel (title block) rechtsonder is waar je begint: tekeningnummer, benaming, materiaal, schaal, projectiesymbool, de algemene tolerantie, getekend, gecontroleerd en vrijgegeven door, en de revisieletter. De revisietabel laat zien wat er per revisie veranderd is, en wanneer.\n\nDe algemene tolerantie geldt voor elke maat zonder eigen tolerantie. Bij algemene tolerantie klasse m (middel) mag een maat van 50 mm bijvoorbeeld tussen 49,7 en 50,3 mm liggen.',
+            'Wat misgaat is zelden het lezen; het is versiebeheer. Een oude print in een plastic hoesje bij de machine wint van elke procedure. Goede bedrijven tonen tekeningen op een scherm, uit het PDM-systeem (de database met de vrijgegeven tekeningen).\n\nEngineers discussiëren nu over 2D-tekeningen vervangen door een 3D-model dat zijn eigen toleranties bevat. Een scherpe vraag: als er een nieuwe revisie vrijkomt, hoe verdwijnen de oude prints van de vloer?',
+          ],
+          why: [
+            'Een tekening heeft veel maten, en niet elke maat kan zijn eigen tolerantie dragen. Daarom geldt er één regel voor alle maten zonder tolerantie, op een vaste plek waar je altijd eerst kijkt: de stempel.',
+            'Een print is een kopie van één moment. Verandert de tekening later, dan blijft de kopie hetzelfde en veroudert ze, zonder dat dit eraan te zien is. Alleen een scherm dat uit het archief toont, is altijd actueel.',
+          ],
+          simpler: [
+            'Denk aan het plaatje op de achterkant van een wasmachine met het type, het nummer en de regels. Alles wat je over het apparaat moet weten, zit op één vaste plek. De stempel van een tekening is zo’n plaatje: nummer, materiaal, schaal en de regel voor maten zonder eigen tolerantie.',
+            'Denk aan een gedrukte wegenkaart in je auto. Toen de kaart gedrukt werd, klopte alles, maar een nieuwe rotonde staat er niet op. Zo gaat het met een oude print: de tekening is intussen veranderd, maar de print laat dat niet zien. Een scherm met de nieuwste versie heeft dat probleem niet.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Tekening 4711-203, beugel, staal S235 (een gangbaar constructiestaal), schaal 1:1, algemene tolerantie klasse m, revisie C. De revisietabel: rev B (maart 2024) veranderde gat Ø8,5 in Ø9; rev C (januari 2025) veranderde de buigradius van R2 naar R3.\n\nBij de kantbank, de machine die plaat buigt, werkt de insteller met een geprinte rev B in een plastic hoesje. Resultaat: 400 beugels met R2, afgekeurd bij de klant.\n\nDe oplossing is niet “beter opletten”: het zijn tekeningen op een scherm bij de machine, rechtstreeks uit het PDM-systeem, zodat alleen de actuele revisie op de vloer bestaat.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Tekening 4711-203, beugel, staal S235 (een gangbaar constructiestaal), schaal 1:1, ISO 2768-m, revisie C. De revisietabel: rev B (maart 2024) veranderde gat Ø8,5 in Ø9; rev C (januari 2025) veranderde de buigradius van R2 naar R3.\n\nBij de kantbank, de machine die plaat buigt, werkt de insteller met een geprinte rev B in een plastic hoesje. Resultaat: 400 beugels met R2, afgekeurd bij de klant.\n\nDe oplossing is niet “beter opletten”: het zijn tekeningen op een scherm bij de machine, rechtstreeks uit het PDM-systeem, zodat alleen de actuele revisie op de vloer bestaat.',
-      },
       said: 'Wat engineers zeggen: “Met welke revisie werk je? Want die R3 kwam met rev C, en op die print staat B.”',
       recall: [
         {
@@ -37,13 +96,23 @@ export default {
         },
         {
           q: 'Wat betekent arcering (dunne schuine lijntjes) in een aanzicht?',
-          options: ['Een deel van het materiaal dat nog nabewerkt moet worden', 'Materiaal dat in een doorsnede is doorgesneden', 'Een gebied dat aan beide kanten van de naad gelast is', 'Een rand die achter het zichtbare materiaal ligt'],
+          options: [
+            'Een deel van het materiaal dat nog nabewerkt moet worden',
+            'Materiaal dat in een doorsnede is doorgesneden',
+            'Een gebied dat aan beide kanten van de naad gelast is',
+            'Een rand die achter het zichtbare materiaal ligt',
+          ],
           answer: 'Materiaal dat in een doorsnede is doorgesneden',
           why: 'Arcering toont het massieve materiaal waar de denkbeeldige snede doorheen gaat.',
         },
         {
           q: 'Een tekening toont drie aanzichten. Hoe weet je in welke indeling, Europees of Amerikaans, ze staan?',
-          options: ['Aan het projectiesymbool in de stempel', 'Aan de maten in mm of in inches', 'Aan de schaal in de stempel', 'Aan de pijlen bij de doorsnede A-A'],
+          options: [
+            'Aan het projectiesymbool in de stempel',
+            'Aan de maten in mm of in inches',
+            'Aan de schaal in de stempel',
+            'Aan de pijlen bij de doorsnede A-A',
+          ],
           answer: 'Aan het projectiesymbool in de stempel',
           why: 'Het kegelsymbool geeft de methode aan; ga er nooit van uit.',
         },
@@ -52,6 +121,32 @@ export default {
           options: ['In de revisietabel', 'In het isometrische aanzicht', 'De tolerantie van de maat ernaast', 'Bij de algemene tolerantie in de stempel'],
           answer: 'Bij de algemene tolerantie in de stempel',
           why: 'De stempel noemt de algemene tolerantie, bijvoorbeeld ISO 2768-m.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij zegt.',
+          kind: 'match',
+          pairs: [
+            ['Doorsnede', 'Je kijkt in het onderdeel langs een denkbeeldige snede'],
+            ['Detail', 'Een klein stuk van het onderdeel vergroot'],
+            ['Isometrisch aanzicht', 'Een 3D-achtig plaatje, alleen voor de oriëntatie'],
+            ['Schaal 2:1', 'Het onderdeel is op dubbele grootte getekend'],
+          ],
+          why: 'Een doorsnede kijkt in het onderdeel, een detail vergroot, een isometrisch plaatje dient alleen voor de oriëntatie en 2:1 is dubbele grootte.',
+        },
+        {
+          q: 'Welke gegevens staan in de stempel van een tekening? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het materiaal van het onderdeel',
+            'De prijs van het onderdeel',
+            'De schaal van de tekening',
+            'Het ordernummer van de klant',
+            'De revisieletter',
+          ],
+          answers: ['Het materiaal van het onderdeel', 'De schaal van de tekening', 'De revisieletter'],
+          why: 'Materiaal, schaal en revisieletter horen in de stempel. De prijs en de ordergrootte staan op de inkoop- of productieorder, niet op de tekening.',
         },
       ],
       situation: {
@@ -81,49 +176,164 @@ export default {
       pre: [
         {
           q: 'Op een samenstellingstekening staan kleine rondjes met een nummer aan het eind van dunne lijntjes naar de onderdelen. Waar zijn ze voor?',
-          options: ['Ze markeren de punten die een CMM op het deel moet aftasten bij de keuring', 'Ze laten zien waar elke las op het frame komt', 'Ze tellen de montagestappen in hun volgorde', 'Ze koppelen elk onderdeel aan zijn regel in de onderdelenlijst'],
+          options: [
+            'Ze markeren de punten die een CMM op het deel moet aftasten bij de keuring',
+            'Ze laten zien waar elke las op het frame komt',
+            'Ze tellen de montagestappen in hun volgorde',
+            'Ze koppelen elk onderdeel aan zijn regel in de onderdelenlijst',
+          ],
           answer: 'Ze koppelen elk onderdeel aan zijn regel in de onderdelenlijst',
           why: 'Elk ballonnetje draagt het positienummer van een onderdeel; hetzelfde nummer is een regel in de onderdelenlijst met aantal, artikelnummer en omschrijving.',
         },
       ],
-      teach: [
-        'Elke lijn op een tekening betekent iets, vastgelegd in ISO 128. Een dikke doorgetrokken lijn is een zichtbare rand. Een dunne streeplijn is een verborgen lijn (hidden line): een rand achter materiaal. Een dunne streep-puntlijn is een hartlijn (centre line): de as van een gat of as.\n\nDunne doorgetrokken lijnen dragen maten en arcering. Een dunne lijn met twee puntjes tussen de streepjes toont een naastgelegen onderdeel of de uiterste stand van een bewegend deel.',
-        'Een onderdeeltekening (part drawing, ook detailtekening) toont één onderdeel met elke maat die je nodig hebt om het te maken. Een samenstellingstekening (assembly drawing) toont hoe onderdelen in elkaar gaan. Er staan weinig maten op, vooral die na de montage tellen.\n\nElk onderdeel krijgt een positienummer (item number) in een ballonnetje: een rondje aan een dun verwijslijntje. Een explosietekening (exploded view) trekt de onderdelen uit elkaar in de montagerichting, handig voor wie het bouwt.',
-        'De onderdelenlijst (parts list) is de tabel op de samenstellingstekening: positienummer, aantal, artikelnummer, omschrijving, en materiaal of norm. Een ingekocht normdeel heeft geen eigen tekening; de normaanduiding zegt alles, zoals “ISO 4762 M8×25”: een inbusbout, M8-draad, 25 mm lang.\n\nDe stuklijst (bill of materials, BOM) in het ERP-systeem hoort hiermee overeen te komen; het ERP-systeem bestelt en verzamelt de onderdelen per order (kitting) vanuit die stuklijst, niet vanaf het papier.',
-        'Algemene opmerkingen (general notes) gelden voor de hele tekening, tenzij een maat iets anders zegt: “alle maten in mm”, “scherpe kanten breken”, “tenzij anders vermeld”, een coating of warmtebehandeling. Een samenstellingstekening kan montage-instructies toevoegen: een aanhaalmoment, een draadborging, een controle na montage.\n\nLees de opmerkingen voordat je begint. Daar zit vaak de dure eis, zoals “alle kanten ontbramen” op 400 gaten.',
-        'De klassieke fout is niet het lezen maar het synchroniseren: de tekening krijgt een nieuwe revisie, de stuklijst in het ERP niet, en de kit voor de montage komt met de oude bout. Positienummers die na een wijziging opnieuw gebruikt worden, geven dezelfde puinhoop.\n\nEen scherpe vraag: wie houdt de stuklijst in het ERP gelijk met de onderdelenlijst op de tekening, en hoeveel dagen na een revisie is hij bijgewerkt?',
+      parts: [
+        {
+          id: 'lines',
+          title: 'Lijnsoorten',
+          teach: [
+            'Elke lijn op een tekening betekent iets. Een dikke doorgetrokken lijn is een zichtbare rand. Een dunne streeplijn is een verborgen lijn (hidden line): een rand achter materiaal. Een dunne streep-puntlijn is een hartlijn (centre line): de as van een gat of as.\n\nDunne doorgetrokken lijnen dragen maten en arcering. Een dunne lijn met twee puntjes tussen de streepjes toont een naastgelegen onderdeel of de uiterste stand van een bewegend deel.',
+          ],
+          why: [
+            'Een tekening is één plat plaatje en daar moet alles in: randen die je ziet, randen achter materiaal, assen en maatlijnen. Het verschil zit in de lijn zelf, dik, streep of streep-punt, zodat het zonder woorden duidelijk is.',
+          ],
+          simpler: [
+            'Denk aan een knutselvel. Langs de doorgetrokken lijn knip je, langs de stippellijn vouw je, en niemand hoeft het uit te leggen. Op een tekening werkt het net zo: dik, onderbroken of met puntjes. Zo lees je wat zichtbaar is, wat verborgen ligt en waar het hart van een gat zit.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'types',
+          title: 'Onderdeel en samenstelling',
+          teach: [
+            'Een onderdeeltekening (part drawing, ook detailtekening) toont één onderdeel met elke maat die je nodig hebt om het te maken. Een samenstellingstekening (assembly drawing) toont hoe onderdelen in elkaar gaan. Er staan weinig maten op, vooral die na de montage tellen.\n\nElk onderdeel krijgt een positienummer (item number) in een ballonnetje: een rondje aan een dun verwijslijntje. Een explosietekening (exploded view) trekt de onderdelen uit elkaar in de montagerichting, handig voor wie het bouwt.',
+          ],
+          why: [
+            'Wie een onderdeel maakt, heeft elke maat nodig. Wie het inbouwt, wil alleen weten hoe het past. Daarom krijgen ze elk een eigen tekening, en verbindt het ballonnetje met het positienummer ze met elkaar.',
+          ],
+          simpler: [
+            'Denk aan de gebruiksaanwijzing van een kast uit een doos. Het boekje laat zien hoe de delen in elkaar gaan en geeft elk deel een nummer. Hoe je een plank zaagt, staat daar niet in. Zo is een samenstellingstekening: die toont de montage, niet het maken van de losse delen.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'list',
+          title: 'De onderdelenlijst',
+          teach: [
+            'De onderdelenlijst (parts list) is de tabel op de samenstellingstekening: positienummer, aantal, artikelnummer, omschrijving, en materiaal of norm. Een ingekocht normdeel heeft geen eigen tekening; de normaanduiding zegt alles, zoals “ISO 4762 M8×25”: een inbusbout, M8-draad, 25 mm lang.\n\nDe stuklijst (bill of materials, BOM) in het ERP-systeem hoort hiermee overeen te komen; het ERP-systeem bestelt en verzamelt de onderdelen per order (kitting) vanuit die stuklijst, niet vanaf het papier.',
+          ],
+          why: [
+            'Een samenstelling bestaat uit onderdelen die terugkomen, zoals bouten en lagers. In een tabel met aantal hoef je ze niet te tekenen of te tellen. Een normdeel heeft een code die het volledig beschrijft, dus geen eigen tekening.',
+          ],
+          simpler: [
+            'Denk aan een boodschappenlijst voor een maaltijd: bij alles wat erop staat, staat hoeveel je nodig hebt. Zo werkt de onderdelenlijst. Een pak pasta hoef je niet te beschrijven, de naam op het pak zegt genoeg. Zo zegt ook een code voor een bout of lager precies wat het is.',
+          ],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'notes',
+          title: 'Opmerkingen en gelijkloop',
+          teach: [
+            'Algemene opmerkingen (general notes) gelden voor de hele tekening, tenzij een maat iets anders zegt: “alle maten in mm”, “scherpe kanten breken”, “tenzij anders vermeld”, een coating of warmtebehandeling. Een samenstellingstekening kan montage-instructies toevoegen: een aanhaalmoment, een draadborging, een controle na montage.\n\nLees de opmerkingen voordat je begint. Daar zit vaak de dure eis, zoals “alle kanten ontbramen” op 400 gaten.',
+            'De klassieke fout is niet het lezen maar het synchroniseren: de tekening krijgt een nieuwe revisie, de stuklijst in het ERP niet, en de kit voor de montage komt met de oude bout. Positienummers die na een wijziging opnieuw gebruikt worden, geven dezelfde puinhoop.\n\nEen scherpe vraag: wie houdt de stuklijst in het ERP gelijk met de onderdelenlijst op de tekening, en hoeveel dagen na een revisie is hij bijgewerkt?',
+          ],
+          why: [
+            'Een tekening is één blad, en wat voor alle maten geldt, past niet bij elke maat apart. Daarom staat het eenmaal in de algemene opmerkingen. Wie ze overslaat, mist vaak juist de duurste eis.',
+            'Tekening en stuklijst zijn twee kopieën van dezelfde lijst, in twee systemen. Verandert er één, dan klopt de ander niet meer, tot iemand hem bijwerkt. Daarom moet de wijziging ook het ERP-systeem aanpassen.',
+          ],
+          simpler: [
+            'Denk aan het kleine lettertje onderaan een huurcontract. Het geldt voor het hele contract, tenzij een artikel iets anders zegt, en het bevat vaak de afspraak die later het meeste geld kost. Zo zijn de opmerkingen op een tekening: lees ze voor je begint.',
+            'Denk aan het telefoonboek op je telefoon en een papieren adresboekje. Verhuist een vriend en pas je maar één van de twee aan, dan bel je later het oude nummer. Tekening en stuklijst zijn zulke twee boekjes: ze moeten samen worden bijgewerkt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Samenstellingstekening 5520-100, lagereenheid, rev D. Onderdelenlijst: positie 1 huis 5520-101, aantal 1; positie 2 as 5520-102, aantal 1; positie 3 kogellager 6205-2RS, aantal 2; positie 4 borgveer DIN 471 25×1,2, aantal 2; positie 5 bout ISO 4762 M8×25, aantal 4.\n\nDe order van deze week is 60 stuks: 120 lagers, 120 borgveren en 60 × 4 = 240 bouten. Aan de werkbank vindt de monteur M8×20-bouten in de kit: de stuklijst in het ERP volgt nog rev C, toen de flens van het huis dunner was. De oplossing is een check in het wijzigingsproces: de ERP-stuklijst wordt bijgewerkt voordat een revisie naar de vloer gaat.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Samenstellingstekening 5520-100, lagereenheid, rev D. Onderdelenlijst: positie 1 huis 5520-101, aantal 1; positie 2 as 5520-102, aantal 1; positie 3 kogellager 6205-2RS, aantal 2; positie 4 borgveer DIN 471 25×1,2, aantal 2; positie 5 bout ISO 4762 M8×25, aantal 4.\n\nDe order van deze week is 60 stuks: 120 lagers, 120 borgveren en 60 × 4 = 240 bouten. Aan de werkbank vindt de monteur M8×20-bouten in de kit: de stuklijst in het ERP volgt nog rev C, toen de flens van het huis dunner was. De oplossing is een check in het wijzigingsproces: de ERP-stuklijst wordt bijgewerkt voordat een revisie naar de vloer gaat.',
-      },
       said: 'Wat monteurs zeggen: “Positie vijf op de tekening zegt M8 bij 25, in de kit zitten twintigers. Wat klopt er, het papier of het systeem?”',
       recall: [
         {
-          q: 'De onderdelenlijst van een samenstelling toont positie 7, een ring, met aantal 6. Hoeveel ringen heb je nodig voor een serie van 45 samenstellingen?',
-          number: 270,
-          tolerance: 0.5,
-          unit: 'ringen',
-          hint: 'Het aantal in de onderdelenlijst geldt per samenstelling; reken het om naar de hele serie.',
-          why: '6 per samenstelling × 45 samenstellingen = 270 ringen.',
+          q: 'Een monteur wil weten hoe twee onderdelen in elkaar gaan. Een draaier wil weten hoe groot het gat in het huis wordt. Welke tekening pakt wie?',
+          options: [
+            'De monteur de onderdeeltekening, de draaier de samenstellingstekening',
+            'Allebei de samenstellingstekening, want daar staan de maten op',
+            'Allebei de onderdeeltekening, want daar staan de verbindingen op',
+            'De monteur de samenstellingstekening, de draaier de onderdeeltekening',
+          ],
+          answer: 'De monteur de samenstellingstekening, de draaier de onderdeeltekening',
+          why: 'Een samenstellingstekening toont hoe delen in elkaar gaan en heeft weinig maten. Een onderdeeltekening heeft elke maat die je nodig hebt om het deel te maken.',
         },
         {
           q: 'Wat laat een dunne streeplijn in een aanzicht zien?',
-          options: ['De hartlijn van een gat of as', 'Een rand achter materiaal', 'Een naastgelegen onderdeel ter oriëntatie', 'Een lijn waar een maat op staat'],
+          options: [
+            'De hartlijn van een gat of as',
+            'Een rand achter materiaal',
+            'Een naastgelegen onderdeel ter oriëntatie',
+            'Een lijn waar een maat op staat',
+          ],
           answer: 'Een rand achter materiaal',
           why: 'Gestreept is verborgen; een streep-puntlijn is een hartlijn; een lijn met twee puntjes toont een naastgelegen onderdeel.',
         },
         {
           q: 'Waar vind je hoeveel van elk onderdeel er in een samenstelling gaan?',
-          options: ['In de algemene opmerkingen naast de stempel', 'In de stempel, vlak naast de schaal van de tekening', 'In de onderdelenlijst op de samenstellingstekening', 'In de explosietekening van de samenstelling, door de delen te tellen'],
+          options: [
+            'In de algemene opmerkingen naast de stempel',
+            'In de stempel, vlak naast de schaal van de tekening',
+            'In de onderdelenlijst op de samenstellingstekening',
+            'In de explosietekening van de samenstelling, door de delen te tellen',
+          ],
           answer: 'In de onderdelenlijst op de samenstellingstekening',
           why: 'De onderdelenlijst geeft per onderdeel positienummer, aantal, artikelnummer en omschrijving.',
         },
         {
           q: 'Een kogellager staat in de onderdelenlijst als “6205-2RS”. Wat verwacht je er meestal nog bij te vinden?',
-          options: ['Niets meer: het is een normdeel, benoemd met zijn code', 'Een eigen onderdeeltekening, met al zijn maten en toleranties erop', 'Een doorsnede ervan op de samenstellingstekening', 'Een lassymbool ervoor op de tekening van het huis'],
+          options: [
+            'Niets meer: het is een normdeel, benoemd met zijn code',
+            'Een eigen onderdeeltekening, met al zijn maten en toleranties erop',
+            'Een doorsnede ervan op de samenstellingstekening',
+            'Een lassymbool ervoor op de tekening van het huis',
+          ],
           answer: 'Niets meer: het is een normdeel, benoemd met zijn code',
           why: 'Ingekochte normdelen bestel je op hun normaanduiding; ze hebben in jouw systeem geen eigen tekening.',
+        },
+        {
+          q: 'Een ontwerper hergebruikt na een wijziging positienummer 4 voor een ander onderdeel. Wat is het risico?',
+          options: [
+            'Oude orders, kits en notities waarin positie 4 staat, wijzen nu naar het verkeerde onderdeel',
+            'De tekening wordt automatisch ongeldig verklaard in het PDM-systeem',
+            'Het ERP-systeem weigert de nieuwe stuklijst, omdat het nummer al bestaat',
+            'Er gebeurt niets, want een positienummer is een nummer op de tekening zelf',
+          ],
+          answer: 'Oude orders, kits en notities waarin positie 4 staat, wijzen nu naar het verkeerde onderdeel',
+          why: 'Een positienummer is een verwijzing die ook buiten de tekening leeft, in orders en kits. Krijgt het een ander onderdeel, dan wijst elke oude verwijzing naar het verkeerde deel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke gegevens staan in een onderdelenlijst op een samenstellingstekening? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het positienummer',
+            'De prijs per onderdeel',
+            'Het aantal per samenstelling',
+            'De volgorde waarin de onderdelen gemonteerd worden',
+            'Het artikelnummer',
+            'De omschrijving van het onderdeel',
+          ],
+          answers: ['Het positienummer', 'Het aantal per samenstelling', 'Het artikelnummer', 'De omschrijving van het onderdeel'],
+          why: 'Een onderdelenlijst heeft positienummer, aantal, artikelnummer, omschrijving en materiaal of norm. Kosten en montagevolgorde staan er niet in.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het doet.',
+          kind: 'match',
+          pairs: [
+            ['Positienummer', 'Koppelt een onderdeel aan zijn regel in de lijst'],
+            ['Explosietekening', 'Trekt de onderdelen uit elkaar in de montagerichting'],
+            ['Stuklijst in het ERP', 'Bestelt en verzamelt de onderdelen per order'],
+            ['Algemene opmerking', 'Geldt voor de hele tekening, tenzij een maat iets anders zegt'],
+          ],
+          why: 'Het positienummer verbindt tekening en lijst, de explosietekening helpt de bouwer, het ERP bestelt vanuit de stuklijst en een opmerking geldt overal.',
         },
       ],
       situation: {
@@ -153,51 +363,171 @@ export default {
       pre: [
         {
           q: 'Bij een gat staat “M10”, zonder iets erachter. Wat is de spoed, de afstand tussen twee draadtoppen?',
-          options: ['De grove spoed voor M10: 1,5 mm', '1,0 mm, want zonder spoed is het fijne draad', 'Dat zie je niet zonder de tolerantieklasse erbij', 'Dat hangt af van het materiaal van het deel'],
+          options: [
+            'De grove spoed voor M10: 1,5 mm',
+            '1,0 mm, want zonder spoed is het fijne draad',
+            'Dat zie je niet zonder de tolerantieklasse erbij',
+            'Dat hangt af van het materiaal van het deel',
+          ],
           answer: 'De grove spoed voor M10: 1,5 mm',
           why: 'Metrische draad zonder spoed is de grove reeks; fijne draad wordt uitgeschreven, zoals M10×1,25.',
         },
       ],
-      teach: [
-        'Schroefdraad: “M10” is metrische draad met een nominale diameter van 10 mm en de grove spoed (pitch), de afstand tussen twee draadtoppen, van 1,5 mm. Fijne draad wordt uitgeschreven: M10×1,25. Daarna volgt een tolerantieklasse: 6H voor binnendraad (hoofdletter), 6g voor buitendraad.\n\nEen tapgat staat vaak als “M8 – 16 diep, boren Ø6,8 – 20 diep”: de boor gaat dieper dan de draad. De kernboor is ongeveer nominaal min spoed: 8 − 1,25 = 6,75, dus Ø6,8.',
-        'Gaten voor boutkoppen: een kamerboring (counterbore) is een verwijding met een vlakke bodem, zodat de kop van een inbusbout onder het oppervlak zit; een verzinking (countersink) is een kegel voor een platkopschroef. ASME-tekeningen gebruiken voor beide symbolen, met een ↧ voor de diepte; ISO-tekeningen tonen ze vaak in een doorsnede of schrijven ze uit.\n\n“4× Ø9, kamerboring Ø15, 9 diep” betekent vier gaten voor M8-inbusbouten, elk met een kamer voor de kop.',
-        'Het ruwheidssymbool (surface texture symbol) is een vinkje met een waarde, zoals Ra 1,6: een gemiddelde ruwheid van 1,6 µm. Een streep over het vinkje betekent dat er materiaal af moet, door verspanen; een rondje erin betekent dat er geen materiaal af mag.\n\nISO 21920-1 verving in 2021 ISO 1302 voor dit symbool, en de tekening legt nu ook vast hoe het oppervlak gemeten wordt. Welk proces welke Ra haalt, staat in Verspanen.',
-        'Een lassymbool (weld symbol, ISO 2553) heeft een pijllijn die naar de naad wijst en eindigt op een referentielijn. In het Europese systeem loopt er een streeplijn naast, erboven of eronder. Een symbool op de doorgetrokken lijn betekent: las aan de pijlzijde; op de streeplijn: aan de andere kant.\n\nEen driehoekje is een hoeklas (fillet weld), de las in de hoek tussen twee platen. “a5” betekent een a-maat (throat) van 5 mm; “z7” een beenlengte van 7 mm. Een vlaggetje betekent lassen op locatie; een rondje, rondom.',
-        'De dure verwarring is a tegenover z. De a-maat van een hoeklas is de beenlengte gedeeld door ongeveer 1,41 (√2), dus z7 is maar zo’n a5. Lassers die z5 als a5 lezen, leggen twee keer zoveel lasmetaal; andersom is de las te zwak. Lasgrootte en wat die kost staan in Lassen en verbinden.\n\nAmerikaanse tekeningen (AWS A2.4) hebben geen streeplijn: onder de lijn is pijlzijde. Een scherpe vraag: is deze maat a of z, en welke norm gebruikt de tekening?',
+      parts: [
+        {
+          id: 'thread',
+          title: 'Schroefdraad en tapgat',
+          teach: [
+            'Schroefdraad: “M10” is metrische draad met een nominale diameter van 10 mm en de grove spoed (pitch), de afstand tussen twee draadtoppen, van 1,5 mm. Fijne draad wordt uitgeschreven: M10×1,25. Een tolerantieklasse, zoals 6H, volgt daarna.\n\nEen tapgat staat vaak als “M8 – 16 diep, boren Ø6,8 – 20 diep”. De boor is dunner dan de draad, want de draad wordt in de wand van het gat gesneden. En de boor gaat dieper dan de draad, zodat de draad over de volle lengte kan lopen.',
+          ],
+          why: [
+            'Een draad is een spiraalvormige groef. De spoed is hoeveel een bout per omwenteling opschuift. Omdat de grove reeks de standaard is, hoeft een tekening alleen af te wijken te vermelden: dat staat dan uitgeschreven.',
+          ],
+          simpler: [
+            'Denk aan het deksel van een jampot. De draad is een spiraal en bij het draaien schuift het deksel een stukje verder. Dat stukje is de spoed. Een tapgat is iets smaller dan de draad zelf, want de spiraal wordt in de wand van het gat gesneden.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'holes',
+          title: 'Kamerboring en verzinking',
+          teach: [
+            'Gaten voor boutkoppen: een kamerboring (counterbore) is een verwijding met een vlakke bodem, zodat de kop van een inbusbout onder het oppervlak zit; een verzinking (countersink) is een kegel voor een platkopschroef. ASME-tekeningen gebruiken voor beide symbolen, met een ↧ voor de diepte; ISO-tekeningen tonen ze vaak in een doorsnede of schrijven ze uit.\n\n“4× Ø9, kamerboring Ø15, 9 diep” betekent vier gaten voor M8-inbusbouten, elk met een kamer voor de kop.',
+          ],
+          why: [
+            'Een kop die boven het oppervlak uitsteekt, blijft overal achter haken. Een uitholling laat de kop zakken. De vorm van de kop bepaalt welke: een cilinder past in een kamerboring met een vlakke bodem, een kegel in een verzinking.',
+          ],
+          simpler: [
+            'Denk aan een brillenkoker met een uitsparing die precies de vorm heeft van wat erin moet. Een kamerboring is zo’n uitsparing voor een kop met rechte zijkanten, een verzinking voor een kop die als een kegel taps toeloopt. Zo ligt de kop netjes onder het oppervlak.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'roughness',
+          title: 'Ruwheidssymbool',
+          teach: [
+            'Het ruwheidssymbool (surface texture symbol) is een vinkje met een waarde, zoals Ra 1,6: een gemiddelde ruwheid van 1,6 µm. Een streep over het vinkje betekent dat er materiaal af moet, door verspanen; een rondje erin betekent dat er geen materiaal af mag.\n\nISO 21920-1 verving in 2021 ISO 1302 voor dit symbool, en de tekening legt nu ook vast hoe het oppervlak gemeten wordt.',
+          ],
+          why: [
+            'Elk bewerkt oppervlak heeft kleine pieken en dalen. Ra is hun gemiddelde hoogte: hoe lager, hoe gladder. Het symbool zegt ook hoe het oppervlak moet ontstaan, want een bewerkt oppervlak is anders dan een gegoten.',
+          ],
+          simpler: [
+            'Denk aan schuurpapier. Grof papier laat diepe krasjes achter, fijn papier ondiepe. Ra is een getal voor hoe diep die krasjes gemiddeld zijn. Het symbool zegt of het oppervlak daarvoor bewerkt moet worden, of juist zo moet blijven als het is.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'weld',
+          title: 'Het lassymbool',
+          teach: [
+            'Een lassymbool (weld symbol, ISO 2553) heeft een pijllijn die naar de naad wijst en eindigt op een referentielijn. In het Europese systeem loopt er een streeplijn naast, erboven of eronder. Een symbool op de doorgetrokken lijn betekent: las aan de pijlzijde; op de streeplijn: aan de andere kant.\n\nEen driehoekje is een hoeklas (fillet weld), de las in de hoek tussen twee platen. “a5” betekent een a-maat (throat) van 5 mm; “z7” een beenlengte van 7 mm. Een vlaggetje betekent lassen op locatie; een rondje, rondom.',
+          ],
+          why: [
+            'Een las is metaal in een hoek: de tekening moet zeggen waar het zit en hoe groot. Een pijl wijst naar de naad, en of het symbool op de doorgetrokken of de streeplijn staat, kiest de kant van de naad.',
+          ],
+          simpler: [
+            'Denk aan een schatkaart met een pijl naar de plek en een kruisje erop. De pijllijn wijst naar de naad. Het symbool zegt welke las het is, en op welke kant van de referentielijn het staat, zegt aan welke kant van de naad de las komt.',
+          ],
+          ask: ['r3', 'c0', 'c1'],
+        },
+        {
+          id: 'az',
+          title: 'A tegenover z',
+          teach: [
+            'De dure verwarring is a tegenover z. De a-maat van een hoeklas is de beenlengte gedeeld door ongeveer 1,41 (√2), dus z7 is maar zo’n a5. Lassers die z5 als a5 lezen, leggen twee keer zoveel lasmetaal; andersom is de las te zwak.\n\nAmerikaanse tekeningen (AWS A2.4) hebben geen streeplijn: onder de lijn is pijlzijde. Een scherpe vraag: is deze maat a of z, en welke norm gebruikt de tekening?',
+          ],
+          why: [
+            'Een hoeklas is een driehoekje. De a-maat is de dikte, de z-maat de lengte van een poot, en de dikte is ongeveer 0,7 maal de poot. Hetzelfde getal betekent dus twee verschillende lassen.',
+          ],
+          simpler: [
+            'Denk aan een vierkante zakdoek die je schuin omvouwt tot een driehoek. De rechte zijkant is langer dan de afstand van de rechte hoek tot de vouw. Een las heeft ook een poot, z, en een dikte, a. Noem je voor allebei hetzelfde getal, dan is de las met a kleiner.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een frametekening toont een hoeklassymbool met “z6”, lengte 2× 150 mm, aan de pijlzijde. De lasser legt een a6-hoeklas, want “6 is 6”. Een z6-las heeft een a-maat van ongeveer 4,2 mm, dus de gelegde las bevat ongeveer twee keer zoveel lasmetaal als de tekening vraagt.',
+            ask: 'Wat ging er mis, en wat stel je voor zodat het niet weer gebeurt?',
+            reveal: 'De lasser las z, de beenlengte, als a, de a-maat, en dat zijn verschillende lassen. De te grote las kost extra metaal en tijd, en meer warmte geeft meer vervorming van het frame.\n\nVoorstel: een kaartje met lassymbolen bij de lascellen, en op elke nieuwe tekening laten controleren of er a of z staat.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een frametekening (ISO, Europees systeem) toont een hoeklassymbool op de streeplijn met “z6”, lengte 2× 150 mm. In de werkplaats legt de lasser een a6-hoeklas aan de pijlzijde, want “6 is 6”. De regel uit de module Lassen en verbinden: lasmetaal groeit met het kwadraat van de a-maat.',
-        ask: 'Welke twee dingen gingen mis, en hoeveel meer lasmetaal ging er ongeveer in dan de tekening vraagt?',
-        reveal: 'Eén, de kant: een symbool op de streeplijn betekent de andere kant van de naad, niet de pijlzijde. Twee, de maat: z6 is een beenlengte van 6 mm, dus een a-maat van 6 / 1,41 = 4,2 mm. De lasser maakte een a-maat van 6 mm.\n\nLasmetaal: (6 / 4,2)² = 2,0, dus ongeveer het dubbele, met meer warmte en vervorming. De oplossing is een kort kaartje met lassymbolen bij de lascellen en de letter a of z gecontroleerd op elke nieuwe tekening.',
-      },
       said: 'Wat lassers zeggen: “Is dat een z of een a? Want een z-zes is eigenlijk een a-vier, en ik leg de hele ochtend al zessen.”',
       recall: [
         {
-          q: 'Met de regel kernboor ≈ nominale diameter − spoed: welke kernboor krijg je voor M12 met zijn grove spoed van 1,75 mm, in mm?',
-          number: 10.25,
-          tolerance: 0.06,
-          unit: 'mm',
-          hint: 'Haal de spoed af van de nominale diameter van de draad.',
-          why: '12 − 1,75 = 10,25 mm; in de praktijk pak je een standaardboor van Ø10,2.',
+          q: 'Een platkopschroef moet vlak met het oppervlak komen te zitten. Welk gat vraagt de tekening?',
+          options: [
+            'Een kamerboring: een verwijding met een vlakke bodem',
+            'Een verzinking: een kegelvormige verwijding',
+            'Een tapgat met een kernboring van Ø6,8',
+            'Een doorgaand gat met draad over de hele diepte',
+          ],
+          answer: 'Een verzinking: een kegelvormige verwijding',
+          why: 'Een platkopschroef heeft een kegelvormige kop, dus past hij in een verzinking. Een kamerboring is voor een kop met rechte zijkanten, zoals van een inbusbout.',
         },
         {
-          q: 'Een tekening zegt “z8” voor een hoeklas en de lasser legt een a8-las, want “8 is 8”. Wat is het gevolg?',
-          options: ['De las heeft de grootte die de tekening vraagt, want 8 is 8', 'De las is te klein, dus hij kan onder belasting bezwijken', 'De las heeft meer metaal dan gevraagd, met extra warmte en vervorming', 'De las zit aan de verkeerde kant van de verbinding'],
-          answer: 'De las heeft meer metaal dan gevraagd, met extra warmte en vervorming',
-          why: 'z8 is een beenlengte van 8 mm, een a-maat van ongeveer 5,7 mm. Een a8 heeft een a-maat van 8 mm, dus er gaat ongeveer twee keer zoveel lasmetaal in, met meer warmte en vervorming.',
+          q: 'Een tekening zegt “a6” voor een hoeklas. De lasser leest 6 als beenlengte en legt een z6-las. Wat is het gevolg?',
+          options: [
+            'De las heeft de gevraagde grootte, want 6 is 6',
+            'De las bevat meer metaal dan gevraagd, met extra warmte en vervorming',
+            'De las is te klein: zijn a-maat is kleiner dan de tekening vraagt',
+            'De las zit aan de andere kant van de naad dan de tekening aangeeft',
+          ],
+          answer: 'De las is te klein: zijn a-maat is kleiner dan de tekening vraagt',
+          why: 'Een a6 vraagt een a-maat van 6 mm. Een z6-las heeft een a-maat van zo’n 4 mm: te dun. Andersom, z als a lezen, geeft juist te veel metaal.',
         },
         {
           q: 'Een ruwheidssymbool heeft een streep over het vinkje. Wat voegt die streep toe?',
-          options: ['Het oppervlak moet spiegelglad gepolijst worden', 'Er mag geen materiaal van het oppervlak af', 'De waarde geldt ook voor de aangrenzende vlakken', 'Er moet materiaal af, door verspanen'],
+          options: [
+            'Het oppervlak moet spiegelglad gepolijst worden',
+            'Er mag geen materiaal van het oppervlak af',
+            'De waarde geldt ook voor de aangrenzende vlakken',
+            'Er moet materiaal af, door verspanen',
+          ],
           answer: 'Er moet materiaal af, door verspanen',
           why: 'Een streep betekent dat materiaal verwijderen verplicht is; een rondje dat het niet mag.',
         },
         {
           q: 'Op een ISO-tekening (Europees systeem) staat een lassymbool op de streeplijn onder de referentielijn. Waar zit de las?',
-          options: ['Aan de pijlzijde van de naad', 'Aan de andere kant dan de pijl', 'Aan beide kanten van de naad tegelijk', 'Rondom het deel, als één gesloten ring'],
+          options: [
+            'Aan de pijlzijde van de naad',
+            'Aan de andere kant dan de pijl',
+            'Aan beide kanten van de naad tegelijk',
+            'Rondom het deel, als één gesloten ring',
+          ],
           answer: 'Aan de andere kant dan de pijl',
           why: 'Doorgetrokken lijn: pijlzijde. Streeplijn: andere kant. Symbolen op beide: beide kanten.',
+        },
+        {
+          q: 'Een tapgat voor M8 wordt op de tekening geboord met Ø6,8, dunner dan de draad. Waarom?',
+          options: [
+            'De draad wordt in de wand van het gat gesneden; bij een gat van Ø8 bleef er niets over om draad van te maken',
+            'De boor slijt tijdens het tappen af, waardoor het gat daarna groter wordt',
+            'Een dunner gat laat de bout vastlopen, en dat maakt de verbinding sterker',
+            'Een dunner gat is nodig omdat fijne draad kleiner is dan grove draad',
+          ],
+          answer: 'De draad wordt in de wand van het gat gesneden; bij een gat van Ø8 bleef er niets over om draad van te maken',
+          why: 'Een tap snijdt de draad in het materiaal rond het gat. De boor maakt daarom een kern die kleiner is dan de nominale diameter, zodat er materiaal overblijft voor de draadflanken.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk lassymbool aan zijn betekenis.',
+          kind: 'match',
+          pairs: [
+            ['Driehoekje', 'Een hoeklas, in de hoek tussen twee platen'],
+            ['Vlaggetje', 'Lassen op locatie'],
+            ['Rondje', 'Rondom lassen'],
+            ['a5', 'Een a-maat van 5 mm'],
+          ],
+          why: 'Een driehoekje is een hoeklas, een vlaggetje betekent op locatie, een rondje rondom en a5 een a-maat van 5 mm.',
+        },
+        {
+          q: 'Maak de zin af.',
+          kind: 'gap',
+          text: 'Bij “z7” is de 7 de ___ van de las, in mm.',
+          accept: ['beenlengte'],
+          choices: ['beenlengte', 'naadlengte', 'a-maat', 'boordiepte'],
+          why: 'Een z-maat is de beenlengte van de las; de a-maat is de dikte.',
         },
       ],
       situation: {
@@ -226,51 +556,156 @@ export default {
       pre: [
         {
           q: 'Een technische wijziging maakt een gat iets groter; het nieuwe deel past nog overal waar het oude zat. Wat krijgt het meestal?',
-          options: ['Een gloednieuw artikelnummer in het ERP-systeem', 'Niets: kleine wijzigingen hoeven niet vastgelegd', 'Een nieuwe revisie op hetzelfde artikelnummer', 'Een nieuw serienummer voor de gewijzigde delen'],
+          options: [
+            'Een gloednieuw artikelnummer in het ERP-systeem',
+            'Niets: kleine wijzigingen hoeven niet vastgelegd',
+            'Een nieuwe revisie op hetzelfde artikelnummer',
+            'Een nieuw serienummer voor de gewijzigde delen',
+          ],
           answer: 'Een nieuwe revisie op hetzelfde artikelnummer',
           why: 'Blijven vorm, passing en functie uitwisselbaar, dan is de gangbare regel een nieuwe revisie; een niet-uitwisselbare wijziging krijgt een nieuw artikelnummer. Bedrijven leggen hun eigen regel vast.',
         },
       ],
-      teach: [
-        'Een tekeningwijziging loopt in stappen. Een ECR (engineering change request, wijzigingsverzoek) vraagt erom. Die wordt beoordeeld op kosten, voorraad en risico. Een ECN (engineering change notice, ook ECO) keurt hem goed: wat verandert er, waarom en vanaf wanneer.\n\nDan komt de nieuwe revisie vrij in het PDM-systeem en vervalt de oude. Statussen zijn meestal: in bewerking, in review, vrijgegeven, vervallen. Alleen vrijgegeven tekeningen horen op de vloer.',
-        'Het ingangsmoment (effectivity) zegt vanaf wanneer een wijziging geldt: vanaf een datum, een serienummer, een batch, of “eerst voorraad opmaken”.\n\nUitwisselbaarheid (interchangeability) bepaalt het nummer. Past het nieuwe deel nog overal waar het oude zat, met dezelfde vorm, passing en functie, dan is de gangbare regel een nieuwe revisieletter. Zo niet, dan krijgt het een nieuw artikelnummer, anders raken oude en nieuwe delen gemengd in het magazijn. Bedrijven leggen dit vast in hun eigen wijzigingsprocedure.',
-        'Modelgebaseerde definitie (model-based definition, MBD): het 3D-model draagt de maten, toleranties en opmerkingen als PMI (product and manufacturing information); ASME Y14.41 en ISO 16792 beschrijven hoe. Een CMM-programma kan de PMI direct inlezen, zonder overtypen.\n\nMaar de vloer wil vaak nog een 2D-print. Spreken model en tekening elkaar tegen, dan moet het bedrijf hebben vastgelegd welke leidend is, de master. Vraag welke.',
-        'Een eerste-artikelinspectie (first article inspection, FAI) meet de eerste delen tegen elk kenmerk op de tekening. Elk kenmerk krijgt een nummer in een ballonnetje op een kopie, de geballonde tekening, en een regel in het rapport. De luchtvaart gebruikt daarvoor AS9102; de auto-industrie doet het binnen PPAP, uitgelegd in Kwaliteit: de basis.\n\nNa een revisie meet een delta-FAI alleen wat veranderd is, niet het hele deel opnieuw.',
-        'De gebruikelijke fout: de ECN zegt “direct”, maar er liggen 3.000 oude delen in het magazijn, in het onderhanden werk en bij de leverancier, die nog de oude revisie heeft. Engineers willen wijzigingen snel; planners willen ze goedkoop. Allebei hebben ze gelijk, dus het ingangsmoment is een besluit, geen standaardinstelling.\n\nEen scherpe vraag: wat is het ingangsmoment van deze wijziging, en wie heeft voorraad, onderhanden werk en de tekening bij de leverancier gecheckt?',
+      parts: [
+        {
+          id: 'steps',
+          title: 'Van verzoek tot revisie',
+          teach: [
+            'Een tekeningwijziging loopt in stappen. Een ECR (engineering change request, wijzigingsverzoek) vraagt erom. Die wordt beoordeeld op kosten, voorraad en risico. Een ECN (engineering change notice, ook ECO) keurt hem goed: wat verandert er, waarom en vanaf wanneer.\n\nDan komt de nieuwe revisie vrij in het PDM-systeem en vervalt de oude. Statussen zijn meestal: in bewerking, in review, vrijgegeven, vervallen. Alleen vrijgegeven tekeningen horen op de vloer.',
+          ],
+          why: [
+            'Wie een wijziging vraagt, is niet degene die beslist. Een verzoek wordt eerst beoordeeld op wat het kost en raakt, en pas daarna goedgekeurd. Zo is er op elk moment één vrijgegeven versie.',
+          ],
+          simpler: [
+            'Denk aan een verbouwing aan je huis. Je dient eerst een aanvraag in, de gemeente beoordeelt die, en pas met een vergunning mag de aannemer beginnen. Zo gaat een tekeningwijziging ook: eerst een verzoek, dan een goedkeuring, en pas daarna geldt de nieuwe tekening.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'effectivity',
+          title: 'Ingangsmoment en nummer',
+          teach: [
+            'Het ingangsmoment (effectivity) zegt vanaf wanneer een wijziging geldt: vanaf een datum, een serienummer, een batch, of “eerst voorraad opmaken”. Bij een veiligheids-, passings- of klantprobleem geldt hij direct; is de wijziging alleen een gemak, dan kan de oude voorraad nog op.\n\nUitwisselbaarheid bepaalt het nummer. Past het nieuwe deel nog overal waar het oude zat, met dezelfde vorm, passing en functie, dan is de gangbare regel een nieuwe revisieletter. Zo niet, dan krijgt het een nieuw artikelnummer, anders raken oude en nieuwe delen gemengd in het magazijn.',
+          ],
+          why: [
+            'Op de vloer liggen oude delen, in het magazijn en in het onderhanden werk. Het ingangsmoment zegt voor welke delen de nieuwe versie geldt. Past het nieuwe deel niet overal, dan zou één nummer twee delen betekenen.',
+          ],
+          simpler: [
+            'Denk aan zakken voor een stofzuiger. Past de nieuwe versie nog in alle oude stofzuigers, dan blijft het dezelfde zak met een nieuwe versie. Past de nieuwe versie niet meer in de oude stofzuigers, dan krijgt de zak een nieuwe naam en nummer, anders koopt iemand de verkeerde. Het ingangsmoment zegt vanaf wanneer de nieuwe versie telt.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'model',
+          title: '3D-model en eerste artikel',
+          teach: [
+            'Modelgebaseerde definitie (model-based definition, MBD): het 3D-model draagt de maten, toleranties en opmerkingen als PMI (product and manufacturing information); ASME Y14.41 en ISO 16792 beschrijven hoe. Een CMM-programma kan de PMI direct inlezen, zonder overtypen.\n\nMaar de vloer wil vaak nog een 2D-print. Spreken model en tekening elkaar tegen, dan moet het bedrijf hebben vastgelegd welke leidend is, de master. Vraag welke.',
+            'Een eerste-artikelinspectie (first article inspection, FAI) meet de eerste delen tegen elk kenmerk op de tekening. Elk kenmerk krijgt een nummer in een ballonnetje op een kopie, de geballonde tekening, en een regel in het rapport. De luchtvaart gebruikt daarvoor AS9102; de auto-industrie doet het binnen PPAP, de goedkeuringsprocedure voor serieonderdelen.\n\nNa een revisie meet een delta-FAI alleen wat veranderd is, niet het hele deel opnieuw.',
+          ],
+          why: [
+            'Een model met alle eisen is één bron voor machines en software. Een CMM leest de eisen direct, zonder overtypen. Staan model en tekening er allebei, dan kunnen ze elkaar tegenspreken, dus één moet leidend zijn.',
+            'Het eerste deel toont of de hele keten werkt: tekening, programma en gereedschap. Daarom meet je het volledig en nummer je elk kenmerk. Na een kleine wijziging is de rest gelijk, dus meet je alleen het verschil.',
+          ],
+          simpler: [
+            'Denk aan een treinkaartje op je telefoon dat de gegevens al bevat, zodat de poortjes het kunnen lezen zonder dat iemand iets overtypt. Heb je ook een papieren kaartje met een andere tijd erop, dan moet je weten welk kaartje geldt.',
+            'Denk aan een drukker die de eerste proefdruk van een boek bekijkt. Alle pagina’s worden nagelopen en afgevinkt. Is er later alleen een hoofdstuk herschreven, dan hoeft alleen dat hoofdstuk opnieuw nagelopen te worden.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'default',
+          title: 'Het ingangsmoment is een besluit',
+          teach: [
+            'De gebruikelijke fout: de ECN zegt “direct”, maar er liggen 3.000 oude delen in het magazijn, in het onderhanden werk en bij de leverancier, die nog de oude revisie heeft. Engineers willen wijzigingen snel; planners willen ze goedkoop. Allebei hebben ze gelijk, dus het ingangsmoment is een besluit, geen standaardinstelling.\n\nEen scherpe vraag: wat is het ingangsmoment van deze wijziging, en wie heeft voorraad, onderhanden werk en de tekening bij de leverancier gecheckt?',
+          ],
+          why: [
+            'Een wijziging gaat op papier in, maar de delen liggen al ergens. Zolang er oude delen zijn, gaat de wijziging in de praktijk later in. Het ingangsmoment kiest wat er met die oude delen gebeurt.',
+          ],
+          simpler: [
+            'Denk aan een sportclub die een nieuwe regel invoert terwijl er nog leden rondlopen met een pasje van de oude regel. Het besluit is niet alleen dat de regel nieuw is, maar vanaf wanneer ze geldt en wat er met de oude pasjes gebeurt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'ECN 2025-118 brengt beugel 4711-203 van rev C naar rev D: gat Ø9 wordt Ø9,5, zodat de montage makkelijker gaat. Het deel blijft uitwisselbaar. Er liggen 2.400 oude beugels in het magazijn en het onderhanden werk, en de lijn gebruikt er 400 per week: dat is zes weken voorraad. De ECN stelt als ingangsmoment voor: “voorraad opmaken”.',
+            ask: 'Is “voorraad opmaken” hier een goede keuze, en wat moet er verder gebeuren?',
+            reveal: 'Ja. Rev C werkt nog, hij maakt de montage alleen lastiger, dus zes weken oude beugels opmaken kost niets extra.\n\nWel moet de oude voorraad duidelijk als “opmaken” gemarkeerd zijn, en moet het magazijn geen rev C meer bijbestellen. Anders is de nieuwe revisie over zes weken nog steeds niet aan de lijn.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'ECN 2025-118 brengt beugel 4711-203 van rev C naar rev D: gat Ø9 wordt Ø9,5, zodat de montage makkelijker gaat. Het deel blijft uitwisselbaar. Er liggen 1.800 beugels rev C in het magazijn en 600 in het onderhanden werk; de lijn gebruikt er 400 per week. De ECN stelt als ingangsmoment voor: “voorraad opmaken”.',
-        ask: 'Na hoeveel weken komen de rev D-beugels aan de lijn, en wanneer zou “opmaken” de verkeerde keuze zijn?',
-        reveal: 'Oude delen: 1.800 + 600 = 2.400. Bij 400 per week is dat 2.400 / 400 = 6 weken.\n\nHier prima: rev C werkt nog, hij maakt de montage alleen lastiger. “Opmaken” is verkeerd als de wijziging een veiligheids-, passings- of klantprobleem oplost: dan wordt oude voorraad nabewerkt of afgekeurd en geldt de wijziging direct. Hoe dan ook moet de leverancier nú rev D krijgen, anders is zijn volgende levering nog rev C.',
-      },
       said: 'Wat engineers zeggen: “Ingangsmoment is ‘opmaken’. Prima, maar wie heeft het de leverancier verteld? Want hun volgende batch wordt nog op rev C gesneden.”',
       recall: [
         {
-          q: 'Een ECN zegt “voorraad opmaken”. Er liggen 1.500 oude delen in het magazijn en 300 in het onderhanden werk; de lijn gebruikt er 360 per week. Na hoeveel weken komt de nieuwe revisie aan de lijn?',
-          number: 5,
-          tolerance: 0.1,
-          unit: 'weken',
-          hint: 'Tel alle oude delen, in voorraad en onderhanden, en deel door het verbruik per week.',
-          why: '(1.500 + 300) / 360 = 1.800 / 360 = 5 weken.',
+          q: 'Een wijziging lost een veiligheidsprobleem op. Er liggen nog oude delen in het magazijn. Welk ingangsmoment past?',
+          options: [
+            'Voorraad opmaken: weggooien kost te veel',
+            'Pas bij de volgende productiebatch, dan lopen de lijnen niet vast',
+            'Direct: de oude delen worden nabewerkt of afgekeurd',
+            'Over een jaar, zodat leveranciers genoeg tijd krijgen',
+          ],
+          answer: 'Direct: de oude delen worden nabewerkt of afgekeurd',
+          why: 'Bij een veiligheidsprobleem mag geen oud deel meer de vloer op. Opmaken is alleen verstandig als de oude versie nog veilig werkt.',
         },
         {
           q: 'Een ECN zegt ingangsmoment “direct”, maar er zijn nog 3.000 oude delen. Wat is de beste vraag?',
-          options: ['Welke revisieletter krijgt de volgende wijziging van dit deel?', 'Wie heeft voorraad, onderhanden werk en de tekeningkopie van de leverancier gecheckt?', 'Welke engineer tekende de ECR voor deze wijziging?', 'Is het nieuwe artikelnummer vrij in het ERP-systeem van de leverancier?'],
+          options: [
+            'Welke revisieletter krijgt de volgende wijziging van dit deel?',
+            'Wie heeft voorraad, onderhanden werk en de tekeningkopie van de leverancier gecheckt?',
+            'Welke engineer tekende de ECR voor deze wijziging?',
+            'Is het nieuwe artikelnummer vrij in het ERP-systeem van de leverancier?',
+          ],
           answer: 'Wie heeft voorraad, onderhanden werk en de tekeningkopie van de leverancier gecheckt?',
           why: 'Het ingangsmoment is een besluit, geen standaard: de oude delen in voorraad, onderhanden werk en bij de leverancier bepalen wat “direct” kost en wat nagewerkt moet worden.',
         },
         {
           q: 'Je wilt dat een CMM-programma de eisen direct uit het 3D-bestand inleest, zonder overtypen. Wat moet dat bestand dan bevatten?',
-          options: ['PMI: maten, toleranties en opmerkingen in het model zelf', 'Een 2D-print die als bijlage aan het bestand hangt', 'De goedgekeurde ECN en de revisietabel', 'De geballonde tekening van de eerste delen'],
+          options: [
+            'PMI: maten, toleranties en opmerkingen in het model zelf',
+            'Een 2D-print die als bijlage aan het bestand hangt',
+            'De goedgekeurde ECN en de revisietabel',
+            'De geballonde tekening van de eerste delen',
+          ],
           answer: 'PMI: maten, toleranties en opmerkingen in het model zelf',
           why: 'Product and manufacturing information is de maatvoering en de opmerkingen die in het model zelf zijn opgeslagen.',
         },
         {
           q: 'Na een wijziging past een deel niet meer waar het oude zat. Wat heeft het volgens de gangbare regel nodig?',
-          options: ['Een nieuwe revisieletter', 'Een nieuw ingangsmoment, het nummer blijft', 'Een delta-FAI in plaats van een nieuw nummer', 'Een nieuw artikelnummer'],
+          options: [
+            'Een nieuwe revisieletter',
+            'Een nieuw ingangsmoment, het nummer blijft',
+            'Een delta-FAI in plaats van een nieuw nummer',
+            'Een nieuw artikelnummer',
+          ],
           answer: 'Een nieuw artikelnummer',
           why: 'Niet-uitwisselbare delen krijgen een nieuw nummer, zodat oud en nieuw niet gemengd raken in het magazijn.',
+        },
+        {
+          q: 'Zet de stappen van een tekeningwijziging op volgorde.',
+          kind: 'order',
+          items: [
+            'Iemand dient een wijzigingsverzoek (ECR) in',
+            'Het verzoek wordt beoordeeld op kosten, voorraad en risico',
+            'De ECN keurt de wijziging goed, met wat, waarom en vanaf wanneer',
+            'De nieuwe revisie komt vrij en de oude vervalt',
+          ],
+          why: 'Een verzoek komt eerst, dan de beoordeling, dan de goedkeuring in de ECN, en pas daarna komt de nieuwe revisie vrij.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je doet een eerste-artikelinspectie na een revisie. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Je meet één deel en die uitkomst geldt voor de hele serie',
+            'De kenmerken krijgen een nummer in een ballonnetje op een kopie van de tekening',
+            'Je meet de maten met een tolerantie onder 0,1 mm, de rest niet',
+            'Een delta-FAI meet na een revisie het verschil, niet het hele deel opnieuw',
+          ],
+          answers: [
+            'De kenmerken krijgen een nummer in een ballonnetje op een kopie van de tekening',
+            'Een delta-FAI meet na een revisie het verschil, niet het hele deel opnieuw',
+          ],
+          why: 'Een eerste-artikelinspectie meet de eerste delen tegen elk kenmerk, met een nummer per kenmerk. Een delta-FAI meet na een revisie alleen het verschil.',
         },
       ],
       situation: {

@@ -9,22 +9,81 @@ export default {
       pre: [
         {
           q: 'You pick up a drawing at a machine. Where do you look first to know whether it’s the valid version?',
-          options: ['The largest view on the sheet, usually the front', 'The dimension with the tightest tolerance', 'The revision in the title block', 'The print date in the header of the printout'],
+          options: [
+            'The largest view on the sheet, usually the front',
+            'The dimension with the tightest tolerance',
+            'The revision in the title block',
+            'The print date in the header of the printout',
+          ],
           answer: 'The revision in the title block',
           why: 'The title block is the box bottom right; its revision letter says which version you hold. Much drawing-related scrap comes from someone working to an old revision.',
         },
       ],
-      teach: [
-        'A part is shown in orthographic views: flat, straight-on pictures from the front, top and side, each looking from one direction, without perspective.\n\nEurope uses first-angle projection, the US third-angle (ISO 5456-2 describes both). A small symbol of a cone tells you which. Mix them up and you mirror the part: the top view sits below the front view in first angle, above it in third angle.',
-        'A section view shows the inside: an imaginary cut along a line marked A-A with arrows. Hatching, thin diagonal lines, marks the material the cut passes through.\n\nA detail view enlarges a small area, for example “Detail B, scale 5:1”. An isometric view, the 3D-looking picture in a corner, is there for orientation only; you never take dimensions from it.',
-        'Scale says how big the drawing is compared with the real part: 1:2 means drawn at half size, 2:1 at double size.\n\nNever measure off a print with a ruler: paper stretches and prints get shrunk to fit. Read the dimensions, the numbers on the drawing. Many drawings say it outright: “do not scale”.',
-        'The title block, bottom right, is where you start: part number, name, material, scale, projection symbol, the general tolerance, drawn, checked and approved by, and the revision letter. The revision table lists what changed in each revision and when.\n\nThe general tolerance covers every dimension without its own tolerance. Under ISO 2768-m, a 50 mm dimension may be 49.7 to 50.3 mm.',
-        'What goes wrong is rarely reading; it is version control. An old print in a plastic sleeve at the machine beats any procedure. Good plants show drawings on a screen, pulled from the PDM system (the database that holds the released drawings).\n\nEngineers now argue about dropping 2D drawings for a 3D model that carries its own tolerances. A sharp question: when a revision is released, how do the old prints leave the floor?',
+      parts: [
+        {
+          id: 'projection',
+          title: 'Views and projection',
+          teach: [
+            'A part is shown in orthographic views: flat, straight-on pictures from the front, top and side, each looking from one direction, without perspective.\n\nEurope uses first-angle projection, the US third-angle; both are valid. A small cone symbol in the title block, the box at the bottom right of the drawing, says which. Mix them up and you mirror the part: the top view sits below the front view in first angle, above it in third angle.',
+          ],
+          why: [
+            'A view is the part projected onto a flat plane. Europe puts that plane behind the part, the US in front of it, like the wall of a glass box. That moves the top view to a different place.',
+          ],
+          simpler: [
+            'Think of the shadow of a chair on a wall. A shadow is flat and shows only one side. A view is a flat shadow of the part too, from the front, from above or from the side. Which rule decides where each one goes on the sheet is shown by a symbol on the drawing.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'section',
+          title: 'Section, detail, isometric',
+          teach: [
+            'A section view shows the inside: an imaginary cut along a line marked A-A with arrows. Hatching, thin diagonal lines, marks the material the cut passes through.\n\nA detail view enlarges a small area, for example “Detail B, scale 5:1”. An isometric view, the 3D-looking picture in a corner, is there for orientation only; you never take dimensions from it.',
+          ],
+          why: [
+            'A section is an imaginary saw cut: the front piece is taken away and you look into the gap. Only what the cut touches is solid material, so only that gets hatching. Hollow spaces stay empty.',
+          ],
+          simpler: [
+            'Think of a loaf of bread you cut open. On the cut face you see what it is like inside, while the crust stays on the outside. A section does that with the part: you look at what is under the outside, and the material that was cut gets thin diagonal lines.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'scale',
+          title: 'Scale and dimensions',
+          teach: [
+            'Scale says how big the drawing is compared with the real part: 1:2 means drawn at half size, 2:1 at double size.\n\nNever measure off a print with a ruler: paper stretches and prints get shrunk to fit. Read the dimensions, the numbers on the drawing. Many drawings say it outright: “do not scale”.',
+          ],
+          why: [
+            'A big part does not fit a sheet at full size, so the drawing is shrunk or enlarged. The scale says by how much. A print can shrink or stretch too, so only the number on the drawing is reliable.',
+          ],
+          simpler: [
+            'Think of the floor plan of a house. A room does not fit on a sheet at real size, so everything is drawn smaller and the scale says how much smaller. Still, you read the number written next to it and do not reach for a ruler, because a print can shrink.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'stamp',
+          title: 'Title block and version control',
+          teach: [
+            'The title block, bottom right, is where you start: part number, name, material, scale, projection symbol, the general tolerance, drawn, checked and approved by, and the revision letter. The revision table lists what changed in each revision and when.\n\nThe general tolerance covers every dimension without its own tolerance. With general tolerance class m (medium), a 50 mm dimension may for example be 49.7 to 50.3 mm.',
+            'What goes wrong is rarely reading; it is version control. An old print in a plastic sleeve at the machine beats any procedure. Good plants show drawings on a screen, pulled from the PDM system (the database that holds the released drawings).\n\nEngineers now argue about dropping 2D drawings for a 3D model that carries its own tolerances. A sharp question: when a revision is released, how do the old prints leave the floor?',
+          ],
+          why: [
+            'A drawing has many dimensions, and not every one can carry its own tolerance. So one rule covers all dimensions without a tolerance, in a fixed place where you always look first: the title block.',
+            'A print is a copy of one moment. When the drawing changes later, the copy stays the same and goes out of date without showing it. Only a screen that pulls from the archive is always current.',
+          ],
+          simpler: [
+            'Think of the plate on the back of a washing machine with the type, the number and the rules. Everything you need to know about the machine is in one fixed place. The title block of a drawing is such a plate: number, material, scale and the rule for dimensions without a tolerance of their own.',
+            'Think of a printed road map in your car. When the map was printed everything was right, but a new roundabout is not on it. An old print is the same: the drawing has changed since, but the print does not show it. A screen with the latest version does not have that problem.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Drawing 4711-203, bracket, S235 steel (a common structural steel), scale 1:1, general tolerance class m, revision C. The revision table: rev B (March 2024) changed hole Ø8.5 to Ø9; rev C (January 2025) changed the bend radius from R2 to R3.\n\nAt the press brake, the machine that bends sheet metal, the setter works from a printed rev B kept in a plastic sleeve. Result: 400 brackets with R2 bends, rejected at the customer.\n\nThe fix is not “be more careful”: it’s drawings on a screen at the machine, pulled from the PDM system, so only the current revision exists on the floor.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Drawing 4711-203, bracket, S235 steel (a common structural steel), scale 1:1, ISO 2768-m, revision C. The revision table: rev B (March 2024) changed hole Ø8.5 to Ø9; rev C (January 2025) changed the bend radius from R2 to R3.\n\nAt the press brake, the machine that bends sheet metal, the setter works from a printed rev B kept in a plastic sleeve. Result: 400 brackets with R2 bends, rejected at the customer.\n\nThe fix is not “be more careful”: it’s drawings on a screen at the machine, pulled from the PDM system, so only the current revision exists on the floor.',
-      },
       said: 'What engineers say: “Which rev are you working from? Because the R3 came in with rev C and that print says B.”',
       recall: [
         {
@@ -37,21 +96,56 @@ export default {
         },
         {
           q: 'What does hatching (thin diagonal lines) in a view mean?',
-          options: ['Part of the material that still needs finishing work', 'Material that has been cut through in a section', 'An area that is welded on both sides of the joint', 'An edge hidden behind the visible material'],
+          options: [
+            'Part of the material that still needs finishing work',
+            'Material that has been cut through in a section',
+            'An area that is welded on both sides of the joint',
+            'An edge hidden behind the visible material',
+          ],
           answer: 'Material that has been cut through in a section',
           why: 'Hatching shows the solid material where the imaginary cut passes.',
         },
         {
           q: 'A drawing shows three views. How do you know which layout, European or American, they follow?',
-          options: ['From the cone symbol in the title block', 'From the unit of measure, mm or inch', 'From the scale in the title block', 'From the arrows at section A-A'],
+          options: [
+            'From the cone symbol in the title block',
+            'From the unit of measure, mm or inch',
+            'From the scale in the title block',
+            'From the arrows at section A-A',
+          ],
           answer: 'From the cone symbol in the title block',
           why: 'The small cone symbol states the convention; never assume it.',
         },
         {
           q: 'A dimension on the drawing has no tolerance next to it. Where do you find what applies?',
-          options: ['In the revision table', 'In the isometric view', 'The tolerance of the dimension next to it', 'In the general tolerance note in the title block'],
+          options: [
+            'In the revision table',
+            'In the isometric view',
+            'The tolerance of the dimension next to it',
+            'In the general tolerance note in the title block',
+          ],
           answer: 'In the general tolerance note in the title block',
           why: 'The title block states the general tolerance, such as ISO 2768-m.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it says.',
+          kind: 'match',
+          pairs: [
+            ['Section view', 'You look into the part along an imaginary cut'],
+            ['Detail view', 'A small area of the part enlarged'],
+            ['Isometric view', 'A 3D-looking picture, for orientation only'],
+            ['Scale 2:1', 'The part is drawn at double size'],
+          ],
+          why: 'A section looks into the part, a detail enlarges, an isometric picture is for orientation only and 2:1 is double size.',
+        },
+        {
+          q: 'Which details are in the title block of a drawing? Select all that apply.',
+          kind: 'all',
+          options: ['The material of the part', 'The price of the part', 'The scale of the drawing', 'The customer’s order number', 'The revision letter'],
+          answers: ['The material of the part', 'The scale of the drawing', 'The revision letter'],
+          why: 'Material, scale and revision letter belong in the title block. The price and the order size are on the purchase or production order, not on the drawing.',
         },
       ],
       situation: {
@@ -81,49 +175,164 @@ export default {
       pre: [
         {
           q: 'On an assembly drawing, small circles with a number sit at the end of thin lines pointing at the parts. What are they for?',
-          options: ['They mark the points a CMM must probe on the part', 'They show where each weld goes on the frame', 'They count the assembly steps in their order', 'They link each part to its row in the parts list'],
+          options: [
+            'They mark the points a CMM must probe on the part',
+            'They show where each weld goes on the frame',
+            'They count the assembly steps in their order',
+            'They link each part to its row in the parts list',
+          ],
           answer: 'They link each part to its row in the parts list',
           why: 'Each balloon carries the item number of a part; the same number is a row in the parts list with quantity, part number and description.',
         },
       ],
-      teach: [
-        'Every line on a drawing means something, set out in ISO 128. A thick continuous line is a visible edge. A thin dashed line is a hidden line: an edge behind material. A thin chain line, long dash and dot, is a centre line: the axis of a hole or shaft.\n\nThin continuous lines carry dimensions and hatching. A thin line with two dots between the dashes shows a neighbouring part or the far position of a moving part.',
-        'A part drawing (also called a detail drawing) shows one part with every dimension you need to make it. An assembly drawing shows how parts go together. It has few dimensions, mostly the ones that matter after assembly.\n\nEach part gets an item number in a balloon: a small circle on a thin leader line. An exploded view pulls the parts apart along the direction they are assembled, which helps the people building it.',
-        'The parts list is the table on the assembly drawing: item number, quantity, part number, description, and material or standard. A bought standard part has no drawing of its own; its standard name says it all, such as “ISO 4762 M8×25”: a socket head cap screw, M8 thread, 25 mm long.\n\nThe bill of materials (BOM) in the ERP system should match this list; the ERP planning system orders and kits from it, not from the paper.',
-        'General notes apply to the whole drawing unless a dimension says otherwise: “all dimensions in mm”, “break sharp edges”, “unless otherwise specified”, a coating or heat treatment. An assembly drawing may add assembly instructions: a tightening torque, a thread glue, a check after assembly.\n\nRead the notes before you start. They are often where the expensive requirement hides, such as “all edges deburred” on 400 holes.',
-        'The classic failure is not reading but syncing: the drawing gets a new revision, the BOM in the ERP does not, and the kit for assembly comes with the old screw. Balloon numbers reused after a change cause the same mess.\n\nA sharp question: who keeps the ERP BOM in line with the parts list on the drawing, and how many days after a revision is it updated?',
+      parts: [
+        {
+          id: 'lines',
+          title: 'Line types',
+          teach: [
+            'Every line on a drawing means something. A thick continuous line is a visible edge. A thin dashed line is a hidden line: an edge behind material. A thin chain line, long dash and dot, is a centre line: the axis of a hole or shaft.\n\nThin continuous lines carry dimensions and hatching. A thin line with two dots between the dashes shows a neighbouring part or the far position of a moving part.',
+          ],
+          why: [
+            'A drawing is one flat picture, and everything has to fit in it: visible edges, hidden edges, axes. The difference sits in the line itself, thick, dashed or chain, so it is clear without words.',
+          ],
+          simpler: [
+            'Think of a paper craft sheet. You cut along the solid line and fold along the dotted line, and nobody needs to explain it. A drawing works the same way: thick, broken or with dots. That is how you read what is visible, what is hidden and where the centre of a hole is.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'types',
+          title: 'Part and assembly drawings',
+          teach: [
+            'A part drawing (also called a detail drawing) shows one part with every dimension you need to make it. An assembly drawing shows how parts go together. It has few dimensions, mostly the ones that matter after assembly.\n\nEach part gets an item number in a balloon: a small circle on a thin leader line. An exploded view pulls the parts apart along the direction they are assembled, which helps the people building it.',
+          ],
+          why: [
+            'Whoever makes a part needs every dimension. Whoever fits it only wants to know how it fits. So each gets its own drawing, and the balloon with the item number links the two.',
+          ],
+          simpler: [
+            'Think of the instructions of a wardrobe that comes in a box. The booklet shows how the parts go together and gives each part a number. How to saw a board is not in it. An assembly drawing is like that: it shows the fitting, not the making of the separate parts.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'list',
+          title: 'The parts list',
+          teach: [
+            'The parts list is the table on the assembly drawing: item number, quantity, part number, description, and material or standard. A bought standard part has no drawing of its own; its standard name says it all, such as “ISO 4762 M8×25”: a socket head cap screw, M8 thread, 25 mm long.\n\nThe bill of materials (BOM) in the ERP system should match this list; the ERP planning system orders and kits from it, not from the paper.',
+          ],
+          why: [
+            'An assembly consists of parts that keep coming back, like bolts and bearings. A table with quantities saves drawing or counting them. A standard part has a code that describes it fully, so it needs no drawing.',
+          ],
+          simpler: [
+            'Think of a shopping list for a meal: beside the things on it, it says how many you need. The parts list works the same way. You do not have to describe a packet of pasta, the name on the packet says enough. A code for a bolt or bearing says exactly what it is, too.',
+          ],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'notes',
+          title: 'Notes and staying in sync',
+          teach: [
+            'General notes apply to the whole drawing unless a dimension says otherwise: “all dimensions in mm”, “break sharp edges”, “unless otherwise specified”, a coating or heat treatment. An assembly drawing may add assembly instructions: a tightening torque, a thread glue, a check after assembly.\n\nRead the notes before you start. They are often where the expensive requirement hides, such as “all edges deburred” on 400 holes.',
+            'The classic failure is not reading but syncing: the drawing gets a new revision, the BOM in the ERP does not, and the kit for assembly comes with the old screw. Balloon numbers reused after a change cause the same mess.\n\nA sharp question: who keeps the ERP BOM in line with the parts list on the drawing, and how many days after a revision is it updated?',
+          ],
+          why: [
+            'A drawing is one sheet, and what applies to every dimension does not fit next to each one. So it is stated once in the general notes. Whoever skips them often misses the most expensive requirement.',
+            'The drawing and the BOM are two copies of the same list, in two systems. When one changes, the other is wrong until someone updates it. That is why a change must update the ERP system too.',
+          ],
+          simpler: [
+            'Think of the small print at the bottom of a rental contract. It applies to the whole contract unless an article says otherwise, and it often holds the clause that costs the most later. The notes on a drawing are like that: read them before anything else.',
+            'Think of the contacts on your phone and a paper address book. When a friend moves and you change only one of them, you later call the old number. The drawing and the BOM are two such books: they have to be updated together.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Assembly drawing 5520-100, bearing unit, rev D. Parts list: item 1 housing 5520-101, qty 1; item 2 shaft 5520-102, qty 1; item 3 ball bearing 6205-2RS, qty 2; item 4 circlip DIN 471 25×1.2, qty 2; item 5 screw ISO 4762 M8×25, qty 4.\n\nThis week’s order is 60 units: 120 bearings, 120 circlips and 60 × 4 = 240 screws. At the bench the fitter finds M8×20 screws in the kit: the ERP BOM still follows rev C, when the housing flange was thinner. The fix is a check in the change process: the ERP BOM is updated before a revision is released to the floor.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Assembly drawing 5520-100, bearing unit, rev D. Parts list: item 1 housing 5520-101, qty 1; item 2 shaft 5520-102, qty 1; item 3 ball bearing 6205-2RS, qty 2; item 4 circlip DIN 471 25×1.2, qty 2; item 5 screw ISO 4762 M8×25, qty 4.\n\nThis week’s order is 60 units: 120 bearings, 120 circlips and 60 × 4 = 240 screws. At the bench the fitter finds M8×20 screws in the kit: the ERP BOM still follows rev C, when the housing flange was thinner. The fix is a check in the change process: the ERP BOM is updated before a revision is released to the floor.',
-      },
       said: 'What fitters say: “Item five on the drawing says M8 by 25, the kit has twenties. Which one’s right, the paper or the system?”',
       recall: [
         {
-          q: 'An assembly’s parts list shows item 7, a washer, with quantity 6. How many washers do you need for a batch of 45 assemblies?',
-          number: 270,
-          tolerance: 0.5,
-          unit: 'washers',
-          hint: 'Quantity in the parts list is per assembly; scale it up to the batch.',
-          why: '6 per assembly × 45 assemblies = 270 washers.',
+          q: 'A fitter wants to know how two parts go together. A turner wants to know how big the hole in the housing will be. Which drawing does each take?',
+          options: [
+            'The fitter the part drawing, the turner the assembly drawing',
+            'Both the assembly drawing, because it carries the dimensions',
+            'Both the part drawing, because it shows the connections',
+            'The fitter the assembly drawing, the turner the part drawing',
+          ],
+          answer: 'The fitter the assembly drawing, the turner the part drawing',
+          why: 'An assembly drawing shows how parts go together and has few dimensions. A part drawing has every dimension you need to make the part.',
         },
         {
           q: 'What does a thin dashed line in a view show?',
-          options: ['The centre line of a hole or shaft', 'An edge hidden behind material', 'A neighbouring part shown for context', 'A line that carries a dimension'],
+          options: [
+            'The centre line of a hole or shaft',
+            'An edge hidden behind material',
+            'A neighbouring part shown for context',
+            'A line that carries a dimension',
+          ],
           answer: 'An edge hidden behind material',
           why: 'Dashed is hidden; a chain line (dash and dot) is a centre line; a line with two dots shows a neighbouring part.',
         },
         {
           q: 'Where do you find how many of each part go into an assembly?',
-          options: ['In the general notes beside the title block', 'In the title block, right next to the drawing scale', 'In the parts list on the assembly drawing', 'In the exploded view of the assembly, by counting the parts'],
+          options: [
+            'In the general notes beside the title block',
+            'In the title block, right next to the drawing scale',
+            'In the parts list on the assembly drawing',
+            'In the exploded view of the assembly, by counting the parts',
+          ],
           answer: 'In the parts list on the assembly drawing',
           why: 'The parts list gives item number, quantity, part number and description per part.',
         },
         {
           q: 'A ball bearing appears in the parts list as “6205-2RS”. What do you usually expect to find for it?',
-          options: ['Nothing more: it is a standard part named by its code', 'A part drawing of its own, with its full dimensions and tolerances on it', 'A section view of it on the assembly drawing', 'A weld symbol for it on the housing drawing'],
+          options: [
+            'Nothing more: it is a standard part named by its code',
+            'A part drawing of its own, with its full dimensions and tolerances on it',
+            'A section view of it on the assembly drawing',
+            'A weld symbol for it on the housing drawing',
+          ],
           answer: 'Nothing more: it is a standard part named by its code',
           why: 'Bought standard parts are ordered by their standard designation; they have no drawing of their own in your system.',
+        },
+        {
+          q: 'After a change, a designer reuses item number 4 for a different part. What is the risk?',
+          options: [
+            'Old orders, kits and notes that say item 4 now point to the wrong part',
+            'The drawing is automatically declared invalid in the PDM system',
+            'The ERP system refuses the new bill of materials because the number already exists',
+            'Nothing, because an item number is just a number on the drawing itself',
+          ],
+          answer: 'Old orders, kits and notes that say item 4 now point to the wrong part',
+          why: 'An item number is a reference that also lives outside the drawing, in orders and kits. Give it another part and every old reference points to the wrong one.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which details are in a parts list on an assembly drawing? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The item number',
+            'The price per part',
+            'The quantity per assembly',
+            'The order in which the parts are assembled',
+            'The part number',
+            'The description of the part',
+          ],
+          answers: ['The item number', 'The quantity per assembly', 'The part number', 'The description of the part'],
+          why: 'A parts list has item number, quantity, part number, description and material or standard. Costs and assembly sequence are not in it.',
+        },
+        {
+          q: 'Match each term to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Item number', 'Links a part to its line in the list'],
+            ['Exploded view', 'Pulls the parts apart in the direction of assembly'],
+            ['BOM in the ERP', 'Orders and collects the parts per order'],
+            ['General note', 'Applies to the whole drawing unless a dimension says otherwise'],
+          ],
+          why: 'The item number links drawing and list, the exploded view helps the builder, the ERP orders from the BOM and a note applies everywhere.',
         },
       ],
       situation: {
@@ -153,51 +362,171 @@ export default {
       pre: [
         {
           q: 'A hole callout reads “M10”, with nothing after it. What is the thread pitch, the distance between two thread crests?',
-          options: ['The coarse pitch for M10: 1.5 mm', '1.0 mm, because a missing pitch means fine thread', 'You cannot tell without the tolerance class added', 'It depends on the material of the part'],
+          options: [
+            'The coarse pitch for M10: 1.5 mm',
+            '1.0 mm, because a missing pitch means fine thread',
+            'You cannot tell without the tolerance class added',
+            'It depends on the material of the part',
+          ],
           answer: 'The coarse pitch for M10: 1.5 mm',
           why: 'A metric thread without a pitch is the coarse series; a fine thread is written out, such as M10×1.25.',
         },
       ],
-      teach: [
-        'Threads: “M10” is a metric thread of 10 mm nominal diameter with the coarse thread pitch, the distance between two crests, of 1.5 mm. A fine thread is written out: M10×1.25. A tolerance class follows: 6H for an internal thread (capital), 6g for an external one.\n\nA tapped hole callout often reads “M8 – 16 deep, drill Ø6.8 – 20 deep”: the drill goes deeper than the thread. The tap drill is roughly nominal minus pitch: 8 − 1.25 = 6.75, so Ø6.8.',
-        'Holes for screw heads: a counterbore is a flat-bottomed widening so a cap screw head sits below the surface; a countersink is a cone for a flat-head screw. ASME drawings use symbols for both, with a ↧ for depth; ISO drawings often show them in a section or write them out.\n\n“4× Ø9, counterbore Ø15, 9 deep” means four holes for M8 cap screws, each with a pocket for the head.',
-        'The surface texture symbol is a tick with a value, such as Ra 1.6: an average roughness of 1.6 µm. A bar across the tick means material must be removed, by machining; a circle in it means no material may be removed.\n\nISO 21920-1 replaced ISO 1302 for this symbol in 2021, and the drawing now also fixes how the surface is measured. Which process reaches which Ra is in Machining.',
-        'Weld symbols (ISO 2553): an arrow line points to the joint and ends on a reference line. In the European system a dashed line runs beside it, above or below. A symbol on the solid line means the weld is on the arrow side; on the dashed line, the other side.\n\nA triangle is a fillet weld, the weld in a corner between two plates. “a5” means a throat of 5 mm; “z7” a leg length of 7 mm. A flag means weld on site; a circle, all around.',
-        'The expensive mix-up is a versus z. The throat of a fillet is the leg divided by about 1.41 (√2), so z7 is only about a5. Welders who read z5 as a5 put in twice the weld metal; the other way round, the weld is too weak. Weld size and its cost are in Welding and joining.\n\nUS drawings (AWS A2.4) have no dashed line: below the line is arrow side. A sharp question: is this size a or z, and which standard does the drawing use?',
+      parts: [
+        {
+          id: 'thread',
+          title: 'Thread and tapped hole',
+          teach: [
+            'Threads: “M10” is a metric thread of 10 mm nominal diameter with the coarse thread pitch, the distance between two crests, of 1.5 mm. A fine thread is written out: M10×1.25. A tolerance class, like 6H, follows.\n\nA tapped hole callout often reads “M8 – 16 deep, drill Ø6.8 – 20 deep”. The drill is thinner than the thread, because the thread is cut into the wall of the hole. And the drill goes deeper than the thread, so the thread can run over its full length.',
+          ],
+          why: [
+            'A thread is a spiral groove. The pitch is how far a bolt moves forward per turn. Because the coarse series is the standard, a drawing only has to state a deviation: that is then written out.',
+          ],
+          simpler: [
+            'Think of the lid of a jam jar. The thread is a spiral, and as you turn it the lid moves a little further. That little bit is the pitch. A tapped hole is a bit narrower than the thread itself, because the spiral is cut into the wall of the hole.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'holes',
+          title: 'Counterbore and countersink',
+          teach: [
+            'Holes for screw heads: a counterbore is a flat-bottomed widening so a cap screw head sits below the surface; a countersink is a cone for a flat-head screw. ASME drawings use symbols for both, with a ↧ for depth; ISO drawings often show them in a section or write them out.\n\n“4× Ø9, counterbore Ø15, 9 deep” means four holes for M8 cap screws, each with a pocket for the head.',
+          ],
+          why: [
+            'A head that sticks out of the surface keeps catching on things. A recess lets the head sink in. The shape of the head decides which: a cylinder fits a counterbore with a flat bottom, a cone fits a countersink.',
+          ],
+          simpler: [
+            'Think of a glasses case with a recess that has exactly the shape of what goes in it. A counterbore is such a recess for a head with straight sides, a countersink for a head that tapers like a cone. That way the head lies neatly below the surface.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'roughness',
+          title: 'Surface texture symbol',
+          teach: [
+            'The surface texture symbol is a tick with a value, such as Ra 1.6: an average roughness of 1.6 µm. A bar across the tick means material must be removed, by machining; a circle in it means no material may be removed.\n\nISO 21920-1 replaced ISO 1302 for this symbol in 2021, and the drawing now also fixes how the surface is measured.',
+          ],
+          why: [
+            'Every machined surface has small peaks and valleys. Ra is their average height: the lower, the smoother. The symbol also says how the surface must be made, because a machined surface differs from a cast one.',
+          ],
+          simpler: [
+            'Think of sandpaper. Coarse paper leaves deep scratches, fine paper shallow ones. Ra is a number for how deep those scratches are on average. The symbol says whether the surface has to be worked for that, or has to stay as it is.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'weld',
+          title: 'The weld symbol',
+          teach: [
+            'Weld symbols (ISO 2553): an arrow line points to the joint and ends on a reference line. In the European system a dashed line runs beside it, above or below. A symbol on the solid line means the weld is on the arrow side; on the dashed line, the other side.\n\nA triangle is a fillet weld, the weld in a corner between two plates. “a5” means a throat of 5 mm; “z7” a leg length of 7 mm. A flag means weld on site; a circle, all around.',
+          ],
+          why: [
+            'A weld is metal in a corner: the drawing must say where it sits and how big. An arrow points to the joint, and the solid or dashed line the symbol sits on picks the side.',
+          ],
+          simpler: [
+            'Think of a treasure map with an arrow to the spot and a cross on it. The arrow line points to the joint. The symbol says which weld it is, and which side of the reference line it sits on tells which side of the joint the weld goes.',
+          ],
+          ask: ['r3', 'c0', 'c1'],
+        },
+        {
+          id: 'az',
+          title: 'a versus z',
+          teach: [
+            'The expensive mix-up is a versus z. The throat of a fillet is the leg divided by about 1.41 (√2), so z7 is only about a5. Welders who read z5 as a5 put in twice the weld metal; the other way round, the weld is too weak.\n\nUS drawings (AWS A2.4) have no dashed line: below the line is arrow side. A sharp question: is this size a or z, and which standard does the drawing use?',
+          ],
+          why: [
+            'A fillet weld is a small triangle. The a size is its thickness, the z size the length of a leg, and the thickness is about 0.7 times the leg. The same number therefore means two different welds.',
+          ],
+          simpler: [
+            'Think of a square handkerchief folded diagonally into a triangle. The straight side is longer than the distance from the right-angle corner to the fold. A weld also has a leg, z, and a thickness, a. Give the same number for both and the weld with a is smaller.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A frame drawing shows a fillet weld symbol with “z6”, length 2× 150 mm, on the arrow side. The welder lays an a6 fillet weld, because “6 is 6”. A z6 weld has a throat of about 4.2 mm, so the weld laid holds about twice as much weld metal as the drawing asks.',
+            ask: 'What went wrong, and what do you propose so it does not happen again?',
+            reveal: 'The welder read z, the leg length, as a, the throat, and those are different welds. The oversize weld costs extra metal and time, and more heat means more distortion of the frame.\n\nProposal: a card with weld symbols at the welding cells, and a check on every new drawing that says whether it is a or z.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A frame drawing (ISO, European system) shows a fillet weld symbol on the dashed line with “z6”, length 2× 150 mm. In the workshop the welder lays an a6 fillet on the arrow side, because “6 is 6”. The Joining module’s rule: weld metal grows with the throat squared.',
-        ask: 'What two things went wrong, and roughly how much more weld metal went in than the drawing asks?',
-        reveal: 'First, side: a symbol on the dashed line means the other side of the joint, not the arrow side. Second, size: z6 is a leg of 6 mm, so a throat of 6 / 1.41 = 4.2 mm. The welder made a throat of 6 mm.\n\nWeld metal: (6 / 4.2)² = 2.0, so about double, with more heat and distortion. The fix is a short weld-symbol card at the welding cells and the a/z letter checked on every new drawing.',
-      },
       said: 'What welders say: “Is that a z or an a? Because a z-six is basically an a-four, and I’ve been laying sixes all morning.”',
       recall: [
         {
-          q: 'By the rule tap drill ≈ nominal diameter − pitch, what tap drill do you get for M12 with its coarse pitch of 1.75 mm, in mm?',
-          number: 10.25,
-          tolerance: 0.06,
-          unit: 'mm',
-          hint: 'Take the pitch off the nominal diameter of the thread.',
-          why: '12 − 1.75 = 10.25 mm; in practice a standard Ø10.2 drill is used.',
+          q: 'A flat-head screw has to sit flush with the surface. Which hole does the drawing ask for?',
+          options: [
+            'A counterbore: a widening with a flat bottom',
+            'A countersink: a cone-shaped widening',
+            'A tapped hole with a Ø6.8 tap drill',
+            'A through hole with thread over its full depth',
+          ],
+          answer: 'A countersink: a cone-shaped widening',
+          why: 'A flat-head screw has a conical head, so it fits in a countersink. A counterbore is for a head with straight sides, like a socket head cap screw.',
         },
         {
-          q: 'A drawing says “z8” for a fillet weld, and the welder lays an a8 weld instead, because “8 is 8”. What follows?',
-          options: ['The weld is the size the drawing asks for, as 8 is 8', 'The weld is too small, so it can fail under load', 'The weld has more metal than asked, with extra heat and distortion', 'The weld sits on the wrong side of the joint'],
-          answer: 'The weld has more metal than asked, with extra heat and distortion',
-          why: 'z8 is a leg of 8 mm, a throat of about 5.7 mm. An a8 has a throat of 8 mm, so about twice the weld metal goes in, with more heat and distortion.',
+          q: 'A drawing says “a6” for a fillet weld. The welder reads 6 as the leg length and lays a z6 weld. What is the result?',
+          options: [
+            'The weld has the size asked, because 6 is 6',
+            'The weld holds more metal than asked, with extra heat and distortion',
+            'The weld is too small: its throat is smaller than the drawing asks',
+            'The weld is on the other side of the joint than the drawing shows',
+          ],
+          answer: 'The weld is too small: its throat is smaller than the drawing asks',
+          why: 'An a6 asks for a throat of 6 mm. A z6 weld has a throat of about 4 mm: too thin. The other way round, reading z as a, gives too much metal.',
         },
         {
           q: 'A surface texture symbol has a bar across the tick. What does the bar add?',
-          options: ['The surface must be polished to a mirror finish', 'No material may be removed from the surface', 'The value also applies to the adjoining surfaces', 'Material must be removed, by machining'],
+          options: [
+            'The surface must be polished to a mirror finish',
+            'No material may be removed from the surface',
+            'The value also applies to the adjoining surfaces',
+            'Material must be removed, by machining',
+          ],
           answer: 'Material must be removed, by machining',
           why: 'A bar means material removal is required; a circle means it is not allowed.',
         },
         {
           q: 'On an ISO drawing (European system), a weld symbol sits on the dashed line under the reference line. Where is the weld?',
-          options: ['On the arrow side of the joint', 'On the other side from the arrow', 'On both sides of the joint at once', 'Around the whole part, as one closed ring'],
+          options: [
+            'On the arrow side of the joint',
+            'On the other side from the arrow',
+            'On both sides of the joint at once',
+            'Around the whole part, as one closed ring',
+          ],
           answer: 'On the other side from the arrow',
           why: 'Solid line: arrow side. Dashed line: other side. Symbols on both: both sides.',
+        },
+        {
+          q: 'A tapped hole for M8 is drilled at Ø6.8 on the drawing, thinner than the thread. Why?',
+          options: [
+            'The thread is cut into the wall of the hole; with a Ø8 hole there would be nothing left to cut a thread from',
+            'The drill wears while tapping, which makes the hole larger afterwards',
+            'A thinner hole makes the bolt jam, and that makes the joint stronger',
+            'A thinner hole is needed because fine thread is smaller than coarse thread',
+          ],
+          answer: 'The thread is cut into the wall of the hole; with a Ø8 hole there would be nothing left to cut a thread from',
+          why: 'A tap cuts the thread into the material around the hole. The drill therefore makes a core hole smaller than the nominal diameter, so material is left for the thread flanks.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each weld symbol to its meaning.',
+          kind: 'match',
+          pairs: [
+            ['Triangle', 'A fillet weld, in the corner between two plates'],
+            ['Flag', 'Weld on site'],
+            ['Circle', 'Weld all around'],
+            ['a5', 'A throat of 5 mm'],
+          ],
+          why: 'A triangle is a fillet weld, a flag means on site, a circle means all around and a5 is a throat of 5 mm.',
+        },
+        {
+          q: 'Complete the sentence.',
+          kind: 'gap',
+          text: 'In “z7” the 7 is the ___ of the weld, in mm.',
+          accept: ['leg'],
+          choices: ['leg', 'length', 'throat', 'depth'],
+          why: 'A z size is the leg length of the weld; the a size is the thickness.',
         },
       ],
       situation: {
@@ -226,43 +555,115 @@ export default {
       pre: [
         {
           q: 'An engineering change makes a hole slightly bigger; the new part still fits wherever the old one went. What does it usually get?',
-          options: ['A brand-new part number in the ERP system', 'Nothing: small changes need no record', 'A new revision on the same part number', 'A new serial number for the changed parts'],
+          options: [
+            'A brand-new part number in the ERP system',
+            'Nothing: small changes need no record',
+            'A new revision on the same part number',
+            'A new serial number for the changed parts',
+          ],
           answer: 'A new revision on the same part number',
           why: 'If form, fit and function stay interchangeable, the common rule is a new revision; a non-interchangeable change needs a new part number. Companies set their own rule.',
         },
       ],
-      teach: [
-        'A drawing change runs in steps. An ECR (engineering change request) asks for it. It is assessed for cost, stock and risk. An ECN (engineering change notice, also ECO for order) approves it: what changes, why and from when.\n\nThen the new revision is released in the PDM system and the old one becomes obsolete. Release states are typically: in work, in review, released, obsolete. Only released drawings belong on the floor.',
-        'Effectivity says from when a change applies: from a date, a serial number, a batch, or “use up stock first”.\n\nInterchangeability decides the number. If the new part still fits where the old one went, with the same form, fit and function, the common rule is a new revision letter. If not, it needs a new part number, or old and new parts get mixed in stock. Companies write this down in their own change procedure.',
-        'Model-based definition (MBD): the 3D model carries the dimensions, tolerances and notes as PMI (product and manufacturing information); ASME Y14.41 and ISO 16792 set out how. A CMM program can read the PMI directly, without retyping.\n\nBut the floor still often wants a 2D print. When model and drawing disagree, the company must have said which one rules, called the master. Ask which.',
-        'A first article inspection (FAI) measures the first parts against every characteristic on the drawing. Each characteristic gets a number in a balloon on a copy, the ballooned drawing, and a line in the report. Aerospace uses AS9102 for this; automotive does it inside PPAP, explained in Quality basics.\n\nAfter a revision, a delta FAI measures only what changed, not the whole part again.',
-        'The usual failure: the ECN says “immediate”, but 3,000 old parts sit in stock, in work in progress and at the supplier, who still has the old revision. Engineers want changes fast; planners want them cheap. Both are right, so effectivity is a decision, not a default.\n\nA sharp question: what is the effectivity of this change, and who checked stock, work in progress and the supplier’s copy of the drawing?',
+      parts: [
+        {
+          id: 'steps',
+          title: 'From request to revision',
+          teach: [
+            'A drawing change runs in steps. An ECR (engineering change request) asks for it. It is assessed for cost, stock and risk. An ECN (engineering change notice, also ECO for order) approves it: what changes, why and from when.\n\nThen the new revision is released in the PDM system and the old one becomes obsolete. Release states are typically: in work, in review, released, obsolete. Only released drawings belong on the floor.',
+          ],
+          why: [
+            'The person who asks for a change is not the one who decides. A request is first assessed for what it costs and touches, and only then approved. That way there is one released version at any moment.',
+          ],
+          simpler: [
+            'Think of a renovation of your house. You first file an application, the council assesses it, and only with a permit may the builder start. A drawing change goes the same way: first a request, then an approval, and only after that the new drawing applies.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'effectivity',
+          title: 'Effectivity and number',
+          teach: [
+            'Effectivity says from when a change applies: a date, a serial number, a batch, or “use up stock first”. With a safety, fit or customer problem it is immediate; if the change is only a convenience, old stock can be used up.\n\nInterchangeability decides the number. If the new part still fits where the old one went, with the same form, fit and function, the common rule is a new revision letter. If not, it needs a new part number, or old and new parts get mixed in stock.',
+          ],
+          why: [
+            'Old parts are lying around, in the warehouse and in work in progress. The effectivity says which parts the new version applies to. If the new part does not fit everywhere, one number would mean two parts.',
+          ],
+          simpler: [
+            'Think of bags for a vacuum cleaner. If the new version still fits all the old vacuum cleaners, it stays the same bag with a new version. If it no longer fits, it gets a new name and number, otherwise someone buys the wrong one. The effectivity says from when the new version counts.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'model',
+          title: '3D model and first article',
+          teach: [
+            'Model-based definition (MBD): the 3D model carries the dimensions, tolerances and notes as PMI (product and manufacturing information); ASME Y14.41 and ISO 16792 set out how. A CMM program can read the PMI directly, without retyping.\n\nBut the floor still often wants a 2D print. When model and drawing disagree, the company must have said which one rules, called the master. Ask which.',
+            'A first article inspection (FAI) measures the first parts against every characteristic on the drawing. Each characteristic gets a number in a balloon on a copy, the ballooned drawing, and a line in the report. Aerospace uses AS9102 for this; automotive does it inside PPAP, the approval procedure for production parts.\n\nAfter a revision, a delta FAI measures only what changed, not the whole part again.',
+          ],
+          why: [
+            'A model with all the requirements is one source for machines and software. A CMM reads them directly, with no retyping. If both a model and a drawing exist they can contradict each other, so one has to rule.',
+            'The first part shows whether the whole chain works: drawing, program and tooling. So you measure it completely and number each characteristic. After a small change the rest is the same, so you measure only the difference.',
+          ],
+          simpler: [
+            'Think of a train ticket on your phone that already holds the details, so the gates can read it without anyone retyping anything. If you also have a paper ticket with a different time on it, you have to know which ticket counts.',
+            'Think of a printer looking at the first proof of a book. All pages are checked and ticked off. If later only a chapter has been rewritten, only that chapter has to be checked again.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'default',
+          title: 'Effectivity is a decision',
+          teach: [
+            'The usual failure: the ECN says “immediate”, but 3,000 old parts sit in stock, in work in progress and at the supplier, who still has the old revision. Engineers want changes fast; planners want them cheap. Both are right, so effectivity is a decision, not a default.\n\nA sharp question: what is the effectivity of this change, and who checked stock, work in progress and the supplier’s copy of the drawing?',
+          ],
+          why: [
+            'A change takes effect on paper, but the parts are already somewhere. As long as old parts exist, the change takes effect later in practice. The effectivity chooses what happens to those old parts.',
+          ],
+          simpler: [
+            'Think of a sports club that introduces a new rule while members are still walking around with a pass from the old rule. The decision is not only that the rule is new, but from when it applies and what happens to the old passes.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'ECN 2025-118 takes bracket 4711-203 from rev C to rev D: hole Ø9 becomes Ø9.5 to ease assembly. The part stays interchangeable. There are 2,400 old brackets in the warehouse and in work in progress, and the line uses 400 a week: that is six weeks of stock. The ECN proposes effectivity “use up stock”.',
+            ask: 'Is “use up stock” a good choice here, and what else has to happen?',
+            reveal: 'Yes. Rev C still works, it only makes assembly harder, so using up six weeks of old brackets costs nothing extra.\n\nThe old stock does have to be clearly marked “use up”, and the warehouse must stop reordering rev C. Otherwise the new revision is still not at the line in six weeks.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'ECN 2025-118 takes bracket 4711-203 from rev C to rev D: hole Ø9 becomes Ø9.5 to ease assembly. The part stays interchangeable. There are 1,800 rev C brackets in the warehouse and 600 in work in progress; the line uses 400 a week. The ECN proposes effectivity “use up stock”.',
-        ask: 'How many weeks until rev D brackets reach the line, and when would “use up” be the wrong choice?',
-        reveal: 'Old parts: 1,800 + 600 = 2,400. At 400 a week that is 2,400 / 400 = 6 weeks.\n\nFine here: rev C still works, it only makes assembly harder. “Use up” is wrong when the change fixes a safety, fit or customer problem: then old stock is reworked or scrapped and effectivity is immediate. Either way, the supplier must get rev D now, or their next delivery is still rev C.',
-      },
       said: 'What engineers say: “Effectivity is ‘use up’. Fine, but who told the supplier? Because their next batch is still being cut to rev C.”',
       recall: [
         {
-          q: 'An ECN says “use up stock”. There are 1,500 old parts in the warehouse and 300 in work in progress; the line uses 360 a week. After how many weeks does the new revision reach the line?',
-          number: 5,
-          tolerance: 0.1,
-          unit: 'weeks',
-          hint: 'Count all old parts, in stock and in progress, then divide by weekly use.',
-          why: '(1,500 + 300) / 360 = 1,800 / 360 = 5 weeks.',
+          q: 'A change solves a safety problem. There are still old parts in the warehouse. Which effectivity fits?',
+          options: [
+            'Use up stock: scrapping costs too much',
+            'From the next production batch on, so the lines do not stall',
+            'Immediately: the old parts are reworked or rejected',
+            'In a year, so suppliers get enough time',
+          ],
+          answer: 'Immediately: the old parts are reworked or rejected',
+          why: 'With a safety problem no old part may go on the floor any more. Using up stock only makes sense when the old version still works safely.',
         },
         {
           q: 'An ECN says effectivity “immediate”, but 3,000 old parts are still around. What is the best question to ask?',
-          options: ['Which revision letter will the next change to this part get?', 'Who checked stock, work in progress and the supplier’s drawing copy?', 'Which engineer signed the ECR for this change?', 'Is the new part number free in the supplier’s ERP system?'],
+          options: [
+            'Which revision letter will the next change to this part get?',
+            'Who checked stock, work in progress and the supplier’s drawing copy?',
+            'Which engineer signed the ECR for this change?',
+            'Is the new part number free in the supplier’s ERP system?',
+          ],
           answer: 'Who checked stock, work in progress and the supplier’s drawing copy?',
           why: 'Effectivity is a decision, not a default: the old parts in stock, in progress and at the supplier decide what “immediate” costs and what must be reworked.',
         },
         {
           q: 'You want a CMM program to read the requirements straight from the 3D file, without retyping. What must that file contain?',
-          options: ['PMI: tolerances and notes carried in the model itself', 'A 2D print attached to the file', 'The approved ECN and the revision table', 'The ballooned drawing of the first parts'],
+          options: [
+            'PMI: tolerances and notes carried in the model itself',
+            'A 2D print attached to the file',
+            'The approved ECN and the revision table',
+            'The ballooned drawing of the first parts',
+          ],
           answer: 'PMI: tolerances and notes carried in the model itself',
           why: 'Product and manufacturing information is the tolerancing and notes stored in the model itself.',
         },
@@ -271,6 +672,34 @@ export default {
           options: ['A new revision letter', 'A new effectivity date, same number', 'A delta FAI instead of a new number', 'A new part number'],
           answer: 'A new part number',
           why: 'Non-interchangeable parts get a new number so old and new cannot be mixed in stock.',
+        },
+        {
+          q: 'Put the steps of a drawing change in order.',
+          kind: 'order',
+          items: [
+            'Someone files a change request (ECR)',
+            'The request is assessed for cost, stock and risk',
+            'The ECN approves the change, with what, why and from when',
+            'The new revision is released and the old one becomes obsolete',
+          ],
+          why: 'A request comes first, then the assessment, then the approval in the ECN, and only after that the new revision is released.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You do a first article inspection after a revision. Which statements are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'You measure one part and that result holds for the whole series',
+            'The characteristics get a number in a balloon on a copy of the drawing',
+            'You measure the dimensions with a tolerance under 0.1 mm, not the rest',
+            'A delta FAI measures the difference after a revision, not the whole part again',
+          ],
+          answers: [
+            'The characteristics get a number in a balloon on a copy of the drawing',
+            'A delta FAI measures the difference after a revision, not the whole part again',
+          ],
+          why: 'A first article inspection measures the first parts against every characteristic, with a number for each. After a revision a delta FAI measures only the difference.',
         },
       ],
       situation: {
