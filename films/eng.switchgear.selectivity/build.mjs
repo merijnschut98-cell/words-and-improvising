@@ -48,7 +48,7 @@ const spec = {
         nl: 'Bij relais is {t:Tijdselectiviteit|tijdselectiviteit} het meest gebruikt. Het dichtstbijzijnde relais is het snelst, en elk relais erboven wacht net wat langer. Zulke relais staan in onderstations, schakelstations en grote klantstations, niet in gewone netstations.',
         en: 'For relays, {t:Time grading|time grading} is the most common method. The closest relay is fastest, and each relay above it waits a little longer. Such relays sit in substations, switching stations and large customer stations, not in ordinary secondary ones.' } },
       2: { points: ['t2.2'], say: {
-        nl: 'De extra vertraging per stap is de {t:Tijdtrap|tijdtrap}, meestal {n:0.3} tot {n:0.4} seconde. Die dekt de openingstijd van de schakelaar, het naijlen van het relais na de fout en de meetonnauwkeurigheden.',
+        nl: 'De extra vertraging per stap heet de {t:Tijdtrap|tijdtrap}. Die is meestal {n:0.3} tot {n:0.4} seconde en dekt de openingstijd van de schakelaar, het naijlen van het relais na de fout en de meetonnauwkeurigheden.',
         en: 'The extra delay per step is the {t:Grading margin|grading margin}, typically {n:0.3} to {n:0.4} seconds. It covers the opening time of the breaker, the run-on of the relay after the fault and the measuring tolerances.' } },
       3: { points: ['t3.1', 't3.2'], say: {
         nl: 'Dat geeft ook {t:Reservebeveiliging|reservebeveiliging}. Opent de dichtstbijzijnde schakelaar niet, dan schakelt de volgende erboven later alsnog af, met meer klanten zonder stroom. De prijs is snelheid, want bij de bron wacht het relais het langst, terwijl daar de foutstroom het hoogst is. Communicerende relais zijn sneller en blijven selectief, maar hoe ver je dat oprekt is omstreden.',

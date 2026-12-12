@@ -2,7 +2,6 @@
   "about": "Render ratchet (docs/superpowers/plans/2026-12-11-film-split-design.md, section 4): lesson, intro and field films that are wired but have no entry in src/content/courses/films/manifest.json (HTML only). A film is listed exactly while it has no video: render it and remove it here in the same commit; a film without a video that is not listed fails, and so does a listed film that has one.",
   "films": [
     "eng.gridbasics.congestion",
-    "eng.gridbasics.load",
     "eng.gridbasics.path",
     "eng.gridplanning.flex",
     "eng.gridplanning.loadflow",
@@ -13,8 +12,6 @@
     "eng.moulding.cavities",
     "eng.moulding.cooling",
     "eng.moulding.cycle",
-    "eng.switchgear.protection",
-    "eng.switchgear.selectivity",
     "eng.transformers.principle"
   ]
 }

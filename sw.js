@@ -4,7 +4,7 @@
 // module does not upgrade reliably. Reminder texts are precomputed by the page.
 
 const META = 'spraakwater-meta';
-const CACHE = 'vantage-point-v600';
+const CACHE = 'vantage-point-v601';
 // Films (v14b): MP4s from the public Supabase bucket, put here by the page after
 // a first full view (src/ui/film.js, cacheFilm). Never precached; kept across
 // shell versions.
@@ -60,6 +60,7 @@ const SHELL = [
   'src/content/courses/films/eng.maintenance.condition.html', 'src/content/courses/pictures/eng.maintenance.js', 'src/content/courses/films/eng.quality.variation.html', 'src/content/courses/films/eng.quality.capability.html', 'src/content/courses/pictures/eng.quality.js', 'src/content/courses/films/eng.spc.tampering.html', 'src/content/courses/films/eng.spc.tampering.nl.vtt', 'src/content/courses/films/eng.spc.tampering.en.vtt', 'src/content/courses/films/eng.spc.tampering.jpg', 'src/content/courses/pictures/eng.spc.js',
   'src/content/courses/films/eng.mechanics.strength.nl.vtt', 'src/content/courses/films/eng.mechanics.strength.en.vtt', 'src/content/courses/films/eng.mechanics.strength.jpg', 'src/content/courses/films/eng.mechanics.stress.nl.vtt', 'src/content/courses/films/eng.mechanics.stress.en.vtt', 'src/content/courses/films/eng.mechanics.stress.jpg', 'src/content/courses/films/eng.power.motors.nl.vtt', 'src/content/courses/films/eng.power.motors.en.vtt', 'src/content/courses/films/eng.power.motors.jpg',
   'src/content/courses/films/eng.maintenance.condition.nl.vtt', 'src/content/courses/films/eng.maintenance.condition.en.vtt', 'src/content/courses/films/eng.maintenance.condition.jpg', 'src/content/courses/films/eng.quality.variation.nl.vtt', 'src/content/courses/films/eng.quality.variation.en.vtt', 'src/content/courses/films/eng.quality.variation.jpg', 'src/content/courses/films/eng.quality.capability.nl.vtt', 'src/content/courses/films/eng.quality.capability.en.vtt', 'src/content/courses/films/eng.quality.capability.jpg',
+  'src/content/courses/films/eng.gridbasics.load.nl.vtt', 'src/content/courses/films/eng.gridbasics.load.en.vtt', 'src/content/courses/films/eng.gridbasics.load.jpg', 'src/content/courses/films/eng.switchgear.protection.nl.vtt', 'src/content/courses/films/eng.switchgear.protection.en.vtt', 'src/content/courses/films/eng.switchgear.protection.jpg', 'src/content/courses/films/eng.switchgear.selectivity.nl.vtt', 'src/content/courses/films/eng.switchgear.selectivity.en.vtt', 'src/content/courses/films/eng.switchgear.selectivity.jpg',
 ];
 
 self.addEventListener('install', (e) => {

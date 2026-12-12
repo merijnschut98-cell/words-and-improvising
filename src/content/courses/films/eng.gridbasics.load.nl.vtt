@@ -1,0 +1,225 @@
+WEBVTT
+
+1
+00:00:00.809 --> 00:00:02.365
+Een netstation voedt een hele wijk.
+
+2
+00:00:03.052 --> 00:00:05.815
+Niet elke woning gebruikt op hetzelfde moment haar maximum.
+
+3
+00:00:06.808 --> 00:00:09.432
+Toch moet de transformator de drukste avond aankunnen.
+
+4
+00:00:10.086 --> 00:00:10.817
+Hoe bepaal je die?
+
+5
+00:00:12.127 --> 00:00:14.193
+Waarom geef je de capaciteit van een kabel of
+
+6
+00:00:14.228 --> 00:00:17.189
+transformator op in kilovoltampère en niet in kilowatt?
+
+7
+00:00:17.875 --> 00:00:19.129
+Ze dragen alle stroom,
+
+8
+00:00:19.477 --> 00:00:22.983
+ook een deel dat door motoren en elektronica alleen heen en weer stroomt.
+
+9
+00:00:23.695 --> 00:00:26.736
+Dat totaal heet schijnbaar vermogen, en daar rekent het net in.
+
+10
+00:00:27.680 --> 00:00:30.072
+Het nuttige deel is het vermogen in kilowatt.
+
+11
+00:00:30.769 --> 00:00:34.368
+De verhouding tussen de twee is de arbeidsfactor (power factor), of cos phi.
+
+12
+00:00:35.011 --> 00:00:37.345
+Voor woningen meestal 0,9 tot 1.
+
+13
+00:00:38.365 --> 00:00:43.833
+Een transformator van 400 kilovoltampère levert dus zo’n 360 tot 400 kilowatt.
+
+14
+00:00:45.145 --> 00:00:45.900
+Terug naar de wijk.
+
+15
+00:00:46.648 --> 00:00:51.861
+Dit netstation heeft een transformator van 400 kilovoltampère en voedt 150 woningen.
+
+16
+00:00:52.839 --> 00:00:54.383
+Ze pieken niet allemaal tegelijk.
+
+17
+00:00:55.088 --> 00:00:57.607
+De een kookt om zes uur, de ander om half acht.
+
+18
+00:00:58.286 --> 00:00:59.652
+Dat heet gelijktijdigheid (simultaneity),
+
+19
+00:00:59.884 --> 00:01:02.438
+en het is welk deel van ieders maximum tegelijk optreedt.
+
+20
+00:01:03.411 --> 00:01:06.093
+De piekbelasting (peak load) is de hoogste belasting van het jaar,
+
+21
+00:01:06.394 --> 00:01:08.275
+meestal op een koude winteravond.
+
+22
+00:01:08.964 --> 00:01:13.469
+Traditioneel rekenden planners met 1 tot 1,5 kilovoltampère per woning,
+
+23
+00:01:13.712 --> 00:01:16.881
+ver onder de 17 kilovoltampère van de aansluiting.
+
+24
+00:01:17.557 --> 00:01:21.063
+Daarom zijn veel oude laagspanningsnetten relatief licht uitgevoerd.
+
+25
+00:01:22.080 --> 00:01:25.203
+Zo komt de piek op 225 kilovoltampère,
+
+26
+00:01:25.528 --> 00:01:29.719
+en op zijn drukste moment is de transformator voor 56 procent belast.
+
+27
+00:01:31.004 --> 00:01:34.208
+Nu krijgen 50 woningen een warmtepomp van 3 kilowatt.
+
+28
+00:01:34.897 --> 00:01:39.134
+Op een koude avond draaien ze allemaal tegelijk, een gelijktijdigheid van bijna één.
+
+29
+00:01:39.788 --> 00:01:44.212
+Elk draait op zo’n 80 procent, en samen komt er 120 kilovoltampère bij.
+
+30
+00:01:45.207 --> 00:01:48.783
+En 40 woningen laden na het werk een auto op maximaal 11 kilowatt,
+
+31
+00:01:49.015 --> 00:01:50.408
+zo’n 30 procent tegelijk.
+
+32
+00:01:51.054 --> 00:01:53.736
+Dat is nog eens 132 kilovoltampère erbij.
+
+33
+00:01:54.743 --> 00:01:57.959
+De nieuwe piek wordt 477 kilovoltampère.
+
+34
+00:01:58.624 --> 00:02:01.294
+Dat is 119 procent van de transformator.
+
+35
+00:02:02.276 --> 00:02:04.076
+Het jaarverbruik groeit veel minder hard,
+
+36
+00:02:04.296 --> 00:02:05.840
+maar de piek wordt meer dan twee keer zo hoog.
+
+37
+00:02:06.498 --> 00:02:09.002
+Daarom zegt het jaarverbruik van een warmtepomp weinig.
+
+38
+00:02:09.707 --> 00:02:11.771
+Het net voelt de avond, niet het jaar.
+
+39
+00:02:13.004 --> 00:02:15.372
+Op een zonnige middag komt er een piek de andere kant op,
+
+40
+00:02:15.628 --> 00:02:17.602
+want alle daken leveren tegelijk terug.
+
+41
+00:02:18.251 --> 00:02:21.165
+Het net moet ruimte hebben voor pieken waar het nooit voor ontworpen is.
+
+42
+00:02:22.143 --> 00:02:25.475
+De omvormer (inverter) zet de gelijkstroom van de panelen om naar wisselstroom.
+
+43
+00:02:26.120 --> 00:02:27.972
+Hier hangt dat kastje buiten aan de zijgevel.
+
+44
+00:02:28.972 --> 00:02:31.364
+Al die teruglevering duwt de spanning omhoog,
+
+45
+00:02:31.607 --> 00:02:33.383
+het meest aan het eind van een lange kabel.
+
+46
+00:02:34.341 --> 00:02:37.836
+Boven zo’n 253 volt schakelt de omvormer af.
+
+47
+00:02:38.520 --> 00:02:42.444
+Dat is de Europese bovengrens van 230 volt plus 10 procent.
+
+48
+00:02:43.178 --> 00:02:46.125
+Panelen die steeds uitvallen zijn dus vaak een spanningsprobleem,
+
+49
+00:02:46.519 --> 00:02:47.854
+en geen kapotte omvormer.
+
+50
+00:02:49.145 --> 00:02:53.476
+Experts discussiëren over de gelijktijdigheid van warmtepompen en laadpalen.
+
+51
+00:02:54.466 --> 00:02:57.926
+Reken je te laag, dan raakt het net overbelast in de eerste koude week.
+
+52
+00:02:58.593 --> 00:03:01.472
+Reken je te hoog, dan gaan straten jaren te vroeg open.
+
+53
+00:03:02.450 --> 00:03:06.757
+Slim laden spreidt het laden van auto’s over de nacht en kan de piek flink verlagen.
+
+54
+00:03:07.414 --> 00:03:09.272
+Maar dat lukt alleen als mensen het toestaan.
+
+55
+00:03:10.225 --> 00:03:13.604
+Vraag dus altijd op welke gelijktijdigheid dit plan is gebaseerd,
+
+56
+00:03:13.894 --> 00:03:15.334
+en waar dat getal vandaan komt.
