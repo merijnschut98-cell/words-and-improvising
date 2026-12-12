@@ -529,11 +529,36 @@ export default {
           why: 'Het resultaat is het verschil tussen voor en na, dus het voor moet eerst gemeten zijn, op dezelfde manier. De maat achteraf kiezen nodigt uit tot kiezen wat er het beste uitziet, en de oorzaken horen bij Analyse, niet bij het begin van de nulmeting.',
         },
       ],
-      teach: ['In DMAIC gaf Define je een doel: van de waarde van vandaag naar een streefwaarde voor één maat, de projectmaat. In Six Sigma heet die maat vaak Y. Measure zoekt uit wat de waarde van vandaag echt is: de nulmeting, de huidige waarde van de projectmaat, gemeten voordat je iets verandert. Zonder nulmeting heeft de verbetering geen startlijn.', 'Een nulmeting meet je zoals je later weer meet, over een periode die lang genoeg is om de normale schommeling te laten zien, niet één goede of slechte week. Het zijn een paar getallen met hun omstandigheden, zoals “mediaan 8 werkdagen, bereik 3 tot 21, over vier weken en 40 offertes”; de mediaan is de middelste waarde als je ze sorteert. Die periode is de meetperiode.', 'Maak het exact met een operationele definitie: wat telt mee, hoe wordt het gemeten, wanneer en uit welke bron. “Doorlooptijd van een offerte” kan beginnen bij de eerste mail van de klant of bij het moment dat de aanvraag compleet is, en eindigen als de offerte is verstuurd of als de klant hem heeft. Schrijf één zin waarmee twee mensen hetzelfde getal krijgen.', 'Meet voordat je iets verandert en blijf op dezelfde manier meten. Een nulmeting na de eerste veranderingen beschrijft een ander proces. Verandert een definitie tijdens het project, bijvoorbeeld met een nieuw systeem, meet dan een paar weken oud en nieuw naast elkaar, zodat je de twee lijnen kunt koppelen. In Control bewijs je het resultaat tegen dit getal.'],
-      example: {
-        kind: 'worked',
-        text: 'Define stelde het doel: de doorlooptijd van een aansluitofferte moet naar 5 werkdagen. In Measure schrijf je de definitie: doorlooptijd is het aantal werkdagen vanaf het moment dat de aanvraag compleet is, met alle documenten ontvangen, tot het moment dat de offerte naar de klant is verstuurd, genomen uit de tijdstempels in het planningssysteem.\n\nJe meet de 40 offertes die in vier weken zijn verstuurd. De nulmeting is een mediaan van 8 werkdagen, bereik 3 tot 21. Nu heeft het doel een startlijn: van 8 naar 5 werkdagen, aan het eind op dezelfde manier gemeten.',
-      },
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat een nulmeting is',
+          teach: ['In DMAIC gaf Define het project een doel: de tijd tot een aansluitofferte moet van 8 naar 5 werkdagen. Measure zoekt uit wat de waarde van vandaag echt is: de nulmeting, de huidige waarde van de projectmaat, gemeten voordat je iets verandert. De projectmaat is de ene maat waar het doel over gaat; in Six Sigma heet die vaak Y. Zonder nulmeting heeft de verbetering geen startlijn.', 'Een nulmeting meet je zoals je later weer meet, over een periode die lang genoeg is om de normale schommeling te laten zien, niet één goede of slechte week. Het zijn een paar getallen met hun omstandigheden: “mediaan 8 werkdagen, bereik 3 tot 21, over vier weken en 40 offertes”. De mediaan is de middelste waarde als je ze sorteert: bij 3, 5 en 9 werkdagen is dat 5. Die periode is de meetperiode.'],
+          why: ['Een verbetering is een verschil. Het doel zegt waar je naartoe wilt, de nulmeting zegt waar je begint, en alleen samen laten ze zien hoe ver je komt.', 'Eén lange offerte trekt het gemiddelde omhoog, maar niet de middelste waarde. De mediaan beschrijft daarom wat een gewone offerte kost, en het bereik laat zien hoe sterk het schommelt.'],
+          simpler: ['Denk aan een wandeling naar de top van een berg. Het doel is de hoogte van de top. Wie niet weet op welke hoogte hij begint, kan niet zeggen hoeveel hij heeft geklommen.', 'Denk aan je reistijd naar je werk. Meestal ben je er in een half uur, maar één keer per jaar sta je uren in de file. Die ene dag trekt het gemiddelde omhoog; de gewone dag, het midden, blijft een half uur.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'definition',
+          title: 'Eén definitie voor iedereen',
+          teach: ['Twee analisten meten “doorlooptijd van een offerte” uit dezelfde data en komen op 6 en 11 dagen. De een telde vanaf de eerste mail van de klant, de ander vanaf het moment dat de aanvraag compleet was. Maak het exact met een operationele definitie: wat telt mee, hoe wordt het gemeten, wanneer en uit welke bron.', 'Een voorbeeld: “de werkdagen vanaf het moment dat de aanvraag compleet is, met alle documenten ontvangen, tot het moment dat de offerte naar de klant is verstuurd, uit de tijdstempels van het planningssysteem.” Schrijf één zin waarmee twee mensen hetzelfde getal krijgen. Een gevoel (“hoe snel klanten vinden dat ze hun offerte krijgen”) is geen definitie.'],
+          why: ['Een woord als doorlooptijd heeft geen eigen begin en eind. Zolang niemand vastlegt waar het begint en stopt, kiest ieder zijn eigen moment en meten ze verschillende dingen.', 'Een getal is pas te herhalen als iedereen dezelfde stappen volgt om het te maken. Een definitie met moment, bron en eenheid is dat recept.'],
+          simpler: ['Denk aan twee hardlopers op dezelfde afstand. De een start bij het startschot, de ander bij de startlijn. Ze lopen dezelfde race, maar hun tijden verschillen. Pas als je afspreekt wanneer de klok begint, zijn de tijden vergelijkbaar.', 'Denk aan een recept. “Een flinke snuf zout” geeft elke kok een andere soep. “Een theelepel” geeft iedereen dezelfde. Een operationele definitie is de theelepel.'],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'before',
+          title: 'Meten voordat je iets verandert',
+          teach: ['Meet voordat je iets verandert en blijf op dezelfde manier meten. Een nulmeting na de eerste snelle verbeteringen beschrijft een ander proces: de startlijn ligt dan te gunstig en het latere resultaat lijkt kleiner. Verandert een definitie tijdens het project, bijvoorbeeld met een nieuw systeem, meet dan een paar weken oud en nieuw naast elkaar, zodat je de twee lijnen kunt koppelen. In Control bewijs je het resultaat tegen dit getal.'],
+          why: ['Elke verandering schuift het proces al op. Meet je daarna, dan vergelijk je het eind met een tussenstand in plaats van met de start.'],
+          simpler: ['Denk aan afvallen. Je weegt je pas nadat je al twee weken gezond eet. Dan ligt je eerste weging lager dan je echte beginpunt, en wat je kwijt bent, lijkt kleiner dan het is.'],
+          example: {
+            kind: 'worked',
+            text: 'Define stelde het doel: de doorlooptijd van een aansluitofferte moet naar 5 werkdagen. In Measure schrijf je de definitie: doorlooptijd is het aantal werkdagen vanaf het moment dat de aanvraag compleet is, met alle documenten ontvangen, tot het moment dat de offerte naar de klant is verstuurd, genomen uit de tijdstempels in het planningssysteem.\n\nJe meet de 40 offertes die in vier weken zijn verstuurd. De nulmeting is een mediaan van 8 werkdagen, bereik 3 tot 21. Nu heeft het doel een startlijn: van 8 naar 5 werkdagen, aan het eind op dezelfde manier gemeten.',
+          },
+          ask: ['r1', 'c1'],
+        },
+      ],
       said: 'Wat je hoort in projecten: “We weten allemaal dat het traag is. Laten we beginnen met veranderen en later naar het resultaat kijken.”',
       recall: [
         {
@@ -563,6 +588,26 @@ export default {
           why: 'Uit dezelfde data komt zo’n verschil van een ander begin- of eindpunt. Steekproefgrootte en een verkeerd systeem geven andere verschijnselen, en doorlooptijd is te meten als hij gedefinieerd is.',
         },
       ],
+      practice: [
+        {
+          q: 'Je legt een collega uit hoe je de nulmeting opschrijft. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Projectmaat', 'De ene maat waar het doel over gaat'],
+            ['Nulmeting', 'De huidige waarde van die maat, gemeten voordat je iets verandert'],
+            ['Mediaan', 'De middelste waarde als je ze sorteert'],
+            ['Meetperiode', 'De periode waarover je meet, lang genoeg voor de normale schommeling'],
+          ],
+          why: 'De projectmaat is waar het doel over gaat en de nulmeting is zijn waarde van vandaag. De mediaan is de middelste waarde en de meetperiode moet de normale schommeling laten zien.',
+        },
+        {
+          q: 'Je wilt de nulmeting van de tijd tot offerte vastleggen. Wat hoort bij een goede nulmeting? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een meting na de eerste snelle verbeteringen', 'Een definitie van begin- en eindmoment, zodat twee mensen hetzelfde getal krijgen', 'Een gevoel over hoe snel klanten hun offerte krijgen', 'Een periode die de normale schommeling laat zien', 'Eén goede week, want dan zijn de getallen schoon'],
+          answers: ['Een definitie van begin- en eindmoment, zodat twee mensen hetzelfde getal krijgen', 'Een periode die de normale schommeling laat zien'],
+          why: 'Een definitie van begin en eind en een periode met de normale schommeling maken de nulmeting herhaalbaar. Na snelle verbeteringen, op een schatting of in één goede week meet je niet het proces van vandaag.',
+        },
+      ],
       situation: {
         scene: 'De sponsor zegt: “We weten al dat het traag is. Begin deze week met de veranderingen, en aan het eind meten we hoeveel beter het is geworden.” Je weet dat er nog geen nulmeting is.',
         ask: 'Wat zeg je?',
@@ -578,19 +623,19 @@ export default {
       terms: [
         {
           term: 'Projectmaat',
-          def: 'De ene maat in het doel van de projectopdracht, van de waarde van vandaag naar een streefwaarde; in Six Sigma vaak Y genoemd.',
+          def: 'De ene maat in het doel van de projectopdracht, vaak Y genoemd.',
         },
         {
           term: 'Nulmeting',
-          def: 'De huidige waarde van de projectmaat, gemeten vóór elke verandering en op de manier waarop er later weer gemeten wordt.',
+          def: 'De huidige waarde van de projectmaat, gemeten vóór je iets verandert.',
         },
         {
           term: 'Operationele definitie',
-          def: 'Wat meetelt, hoe het wordt gemeten, wanneer en uit welke bron, in een zin die twee mensen met hetzelfde resultaat kunnen volgen.',
+          def: 'Wat meetelt, hoe het wordt gemeten, wanneer en uit welke bron, zo dat twee mensen hetzelfde getal krijgen.',
         },
         {
           term: 'Meetperiode',
-          def: 'De periode die de nulmeting beslaat, lang genoeg om de normale schommeling te laten zien.',
+          def: 'De periode die de nulmeting beslaat, lang genoeg voor de normale schommeling.',
         },
       ],
     },
@@ -606,18 +651,42 @@ export default {
           why: 'Een uitsplitsing die niet is vastgelegd krijg je niet terug, en dan moet de nulmeting opnieuw. Het systeem heeft ze misschien niet, en alleen bij de traagste offertes vastleggen vertekent de vergelijking.',
         },
       ],
-      teach: ['Een dataverzamelplan is een tabel van één pagina, één rij per maat. De kolommen: wat precies, met de definitie; bron; wie verzamelt; hoe lang en hoeveel; en hoe vastgelegd, op een turflijst met de hand of als export. Leg naast de projectmaat de uitsplitsingen nu vast, zoals aanvraagtype, regio, ploeg of product: achteraf krijg je ze niet terug en moet de nulmeting opnieuw. Kies ze uit je wandeling en uit de theorieën van de mensen die het werk doen.', 'Bestaande data of met de hand verzamelen? Systeemdata is goedkoop en dekt veel items, maar legt vast wat mensen boekten, met de definities van dat systeem. Met de hand verzamelen kost dagen maar volgt jouw definitie. Gebruik systeemdata als de definitie overeenkomt met de jouwe en tien items die je controleerde ermee kloppen. Een mengvorm is gebruikelijk: het systeem voor de maat, met de hand voor de redenen erachter.', 'Hoeveel en hoe lang? Tel wat je aankunt: 20 werkdagen met zo’n 10 aanvragen per dag geven 200 records, genoeg voor twee of drie uitsplitsingen, niet voor tien. Voor een run chart is 20 tot 30 punten in tijdvolgorde een werkbaar minimum. Zeldzame gebeurtenissen vragen veel meer: veel praktijkmensen willen minstens 20 gebeurtenissen in de nulmeting; het is een vuistregel, geen wet. Blijven de aantallen klein, verleng dan de periode in plaats van de eis te verlagen.', 'Seizoenen en eenmalige weken. Zomerweken zeggen weinig over de winterpiek: plan de periode zo dat ze een normale tijd dekt, of zeg welk seizoen ze mist. Een storing, een vakantie of een storm ken je bij het plannen vaak al. Schrijf in het plan hoe je zo’n week markeert, met de reden, zodat je niet achteraf hoeft te gokken. Of de week meetelt, beoordeel je wanneer je de nulmeting laat tekenen.', 'Test het plan. Draai het een dag of twee met de persoon die gaat verzamelen. Werkt de definitie op echte items? Past de turflijst op één pagina? Heeft de bron de tijdstempels waarop je rekende? Test eerst en begin dan aan de vier weken. Een onleesbaar plan geeft onbruikbare data, en vier weken kun je niet overdoen.'],
-      pictures: [
+      parts: [
         {
-          id: 'pm.measure.plan.table',
-          after: 'example',
-          alt: 'Tabel van een dataverzamelplan met drie rijen: doorlooptijd, aanvraagtype en regio, elk met zijn bron en wie het vastlegt.',
+          id: 'table',
+          title: 'Het plan op één pagina',
+          teach: ['Je gaat de doorlooptijd van offertes verzamelen. Wie legt wat vast, waar haalt hij het vandaan en hoe lang? Het antwoord is het dataverzamelplan: een tabel van één pagina, één rij per maat. De kolommen: wat precies, met de definitie; bron; wie verzamelt; hoe lang en hoeveel; en hoe vastgelegd, op een turflijst met de hand of als export. Leg naast de projectmaat ook uitsplitsingen vast, zoals aanvraagtype of regio.', 'Systeemdata is goedkoop en dekt veel items, maar legt vast wat mensen boekten, met de definities van dat systeem. Met de hand verzamelen kost dagen maar volgt jouw definitie. Gebruik systeemdata als de definitie overeenkomt met de jouwe en tien items die je controleerde ermee kloppen. Een mengvorm is gebruikelijk: het systeem voor de maat, met de hand voor de redenen erachter.'],
+          why: ['Een uitsplitsing is een eigenschap van het item zelf, zoals zijn type. Wie die niet bij het item opschrijft, kan hem later niet meer terugvinden en moet opnieuw meten.', 'Een systeem is gebouwd voor werk, niet voor jouw vraag. Het bewaart wat voor het werk nodig was, dus je moet controleren of dat bij jouw definitie past.'],
+          simpler: ['Denk aan een boodschappenbonnetje. Wie bij het afrekenen alleen het totaal noteert, kan later niet meer zien hoeveel de groenten kostten. Wat je niet per item opschrijft, krijg je niet terug.', 'Denk aan de kassabon van de supermarkt. Die is gratis en compleet, maar zegt alleen wat er gekocht is. Wil je weten waarom iemand het kocht, dan moet je het hem zelf vragen.'],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'amount',
+          title: 'Hoeveel en hoe lang',
+          teach: ['Tel wat je aankunt: 20 werkdagen met zo’n 10 aanvragen per dag geven 200 records, genoeg voor twee of drie uitsplitsingen, niet voor tien. Voor een run chart, een lijn van punten in tijdvolgorde, is 20 tot 30 punten een werkbaar minimum. Zeldzame gebeurtenissen vragen veel meer: veel praktijkmensen willen minstens 20 gebeurtenissen in de nulmeting; het is een vuistregel, geen wet. Blijven de aantallen klein, verleng dan de periode in plaats van de eis te verlagen.', 'Zomerweken zeggen weinig over de winterpiek: plan de periode zo dat ze een normale tijd dekt, of zeg welk seizoen ze mist. Een storing, een vakantie of een storm ken je bij het plannen vaak al. Schrijf in het plan hoe je zo’n week markeert, met de reden. Of de week meetelt, beoordeel je wanneer je de nulmeting laat tekenen.'],
+          why: ['Elke uitsplitsing verdeelt je records over groepen. Met 200 records en tien groepen houd je twintig per groep over, te weinig om een echt verschil van toeval te onderscheiden.', 'Een nulmeting moet laten zien wat normaal is. Valt de periode in een ongewone tijd, dan beschrijf je die tijd en niet het proces.'],
+          simpler: ['Denk aan een peiling onder twintig mensen. Splits je ze in tien groepen, dan heb je er twee per groep. Daar kun je niets over zeggen. Hoe meer groepen je maakt, hoe meer mensen je nodig hebt.', 'Denk aan het meten van je energieverbruik alleen in de zomer. Je weet dan wat je in juli verbruikt, niet wat de winter kost. De periode die je kiest, bepaalt wat je meet.'],
+          pictures: [
+            {
+              id: 'pm.measure.plan.table',
+              alt: 'Tabel van een dataverzamelplan met drie rijen: doorlooptijd, aanvraagtype en regio, elk met zijn bron en wie het vastlegt.',
+            },
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Het plan voor de doorlooptijd van offertes bij de netbeheerder. De doorlooptijd in werkdagen komt uit de tijdstempels van het planningssysteem, op tien items met de hand gecontroleerd, en wordt vastgelegd door de dienstdoende planner. Het aanvraagtype komt van het aanvraagformulier en wordt vastgelegd door de dienstdoende planner. De regio komt van de postcode in het systeem en heeft niemand nodig.\n\nHoe lang: 20 werkdagen. Hoeveel: zo’n 10 aanvragen per dag, dus ongeveer 200 records, geteld per team en niet per persoon. Hoe vastgelegd: één regel per aanvraag op een turflijst en elke vrijdag een export.',
+          },
+          ask: ['r0', 'r3', 'c1'],
+        },
+        {
+          id: 'test',
+          title: 'Test het plan',
+          teach: ['Draai het een dag of twee met de persoon die gaat verzamelen. Werkt de definitie op echte items? Past de turflijst op één pagina? Heeft de bron de tijdstempels waarop je rekende? Test eerst en begin dan aan de vier weken. Een onleesbaar plan geeft onbruikbare data, en vier weken kun je niet overdoen.'],
+          why: ['Fouten in een plan zie je pas als iemand het met echt werk probeert. Een test van twee dagen kost weinig, terwijl een fout die pas in week drie opvalt de hele periode kost.'],
+          simpler: ['Denk aan een nieuwe vragenlijst die je naar duizend mensen wilt sturen. Je laat hem eerst door twee collega’s invullen. Zij vinden de vraag die niemand begrijpt, voordat duizend mensen hem verkeerd invullen.'],
+          ask: ['r2'],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Het plan voor de doorlooptijd van offertes bij de netbeheerder. De doorlooptijd in werkdagen komt uit de tijdstempels van het planningssysteem, op tien items met de hand gecontroleerd, en wordt vastgelegd door de dienstdoende planner. Het aanvraagtype komt van het aanvraagformulier en wordt vastgelegd door de dienstdoende planner. De regio komt van de postcode in het systeem en heeft niemand nodig.\n\nHoe lang: 20 werkdagen. Hoeveel: zo’n 10 aanvragen per dag, dus ongeveer 200 records, geteld per team en niet per persoon. Hoe vastgelegd: één regel per aanvraag op een turflijst en elke vrijdag een export.',
-      },
       said: 'Wat je hoort in projecten: “We hebben het systeem. Haal gewoon alles eruit en zoek het achteraf uit.”',
       recall: [
         {
@@ -647,6 +716,26 @@ export default {
           why: 'Het aantal records volgt uit wat je wilt kunnen zien, dus je verlengt de periode. Gemiddelden en geheugen verzinnen data, en 60 records zijn misschien te weinig om uit te splitsen.',
         },
       ],
+      practice: [
+        {
+          q: 'Je legt een dataverzamelplan uit aan een verzamelaar. Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Bron', 'Waar het getal vandaan komt, zoals het planningssysteem'],
+            ['Uitsplitsing', 'Een eigenschap van elk item, zoals aanvraagtype of regio'],
+            ['Turflijst', 'Een lijst waarop de verzamelaar per item een regel noteert'],
+            ['Mengvorm', 'Het systeem voor de maat, met de hand voor de redenen erachter'],
+          ],
+          why: 'De bron is waar het getal vandaan komt en de uitsplitsing is een eigenschap van het item. De turflijst is wat de verzamelaar invult, en een mengvorm combineert systeem en handwerk.',
+        },
+        {
+          q: 'Je plant de periode van een nulmeting. Welke keuzes zijn verstandig? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De eis verlagen tot de records die je hebt', 'Bij weinig gebeurtenissen de periode verlengen', 'Een stormweek markeren met de reden', 'Tien uitsplitsingen vastleggen bij 200 records', 'Zeggen welk seizoen de periode mist'],
+          answers: ['Bij weinig gebeurtenissen de periode verlengen', 'Een stormweek markeren met de reden', 'Zeggen welk seizoen de periode mist'],
+          why: 'Bij kleine aantallen verleng je de periode, een ongewone week markeer je met de reden en een gemist seizoen zeg je erbij. De eis verlagen of te veel uitsplitsingen geeft te weinig records per groep.',
+        },
+      ],
       situation: {
         scene: 'De teamleider van de planners zegt: “We hebben geen tijd voor turflijsten. IT kan je een export van alles geven, en jij zoekt het uit.” In de export staat geen aanvraagtype.',
         ask: 'Wat zeg je?',
@@ -662,15 +751,15 @@ export default {
       terms: [
         {
           term: 'Dataverzamelplan',
-          def: 'Een tabel van één pagina met per maat de definitie, bron, wie verzamelt, hoe lang, hoeveel en hoe vastgelegd.',
+          def: 'Een tabel van één pagina met per maat de definitie, bron, verzamelaar, duur en aantal, en hoe het wordt vastgelegd.',
         },
         {
           term: 'Turflijst',
-          def: 'Een eenvoudige lijst waarop een verzamelaar tijdens het werk per item een regel afvinkt of schrijft (check sheet).',
+          def: 'Een eenvoudige lijst waarop een verzamelaar tijdens het werk per item een regel noteert.',
         },
         {
           term: 'Uitsplitsing',
-          def: 'Een factor die naast de maat wordt vastgelegd, zoals aanvraagtype of regio, zodat Analyse de data erop kan snijden.',
+          def: 'Een eigenschap die je naast de maat vastlegt, zoals aanvraagtype of regio, zodat je later kunt vergelijken.',
         },
       ],
     },
@@ -686,13 +775,38 @@ export default {
           why: 'Zodra het oude systeem uitgaat, is de huidige stand niet meer te meten, en “minstens zo goed als eerst” heeft dan geen getal. De business case hoort bij Define, eisen bij het ontwerp en oorzaken bij Analyse.',
         },
       ],
-      teach: ['Niet elk project verbetert een lopend proces. Een opleverproject, zoals een lijnverhuizing, een ERP-uitrol of een nieuw onderstation, levert iets nieuws op en loopt toch langs de vijf fasen van DMAIC. In Measure verandert dan de vraag: niet “wat is het probleem in getallen”, maar “wat doet het huidige proces dat het nieuwe niet mag verliezen”.', 'Meet de huidige situatie die je niet mag verliezen. Bij een lijnverhuizing zijn dat doorvoer en kwaliteit vóór de verhuizing, bij een ERP-overgang doorlooptijd, servicegraad en de rapporten en koppelingen waarop mensen leunen, bij een omschakeling de capaciteit. Meet met de definities en het systeem van nu, vóór het project iets verandert. Daarna is er geen oud getal meer om aan te toetsen.', 'Maak er acceptatiecriteria van. “Minstens zo goed als eerst” is pas toetsbaar met een getal: haalt familie C nu 20 werkdagen, dan is het criterium ten hoogste 20 werkdagen, gemeten met dezelfde definitie. Zet bij elke maat het getal, de bron en wie het meet. Sponsor en proceseigenaar tekenen. Wat bewust slechter mag worden, schrijf je er ook bij.', 'Houd Measure licht, maar apart. Je hebt geen kaart van alles en geen maanden data nodig: kies de paar maten die de klant of de werkvloer voelt, haal ze uit het oude systeem en controleer tien items met de hand. Vraag de planners wat ze naast het systeem doen, zoals een eigen spreadsheet. Dat is vaak wat het nieuwe systeem vergeet.', 'Wanneer kom je door de fasepoort? Als elke maat een getal heeft met definitie en bron, elk getal een acceptatiecriterium is geworden en sponsor en proceseigenaar de lijst hebben getekend. Is iets niet te meten, zeg dat dan bij de fasepoort: het project wordt dan later getoetst op een afgesproken schatting, niet op een getal dat er nooit was.'],
-      example: {
-        kind: 'faded',
-        text: 'De netbeheerder zet familie C over op een nieuw aanvraagsysteem, over zes weken. Nu: 1.500 aanvragen per jaar, zo’n 30 per week, doorlooptijd 20 werkdagen, 1 op de 5 aanvragen komt terug voor ontbrekende gegevens en de planners gebruiken twee weekrapporten. De sponsor zegt: “Het oude systeem gaat uit, meten heeft geen zin. Het nieuwe is beter.”',
-        ask: 'Wat meet je in Measure, en welke acceptatiecriteria zet je erop?',
-        reveal: 'Haal uit het oude systeem de doorlooptijd (20 werkdagen), het aandeel terugkomers (20%) en de doorvoer (30 per week), met de definities van nu, en controleer tien items met de hand. Bij 30 per week en 4 weken doorlooptijd staan er zo’n 120 aanvragen open. Staan er na de overgang bij dezelfde doorvoer 150 open, dan is de doorlooptijd 5 weken en dus slechter.\n\nZet elke maat om in een criterium: doorlooptijd ten hoogste 20 werkdagen, terugkomers ten hoogste 20%, doorvoer minstens 30 per week, beide weekrapporten bruikbaar. Sponsor en proceseigenaar tekenen. Vier dagen werk is genoeg, want je hoeft alleen de stand van nu vast te leggen.',
-      },
+      parts: [
+        {
+          id: 'deliver',
+          title: 'Meten als je iets nieuws oplevert',
+          teach: ['De netbeheerder zet familie C, de warmtepompaanvragen, over op een nieuw aanvraagsysteem. De sponsor zegt: “Dit is geen verbeterproject, dus meten heeft geen zin.” Toch loopt ook een opleverproject (een lijnverhuizing, een ERP-uitrol, een nieuw onderstation) langs de vijf fasen van DMAIC. In Measure verandert de vraag: niet “wat is het probleem in getallen”, maar “wat doet het huidige proces dat het nieuwe niet mag verliezen”.', 'Meet de huidige situatie die je niet mag verliezen: bij een lijnverhuizing doorvoer en kwaliteit, bij een omschakeling de capaciteit, bij een nieuw aanvraagsysteem de doorlooptijd, het aandeel terugkomers en de rapporten waarop planners leunen. Gebruik de definities en het systeem van nu, vóór het project iets verandert. Houd het licht: de paar maten die de klant of de werkvloer voelt, tien items met de hand gecontroleerd.'],
+          why: ['Een opleverproject verandert een werkend proces. Wat het oude proces goed deed, valt weg als niemand het kent, dus je legt het vast voordat het verdwijnt.', 'Na de overgang bestaat het oude systeem niet meer, dus je kunt er niets meer uit halen. Het moment om te meten is daarom vóór de omschakeling.'],
+          simpler: ['Denk aan een verhuizing. Voordat je het oude huis verlaat, noteer je welke apparaten er werken en welke kasten je gebruikt. Pas in het nieuwe huis merk je wat je mist.', 'Denk aan een foto van je bureau voordat je gaat verhuizen. Na de verhuizing kun je er niet meer naar kijken. Wie niet fotografeert voordat het oude weg is, kan nooit vergelijken.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'criteria',
+          title: 'Van getal naar acceptatiecriterium',
+          teach: ['“Minstens zo goed als eerst” is pas toetsbaar met een getal. Haalt familie C nu 20 werkdagen en komt 1 op de 5 aanvragen terug, dan zijn de acceptatiecriteria: doorlooptijd ten hoogste 20 werkdagen en terugkomers ten hoogste 20%, gemeten met dezelfde definities. Zet bij elke maat het getal, de bron en wie het meet. Sponsor en proceseigenaar tekenen. Wat bewust slechter mag worden, schrijf je erbij.', 'Hoe lang iets duurt, volgt uit hoeveel er openstaat. Staan er 120 aanvragen open bij een doorvoer van 30 per week, dan is de doorlooptijd 4 weken. Staan er na de overgang bij dezelfde doorvoer 150 open, dan is de doorlooptijd 5 weken en dus slechter, ook al lijkt het nieuwe systeem sneller.'],
+          why: ['Een criterium van woorden (“beter”, “prettig”) laat iedereen zijn eigen oordeel. Met een getal, een bron en een definitie kan niemand er later anders over denken.', 'Wat openstaat moet door dezelfde doorvoer heen. Bij gelijke doorvoer duurt elke extra aanvraag in de rij daarom een stukje langer.'],
+          simpler: ['Denk aan een afspraak met een aannemer: “de keuken wordt minstens zo mooi als eerst.” Dat leidt tot ruzie. Zeg je “de keuken heeft evenveel kasten als de oude”, dan kun je tellen.', 'Denk aan een rij bij de kassa. Hoe meer mensen in de rij, bij dezelfde kassasnelheid, hoe langer je wacht. Het aantal in de rij en de snelheid van de kassa bepalen samen de wachttijd.'],
+          example: {
+            kind: 'faded',
+            text: 'De netbeheerder zet familie C over op een nieuw aanvraagsysteem, over zes weken. Nu: 1.500 aanvragen per jaar, zo’n 30 per week, doorlooptijd 20 werkdagen, 1 op de 5 aanvragen komt terug voor ontbrekende gegevens en de planners gebruiken twee weekrapporten. De sponsor zegt: “Het oude systeem gaat uit, meten heeft geen zin. Het nieuwe is beter.”',
+            ask: 'Wat meet je in Measure, en welke acceptatiecriteria zet je erop?',
+            reveal: 'Haal uit het oude systeem de doorlooptijd (20 werkdagen), het aandeel terugkomers (20%) en de doorvoer (30 per week), met de definities van nu, en controleer tien items met de hand. Bij 30 per week en 4 weken doorlooptijd staan er zo’n 120 aanvragen open. Staan er na de overgang bij dezelfde doorvoer 150 open, dan is de doorlooptijd 5 weken en dus slechter.\n\nZet elke maat om in een criterium: doorlooptijd ten hoogste 20 werkdagen, terugkomers ten hoogste 20%, doorvoer minstens 30 per week, beide weekrapporten bruikbaar. Sponsor en proceseigenaar tekenen. Vier dagen werk is genoeg, want je hoeft alleen de stand van nu vast te leggen.',
+          },
+          ask: ['r0', 'r1', 'c1'],
+        },
+        {
+          id: 'hidden',
+          title: 'Wat nergens staat',
+          teach: ['Vraag de planners wat ze naast het systeem doen, zoals een eigen spreadsheet met wachtrijen per aanvraagtype. Dat is vaak wat het nieuwe systeem vergeet. Ga na wat de spreadsheet doet dat het systeem niet doet en neem dat als eis op voor de oplevering.', 'Wanneer kom je door de fasepoort? Als elke maat een getal heeft met definitie en bron, elk getal een acceptatiecriterium is geworden en sponsor en proceseigenaar (de manager die het proces beheert) de lijst hebben getekend. Is iets niet te meten, zeg dat dan bij de fasepoort: het project wordt dan later getoetst op een afgesproken schatting, niet op een getal dat er nooit was.'],
+          why: ['Mensen vullen de gaten van een systeem met eigen oplossingen. Die staan in geen specificatie, dus ze verdwijnen stil als het systeem wordt vervangen.', 'Een criterium zonder getal kan niemand toetsen. Eerlijk zeggen dat iets niet te meten is en een schatting afspreken voorkomt dat het project later wordt afgerekend op iets wat nooit bestond.'],
+          simpler: ['Denk aan een kok met naast het fornuis een eigen bakje kruiden dat nergens in het recept staat. Krijgt hij een nieuwe keuken, dan staat het bakje er niet meer en smaakt alles anders.', 'Denk aan een garantie in een winkel. “Het werkt goed” is niet te toetsen, “het werkt weer na een reparatie van een dag” wel. Wat je niet kunt meten, spreek je vooraf af als schatting.'],
+          ask: ['r3'],
+        },
+      ],
       said: 'Wat je hoort in projecten: “Dit is geen verbeterproject, dus we meten niets en zien straks wel of het beter is.”',
       recall: [
         {
@@ -724,6 +838,26 @@ export default {
           why: 'Wat mensen naast het systeem doen is de huidige situatie die je niet mag verliezen. Eerst begrijpen wat hij doet, dan beslissen. Laten vervallen of nabouwen zonder dat begrip verliest of verdubbelt het werk.',
         },
       ],
+      practice: [
+        {
+          q: 'Je stelt vast wat je meet vóór een overgang. Koppel elk soort project aan wat je meet.',
+          kind: 'match',
+          pairs: [
+            ['Een lijnverhuizing', 'Doorvoer en kwaliteit voor de verhuizing'],
+            ['Een nieuw aanvraagsysteem', 'Doorlooptijd, terugkomers en de rapporten waarop planners leunen'],
+            ['Een omschakeling', 'De capaciteit van nu'],
+            ['Een spreadsheet naast het systeem', 'Wat hij doet dat het systeem niet doet, als eis voor de oplevering'],
+          ],
+          why: 'Bij elke overgang meet je wat het oude proces doet dat het nieuwe niet mag verliezen: doorvoer en kwaliteit, doorlooptijd en rapporten, capaciteit. De spreadsheet laat verborgen werk zien.',
+        },
+        {
+          q: 'Je schrijft de acceptatiecriteria voor een overgang. Wat hoort erbij? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het getal, de bron en wie het meet', 'Een wens als “prettiger werken dan eerst”', 'Wat bewust slechter mag worden', 'De handtekening van sponsor en proceseigenaar'],
+          answers: ['Het getal, de bron en wie het meet', 'Wat bewust slechter mag worden', 'De handtekening van sponsor en proceseigenaar'],
+          why: 'Een criterium heeft een getal, een bron en een meter, een bewuste verslechtering staat erbij en sponsor en proceseigenaar tekenen. Een wens als “prettiger” is niet te toetsen.',
+        },
+      ],
       situation: {
         scene: 'De projectmanager van de ERP-overgang zegt: “Dit is geen verbeterproject. Measure kost twee weken die we niet hebben, en het nieuwe systeem is sneller, dat zien we vanzelf.” De overgang van familie C is over zes weken en het oude systeem gaat daarna uit.',
         ask: 'Wat zeg je?',
@@ -739,15 +873,15 @@ export default {
       terms: [
         {
           term: 'Opleverproject',
-          def: 'Een project dat iets nieuws oplevert, zoals een lijnverhuizing of een ERP-uitrol, in plaats van een lopend proces te verbeteren.',
-        },
-        {
-          term: 'Huidige situatie die je niet mag verliezen',
-          def: 'Bij een opleverproject de prestatie van wat er nu is, waar de nieuwe situatie minstens aan moet voldoen.',
+          def: 'Een project dat iets nieuws oplevert, zoals een lijnverhuizing, een ERP-uitrol of een nieuw onderstation.',
         },
         {
           term: 'Acceptatiecriterium',
-          def: 'Een afgesproken getal met definitie, bron en meetmethode waaraan de oplevering moet voldoen, afgeleid uit de huidige situatie.',
+          def: 'Een afgesproken getal met definitie, bron en meter waaraan de oplevering wordt getoetst.',
+        },
+        {
+          term: 'Terugkomers',
+          def: 'Items die terugkomen naar een eerdere stap voor ontbrekende gegevens of herstel.',
         },
       ],
     },
@@ -763,13 +897,38 @@ export default {
           why: 'Een systeem dat de prestaties van medewerkers kan controleren heeft mogelijk de instemming van de ondernemingsraad nodig, en die komt vóór het verzamelen. Toestemming van losse planners vervangt dat niet, en de raad achteraf inlichten is te laat.',
         },
       ],
-      teach: ['Raakt een meting het werk van mensen, dan verandert de vraag van “wat meten we” in “wat mogen we meten, en wat doet het met de mensen”. In Nederland vraagt artikel 27 lid 1 onder l van de Wet op de ondernemingsraden (WOR) instemming van de ondernemingsraad voor systemen die aanwezigheid, gedrag of prestaties van medewerkers kunnen waarnemen of controleren. Vraag het vroeg aan sponsor en HR; een ondernemingsraad heeft tijd nodig. Dit is geen juridisch advies: check het bij de jurist van het bedrijf.', 'De AVG vraagt om dataminimalisatie: verzamel alleen de persoonsgegevens die je voor het doel nodig hebt. Voor een procesnulmeting heb je zelden een naam nodig. Team, ploeg of aanvraagtype is genoeg. Tel per team in plaats van per persoon, bewaar de ruwe data in een beschermde projectmap en verwijder of anonimiseer ze bij afsluiting. Dat maakt instemming van de ondernemingsraad ook makkelijker te krijgen.', 'Mensen veranderen wat ze doen als ze weten dat ze bekeken worden: het waarnemingseffect, bekend van de Hawthorne-studies. Een bekeken nulmeting is vaak beter dan normaal, waardoor de latere winst kleiner lijkt of wordt betwist. Meet lang genoeg tot de aandacht wegvalt en vergelijk met systeemdata van vroeger. Mensen kunnen ook aan de getallen sleutelen, zoals een taak eerder als af boeken. Vertel waar de data voor zijn: het proces verbeteren, niet individuen beoordelen.', 'Is de nulmeting stabiel? Zet de punten in tijdvolgorde uit voordat je ertegen vergelijkt. Een drift, een sprong of een eenmalige week, zoals een storing, een vakantie of een storm, maakt er twee nulmetingen van in plaats van één. Markeer eenmalige weken met hun reden en beslis met de proceseigenaar: weglaten met een notitie, tonen met en zonder, of langer meten. Goed genoeg voor de fasepoort is: definitie opgeschreven, bron gecontroleerd, normale schommeling zichtbaar, eenmalige weken verklaard en een startlijn waar sponsor en proceseigenaar het over eens zijn.', 'Leg de nulmeting schriftelijk vast bij de fasepoort. Een nulmeting die niet is afgetekend wordt aan het eind betwist: “dat was een ongewone periode”, “zo telden we niet”. Een notitie van één pagina met definitie, periode, bron, bekende problemen en de handtekeningen van sponsor en proceseigenaar beschermt het project en de mensen. Vraag: “Wie mag data per persoon zien?” en “Wat verwijderen we bij afsluiting?”'],
-      example: {
-        kind: 'faded',
-        text: 'Een planningsteam van 8 sluit ongeveer 40 aanvragen per week af, het systeemgemiddelde van de laatste 12 weken. Je plant twee weken observatie met een stopwatch naast elke planner. In die twee weken sluit het team 46 en 48 aanvragen af. De sponsor wil deze twee weken als nulmeting gebruiken, “omdat de data zo goed zijn”. De ondernemingsraad is niet op de hoogte van de stopwatch.',
-        ask: 'Wat is er mis met dit plan, en wat doe je?',
-        reveal: 'De geobserveerde weken liggen 17,5% boven het systeemgemiddelde: (47 − 40) ÷ 40 = 0,175. Mensen werkten anders omdat ze bekeken werden, dus deze nulmeting is te hoog, en de echte winst aan het eind zou 7 aanvragen per week kleiner lijken, of worden betwist. Gebruik de 12 weken systeemdata als nulmeting en de observatie alleen om het werk te begrijpen.\n\nVraag vóór alles met een stopwatch of data per persoon aan sponsor en HR of de ondernemingsraad moet instemmen. Observeer per team, vertel het team waar de data voor zijn en verwijder de notities bij afsluiting. Zet de nulmeting op één pagina en laat sponsor en proceseigenaar tekenen.',
-      },
+      parts: [
+        {
+          id: 'council',
+          title: 'Meten aan mensen: wat mag',
+          teach: ['Stel: je plan noteert per planner hoe lang elke aanvraag op zijn bureau ligt. Dan meet je mensen, niet alleen een proces, en verandert de vraag van “wat meten we” in “wat mogen we meten”. In Nederland moet de ondernemingsraad (de vertegenwoordiging van de medewerkers) instemmen met systemen die gedrag of prestaties van medewerkers kunnen waarnemen. Vraag het vroeg aan sponsor en HR, want een ondernemingsraad heeft tijd nodig. Dit is geen juridisch advies: check het bij de jurist.', 'De AVG (de privacywet) vraagt om dataminimalisatie: verzamel alleen de persoonsgegevens die je voor het doel nodig hebt. Voor een procesnulmeting heb je zelden een naam nodig. Team, ploeg of aanvraagtype is genoeg. Tel per team in plaats van per persoon, bewaar de ruwe data in een beschermde projectmap en verwijder of anonimiseer ze bij afsluiting. Dat maakt instemming ook makkelijker te krijgen.'],
+          why: ['Een systeem dat prestaties van mensen kan waarnemen, kan hun werk beïnvloeden. Daarom heeft de wet de medewerkers via de ondernemingsraad een stem gegeven vóór de meting begint.', 'Wat je niet verzamelt, kan niet lekken of verkeerd gebruikt worden. Een teamtelling beantwoordt de projectvraag al, dus een naam is extra risico zonder extra antwoord.'],
+          simpler: ['Denk aan een camera in een winkel. Voordat die wordt opgehangen, overleg je met de mensen die er werken, want de camera kijkt ook naar hen. Zo is het ook bij metingen die gaan over wat mensen doen.', 'Denk aan een enquête over een kantine. Je wilt weten hoeveel mensen er eten, niet wie. Vraag je geen namen, dan kan er ook geen naam uitlekken en antwoorden mensen vrijer.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'observer',
+          title: 'Mensen veranderen als ze bekeken worden',
+          teach: ['Staat er iemand met een stopwatch naast je, dan werk je anders: je let op en boekt netjes. Mensen veranderen wat ze doen als ze weten dat ze bekeken worden: het waarnemingseffect, bekend van de Hawthorne-studies. Daar presteerden werknemers beter zodra ze merkten dat ze in de gaten werden gehouden. Een bekeken nulmeting is daardoor vaak beter dan normaal, en dan lijkt de latere winst kleiner of wordt ze betwist.', 'Meet lang genoeg tot de aandacht wegvalt en vergelijk met systeemdata van vroeger. Mensen kunnen ook aan de getallen sleutelen, zoals een taak eerder als af boeken. Vertel waar de data voor zijn: het proces verbeteren, niet individuen beoordelen. Reken het verschil uit als percentage van het systeemgemiddelde: (geobserveerd min systeem) gedeeld door systeem.'],
+          why: ['Mensen passen hun gedrag aan wie kijkt. Aandacht alleen al is een prikkel, ook als er in het werk zelf niets verandert.', 'De aandacht dooft uit als mensen aan de waarnemer gewend raken. Systeemdata van vroeger is gemeten zonder waarnemer, dus het laat het gewone niveau zien.'],
+          simpler: ['Denk aan een agent die langs een rotonde loopt. Iedereen rijdt plotseling netjes. Zodra hij weg is, rijdt iedereen weer als altijd. De agent meet je rijgedrag dus niet zoals het normaal is.', 'Denk aan een camera in de klas. De eerste dag zijn de leerlingen heel rustig. Na een week vergeten ze hem en zie je het gewone gedrag. Dat gewone gedrag wil je meten.'],
+          example: {
+            kind: 'faded',
+            text: 'Een planningsteam van 8 sluit ongeveer 40 aanvragen per week af, het systeemgemiddelde van de laatste 12 weken. Je plant twee weken observatie met een stopwatch naast elke planner. In die twee weken sluit het team 46 en 48 aanvragen af. De sponsor wil deze twee weken als nulmeting gebruiken, “omdat de data zo goed zijn”. De ondernemingsraad is niet op de hoogte van de stopwatch.',
+            ask: 'Wat is er mis met dit plan, en wat doe je?',
+            reveal: 'De geobserveerde weken liggen 17,5% boven het systeemgemiddelde: (47 − 40) ÷ 40 = 0,175. Mensen werkten anders omdat ze bekeken werden, dus deze nulmeting is te hoog, en de echte winst aan het eind zou 7 aanvragen per week kleiner lijken, of worden betwist. Gebruik de 12 weken systeemdata als nulmeting en de observatie alleen om het werk te begrijpen.\n\nVraag vóór alles met een stopwatch of data per persoon aan sponsor en HR of de ondernemingsraad moet instemmen. Observeer per team, vertel het team waar de data voor zijn en verwijder de notities bij afsluiting. Zet de nulmeting op één pagina en laat sponsor en proceseigenaar tekenen.',
+          },
+          ask: ['r1', 'r3', 'c1'],
+        },
+        {
+          id: 'stable',
+          title: 'Stabiel en getekend',
+          teach: ['Zet de punten van je nulmeting in tijdvolgorde uit voordat je ertegen vergelijkt. Een drift, een sprong of een eenmalige week, zoals een storing, een vakantie of een storm, maakt er twee nulmetingen van in plaats van één. Een drift is een langzame stijging of daling. Markeer eenmalige weken met hun reden en beslis met de proceseigenaar: weglaten met een notitie, tonen met en zonder, of langer meten.', 'Goed genoeg voor de fasepoort is: definitie opgeschreven, bron gecontroleerd, normale schommeling zichtbaar, eenmalige weken verklaard en een startlijn waar sponsor en proceseigenaar het over eens zijn. Een notitie van één pagina met definitie, periode, bron, bekende problemen en de handtekeningen van sponsor en proceseigenaar beschermt het project en de mensen. Zonder handtekening wordt de nulmeting aan het eind betwist.'],
+          why: ['Een nulmeting moet één proces beschrijven. Verschuift het niveau halverwege, dan meet je twee processen, en het gemiddelde van beide is een getal waar geen van beide aan voldoet.', 'Wie de startlijn niet heeft getekend, kan haar later weg-argumenteren als het resultaat tegenvalt. De handtekening legt vast dat beide kanten haar nu accepteerden.'],
+          simpler: ['Denk aan je spaargeld. Sinds je een nieuwe baan hebt, stort je meer per maand. Neem je het gemiddelde van de hele tijd, dan beschrijft dat getal geen van beide periodes. Je moet ze los bekijken.', 'Denk aan een huurcontract. Zonder handtekening zegt de verhuurder later “dat hebben we nooit afgesproken”. Met handtekening staat de afspraak vast, ook als het resultaat tegenvalt.'],
+          ask: ['r2'],
+        },
+      ],
       said: 'Wat je hoort in projecten: “Zet gewoon de namen naast de getallen, dan zien we wie traag is.”',
       recall: [
         {
@@ -801,6 +960,25 @@ export default {
           why: 'Aandacht neemt met de tijd af en systeemdata van eerder geven een onbekeken referentie. Vrijwilligers zijn niet typisch, de beste week overschat normaal en mensen vertellen dat ze normaal moeten doen maakt dat niet zo.',
         },
       ],
+      practice: [
+        {
+          q: 'Je bespreekt de meting per planner met de ondernemingsraad. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Ondernemingsraad', 'Vertegenwoordiging van de medewerkers, die moet instemmen'],
+            ['Dataminimalisatie', 'Alleen de persoonsgegevens die je voor het doel nodig hebt'],
+            ['Tellen per team', 'Geen naam nodig voor een procesvraag'],
+            ['Ruwe data bij afsluiting', 'Verwijderen of anonimiseren'],
+          ],
+          why: 'De ondernemingsraad stemt in, dataminimalisatie beperkt wat je verzamelt, een teamtelling beantwoordt de procesvraag zonder namen en de ruwe data verdwijnen bij afsluiting.',
+        },
+        {
+          q: 'Het systeem toont gemiddeld 40 afgesloten aanvragen per week; tijdens de observatie sluit het team er 47 af. Zet de stappen om het verschil in procent uit te rekenen in volgorde.',
+          kind: 'order',
+          items: ['Neem het systeemgemiddelde van eerdere weken', 'Meet de geobserveerde weken', 'Trek het systeemgemiddelde af van het geobserveerde gemiddelde', 'Deel het verschil door het systeemgemiddelde'],
+          why: 'Eerst heb je beide getallen nodig, dan neem je het verschil en pas daarna deel je door het systeemgemiddelde: 7 gedeeld door 40 is 17,5%.',
+        },
+      ],
       situation: {
         scene: 'De teamleider van de planners wil dat je de tijd per aanvraag per planner registreert, “zodat we eindelijk weten wie traag is”. De ondernemingsraad is er niet bij betrokken, en de nulmeting begint maandag.',
         ask: 'Wat zeg je?',
@@ -815,16 +993,16 @@ export default {
       sayIt: 'Leg een sponsor in 60 seconden uit wat je controleert voordat je aan het werk van mensen meet, en waarom.',
       terms: [
         {
-          term: 'Instemming van de ondernemingsraad',
-          def: 'Het recht van de ondernemingsraad om in te stemmen met systemen die aanwezigheid, gedrag of prestaties van medewerkers kunnen waarnemen of controleren (WOR art. 27).',
+          term: 'Ondernemingsraad',
+          def: 'De vertegenwoordiging van de medewerkers, die moet instemmen met systemen die gedrag of prestaties kunnen waarnemen.',
         },
         {
           term: 'Dataminimalisatie',
-          def: 'Alleen de persoonsgegevens verzamelen die je voor het doel nodig hebt, zoals de AVG vraagt.',
+          def: 'Alleen de persoonsgegevens verzamelen die je voor het doel nodig hebt.',
         },
         {
           term: 'Waarnemingseffect',
-          def: 'Mensen veranderen wat ze doen als ze weten dat ze bekeken worden, dus een bekeken nulmeting is vaak beter dan normaal.',
+          def: 'Mensen veranderen wat ze doen als ze weten dat ze bekeken worden.',
         },
       ],
     },

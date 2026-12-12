@@ -1048,6 +1048,26 @@
       "owner",
       "detail",
       "signoff"
+    ],
+    "pm.measure.baseline": [
+      "what",
+      "definition",
+      "before"
+    ],
+    "pm.measure.plan": [
+      "table",
+      "amount",
+      "test"
+    ],
+    "pm.measure.delivery": [
+      "deliver",
+      "criteria",
+      "hidden"
+    ],
+    "pm.measure.people": [
+      "council",
+      "observer",
+      "stable"
     ]
   }
 }

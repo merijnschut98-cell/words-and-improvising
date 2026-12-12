@@ -529,11 +529,36 @@ export default {
           why: 'The result is the difference between before and after, so the before must be measured first, in the same way. Choosing the metric afterwards invites picking whatever looks best, and the causes belong to Analyse, not to the start of the baseline.',
         },
       ],
-      teach: ['In DMAIC, Define gave you a goal: from today’s value to a target value for one measure, the project metric. In Six Sigma that measure is often called Y. Measure finds out what today’s value really is: the baseline, the current value of the project metric, measured before you change anything. Without it the improvement has no starting line.', 'A baseline is measured the way you will measure afterwards, over a period long enough to show the normal swing, not one good or bad week. It is a few numbers with their conditions, such as “median 8 working days, range 3 to 21, over four weeks and 40 quotes”; the median is the middle value when you sort them. That period is the measuring period.', 'Make it exact with an operational definition: what counts, how it is measured, when and from which source. “Lead time of a quote” can start at the customer’s first mail or at the moment the request is complete, and end when the quote is sent or when the customer has it. Write one sentence that two people can follow and get the same number.', 'Measure before you change anything and keep measuring the same way. A baseline taken after the first changes describes a different process. If a definition changes during the project, for example with a new system, measure old and new side by side for a few weeks, so that you can link the two lines. In Control you prove the result against this number.'],
-      example: {
-        kind: 'worked',
-        text: 'Define set the goal: the lead time of a connection quote must fall to 5 working days. In Measure you write the definition: lead time is the number of working days from the moment the request is complete, with all documents received, to the moment the quote is sent to the customer, taken from the time stamps in the planning system.\n\nYou measure the 40 quotes sent in four weeks. The baseline is a median of 8 working days, range 3 to 21. Now the goal has a starting line: from 8 to 5 working days, measured the same way at the end.',
-      },
+      parts: [
+        {
+          id: 'what',
+          title: 'What a baseline is',
+          teach: ['In DMAIC, Define gave the project a goal: the time to a connection quote must go from 8 to 5 working days. Measure finds out what today’s value really is: the baseline, the current value of the project metric, measured before you change anything. The project metric is the one measure the goal is about; in Six Sigma it is often called Y. Without a baseline the improvement has no starting line.', 'A baseline is measured the way you will measure afterwards, over a period long enough to show the normal swing, not one good or bad week. It is a few numbers with their circumstances: “median 8 working days, range 3 to 21, over four weeks and 40 quotes”. The median is the middle value when you sort them: for 3, 5 and 9 working days that is 5. That period is the measuring period.'],
+          why: ['An improvement is a difference. The goal says where you want to go, the baseline says where you start, and only together do they show how far you got.', 'One long quote pulls the average up, but not the middle value. The median therefore describes what a normal quote takes, and the range shows how much it swings.'],
+          simpler: ['Think of a walk to the top of a mountain. The goal is the height of the summit. Whoever does not know the height they start at cannot say how much they climbed.', 'Think of your commute. Usually you are there in half an hour, but once a year you sit for hours in a jam. That one day pulls the average up; the normal day, the middle, stays half an hour.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'definition',
+          title: 'One definition for everyone',
+          teach: ['Two analysts measure “lead time of a quote” from the same data and get 6 and 11 days. One counted from the customer’s first e-mail, the other from the moment the request was complete. Make it exact with an operational definition: what counts, how it is measured, when and from which source.', 'An example: “the working days from the moment the request is complete, with all documents received, to the moment the quote is sent to the customer, from the time stamps of the planning system.” Write one sentence with which two people get the same number. A feeling (“how fast customers think they get their quote”) is not a definition.'],
+          why: ['A word like lead time has no start and end of its own. As long as nobody fixes where it begins and stops, each person picks their own moment and they measure different things.', 'A number can only be repeated if everyone follows the same steps to make it. A definition with moment, source and unit is that recipe.'],
+          simpler: ['Think of two runners on the same distance. One starts at the starting shot, the other at the starting line. They run the same race, but their times differ. Only when you agree when the clock starts are the times comparable.', 'Think of a recipe. “A good pinch of salt” gives every cook a different soup. “A teaspoon” gives everyone the same. An operational definition is the teaspoon.'],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'before',
+          title: 'Measure before you change anything',
+          teach: ['Measure before you change anything and keep measuring the same way. A baseline taken after the first quick improvements describes a different process: the starting line is then too favourable and the later result looks smaller. If a definition changes during the project, for example with a new system, measure old and new side by side for a few weeks, so you can link the two lines. In Control you prove the result against this number.'],
+          why: ['Every change already moves the process. If you measure after that, you compare the end with a halfway point instead of the start.'],
+          simpler: ['Think of losing weight. You only weigh yourself after you have already been eating healthily for two weeks. Then your first weighing is lower than your true starting point, and what you lost looks smaller than it is.'],
+          example: {
+            kind: 'worked',
+            text: 'Define set the goal: the lead time of a connection quote must fall to 5 working days. In Measure you write the definition: lead time is the number of working days from the moment the request is complete, with all documents received, to the moment the quote is sent to the customer, taken from the time stamps in the planning system.\n\nYou measure the 40 quotes sent in four weeks. The baseline is a median of 8 working days, range 3 to 21. Now the goal has a starting line: from 8 to 5 working days, measured the same way at the end.',
+          },
+          ask: ['r1', 'c1'],
+        },
+      ],
       said: 'What you hear on projects: “We all know it is slow. Let us start the changes and look at the result later.”',
       recall: [
         {
@@ -563,6 +588,26 @@ export default {
           why: 'From the same data, a gap like this comes from a different start or end point. Sample size and the wrong system would give other symptoms, and lead time can be measured when it is defined.',
         },
       ],
+      practice: [
+        {
+          q: 'You explain to a colleague how you write down the baseline. Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Project metric', 'The one measure the goal is about'],
+            ['Baseline', 'The current value of that measure, taken before you change anything'],
+            ['Median', 'The middle value when you sort them'],
+            ['Measuring period', 'The period you measure over, long enough for the normal swing'],
+          ],
+          why: 'The project metric is what the goal is about and the baseline is its value today. The median is the middle value and the measuring period must show the normal swing.',
+        },
+        {
+          q: 'You want to record the baseline of the time to quote. What belongs to a good baseline? Select all that apply.',
+          kind: 'all',
+          options: ['A measurement after the first quick improvements', 'A definition of start and end moment, so two people get the same number', 'A feeling about how fast customers get their quote', 'A period that shows the normal swing', 'One good week, because then the numbers are clean'],
+          answers: ['A definition of start and end moment, so two people get the same number', 'A period that shows the normal swing'],
+          why: 'A definition of start and end and a period with the normal swing make the baseline repeatable. After quick improvements, on an estimate or in one good week you do not measure today’s process.',
+        },
+      ],
       situation: {
         scene: 'The sponsor says: “We already know it is slow. Start the changes this week, and at the end we will measure how much better it got.” You know there is no baseline yet.',
         ask: 'What do you say?',
@@ -578,19 +623,19 @@ export default {
       terms: [
         {
           term: 'Project metric',
-          def: 'The one measure in the charter’s goal, from today’s value to a target value; in Six Sigma often called Y.',
+          def: 'The one measure in the goal of the charter, often called Y.',
         },
         {
           term: 'Baseline',
-          def: 'The current value of the project metric, measured before any change and in the way it will be measured afterwards.',
+          def: 'The current value of the project metric, measured before you change anything.',
         },
         {
           term: 'Operational definition',
-          def: 'What counts, how it is measured, when and from which source, in a sentence two people can follow with the same result.',
+          def: 'What counts, how it is measured, when and from which source, so that two people get the same number.',
         },
         {
           term: 'Measuring period',
-          def: 'The stretch of time the baseline covers, long enough to show the normal swing.',
+          def: 'The period the baseline covers, long enough for the normal swing.',
         },
       ],
     },
@@ -606,18 +651,42 @@ export default {
           why: 'A split that was not recorded cannot be recovered, and the baseline would have to be redone. The system may not hold it, and recording it for the slowest quotes only would bias the comparison.',
         },
       ],
-      teach: ['A data collection plan is a one-page table, one row per measure. The columns: what exactly, with its definition; source; who collects it; how long and how many; and how it is recorded, on a check sheet by hand or as an extract. Besides the project metric, record the splits now, such as request type, region, shift or product: afterwards you cannot get them back and the baseline must be redone. Choose them from your walk and from the theories of the people who do the work.', 'Existing data or collection by hand? System data is cheap and covers many items, but it records what people booked, with the definitions of that system. Collecting by hand costs days but follows your definition. Use system data when its definition matches yours and ten items you checked agree with it. A mix is common: the system for the metric, collection by hand for the reasons behind it.', 'How many and how long? Count what you can handle: 20 working days with about 10 requests a day give 200 records, enough to split by two or three factors, not by ten. For a run chart, about 20 to 30 points in time order is a workable minimum. Rare events need far more: many practitioners want at least 20 events in the baseline; it is a rule of thumb, not a law. If the numbers stay small, extend the period rather than lower the demand.', 'Seasons and one-off weeks. Summer weeks say little about the winter peak: plan the period so that it covers a normal time, or say which season it misses. An outage, a holiday or a storm is often known when you plan. Write in the plan how you mark such a week, with its reason, so that you do not have to guess afterwards. Whether the week counts, you judge when you sign off the baseline.', 'Test the plan. Run it for a day or two with the person who will collect. Does the definition work on real items? Does the check sheet fit on one page? Does the source hold the time stamps you counted on? Pilot first and then start the four weeks. An unreadable plan gives unusable data, and four weeks cannot be redone.'],
-      pictures: [
+      parts: [
         {
-          id: 'pm.measure.plan.table',
-          after: 'example',
-          alt: 'Table of a data collection plan with three rows: lead time, request type and region, each with its source and who records it.',
+          id: 'table',
+          title: 'The plan on one page',
+          teach: ['You are going to collect the lead time of quotes. Who records what, where does he get it from and for how long? The answer is the data collection plan: a table of one page, one row per measure. The columns: what exactly, with its definition; source; who collects it; how long and how many; and how it is recorded, on a check sheet by hand or as an extract. Next to the project metric, also record splits, such as request type or region.', 'System data is cheap and covers many items, but it records what people booked, with the definitions of that system. Collecting by hand costs days but follows your definition. Use system data when its definition matches yours and ten items you checked agree with it. A mix is usual: the system for the measure, by hand for the reasons behind it.'],
+          why: ['A split is a property of the item itself, such as its type. If you do not write it down with the item, you cannot find it again later and have to measure again.', 'A system is built for work, not for your question. It keeps what the work needed, so you must check whether that fits your definition.'],
+          simpler: ['Think of a shopping receipt. If you only write down the total at checkout, you can no longer see later what the vegetables cost. What you do not write down per item, you do not get back.', 'Think of the till receipt from the supermarket. It is free and complete, but it only says what was bought. If you want to know why someone bought it, you have to ask them yourself.'],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'amount',
+          title: 'How many and how long',
+          teach: ['Count what you can handle: 20 working days with about 10 requests a day give 200 records, enough to split by two or three factors, not by ten. For a run chart, a line of points in time order, 20 to 30 points is a workable minimum. Rare events need many more: many practitioners want at least 20 events in the baseline; it is a rule of thumb, not a law. If the numbers stay small, extend the period instead of lowering the demand.', 'Summer weeks say little about the winter peak: plan the period to cover a normal time, or say which season it misses. A breakdown, a holiday or a storm is often known when you plan. Write in the plan how you mark such a week, with the reason. Whether the week counts, you judge when you have the baseline signed.'],
+          why: ['Every split divides your records over groups. With 200 records and ten groups you are left with twenty per group, too few to tell a real difference from chance.', 'A baseline must show what is normal. If the period falls in an unusual time, you describe that time and not the process.'],
+          simpler: ['Think of a poll among twenty people. If you split them into ten groups, you have two per group. You cannot say anything about that. The more groups you make, the more people you need.', 'Think of measuring your energy use only in summer. You then know what you use in July, not what the winter costs. The period you choose determines what you measure.'],
+          pictures: [
+            {
+              id: 'pm.measure.plan.table',
+              alt: 'Table of a data collection plan with three rows: lead time, request type and region, each with its source and who records it.',
+            },
+          ],
+          example: {
+            kind: 'worked',
+            text: 'The plan for the quote lead time at the grid operator. Lead time in working days is taken from the planning system stamps, checked on ten items by hand, and recorded by the planner on duty. Request type is taken from the request form and recorded by the planner on duty. Region is taken from the postcode in the system and needs nobody.\n\nHow long: 20 working days. How many: about 10 requests a day, so some 200 records, counted per team and not per person. How recorded: one line per request on a check sheet and a weekly extract on Fridays.',
+          },
+          ask: ['r0', 'r3', 'c1'],
+        },
+        {
+          id: 'test',
+          title: 'Test the plan',
+          teach: ['Run it for a day or two with the person who will collect. Does the definition work on real items? Does the check sheet fit on one page? Does the source have the time stamps you counted on? Test first and then start the four weeks. An unreadable plan gives unusable data, and four weeks cannot be redone.'],
+          why: ['You only see faults in a plan when someone tries it with real work. A test of two days costs little, whereas a fault noticed only in week three costs the whole period.'],
+          simpler: ['Think of a new questionnaire you want to send to a thousand people. You first have two colleagues fill it in. They find the question nobody understands, before a thousand people fill it in wrong.'],
+          ask: ['r2'],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'The plan for the quote lead time at the grid operator. Lead time in working days is taken from the planning system stamps, checked on ten items by hand, and recorded by the planner on duty. Request type is taken from the request form and recorded by the planner on duty. Region is taken from the postcode in the system and needs nobody.\n\nHow long: 20 working days. How many: about 10 requests a day, so some 200 records, counted per team and not per person. How recorded: one line per request on a check sheet and a weekly extract on Fridays.',
-      },
       said: 'What you hear on projects: “We have the system. Just pull everything and sort it out afterwards.”',
       recall: [
         {
@@ -647,6 +716,26 @@ export default {
           why: 'The number of records follows from what you need to see, so you extend the period. Averages and memory invent data, and 60 records may be too few to split by factor.',
         },
       ],
+      practice: [
+        {
+          q: 'You explain a data collection plan to a collector. Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Source', 'Where the number comes from, such as the planning system'],
+            ['Split', 'A property of each item, such as request type or region'],
+            ['Check sheet', 'A list on which the collector notes one line per item'],
+            ['Mix', 'The system for the measure, by hand for the reasons behind it'],
+          ],
+          why: 'The source is where the number comes from and the split is a property of the item. The check sheet is what the collector fills in, and a mix combines system and handwork.',
+        },
+        {
+          q: 'You plan the period of a baseline. Which choices are sensible? Select all that apply.',
+          kind: 'all',
+          options: ['Lower the demand to the records you have', 'Extend the period when events are few', 'Mark a storm week with the reason', 'Record ten splits with 200 records', 'Say which season the period misses'],
+          answers: ['Extend the period when events are few', 'Mark a storm week with the reason', 'Say which season the period misses'],
+          why: 'With small numbers you extend the period, an unusual week you mark with the reason and a missed season you state. Lowering the demand or too many splits leaves too few records per group.',
+        },
+      ],
       situation: {
         scene: 'The team lead of the planners says: “We have no time for check sheets. IT can give you an extract of everything, and you sort it out.” The extract does not hold request type.',
         ask: 'What do you say?',
@@ -662,15 +751,15 @@ export default {
       terms: [
         {
           term: 'Data collection plan',
-          def: 'A one-page table with, per measure, its definition, source, who collects, how long, how many and how it is recorded.',
+          def: 'A one-page table with per measure the definition, source, collector, duration and number, and how it is recorded.',
         },
         {
           term: 'Check sheet',
-          def: 'A simple form on which a collector ticks or writes one line per item while the work happens.',
+          def: 'A simple list on which a collector notes one line per item while working.',
         },
         {
           term: 'Split',
-          def: 'A factor recorded next to the measure, such as request type or region, so that Analyse can cut the data by it.',
+          def: 'A property you record next to the measure, such as request type or region, so you can compare later.',
         },
       ],
     },
@@ -686,13 +775,38 @@ export default {
           why: 'Once the old system is off, today’s level can no longer be measured, and “at least as good as before” has no number. The business case belongs to Define, requirements to the design and causes to Analyse.',
         },
       ],
-      teach: ['Not every project improves a running process. A delivery project, such as a line move, an ERP roll-out or a new substation, delivers something new and still walks the five phases of DMAIC. In Measure the question then changes: not “what is the problem in numbers”, but “what does the current process do that the new one must not lose”.', 'Measure the current state you must not lose. For a line move that is throughput and quality before the move, for an ERP cut-over lead time, service level and the reports and interfaces people rely on, for a switch-over the capacity. Measure with the definitions and the system of today, before the project changes anything. Afterwards there is no old number left to test against.', 'Turn them into acceptance criteria. “At least as good as before” can only be tested with a number: if family C now takes 20 working days, the criterion is at most 20 working days, measured with the same definition. Put the number, the source and who measures it next to each measure. Sponsor and process owner sign. What may deliberately get worse, you write down as well.', 'Keep Measure light, but separate. You need no map of everything and no months of data: pick the few measures the customer or the shop floor feels, take them from the old system and check ten items by hand. Ask the planners what they do next to the system, such as a spreadsheet of their own. That is often what the new system forgets.', 'When do you pass the tollgate? When every measure has a number with definition and source, every number has become an acceptance criterion, and sponsor and process owner have signed the list. If something cannot be measured, say so at the tollgate: the project is then judged later on an agreed estimate, not on a number that never existed.'],
-      example: {
-        kind: 'faded',
-        text: 'The grid operator moves family C to a new request system, in six weeks. Now: 1,500 requests a year, about 30 a week, lead time 20 working days, 1 request in 5 comes back for missing data and the planners use two weekly reports. The sponsor says: “The old system goes off, so measuring is pointless. The new one is better.”',
-        ask: 'What do you measure in Measure, and which acceptance criteria do you put on it?',
-        reveal: 'From the old system take the lead time (20 working days), the share of returns (20%) and the throughput (30 a week), with today’s definitions, and check ten items by hand. At 30 a week and 4 weeks of lead time, about 120 requests are open. If after the move 150 are open at the same throughput, the lead time is 5 weeks, and so worse.\n\nTurn each measure into a criterion: lead time at most 20 working days, returns at most 20%, throughput at least 30 a week, both weekly reports usable. Sponsor and process owner sign. Four days of work is enough, because you only have to record today’s level.',
-      },
+      parts: [
+        {
+          id: 'deliver',
+          title: 'Measuring when you deliver something new',
+          teach: ['The grid operator moves family C, the heat-pump requests, to a new request system. The sponsor says: “This is not an improvement project, so measuring is pointless.” Yet a delivery project (a line move, an ERP roll-out, a new substation) also runs through the five phases of DMAIC. In Measure the question changes: not “what is the problem in numbers”, but “what does the current process do that the new one must not lose”.', 'Measure the current state you must not lose: for a line move throughput and quality, for a changeover the capacity, for a new request system the lead time, the share of returns and the reports planners lean on. Use the definitions and the system of today, before the project changes anything. Keep it light: the few measures the customer or the shop floor feels, ten items checked by hand.'],
+          why: ['A delivery project changes a working process. What the old process did well drops out if nobody knows it, so you record it before it disappears.', 'After the switch the old system no longer exists, so you can get nothing from it. The moment to measure is therefore before the changeover.'],
+          simpler: ['Think of moving house. Before you leave the old house, you note which appliances work and which cupboards you use. Only in the new house do you notice what you miss.', 'Think of a photo of your desk before you move. After the move you can no longer look at it. Whoever does not photograph before the old is gone can never compare.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'criteria',
+          title: 'From number to acceptance criterion',
+          teach: ['“At least as good as before” is only testable with a number. If family C now takes 20 working days and 1 in 5 requests comes back, the acceptance criteria are: lead time at most 20 working days and returns at most 20%, measured with the same definitions. Put the number, the source and who measures it next to each measure. Sponsor and process owner sign. What may deliberately get worse, you write down as well.', 'How long something takes follows from how much is open. If 120 requests are open at a throughput of 30 a week, the lead time is 4 weeks. If after the switch 150 are open at the same throughput, the lead time is 5 weeks and so worse, even if the new system seems faster.'],
+          why: ['A criterion made of words (“better”, “pleasant”) leaves everyone their own judgement. With a number, a source and a definition nobody can think differently about it later.', 'What is open has to get through the same throughput. At equal throughput every extra request in the queue therefore takes a bit longer.'],
+          simpler: ['Think of an agreement with a builder: “the kitchen will be at least as nice as before.” That leads to a quarrel. If you say “the kitchen has as many cupboards as the old one”, you can count.', 'Think of a queue at the till. The more people in the queue, at the same till speed, the longer you wait. The number in the queue and the speed of the till together set the waiting time.'],
+          example: {
+            kind: 'faded',
+            text: 'The grid operator moves family C to a new request system, in six weeks. Now: 1,500 requests a year, about 30 a week, lead time 20 working days, 1 request in 5 comes back for missing data and the planners use two weekly reports. The sponsor says: “The old system goes off, so measuring is pointless. The new one is better.”',
+            ask: 'What do you measure in Measure, and which acceptance criteria do you put on it?',
+            reveal: 'From the old system take the lead time (20 working days), the share of returns (20%) and the throughput (30 a week), with today’s definitions, and check ten items by hand. At 30 a week and 4 weeks of lead time, about 120 requests are open. If after the move 150 are open at the same throughput, the lead time is 5 weeks, and so worse.\n\nTurn each measure into a criterion: lead time at most 20 working days, returns at most 20%, throughput at least 30 a week, both weekly reports usable. Sponsor and process owner sign. Four days of work is enough, because you only have to record today’s level.',
+          },
+          ask: ['r0', 'r1', 'c1'],
+        },
+        {
+          id: 'hidden',
+          title: 'What is written nowhere',
+          teach: ['Ask the planners what they do next to the system, such as their own spreadsheet with queues per request type. That is often what the new system forgets. Find out what the spreadsheet does that the system does not and take that as a requirement for the delivery.', 'When do you get through the tollgate? When every measure has a number with definition and source, every number has become an acceptance criterion and sponsor and process owner (the manager who runs the process) have signed the list. If something cannot be measured, say so at the tollgate: the project is then judged later on an agreed estimate, not on a number that never existed.'],
+          why: ['People fill the gaps of a system with their own solutions. Those are in no specification, so they quietly disappear when the system is replaced.', 'A criterion without a number cannot be tested by anyone. Saying honestly that something cannot be measured and agreeing an estimate stops the project later being judged on something that never existed.'],
+          simpler: ['Think of a cook with their own little tub of herbs next to the stove that is in no recipe. If they get a new kitchen, the tub is gone and everything tastes different.', 'Think of a warranty in a shop. “It works well” cannot be tested, “it works again after a repair of one day” can. What you cannot measure, you agree beforehand as an estimate.'],
+          ask: ['r3'],
+        },
+      ],
       said: 'What you hear on projects: “This is not an improvement project, so we measure nothing and see later whether it is better.”',
       recall: [
         {
@@ -724,6 +838,26 @@ export default {
           why: 'What people do next to the system is part of the current state you must not lose. First understand what it does, then decide. Letting it lapse or rebuilding it without that understanding loses or doubles the work.',
         },
       ],
+      practice: [
+        {
+          q: 'You settle what to measure before a switch. Match each kind of project to what you measure.',
+          kind: 'match',
+          pairs: [
+            ['A line move', 'Throughput and quality before the move'],
+            ['A new request system', 'Lead time, returns and the reports planners lean on'],
+            ['A changeover', 'The capacity of today'],
+            ['A spreadsheet next to the system', 'What it does that the system does not, as a requirement for the delivery'],
+          ],
+          why: 'With every switch you measure what the old process does that the new one must not lose: throughput and quality, lead time and reports, capacity. The spreadsheet shows hidden work.',
+        },
+        {
+          q: 'You write the acceptance criteria for a switch. What belongs there? Select all that apply.',
+          kind: 'all',
+          options: ['The number, the source and who measures it', 'A wish such as “nicer to work with than before”', 'What may deliberately get worse', 'The signature of sponsor and process owner'],
+          answers: ['The number, the source and who measures it', 'What may deliberately get worse', 'The signature of sponsor and process owner'],
+          why: 'A criterion has a number, a source and a measurer, a deliberate worsening is written next to it and sponsor and process owner sign. A wish like “nicer” cannot be tested.',
+        },
+      ],
       situation: {
         scene: 'The project manager of the ERP cut-over says: “This is not an improvement project. Measure costs two weeks we do not have, and the new system is faster, we will see that for ourselves.” The cut-over of family C is in six weeks and the old system goes off after that.',
         ask: 'What do you say?',
@@ -739,15 +873,15 @@ export default {
       terms: [
         {
           term: 'Delivery project',
-          def: 'A project that delivers something new, such as a line move or an ERP roll-out, instead of improving a running process.',
-        },
-        {
-          term: 'Current state you must not lose',
-          def: 'On a delivery project, the performance of what exists today that the new situation must at least match.',
+          def: 'A project that delivers something new, such as a line move, an ERP roll-out or a new substation.',
         },
         {
           term: 'Acceptance criterion',
-          def: 'An agreed number with definition, source and method of measuring that the delivery must meet, derived from the current state.',
+          def: 'An agreed number with definition, source and measurer against which the delivery is tested.',
+        },
+        {
+          term: 'Returns',
+          def: 'Items that come back to an earlier step for missing data or repair.',
         },
       ],
     },
@@ -763,13 +897,38 @@ export default {
           why: 'A system that can check the performance of staff may need the works council’s consent, and that comes before collection. Permission from single planners does not replace it, and telling the council afterwards is too late.',
         },
       ],
-      teach: ['When a measurement touches people’s work, the question changes from “what do we measure” to “what may we measure, and what will it do to the people”. In the Netherlands, article 27(1)(l) of the Works Councils Act (WOR) requires works council consent for systems that can observe or check attendance, behaviour or performance of staff. Ask the sponsor and HR early; councils take time. This is not legal advice: check with the company’s lawyer.', 'The GDPR asks for data minimisation: collect only the personal data you need for the purpose. For a process baseline you rarely need a name. Team, shift or request type is enough. Count per team instead of per person, keep the raw data in a protected project folder, and delete or anonymise it at closure. That also makes consent from the works council easier to get.', 'People change what they do when they know they are observed: the observer effect, known from the Hawthorne studies. An observed baseline is often better than normal, so the later gain looks smaller or is disputed. Measure long enough for the attention to fade and compare with earlier system data. People can also adjust the numbers, for example by booking a task as done early. Tell them what the data are for: improving the process, not judging individuals.', 'Is the baseline stable? Plot the points in time order first. A drift, a jump or a one-off week, such as an outage, a holiday or a storm, makes it two baselines instead of one. Mark one-off weeks with their reason and decide with the process owner: leave them out with a note, show with and without, or measure longer. Good enough for the tollgate means: definition written, source checked, normal swing visible, one-off weeks explained and a starting line that sponsor and process owner agree on.', 'Agree the baseline in writing at the tollgate. A baseline that is not signed off is disputed at the end: “that was an unusual period”, “that is not how we counted”. A one-page note with the definition, period, source, known issues and the signatures of sponsor and process owner protects the project and the people. Ask: “Who may see data per person?” and “What do we delete at closure?”'],
-      example: {
-        kind: 'faded',
-        text: 'A planning team of 8 closes about 40 requests a week, the system average of the last 12 weeks. You plan two weeks of observation with a stopwatch beside each planner. In those two weeks the team closes 46 and 48 requests. The sponsor wants to use these two weeks as the baseline, “because the data are so good”. The works council has not been told about the stopwatch.',
-        ask: 'What is wrong with this plan, and what do you do?',
-        reveal: 'The observed weeks are 17.5% above the system average: (47 − 40) ÷ 40 = 0.175. People worked differently because they were watched, so this baseline is too high, and the real gain at the end would look 7 requests a week smaller, or be disputed. Use the 12 weeks of system data as the baseline and the observation only to understand the work.\n\nBefore anything with a stopwatch or data per person, ask the sponsor and HR whether the works council must consent. Observe per team, tell the team what the data are for and delete the notes at closure. Put the baseline on one page and have sponsor and process owner sign it.',
-      },
+      parts: [
+        {
+          id: 'council',
+          title: 'Measuring people: what is allowed',
+          teach: ['Suppose your plan notes per planner how long each request lies on their desk. Then you measure people, not just a process, and the question changes from “what do we measure” to “what may we measure”. In the Netherlands the works council (the representation of the employees) must consent to systems that can observe behaviour or performance of employees. Ask early with sponsor and HR, because a works council needs time. This is not legal advice: check with the company lawyer.', 'The GDPR (the privacy law) asks for data minimisation: collect only the personal data you need for the purpose. For a process baseline you rarely need a name. Team, shift or request type is enough. Count per team instead of per person, keep the raw data in a protected project folder and delete or anonymise it at close. That also makes consent easier to get.'],
+          why: ['A system that can observe people’s performance can influence their work. That is why the law gives employees a say through the works council before the measuring starts.', 'What you do not collect cannot leak or be misused. A team count already answers the project question, so a name is extra risk without an extra answer.'],
+          simpler: ['Think of a camera in a shop. Before it is hung up, you talk to the people who work there, because the camera also watches them. It is the same for measurements about what people do.', 'Think of a survey about a canteen. You want to know how many people eat there, not who. If you ask no names, no name can leak and people answer more freely.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'observer',
+          title: 'People change when they are watched',
+          teach: ['If someone stands next to you with a stopwatch, you work differently: you pay attention and book neatly. People change what they do when they know they are observed: the observer effect, known from the Hawthorne studies. There workers performed better as soon as they noticed they were being watched. An observed baseline is therefore often better than normal, and then the later gain looks smaller or is disputed.', 'Measure long enough for the attention to fade and compare with system data from earlier. People can also tinker with the numbers, such as booking a task as done early. Tell them what the data is for: improving the process, not judging individuals. Work out the difference as a percentage of the system average: (observed minus system) divided by system.'],
+          why: ['People adapt their behaviour to who is looking. Attention alone is a stimulus, even when nothing changes in the work itself.', 'The attention fades when people get used to the observer. System data from earlier was measured without an observer, so it shows the ordinary level.'],
+          simpler: ['Think of a police officer walking past a roundabout. Everyone suddenly drives neatly. As soon as they are gone, everyone drives as usual again. The officer therefore does not measure your driving as it normally is.', 'Think of a camera in the classroom. On the first day the pupils are very quiet. After a week they forget it and you see the usual behaviour. That usual behaviour is what you want to measure.'],
+          example: {
+            kind: 'faded',
+            text: 'A planning team of 8 closes about 40 requests a week, the system average of the last 12 weeks. You plan two weeks of observation with a stopwatch beside each planner. In those two weeks the team closes 46 and 48 requests. The sponsor wants to use these two weeks as the baseline, “because the data are so good”. The works council has not been told about the stopwatch.',
+            ask: 'What is wrong with this plan, and what do you do?',
+            reveal: 'The observed weeks are 17.5% above the system average: (47 − 40) ÷ 40 = 0.175. People worked differently because they were watched, so this baseline is too high, and the real gain at the end would look 7 requests a week smaller, or be disputed. Use the 12 weeks of system data as the baseline and the observation only to understand the work.\n\nBefore anything with a stopwatch or data per person, ask the sponsor and HR whether the works council must consent. Observe per team, tell the team what the data are for and delete the notes at closure. Put the baseline on one page and have sponsor and process owner sign it.',
+          },
+          ask: ['r1', 'r3', 'c1'],
+        },
+        {
+          id: 'stable',
+          title: 'Stable and signed',
+          teach: ['Plot the points of your baseline in time order before you compare against it. A drift, a jump or a one-off week, such as an outage, a holiday or a storm, makes it two baselines instead of one. A drift is a slow rise or fall. Mark one-off weeks with their reason and decide with the process owner: leave them out with a note, show with and without, or measure longer.', 'Good enough for the tollgate is: definition written down, source checked, normal swing visible, one-off weeks explained and a starting line sponsor and process owner agree on. A one-page note with the definition, period, source, known issues and the signatures of sponsor and process owner protects the project and the people. Without signatures the baseline is disputed at the end.'],
+          why: ['A baseline must describe one process. If the level shifts halfway, you measure two processes, and the average of both is a number neither of them matches.', 'Whoever has not signed the starting line can argue it away later if the result disappoints. The signature fixes that both sides accepted it now.'],
+          simpler: ['Think of your savings. Since you have a new job, you put in more each month. If you take the average of the whole time, that number describes neither period. You have to look at them separately.', 'Think of a rental contract. Without a signature the landlord says later “we never agreed that”. With a signature the agreement stands, even if the result disappoints.'],
+          ask: ['r2'],
+        },
+      ],
       said: 'What you hear on projects: “Just put the names next to the numbers, then we can see who is slow.”',
       recall: [
         {
@@ -801,6 +960,25 @@ export default {
           why: 'Attention fades with time and system data from before give an unwatched reference. Volunteers are not typical, the best week overstates normal and telling people to act normally does not make them.',
         },
       ],
+      practice: [
+        {
+          q: 'You discuss measuring per planner with the works council. Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Works council', 'Representation of the employees, which must consent'],
+            ['Data minimisation', 'Only the personal data you need for the purpose'],
+            ['Counting per team', 'No name needed for a process question'],
+            ['Raw data at close', 'Delete or anonymise'],
+          ],
+          why: 'The works council consents, data minimisation limits what you collect, a team count answers the process question without names and the raw data goes at close.',
+        },
+        {
+          q: 'The system shows 40 closed requests a week on average; during observation the team closes 47. Put the steps to work out the difference in percent in order.',
+          kind: 'order',
+          items: ['Take the system average of earlier weeks', 'Measure the observed weeks', 'Subtract the system average from the observed average', 'Divide the difference by the system average'],
+          why: 'First you need both numbers, then you take the difference and only then divide by the system average: 7 divided by 40 is 17.5%.',
+        },
+      ],
       situation: {
         scene: 'The team lead of the planners wants you to log each planner’s time per request, “so we finally know who is slow”. The works council is not involved, and the baseline starts on Monday.',
         ask: 'What do you say?',
@@ -815,16 +993,16 @@ export default {
       sayIt: 'Explain to a sponsor in 60 seconds what you check before you measure the work of people, and why.',
       terms: [
         {
-          term: 'Works council consent',
-          def: 'The right of the works council to agree to systems that can observe or check attendance, behaviour or performance of staff (WOR art. 27).',
+          term: 'Works council',
+          def: 'The representation of the employees, which must consent to systems that can observe behaviour or performance.',
         },
         {
           term: 'Data minimisation',
-          def: 'Collecting only the personal data you need for the purpose, as the GDPR asks.',
+          def: 'Collecting only the personal data you need for the purpose.',
         },
         {
           term: 'Observer effect',
-          def: 'People change what they do when they know they are watched, so a watched baseline is often better than normal.',
+          def: 'People change what they do when they know they are being watched.',
         },
       ],
     },
