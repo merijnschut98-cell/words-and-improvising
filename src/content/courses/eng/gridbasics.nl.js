@@ -2101,7 +2101,7 @@ export default {
           title: 'Wachtrij en GOTORK',
           teach: [
             'In een congestiegebied, waar het net op drukke momenten vol zit, komt een verzoek om een hoger GTV op de wachtrij, ook als de kabel het fysiek aankan. Het GTV is een recht dat de netbeheerder in de piek moet kunnen waarmaken.\n\nWie zijn GTV niet gebruikt, houdt dus ruimte bezet terwijl anderen wachten.',
-            'Daarom mogen netbeheerders in congestiegebieden ongebruikt vermogen terugnemen: GOTORK, “gebruik op tijd of raak het kwijt” (use it or lose it).\n\nWie twaalf maanden hooguit de helft gebruikte, of 1 MW of meer liet liggen, kan na een gesprek een lager GTV krijgen (1 MW is 1.000 kW). Ziekenhuizen en andere vitale functies zijn uitgezonderd. De regel geldt ook voor klanten die al jaren zijn aangesloten, niet alleen voor nieuwe.',
+            'Daarom mogen netbeheerders in congestiegebieden ongebruikt vermogen terugnemen: GOTORK, “gebruik op tijd of raak het kwijt” (use it or lose it).\n\nWie twaalf maanden hooguit de helft gebruikte, of 1 MW of meer liet liggen, kan na een gesprek een lager GTV krijgen (1 MW is 1.000 kW). Ziekenhuizen en andere vitale functies kunnen worden uitgezonderd. De regel geldt ook voor klanten die al jaren zijn aangesloten, niet alleen voor nieuwe.',
           ],
           why: [
             'Een recht op transport kan de netbeheerder alleen waarmaken als de ruimte in de piek echt vrij is. Wie ruimte vastlegt maar niet gebruikt, houdt hem bezet, en voor een ander is die ruimte dan dicht.',
@@ -2109,7 +2109,7 @@ export default {
           ],
           simpler: [
             'Een gereserveerd tafeltje dat nooit gebruikt wordt, blijft bezet terwijl anderen buiten wachten. In een vol gebied komt een verzoek om meer GTV op de wachtrij, ook als de kabel het fysiek aankan, want de netbeheerder moet het recht in de piek kunnen waarmaken. Wie zijn GTV niet gebruikt, houdt dus ruimte bezet.',
-            'Daarom mag een netbeheerder in een vol gebied een reservering terugnemen die niet gebruikt wordt: GOTORK, gebruik op tijd of raak het kwijt. Wie twaalf maanden hooguit de helft gebruikte, of 1 MW of meer liet liggen, kan na een gesprek een lager GTV krijgen. Ziekenhuizen zijn uitgezonderd. Het geldt ook voor oude klanten.',
+            'Daarom mag een netbeheerder in een vol gebied een reservering terugnemen die niet gebruikt wordt: GOTORK, gebruik op tijd of raak het kwijt. Wie twaalf maanden hooguit de helft gebruikte, of 1 MW of meer liet liggen, kan na een gesprek een lager GTV krijgen. Ziekenhuizen kunnen worden uitgezonderd. Het geldt ook voor oude klanten.',
           ],
           ask: ['r2', 'r3'],
         },
@@ -2194,7 +2194,7 @@ export default {
           kind: 'all',
           options: ['Een ziekenhuis dat een derde van zijn GTV gebruikt', 'Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte', 'Een distributiecentrum dat twaalf maanden ongeveer 80% van zijn GTV gebruikte', 'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen', 'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte'],
           answers: ['Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte', 'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen', 'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte'],
-          why: 'Het criterium is hooguit de helft over twaalf maanden, of 1 MW of meer ongebruikt, en het geldt ook voor klanten die al jaren zijn aangesloten. Ziekenhuizen zijn onder meer uitgezonderd, en wie zijn GTV echt gebruikt, hoeft niets terug te geven.',
+          why: 'Het criterium is hooguit de helft over twaalf maanden, of 1 MW of meer ongebruikt, en het geldt ook voor klanten die al jaren zijn aangesloten. Ziekenhuizen kunnen onder meer worden uitgezonderd, en wie zijn GTV echt gebruikt, hoeft niets terug te geven.',
         },
         {
           q: 'Een koelhuis in een congestiegebied heeft een GTV van 600 kW en haalde vorig jaar een piek van 480 kW. Een nieuwe vrieslijn voegt 150 kW toe. De bedrijfsleider wil 1.100 kW aanvragen “voor de zekerheid”. Wat is het beste advies?',

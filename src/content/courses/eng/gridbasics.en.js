@@ -2096,7 +2096,7 @@ export default {
           title: 'Waiting list and UIOLI',
           teach: [
             'In a congested area, where the grid is full at busy moments, a request for a higher CTC goes on the waiting list, even if the cable could carry it. The CTC is a right the operator must be able to deliver at the peak.\n\nWhoever does not use their CTC therefore keeps room occupied while others wait.',
-            'That is why operators in congested areas may take back unused capacity: use it or lose it (UIOLI).\n\nA customer who used at most half its CTC over twelve months, or left 1 MW or more unused, can get a lower CTC after a conversation (1 MW is 1,000 kW). Hospitals and other vital functions are exempt. The rule also covers customers connected for years, not only new ones.',
+            'That is why operators in congested areas may take back unused capacity: use it or lose it (UIOLI).\n\nA customer who used at most half its CTC over twelve months, or left 1 MW or more unused, can get a lower CTC after a conversation (1 MW is 1,000 kW). Hospitals and other vital functions can be exempt. The rule also covers customers connected for years, not only new ones.',
           ],
           why: [
             'The grid operator can only honour a right to transport if the room is really free at the peak. Whoever reserves room but does not use it keeps it occupied, and that room is closed to others.',
@@ -2104,7 +2104,7 @@ export default {
           ],
           simpler: [
             'A reserved table that is never used stays occupied while others wait outside. In a full area a request for more CTC goes on the waiting list, even if the cable can physically handle it, because the grid operator must be able to honour the right at the peak. Whoever does not use his CTC therefore keeps room occupied.',
-            'That is why in a full area a grid operator may take back a reservation that is not used: use it or lose it (UIOLI). Whoever used at most half for twelve months, or left 1 MW or more unused, can get a lower CTC after a conversation. Hospitals are exempt. It also applies to long-standing customers.',
+            'That is why in a full area a grid operator may take back a reservation that is not used: use it or lose it (UIOLI). Whoever used at most half for twelve months, or left 1 MW or more unused, can get a lower CTC after a conversation. Hospitals can be exempt. It also applies to long-standing customers.',
           ],
           ask: ['r2', 'r3'],
         },
@@ -2189,7 +2189,7 @@ export default {
           kind: 'all',
           options: ['A hospital that used a third of its CTC', 'A warehouse that used at most half of its CTC over twelve months', 'A distribution centre that used about 80% of its CTC over twelve months', 'A plant that left 1 MW or more of its CTC unused over twelve months', 'A customer connected for twenty years that used at most half of its CTC over twelve months'],
           answers: ['A warehouse that used at most half of its CTC over twelve months', 'A plant that left 1 MW or more of its CTC unused over twelve months', 'A customer connected for twenty years that used at most half of its CTC over twelve months'],
-          why: 'The criterion is at most half over twelve months, or 1 MW or more unused, and it also covers customers connected for years. Hospitals, among others, are exempt, and a customer that really uses its CTC has nothing to give back.',
+          why: 'The criterion is at most half over twelve months, or 1 MW or more unused, and it also covers customers connected for years. Hospitals, among others, can be exempt, and a customer that really uses its CTC has nothing to give back.',
         },
         {
           q: 'A cold store in a congested area has a CTC of 600 kW and peaked at 480 kW last year. A new freezer line adds 150 kW. The manager wants to apply for 1,100 kW “to be safe”. What is the best advice?',
