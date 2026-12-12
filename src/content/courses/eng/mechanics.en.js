@@ -1769,15 +1769,100 @@ export default {
           why: 'Repeated stress far below yield can still grow a crack over time.',
         },
       ],
+      parts: [
+        {
+          id: 'cycles',
+          title: 'Millions of small cycles',
+          teach: [
+            'Fatigue is, by many estimates, the most common way machine parts break: a load that repeats millions of times grows a small crack until the part snaps, even though the stress stays well below yield.\n\nEach repeat is one load cycle: for a rotating shaft that bends, one revolution is one cycle. A shaft at 1,500 rpm (revolutions per minute) sees over 2 million load cycles a day.',
+          ],
+          why: [
+            'With each cycle the metal slips a very small amount at microscopic level, even well below the yield strength. Once is harmless, but the damage adds up to a crack. A bending, turning shaft collects millions of cycles a day.',
+          ],
+          simpler: [
+            'Think of a paperclip that you bend back and forth. Bend it a little and nothing happens, but after enough times it snaps, even though you never bend it hard. Fatigue works like that: small bends add up to a fracture.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'marks',
+          title: 'Beach marks in the fracture',
+          teach: [
+            'A fatigue fracture has a typical look. Beach marks, curved rings like the lines a wave leaves on sand, spread out from where the crack started. The crack grows a little in each period of running, and each stop or change of load leaves a ring.\n\nAt the end the remaining metal is too small and breaks at once: a rough, grainy final zone. A small final zone means the stress was low; the crack had time to grow.',
+          ],
+          why: [
+            'The crack only grows while the load is on. Each period of turning pushes the crack tip a little further and leaves a ring. When the rest gets too thin, it gives way in a blow: the rough final fracture.',
+          ],
+          simpler: [
+            'Think of the rings in a tree trunk: each ring is a period of growth, and together they tell the story from the middle outward. A fatigue fracture shows rings like that, fanning out from where the crack began.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'curve',
+          title: 'The Wöhler curve',
+          teach: [
+            'The S-N curve plots stress (S) against the number of cycles to failure (N): the lower the stress, the more cycles a part survives. Many steels show an endurance limit: below roughly half their tensile strength, polished test samples survive 10 million cycles and are taken to last indefinitely.\n\nAluminium has no real limit: it eventually fails at any repeated stress, so designs state a life in cycles. Researchers also see steels fail far beyond 10 million cycles, so “infinite life” is a useful approximation, not a law.',
+          ],
+          why: [
+            'The lower the stress, the smaller the damage per cycle, so the more cycles until fracture. In steel, below a threshold the damage is so small that no crack starts. Aluminium has no such threshold.',
+          ],
+          simpler: [
+            'Think of climbing stairs: a step you do not notice, but countless steps tire your legs. And at a calm pace you last much longer than running. The life of a part depends on stress in the same way.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'notch',
+          title: 'Notch effect',
+          teach: [
+            'Cracks start at a stress concentration: a spot where the shape makes the stress pile up. Think of sharp corners, holes, keyways (the slot in a shaft for a key, a steel block that locks a gear to it), threads, weld toes (where weld metal meets the plate), scratches and corrosion pits.\n\nA small round hole in a wide plate locally triples the stress. A generous radius where a shaft steps down, a smooth surface and shot peening (blasting with steel balls, which compresses the skin) can multiply fatigue life.',
+          ],
+          why: [
+            'A notch forces the force to take a bend, and at the tip of the notch it piles up. There the stress rises locally far above the rest, so that is where the crack starts.',
+          ],
+          simpler: [
+            'Think of a crisp packet that you open at the little nick. It tears exactly there, with little force, because the stress gathers at the nick. A notch in steel works like that.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'real',
+          title: 'Why real parts break sooner',
+          teach: [
+            'Real fatigue strength is much lower than the polished-sample value: rough surfaces, larger sizes, corrosion and welds all cut it. So a static calculation that says “strong enough” proves nothing for a vibrating part.\n\nOn site, cracks are found with dye penetrant: a red liquid that seeps into cracks and shows them on a white coating. When a part breaks again after being replaced with a stronger one, suspect fatigue: ask about the cycles, the vibration and the corner radius.',
+          ],
+          why: [
+            'A polished test bar has no notches and no roughness. A real part has a rough skin, a large size, corrosion and welds: each gives a weak spot where a crack starts. So the real limit is far lower.',
+          ],
+          simpler: [
+            'Think of a rope that rubs along a rough edge. On paper it is just as strong, but the rubbed spot is the weak spot where it starts to fray. Roughness lowers the fatigue strength in the same way.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'shaft',
+          title: 'A stirrer shaft that broke twice',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'The shaft of an agitator, a mixer in a tank, broke at the end of its keyway twice in 18 months. After the first failure it was replaced with a stronger steel; it broke again in the same place. The fracture shows beach marks starting at the sharp corner of the keyway.\n\nTwo things combine: the liquid keeps pushing the impeller, the mixing blades on the shaft, to the same side, so the shaft bends and every revolution swaps tension and compression; and the sharp keyway corner concentrates that stress. An unbalanced impeller also makes the shaft vibrate. The fix: a rounded keyway end, an alignment check and a balanced impeller. Stronger steel alone did little, because high-strength steels are often more sensitive to notches. How often such failures come back, and what that says about the asset, is a topic of the module Reliability and asset strategy.',
+          },
+          ask: ['r5'],
+        },
+      ],
       said: 'What engineers say: “Look at those beach marks. It started at the keyway corner. Stronger steel won’t fix a sharp corner.”',
       recall: [
         {
-          q: 'A shaft turns at 1,000 rpm, 16 hours a day. Each revolution is one load cycle. How many load cycles does it see per day?',
-          number: 960000,
-          tolerance: 1000,
-          unit: 'cycles/day',
-          hint: 'Revolutions per minute, times minutes per hour, times hours per day.',
-          why: '1,000 per minute × 60 × 16 = 960,000 cycles a day.',
+          q: 'A bending shaft turns at 1,500 rpm. Why does it collect millions of load cycles in a few days?',
+          options: [
+            'Starting and stopping count as load cycles, not the turning',
+            'With one turn a point at the edge goes from tension to compression and back: that is one cycle',
+            'A load cycle counts after an hour of turning',
+            'At higher speeds the shaft gets stronger and counts fewer cycles',
+          ],
+          answer: 'With one turn a point at the edge goes from tension to compression and back: that is one cycle',
+          why: 'On a bending shaft a point at the edge goes from tension to compression and back with every turn. One turn is therefore one load cycle, and at 1,500 rpm that adds up fast.',
         },
         {
           q: 'What does a fatigue fracture surface typically show?',
@@ -1811,6 +1896,48 @@ export default {
           ],
           answer: 'Remove the notch and the vibration: radius, finish, balance',
           why: 'Fatigue is driven by repeated stress at a notch; removing either is more effective than a stronger material.',
+        },
+        {
+          q: 'What is true about the Wöhler curve and the fatigue limit? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Lower stress gives more cycles to fracture',
+            'Aluminium has a true fatigue limit',
+            'Many steels have a fatigue limit with polished test bars',
+            'A higher stress lengthens the life',
+            'Infinite life is an approximation, not a law of nature',
+          ],
+          answers: [
+            'Lower stress gives more cycles to fracture',
+            'Many steels have a fatigue limit with polished test bars',
+            'Infinite life is an approximation, not a law of nature',
+          ],
+          why: 'Lower stress gives more cycles to fracture. Many steels have a limit with polished bars, but infinite life is an approximation. Aluminium has no true limit.',
+        },
+        {
+          q: 'A static calculation says a vibrating bracket is strong enough. What is the best reaction?',
+          kind: 'best',
+          options: [
+            'Accept it: the stress is below the yield strength',
+            'Choose a stronger steel and change nothing else',
+            'Make the bracket thicker, so the stress drops',
+            'Ask for the number of cycles, the stress range and the notches',
+          ],
+          answer: 'Ask for the number of cycles, the stress range and the notches',
+          close: 'Make the bracket thicker, so the stress drops',
+          why: 'A static calculation says nothing about repeated loads. Ask about the cycles, the stress range and the notches. Making it thicker does help, but does not tackle the notch.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each feature of a shaft to what it means.',
+          kind: 'match',
+          pairs: [
+            ['A rough, grainy final fracture', 'The remaining metal broke in one blow'],
+            ['A small final fracture', 'The stress was low and the crack had time'],
+            ['A polished test bar', 'The limit from the test is higher than for a real part'],
+          ],
+          why: 'A rough final fracture is the blow in which the rest gave way, a small one points to low stress, and a polished bar gives a higher limit than a real part.',
         },
       ],
       situation: {
@@ -1850,17 +1977,6 @@ export default {
           def: 'A local stress peak at a hole, corner, keyway or weld toe.',
         },
       ],
-      teach: [
-        'Fatigue is, by many estimates, the most common way machine parts break: a load that repeats millions of times grows a small crack until the part snaps, even though the stress stays well below yield.\n\nEach repeat is one load cycle: for a rotating shaft that bends, one revolution is one cycle. A shaft at 1,500 rpm (revolutions per minute) sees over 2 million load cycles a day.',
-        'A fatigue fracture has a typical look. Beach marks, curved rings like the lines a wave leaves on sand, spread out from where the crack started. The crack grows a little in each period of running, and each stop or change of load leaves a ring.\n\nAt the end the remaining metal is too small and breaks at once: a rough, grainy final zone. A small final zone means the stress was low; the crack had time to grow.',
-        'The S-N curve plots stress (S) against the number of cycles to failure (N): the lower the stress, the more cycles a part survives. Many steels show an endurance limit: below roughly half their tensile strength, polished test samples survive 10 million cycles and are taken to last indefinitely.\n\nAluminium has no real limit: it eventually fails at any repeated stress, so designs state a life in cycles. Researchers also see steels fail far beyond 10 million cycles, so “infinite life” is a useful approximation, not a law.',
-        'Cracks start at a stress concentration: a spot where the shape makes the stress pile up. Think of sharp corners, holes, keyways (the slot in a shaft for a key, a steel block that locks a gear to it), threads, weld toes (where weld metal meets the plate), scratches and corrosion pits.\n\nA small round hole in a wide plate locally triples the stress. A generous radius where a shaft steps down, a smooth surface and shot peening (blasting with steel balls, which compresses the skin) can multiply fatigue life.',
-        'Real fatigue strength is much lower than the polished-sample value: rough surfaces, larger sizes, corrosion and welds all cut it. So a static calculation that says “strong enough” proves nothing for a vibrating part.\n\nOn site, cracks are found with dye penetrant: a red liquid that seeps into cracks and shows them on a white coating. When a part breaks again after being replaced with a stronger one, suspect fatigue: ask about the cycles, the vibration and the corner radius.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'The shaft of an agitator, a mixer in a tank, broke at the end of its keyway twice in 18 months. After the first failure it was replaced with a stronger steel; it broke again in the same place. The fracture shows beach marks starting at the sharp corner of the keyway.\n\nTwo things combine: the liquid keeps pushing the impeller, the mixing blades on the shaft, to the same side, so the shaft bends and every revolution swaps tension and compression; and the sharp keyway corner concentrates that stress. An unbalanced impeller also makes the shaft vibrate. The fix: a rounded keyway end, an alignment check and a balanced impeller. Stronger steel alone did little, because high-strength steels are often more sensitive to notches. How often such failures come back, and what that says about the asset, is a topic of the module Reliability and asset strategy.',
-      },
     },
     {
       id: 'eng.mechanics.fracture',
@@ -1879,15 +1995,94 @@ export default {
           why: 'Necking and a dull, fibrous surface are the signs of a ductile overload fracture.',
         },
       ],
+      parts: [
+        {
+          id: 'types',
+          title: 'The fracture surface tells',
+          teach: [
+            'The fracture surface, the face of the break, tells how a part failed. Fractography is the study of it, from the naked eye and a magnifier up to an electron microscope in a lab.\n\nThree basic types: an overload fracture, a single load too high for the part; a fatigue fracture, a crack that grew under repeated loads; and fracture helped by the environment, such as corrosion or hydrogen. Each leaves its own marks.',
+          ],
+          why: [
+            'A fracture is the last moment of a process, and that process leaves marks on the surface. A single overload, a growing crack and an attack by the environment each break the metal in their own way.',
+          ],
+          simpler: [
+            'Think of an X-ray at the doctor’s. The doctor sees from the break line whether the bone broke by a blow or by a stress fracture from long walking. A fracture surface in metal tells how the part failed in the same way.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'ductile',
+          title: 'Ductile or brittle overload',
+          teach: [
+            'A ductile overload fracture shows necking, the part got thinner before it broke, and a dull, grey, fibrous surface. A round bar often breaks as cup and cone: one half hollow, the other pointed.\n\nA brittle overload fracture is flat, often shiny or grainy, with hardly any deformation. Chevron marks, V-shaped ridges on the surface, point back to where the crack started, like arrows.',
+          ],
+          why: [
+            'Ductile metal stretches and thins before it tears, so you get necking and a fibrous surface. Brittle metal does not stretch, and the crack races through with a flat surface. The V-ridges point back to the start.',
+          ],
+          simpler: [
+            'Think of wet clay and a dry lump of clay. Pull the wet clay and it thins and stretches. The dry lump snaps flat without stretching. Ductile and brittle steel behave like that.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'fatigue',
+          title: 'Reading fatigue',
+          teach: [
+            'A fatigue fracture shows beach marks spreading from the start, and a rough final zone where the rest broke at once. The size of that final zone shows the load: small means a low nominal stress and a long life; large means a high stress.\n\nRatchet marks, small steps on the edge between several crack starts, point to several origins: a high stress or a sharp stress concentration all around, such as a sharp shoulder on a shaft.',
+          ],
+          why: [
+            'A big load makes the crack grow fast until a big remainder breaks, a small load lets it grow long. The final fracture measures the stress. Several starting points mean high stress or a sharp notch all round.',
+          ],
+          simpler: [
+            'Think of a window pane that a pebble hit. A pebble hitting the pane gives a star of cracks. If you see several stars, several pebbles hit the pane. Ratchet marks point to several starting points in the same way.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'The drive shaft of a conveyor broke after 14 months. The motor runs at 1,450 rpm through a 25 : 1 gearbox, so the shaft turns 1,450 / 25 = 58 rpm, 24 hours a day: 58 × 60 × 24 = 83,520 revolutions a day. Over 14 months, about 425 days, that is 83,520 × 425 = about 35 million load cycles.\n\nThe fracture shows beach marks from one origin at the end of a keyway and a small final zone, about 15% of the section. Reading: one crack start, a low nominal stress, a long time growing. That points to the keyway corner and a bending load, perhaps a misaligned coupling, not to a material too weak.',
+          },
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'aid',
+          title: 'First aid for a fracture',
+          teach: [
+            'First aid for a broken part matters more than the analysis. Keep both halves dry and don’t fit them together: the surfaces get damaged. Don’t wire-brush, clean or oil them. Photograph the part in place before it is removed.\n\nWrite down the running hours, the load and anything unusual before the failure, and keep a sister part, an unbroken one from the same batch, for comparison. A lab can only read what is left.',
+          ],
+          why: [
+            'The fine marks on the surface are thin and fragile. Any touch, brush or oil wipes them out. A break can be read only once, so you keep it as it is and record what happened before the break.',
+          ],
+          simpler: [
+            'Think of a vase that fell to pieces and that you want to glue. You do not push the shards together, because the edges would grind. Keep a broken shaft the same way: dry, apart and photographed.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'lab',
+          title: 'The lab and the sharp question',
+          teach: [
+            'A lab failure analysis typically adds a hardness test, a microscope look at the steel’s structure, and a chemical analysis, to check whether the material and heat treatment were right. Expect days to weeks, and a cost often in the low thousands of euros.\n\nThe module Reliability and asset strategy shows how to see whether failures are random or wear-out. Here you learn to read one broken part. The sharp question: “Where did the crack start, and why there?”',
+          ],
+          why: [
+            'A lab reads what the fracture itself does not show: hardness, structure and composition. It costs time and money, but without it you do not know whether material, heat treatment or design was the cause.',
+          ],
+          simpler: [
+            'Think of a doctor who with complaints does not only listen, but also has blood taken. It takes longer, but they see what you cannot feel. A lab does that for a broken part.',
+          ],
+          ask: ['r5'],
+        },
+      ],
       said: 'What engineers say: “Don’t touch the fracture. Bag both halves, take photos, and find me a sister shaft from the same batch.”',
       recall: [
         {
-          q: 'A shaft turns at 120 rpm, 20 hours a day, 300 days a year. Each revolution is one load cycle. How many load cycles does it see per year, in millions?',
-          number: 43.2,
-          tolerance: 0.1,
-          unit: 'million cycles',
-          hint: 'Revolutions per minute, times minutes per day, times days per year; then divide by a million.',
-          why: '120 × 60 × 20 × 300 = 43,200,000 = 43.2 million cycles.',
+          q: 'A shaft breaks by fatigue and shows a small final fracture. What does that say about the loading?',
+          options: [
+            'The stress was high and the crack grew fast',
+            'The nominal stress was low and the crack had time to grow',
+            'The part was overloaded by a single blow',
+            'The part was too tough for the load',
+          ],
+          answer: 'The nominal stress was low and the crack had time to grow',
+          why: 'A large final fracture means the crack gave way fast at high stress. A small final fracture means the crack could grow for long at a low nominal stress.',
         },
         {
           q: 'A fatigue fracture on a shaft shoulder shows ratchet marks all around the edge. What do they point to?',
@@ -1921,6 +2116,48 @@ export default {
           ],
           answer: 'Where the brittle crack started',
           why: 'Chevron marks are V-shaped ridges on a brittle fracture that point back to the origin.',
+        },
+        {
+          q: 'Which statements about reading a fracture are true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'An overload fracture comes from a single load that is too high',
+            'A fatigue fracture comes from a single blow in the cold',
+            'A fatigue fracture comes from a crack that grows under repeated loads',
+            'Corrosion or hydrogen can assist a fracture',
+            'The fracture surface shows nothing without a lab',
+          ],
+          answers: [
+            'An overload fracture comes from a single load that is too high',
+            'A fatigue fracture comes from a crack that grows under repeated loads',
+            'Corrosion or hydrogen can assist a fracture',
+          ],
+          why: 'The three basic types are overload from a single load that is too high, fatigue from repeated loads, and fracture assisted by the environment. The surface already tells a lot before a lab is involved.',
+        },
+        {
+          q: 'A supplier says: “That lab investigation costs thousands of euros, we will just replace the shaft.” What is the best reaction?',
+          kind: 'best',
+          options: [
+            'Agree, a new shaft is cheaper than investigating the fracture surface',
+            'First ask where the crack began and why there, or the next shaft breaks too',
+            'Order a stronger shaft and leave the design as it is',
+            'Mainly clean the broken shaft nicely and keep it',
+          ],
+          answer: 'First ask where the crack began and why there, or the next shaft breaks too',
+          close: 'Order a stronger shaft and leave the design as it is',
+          why: 'Without knowing where the crack began and why there, the same fault can break the next shaft. A stronger shaft without a cause is a gamble.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each fracture feature to what it says.',
+          kind: 'match',
+          pairs: [
+            ['Necking and a dull, fibrous surface', 'Ductile overload'],
+            ['Chevron marks on a flat surface', 'Brittle fracture; they point to the start'],
+            ['Ratchet marks all round the edge', 'Several crack starts'],
+          ],
+          why: 'Necking and a fibrous surface belong to ductile overload, chevron marks point back to the start of a brittle fracture, and ratchet marks separate several crack starts.',
         },
       ],
       situation: {
@@ -1960,17 +2197,6 @@ export default {
           def: 'An unbroken part from the same batch, kept to compare with the failed one.',
         },
       ],
-      teach: [
-        'The fracture surface, the face of the break, tells how a part failed. Fractography is the study of it, from the naked eye and a magnifier up to an electron microscope in a lab.\n\nThree basic types: an overload fracture, a single load too high for the part; a fatigue fracture, a crack that grew under repeated loads; and fracture helped by the environment, such as corrosion or hydrogen. Each leaves its own marks.',
-        'A ductile overload fracture shows necking, the part got thinner before it broke, and a dull, grey, fibrous surface. A round bar often breaks as cup and cone: one half hollow, the other pointed.\n\nA brittle overload fracture is flat, often shiny or grainy, with hardly any deformation. Chevron marks, V-shaped ridges on the surface, point back to where the crack started, like arrows.',
-        'A fatigue fracture shows beach marks spreading from the start, and a rough final zone where the rest broke at once. The size of that final zone shows the load: small means a low nominal stress and a long life; large means a high stress.\n\nRatchet marks, small steps on the edge between several crack starts, point to several origins: a high stress or a sharp stress concentration all around, such as a sharp shoulder on a shaft.',
-        'First aid for a broken part matters more than the analysis. Keep both halves dry and don’t fit them together: the surfaces get damaged. Don’t wire-brush, clean or oil them. Photograph the part in place before it is removed.\n\nWrite down the running hours, the load and anything unusual before the failure, and keep a sister part, an unbroken one from the same batch, for comparison. A lab can only read what is left.',
-        'A lab failure analysis typically adds a hardness test, a microscope look at the steel’s structure, and a chemical analysis, to check whether the material and heat treatment were right. Expect days to weeks, and a cost often in the low thousands of euros.\n\nThe module Reliability and asset strategy shows how to see whether failures are random or wear-out. Here you learn to read one broken part. The sharp question: “Where did the crack start, and why there?”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'The drive shaft of a conveyor broke after 14 months. The motor runs at 1,450 rpm through a 25 : 1 gearbox, so the shaft turns 1,450 / 25 = 58 rpm, 24 hours a day: 58 × 60 × 24 = 83,520 revolutions a day. Over 14 months, about 425 days, that is 83,520 × 425 = about 35 million load cycles.\n\nThe fracture shows beach marks from one origin at the end of a keyway and a small final zone, about 15% of the section. Reading: one crack start, a low nominal stress, a long time growing. That points to the keyway corner and a bending load, perhaps a misaligned coupling, not to a material too weak.',
-      },
     },
     {
       id: 'eng.mechanics.snlife',
@@ -1989,23 +2215,107 @@ export default {
           why: 'For unwelded parts, a tensile mean stress lowers the stress swing a part can survive (Goodman and similar rules).',
         },
       ],
+      parts: [
+        {
+          id: 'range',
+          title: 'Range, amplitude and mean',
+          teach: [
+            'A fatigue calculation starts with the stress cycle. The stress range Δσ is the difference between the highest and lowest stress: σmax − σmin. The stress amplitude is half of that, and the mean stress is the middle: (σmax + σmin) / 2.\n\nA shaft that swings from −100 to +100 MPa has a range of 200, an amplitude of 100 and a mean of 0. A bolt swinging from 400 to 460 has a range of only 60 but a high mean.',
+          ],
+          why: [
+            'A stress cycle has a high and a low point. The difference is the range, half of it the amplitude, the middle the mean stress. The same range can sit at another mean, with other damage.',
+          ],
+          simpler: [
+            'Think of ebb and flood. The difference between lowest and highest water level is the range, the middle is the average level. Harbours can have the same range but a very different middle.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'mean',
+          title: 'Mean stress and welds',
+          teach: [
+            'For unwelded parts, a tensile mean stress lowers the amplitude a part survives; the Goodman line is the classic way to correct for it. A compressive mean stress helps, which is why shot peening and rolled threads last longer.\n\nWelds behave differently: they hold tensile residual stresses near yield, so codes for welds use the stress range only and ignore the mean.',
+          ],
+          why: [
+            'A tensile mean stress holds small cracks open, so they grow faster. Compression closes them. Welds already have tensile stress up to the yield strength from cooling, so the mean stress no longer matters.',
+          ],
+          simpler: [
+            'Think of a tent cloth that is already taut: small gusts do more damage there than on a slack cloth. A tensile mean stress makes the cycles more harmful in the same way. Compression acts like a slack cloth.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'slope',
+          title: 'The S-N curve and its slope',
+          teach: [
+            'On a log-log chart the S-N curve is close to a straight line: N = Nref × (Sref / S)^m. The slope m tells how sensitive life is to stress. For welded steel details m = 3: a 20% lower stress gives about twice the life. Smooth machined parts have a flatter curve, a larger m, so life is even more sensitive.\n\nFatigue life is the number of cycles a part survives at a stress level, read from that curve.',
+          ],
+          why: [
+            'On a log-log graph the curve is a straight line. The slope says how strongly the life changes with stress. With slope 3 a small drop in stress gives a large gain in cycles.',
+          ],
+          simpler: [
+            'Think of an incandescent bulb on slightly lower voltage: it lasts much longer. A small reduction gives a large gain in life. An S-N curve says how big that gain is for a part.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'miner',
+          title: 'Adding damage with Miner',
+          teach: [
+            'Real parts see a mix of loads: many small cycles and a few big ones. Miner’s rule (Palmgren-Miner) adds the damage: for each level, cycles applied / cycles to failure, summed into D. At D = 1 failure is predicted.\n\nIt is a rough rule: tests show failures anywhere from about D = 0.3 to 3, and the order of loads matters. Some designers use D = 0.5 for safety; codes use D = 1 with safety factors on the stress.',
+          ],
+          why: [
+            'Each cycle uses a bit of the life at that stress level. Cycles divided by cycles to failure gives that bit, and the bits add up. At a total of D = 1 the part is used up, roughly.',
+          ],
+          simpler: [
+            'Think of a water bottle that you empty in sips: small sips and sometimes a large gulp. Each sip makes it a bit emptier. Each load level uses up part of the life in the same way, until the bottle is empty.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'marin',
+          title: 'Why it is only an estimate',
+          teach: [
+            'The polished-sample endurance limit is cut down for real parts: Shigley’s Marin factors reduce it for surface finish, size, load type, temperature and reliability. A machined surface typically loses 15 to 30%, more in stronger steels; a rough forged surface can lose more than half.\n\nSo a fatigue calculation has big uncertainty: a factor of two in life is normal. Engineers argue less about the formula than about the load spectrum. The sharp question: “Where does the load data come from: measured or assumed?”',
+          ],
+          why: [
+            'A test bar is smooth, small and made at room temperature. A real part has a rough skin, a large size, another temperature and a less certain load spectrum. Each deviation lowers the limit, so the uncertainty stays large.',
+          ],
+          simpler: [
+            'Think of a car’s fuel use according to the factory. On the road with a roof box and rain it is higher. A life from the calculation is an estimate that can differ in real life in the same way.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A machine part follows the S-N line N = 2,000,000 × (80 / Δσ)³. Per year it gets 200,000 cycles of 120 MPa (starts and stops) and 1,000,000 cycles of 80 MPa (normal running). At 120 MPa it survives 592,593 cycles, so the starts and stops give 0.34 damage per year. Normal running gives 0.50. Together that is 0.84 damage per year.',
+            ask: 'About how long does the part last, and what gives more life: a stronger steel or fewer starts and stops?',
+            reveal: 'At D = 0.84 per year the life is about 1 / 0.84 = 1.2 years. The starts and stops do 40% of the damage, though they are only a sixth of the cycles.\n\nFewer stops or a softer start gives more life than a stronger material, because the S-N line depends mainly on the stress range.',
+          },
+          ask: ['r5', 'c0'],
+        },
+      ],
       said: 'What engineers say: “The running load is harmless. It’s the start-stops: fifty a day at full torque eat up most of the life.”',
       recall: [
         {
-          q: 'A welded detail follows an S-N curve with slope m = 3. A redesign lowers its stress range by 20%, from 100 to 80 MPa. By what factor does the fatigue life grow?',
-          number: 1.95,
-          tolerance: 0.02,
-          unit: '×',
-          hint: 'Divide the old stress range by the new one and raise it to the power of the slope.',
-          why: '(100 / 80)³ = 1.25³ = 1.95.',
+          q: 'A redesign lowers the stress range of a welded detail by 20%. The S-N slope is 3. What happens to the life, roughly?',
+          options: [
+            'The life becomes 20% longer',
+            'The life becomes about twice as long',
+            'The life becomes about five times as long',
+            'The life stays the same, because the slope decides it',
+          ],
+          answer: 'The life becomes about twice as long',
+          why: 'With slope 3 the life grows with (1 / 0.8)³, about 1.95. A 20% drop in stress gives roughly a doubling of the life.',
         },
         {
-          q: 'A part sees 300,000 cycles at a level where it would survive 1,000,000, and 100,000 cycles at a level where it would survive 250,000. What is the total Miner damage D?',
-          number: 0.7,
-          tolerance: 0.01,
-          unit: '',
-          hint: 'Per load level, divide the cycles applied by the cycles to failure, then add the levels.',
-          why: '300,000 / 1,000,000 + 100,000 / 250,000 = 0.3 + 0.4 = 0.7.',
+          q: 'A part gets many small and sometimes large cycles, at different load levels. What does Miner’s rule add up?',
+          options: [
+            'The stresses of the levels',
+            'The cycles of the levels, without dividing',
+            'The amplitudes divided by the yield strength',
+            'For each level the cycles divided by the cycles to failure',
+          ],
+          answer: 'For each level the cycles divided by the cycles to failure',
+          why: 'For each load level you divide the number of cycles by the cycles to failure. You add those fractions up to D. At D = 1 Miner predicts failure.',
         },
         {
           q: 'The stress at a point swings between 50 and 150 MPa. What are the stress amplitude and the mean stress?',
@@ -2028,6 +2338,49 @@ export default {
           ],
           answer: 'Predicted failure, with wide real-life scatter',
           why: 'Miner’s rule is approximate; failures in tests range from roughly D = 0.3 to 3.',
+        },
+        {
+          q: 'Which statements about mean stress, residual stress and fatigue of welded and non-welded parts are true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Welded parts have no residual stress',
+            'A tensile mean stress lowers the amplitude a non-welded part survives',
+            'A compressive mean stress shortens the life',
+            'Shot peening and rolled threads help through compressive stress',
+            'Standards for welds look at the range and ignore the mean stress',
+          ],
+          answers: [
+            'A tensile mean stress lowers the amplitude a non-welded part survives',
+            'Shot peening and rolled threads help through compressive stress',
+            'Standards for welds look at the range and ignore the mean stress',
+          ],
+          why: 'A tensile mean stress lowers the amplitude a non-welded part survives, and compression helps. Welds have residual stress, so standards use the range and ignore the mean stress.',
+        },
+        {
+          q: 'A colleague gives a fatigue life for a shaft, without saying where the loads come from. What is the best follow-up question?',
+          kind: 'best',
+          options: [
+            'How many decimals does the S-N curve give in the calculation?',
+            'Which steel did you choose for the load cycles?',
+            'Are the load data measured or estimated?',
+            'Which calculator did you use for the cycles?',
+          ],
+          answer: 'Are the load data measured or estimated?',
+          close: 'Which steel did you choose for the load cycles?',
+          why: 'The biggest uncertainty is in the load spectrum, not in the formula. So ask where the load data came from: measured or estimated.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of a life calculation in the right order.',
+          kind: 'order',
+          items: [
+            'Determine the stress range per load level',
+            'Read the cycles to failure from the S-N curve for each level',
+            'Divide the cycles by that life',
+            'Add the damage of the levels up to D',
+          ],
+          why: 'First the stress range per level, then the cycles to failure from the curve, then the ratio with the actual number of cycles, and finally add up to D.',
         },
       ],
       situation: {
@@ -2063,19 +2416,6 @@ export default {
           def: 'Adds fatigue damage over load levels: the sum of cycles applied / cycles to failure; failure predicted at D = 1.',
         },
       ],
-      teach: [
-        'A fatigue calculation starts with the stress cycle. The stress range Δσ is the difference between the highest and lowest stress: σmax − σmin. The stress amplitude is half of that, and the mean stress is the middle: (σmax + σmin) / 2.\n\nA shaft that swings from −100 to +100 MPa has a range of 200, an amplitude of 100 and a mean of 0. A bolt swinging from 400 to 460 has a range of only 60 but a high mean.',
-        'For unwelded parts, a tensile mean stress lowers the amplitude a part survives; the Goodman line is the classic way to correct for it. A compressive mean stress helps, which is why shot peening and rolled threads last longer.\n\nWelds behave differently: they hold tensile residual stresses near yield, so codes for welds use the stress range only and ignore the mean.',
-        'On a log-log chart the S-N curve is close to a straight line: N = Nref × (Sref / S)^m. The slope m tells how sensitive life is to stress. For welded steel details m = 3: a 20% lower stress gives about twice the life. Smooth machined parts have a flatter curve, a larger m, so life is even more sensitive.\n\nFatigue life is the number of cycles a part survives at a stress level, read from that curve.',
-        'Real parts see a mix of loads: many small cycles and a few big ones. Miner’s rule (Palmgren-Miner) adds the damage: for each level, cycles applied / cycles to failure, summed into D. At D = 1 failure is predicted.\n\nIt is a rough rule: tests show failures anywhere from about D = 0.3 to 3, and the order of loads matters. Some designers use D = 0.5 for safety; codes use D = 1 with safety factors on the stress.',
-        'The polished-sample endurance limit is cut down for real parts: Shigley’s Marin factors reduce it for surface finish, size, load type, temperature and reliability. A machined surface typically loses 15 to 30%, more in stronger steels; a rough forged surface can lose more than half.\n\nSo a fatigue calculation has big uncertainty: a factor of two in life is normal. Engineers argue less about the formula than about the load spectrum. The sharp question: “Where does the load data come from: measured or assumed?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A machine part follows the S-N line N = 2,000,000 × (80 / Δσ)³, assume one slope all the way. Per year it sees 200,000 cycles with a stress range of 120 MPa (start-stops) and 1,000,000 cycles at 80 MPa (normal running).',
-        ask: 'What is the Miner damage per year, and the expected life in years?',
-        reveal: 'At 120 MPa: N = 2,000,000 × (80 / 120)³ = 592,593 cycles; damage 200,000 / 592,593 = 0.34. At 80 MPa: N = 2,000,000; damage 1,000,000 / 2,000,000 = 0.50. D per year = 0.84, so life is about 1 / 0.84 = 1.2 years.\n\nThe few start-stops do 40% of the damage. Fewer stops or a softer start would buy more life than a stronger material.',
-      },
     },
     {
       id: 'eng.mechanics.weldfatigue',
@@ -2094,15 +2434,96 @@ export default {
           why: 'The weld toe is a sharp change of shape, the weld leaves tensile residual stress, and small flaws act as ready-made crack starts.',
         },
       ],
+      parts: [
+        {
+          id: 'weak',
+          title: 'Why welds are weak',
+          teach: [
+            'Welds are the weak spots of a structure in fatigue. The weld toe, where weld metal meets the plate, is a notch; welding leaves residual stress, stress locked in by cooling, often near yield; and small flaws act as ready-made cracks.\n\nSo welded details are designed by stress range alone, with S-N curves from codes such as EN 1993-1-9 (Eurocode 3) or the IIW recommendations of the International Institute of Welding.',
+          ],
+          why: [
+            'At the weld toe the shape runs sharply from plate to weld: a notch. Welding also leaves tensile stress up to about the yield strength, and small flaws are already cracks. So a crack starts there without losing time.',
+          ],
+          simpler: [
+            'Think of the seam of a pair of trousers: the place where pieces of cloth are joined tears soonest. A weld is such a seam in steel, with a sharp transition and stress that stayed in.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'fat',
+          title: 'The FAT detail category',
+          teach: [
+            'Each type of weld gets a detail category, also written FAT: the stress range in MPa it survives for 2 million cycles. A ground butt weld might be FAT 100 or more, a fillet-welded attachment 71 or 80, a poor detail 36.\n\nWith slope 3, life = 2 million × (FAT / Δσ)³. A better detail beats a stronger steel: as-welded details have about the same fatigue strength in S235 as in S690.',
+          ],
+          why: [
+            'A weld detail has its own S-N curve, captured in a number: the stress range at which it reaches 2 million cycles. A better shape has a higher number. The steel grade hardly matters: notch and residual stress decide.',
+          ],
+          simpler: [
+            'Think of the stars of a hotel. The number says how well the hotel performs, regardless of what it cost to build. A FAT value says in the same way how well a weld detail resists fatigue.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'The frame of a vibrating screen has a bracket attached with fillet welds, detail category 71. Strain gauges measure a stress range of 60 MPa and the screen makes about 3 million cycles per year. By the formula the life is 3.3 million cycles, about 1.1 years. The supplier proposes making the frame in S690. The engineer proposes a redesign with a smooth, ground transition, detail category 90, and a stiffener that brings the stress range to 45 MPa. That is good for 16 million cycles, about 5.3 years.',
+            ask: 'Which proposal lengthens the life, and what does S690 do for it?',
+            reveal: 'The redesign lengthens the life from 1.1 to 5.3 years: a better detail and a lower stress range multiply the life. With the flatter slope of the standard at low stress ranges it is even longer.\n\nS690 changes almost nothing: the fatigue strength of a welded detail hardly depends on the steel grade, so the life stays about 1.1 years.',
+          },
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'hotspot',
+          title: 'The hot-spot stress',
+          teach: [
+            'Real codes add more: a flatter slope or a cut-off at low stress ranges, partial safety factors, and a thickness correction for thick plates. The constant slope of 3 is a simplification for a first look.\n\nFor complex shapes where no category fits, engineers use the hot-spot stress: the stress at the weld toe read from FEA or strain gauges in a set way, compared with a hot-spot S-N curve.',
+          ],
+          why: [
+            'With a complex shape no category fits. Then you read the stress close to the weld toe in a standard way, from FEM or strain gauges, and compare it with a curve made for that way of reading.',
+          ],
+          simpler: [
+            'Think of measuring a fever: always at the same place, for example under the tongue. Measure somewhere else and you cannot compare the numbers. A hot-spot stress works like that: a fixed reading place at the weld toe.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'treat',
+          title: 'Post-weld treatment',
+          teach: [
+            'Post-weld treatment can raise the fatigue strength of an existing weld toe: grinding it smooth, TIG dressing (remelting the toe), or hammer peening and HFMI (high-frequency mechanical impact), which leave compressive stress. The IIW gives credit for these, with conditions; they need a procedure and inspection.\n\nThe cheaper route is usually design: keep welds out of high-stress zones, avoid attachments ending on a tension flange, and give transitions a gentle shape.',
+          ],
+          why: [
+            'Grinding smooth removes the sharp notch, remelting softens the transition and hammering with HFMI squeezes the skin into compressive stress. So the start spot of the crack gets stronger.',
+          ],
+          simpler: [
+            'Think of a tile with a sharp edge that you file down. By rounding the edge no point is left where it can splinter. Grinding a weld toe smooth works like that.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'plan',
+          title: 'Inspection and returning cracks',
+          teach: [
+            'Welded frames that vibrate need an inspection plan: where cracks will appear first, how often to look, and with which method. Visual and dye penetrant find surface cracks; the module Welding and joining explains the NDT methods.\n\nA crack ground out and rewelded without changing the detail or the stress usually returns, often faster. The sharp question: “Which detail category is this, what is the stress range, and who checks it?”',
+          ],
+          why: [
+            'A crack that is ground out and welded shut has the same notch, the same residual stress and the same load, so it comes back. Without an inspection plan you do not know where to look and how often.',
+          ],
+          simpler: [
+            'Think of the periodic inspection of a car. You look at fixed places at fixed moments, so you find problems before they become dangerous. A vibrating frame needs such a plan.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+      ],
       said: 'What engineers say: “S690 won’t help a fillet weld in fatigue. Change the detail or bring the stress range down.”',
       recall: [
         {
-          q: 'A weld detail has category FAT 80 and sees a stress range of 100 MPa. With life = 2,000,000 × (FAT / Δσ)³, how many cycles does it survive, in millions?',
-          number: 1.024,
-          tolerance: 0.01,
-          unit: 'million cycles',
-          hint: 'Divide the FAT value by the stress range, cube it, then multiply by two million.',
-          why: '2,000,000 × (80 / 100)³ = 2,000,000 × 0.512 = 1,024,000 = 1.024 million.',
+          q: 'A weld detail has FAT 80 and gets a stress range of 100 MPa. What does that say about the life?',
+          options: [
+            'The life is above 2 million cycles, because 100 is larger than 80',
+            'The life is below 2 million cycles, because the range is higher than the FAT value',
+            'The life equals 2 million cycles',
+            'The life depends on the steel grade',
+          ],
+          answer: 'The life is below 2 million cycles, because the range is higher than the FAT value',
+          why: 'FAT is the stress range that goes with 2 million cycles. If the real range is higher than FAT, the life is shorter than 2 million. Here it is about 1 million.',
         },
         {
           q: 'A fillet-welded frame cracks in fatigue. The supplier proposes the same design in S690 instead of S355. What does that do for fatigue at the welds?',
@@ -2127,12 +2548,55 @@ export default {
           why: 'Grinding removes the notch and flaws; peening adds compressive stress. Both are recognised by the IIW, with conditions.',
         },
         {
-          q: 'A new bracket must survive 5 million cycles at a stress range of 50 MPa. With life = 2,000,000 × (FAT / Δσ)³, which detail category FAT is needed at least, in MPa?',
-          number: 67.9,
-          tolerance: 0.5,
-          unit: 'MPa',
-          hint: 'Divide the cycles needed by two million, take the cube root, and multiply by the stress range.',
-          why: 'FAT = 50 × (5,000,000 / 2,000,000)^(1/3) = 50 × 1.357 = 67.9 MPa.',
+          q: 'A new bracket must survive 5 million cycles at a stress range of 50 MPa. Detail category FAT 71 gives about 5.7 million by the formula. What is the verdict?',
+          options: [
+            'Plenty: the life is enough, so no check is needed',
+            'Just enough: the margin is small, so check the stress',
+            'Not enough, because the life is shorter than needed',
+            'Cannot be judged without the steel grade',
+          ],
+          answer: 'Just enough: the margin is small, so check the stress',
+          why: '5.7 million is just above 5 million. That passes, but the margin is small, and the stress range and weld details have scatter. So you check the measured stress.',
+        },
+        {
+          q: 'Why are welded joints on a vibrating frame more sensitive to fatigue than the plate next to them? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Weld metal is too soft to carry repeated loads',
+            'The weld toe acts as a notch',
+            'Welding leaves tensile stress up to about the yield strength',
+            'Welding makes the steel thicker and so stiffer',
+            'Small weld flaws act as ready-made cracks',
+          ],
+          answers: [
+            'The weld toe acts as a notch',
+            'Welding leaves tensile stress up to about the yield strength',
+            'Small weld flaws act as ready-made cracks',
+          ],
+          why: 'The weld toe is a notch, welding leaves residual stress up to about the yield strength, and small flaws act as cracks. That is why you design welds on stress range.',
+        },
+        {
+          q: 'For a complex shape no detail category fits. How do you still get a life?',
+          options: [
+            'Take the highest stress from a FEM plot, even in a singularity',
+            'Estimate a detail category from the weight of the frame',
+            'Use the tensile strength of the plate as the FAT value',
+            'Read the hot-spot stress at the weld toe in a standard way and compare it with a hot-spot curve',
+          ],
+          answer: 'Read the hot-spot stress at the weld toe in a standard way and compare it with a hot-spot curve',
+          why: 'With complex shapes you read the hot-spot stress at the weld toe in a standard way and compare it with a hot-spot S-N curve.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each measure to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Grinding the weld toe smooth', 'Removes the sharp notch and small flaws'],
+            ['HFMI hammering', 'Leaves compressive stress in the skin'],
+            ['A stiffer design with a softer transition', 'Lowers the stress range at the detail'],
+          ],
+          why: 'Grinding removes the notch, HFMI leaves compressive stress, and another design lowers the stress range itself. That last one is usually the cheapest gain.',
         },
       ],
       situation: {
@@ -2168,19 +2632,6 @@ export default {
           def: 'Grinding, TIG dressing or peening a weld toe to raise its fatigue strength.',
         },
       ],
-      teach: [
-        'Welds are the weak spots of a structure in fatigue. The weld toe, where weld metal meets the plate, is a notch; welding leaves residual stress, stress locked in by cooling, often near yield; and small flaws act as ready-made cracks.\n\nSo welded details are designed by stress range alone, with S-N curves from codes such as EN 1993-1-9 (Eurocode 3) or the IIW recommendations of the International Institute of Welding.',
-        'Each type of weld gets a detail category, also written FAT: the stress range in MPa it survives for 2 million cycles. A ground butt weld might be FAT 100 or more, a fillet-welded attachment 71 or 80, a poor detail 36.\n\nWith slope 3, life = 2 million × (FAT / Δσ)³. A better detail beats a stronger steel: as-welded details have about the same fatigue strength in S235 as in S690.',
-        'Real codes add more: a flatter slope or a cut-off at low stress ranges, partial safety factors, and a thickness correction for thick plates. The constant slope of 3 is a simplification for a first look.\n\nFor complex shapes where no category fits, engineers use the hot-spot stress: the stress at the weld toe read from FEA or strain gauges in a set way, compared with a hot-spot S-N curve.',
-        'Post-weld treatment can raise the fatigue strength of an existing weld toe: grinding it smooth, TIG dressing (remelting the toe), or hammer peening and HFMI (high-frequency mechanical impact), which leave compressive stress. The IIW gives credit for these, with conditions; they need a procedure and inspection.\n\nThe cheaper route is usually design: keep welds out of high-stress zones, avoid attachments ending on a tension flange, and give transitions a gentle shape.',
-        'Welded frames that vibrate need an inspection plan: where cracks will appear first, how often to look, and with which method. Visual and dye penetrant find surface cracks; the module Welding and joining explains the NDT methods.\n\nA crack ground out and rewelded without changing the detail or the stress usually returns, often faster. The sharp question: “Which detail category is this, what is the stress range, and who checks it?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A vibrating screen frame has a fillet-welded bracket, detail category 71. Strain gauges measure a stress range of 60 MPa, and the screen makes about 3 million cycles a year. Assume life = 2,000,000 × (FAT / Δσ)³ with a single slope.\n\nThe supplier proposes to switch the frame to S690. The engineer proposes instead a redesigned bracket with a smooth, ground transition, detail category 90, plus a stiffener that brings the stress range down to 45 MPa.',
-        ask: 'What is the life now, with S690, and with the engineer’s redesign?',
-        reveal: 'Now: 2,000,000 × (71 / 60)³ = 3.3 million cycles, about 1.1 years. S690 changes almost nothing: as-welded fatigue strength barely depends on the steel grade, so still about 1.1 years.\n\nRedesign: 2,000,000 × (90 / 45)³ = 16 million cycles, about 5.3 years; with the code’s flatter slope at low stress ranges, even longer. A better detail and a lower stress range multiply the life; a stronger steel doesn’t.',
-      },
     },
     // Topic: Heat treatment and material choice
     {

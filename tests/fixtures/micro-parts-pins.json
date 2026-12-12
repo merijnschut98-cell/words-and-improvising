@@ -1702,6 +1702,35 @@
       "read",
       "mixup",
       "action"
+    ],
+    "eng.mechanics.fatigue": [
+      "cycles",
+      "marks",
+      "curve",
+      "notch",
+      "real",
+      "shaft"
+    ],
+    "eng.mechanics.fracture": [
+      "types",
+      "ductile",
+      "fatigue",
+      "aid",
+      "lab"
+    ],
+    "eng.mechanics.snlife": [
+      "range",
+      "mean",
+      "slope",
+      "miner",
+      "marin"
+    ],
+    "eng.mechanics.weldfatigue": [
+      "weak",
+      "fat",
+      "hotspot",
+      "treat",
+      "plan"
     ]
   }
 }

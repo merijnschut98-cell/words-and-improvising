@@ -1774,15 +1774,100 @@ export default {
           why: 'Herhaalde spanning ver onder de vloeigrens kan op den duur toch een scheur laten groeien.',
         },
       ],
+      parts: [
+        {
+          id: 'cycles',
+          title: 'Miljoenen kleine wisselingen',
+          teach: [
+            'Vermoeiing is volgens veel schattingen de meest voorkomende reden dat machineonderdelen breken: een belasting die miljoenen keren terugkomt, laat een kleine scheur groeien tot het onderdeel knapt, ook al blijft de spanning ruim onder de vloeigrens.\n\nElke herhaling is één lastwisseling: bij een draaiende as die doorbuigt, is één omwenteling één wisseling. Een as op 1.500 toeren per minuut krijgt meer dan 2 miljoen lastwisselingen per dag.',
+          ],
+          why: [
+            'Bij elke wisseling schuift het metaal op microscopisch niveau een heel klein stukje, ook ruim onder de vloeigrens. Eén keer is onschuldig, maar de schade telt op tot een scheur. Een doorbuigende, draaiende as haalt zo miljoenen wisselingen per dag.',
+          ],
+          simpler: [
+            'Denk aan een paperclip die je heen en weer buigt. Buig je hem even, dan gebeurt er niets, maar na genoeg keren breekt hij, ook al buig je nooit hard. Vermoeiing werkt zo: kleine buigingen tellen op tot een breuk.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'marks',
+          title: 'Rustlijnen in het breukvlak',
+          teach: [
+            'Een vermoeiingsbreuk heeft een typisch uiterlijk. Rustlijnen, gebogen ringen zoals de lijnen die een golf op het strand achterlaat, waaieren uit vanaf het startpunt van de scheur. De scheur groeit in elke periode van draaien een stukje, en elke stop of lastverandering laat een ring achter.\n\nAan het eind is het overgebleven metaal te klein en breekt het in één keer: een ruwe, korrelige restbreuk. Een kleine restbreuk betekent dat de spanning laag was; de scheur had de tijd om te groeien.',
+          ],
+          why: [
+            'De scheur groeit alleen terwijl de last er is. Elke periode van draaien duwt de scheurpunt een stukje verder en laat een ring achter. Wordt de rest te dun, dan geeft hij in één klap mee: de ruwe restbreuk.',
+          ],
+          simpler: [
+            'Denk aan de ringen in een boomstam: elke ring is een periode van groei, en samen vertellen ze het verhaal vanaf het midden. Een vermoeiingsbreuk laat zo ringen zien, uitgewaaierd vanaf het punt waar de scheur begon.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'curve',
+          title: 'De Wöhlerkromme',
+          teach: [
+            'De Wöhlerkromme zet spanning uit tegen het aantal wisselingen tot breuk: hoe lager de spanning, hoe meer wisselingen een onderdeel overleeft. Veel staalsoorten hebben een vermoeiingsgrens: onder ruwweg de helft van de treksterkte halen gepolijste proefstaven 10 miljoen wisselingen, en rekent men met een oneindige levensduur.\n\nAluminium heeft geen echte grens: het bezwijkt uiteindelijk bij elke herhaalde spanning, dus ontwerpen geven een levensduur in wisselingen. Onderzoekers zien ook staal ver na 10 miljoen wisselingen nog breken; “oneindige levensduur” is een handige benadering, geen natuurwet.',
+          ],
+          why: [
+            'Hoe lager de spanning, hoe kleiner de schade per wisseling, dus hoe meer wisselingen tot breuk. Bij staal blijft onder een drempel de schade zo klein dat er geen scheur start. Aluminium heeft zo’n drempel niet.',
+          ],
+          simpler: [
+            'Denk aan traplopen: een trap merk je niet, maar talloze trappen maken je benen moe. En in een rustig tempo houd je het veel langer vol dan rennend. Zo hangt de levensduur van een onderdeel af van de spanning.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'notch',
+          title: 'Kerfwerking',
+          teach: [
+            'Scheuren beginnen waar kerfwerking (spanningsconcentratie) optreedt: de vorm laat de spanning daar plaatselijk oplopen. Denk aan scherpe hoeken, gaten, spiebanen (keyways: de sleuf in een as voor een spie, een stalen blokje dat een tandwiel vastzet), schroefdraad, lasovergangen (waar lasmetaal en plaat elkaar raken), krassen en putcorrosie.\n\nEen klein rond gat in een brede plaat verdrievoudigt plaatselijk de spanning. Een ruime afronding waar een as dunner wordt, een glad oppervlak en kogelstralen (shot peening: stralen met staalkogeltjes, wat de huid samendrukt) kunnen de levensduur flink verlengen.',
+          ],
+          why: [
+            'Een kerf dwingt de kracht om een bocht te maken, en bij de punt van de kerf stapelt hij zich op. Daar loopt de spanning plaatselijk veel hoger op dan in de rest, dus daar start de scheur.',
+          ],
+          simpler: [
+            'Denk aan een chipszakje dat je opent bij het inkepinkje. Het scheurt precies daar, met weinig kracht, omdat de spanning zich bij de inkeping verzamelt. Een kerf in staal werkt zo.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'real',
+          title: 'Waarom echte delen eerder breken',
+          teach: [
+            'De echte vermoeiingssterkte ligt veel lager dan de waarde van een gepolijste proefstaaf: ruwe oppervlakken, grotere afmetingen, corrosie en lassen halen er allemaal wat af. Een statische berekening die zegt “sterk genoeg” bewijst dus niks voor een trillend onderdeel.\n\nOp locatie vind je scheuren met penetrant (dye penetrant): een rode vloeistof die in scheuren trekt en ze laat zien op een witte laag. Breekt een onderdeel opnieuw na vervanging door een sterker exemplaar, denk dan aan vermoeiing en vraag naar de wisselingen, de trillingen en de afrondingsstraal.',
+          ],
+          why: [
+            'Een gepolijste proefstaaf heeft geen kerven en geen ruwheid. Een echt onderdeel heeft een ruwe huid, een grote afmeting, corrosie en lassen: elk geeft een zwakke plek waar een scheur start. Zo ligt de echte grens veel lager.',
+          ],
+          simpler: [
+            'Denk aan een touw dat langs een ruwe rand schuurt. Op papier is het even sterk, maar de schuurplek is de zwakke plek waar het gaat rafelen. Zo brengt ruwheid de vermoeiingssterkte omlaag.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'shaft',
+          title: 'Een roerwerkas die twee keer brak',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'De as van een roerwerk (agitator), een menger in een tank, brak in 18 maanden twee keer aan het eind van de spiebaan. Na de eerste breuk kwam er een sterkere staalsoort in; hij brak opnieuw op dezelfde plek. Het breukvlak laat rustlijnen zien die beginnen bij de scherpe hoek van de spiebaan.\n\nTwee dingen komen samen: de vloeistof duwt de roerder, de mengschoepen op de as, steeds naar één kant, dus de as buigt door en elke omwenteling wisselt trek en druk; en de scherpe hoek van de spiebaan concentreert die spanning. Een roerder uit balans laat de as bovendien trillen. De oplossing: een afgeronde spiebaan, een uitlijncontrole en een gebalanceerde roerder. Alleen sterker staal hielp weinig, want hogesterktestaal is vaak juist gevoeliger voor kerven. Hoe vaak zulke storingen terugkomen en wat dat over de installatie zegt, staat in de module Betrouwbaarheid en assetstrategie.',
+          },
+          ask: ['r5'],
+        },
+      ],
       said: 'Wat engineers zeggen: “Kijk die rustlijnen. Hij is begonnen in de hoek van de spiebaan. Sterker staal lost geen scherpe hoek op.”',
       recall: [
         {
-          q: 'Een as draait 1.000 toeren per minuut, 16 uur per dag. Elke omwenteling is één lastwisseling. Hoeveel lastwisselingen krijgt hij per dag?',
-          number: 960000,
-          tolerance: 1000,
-          unit: 'wisselingen/dag',
-          hint: 'Omwentelingen per minuut, maal minuten per uur, maal uren per dag.',
-          why: '1.000 per minuut × 60 × 16 = 960.000 wisselingen per dag.',
+          q: 'Een doorbuigende as draait 1.500 toeren per minuut. Waarom krijgt hij binnen enkele dagen miljoenen lastwisselingen?',
+          options: [
+            'Starten en stoppen tellen als lastwisseling, niet het draaien',
+            'Bij één omwenteling gaat een punt aan de rand van trek naar druk en terug: dat is één wisseling',
+            'De lastwisseling telt pas na een uur draaien',
+            'Bij hogere toeren wordt de as sterker en telt hij minder wisselingen',
+          ],
+          answer: 'Bij één omwenteling gaat een punt aan de rand van trek naar druk en terug: dat is één wisseling',
+          why: 'Op een doorbuigende as gaat een punt aan de rand bij elke omwenteling van trek naar druk en terug. Eén omwenteling is dus één lastwisseling, en bij 1.500 toeren per minuut loopt dat snel op.',
         },
         {
           q: 'Wat laat een vermoeiingsbreukvlak meestal zien?',
@@ -1816,6 +1901,48 @@ export default {
           ],
           answer: 'De kerf en de trilling weghalen: afronding, afwerking, balanceren',
           why: 'Vermoeiing komt door herhaalde spanning bij een kerf; een van beide wegnemen werkt beter dan een sterker materiaal.',
+        },
+        {
+          q: 'Wat klopt over de Wöhlerkromme en de vermoeiingsgrens? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Lagere spanning geeft meer wisselingen tot breuk',
+            'Aluminium heeft een echte vermoeiingsgrens',
+            'Veel staalsoorten hebben een vermoeiingsgrens bij gepolijste proefstaven',
+            'Een hogere spanning verlengt de levensduur',
+            'Oneindige levensduur is een benadering, geen natuurwet',
+          ],
+          answers: [
+            'Lagere spanning geeft meer wisselingen tot breuk',
+            'Veel staalsoorten hebben een vermoeiingsgrens bij gepolijste proefstaven',
+            'Oneindige levensduur is een benadering, geen natuurwet',
+          ],
+          why: 'Lagere spanning geeft meer wisselingen tot breuk. Veel staalsoorten hebben een grens bij gepolijste staven, maar oneindige levensduur is een benadering. Aluminium heeft geen echte grens.',
+        },
+        {
+          q: 'Een statische berekening zegt dat een trillende beugel sterk genoeg is. Wat is de beste reactie?',
+          kind: 'best',
+          options: [
+            'Accepteren: de spanning ligt onder de vloeigrens',
+            'Een sterkere staalsoort kiezen en verder niets veranderen',
+            'De beugel dikker maken, zodat de spanning daalt',
+            'Vragen naar het aantal wisselingen, de spanningswijdte en de kerven',
+          ],
+          answer: 'Vragen naar het aantal wisselingen, de spanningswijdte en de kerven',
+          close: 'De beugel dikker maken, zodat de spanning daalt',
+          why: 'Een statische berekening zegt niets over herhaalde lasten. Vraag naar de wisselingen, de spanningswijdte en de kerven. Dikker maken helpt wel, maar pakt de kerf niet aan.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk kenmerk van een as aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Een ruwe, korrelige restbreuk', 'Het overgebleven metaal brak in één klap'],
+            ['Een kleine restbreuk', 'De spanning was laag en de scheur had de tijd'],
+            ['Een gepolijst proefstaafje', 'De grens uit de proef ligt hoger dan bij een echt onderdeel'],
+          ],
+          why: 'Een ruwe restbreuk is de klap waarmee de rest bezweek, een kleine restbreuk wijst op lage spanning, en een gepolijste staaf geeft een hogere grens dan een echt onderdeel.',
         },
       ],
       situation: {
@@ -1855,17 +1982,6 @@ export default {
           def: 'Een plaatselijke spanningspiek bij een gat, hoek, spiebaan of lasovergang.',
         },
       ],
-      teach: [
-        'Vermoeiing is volgens veel schattingen de meest voorkomende reden dat machineonderdelen breken: een belasting die miljoenen keren terugkomt, laat een kleine scheur groeien tot het onderdeel knapt, ook al blijft de spanning ruim onder de vloeigrens.\n\nElke herhaling is één lastwisseling: bij een draaiende as die doorbuigt, is één omwenteling één wisseling. Een as op 1.500 toeren per minuut krijgt meer dan 2 miljoen lastwisselingen per dag.',
-        'Een vermoeiingsbreuk heeft een typisch uiterlijk. Rustlijnen, gebogen ringen zoals de lijnen die een golf op het strand achterlaat, waaieren uit vanaf het startpunt van de scheur. De scheur groeit in elke periode van draaien een stukje, en elke stop of lastverandering laat een ring achter.\n\nAan het eind is het overgebleven metaal te klein en breekt het in één keer: een ruwe, korrelige restbreuk. Een kleine restbreuk betekent dat de spanning laag was; de scheur had de tijd om te groeien.',
-        'De Wöhlerkromme zet spanning uit tegen het aantal wisselingen tot breuk: hoe lager de spanning, hoe meer wisselingen een onderdeel overleeft. Veel staalsoorten hebben een vermoeiingsgrens: onder ruwweg de helft van de treksterkte halen gepolijste proefstaven 10 miljoen wisselingen, en rekent men met een oneindige levensduur.\n\nAluminium heeft geen echte grens: het bezwijkt uiteindelijk bij elke herhaalde spanning, dus ontwerpen geven een levensduur in wisselingen. Onderzoekers zien ook staal ver na 10 miljoen wisselingen nog breken; “oneindige levensduur” is een handige benadering, geen natuurwet.',
-        'Scheuren beginnen waar kerfwerking (spanningsconcentratie) optreedt: de vorm laat de spanning daar plaatselijk oplopen. Denk aan scherpe hoeken, gaten, spiebanen (keyways: de sleuf in een as voor een spie, een stalen blokje dat een tandwiel vastzet), schroefdraad, lasovergangen (waar lasmetaal en plaat elkaar raken), krassen en putcorrosie.\n\nEen klein rond gat in een brede plaat verdrievoudigt plaatselijk de spanning. Een ruime afronding waar een as dunner wordt, een glad oppervlak en kogelstralen (shot peening: stralen met staalkogeltjes, wat de huid samendrukt) kunnen de levensduur flink verlengen.',
-        'De echte vermoeiingssterkte ligt veel lager dan de waarde van een gepolijste proefstaaf: ruwe oppervlakken, grotere afmetingen, corrosie en lassen halen er allemaal wat af. Een statische berekening die zegt “sterk genoeg” bewijst dus niks voor een trillend onderdeel.\n\nOp locatie vind je scheuren met penetrant (dye penetrant): een rode vloeistof die in scheuren trekt en ze laat zien op een witte laag. Breekt een onderdeel opnieuw na vervanging door een sterker exemplaar, denk dan aan vermoeiing en vraag naar de wisselingen, de trillingen en de afrondingsstraal.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'De as van een roerwerk (agitator), een menger in een tank, brak in 18 maanden twee keer aan het eind van de spiebaan. Na de eerste breuk kwam er een sterkere staalsoort in; hij brak opnieuw op dezelfde plek. Het breukvlak laat rustlijnen zien die beginnen bij de scherpe hoek van de spiebaan.\n\nTwee dingen komen samen: de vloeistof duwt de roerder, de mengschoepen op de as, steeds naar één kant, dus de as buigt door en elke omwenteling wisselt trek en druk; en de scherpe hoek van de spiebaan concentreert die spanning. Een roerder uit balans laat de as bovendien trillen. De oplossing: een afgeronde spiebaan, een uitlijncontrole en een gebalanceerde roerder. Alleen sterker staal hielp weinig, want hogesterktestaal is vaak juist gevoeliger voor kerven. Hoe vaak zulke storingen terugkomen en wat dat over de installatie zegt, staat in de module Betrouwbaarheid en assetstrategie.',
-      },
     },
     {
       id: 'eng.mechanics.fracture',
@@ -1884,15 +2000,94 @@ export default {
           why: 'Insnoering en een dof, vezelig breukvlak zijn de kenmerken van een taaie overbelastingsbreuk.',
         },
       ],
+      parts: [
+        {
+          id: 'types',
+          title: 'Het breukvlak vertelt',
+          teach: [
+            'Het breukvlak, het vlak van de breuk, vertelt hoe een onderdeel bezweek. Fractografie is de studie ervan, van het blote oog en de loep tot een elektronenmicroscoop in een lab.\n\nDrie basistypen: een overbelastingsbreuk, één last die te hoog was voor het deel; een vermoeiingsbreuk, een scheur die groeide onder herhaalde lasten; en breuk geholpen door de omgeving, zoals corrosie of waterstof. Elk laat zijn eigen sporen achter.',
+          ],
+          why: [
+            'Een breuk is het laatste moment van een proces, en dat proces laat sporen na op het vlak. Een eenmalige overbelasting, een scheur die groeit en een aantasting door de omgeving breken het metaal elk op een eigen manier.',
+          ],
+          simpler: [
+            'Denk aan een röntgenfoto bij de dokter. De arts ziet aan de breuklijn of het bot door een klap brak of door een stressbreuk van lang lopen. Een breukvlak in metaal vertelt zo hoe het onderdeel bezweek.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'ductile',
+          title: 'Taai of bros overbelast',
+          teach: [
+            'Een taaie overbelastingsbreuk toont insnoering, het deel werd dunner voordat het brak, en een dof, grijs, vezelig vlak. Een ronde staaf breekt vaak als kom en kegel (cup and cone): de ene helft hol, de andere puntig.\n\nEen brosse overbelastingsbreuk is vlak, vaak glanzend of korrelig, met nauwelijks vervorming. Chevronlijnen, V-vormige richels op het vlak, wijzen terug naar waar de scheur begon, als pijlen.',
+          ],
+          why: [
+            'Taai metaal rekt eerst en wordt dunner voor het scheurt, dus ontstaat insnoering en een vezelig vlak. Bros metaal rekt niet, en de scheur snelt met een vlak vlak door. De V-richels wijzen terug naar het startpunt.',
+          ],
+          simpler: [
+            'Denk aan natte klei en een droge kleiklomp. Trek je aan de natte klei, dan wordt hij dun en rekt hij uit. De droge klomp breekt plat zonder te rekken. Taai en bros staal gedragen zich zo.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'fatigue',
+          title: 'Vermoeiing lezen',
+          teach: [
+            'Een vermoeiingsbreuk toont rustlijnen die uitwaaieren vanaf het begin, en een ruwe restbreuk waar de rest in één keer brak. De grootte van die restbreuk toont de last: klein betekent een lage nominale spanning en een lange levensduur; groot betekent een hoge spanning.\n\nRatchetlijnen (ratchet marks), kleine trapjes aan de rand tussen meerdere scheurstarts, wijzen op meerdere startpunten: een hoge spanning of een scherpe kerfwerking rondom, zoals een scherpe asovergang.',
+          ],
+          why: [
+            'Een grote last laat de scheur snel groeien tot een grote rest breekt, een kleine last laat hem lang groeien. De restbreuk is dus een maat voor de spanning. Meerdere startpunten wijzen op een hoge spanning of scherpe kerf rondom.',
+          ],
+          simpler: [
+            'Denk aan een ruit waar een steentje tegenaan vloog. Raakt een steentje de ruit, dan ontstaat een ster van scheuren. Zie je meerdere sterren, dan raakten meerdere steentjes de ruit. Zo wijzen ratchetlijnen op meerdere startpunten.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'De aandrijfas van een transportband brak na 14 maanden. De motor draait 1.450 tpm via een tandwielkast van 25 : 1, dus de as draait 1.450 / 25 = 58 tpm, 24 uur per dag: 58 × 60 × 24 = 83.520 omwentelingen per dag. Over 14 maanden, zo’n 425 dagen, is dat 83.520 × 425 = ongeveer 35 miljoen lastwisselingen.\n\nHet breukvlak toont rustlijnen vanaf één startpunt aan het eind van een spiebaan en een kleine restbreuk, zo’n 15% van de doorsnede. Lezing: één scheurstart, een lage nominale spanning, lang gegroeid. Dat wijst naar de hoek van de spiebaan en een buigbelasting, misschien een slecht uitgelijnde koppeling, niet naar te zwak materiaal.',
+          },
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'aid',
+          title: 'Eerste hulp bij een breuk',
+          teach: [
+            'Eerste hulp bij een gebroken onderdeel telt meer dan de analyse. Houd beide helften droog en zet ze niet tegen elkaar: dan beschadigen de vlakken. Niet staalborstelen, schoonmaken of oliën. Fotografeer het deel ter plekke voordat het eruit gaat.\n\nNoteer de draaiuren, de last en alles wat ongewoon was voor de breuk, en bewaar een zusterdeel (sister part), een heel onderdeel uit dezelfde partij, om te vergelijken. Een lab kan alleen lezen wat er over is.',
+          ],
+          why: [
+            'De fijne sporen op het vlak zijn dun en breekbaar. Aanraking, borstel of olie wist ze. De breuk laat zich niet opnieuw lezen, dus je bewaart hem zoals hij is en legt vast wat er voor de breuk gebeurde.',
+          ],
+          simpler: [
+            'Denk aan een vaas die in stukken is gevallen en die je wilt lijmen. Je zet de scherven niet tegen elkaar, want dan schuren de randen. Zo bewaar je ook een gebroken as: droog, apart en met foto’s.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'lab',
+          title: 'Het lab en de scherpe vraag',
+          teach: [
+            'Een schadeonderzoek in een lab voegt meestal een hardheidsmeting toe, een blik door de microscoop op de structuur van het staal, en een chemische analyse, om te zien of materiaal en warmtebehandeling klopten. Reken op dagen tot weken, en kosten vaak in de lage duizenden euro’s.\n\nDe module Betrouwbaarheid en assetstrategie laat zien of storingen toevallig zijn of door slijtage komen. Hier leer je één gebroken deel lezen. De scherpe vraag: “Waar begon de scheur, en waarom daar?”',
+          ],
+          why: [
+            'Een lab leest wat de breuk zelf niet toont: de hardheid, de structuur en de samenstelling. Het kost tijd en geld, maar zonder weet je niet of het materiaal, de warmtebehandeling of het ontwerp de oorzaak was.',
+          ],
+          simpler: [
+            'Denk aan een dokter die bij klachten niet alleen luistert, maar ook bloed laat prikken. Het duurt langer, maar hij ziet wat je zelf niet voelt. Een lab doet dat voor een gebroken onderdeel.',
+          ],
+          ask: ['r5'],
+        },
+      ],
       said: 'Wat engineers zeggen: “Niet aan het breukvlak komen. Beide helften in een zak, foto’s maken, en zoek een zusteras uit dezelfde partij.”',
       recall: [
         {
-          q: 'Een as draait 120 tpm, 20 uur per dag, 300 dagen per jaar. Elke omwenteling is één lastwisseling. Hoeveel lastwisselingen krijgt hij per jaar, in miljoenen?',
-          number: 43.2,
-          tolerance: 0.1,
-          unit: 'miljoen lastwisselingen',
-          hint: 'Omwentelingen per minuut, maal minuten per dag, maal dagen per jaar; deel dan door een miljoen.',
-          why: '120 × 60 × 20 × 300 = 43.200.000 = 43,2 miljoen lastwisselingen.',
+          q: 'Een as breekt door vermoeiing en toont een kleine restbreuk. Wat zegt dat over de belasting?',
+          options: [
+            'De spanning was hoog en de scheur groeide snel',
+            'De nominale spanning was laag en de scheur had de tijd om te groeien',
+            'Het onderdeel is door één klap overbelast',
+            'Het onderdeel was te taai voor de belasting',
+          ],
+          answer: 'De nominale spanning was laag en de scheur had de tijd om te groeien',
+          why: 'Een grote restbreuk betekent dat de scheur snel bezweek bij hoge spanning. Een kleine restbreuk betekent dat de scheur lang kon groeien bij een lage nominale spanning.',
         },
         {
           q: 'Een vermoeiingsbreuk bij een asovergang toont ratchetlijnen rondom de rand. Waar wijzen die op?',
@@ -1926,6 +2121,48 @@ export default {
           ],
           answer: 'Waar de brosse scheur begon',
           why: 'Chevronlijnen zijn V-vormige richels op een brosse breuk die terugwijzen naar het startpunt.',
+        },
+        {
+          q: 'Welke uitspraken over het lezen van een breuk kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een overbelastingsbreuk komt door één te hoge last',
+            'Een vermoeiingsbreuk komt door één klap in de kou',
+            'Een vermoeiingsbreuk komt door een scheur die groeit onder herhaalde lasten',
+            'Corrosie of waterstof kunnen een breuk helpen',
+            'Het breukvlak toont niets zonder lab',
+          ],
+          answers: [
+            'Een overbelastingsbreuk komt door één te hoge last',
+            'Een vermoeiingsbreuk komt door een scheur die groeit onder herhaalde lasten',
+            'Corrosie of waterstof kunnen een breuk helpen',
+          ],
+          why: 'De drie basistypen zijn overbelasting door één te hoge last, vermoeiing door herhaalde lasten, en breuk geholpen door de omgeving. Het breukvlak vertelt al veel voordat een lab eraan te pas komt.',
+        },
+        {
+          q: 'Een leverancier zegt: “Dat labonderzoek kost duizenden euro’s, we vervangen de as gewoon.” Wat is de beste reactie?',
+          kind: 'best',
+          options: [
+            'Akkoord, een nieuwe as is goedkoper dan het onderzoek van het breukvlak',
+            'Eerst vragen waar de scheur begon en waarom daar, anders breekt de volgende as ook',
+            'Een sterkere as bestellen en het ontwerp laten zoals het is',
+            'De gebroken as vooral netjes schoonmaken en bewaren',
+          ],
+          answer: 'Eerst vragen waar de scheur begon en waarom daar, anders breekt de volgende as ook',
+          close: 'Een sterkere as bestellen en het ontwerp laten zoals het is',
+          why: 'Zonder te weten waar de scheur begon en waarom daar, kan dezelfde fout de volgende as breken. Een sterkere as zonder oorzaak is een gok.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk breukbeeld aan wat het zegt.',
+          kind: 'match',
+          pairs: [
+            ['Insnoering en een dof, vezelig vlak', 'Taaie overbelasting'],
+            ['Chevronlijnen op een vlak vlak', 'Brosse breuk; ze wijzen naar het startpunt'],
+            ['Ratchetlijnen rondom de rand', 'Meerdere scheurstarts'],
+          ],
+          why: 'Insnoering en een vezelig vlak horen bij taaie overbelasting, chevronlijnen wijzen terug naar het startpunt van een brosse breuk, en ratchetlijnen scheiden meerdere scheurstarts.',
         },
       ],
       situation: {
@@ -1965,17 +2202,6 @@ export default {
           def: 'Een heel onderdeel uit dezelfde partij, bewaard om met het gebroken deel te vergelijken.',
         },
       ],
-      teach: [
-        'Het breukvlak, het vlak van de breuk, vertelt hoe een onderdeel bezweek. Fractografie is de studie ervan, van het blote oog en de loep tot een elektronenmicroscoop in een lab.\n\nDrie basistypen: een overbelastingsbreuk, één last die te hoog was voor het deel; een vermoeiingsbreuk, een scheur die groeide onder herhaalde lasten; en breuk geholpen door de omgeving, zoals corrosie of waterstof. Elk laat zijn eigen sporen achter.',
-        'Een taaie overbelastingsbreuk toont insnoering, het deel werd dunner voordat het brak, en een dof, grijs, vezelig vlak. Een ronde staaf breekt vaak als kom en kegel (cup and cone): de ene helft hol, de andere puntig.\n\nEen brosse overbelastingsbreuk is vlak, vaak glanzend of korrelig, met nauwelijks vervorming. Chevronlijnen, V-vormige richels op het vlak, wijzen terug naar waar de scheur begon, als pijlen.',
-        'Een vermoeiingsbreuk toont rustlijnen die uitwaaieren vanaf het begin, en een ruwe restbreuk waar de rest in één keer brak. De grootte van die restbreuk toont de last: klein betekent een lage nominale spanning en een lange levensduur; groot betekent een hoge spanning.\n\nRatchetlijnen (ratchet marks), kleine trapjes aan de rand tussen meerdere scheurstarts, wijzen op meerdere startpunten: een hoge spanning of een scherpe kerfwerking rondom, zoals een scherpe asovergang.',
-        'Eerste hulp bij een gebroken onderdeel telt meer dan de analyse. Houd beide helften droog en zet ze niet tegen elkaar: dan beschadigen de vlakken. Niet staalborstelen, schoonmaken of oliën. Fotografeer het deel ter plekke voordat het eruit gaat.\n\nNoteer de draaiuren, de last en alles wat ongewoon was voor de breuk, en bewaar een zusterdeel (sister part), een heel onderdeel uit dezelfde partij, om te vergelijken. Een lab kan alleen lezen wat er over is.',
-        'Een schadeonderzoek in een lab voegt meestal een hardheidsmeting toe, een blik door de microscoop op de structuur van het staal, en een chemische analyse, om te zien of materiaal en warmtebehandeling klopten. Reken op dagen tot weken, en kosten vaak in de lage duizenden euro’s.\n\nDe module Betrouwbaarheid en assetstrategie laat zien of storingen toevallig zijn of door slijtage komen. Hier leer je één gebroken deel lezen. De scherpe vraag: “Waar begon de scheur, en waarom daar?”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'De aandrijfas van een transportband brak na 14 maanden. De motor draait 1.450 tpm via een tandwielkast van 25 : 1, dus de as draait 1.450 / 25 = 58 tpm, 24 uur per dag: 58 × 60 × 24 = 83.520 omwentelingen per dag. Over 14 maanden, zo’n 425 dagen, is dat 83.520 × 425 = ongeveer 35 miljoen lastwisselingen.\n\nHet breukvlak toont rustlijnen vanaf één startpunt aan het eind van een spiebaan en een kleine restbreuk, zo’n 15% van de doorsnede. Lezing: één scheurstart, een lage nominale spanning, lang gegroeid. Dat wijst naar de hoek van de spiebaan en een buigbelasting, misschien een slecht uitgelijnde koppeling, niet naar te zwak materiaal.',
-      },
     },
     {
       id: 'eng.mechanics.snlife',
@@ -1994,23 +2220,107 @@ export default {
           why: 'Bij niet-gelaste delen verlaagt een trekkende middenspanning de spanningsslag die een deel overleeft (Goodman en vergelijkbare regels).',
         },
       ],
+      parts: [
+        {
+          id: 'range',
+          title: 'Wijdte, amplitude en midden',
+          teach: [
+            'Een vermoeiingsberekening begint bij de spanningscyclus. De spanningswijdte (stress range) Δσ is het verschil tussen de hoogste en laagste spanning: σmax − σmin. De spanningsamplitude is de helft daarvan, en de middenspanning (mean stress) is het midden: (σmax + σmin) / 2.\n\nEen as die van −100 naar +100 MPa slingert, heeft een wijdte van 200, een amplitude van 100 en een middenspanning van 0. Een bout die van 400 naar 460 gaat, heeft een wijdte van maar 60 maar een hoge middenspanning.',
+          ],
+          why: [
+            'Een spanningscyclus heeft een hoogste en een laagste punt. Het verschil is de wijdte, de helft daarvan de amplitude, en het midden de middenspanning. Dezelfde wijdte kan bij een ander midden horen, met andere schade.',
+          ],
+          simpler: [
+            'Denk aan eb en vloed. Het verschil tussen laagste en hoogste waterstand is de wijdte, het midden is het gemiddelde peil. Havens kunnen dezelfde wijdte hebben maar een heel ander midden.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'mean',
+          title: 'Middenspanning en lassen',
+          teach: [
+            'Bij niet-gelaste delen verlaagt een trekkende middenspanning de amplitude die een deel overleeft; de Goodman-lijn is de klassieke correctie. Een drukkende middenspanning helpt, daarom gaan kogelgestraalde delen en gerolde schroefdraad langer mee.\n\nLassen gedragen zich anders: ze bevatten trekkende restspanningen (residual stresses) tot rond de vloeigrens, dus normen voor lassen gebruiken alleen de spanningswijdte en negeren de middenspanning.',
+          ],
+          why: [
+            'Een trekkende middenspanning houdt scheurtjes open, dus ze groeien sneller. Drukspanning sluit ze. Lassen hebben van het afkoelen al trekspanning tot de vloeigrens, dus de middenspanning doet er niet meer toe.',
+          ],
+          simpler: [
+            'Denk aan een tentdoek dat al strak staat: kleine windstoten doen daar meer schade dan op een slap doek. Zo maakt een trekkende middenspanning de wisselingen schadelijker. Drukspanning werkt als een slap doek.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'slope',
+          title: 'De S-N-curve en de helling',
+          teach: [
+            'Op een dubbellogaritmische grafiek is de S-N-curve bijna een rechte lijn: N = Nref × (Sref / S)^m. De helling m zegt hoe gevoelig de levensduur is voor spanning. Voor gelaste staaldetails is m = 3: 20% minder spanning geeft ongeveer twee keer de levensduur. Gladde, verspaande delen hebben een vlakkere curve, een grotere m, dus nog gevoeliger.\n\nDe vermoeiingslevensduur is het aantal lastwisselingen dat een deel bij een spanningsniveau overleeft, afgelezen van die curve.',
+          ],
+          why: [
+            'Op een dubbellogaritmische grafiek is de curve een rechte lijn. De helling zegt hoe sterk de levensduur met de spanning verandert. Bij helling 3 geeft een kleine daling van de spanning een flinke winst in wisselingen.',
+          ],
+          simpler: [
+            'Denk aan een gloeilamp op iets minder spanning: hij gaat veel langer mee. Een kleine verlaging geeft een grote winst in levensduur. Een S-N-curve zegt hoe groot die winst is bij een onderdeel.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'miner',
+          title: 'Schade optellen volgens Miner',
+          teach: [
+            'Echte delen krijgen een mix van lasten: veel kleine wisselingen en een paar grote. De regel van Miner (Palmgren-Miner) telt de schade op: per niveau aantal wisselingen / wisselingen tot breuk, opgeteld tot D. Bij D = 1 wordt breuk voorspeld.\n\nHet is een grove regel: proeven laten breuken zien ergens tussen ongeveer D = 0,3 en 3, en de volgorde van de lasten telt. Sommige ontwerpers gebruiken D = 0,5 voor de zekerheid; normen gebruiken D = 1 met veiligheidsfactoren op de spanning.',
+          ],
+          why: [
+            'Elke wisseling gebruikt een stukje van de levensduur van dat spanningsniveau. Wisselingen gedeeld door wisselingen tot breuk geeft dat stukje, en de stukjes tellen op. Bij het totaal D = 1 is het deel op, bij benadering.',
+          ],
+          simpler: [
+            'Denk aan een bidon die je telkens met slokjes leegdrinkt: kleine slokken en soms een grote. Elke slok maakt hem een stukje leger. Zo verbruikt elk lastniveau een deel van de levensduur, tot de bidon leeg is.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'marin',
+          title: 'Waarom het slechts een schatting is',
+          teach: [
+            'De vermoeiingsgrens van gepolijste proefstaven gaat voor echte delen omlaag: de Marin-factoren uit Shigley verlagen hem voor oppervlakteruwheid, grootte, belastingsoort, temperatuur en betrouwbaarheid. Een verspaand oppervlak verliest meestal 15 tot 30%, meer bij sterker staal; een ruw gesmeed oppervlak soms meer dan de helft.\n\nEen vermoeiingsberekening heeft dus grote onzekerheid: een factor twee in levensduur is normaal. Engineers discussiëren minder over de formule dan over het lastspectrum (load spectrum). De scherpe vraag: “Waar komen de lastgegevens vandaan: gemeten of aangenomen?”',
+          ],
+          why: [
+            'Een proefstaaf is glad, klein en bij kamertemperatuur gemaakt. Een echt deel heeft een ruwe huid, een grote afmeting, een andere temperatuur en een minder zeker lastspectrum. Elke afwijking verlaagt de grens, dus de onzekerheid blijft groot.',
+          ],
+          simpler: [
+            'Denk aan het verbruik van een auto volgens de fabriek. Op de weg met een dakkoffer en regen ligt het hoger. Zo is een levensduur uit de berekening een schatting die in het echt kan afwijken.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een machinedeel volgt de S-N-lijn N = 2.000.000 × (80 / Δσ)³. Per jaar krijgt het 200.000 wisselingen van 120 MPa (starts en stops) en 1.000.000 wisselingen van 80 MPa (normaal draaien). Bij 120 MPa overleeft het 592.593 wisselingen, dus de starts en stops geven 0,34 schade per jaar. Normaal draaien geeft 0,50. Samen is dat 0,84 schade per jaar.',
+            ask: 'Hoe lang gaat het deel ongeveer mee, en wat levert meer levensduur op: een sterkere staalsoort of minder starts en stops?',
+            reveal: 'Bij D = 0,84 per jaar is de levensduur ongeveer 1 / 0,84 = 1,2 jaar. De starts en stops doen 40% van de schade, hoewel ze maar een zesde van de wisselingen zijn.\n\nMinder stops of een zachtere start levert meer levensduur op dan een sterker materiaal, want de S-N-lijn hangt vooral af van de spanningswijdte.',
+          },
+          ask: ['r5', 'c0'],
+        },
+      ],
       said: 'Wat engineers zeggen: “De normale last is onschuldig. Het zijn de starts en stops: vijftig per dag op vol koppel vreten het grootste deel van de levensduur op.”',
       recall: [
         {
-          q: 'Een gelast detail volgt een S-N-curve met helling m = 3. Een herontwerp verlaagt de spanningswijdte met 20%, van 100 naar 80 MPa. Met welke factor groeit de vermoeiingslevensduur?',
-          number: 1.95,
-          tolerance: 0.02,
-          unit: '×',
-          hint: 'Deel de oude spanningswijdte door de nieuwe en verhef tot de macht van de helling.',
-          why: '(100 / 80)³ = 1,25³ = 1,95.',
+          q: 'Een herontwerp verlaagt de spanningswijdte van een gelast detail met 20%. De S-N-helling is 3. Wat gebeurt er ongeveer met de levensduur?',
+          options: [
+            'De levensduur wordt 20% langer',
+            'De levensduur wordt ongeveer twee keer zo lang',
+            'De levensduur wordt ongeveer vijf keer zo lang',
+            'De levensduur blijft gelijk, want de helling bepaalt het',
+          ],
+          answer: 'De levensduur wordt ongeveer twee keer zo lang',
+          why: 'Bij helling 3 groeit de levensduur met (1 / 0,8)³, ongeveer 1,95. Een daling van 20% in spanning geeft dus ongeveer een verdubbeling van de levensduur.',
         },
         {
-          q: 'Een deel krijgt 300.000 wisselingen op een niveau waar het 1.000.000 zou overleven, en 100.000 wisselingen op een niveau waar het 250.000 zou overleven. Wat is de totale Miner-schade D?',
-          number: 0.7,
-          tolerance: 0.01,
-          unit: '',
-          hint: 'Deel per lastniveau de wisselingen door de wisselingen tot breuk, en tel de niveaus op.',
-          why: '300.000 / 1.000.000 + 100.000 / 250.000 = 0,3 + 0,4 = 0,7.',
+          q: 'Een deel krijgt veel kleine en soms grote wisselingen, op verschillende lastniveaus. Wat telt de regel van Miner bij elkaar op?',
+          options: [
+            'De spanningen van de niveaus',
+            'De wisselingen van de niveaus, zonder te delen',
+            'De amplitudes gedeeld door de vloeigrens',
+            'Per niveau de wisselingen gedeeld door de wisselingen tot breuk',
+          ],
+          answer: 'Per niveau de wisselingen gedeeld door de wisselingen tot breuk',
+          why: 'Per lastniveau deel je het aantal wisselingen door de wisselingen tot breuk. Die breuken tel je op tot D. Bij D = 1 voorspelt Miner breuk.',
         },
         {
           q: 'De spanning in een punt slingert tussen 50 en 150 MPa. Wat zijn de spanningsamplitude en de middenspanning?',
@@ -2033,6 +2343,49 @@ export default {
           ],
           answer: 'Voorspelde breuk, met veel spreiding in het echt',
           why: 'De regel van Miner is een benadering; breuken in proeven liggen grofweg tussen D = 0,3 en 3.',
+        },
+        {
+          q: 'Welke uitspraken over middenspanning, restspanning en vermoeiing van gelaste en niet-gelaste delen kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Gelaste delen hebben geen restspanning',
+            'Een trekkende middenspanning verlaagt de amplitude die een niet-gelast deel overleeft',
+            'Een drukkende middenspanning verkort de levensduur',
+            'Kogelstralen en gerolde schroefdraad helpen door drukspanning',
+            'Normen voor lassen kijken naar de wijdte en laten de middenspanning buiten beschouwing',
+          ],
+          answers: [
+            'Een trekkende middenspanning verlaagt de amplitude die een niet-gelast deel overleeft',
+            'Kogelstralen en gerolde schroefdraad helpen door drukspanning',
+            'Normen voor lassen kijken naar de wijdte en laten de middenspanning buiten beschouwing',
+          ],
+          why: 'Een trekkende middenspanning verlaagt de amplitude die een niet-gelast deel overleeft en drukspanning helpt. Lassen hebben restspanning, dus normen gebruiken de wijdte en negeren de middenspanning.',
+        },
+        {
+          q: 'Een collega geeft een vermoeiingslevensduur voor een as, zonder te zeggen waar de belastingen vandaan komen. Wat is de beste vervolgvraag?',
+          kind: 'best',
+          options: [
+            'Hoeveel decimalen geeft de S-N-curve in de berekening?',
+            'Welke staalsoort heb je gekozen voor de lastwisselingen?',
+            'Zijn de lastgegevens gemeten of geschat?',
+            'Welke rekenmachine heb je gebruikt voor de wisselingen?',
+          ],
+          answer: 'Zijn de lastgegevens gemeten of geschat?',
+          close: 'Welke staalsoort heb je gekozen voor de lastwisselingen?',
+          why: 'De grootste onzekerheid zit in het lastspectrum, niet in de formule. Vraag dus waar de lastgegevens vandaan komen: gemeten of geschat.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van een levensduurberekening in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'De spanningswijdte per lastniveau bepalen',
+            'Per niveau de wisselingen tot breuk van de S-N-curve lezen',
+            'De wisselingen delen door die levensduur',
+            'De schade van de niveaus optellen tot D',
+          ],
+          why: 'Eerst de spanningswijdte per niveau, dan de wisselingen tot breuk uit de curve, dan de verhouding met het werkelijke aantal wisselingen, en tot slot optellen tot D.',
         },
       ],
       situation: {
@@ -2068,19 +2421,6 @@ export default {
           def: 'Telt vermoeiingsschade op over lastniveaus: de som van wisselingen / wisselingen tot breuk; breuk voorspeld bij D = 1.',
         },
       ],
-      teach: [
-        'Een vermoeiingsberekening begint bij de spanningscyclus. De spanningswijdte (stress range) Δσ is het verschil tussen de hoogste en laagste spanning: σmax − σmin. De spanningsamplitude is de helft daarvan, en de middenspanning (mean stress) is het midden: (σmax + σmin) / 2.\n\nEen as die van −100 naar +100 MPa slingert, heeft een wijdte van 200, een amplitude van 100 en een middenspanning van 0. Een bout die van 400 naar 460 gaat, heeft een wijdte van maar 60 maar een hoge middenspanning.',
-        'Bij niet-gelaste delen verlaagt een trekkende middenspanning de amplitude die een deel overleeft; de Goodman-lijn is de klassieke correctie. Een drukkende middenspanning helpt, daarom gaan kogelgestraalde delen en gerolde schroefdraad langer mee.\n\nLassen gedragen zich anders: ze bevatten trekkende restspanningen (residual stresses) tot rond de vloeigrens, dus normen voor lassen gebruiken alleen de spanningswijdte en negeren de middenspanning.',
-        'Op een dubbellogaritmische grafiek is de S-N-curve bijna een rechte lijn: N = Nref × (Sref / S)^m. De helling m zegt hoe gevoelig de levensduur is voor spanning. Voor gelaste staaldetails is m = 3: 20% minder spanning geeft ongeveer twee keer de levensduur. Gladde, verspaande delen hebben een vlakkere curve, een grotere m, dus nog gevoeliger.\n\nDe vermoeiingslevensduur is het aantal lastwisselingen dat een deel bij een spanningsniveau overleeft, afgelezen van die curve.',
-        'Echte delen krijgen een mix van lasten: veel kleine wisselingen en een paar grote. De regel van Miner (Palmgren-Miner) telt de schade op: per niveau aantal wisselingen / wisselingen tot breuk, opgeteld tot D. Bij D = 1 wordt breuk voorspeld.\n\nHet is een grove regel: proeven laten breuken zien ergens tussen ongeveer D = 0,3 en 3, en de volgorde van de lasten telt. Sommige ontwerpers gebruiken D = 0,5 voor de zekerheid; normen gebruiken D = 1 met veiligheidsfactoren op de spanning.',
-        'De vermoeiingsgrens van gepolijste proefstaven gaat voor echte delen omlaag: de Marin-factoren uit Shigley verlagen hem voor oppervlakteruwheid, grootte, belastingsoort, temperatuur en betrouwbaarheid. Een verspaand oppervlak verliest meestal 15 tot 30%, meer bij sterker staal; een ruw gesmeed oppervlak soms meer dan de helft.\n\nEen vermoeiingsberekening heeft dus grote onzekerheid: een factor twee in levensduur is normaal. Engineers discussiëren minder over de formule dan over het lastspectrum (load spectrum). De scherpe vraag: “Waar komen de lastgegevens vandaan: gemeten of aangenomen?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een machinedeel volgt de S-N-lijn N = 2.000.000 × (80 / Δσ)³; neem aan dat de helling overal gelijk is. Per jaar krijgt het 200.000 wisselingen met een spanningswijdte van 120 MPa (starts en stops) en 1.000.000 wisselingen bij 80 MPa (normaal draaien).',
-        ask: 'Wat is de Miner-schade per jaar, en de verwachte levensduur in jaren?',
-        reveal: 'Bij 120 MPa: N = 2.000.000 × (80 / 120)³ = 592.593 wisselingen; schade 200.000 / 592.593 = 0,34. Bij 80 MPa: N = 2.000.000; schade 1.000.000 / 2.000.000 = 0,50. D per jaar = 0,84, dus de levensduur is ongeveer 1 / 0,84 = 1,2 jaar.\n\nDe paar starts en stops doen 40% van de schade. Minder stops of een zachtere start levert meer levensduur op dan een sterker materiaal.',
-      },
     },
     {
       id: 'eng.mechanics.weldfatigue',
@@ -2099,15 +2439,96 @@ export default {
           why: 'De lasteen is een scherpe vormovergang, de las laat trekkende restspanning achter, en kleine fouten zijn kant-en-klare scheurstarts.',
         },
       ],
+      parts: [
+        {
+          id: 'weak',
+          title: 'Waarom lassen zwak zijn',
+          teach: [
+            'Lassen zijn de zwakke plekken van een constructie bij vermoeiing. De lasteen (weld toe), waar lasmetaal en plaat elkaar raken, is een kerf; lassen laat restspanning achter, spanning die bij het afkoelen is ingevroren, vaak tot rond de vloeigrens; en kleine fouten werken als kant-en-klare scheuren.\n\nGelaste details worden dus alleen op spanningswijdte ontworpen, met S-N-curves uit normen zoals EN 1993-1-9 (Eurocode 3) of de IIW-aanbevelingen van het International Institute of Welding.',
+          ],
+          why: [
+            'Bij de lasteen loopt de vorm scherp van plaat naar las: een kerf. Het lassen laat bovendien trekspanning achter tot rond de vloeigrens, en kleine fouten zijn al scheurtjes. Zo start een scheur er zonder tijd te verliezen.',
+          ],
+          simpler: [
+            'Denk aan de naad van een broek: de plek waar stukken stof aan elkaar zitten scheurt het snelst. Een las is zo’n naad in staal, met een scherpe overgang en spanning die erin is gebleven.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'fat',
+          title: 'De detailcategorie FAT',
+          teach: [
+            'Elk type las krijgt een detailcategorie, ook geschreven als FAT: de spanningswijdte in MPa die hij 2 miljoen wisselingen overleeft. Een vlak geslepen stompe las is misschien FAT 100 of meer, een met hoeklassen opgelast hulpstuk 71 of 80, een slecht detail 36.\n\nMet helling 3 is de levensduur = 2 miljoen × (FAT / Δσ)³. Een beter detail wint van sterker staal: gelaste details hebben in S235 ongeveer dezelfde vermoeiingssterkte als in S690.',
+          ],
+          why: [
+            'Een lasdetail heeft een eigen S-N-curve, vastgelegd in een getal: de spanningswijdte waarbij hij 2 miljoen wisselingen haalt. Een betere vorm heeft een hoger getal. De staalsoort doet er nauwelijks toe, want de kerf en de restspanning bepalen het.',
+          ],
+          simpler: [
+            'Denk aan de sterren van een hotel. Het getal zegt hoe goed het hotel presteert, onafhankelijk van wat het kostte om te bouwen. Een FAT-waarde zegt zo hoe goed een lasdetail tegen vermoeiing kan.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Het frame van een trilzeef heeft een met hoeklassen bevestigde beugel, detailcategorie 71. Rekstrookjes meten een spanningswijdte van 60 MPa en de zeef maakt zo’n 3 miljoen wisselingen per jaar. Volgens de formule is de levensduur 3,3 miljoen wisselingen, ongeveer 1,1 jaar. De leverancier stelt voor het frame in S690 te maken. De engineer stelt een herontwerp voor met een gladde, geslepen overgang, detailcategorie 90, en een verstijving die de spanningswijdte naar 45 MPa brengt. Dat is goed voor 16 miljoen wisselingen, ongeveer 5,3 jaar.',
+            ask: 'Welk voorstel verlengt de levensduur, en wat doet S690 ervoor?',
+            reveal: 'Het herontwerp verlengt de levensduur van 1,1 naar 5,3 jaar: een beter detail en een lagere spanningswijdte vermenigvuldigen de levensduur. Met de vlakkere helling van de norm bij lage spanningswijdtes is het zelfs langer.\n\nS690 verandert bijna niets: de vermoeiingssterkte van een gelast detail hangt nauwelijks af van de staalsoort, dus de levensduur blijft zo’n 1,1 jaar.',
+          },
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'hotspot',
+          title: 'De hot-spotspanning',
+          teach: [
+            'Echte normen voegen meer toe: een vlakkere helling of een afkapgrens bij lage spanningswijdtes, partiële veiligheidsfactoren, en een diktecorrectie voor dikke plaat. De constante helling van 3 is een vereenvoudiging voor een eerste blik.\n\nVoor ingewikkelde vormen waar geen categorie past, gebruiken engineers de hot-spotspanning (hot-spot stress): de spanning bij de lasteen, op een vaste manier afgelezen uit FEM of rekstrookjes (strain gauges), vergeleken met een hot-spot-S-N-curve.',
+          ],
+          why: [
+            'Bij een ingewikkelde vorm past geen categorie. Dan lees je de spanning vlak bij de lasteen af op een vaste manier, uit FEM of rekstrookjes, en vergelijk je die met een curve die voor die manier van lezen is gemaakt.',
+          ],
+          simpler: [
+            'Denk aan koorts meten: altijd op dezelfde plek, bijvoorbeeld onder de tong. Meet je op een andere plek, dan kun je de getallen niet vergelijken. Een hot-spotspanning werkt zo: een vaste leesplek bij de lasteen.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'treat',
+          title: 'Nabehandeling van de las',
+          teach: [
+            'Een nabehandeling van de las (post-weld treatment) kan de vermoeiingssterkte van een bestaande lasteen verhogen: gladslijpen, TIG-nasmelten (TIG dressing: de teen opnieuw omsmelten), of hameren en HFMI (high-frequency mechanical impact), die drukspanning achterlaten. Het IIW staat daarvoor onder voorwaarden een hogere FAT-waarde toe; het vraagt een procedure en inspectie.\n\nGoedkoper is meestal het ontwerp: houd lassen uit zones met hoge spanning, laat opgelaste hulpstukken niet eindigen op een flens die op trek staat, en geef overgangen een geleidelijke vorm.',
+          ],
+          why: [
+            'Gladslijpen haalt de scherpe kerf weg, nasmelten maakt de overgang zachter en hameren met HFMI duwt de huid samen tot drukspanning. Zo wordt de startplek van de scheur sterker.',
+          ],
+          simpler: [
+            'Denk aan een tegel met een scherpe rand die je afvijlt. Door de rand af te ronden blijft er geen punt over waar hij kan afsplinteren. Gladslijpen van een lasteen werkt zo.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'plan',
+          title: 'Inspectie en terugkerende scheuren',
+          teach: [
+            'Gelaste frames die trillen hebben een inspectieplan nodig: waar scheuren het eerst komen, hoe vaak je kijkt, en met welke methode. Visueel en penetrant vinden oppervlaktescheuren; de module Lassen en verbinden legt de NDO-methoden (NDT) uit.\n\nEen scheur die wordt uitgeslepen en dichtgelast zonder het detail of de spanning te veranderen, komt meestal terug, vaak sneller. De scherpe vraag: “Welke detailcategorie is dit, wat is de spanningswijdte, en wie controleert het?”',
+          ],
+          why: [
+            'Een uitgeslepen en dichtgelaste scheur heeft dezelfde kerf, dezelfde restspanning en dezelfde last, dus hij komt terug. Zonder inspectieplan weet je niet waar je moet kijken en hoe vaak.',
+          ],
+          simpler: [
+            'Denk aan de periodieke keuring van een auto. Je kijkt op vaste momenten naar vaste plekken, zodat je problemen vindt voordat ze gevaarlijk worden. Een trillend frame heeft zo’n plan nodig.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+      ],
       said: 'Wat engineers zeggen: “S690 helpt een hoeklas niet bij vermoeiing. Verander het detail of breng de spanningswijdte omlaag.”',
       recall: [
         {
-          q: 'Een lasdetail heeft categorie FAT 80 en krijgt een spanningswijdte van 100 MPa. Met levensduur = 2.000.000 × (FAT / Δσ)³: hoeveel wisselingen overleeft het, in miljoenen?',
-          number: 1.024,
-          tolerance: 0.01,
-          unit: 'miljoen wisselingen',
-          hint: 'Deel de FAT-waarde door de spanningswijdte, verhef tot de derde en vermenigvuldig met twee miljoen.',
-          why: '2.000.000 × (80 / 100)³ = 2.000.000 × 0,512 = 1.024.000 = 1,024 miljoen.',
+          q: 'Een lasdetail heeft FAT 80 en krijgt een spanningswijdte van 100 MPa. Wat zegt dat over de levensduur?',
+          options: [
+            'De levensduur ligt boven 2 miljoen wisselingen, want 100 is groter dan 80',
+            'De levensduur ligt onder 2 miljoen wisselingen, want de wijdte is hoger dan de FAT-waarde',
+            'De levensduur is gelijk aan 2 miljoen wisselingen',
+            'De levensduur hangt af van de staalsoort',
+          ],
+          answer: 'De levensduur ligt onder 2 miljoen wisselingen, want de wijdte is hoger dan de FAT-waarde',
+          why: 'FAT is de spanningswijdte die bij 2 miljoen wisselingen hoort. Is de echte wijdte hoger dan FAT, dan is de levensduur korter dan 2 miljoen. Hier is hij ongeveer 1 miljoen.',
         },
         {
           q: 'Een met hoeklassen gelast frame scheurt door vermoeiing. De leverancier stelt hetzelfde ontwerp voor in S690 in plaats van S355. Wat doet dat voor de vermoeiing bij de lassen?',
@@ -2132,12 +2553,55 @@ export default {
           why: 'Slijpen haalt de kerf en fouten weg; hameren brengt drukspanning aan. Beide erkent het IIW, onder voorwaarden.',
         },
         {
-          q: 'Een nieuwe beugel moet 5 miljoen wisselingen overleven bij een spanningswijdte van 50 MPa. Met levensduur = 2.000.000 × (FAT / Δσ)³: welke detailcategorie FAT is minstens nodig, in MPa?',
-          number: 67.9,
-          tolerance: 0.5,
-          unit: 'MPa',
-          hint: 'Deel de benodigde wisselingen door twee miljoen, neem de derdemachtswortel en vermenigvuldig met de spanningswijdte.',
-          why: 'FAT = 50 × (5.000.000 / 2.000.000)^(1/3) = 50 × 1,357 = 67,9 MPa.',
+          q: 'Een nieuwe beugel moet 5 miljoen wisselingen overleven bij een spanningswijdte van 50 MPa. Detailcategorie FAT 71 geeft volgens de formule ongeveer 5,7 miljoen. Wat is het oordeel?',
+          options: [
+            'Ruim voldoende, dus verder controleren is niet nodig',
+            'Net voldoende: de marge is klein, dus controleer de spanning',
+            'Onvoldoende, want de levensduur is korter dan nodig',
+            'Niet te beoordelen zonder de staalsoort',
+          ],
+          answer: 'Net voldoende: de marge is klein, dus controleer de spanning',
+          why: '5,7 miljoen ligt net boven 5 miljoen. Dat voldoet, maar de marge is klein, en de spanningswijdte en de lasdetails hebben spreiding. Je controleert dus de gemeten spanning.',
+        },
+        {
+          q: 'Waarom zijn gelaste verbindingen op een trillend frame gevoeliger voor vermoeiing dan de plaat ernaast? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Lasmetaal is te zacht om herhaalde lasten te dragen',
+            'De lasteen werkt als kerf',
+            'Het lassen laat trekspanning tot rond de vloeigrens achter',
+            'Het lassen maakt het staal dikker en dus stijver',
+            'Kleine lasfouten werken als kant-en-klare scheuren',
+          ],
+          answers: [
+            'De lasteen werkt als kerf',
+            'Het lassen laat trekspanning tot rond de vloeigrens achter',
+            'Kleine lasfouten werken als kant-en-klare scheuren',
+          ],
+          why: 'De lasteen is een kerf, het lassen laat restspanning tot rond de vloeigrens achter, en kleine fouten werken als scheuren. Daarom ontwerp je lassen op spanningswijdte.',
+        },
+        {
+          q: 'Voor een ingewikkelde vorm past geen detailcategorie. Hoe krijg je toch een levensduur?',
+          options: [
+            'De hoogste spanning uit een FEM-plot nemen, ook in een singulariteit',
+            'Een detailcategorie schatten uit het gewicht van het frame',
+            'De treksterkte van de plaat als FAT-waarde gebruiken',
+            'De hot-spotspanning bij de lasteen op een vaste manier lezen en vergelijken met een hot-spotcurve',
+          ],
+          answer: 'De hot-spotspanning bij de lasteen op een vaste manier lezen en vergelijken met een hot-spotcurve',
+          why: 'Bij ingewikkelde vormen lees je de hot-spotspanning bij de lasteen op een vaste manier af en vergelijk je die met een hot-spot-S-N-curve.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke maatregel aan wat hij doet.',
+          kind: 'match',
+          pairs: [
+            ['Gladslijpen van de lasteen', 'Haalt de scherpe kerf en kleine fouten weg'],
+            ['HFMI-hameren', 'Laat drukspanning achter in de huid'],
+            ['Een stijver ontwerp met een zachtere overgang', 'Verlaagt de spanningswijdte bij het detail'],
+          ],
+          why: 'Gladslijpen haalt de kerf weg, HFMI laat drukspanning achter, en een ander ontwerp verlaagt de spanningswijdte zelf. Dat laatste is meestal de goedkoopste winst.',
         },
       ],
       situation: {
@@ -2173,19 +2637,6 @@ export default {
           def: 'Een lasteen slijpen, TIG-overgloeien of hameren om de vermoeiingssterkte te verhogen.',
         },
       ],
-      teach: [
-        'Lassen zijn de zwakke plekken van een constructie bij vermoeiing. De lasteen (weld toe), waar lasmetaal en plaat elkaar raken, is een kerf; lassen laat restspanning achter, spanning die bij het afkoelen is ingevroren, vaak tot rond de vloeigrens; en kleine fouten werken als kant-en-klare scheuren.\n\nGelaste details worden dus alleen op spanningswijdte ontworpen, met S-N-curves uit normen zoals EN 1993-1-9 (Eurocode 3) of de IIW-aanbevelingen van het International Institute of Welding.',
-        'Elk type las krijgt een detailcategorie, ook geschreven als FAT: de spanningswijdte in MPa die hij 2 miljoen wisselingen overleeft. Een vlak geslepen stompe las is misschien FAT 100 of meer, een met hoeklassen opgelast hulpstuk 71 of 80, een slecht detail 36.\n\nMet helling 3 is de levensduur = 2 miljoen × (FAT / Δσ)³. Een beter detail wint van sterker staal: gelaste details hebben in S235 ongeveer dezelfde vermoeiingssterkte als in S690.',
-        'Echte normen voegen meer toe: een vlakkere helling of een afkapgrens bij lage spanningswijdtes, partiële veiligheidsfactoren, en een diktecorrectie voor dikke plaat. De constante helling van 3 is een vereenvoudiging voor een eerste blik.\n\nVoor ingewikkelde vormen waar geen categorie past, gebruiken engineers de hot-spotspanning (hot-spot stress): de spanning bij de lasteen, op een vaste manier afgelezen uit FEM of rekstrookjes (strain gauges), vergeleken met een hot-spot-S-N-curve.',
-        'Een nabehandeling van de las (post-weld treatment) kan de vermoeiingssterkte van een bestaande lasteen verhogen: gladslijpen, TIG-nasmelten (TIG dressing: de teen opnieuw omsmelten), of hameren en HFMI (high-frequency mechanical impact), die drukspanning achterlaten. Het IIW staat daarvoor onder voorwaarden een hogere FAT-waarde toe; het vraagt een procedure en inspectie.\n\nGoedkoper is meestal het ontwerp: houd lassen uit zones met hoge spanning, laat opgelaste hulpstukken niet eindigen op een flens die op trek staat, en geef overgangen een geleidelijke vorm.',
-        'Gelaste frames die trillen hebben een inspectieplan nodig: waar scheuren het eerst komen, hoe vaak je kijkt, en met welke methode. Visueel en penetrant vinden oppervlaktescheuren; de module Lassen en verbinden legt de NDO-methoden (NDT) uit.\n\nEen scheur die wordt uitgeslepen en dichtgelast zonder het detail of de spanning te veranderen, komt meestal terug, vaak sneller. De scherpe vraag: “Welke detailcategorie is dit, wat is de spanningswijdte, en wie controleert het?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Het frame van een trilzeef (vibrating screen) heeft een met hoeklassen bevestigde beugel, detailcategorie 71. Rekstrookjes meten een spanningswijdte van 60 MPa, en de zeef maakt zo’n 3 miljoen wisselingen per jaar. Neem aan: levensduur = 2.000.000 × (FAT / Δσ)³ met één helling.\n\nDe leverancier stelt voor het frame in S690 te maken. De engineer stelt in plaats daarvan een herontworpen beugel voor met een gladde, geslepen overgang, detailcategorie 90, plus een verstijving die de spanningswijdte naar 45 MPa brengt.',
-        ask: 'Wat is de levensduur nu, met S690, en met het herontwerp van de engineer?',
-        reveal: 'Nu: 2.000.000 × (71 / 60)³ = 3,3 miljoen wisselingen, ongeveer 1,1 jaar. S690 verandert bijna niets: de vermoeiingssterkte van een gelast detail hangt nauwelijks af van de staalsoort, dus nog steeds zo’n 1,1 jaar.\n\nHerontwerp: 2.000.000 × (90 / 45)³ = 16 miljoen wisselingen, ongeveer 5,3 jaar; met de vlakkere helling van de norm bij lage spanningswijdtes nog langer. Een beter detail en een lagere spanningswijdte vermenigvuldigen de levensduur; sterker staal niet.',
-      },
     },
     // Onderwerp: Warmtebehandeling en materiaalkeuze
     {
