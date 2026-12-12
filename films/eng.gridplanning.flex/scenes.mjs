@@ -101,7 +101,7 @@ const OLD_SAY = [
       '{t:Congestion management|Congestion management} is steering offtake or feed-in at peak moments, with contracts or paid flexibility.'),
     B('Voordat een netbeheerder nee zegt, moet hij volgens de Systeemcode onderzoeken of dat ruimte maakt.',
       'Before an operator says no, the System Code requires him to study whether that makes room.'),
-    B('Zo ja, dan voorspelt hij de piek een dag vooruit, roept hij de flexibele klanten op en controleert hij met meetgegevens of ze geleverd hebben.',
+    B('Zo ja, dan voorspelt hij de piek een dag vooruit. Dan roept hij de flexibele klanten op en controleert hij met meetgegevens of ze geleverd hebben.',
       'If so, he forecasts the peak a day ahead, calls the flexible customers and checks with metering data that they delivered.'),
   ],
   [ // s3 GOPACS, redispatch, curtailment
@@ -153,7 +153,7 @@ const OLD_SAY = [
   [ // s8 the grid or the market
     B('Op de {t:Day-aheadmarkt|day-aheadmarkt} wordt vandaag de prijs per uur of kwartier van morgen bepaald. Een batterij die daar handelt volgt landelijke prijzen, niet jouw streng.',
       'On the {t:Day-ahead market|day-ahead market} today sets the price for each hour or quarter of tomorrow. A battery trading there follows national prices, not your feeder.'),
-    B('Veel wind maakt stroom goedkoop, misschien net in jouw piek, dus dan laadt hij op het slechtste moment. Hij vraagt ruimte voor laden én ontladen, en veel batterijen op één prijs maken samen nieuwe pieken.',
+    B('Veel wind maakt stroom goedkoop. Dan laadt hij vaak op het slechtste moment voor jouw piek. Hij vraagt ruimte voor laden én ontladen, en veel batterijen op één prijs maken samen nieuwe pieken.',
       'Wind makes power cheap, maybe right in your peak, so then it charges at the worst moment. It needs room to charge and discharge, and many batteries on one price make new peaks together.'),
     B('Daarom krijgen batterijen vaak non-firm of tijdsgebonden contracten. Een {t:Tijdsduurgebonden transportrecht|tijdsduurgebonden transportrecht}, uit het ATR85-voorstel van TenneT, garandeert transport in minstens {n:85} procent van de uren. Sinds april 2025 is het standaard op dat net.',
       'So batteries often get non-firm or time-bound contracts. A {t:Time-duration transport right|time-duration transport right}, from TenneT’s A T R 85 proposal, guarantees transport in at least {n:85} percent of the hours. Since April 2025 it is standard on that grid.'),

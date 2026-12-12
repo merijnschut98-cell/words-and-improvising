@@ -3,10 +3,6 @@
   "films": [
     "eng.gridbasics.congestion",
     "eng.gridbasics.path",
-    "eng.gridplanning.flex",
-    "eng.gridplanning.loadflow",
-    "eng.gridplanning.redundancy",
-    "eng.gridplanning.storage",
     "eng.joining.arc",
     "eng.joining.metallurgy",
     "eng.moulding.cavities",
