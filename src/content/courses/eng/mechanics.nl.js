@@ -72,7 +72,7 @@ export default {
             'Een last die plotseling komt, krijgt geen tijd om rustig op te bouwen: het onderdeel moet hem in één keer opvangen. Een wisselende last duwt het onderdeel steeds opnieuw. Dezelfde massa kan zo veel harder belasten dan wanneer hij stilstaat.',
           ],
           simpler: [
-            'Denk aan een emmer water. Stilhouden gaat rustig. Gaat hij heen en weer schommelen, dan voel je steeds extra trek. Laat je hem een stukje vallen en vang je hem op, dan voel je een klap die veel groter is dan zijn gewicht.',
+            'Denk aan een rugzak. Sta je stil, dan drukt hij rustig op je schouders. Loop je, dan stuitert hij bij elke stap mee en voel je steeds extra trek. Spring je van een trede af, dan voel je een klap die veel groter is dan zijn gewicht.',
           ],
           pictures: [
             {
@@ -499,7 +499,7 @@ export default {
             'Bij buigen doen de buitenste vezels het zwaarste werk, de middelste nauwelijks. Een hoge doorsnede brengt materiaal ver van het midden, waar het het meest meedraagt. Daarom telt de hoogte in het kwadraat mee in het weerstandsmoment.',
           ],
           simpler: [
-            'Denk aan een stuk karton. Leg je het als open vel tussen stapels boeken, dan zakt het door. Vouw je de randen omhoog tot een soort dak, dan houdt het veel meer vast. Materiaal ver van het midden maakt de doorsnede sterker tegen buigen.',
+            'Denk aan een stuk karton. Leg je het als open vel over een gat tussen bakstenen, dan zakt het door. Vouw je de randen omhoog tot een soort dak, dan houdt het veel meer vast. Materiaal ver van het midden maakt de doorsnede sterker tegen buigen.',
           ],
           ask: ['r1'],
         },
@@ -541,7 +541,7 @@ export default {
             'Een onderdeel kan op drie manieren falen: de spanning komt boven de grens, het buigt te veel door, of een wisselende last laat een scheur groeien. Elke controle vangt één van die manieren, en geen enkele dekt alle andere.',
           ],
           simpler: [
-            'Een inspecteur vraagt niet alleen of een brug niet instort. Hij kijkt ook of de brug niet te veel doorzakt en of er na jaren scheurtjes zijn. Elke vraag past bij een eigen soort falen, en alleen samen geven ze het hele beeld.',
+            'Een inspecteur vraagt niet alleen of een brug instort. Hij kijkt ook of de brug niet te veel doorzakt en of er na jaren scheurtjes zijn. Elke vraag past bij een eigen soort falen, en alleen samen geven ze het hele beeld.',
           ],
           example: {
             kind: 'faded',
@@ -690,7 +690,7 @@ export default {
             'Een computer kan een ingewikkelde vorm niet in één keer doorrekenen. Daarom knipt hij die in blokjes en rekent per blokje, met de vorm, het materiaal en de lasten die jij invoert. Een fout in de invoer zit overal.',
           ],
           simpler: [
-            'Denk aan een rekenmachine waar je een som in toetst. Toets je een verkeerd getal in, dan geeft hij toch heel zeker een antwoord. Een FEM-plot is zo: kleurig en overtuigend, maar de uitkomst is alleen zo goed als wat erin is gestopt.',
+            'Denk aan een rekenmachine waar je een som in toetst. Toets je een verkeerd getal in, dan geeft hij toch met grote overtuiging een antwoord. Een FEM-plot is zo: kleurig en overtuigend, maar de uitkomst is alleen zo goed als wat erin is gestopt.',
           ],
           ask: ['r2'],
         },
@@ -732,7 +732,7 @@ export default {
             'In een volmaakt scherpe hoek is de straal nul, en daar loopt de spanning in theorie op naar oneindig. Een fijner mesh komt dichter bij dat punt, dus de waarde blijft stijgen. Echte hoeken hebben altijd een kleine afronding.',
           ],
           simpler: [
-            'Denk aan het puntje van een punaise. Hoe scherper het puntje, hoe groter de druk onder de punt. Bij een volmaakt scherpe punt rekent de computer naar eindeloos. Een echt hoekje is altijd een beetje rond, dus de echte druk blijft eindig.',
+            'Denk aan het puntje van een punaise. Hoe scherper het puntje, hoe groter de druk onder de punt. Bij een volmaakt scherpe punt rekent de computer naar oneindig. Een echt hoekje is altijd een beetje rond, dus de echte druk blijft eindig.',
           ],
           ask: ['r4', 'c0'],
         },
@@ -746,7 +746,7 @@ export default {
             'Een handsom met grove formules trapt niet in een verkeerde eenheid of een instelfout in het model. Komen beide in dezelfde orde van grootte uit, dan is dat goed. Wijken ze ver af, dan klopt er één niet.',
           ],
           simpler: [
-            'Denk aan een klusser die de lengte van een plank eerst op het oog schat voordat hij meet. Komt de meting in de buurt van zijn schatting, dan vertrouwt hij hem. Zit er veel verschil tussen, dan klopt er iets niet.',
+            'Denk aan een wandelaar die de afstand tot het volgende dorp eerst schat voordat hij het bordje leest. Komt het bordje in de buurt van zijn schatting, dan vertrouwt hij het. Is het ver ernaast, dan klopt er iets niet.',
           ],
           example: {
             kind: 'faded',
@@ -913,7 +913,7 @@ export default {
             'Ontwerpers houden de spanning onder de vloeigrens, want een onderdeel dat blijvend verbuigt, is meestal al kapot. Europese constructiestaalsoorten dragen hun minimale vloeigrens in de naam: S235 vloeit bij 235 MPa of meer, S355 bij 355 MPa, voor plaat tot 16 mm dik; dikkere plaat zit iets lager.\n\nBouten hebben een sterkteklasse (property class, ISO 898-1). Bij 8.8 is het eerste getal × 100 de treksterkte in MPa (800); het tweede getal × 10 de vloeigrens als percentage daarvan (80%), dus 640 MPa: de nominale waarden waarmee je rekent.',
           ],
           why: [
-            'Een bouwer moet de vloeigrens kennen om te weten tot waar hij het materiaal mag belasten. Daarom staat dat getal in de naam of klasse, zodat je het van een label leest. Het is een gegarandeerd minimum, geen meting.',
+            'De staalfabriek test haar staal en garandeert dat elke plaat minstens een bepaalde vloeigrens haalt. Dat gegarandeerde minimum staat in de naam of klasse, zodat je de grens van een label leest. Het is een ondergrens, geen gemeten waarde.',
           ],
           simpler: [
             'Denk aan het wasvoorschrift in een trui. Het getal staat erin zodat je niet hoeft na te vragen hoe heet je hem mag wassen. De staalnaam geeft op dezelfde manier de grens waar het materiaal tegen kan.',
@@ -944,7 +944,7 @@ export default {
             'Niemand kent de echte spanning precies. De belasting kan hoger uitvallen, het materiaal kan zwakker zijn en een las kan slordig zijn. De veiligheidsfactor is de marge die zulke onzekerheden opvangt, geen reserve voor extra last.',
           ],
           simpler: [
-            'Denk aan een lift met een bord voor het maximale gewicht. De kabel kan veel meer dan dat bord zegt. Dat verschil is de marge voor onverwachte dingen, zoals een zware koffer of een slechte plek in de kabel.',
+            'Denk aan een lift met een bord voor het maximale gewicht. De kabel kan veel meer dan dat bord zegt. Dat verschil is de marge voor onverwachte dingen, zoals een stel zware passagiers of een slechte plek in de kabel.',
           ],
           ask: ['r0'],
         },
@@ -1122,7 +1122,7 @@ export default {
             'Een staaf die langzaam en gelijkmatig wordt uitgetrokken, laat zien wat het materiaal zelf doet. De norm schrijft vorm en snelheid daarom voor, zodat twee labs dezelfde uitkomst krijgen en jouw partij met een andere vergeleken kan worden.',
           ],
           simpler: [
-            'Denk aan een proefrit voor een auto: altijd dezelfde route en dezelfde snelheid, zodat uitkomsten vergelijkbaar zijn. Een trekproef doet dat met staal: een genormeerde staaf, op een genormeerde manier uitgetrokken, zodat elk lab hetzelfde meet.',
+            'Denk aan een zwemwedstrijd: altijd hetzelfde bad en dezelfde start, zodat de tijden vergelijkbaar zijn. Een trekproef doet dat met staal: een genormeerde staaf, op een genormeerde manier uitgetrokken, zodat elk lab hetzelfde meet.',
           ],
           ask: ['r4'],
         },
@@ -1140,7 +1140,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een partij S355-plaat wordt beproefd. De ronde proefstaaf heeft een diameter van 10 mm: doorsnede π × 5² = 78,5 mm², meetlengte 5,65 × √78,5 = 50 mm. De kracht bij vloeien is 29,0 kN: 29.000 / 78,5 = 369 MPa, boven het minimum van 355 MPa. De maximale kracht is 41,6 kN: 41.600 / 78,5 = 530 MPa, binnen het bereik van 470 tot 630 MPa voor deze plaat.\n\nNa de breuk liggen de meetstreepjes 61 mm uit elkaar: (61 − 50) / 50 = 22% rek, net genoeg voor het minimum van 22%. Op het certificaat komt deze partij erdoor, zonder veel marge op de rek.',
+            text: 'Een partij S355-plaat wordt beproefd. De ronde proefstaaf heeft een diameter van 10 mm: een doorsnede van 78,5 mm² en een meetlengte van 50 mm. De kracht bij vloeien is 29,0 kN: 29.000 / 78,5 = 369 MPa, boven het minimum van 355 MPa. De maximale kracht is 41,6 kN: 41.600 / 78,5 = 530 MPa, binnen het bereik van 470 tot 630 MPa voor deze plaat.\n\nNa de breuk liggen de meetstreepjes 61 mm uit elkaar: (61 − 50) / 50 = 22% rek, net genoeg voor het minimum van 22%. Op het certificaat komt deze partij erdoor, zonder veel marge op de rek.',
           },
           ask: ['r0', 'r1'],
         },
@@ -1154,7 +1154,7 @@ export default {
             'Hard materiaal laat zich moeilijk indrukken. De indringer laat dus een kleinere indruk achter, of zakt minder diep. Zo meet je hardheid zonder een staaf te breken, in seconden.',
           ],
           simpler: [
-            'Denk aan je duim in een bol zacht ijs en in een bevroren blok. In het zachte ijs maak je een diepe kuil, in het harde blok een ondiepe. Hardheidsmeters doen dat met een indringer en meten de indruk.',
+            'Denk aan je voetafdruk in nat zand en op een aangestampt pad. In het natte zand laat je een diepe afdruk achter, op het pad maar een vage. Hardheidsmeters doen dat met een indringer en meten de indruk.',
           ],
           ask: ['r5'],
         },
@@ -1168,7 +1168,7 @@ export default {
             'Een indruk moet passen bij wat je meet. Een grote kogel middelt over een gietstuk, een kleine piramide past in een dunne laag. Een zachte huid geeft een lage waarde die niets over de kern zegt.',
           ],
           simpler: [
-            'Denk aan het meten van de temperatuur in een pan soep. Een grote thermometer midden in de pan middelt, één stipje bovenin kan misleiden. Zo past een grote indruk bij grof materiaal en een kleine bij een dunne laag.',
+            'Denk aan een kaart. Een kaart van het hele land laat grote lijnen zien, een stadsplattegrond één straat. De goede schaal hangt af van wat je wilt zien. Zo past een grote indruk bij grof materiaal en een kleine bij een dunne laag.',
           ],
           ask: ['r2'],
         },
@@ -1404,7 +1404,7 @@ export default {
             'Waterstof is zo klein dat het tussen de atomen van het staal kruipt. Bij spanning verzamelt het zich op zwakke plekken en maakt het staal bros, soms pas na uren. Sterker staal staat onder meer spanning.',
           ],
           simpler: [
-            'Denk aan een houten kist die vocht heeft opgenomen en pas na dagen kromtrekt en scheurt. Waterstof sluipt zo in hard staal bij het galvaniseren. Pas later, onder de spanning van de bout, begint een scheur.',
+            'Denk aan een houten hek dat regen heeft opgezogen en pas na dagen kromtrekt en scheurt. Waterstof sluipt zo in hard staal bij het galvaniseren. Pas later, onder de spanning van de bout, begint een scheur.',
           ],
           ask: ['r3'],
         },
@@ -1412,15 +1412,15 @@ export default {
       said: 'Wat engineers zeggen: “Het staat buiten en de heftrucks rammen ertegen. Ik wil minstens J2, en geen verzinkte 12.9-bouten op die beugel.”',
       recall: [
         {
-          q: 'Drie kerfslagwaarden hebben een gemiddelde van 30 J. Voor J2 moet het gemiddelde minstens 27 J zijn. Hoe lees je dat?',
+          q: 'Een J2-plaat geeft drie kerfslagwaarden bij −20 °C: 41, 38 en 11 J. Het gemiddelde is 30 J, boven het minimum van 27 J. Hoe lees je dat?',
           options: [
-            'Het gemiddelde is te laag; de partij valt af',
-            'Het gemiddelde haalt het minimum, de losse waarden worden apart getoetst',
-            'De laagste losse waarde telt, het gemiddelde niet',
-            'Het gemiddelde is voor J2 niet van belang',
+            'De partij haalt het, want het gemiddelde ligt boven het minimum',
+            'De partij valt af: één waarde ligt onder 70% van het minimum',
+            'De partij haalt het, want 11 J is één staafje van de drie',
+            'De 11 J valt weg, want de laagste van de drie telt niet mee',
           ],
-          answer: 'Het gemiddelde haalt het minimum, de losse waarden worden apart getoetst',
-          why: 'Bij J2 moet het gemiddelde van de drie staafjes het minimum halen, en mag één losse waarde lager zijn, maar niet onder 70% van het minimum.',
+          answer: 'De partij valt af: één waarde ligt onder 70% van het minimum',
+          why: 'Het gemiddelde haalt 27 J, maar J2 begrenst ook een losse waarde: die mag lager zijn dan het minimum, maar niet onder 70% ervan, zo’n 19 J. Met 11 J valt de partij af.',
         },
         {
           q: 'Een leverancier biedt plaat in J2 of in K2 aan voor een brug in de kou. Waarin verschillen die twee klassen?',
@@ -1577,7 +1577,7 @@ export default {
             'Elke smelt heeft haar eigen samenstelling en eigenschappen. Het nummer is de enige schakel tussen het metaal in je hand en de beproeving op papier. Valt het weg bij het zagen, dan bewijst het certificaat niets meer over dat stuk.',
           ],
           simpler: [
-            'Denk aan een kentekenbewijs: het kenteken verbindt de auto aan zijn papieren. Haal je het kenteken eraf, dan weet niemand meer bij welke papieren de auto hoort. Zo hoort het nummer op elk stuk te blijven.',
+            'Denk aan het volglabel op een pakket: het nummer verbindt het pakket met zijn gegevens. Haal je het label eraf, dan weet niemand meer bij welke gegevens het pakket hoort. Zo hoort het nummer op elk stuk te blijven.',
           ],
           ask: ['r4'],
         },
@@ -1625,7 +1625,7 @@ export default {
             kind: 'faded',
             text: 'Een verspaner ontvangt 40 staven 42CrMo4 veredeld, Ø60, voor aandrijfassen. Het 3.1-certificaat toont Rp0,2 760 MPa en Rm 980 MPa; de norm vraagt bij deze maat minstens 650 MPa en 900 tot 1.100 MPa, dus de waarden kloppen. Een PMI-controle met een handheld XRF op alle 40 staven vindt 3 staven met bijna geen chroom en geen molybdeen. Dat is 7,5% van de staven.',
             ask: 'Wat zijn die drie staven waarschijnlijk, en wat doe je met de levering?',
-            reveal: 'Zonder chroom en molybdeen is het waarschijnlijk gewoon koolstofstaal zoals C45, dat XRF op koolstof niet kan onderscheiden.\n\nZet de hele levering in quarantaine, markeer de drie staven, kijk of er al assen uit deze levering gezaagd zijn en test die, en vraag de staalhandel hoe de staven verwisseld zijn. Het certificaat klopte voor de charge; de staven waren niet allemaal van die charge.',
+            reveal: 'Zonder chroom en molybdeen is het waarschijnlijk gewoon koolstofstaal zoals C45. XRF laat het ontbrekende chroom en molybdeen goed zien, maar kan niet zeggen hoeveel koolstof erin zit.\n\nZet de hele levering in quarantaine, markeer de drie staven, kijk of er al assen uit deze levering gezaagd zijn en test die, en vraag de staalhandel hoe de staven verwisseld zijn. Het certificaat klopte voor de charge; de staven waren niet allemaal van die charge.',
           },
           ask: ['r5', 'c0'],
         },
@@ -1691,15 +1691,15 @@ export default {
           why: 'Traceerbaarheid betekent dat het chargenummer op het onderdeel staat en te volgen is van certificaat tot eindproduct. Valt het weg bij het zagen, dan bewijst het certificaat niets meer.',
         },
         {
-          q: 'Er is een verwisseling gevonden. Zet de stappen in de goede volgorde.',
+          q: 'Een staaf komt binnen bij goederenontvangst met een 3.1-certificaat. Zet de controles in de goede volgorde.',
           kind: 'order',
           items: [
-            'Het chargenummer van de staaf opzoeken',
-            'De staven van die charge in quarantaine zetten',
-            'Nagaan welke onderdelen er al van gemaakt zijn',
-            'De leverancier om de oorzaak vragen',
+            'Het chargenummer op de staaf en op het certificaat opzoeken',
+            'Nagaan of soort, maat en toestand kloppen met de bestelling',
+            'De gemeten waarden vergelijken met de minima van de norm',
+            'Een PMI-controle op een paar staven doen om de legering te bevestigen',
           ],
-          why: 'Je begint bij het chargenummer, zet dan de charge vast, zoekt wat er al van gemaakt is en laat de leverancier de oorzaak uitzoeken.',
+          why: 'Eerst koppel je de staaf aan zijn certificaat via het chargenummer. Dan kijk je of het certificaat beschrijft wat je bestelde, dan of de waarden de minima halen, en tot slot bevestigt een PMI-controle ter plekke dat het metaal is wat het papier zegt.',
         },
       ],
       practice: [
@@ -1862,11 +1862,11 @@ export default {
           q: 'Een doorbuigende as draait 1.500 toeren per minuut. Waarom krijgt hij binnen enkele dagen miljoenen lastwisselingen?',
           options: [
             'Starten en stoppen tellen als lastwisseling, niet het draaien',
-            'Bij één omwenteling gaat een punt aan de rand van trek naar druk en terug: dat is één wisseling',
-            'De lastwisseling telt pas na een uur draaien',
+            'Elke omwenteling brengt een punt aan de rand van trek naar druk en terug',
+            'Een lastwisseling wordt per uur draaien geteld, niet per omwenteling',
             'Bij hogere toeren wordt de as sterker en telt hij minder wisselingen',
           ],
-          answer: 'Bij één omwenteling gaat een punt aan de rand van trek naar druk en terug: dat is één wisseling',
+          answer: 'Elke omwenteling brengt een punt aan de rand van trek naar druk en terug',
           why: 'Op een doorbuigende as gaat een punt aan de rand bij elke omwenteling van trek naar druk en terug. Eén omwenteling is dus één lastwisseling, en bij 1.500 toeren per minuut loopt dat snel op.',
         },
         {
@@ -2043,7 +2043,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'De aandrijfas van een transportband brak na 14 maanden. De motor draait 1.450 tpm via een tandwielkast van 25 : 1, dus de as draait 1.450 / 25 = 58 tpm, 24 uur per dag: 58 × 60 × 24 = 83.520 omwentelingen per dag. Over 14 maanden, zo’n 425 dagen, is dat 83.520 × 425 = ongeveer 35 miljoen lastwisselingen.\n\nHet breukvlak toont rustlijnen vanaf één startpunt aan het eind van een spiebaan en een kleine restbreuk, zo’n 15% van de doorsnede. Lezing: één scheurstart, een lage nominale spanning, lang gegroeid. Dat wijst naar de hoek van de spiebaan en een buigbelasting, misschien een slecht uitgelijnde koppeling, niet naar te zwak materiaal.',
+            text: 'De aandrijfas van een transportband brak na 14 maanden. Achter de tandwielkast draait de as zo’n 58 tpm, 24 uur per dag: in 14 maanden zijn dat ongeveer 35 miljoen lastwisselingen.\n\nHet breukvlak toont rustlijnen vanaf één startpunt aan het eind van een spiebaan en een kleine restbreuk, zo’n 15% van de doorsnede. Lezing: één scheurstart, een lage nominale spanning, lang gegroeid. Dat wijst naar de hoek van de spiebaan en een buigbelasting, misschien een slecht uitgelijnde koppeling, niet naar te zwak materiaal.',
           },
           ask: ['r0', 'r1', 'c0'],
         },
@@ -2071,7 +2071,7 @@ export default {
             'Een lab leest wat de breuk zelf niet toont: de hardheid, de structuur en de samenstelling. Het kost tijd en geld, maar zonder weet je niet of het materiaal, de warmtebehandeling of het ontwerp de oorzaak was.',
           ],
           simpler: [
-            'Denk aan een dokter die bij klachten niet alleen luistert, maar ook bloed laat prikken. Het duurt langer, maar hij ziet wat je zelf niet voelt. Een lab doet dat voor een gebroken onderdeel.',
+            'Denk aan een tuinman met een zieke plant. De bladeren vertellen iets, maar een grondmonster laat zien wat de bladeren niet tonen. Het duurt langer, maar het wijst naar de echte oorzaak. Een lab doet dat voor een gebroken onderdeel.',
           ],
           ask: ['r5'],
         },
@@ -2281,7 +2281,7 @@ export default {
           id: 'marin',
           title: 'Waarom het slechts een schatting is',
           teach: [
-            'De vermoeiingsgrens van gepolijste proefstaven gaat voor echte delen omlaag: de Marin-factoren uit Shigley verlagen hem voor oppervlakteruwheid, grootte, belastingsoort, temperatuur en betrouwbaarheid. Een verspaand oppervlak verliest meestal 15 tot 30%, meer bij sterker staal; een ruw gesmeed oppervlak soms meer dan de helft.\n\nEen vermoeiingsberekening heeft dus grote onzekerheid: een factor twee in levensduur is normaal. Engineers discussiëren minder over de formule dan over het lastspectrum (load spectrum). De scherpe vraag: “Waar komen de lastgegevens vandaan: gemeten of aangenomen?”',
+            'De vermoeiingsgrens van gepolijste proefstaven gaat voor echte delen omlaag: de Marin-factoren uit Shigley verlagen hem voor oppervlakteruwheid, grootte, belastingsoort, temperatuur en betrouwbaarheid. Een verspaand oppervlak verliest meestal 10 tot 30%, meer bij sterker staal; een ruw gesmeed oppervlak soms meer dan de helft.\n\nEen vermoeiingsberekening heeft dus grote onzekerheid: een factor twee in levensduur is normaal. Engineers discussiëren minder over de formule dan over het lastspectrum (load spectrum). De scherpe vraag: “Waar komen de lastgegevens vandaan: gemeten of aangenomen?”',
           ],
           why: [
             'Een proefstaaf is glad, klein en bij kamertemperatuur gemaakt. Een echt deel heeft een ruwe huid, een grote afmeting, een andere temperatuur en een minder zeker lastspectrum. Elke afwijking verlaagt de grens, dus de onzekerheid blijft groot.',
@@ -2291,7 +2291,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Een machinedeel volgt de S-N-lijn N = 2.000.000 × (80 / Δσ)³. Per jaar krijgt het 200.000 wisselingen van 120 MPa (starts en stops) en 1.000.000 wisselingen van 80 MPa (normaal draaien). Bij 120 MPa overleeft het 592.593 wisselingen, dus de starts en stops geven 0,34 schade per jaar. Normaal draaien geeft 0,50. Samen is dat 0,84 schade per jaar.',
+            text: 'Een gelast machinedeel volgt de S-N-lijn N = 2.000.000 × (80 / Δσ)³. Per jaar krijgt het 200.000 wisselingen van 120 MPa (starts en stops) en 1.000.000 wisselingen van 80 MPa (normaal draaien). Bij 120 MPa overleeft het 592.593 wisselingen, dus de starts en stops geven 0,34 schade per jaar. Normaal draaien geeft 0,50. Samen is dat 0,84 schade per jaar.',
             ask: 'Hoe lang gaat het deel ongeveer mee, en wat levert meer levensduur op: een sterkere staalsoort of minder starts en stops?',
             reveal: 'Bij D = 0,84 per jaar is de levensduur ongeveer 1 / 0,84 = 1,2 jaar. De starts en stops doen 40% van de schade, hoewel ze maar een zesde van de wisselingen zijn.\n\nMinder stops of een zachtere start levert meer levensduur op dan een sterker materiaal, want de S-N-lijn hangt vooral af van de spanningswijdte.',
           },
@@ -2314,8 +2314,8 @@ export default {
         {
           q: 'Een deel krijgt veel kleine en soms grote wisselingen, op verschillende lastniveaus. Wat telt de regel van Miner bij elkaar op?',
           options: [
-            'De spanningen van de niveaus',
-            'De wisselingen van de niveaus, zonder te delen',
+            'De spanningen van de niveaus, bij elkaar opgeteld',
+            'De wisselingen van de niveaus, opgeteld zonder te delen',
             'De amplitudes gedeeld door de vloeigrens',
             'Per niveau de wisselingen gedeeld door de wisselingen tot breuk',
           ],
@@ -2470,7 +2470,7 @@ export default {
             kind: 'faded',
             text: 'Het frame van een trilzeef heeft een met hoeklassen bevestigde beugel, detailcategorie 71. Rekstrookjes meten een spanningswijdte van 60 MPa en de zeef maakt zo’n 3 miljoen wisselingen per jaar. Volgens de formule is de levensduur 3,3 miljoen wisselingen, ongeveer 1,1 jaar. De leverancier stelt voor het frame in S690 te maken. De engineer stelt een herontwerp voor met een gladde, geslepen overgang, detailcategorie 90, en een verstijving die de spanningswijdte naar 45 MPa brengt. Dat is goed voor 16 miljoen wisselingen, ongeveer 5,3 jaar.',
             ask: 'Welk voorstel verlengt de levensduur, en wat doet S690 ervoor?',
-            reveal: 'Het herontwerp verlengt de levensduur van 1,1 naar 5,3 jaar: een beter detail en een lagere spanningswijdte vermenigvuldigen de levensduur. Met de vlakkere helling van de norm bij lage spanningswijdtes is het zelfs langer.\n\nS690 verandert bijna niets: de vermoeiingssterkte van een gelast detail hangt nauwelijks af van de staalsoort, dus de levensduur blijft zo’n 1,1 jaar.',
+            reveal: 'Het herontwerp verlengt de levensduur van 1,1 naar 5,3 jaar: een beter detail en een lagere spanningswijdte vermenigvuldigen de levensduur.\n\nS690 verandert bijna niets: de vermoeiingssterkte van een gelast detail hangt nauwelijks af van de staalsoort, dus de levensduur blijft zo’n 1,1 jaar.',
           },
           ask: ['r0', 'r1'],
         },
@@ -2512,7 +2512,7 @@ export default {
             'Een uitgeslepen en dichtgelaste scheur heeft dezelfde kerf, dezelfde restspanning en dezelfde last, dus hij komt terug. Zonder inspectieplan weet je niet waar je moet kijken en hoe vaak.',
           ],
           simpler: [
-            'Denk aan de periodieke keuring van een auto. Je kijkt op vaste momenten naar vaste plekken, zodat je problemen vindt voordat ze gevaarlijk worden. Een trillend frame heeft zo’n plan nodig.',
+            'Denk aan een controle bij de tandarts. Hij kijkt op vaste momenten naar dezelfde plekken, zodat hij kleine problemen vindt voordat ze pijn doen. Een trillend frame heeft zo’n plan nodig.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -2523,15 +2523,15 @@ export default {
           q: 'Een lasdetail heeft FAT 80 en krijgt een spanningswijdte van 100 MPa. Wat zegt dat over de levensduur?',
           options: [
             'De levensduur ligt boven 2 miljoen wisselingen, want 100 is groter dan 80',
-            'De levensduur ligt onder 2 miljoen wisselingen, want de wijdte is hoger dan de FAT-waarde',
-            'De levensduur is gelijk aan 2 miljoen wisselingen',
-            'De levensduur hangt af van de staalsoort',
+            'De levensduur ligt onder 2 miljoen wisselingen, want 100 is hoger dan de FAT-waarde',
+            'De levensduur is gelijk aan 2 miljoen wisselingen, want dat betekent FAT',
+            'De levensduur hangt vooral af van de staalsoort, niet van de spanningswijdte',
           ],
-          answer: 'De levensduur ligt onder 2 miljoen wisselingen, want de wijdte is hoger dan de FAT-waarde',
+          answer: 'De levensduur ligt onder 2 miljoen wisselingen, want 100 is hoger dan de FAT-waarde',
           why: 'FAT is de spanningswijdte die bij 2 miljoen wisselingen hoort. Is de echte wijdte hoger dan FAT, dan is de levensduur korter dan 2 miljoen. Hier is hij ongeveer 1 miljoen.',
         },
         {
-          q: 'Een met hoeklassen gelast frame scheurt door vermoeiing. De leverancier stelt hetzelfde ontwerp voor in S690 in plaats van S355. Wat doet dat voor de vermoeiing bij de lassen?',
+          q: 'Een met hoeklassen gelast frame scheurt door vermoeiing. De leverancier stelt hetzelfde ontwerp voor in S960 in plaats van S355. Wat doet dat voor de vermoeiing bij de lassen?',
           options: [
             'Weinig of niets, bij gelaste details',
             'Het verdubbelt de levensduur, net als de vloeigrens',
@@ -2586,9 +2586,9 @@ export default {
             'De hoogste spanning uit een FEM-plot nemen, ook in een singulariteit',
             'Een detailcategorie schatten uit het gewicht van het frame',
             'De treksterkte van de plaat als FAT-waarde gebruiken',
-            'De hot-spotspanning bij de lasteen op een vaste manier lezen en vergelijken met een hot-spotcurve',
+            'De hot-spotspanning bij de lasteen lezen en de hot-spotcurve gebruiken',
           ],
-          answer: 'De hot-spotspanning bij de lasteen op een vaste manier lezen en vergelijken met een hot-spotcurve',
+          answer: 'De hot-spotspanning bij de lasteen lezen en de hot-spotcurve gebruiken',
           why: 'Bij ingewikkelde vormen lees je de hot-spotspanning bij de lasteen op een vaste manier af en vergelijk je die met een hot-spot-S-N-curve.',
         },
       ],
@@ -2690,7 +2690,7 @@ export default {
             'Aluminium heeft een lage dichtheid en dus weinig gewicht, maar ook weinig stijfheid. Het oxidelaagje houdt vocht tegen, behalve in sterke loog. Zonder vermoeiingsgrens en met sterkteverlies naast lassen is het niet voor elke last geschikt.',
           ],
           simpler: [
-            'Denk aan een krat appels en een krat aardappels: even groot, maar de aardappels wegen veel meer. Aluminium is de krat appels naast staal: licht, maar ook minder stijf en met zijn eigen zwakke plekken.',
+            'Denk aan een doos piepschuimballetjes en een doos zand van dezelfde maat: het zand weegt veel meer. Aluminium is de doos ballen naast staal: licht, maar ook minder stijf en met zijn eigen zwakke plekken.',
           ],
           ask: ['r4'],
         },
@@ -2921,7 +2921,7 @@ export default {
             'Langzaam afkoelen geeft de atomen tijd om hun zachte rustvorm te vinden. Spanningsarmgloeien laat de ingevroren spanning van lassen los. Verspaan je zonder, dan komt de spanning vrij en trekt het deel krom.',
           ],
           simpler: [
-            'Denk aan een glasblazer die een vaas langzaam laat afkoelen. Koelt hij te snel, dan springt de vaas van de spanning. Staal na het lassen krijgt zo een rustige afkoeling, zodat de spanning verdwijnt.',
+            'Denk aan een betonplaat die langzaam droogt onder een natte doek. Droogt hij snel in de zon, dan scheurt hij van de spanning. Staal na het lassen krijgt zo een rustige afkoeling, zodat de spanning verdwijnt.',
           ],
           ask: ['r2'],
         },
@@ -3157,7 +3157,7 @@ export default {
             'Eenzelfde naam kan een zacht of een sterk materiaal zijn, en de minimale vloeigrens daalt bij dikkere plaat. Daarom zijn soort, toestand en maat samen de bestelling. Ontbreekt er één, dan levert de handel wat er toevallig ligt.',
           ],
           simpler: [
-            'Denk aan een trui bestellen: model, maat en kleur horen allemaal in de bestelling. Zonder maat krijg je wat er in het magazijn ligt. Bij staal horen soort, toestand en maat samen op de order.',
+            'Denk aan gordijnen bestellen: breedte, lengte en stof horen allemaal in de bestelling. Zonder breedte krijg je wat de winkel heeft liggen. Bij staal horen soort, toestand en maat samen op de order.',
           ],
           example: {
             kind: 'faded',
@@ -3346,7 +3346,7 @@ export default {
             'Toevoegingen die het snijden makkelijker maken, zoals zwavel, maken het materiaal ook zwakker bij lassen en corrosie. Meer koolstof en legering maken staal harder en gevoeliger voor scheuren bij het lassen.',
           ],
           simpler: [
-            'Denk aan een zaag in zachte kaas en in eikenhout. In de kaas gaat hij gemakkelijk, in het hout lastiger. Wat de zaag helpt, kan het materiaal zwakker maken: zwavel in staal snijdt prettig maar last slecht.',
+            'Denk aan een grasmaaier in kort droog gras en in dik nat gras. In het droge gras glijdt hij door, in het natte gras sputtert hij. Wat het snijden helpt, kan het materiaal zwakker maken: zwavel in staal snijdt prettig maar last slecht.',
           ],
           ask: ['r2', 'c0'],
         },
@@ -3382,25 +3382,25 @@ export default {
       said: 'Wat engineers zeggen: “Goedkoper per stuk, prima. Laat me nu de doorbuiging en de vermoeiingscheck zien voordat het op de machine gaat.”',
       recall: [
         {
-          q: 'Een machinedeel kost in staal € 19,60 en in aluminium € 12,15 per stuk, maar de aluminium versie is een derde zo stijf. Wat bepaalt dan de keuze?',
+          q: 'Een kunststof geleidestrip kost € 2,50 per stuk tegen € 9,00 voor een rvs strip. Hij draagt de hele dag een constante last in een warme spoelzone. Wat bepaalt de keuze?',
           options: [
-            'De stuksprijs, want die ligt lager dan die van staal',
-            'Of stijfheid, vermoeiing en corrosie volstaan voor de functie',
-            'Het gewicht, want een lichter onderdeel is beter',
-            'De prijs per kilo, want aluminium is duurder dan staal',
+            'De stuksprijs, want kunststof is veel goedkoper per stuk',
+            'Of de strip zijn taak aankan onder die last, hitte en slijtage',
+            'Het gewicht, want een lichtere strip is beter',
+            'De prijs per kilo, want die bepaalt de prijs van de strip',
           ],
-          answer: 'Of stijfheid, vermoeiing en corrosie volstaan voor de functie',
-          why: 'De stuksprijs is maar één functie. Stijfheid, vermoeiing en corrosie moeten voor het onderdeel volstaan, anders is een goedkope versie een dure fout.',
+          answer: 'Of de strip zijn taak aankan onder die last, hitte en slijtage',
+          why: 'De stuksprijs is maar één criterium. De strip moet zijn taak aankunnen onder de last, de hitte en de slijtage, anders is de goedkope versie een dure fout.',
         },
         {
-          q: 'Een stalen afdekplaat wordt in aluminium gemaakt met dezelfde buigstijfheid. Wat gebeurt er met de dikte?',
+          q: 'Een stalen afdekplaat wordt in aluminium gemaakt met dezelfde buigstijfheid. Wat gebeurt er met de dikte en het gewicht?',
           options: [
-            'Ongeveer 44% dikker, en dan nog ongeveer de helft zo licht',
-            'Ongeveer drie keer zo dik als de stalen plaat',
+            'Ongeveer 44% dikker, en ongeveer de helft van het gewicht',
+            'Ongeveer drie keer zo dik, dus geen gewichtswinst',
             'Even dik, want de vorm blijft hetzelfde',
-            'Ongeveer 10% dikker dan de stalen plaat',
+            'Ongeveer 10% dikker, en ongeveer een derde van het gewicht',
           ],
-          answer: 'Ongeveer 44% dikker, en dan nog ongeveer de helft zo licht',
+          answer: 'Ongeveer 44% dikker, en ongeveer de helft van het gewicht',
           why: 'Buigstijfheid gaat met E × dikte³. Aluminium is ongeveer een derde zo stijf, dus de dikte groeit met ongeveer de derdemachtswortel van drie: zo’n 44%. Het gewicht is dan nog ongeveer de helft.',
         },
         {

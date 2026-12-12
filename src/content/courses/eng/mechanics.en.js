@@ -67,7 +67,7 @@ export default {
             'A load that arrives suddenly has no time to build up gently: the part must catch it all at once. A varying load pushes again and again. The same mass can load a part far harder than a still one.',
           ],
           simpler: [
-            'Think of a bucket of water. Holding it still is calm. When it starts swinging, you feel extra pull all the time. Let it drop a little and catch it, and you feel a jolt much bigger than its weight.',
+            'Think of a rucksack. Standing still, it weighs on your shoulders calmly. Walk, and it bounces along with every step, so you feel extra pull all the time. Jump off a step and you feel a jolt much bigger than its weight.',
           ],
           pictures: [
             {
@@ -494,7 +494,7 @@ export default {
             'When bending, the outer fibres do the hardest work and the middle hardly any. A tall section puts material far from the middle, where it carries the most. That is why the height counts squared in the section modulus.',
           ],
           simpler: [
-            'Think of a piece of cardboard. Lay it flat between stacks of books and it sags. Fold the edges up into a kind of roof and it holds much more. Material far from the middle makes a section stronger against bending.',
+            'Think of a piece of cardboard. Lay it flat across a gap between bricks and it sags. Fold the edges up into a kind of roof and it holds much more. Material far from the middle makes a section stronger against bending.',
           ],
           ask: ['r1'],
         },
@@ -741,7 +741,7 @@ export default {
             'A hand sum with rough formulas does not fall for a wrong unit or a set-up error in the model. If both land in the same range, that is good. If they differ widely, one of them is wrong.',
           ],
           simpler: [
-            'Think of a handyman who estimates the length of a plank by eye before measuring. If the measurement lands near his guess, he trusts it. If there is a big difference, something is not right.',
+            'Think of a hiker who guesses the distance to the next village before reading the signpost. If the sign agrees with the guess, they trust it. If it is far off, something is not right.',
           ],
           example: {
             kind: 'faded',
@@ -908,7 +908,7 @@ export default {
             'Designers keep stresses below yield, because a permanently bent part has usually failed. European structural steels carry their minimum yield in their name: S235 yields at 235 MPa or more, S355 at 355 MPa, for plate up to 16 mm thick; thicker plate is slightly lower.\n\nBolts carry a property class (ISO 898-1). In 8.8, the first number × 100 is the tensile strength in MPa (800); the second number × 10 is the yield as a percentage of it (80%), so 640 MPa: nominal values, used in calculations.',
           ],
           why: [
-            'A designer must know the yield strength to know how far the material may be loaded. So the number sits in the name or class, where you read it off a label. It is a guaranteed minimum, not a measurement.',
+            'The mill tests its steel and guarantees every plate a minimum yield strength. That minimum goes into the name or class, so you can read the limit off a label. It is a floor, not a measured value.',
           ],
           simpler: [
             'Think of the washing instruction in a jumper. The number is there so you do not have to ask how hot you may wash it. A steel name gives, in the same way, the limit the material can take.',
@@ -939,7 +939,7 @@ export default {
             'Nobody knows the real stress exactly. The load can turn out higher, the material can be weaker and a weld can be sloppy. The safety factor is the margin that absorbs such uncertainties, not a reserve for extra load.',
           ],
           simpler: [
-            'Think of a lift with a sign for the maximum weight. The cable can carry far more than the sign says. That difference is the margin for unexpected things, like a heavy suitcase or a bad spot in the cable.',
+            'Think of a lift with a sign for the maximum weight. The cable can carry far more than the sign says. That difference is the margin for unexpected things, like a crowd of heavy passengers or a bad spot in the cable.',
           ],
           ask: ['r0'],
         },
@@ -1117,7 +1117,7 @@ export default {
             'A bar that is pulled slowly and evenly shows what the material itself does. The standard prescribes shape and speed, so two labs get the same result and your batch can be compared with another.',
           ],
           simpler: [
-            'Think of a test drive for a car: always the same route and the same speed, so the results can be compared. A tensile test does that with steel: a standard bar, pulled in a standard way, so every lab measures the same.',
+            'Think of a swimming race: always the same pool and the same start, so the times can be compared. A tensile test does that with steel: a standard bar, pulled in a standard way, so every lab measures the same.',
           ],
           ask: ['r4'],
         },
@@ -1135,7 +1135,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A batch of S355 plate is tested. The round specimen has a diameter of 10 mm: cross-section π × 5² = 78.5 mm², gauge length 5.65 × √78.5 = 50 mm. The force at yield is 29.0 kN: 29,000 / 78.5 = 369 MPa, above the 355 MPa minimum. The maximum force is 41.6 kN: 41,600 / 78.5 = 530 MPa, inside the 470 to 630 MPa range for this plate.\n\nAfter the break the gauge marks are 61 mm apart: (61 − 50) / 50 = 22% elongation, which just meets the 22% minimum. On the certificate this batch passes, without much margin on ductility.',
+            text: 'A batch of S355 plate is tested. The round specimen has a diameter of 10 mm: a cross-section of 78.5 mm² and a gauge length of 50 mm. The force at yield is 29.0 kN: 29,000 / 78.5 = 369 MPa, above the 355 MPa minimum. The maximum force is 41.6 kN: 41,600 / 78.5 = 530 MPa, inside the 470 to 630 MPa range for this plate.\n\nAfter the break the gauge marks are 61 mm apart: (61 − 50) / 50 = 22% elongation, which just meets the 22% minimum. On the certificate this batch passes, without much margin on ductility.',
           },
           ask: ['r0', 'r1'],
         },
@@ -1149,7 +1149,7 @@ export default {
             'Hard material resists being pressed in. The indenter therefore leaves a smaller dent, or sinks less deep. That is how you measure hardness without breaking a bar, in seconds.',
           ],
           simpler: [
-            'Think of your thumb in a tub of soft ice cream and in a frozen block. In the soft ice cream you make a deep hole, in the hard block only a shallow dent. Hardness testers do that with an indenter and measure the dent.',
+            'Think of your footprint in wet sand and on a packed path. In the wet sand you leave a deep print, on the path only a faint one. Hardness testers do that with an indenter and measure the dent.',
           ],
           ask: ['r5'],
         },
@@ -1163,7 +1163,7 @@ export default {
             'An indent must fit what you measure. A big ball averages over a coarse casting, a small pyramid fits in a thin layer. A soft surface, like a decarburised skin, gives a low value that says nothing about the core.',
           ],
           simpler: [
-            'Think of taking the temperature of a pan of soup. A large thermometer in the middle of the pan averages, a single spot at the top can mislead. In the same way a large indent suits coarse material and a tiny indent a thin layer.',
+            'Think of a map. A map of the whole country shows broad strokes, a city plan shows one street. The right scale depends on what you want to see. In the same way a large dent suits coarse material and a tiny dent a thin layer.',
           ],
           ask: ['r2'],
         },
@@ -1399,7 +1399,7 @@ export default {
             'Hydrogen is so small that it creeps between the atoms of the steel. Under stress it gathers at the weak spots and makes the steel brittle, sometimes only after hours. Stronger steel is under more stress and so more sensitive.',
           ],
           simpler: [
-            'Think of a wooden crate that has absorbed moisture and only warps and cracks after days. Hydrogen creeps into hard steel in the same way during plating. Only later, under the tension of the bolt, a crack starts.',
+            'Think of a wooden gate that soaked up rain and only warps and cracks after days. Hydrogen creeps into hard steel in the same way during plating. Only later, under the tension of the bolt, a crack starts.',
           ],
           ask: ['r3'],
         },
@@ -1407,15 +1407,15 @@ export default {
       said: 'What engineers say: “It’s outside and it gets knocked by forklifts. I want J2 at least, and no plated 12.9 bolts on that bracket.”',
       recall: [
         {
-          q: 'Three impact values have an average of 30 J. For J2 the average must be at least 27 J. How do you read that?',
+          q: 'A J2 plate shows three impact values at −20 °C: 41, 38 and 11 J. The average is 30 J, above the 27 J minimum. How do you read that?',
           options: [
-            'The average is too low, so the batch fails',
-            'The average passes, the single values get checked too',
-            'The lowest single value counts, the average does not',
-            'The average does not matter for J2',
+            'The batch passes, because the average is above the minimum',
+            'The batch fails: one value is below 70% of the minimum',
+            'The batch passes, because 11 J is one bar out of three',
+            'The 11 J bar is dropped, because the lowest of three does not count',
           ],
-          answer: 'The average passes, the single values get checked too',
-          why: 'For J2 the average of the three bars must meet the minimum, and one single value may be lower, but not under 70% of the minimum.',
+          answer: 'The batch fails: one value is below 70% of the minimum',
+          why: 'The average meets 27 J, but J2 also limits a single value: it may be lower than the minimum, but not below 70% of it, about 19 J. At 11 J the batch fails.',
         },
         {
           q: 'A supplier offers plate in J2 or in K2 for a bridge in the cold. In what way do those two grades differ?',
@@ -1572,7 +1572,7 @@ export default {
             'Each melt has its own composition and properties. The number is the only link between the metal in your hand and the test on paper. If it is lost when sawing, the certificate proves nothing about that piece.',
           ],
           simpler: [
-            'Think of a vehicle registration: the number plate ties the car to its papers. Take the plate off, and nobody knows which papers belong to the car. The number must stay on each piece in the same way.',
+            'Think of the tracking label on a parcel: the number ties the parcel to its record. Peel the label off, and nobody knows which record belongs to the parcel. The number must stay on each piece in the same way.',
           ],
           ask: ['r4'],
         },
@@ -1620,7 +1620,7 @@ export default {
             kind: 'faded',
             text: 'A machinist receives 40 bars of 42CrMo4 quenched and tempered, Ø60, for drive shafts. The 3.1 certificate shows Rp0.2 760 MPa and Rm 980 MPa; the standard requires at least 650 MPa and 900 to 1,100 MPa at this size, so the values are fine. A PMI check with a handheld XRF on all 40 bars finds 3 bars with almost no chromium and no molybdenum. That is 7.5% of the bars.',
             ask: 'What are those three bars probably, and what do you do with the delivery?',
-            reveal: 'Without chromium and molybdenum it is probably plain carbon steel such as C45, which XRF cannot tell apart on carbon.\n\nPut the whole delivery in quarantine, mark the three bars, check whether shafts have already been sawn from this delivery and test them, and ask the steel dealer how the bars were mixed up. The certificate was right for the heat; the bars were not all from that heat.',
+            reveal: 'Without chromium and molybdenum it is probably plain carbon steel such as C45. XRF shows the missing chromium and molybdenum well, but it cannot tell how much carbon there is.\n\nPut the whole delivery in quarantine, mark the three bars, check whether shafts have already been sawn from this delivery and test them, and ask the steel dealer how the bars were mixed up. The certificate was right for the heat; the bars were not all from that heat.',
           },
           ask: ['r5', 'c0'],
         },
@@ -1686,15 +1686,15 @@ export default {
           why: 'Traceability means the heat number is on the part and can be followed from certificate to end product. If it is lost when sawing, the certificate proves nothing any more.',
         },
         {
-          q: 'A mix-up has been found. Put the steps in the right order.',
+          q: 'A bar arrives at goods-in with a 3.1 certificate. Put the checks in the right order.',
           kind: 'order',
           items: [
-            'Look up the heat number of the bar',
-            'Put the bars of that heat in quarantine',
-            'Find out which parts have already been made from it',
-            'Ask the supplier for the cause',
+            'Find the heat number on the bar and on the certificate',
+            'Check that grade, size and condition match the order',
+            'Compare the measured values with the minimums of the standard',
+            'Take a PMI check on a few bars to confirm the alloy',
           ],
-          why: 'You start with the heat number, then hold the heat, find what has already been made from it and have the supplier find the cause.',
+          why: 'First the heat number links the bar to its certificate. Then you see whether the certificate describes what you ordered, then whether the values meet the minimums, and finally a PMI check confirms on the spot that the metal is what the paper says.',
         },
       ],
       practice: [
@@ -1856,12 +1856,12 @@ export default {
         {
           q: 'A bending shaft turns at 1,500 rpm. Why does it collect millions of load cycles in a few days?',
           options: [
-            'Starting and stopping count as load cycles, not the turning',
-            'With one turn a point at the edge goes from tension to compression and back: that is one cycle',
-            'A load cycle counts after an hour of turning',
+            'Starting and stopping count as load cycles, the turning does not',
+            'Each turn takes a point at the edge from tension to compression and back',
+            'A load cycle is counted per hour of turning, not per turn',
             'At higher speeds the shaft gets stronger and counts fewer cycles',
           ],
-          answer: 'With one turn a point at the edge goes from tension to compression and back: that is one cycle',
+          answer: 'Each turn takes a point at the edge from tension to compression and back',
           why: 'On a bending shaft a point at the edge goes from tension to compression and back with every turn. One turn is therefore one load cycle, and at 1,500 rpm that adds up fast.',
         },
         {
@@ -2038,7 +2038,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'The drive shaft of a conveyor broke after 14 months. The motor runs at 1,450 rpm through a 25 : 1 gearbox, so the shaft turns 1,450 / 25 = 58 rpm, 24 hours a day: 58 × 60 × 24 = 83,520 revolutions a day. Over 14 months, about 425 days, that is 83,520 × 425 = about 35 million load cycles.\n\nThe fracture shows beach marks from one origin at the end of a keyway and a small final zone, about 15% of the section. Reading: one crack start, a low nominal stress, a long time growing. That points to the keyway corner and a bending load, perhaps a misaligned coupling, not to a material too weak.',
+            text: 'The drive shaft of a conveyor broke after 14 months. Behind its gearbox the shaft turns at about 58 rpm, 24 hours a day: in 14 months that is some 35 million load cycles.\n\nThe fracture shows beach marks from one origin at the end of a keyway and a small final zone, about 15% of the section. Reading: one crack start, a low nominal stress, a long time growing. That points to the keyway corner and a bending load, perhaps a misaligned coupling, not to a material too weak.',
           },
           ask: ['r0', 'r1', 'c0'],
         },
@@ -2066,7 +2066,7 @@ export default {
             'A lab reads what the fracture itself does not show: hardness, structure and composition. It costs time and money, but without it you do not know whether material, heat treatment or design was the cause.',
           ],
           simpler: [
-            'Think of a doctor who with complaints does not only listen, but also has blood taken. It takes longer, but they see what you cannot feel. A lab does that for a broken part.',
+            'Think of a gardener with a sick plant. The leaves tell something, but a soil sample shows what the leaves cannot. It takes longer, but it points to the real cause. A lab does that for a broken part.',
           ],
           ask: ['r5'],
         },
@@ -2276,7 +2276,7 @@ export default {
           id: 'marin',
           title: 'Why it is only an estimate',
           teach: [
-            'The polished-sample endurance limit is cut down for real parts: Shigley’s Marin factors reduce it for surface finish, size, load type, temperature and reliability. A machined surface typically loses 15 to 30%, more in stronger steels; a rough forged surface can lose more than half.\n\nSo a fatigue calculation has big uncertainty: a factor of two in life is normal. Engineers argue less about the formula than about the load spectrum. The sharp question: “Where does the load data come from: measured or assumed?”',
+            'The polished-sample endurance limit is cut down for real parts: Shigley’s Marin factors reduce it for surface finish, size, load type, temperature and reliability. A machined surface typically loses 10 to 30%, more in stronger steels; a rough forged surface can lose more than half.\n\nSo a fatigue calculation has big uncertainty: a factor of two in life is normal. Engineers argue less about the formula than about the load spectrum. The sharp question: “Where does the load data come from: measured or assumed?”',
           ],
           why: [
             'A test bar is smooth, small and made at room temperature. A real part has a rough skin, a large size, another temperature and a less certain load spectrum. Each deviation lowers the limit, so the uncertainty stays large.',
@@ -2286,7 +2286,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A machine part follows the S-N line N = 2,000,000 × (80 / Δσ)³. Per year it gets 200,000 cycles of 120 MPa (starts and stops) and 1,000,000 cycles of 80 MPa (normal running). At 120 MPa it survives 592,593 cycles, so the starts and stops give 0.34 damage per year. Normal running gives 0.50. Together that is 0.84 damage per year.',
+            text: 'A welded machine part follows the S-N line N = 2,000,000 × (80 / Δσ)³. Per year it gets 200,000 cycles of 120 MPa (starts and stops) and 1,000,000 cycles of 80 MPa (normal running). At 120 MPa it survives 592,593 cycles, so the starts and stops give 0.34 damage per year. Normal running gives 0.50. Together that is 0.84 damage per year.',
             ask: 'About how long does the part last, and what gives more life: a stronger steel or fewer starts and stops?',
             reveal: 'At D = 0.84 per year the life is about 1 / 0.84 = 1.2 years. The starts and stops do 40% of the damage, though they are only a sixth of the cycles.\n\nFewer stops or a softer start gives more life than a stronger material, because the S-N line depends mainly on the stress range.',
           },
@@ -2309,8 +2309,8 @@ export default {
         {
           q: 'A part gets many small and sometimes large cycles, at different load levels. What does Miner’s rule add up?',
           options: [
-            'The stresses of the levels',
-            'The cycles of the levels, without dividing',
+            'The stresses of the levels, added together',
+            'The cycles of the levels, added without dividing',
             'The amplitudes divided by the yield strength',
             'For each level the cycles divided by the cycles to failure',
           ],
@@ -2465,7 +2465,7 @@ export default {
             kind: 'faded',
             text: 'The frame of a vibrating screen has a bracket attached with fillet welds, detail category 71. Strain gauges measure a stress range of 60 MPa and the screen makes about 3 million cycles per year. By the formula the life is 3.3 million cycles, about 1.1 years. The supplier proposes making the frame in S690. The engineer proposes a redesign with a smooth, ground transition, detail category 90, and a stiffener that brings the stress range to 45 MPa. That is good for 16 million cycles, about 5.3 years.',
             ask: 'Which proposal lengthens the life, and what does S690 do for it?',
-            reveal: 'The redesign lengthens the life from 1.1 to 5.3 years: a better detail and a lower stress range multiply the life. With the flatter slope of the standard at low stress ranges it is even longer.\n\nS690 changes almost nothing: the fatigue strength of a welded detail hardly depends on the steel grade, so the life stays about 1.1 years.',
+            reveal: 'The redesign lengthens the life from 1.1 to 5.3 years: a better detail and a lower stress range multiply the life.\n\nS690 changes almost nothing: the fatigue strength of a welded detail hardly depends on the steel grade, so the life stays about 1.1 years.',
           },
           ask: ['r0', 'r1'],
         },
@@ -2507,7 +2507,7 @@ export default {
             'A crack that is ground out and welded shut has the same notch, the same residual stress and the same load, so it comes back. Without an inspection plan you do not know where to look and how often.',
           ],
           simpler: [
-            'Think of the periodic inspection of a car. You look at fixed places at fixed moments, so you find problems before they become dangerous. A vibrating frame needs such a plan.',
+            'Think of a check-up at the dentist. They look at the same places at fixed moments, so they find small problems before they hurt. A vibrating frame needs such a plan.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -2518,15 +2518,15 @@ export default {
           q: 'A weld detail has FAT 80 and gets a stress range of 100 MPa. What does that say about the life?',
           options: [
             'The life is above 2 million cycles, because 100 is larger than 80',
-            'The life is below 2 million cycles, because the range is higher than the FAT value',
-            'The life equals 2 million cycles',
-            'The life depends on the steel grade',
+            'The life is below 2 million cycles, because 100 is higher than 80',
+            'The life equals 2 million cycles, because that is what FAT means',
+            'The life depends mostly on the steel grade, not on the stress range',
           ],
-          answer: 'The life is below 2 million cycles, because the range is higher than the FAT value',
+          answer: 'The life is below 2 million cycles, because 100 is higher than 80',
           why: 'FAT is the stress range that goes with 2 million cycles. If the real range is higher than FAT, the life is shorter than 2 million. Here it is about 1 million.',
         },
         {
-          q: 'A fillet-welded frame cracks in fatigue. The supplier proposes the same design in S690 instead of S355. What does that do for fatigue at the welds?',
+          q: 'A fillet-welded frame cracks in fatigue. The supplier proposes the same design in S960 instead of S355. What does that do for fatigue at the welds?',
           options: [
             'Little or nothing, for as-welded details',
             'It doubles the fatigue life, in line with the yield strength',
@@ -2581,9 +2581,9 @@ export default {
             'Take the highest stress from a FEM plot, even in a singularity',
             'Estimate a detail category from the weight of the frame',
             'Use the tensile strength of the plate as the FAT value',
-            'Read the hot-spot stress at the weld toe in a standard way and compare it with a hot-spot curve',
+            'Read the hot-spot stress at the weld toe and use a hot-spot curve',
           ],
-          answer: 'Read the hot-spot stress at the weld toe in a standard way and compare it with a hot-spot curve',
+          answer: 'Read the hot-spot stress at the weld toe and use a hot-spot curve',
           why: 'With complex shapes you read the hot-spot stress at the weld toe in a standard way and compare it with a hot-spot S-N curve.',
         },
       ],
@@ -2685,7 +2685,7 @@ export default {
             'Aluminium has a low density and so little weight, but also little stiffness. The oxide layer keeps moisture out, except in strong caustic. Without a fatigue limit and with strength loss next to welds it does not suit every load.',
           ],
           simpler: [
-            'Think of a crate of apples and a crate of potatoes: the same size, but the potatoes weigh much more. Aluminium is the crate of apples next to steel: light, but also less stiff and with its own weak spots.',
+            'Think of a box of polystyrene balls and a box of sand of the same size: the sand weighs much more. Aluminium is the box of balls next to steel: light, but also less stiff and with its own weak spots.',
           ],
           ask: ['r4'],
         },
@@ -2916,7 +2916,7 @@ export default {
             'Cooling slowly gives the atoms time to find their soft rest form. Stress relieving releases the frozen stress of welds. Machine without it and the stress is released and the part bends.',
           ],
           simpler: [
-            'Think of a glassblower who lets a vase cool slowly. If it cools too fast the vase cracks from the stress. Steel after welding gets a calm cooling in the same way, so the stress disappears.',
+            'Think of a concrete slab that dries slowly under a damp cloth. Dried fast in the sun, it cracks from the stress. Steel after welding gets a calm cooling in the same way, so the stress disappears.',
           ],
           ask: ['r2'],
         },
@@ -3152,7 +3152,7 @@ export default {
             'The same name can be a soft or a strong material, and the minimum yield strength drops with thicker plate. So grade, condition and size together make the order. If one is missing, the dealer sends what is in stock.',
           ],
           simpler: [
-            'Think of ordering a sweater: model, size and colour all belong in the order. Without a size you get what the warehouse has. For steel, grade, condition and size belong together on the order.',
+            'Think of ordering curtains: width, length and fabric all belong in the order. Without a width you get what the shop has. For steel, grade, condition and size belong together on the order.',
           ],
           example: {
             kind: 'faded',
@@ -3341,7 +3341,7 @@ export default {
             'Additions that make cutting easier, like sulphur, also make the material weaker for welding and corrosion. More carbon and alloy make steel harder and more prone to cracks when welded.',
           ],
           simpler: [
-            'Think of a saw in soft cheese and in oak. In the cheese it goes easily, in the wood with difficulty. What helps the saw can make the material weaker: sulphur in steel cuts nicely but welds badly.',
+            'Think of a lawn mower in short dry grass and in thick wet grass. In the dry grass it glides along, in the wet grass it struggles. What helps the cutting can make the material weaker: sulphur in steel cuts nicely but welds badly.',
           ],
           ask: ['r2', 'c0'],
         },
@@ -3377,25 +3377,25 @@ export default {
       said: 'What engineers say: “Cheaper per part, sure. Now show me the deflection and the fatigue check before it goes on the machine.”',
       recall: [
         {
-          q: 'A machine part costs € 19.60 in steel and € 12.15 in aluminium per piece, but the aluminium version is a third as stiff. What decides the choice?',
+          q: 'A plastic guide strip costs € 2.50 per piece against € 9.00 for a stainless one. It will carry a constant load all day in a warm washdown zone. What decides the choice?',
           options: [
-            'The piece price, because it is lower than for steel',
-            'Whether stiffness, fatigue and corrosion suffice for the function',
-            'The weight, because a lighter part is better',
-            'The price per kilo, because aluminium costs more than steel',
+            'The piece price, because plastic is far cheaper per piece',
+            'Whether the strip can do its job under that load, heat and wear',
+            'The weight, because a lighter strip is better',
+            'The price per kilo, because that sets the price of the strip',
           ],
-          answer: 'Whether stiffness, fatigue and corrosion suffice for the function',
-          why: 'The piece price is only one function. Stiffness, fatigue and corrosion must suffice for the part, otherwise a cheap version is an expensive mistake.',
+          answer: 'Whether the strip can do its job under that load, heat and wear',
+          why: 'The piece price is only one criterion. The strip must be able to do its job under the load, the heat and the wear, otherwise the cheap version is an expensive mistake.',
         },
         {
-          q: 'A steel cover plate is made in aluminium with the same bending stiffness. What happens to the thickness?',
+          q: 'A steel cover plate is made in aluminium with the same bending stiffness. What happens to the thickness and the weight?',
           options: [
-            'About 44% thicker, and then still about half the weight',
-            'About three times as thick as the steel plate',
-            'Equally thick, because the shape stays the same',
-            'About 10% thicker than the steel plate',
+            'About 44% thicker, and about half the weight',
+            'About three times as thick, so no weight saved',
+            'The same thickness, because the shape stays the same',
+            'About 10% thicker, and about a third of the weight',
           ],
-          answer: 'About 44% thicker, and then still about half the weight',
+          answer: 'About 44% thicker, and about half the weight',
           why: 'Bending stiffness goes with E × thickness³. Aluminium is about a third as stiff, so the thickness grows with about the cube root of three: roughly 44%. The weight is then still about half.',
         },
         {
