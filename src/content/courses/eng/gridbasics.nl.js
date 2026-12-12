@@ -938,6 +938,10 @@ export default {
             kind: 'worked',
             text: 'Een windpark levert 100 MW. Op 10 kV zou dat zo’n 5.800 A vragen, veel te veel voor een normale kabel. Op 150 kV is het nog maar zo’n 385 A.\n\nDat is 15 keer minder stroom, dus zo’n 225 keer minder verlies in dezelfde kabel.\n\nDaarom sluit zo’n windpark aan op een 150 kV-station van TenneT, de landelijke netbeheerder. Een losse windturbine of een klein zonnepark levert veel minder en sluit aan op het middenspanningsnet (MS) van de regionale netbeheerder.',
           },
+          why: [
+            'Door de weerstand van de kabel gaat een stukje spanning verloren, evenredig met de stroom. Dat stukje maal de stroom is de warmte, dus de stroom telt twee keer mee: dubbele stroom geeft vier keer zoveel warmte.',
+            'Een transformator zet spanning om zonder noemenswaardig verlies: wat hij aan spanning wint, gaat in stroom af. Tien keer de spanning is een tiende van de stroom, en omdat de stroom twee keer meetelt, een honderdste van de warmte.',
+          ],
           simpler: [
             'Denk aan water door een slang. Veel druk met een dun straaltje of weinig druk met een dikke stroom kan evenveel energie leveren. Maar de dikke stroom schuurt langs de wand en verliest onderweg meer. Zo ook in een kabel: liever hoge spanning en weinig stroom, want stroom maakt de kabel warm en die warmte is verloren.',
             'Denk aan pakketten over een lange afstand: stroom is het aantal vrachtwagens, spanning de lading per wagen. Grotere wagens betekenen minder wagens, en elke wagen kost onderweg iets. Zo reist stroom ver op hoge spanning: weinig stroom, dus veel minder warmteverlies. Vlak bij jou zet een transformator, een kast die spanning omhoog of omlaag zet, haar weer omlaag.',
@@ -950,6 +954,10 @@ export default {
           teach: [
             'Het net lijkt op het wegennet: snelwegen voor de lange afstand, straten voor de laatste meters. Bovenaan staat de extra hoogspanning (EHS) van 380 en 220 kV, met daaronder de hoogspanning (HS) van 150 en 110 kV.\n\nBeide beheert TenneT, de landelijke netbeheerder. Het bedrijf is eigendom van de Staat. In vaktaal heet het TSO (transmission system operator).',
             'Daaronder volgt middenspanning (MS), meestal 10 tot 20 kV. Die begint bij het onderstation, het station waar hoogspanning wordt omgezet. Van daar loopt ze door steden en dorpen naar de netstations, de kleine stations in de straten, en naar grote klanten zoals fabrieken en kassen.\n\nOnderaan staat laagspanning (LS), 400/230 V: de kabels in je straat en de aansluiting van je huis. Bijna elke woning hangt aan laagspanning.\n\nSoms zit tussen hoog- en middenspanning nog een tussenspanning van zo’n 50 of 25 kV.',
+          ],
+          why: [
+            'Hogere spanning vervoert vermogen zuiniger, maar vraagt meer isolatie en afstand tot huizen en mensen. Daarom gebruik je de hoogste spanning voor de grote afstanden en komt die niet in de straat.',
+            'De spanning gaat in trappen omlaag, omdat elke transformator één omzetting doet. Elk niveau is gemaakt voor zijn taak: veel vermogen over grote afstand bovenaan, weinig vermogen vlak bij de klant onderaan.',
           ],
           simpler: [
             'Zie het net als wegen: snelwegen voor de lange afstand, straten voor de laatste meters. De grootste verbindingen heten extra hoogspanning en hoogspanning. Die beheert TenneT, het bedrijf van de Staat dat het landelijke net runt. Het Engelse woord voor zo’n beheerder is TSO.',
@@ -964,6 +972,10 @@ export default {
             'Onder TenneT beheren regionale netbeheerders het MS- en LS-net. In vaktaal heten ze DSO (distribution system operator). De drie grote zijn Enexis, Liander en Stedin; kleinere zijn bijvoorbeeld Westland Infra, Coteq en Rendo.\n\nIn zijn eigen gebied heeft elk een monopolie. Dat is logisch: er ligt maar één net in een straat, dus je kunt geen netbeheerder kiezen.',
             'Enexis beheert grote delen van het noorden, oosten en zuiden. Liander vooral Gelderland, Noord-Holland, Flevoland en Friesland. Stedin vooral Zuid-Holland, Utrecht en Zeeland.\n\nDe energieleverancier, waaraan je je rekening betaalt, beheert het net niet. Die verkoopt alleen de stroom.',
           ],
+          why: [
+            'In een straat past maar één stel kabels. Concurrentie zou dubbele kabels betekenen, dus elk gebied heeft één beheerder, en die heeft vanzelf een monopolie.',
+            'De leverancier en de netbeheerder doen iets anders: de ene verkoopt stroom, de andere vervoert hem. Alle leveranciers gebruiken dezelfde kabels, dus die kabels horen bij een partij die zelf geen stroom verkoopt.',
+          ],
           simpler: [
             'Het is als wegbeheer: elke regio heeft één wegbeheerder en je kunt er geen andere kiezen, want er ligt maar één weg. Zo beheren Enexis, Liander en Stedin elk hun eigen gebied zonder concurrent. Daarom heet het een monopolie.',
             'De wegbeheerder legt de weg aan, maar de winkels verkopen wat erover wordt aangevoerd. Zo beheert je netbeheerder het net in jouw wijk, terwijl je energieleverancier alleen de stroom verkoopt waarvoor jij de rekening betaalt.',
@@ -976,6 +988,10 @@ export default {
           teach: [
             'In het onderstation komen TenneT en de regionale netbeheerder samen. TenneT beheert de HS-kant. De regionale netbeheerder beheert de MS-kant, met de MS-rail (de dikke staaf waar alle MS-kabels op aansluiten) en de uitgaande kabels. Wie eigenaar is van de transformator daartussen, verschilt per station.',
             'Die transformator zet 150 kV om naar bijvoorbeeld 20 kV. Zit hij vol, dan kan er aan de MS-kant niets meer bij, hoe dik de kabels ook zijn.\n\nLoopt een project vast, dan is de nuttige vraag: zit de grens aan de HS-kant van TenneT of aan onze MS-kant, en wie moet er in actie komen?',
+          ],
+          why: [
+            'Elke beheerder beheert zijn eigen spanningsniveau, en de transformator is waar het ene niveau in het andere overgaat. Daarom loopt de grens door het onderstation: TenneT’s hoogspanning aan de ene kant, de middenspanning van de regio aan de andere.',
+            'Een transformator kan maar een maximaal vermogen doorgeven, anders wordt hij te warm. Alle kabels erachter delen dat ene plafond, dus dikkere kabels maken geen ruimte als de transformator vol zit.',
           ],
           simpler: [
             'Denk aan een grensovergang tussen twee landen. In het onderstation loopt zo’n grens: aan de ene kant beheert TenneT, aan de andere kant de regionale netbeheerder. De MS-rail is de dikke staaf waar alle kabels van de regionale beheerder aan vastzitten, zoals een stekkerdoos waar alles in steekt.',
@@ -1105,6 +1121,9 @@ export default {
           teach: [
             'De stroom komt van TenneT binnen in een onderstation: een omheind terrein waar grote transformatoren de spanning van 150 of 110 kV omlaag zetten naar 10 of 20 kV. Vanaf de MS-rail (busbar), een dikke koperen staaf waar alle kabels op aansluiten, vertrekken MS-kabels alle kanten op.\n\nIn het onderstation komen het landelijke en het regionale net samen, en daar ligt vaak de capaciteit voor een hele stad of regio vast.',
           ],
+          why: [
+            'Het net vertakt van weinig grote verbindingen naar veel kleine. Eén transformator voedt via de MS-rail (de dikke koperen rail waar alle MS-kabels aan hangen) veel kabels tegelijk, dus zijn capaciteit begrenst alles wat erachter hangt.',
+          ],
           simpler: [
             'Zie het als een groot verdeelcentrum voor pakketten: de vrachtwagens van de snelweg (hoogspanning) komen binnen en de pakketten gaan op kleinere bestelwagens naar alle wijken. In het onderstation zetten grote transformatoren de spanning omlaag. De MS-rail is de dikke staaf waar alle uitgaande kabels aan hangen. Hier ligt vaak de capaciteit van een hele stad vast.',
           ],
@@ -1115,6 +1134,12 @@ export default {
           title: 'Ringen met een openpunt',
           teach: [
             'MS-kabels liggen in ringen: een kabel vertrekt uit het onderstation, gaat langs een reeks netstations en komt terug. De ring wordt op één punt open bedreven, het normaal openpunt, zodat elke helft van één kant gevoed wordt; een gesloten ring vraagt een veel ingewikkelder beveiliging (protection) om fouten te vinden.\n\nNa een kabelstoring schakelen de bedrijfsvoerders het kapotte stuk vrij en sluiten ze het openpunt. Zo hebben de meeste klanten weer stroom terwijl de kabel gerepareerd wordt.',
+          ],
+          why: [
+            'Een lus geeft elk netstation twee wegen. Houd je hem open, dan komt de stroom steeds van één kant en is een fout makkelijk te vinden. Valt een stuk uit, dan sluit je het openpunt en voedt de andere kant.',
+          ],
+          whyMore: [
+            'Een beveiliging is een automaat die bij een fout de stroom afschakelt. In een gesloten ring stroomt er van twee kanten stroom naar een fout, en moet elke automaat bepalen of hij of zijn buurman moet afschakelen. Eén voedingsrichting maakt dat simpel.',
           ],
           simpler: [
             'Denk aan een rondweg die op één punt is afgesloten, het openpunt, zodat elke helft van één kant bereikbaar is. De beveiliging, het automatische systeem dat een fout opspoort en de stroom afsluit, heeft het zo makkelijker. Valt een stuk uit, dan wordt dat stuk losgekoppeld en komt de stroom via de andere kant.',
@@ -1128,6 +1153,10 @@ export default {
             'Het netstation, ook wel wijktrafo of trafohuisje, is het kleine stenen gebouwtje of de groene kast in je straat. Daarin: een MS-installatie (switchgear, de schakelaars) voor de ring, een transformator van 10 kV naar 400 V van meestal 400 of 630 kVA (oudere 250, sommige nieuwe 1.000), en een LS-rek met zekeringen voor elke uitgaande straatkabel.\n\nIn kantoorgebouwen en bij grote klanten staat de MS-apparatuur vaak in een aparte MS-ruimte.',
             'Planners rekenen met zo’n 2 kVA piekbelasting per woning, dus een transformator van 630 kVA voedt ruwweg 300 woningen, nog zonder marge voor groei.\n\nWarmtepompen en elektrische auto’s verhogen die piek, daarom zijn netstations vaak een knelpunt.',
           ],
+          why: [
+            'De transformator brengt de spanning terug naar wat een woning aankan. De zekeringen per straatkabel zorgen dat een fout of overbelasting in één straat alleen die straat uitschakelt.',
+            'Een transformator is vol als de woningen erachter samen meer vragen dan hij levert. Het getal per woning is een gemiddelde piek, want niet elke woning piekt tegelijk. Een warmtepomp of auto verhoogt het, dus passen er minder woningen op.',
+          ],
           simpler: [
             'Het netstation, ook wel wijktrafo, is het kleine gebouwtje of de groene kast in je straat. Erin zitten een transformator en een LS-rek: een rek met een zekering voor elke straatkabel, zoals de groepenkast in je huis. kVA (kilovoltampère) is het maximum dat de transformator kan leveren, zoals pk zegt hoeveel een motor maximaal kan.',
             'Plannen werkt als een bus: een bus heeft een vast aantal stoelen en je rekent hoeveel mensen er in de spits in moeten. Planners rekenen per woning met 2 kVA in de piek. Een transformator van 630 kVA voedt dan ruwweg 300 woningen. Warmtepompen en auto’s maken de piek hoger, dus de ruimte krapper.',
@@ -1139,6 +1168,9 @@ export default {
           title: 'Tot en met de meter',
           teach: [
             'Vanaf het netstation lopen LS-kabels door de straten, elk voor tientallen woningen. Naar elk huis loopt een aansluitkabel die eindigt bij de hoofdzekering, de zekering die de hele aansluiting beveiligt, en de meter in de meterkast.\n\nTot en met de meter is alles van de netbeheerder; alles daarna is van de eigenaar.',
+          ],
+          why: [
+            'De meter meet en rekent af wat het net levert, dus daar ligt de grens van de verantwoordelijkheid. De hoofdzekering beschermt de aansluiting; wat erachter ligt, is de installatie van de klant.',
           ],
           simpler: [
             'Zie je woning als een huis aan een straat: de LS-kabel is de straat voor tientallen woningen, de aansluitkabel het pad naar jouw voordeur. In de meterkast eindigt het pad in de hoofdzekering, de beveiliging van de hele aansluiting, met de meter erbij. Alles tot en met de meter is van de netbeheerder, alles daarna is van jou.',
@@ -1156,6 +1188,9 @@ export default {
             text: 'Een huis in Tilburg: TenneT levert 150 kV aan het onderstation, waar twee 150/10 kV-transformatoren een 10 kV-rail voeden. Een 10 kV-kabel vertrekt in een ring langs 12 netstations.\n\nNetstation 7 heeft een transformator van 400 kVA en zes LS-kabels; één daarvan loopt door de straat en voedt 35 woningen. De aansluitkabel van het huis eindigt bij een hoofdzekering van 3 × 25 A.\n\nValt de ringkabel tussen netstation 6 en 7 uit, dan openen de bedrijfsvoerders de schakelaars aan beide kanten van dat stuk en sluiten ze het normaal openpunt: netstation 7 krijgt weer stroom van de andere kant.',
           },
           film: true,
+          why: [
+            'Bij een storing moet je eerst weten waar de fout zit, en dan het openpunt omzetten. Verklikkers wijzen het stuk aan en afstandsbediening schakelt zonder rijden. Zonder die twee zoekt en rijdt een monteur, en dat kost uren.',
+          ],
           simpler: [
             'Een slagboom op een rondweg: bij veel stations moet een monteur er eerst naartoe rijden om hem met de hand te bedienen. Nieuwere stations hebben afstandsbediening en kastjes die laten zien langs welk stuk de storing liep, zoals een rookmelder die aangeeft in welke kamer het brandt. Vraag: waar zit het openpunt, en kan het op afstand?',
           ],
@@ -1248,6 +1283,14 @@ export default {
             'Elektriciteit sla je in het net zelf niet op. Elke seconde moet er evenveel stroom worden gemaakt als er wordt gebruikt: dat heet balans. Het is als een peloton wielrenners: zolang iedereen even hard trapt, blijft het samen.\n\nHet teken van balans is de frequentie: hoe vaak per seconde de wisselspanning heen en weer gaat, 50 Hz in heel continentaal Europa. Alle generatoren van Portugal tot Polen zijn gekoppeld en draaien in de maat van die 50.',
             'Wordt er meer verbruikt dan geproduceerd, dan worden de generatoren zwaarder belast. Ze gaan iets langzamer draaien, en de frequentie zakt, zoals een peloton dat tegen een helling opkomt. Bij te veel productie stijgt hij.\n\nOp een gewone dag gaat het om honderdsten van een hertz. Staat er 49,95, dan is er net iets te weinig productie.',
           ],
+          why: [
+            'Een kabel is geen tank. Stroom die wordt opgewekt, moet op hetzelfde moment ergens verbruikt worden, want er is niets in het net waar hij kan wachten. Daarom moeten productie en verbruik elke seconde gelijk zijn.',
+            'Generatoren draaien mee met het net. Haalt het verbruik meer energie weg dan de centrales leveren, dan komt dat tekort uit de draaiende beweging van de generatoren. Ze gaan langzamer draaien en de frequentie zakt.',
+          ],
+          whyMore: [
+            null,
+            'Een grote generator heeft een zware draaiende as vol bewegingsenergie. Die energie komt vrij als het net iets tekortkomt, ten koste van het toerental. Zo is de frequentie een directe meter van tekort of overschot.',
+          ],
           simpler: [
             'Stroom wordt niet bewaard: wat je nu gebruikt, wordt nu gemaakt. Zie alle generatoren als fietsers die aan elkaar vastzitten. De frequentie, 50 Hz, is hun snelheid: hoe snel de wisselspanning heen en weer gaat. Productie is het trappen, verbruik de wind en helling die remmen. Is dat gelijk, dan blijft de snelheid gelijk. Dit geldt voor heel continentaal Europa.',
             'Wordt er meer gebruikt dan gemaakt, dan remt dat de fietsers af, zoals een helling: de generatoren worden zwaarder belast en draaien iets langzamer. Dan zakt de frequentie. Bij te veel productie stijgt hij. Een stand van 49,95 betekent dus: net iets te weinig productie.',
@@ -1260,6 +1303,10 @@ export default {
           teach: [
             'TenneT is in Nederland ook de systeembeheerder: naast het hoogspanningsnet bewaakt het de balans. Dat doet het niet met eigen centrales, maar met gekocht reservevermogen: producenten, batterijen en grote verbruikers die zich vooraf hebben aangemeld om op afroep meer of minder te leveren, en daarvoor betaald krijgen. Drie lagen springen na elkaar bij.',
             'De eerste laag is FCR (frequency containment reserve): reserve die automatisch binnen seconden op de frequentie reageert, zonder dat iemand iets beslist, zoals je reflex als je struikelt. FCR houdt de afwijking klein, maar brengt de frequentie nog niet terug.\n\nDan volgt aFRR (automatic frequency restoration reserve): reserve die TenneT automatisch aanstuurt, binnen minuten. Die brengt de frequentie terug naar 50 Hz.\n\nBij een langere afwijking volgt mFRR (manual frequency restoration reserve): een operator van TenneT roept het vermogen met de hand af. Dat duurt langer, tot ongeveer een kwartier.',
+          ],
+          why: [
+            'Een afwijking kan elk moment komen en elke kant op. Daarom houdt TenneT reservevermogen achter de hand dat omhoog én omlaag kan, en betaalt het partijen voor hun beschikbaarheid, ook als er niets nodig blijkt.',
+            'De lagen volgen de tijd. Eerst moet de frequentie ophouden met zakken, wat alleen automatisch en razendsnel kan. Daarna is er tijd om terug te sturen naar 50 Hz, en bij een lange afwijking voor handmatig afroepen.',
           ],
           simpler: [
             'TenneT houdt het net in balans zoals een trainer die wisselspelers klaar heeft staan. Producenten, batterijen en grote verbruikers hebben zich vooraf aangemeld en krijgen betaald om op afroep meer of minder te leveren. Drie lagen springen na elkaar bij, van snel naar langzaam.',
@@ -1274,6 +1321,14 @@ export default {
             'Elke aansluiting valt onder een balanceringsverantwoordelijke (balance responsible party, BRP): een bedrijf, vaak de energieleverancier. Voor 2026 heette dat de programmaverantwoordelijke; oudere stukken gebruiken die naam nog. De dag ervoor geeft de BRP aan TenneT op hoeveel zijn klanten gaan afnemen en zijn producenten gaan leveren: het programma.\n\nVergelijk het met een reservering voor 20 gasten waar er 26 komen: de keuken moet op het laatste moment extra bijspringen.',
             'Wijkt de werkelijkheid af van het programma, dan heet dat onbalans. De BRP betaalt dan de onbalansprijs: wat het reservevermogen kost dat TenneT daarvoor inzet. Zo voelt de markt wat balanceren kost.\n\nBalans gaat over het hele land, congestie over één plek: een kabel of transformator die vol zit. Een net kan in balans zijn en toch op één plek vol zitten, zoals genoeg water in het land maar één te smalle leiding.',
           ],
+          why: [
+            'Zonder vooraf opgegeven programma kan TenneT pas reageren als de afwijking er is. Weet het net vooraf wat iedereen verwacht te doen, dan hoeft alleen het verschil tussen plan en werkelijkheid te worden bijgestuurd.',
+            'Wie afwijkt, laat TenneT reserve inzetten, en die reserve kost geld. TenneT rekent die kosten door aan wie uit balans was. Zonder die prijs heeft niemand reden zijn programma nauwkeurig te maken.',
+          ],
+          whyMore: [
+            null,
+            'Balans gaat over of de totale hoeveelheid klopt, congestie over of die door de juiste kabel past. Ook als er in het land genoeg stroom is, kan een kabel op één plek maar een bepaald vermogen dragen. Het zijn twee losse grenzen.',
+          ],
           simpler: [
             'Het is als een school die de dag ervoor de lunches bestelt. De balanceringsverantwoordelijke (BRP), vaak de energieleverancier, geeft TenneT door hoeveel stroom zijn klanten gaan gebruiken en zijn producenten gaan leveren: het programma. Klopt dat niet, dan moet er op het laatste moment worden bijgesprongen.',
             'Een bestelling die niet klopt: wijkt de werkelijkheid af van het programma, dan betaalt de BRP de rekening voor het bijspringen van TenneT, de onbalansprijs. Balans gaat over het hele land. Congestie gaat over één plek waar een kabel of transformator vol zit: er kan genoeg water in het land zijn en toch een te smalle leiding op één plek.',
@@ -1286,6 +1341,10 @@ export default {
           teach: [
             'Waar rekenen de Europese beheerders op als het misgaat? Op het wegvallen van 3.000 MW tegelijk, zoals twee grote centrales die in dezelfde seconde uitvallen. Dat heet het referentie-incident, en de FCR is zo groot gemaakt dat Europa dat aankan.\n\nZakt de frequentie toch ver, tot rond 49 Hz, dan worden automatisch delen van het verbruik afgeschakeld: load shedding. Een noodrem: liever een paar wijken even zonder stroom dan het hele net.',
             'Ook inertie (inertia) helpt. Generatoren zijn zware draaiende massa’s, zoals een zwaar vliegwiel dat niet meteen stilstaat. Valt er productie weg, dan remt die massa de daling van de frequentie af. Zo winnen de reserves een paar seconden.\n\nZon en wind hangen via omvormers aan het net en draaien niet mee. Hoe meer zon en wind, hoe minder inertie, en hoe sneller de frequentie na een klap verandert. Netbeheerders zoeken daar nog oplossingen voor, zoals batterijen die razendsnel bijspringen.',
+          ],
+          why: [
+            'Reserves zijn berekend op het grootste verlies dat je redelijkerwijs verwacht. Gaat het toch verder mis, dan schakel je liever een stuk verbruik af dan dat de frequentie zo ver zakt dat centrales zichzelf loskoppelen en het tekort groter wordt.',
+            'Een draaiende massa wil blijven draaien, zoals een vliegwiel. Valt er productie weg, dan levert die massa tijdelijk energie en daalt het toerental langzaam. Een omvormer is elektronica zonder draaiende massa, dus hij remt niets af.',
           ],
           simpler: [
             'Europa is voorbereid op het ergste normale ongeluk: het wegvallen van 3.000 MW tegelijk, zoals twee grote centrales in dezelfde seconde. De snelle reserve is daarop gemaakt. Zakt de frequentie toch tot rond 49 Hz, dan gaat automatisch een deel van het verbruik uit, een noodrem: liever een paar wijken even donker dan het hele net.',
@@ -1306,6 +1365,10 @@ export default {
             ask: 'Is die batterij voor het lokale net goed of slecht nieuws, en wat vraag je?',
             reveal: 'Er is te veel productie: TenneT roept reserves af om productie terug te regelen, en de negatieve prijs betaalt partijen om meer af te nemen of minder te produceren. De batterij helpt de landelijke balans. De frequentie beweegt nauwelijks: een overschot in Nederland verdeelt zich over het hele Europese net.\n\nLokaal telt het moment. In een gebied vol zonneparken is het rond het middaguur het drukst, want dan voeden de parken in. Een batterij die dan laadt, neemt stroom op die anders over de drukke kabel moet: goed nieuws. Laadt dezelfde batterij om 18:00 op volle kracht in een gebied met een avondpiek in afname, dan is het slecht nieuws. Vraag dus welke afspraken er over het laadmoment zijn.',
           },
+          why: [
+            'Stroom door een kabel verwarmt hem, en die warmte is energie die niet bij de klant aankomt. Dat verlies moet iemand vervangen: de netbeheerder, door extra stroom in te kopen.',
+            'Een batterij volgt het signaal waarop hij stuurt: een tekort in het hele land. Dat signaal laat niet zien of zijn laden op de lokale kabel past. Die kabel heeft een eigen plafond.',
+          ],
           simpler: [
             'Een net verliest een paar procent van wat het transporteert. Kabels en transformatoren worden warm, net als je telefoonlader, en die warmte is stroom die verdwijnt. Dat zijn netverliezen. De regionale netbeheerder moet die stroom zelf bijkopen, in elk net.',
             'Flex is verbruik of productie dat je kunt verschuiven, zoals een batterij die laadt wanneer het jou uitkomt. Eén batterij kan meerdere bazen hebben: de markt, TenneT of het lokale net. Laadt hij op het verkeerde moment, dan kan hij TenneT helpen maar de lokale kabel drukker maken. Vraag dus: voor wie stuurt hij?',
@@ -1423,6 +1486,10 @@ export default {
             'Het 380 kV-net is de ruggengraat: een ring van verbindingen langs de grote productieplekken, zoals de Maasvlakte, de Eemshaven en Borssele, en de grote steden. Delen draaien op 220 kV. Vanuit 380/150 kV-stations wordt het 150 kV-net gevoed, en daaruit de regionale netten.\n\nTenneT ontwerpt dit net op N-1: het blijft werken als één verbinding of onderdeel uitvalt, zoals een snelweg met een omleiding voor als er een ongeluk is.',
             'Een uitbreiding in het hoogspanningsnet duurt al gauw zes tot tien jaar. Het bouwen van de lijnen zelf is het kortste deel. De meeste tijd gaat zitten in planvorming, vergunningen en bezwaarprocedures.',
           ],
+          why: [
+            'Op de grote afstanden tussen centrales en steden draagt de hoogste spanning het meeste vermogen met het minste verlies. Een ring geeft elk station twee wegen, zodat het uitvallen van één verbinding niemand afsnijdt.',
+            'Een hoogspanningslijn loopt over land van veel mensen en raakt natuur, omwonenden en grondeigenaren. Voor elk daarvan is een eigen procedure, en die volgen elkaar op, dus het bouwen zelf is het snelste deel.',
+          ],
           simpler: [
             'Het 380 kV-net is de snelweg-ring van Nederland, langs de grote centrales en steden. TenneT bouwt hem op N-1: valt één verbinding uit, dan rijdt het verkeer over een omleiding en blijft alles werken. Uit dit net wordt het 150 kV-net gevoed en daaruit de regionale netten.',
             'Een nieuwe snelweg kost vooral tijd in plannen, vergunningen en bezwaren; het asfalt leggen is het kortste deel. Zo ook bij hoogspanning: een uitbreiding duurt al gauw zes tot tien jaar, en de bouw zelf is daar het snelste stuk van.',
@@ -1435,6 +1502,10 @@ export default {
           teach: [
             'Wind op zee komt binnen via het net op zee (offshore grid) van TenneT. Windturbines op zee sluiten aan op een platform: een station midden in zee, met een kabel naar land.\n\nDe eerste parken, zoals Borssele en Hollandse Kust, hebben platforms van 700 MW die met 220 kV-wisselstroom aan land komen.',
             'Verder op zee, zoals bij IJmuiden Ver, bouwt TenneT platforms van 2 GW met 525 kV-gelijkstroom: HVDC (high-voltage direct current). Een converterstation op zee zet wisselstroom om in gelijkstroom, en een op land maakt er weer wisselstroom van.\n\nWaarom zo’n hoge spanning? Bij hetzelfde vermogen betekent een hogere spanning minder stroom. Bijna drie keer zoveel vermogen op 220 kV zou veel te veel stroom in één kabel geven. Op 525 kV blijft de stroom ongeveer even groot als bij de oude platforms.',
+          ],
+          why: [
+            'Op zee moet de stroom van veel turbines naar land. Een platform verzamelt hem eerst, zodat je één dikke kabel naar land legt in plaats van een kabel per turbine.',
+            'Een kabel kan maar een bepaalde stroom aan zonder te warm te worden. Bij hetzelfde vermogen betekent hogere spanning minder stroom, dus wil je meer vermogen door één kabel, dan moet de spanning mee omhoog.',
           ],
           simpler: [
             'Een platform op zee is een knooppunt midden op het water: de windturbines sluiten erop aan en vanaf daar loopt een dikke kabel naar land. De eerste parken, zoals Borssele en Hollandse Kust, hebben platforms van 700 MW die met 220 kV-wisselstroom aan land komen.',
@@ -1449,6 +1520,14 @@ export default {
             'Een zeekabel werkt als een lange waterzak: zet je er druk op, dan neemt hij eerst water op voordat er iets doorheen gaat. In vaktaal gedraagt een kabel zich als een condensator (capacitor): een onderdeel dat lading opneemt en weer loslaat. Bij wisselstroom wisselt de spanning 50 keer per seconde, dus de kabel vult en leegt zich 50 keer per seconde. Die pendelstroom heet laadstroom (charging current).',
             'Laadstroom neemt ruimte in de kabel in zonder iets nuttigs te vervoeren, en groeit met de lengte. Boven ruwweg 80 tot 100 km zeekabel blijft er te weinig ruimte over voor het eigenlijke transport.\n\nGelijkstroom staat constant onder druk en heeft dit probleem niet, maar vraagt dure converterstations aan beide kanten. Vuistregel: wisselstroom dichtbij, gelijkstroom ver weg. Dat geldt ook voor lange verbindingen met het buitenland.',
           ],
+          why: [
+            'Een zeekabel is een geleider in isolatie binnen een geaarde metalen mantel, als twee platen van een condensator. Bij wisselspanning wordt die condensator steeds opgeladen en ontladen, en die lading is stroom die door de kabel pendelt.',
+            'Bij gelijkspanning wordt de kabel één keer opgeladen en loopt er daarna alleen nuttige stroom. Bij wisselspanning blijft de laadstroom pendelen, en een langere kabel bevat meer lading, dus hij groeit met de lengte.',
+          ],
+          whyMore: [
+            null,
+            'Een transformator werkt alleen met wisselstroom, dus gelijkstroom zet je er niet mee om. Een converterstation doet het met elektronica, en dat is groot en duur. Daarom loont gelijkstroom pas bij lange afstanden.',
+          ],
           simpler: [
             'Een lange zeekabel is als een ballon die je steeds opblaast en leeg laat lopen. Bij wisselstroom wisselt de spanning 50 keer per seconde, dus de kabel vult en leegt zich 50 keer per seconde. Die heen en weer stroom is de laadstroom en vervoert niets nuttigs.',
             'Die laadstroom neemt plek in de kabel in en groeit met de lengte. Boven ongeveer 80 tot 100 km blijft er te weinig ruimte over, als een bus waarin de passagiers alleen heen en weer lopen. Gelijkstroom heeft dat niet, maar vraagt dure converterstations. Dus wisselstroom dichtbij, gelijkstroom ver weg.',
@@ -1461,6 +1540,10 @@ export default {
           teach: [
             'Interconnectoren zijn verbindingen tussen de netten van twee landen. Naar Duitsland en België lopen wisselstroomlijnen. Naar verder gelegen landen liggen gelijkstroomkabels: NorNed naar Noorwegen (700 MW), BritNed naar Groot-Brittannië (1.000 MW) en COBRAcable naar Denemarken (700 MW).',
             'Ze maken handel mogelijk: goedkope stroom van het ene land naar het andere. Ze helpen bij storingen: verliest het ene land een centrale, dan springen de buren bij.\n\nMaar ze kosten ook ruimte op het 380 kV-net. Stroom die doorloopt naar het buitenland neemt capaciteit in die dan niet voor Nederlandse klanten beschikbaar is, zoals doorgaand verkeer plaatsen op de snelweg inneemt.',
+          ],
+          why: [
+            'Naar Duitsland en België is de afstand kort en gaat de verbinding over land, dus wisselstroom werkt. Over lange zeekabels speelt het laadstroomprobleem, en dan kies je gelijkstroom.',
+            'Stroom stroomt van waar hij goedkoop is naar waar hij duur is, en gekoppelde netten helpen elkaar bij een tekort. Maar een kabel draagt maar een maximum, dus wat naar het buitenland gaat, gebruikt ruimte van de eigen klanten.',
           ],
           simpler: [
             'Zie een interconnector als een grensweg waarover stroom van land naar land gaat. Naar Duitsland en België loopt het met wisselstroom. Voor verder gelegen landen, zoals Noorwegen en Groot-Brittannië, liggen gelijkstroomkabels van 700 en 1.000 MW.',
@@ -1481,6 +1564,10 @@ export default {
             ask: 'Hoort dit bij de regionale netbeheerder, en welke vragen stel je voordat iemand een plan maakt?',
             reveal: 'Dit hoort duidelijk bij TenneT: 200 MW gaat over het hoogspanningsnet, niet over MS-kabels. Een langere MS-kabel vanuit het regionale net helpt dus niet.\n\nVragen: kan het bedrijf in fasen aansluiten, bijvoorbeeld een deel nu, met een contract waarin het bedrijf in drukke uren minder stroom krijgt (terugregelen)? Kan het een hybride opzet kiezen, boilers als er veel wind is en gas als reserve? En wie voert het gesprek met TenneT, het bedrijf of Stedin? Dan zijn de acht jaar geen eindpunt maar het begin van een plan in stappen.',
           },
+          why: [
+            'Alle regionale netten hangen onder de hogere niveaus. Er komt maar zoveel stroom in een regio als de 380- en 150 kV-stations toelaten, dus daar zit het plafond voor alles wat lager hangt, hoeveel kabels je daaronder ook legt.',
+            'Een wachtrij ontstaat waar de vraag groter is dan het plafond erboven. Dat plafond ligt bij TenneT en alle klanten daaronder delen het, dus de regionale netbeheerder moet ze op volgorde zetten.',
+          ],
           simpler: [
             'Het hoogspanningsnet is de poort naar het land. Komen er grote nieuwe klanten, zoals datacenters, of veel stroom van zee, dan landt dat op een handvol 380 kV-stations. Zit daar geen ruimte, dan helpt geen enkele MS-kabel in de regio, net als een nieuwe straat niet helpt als de snelweg ervoor vol zit.',
             'De wachtrij is de rij klanten die op een aansluiting wacht. Is er een tekort bij TenneT, dan kan een hele regio in die rij staan, als een file voor een afslag. De vraag: zit deze grens bij ons, of bij TenneT op 150 of 380 kV?',
@@ -1589,6 +1676,10 @@ export default {
             'Een regionale netbeheerder beheert de kabels en stations in jouw wijk. Enexis, Liander en Stedin zijn voorbeelden. Denk aan een wegbeheerder: hij legt de weg aan en houdt hem open, maar hij verkoopt niets van wat erover rijdt.\n\nHij heeft vijf taken: klanten aansluiten; elektriciteit (en vaak gas) naar ze transporteren; het net onderhouden zodat het veilig en betrouwbaar blijft, ook een oude kabel vervangen voordat hij uitvalt; storingen verhelpen, dag en nacht; en het net van de toekomst plannen en bouwen.',
             'Elke twee jaar publiceert hij een investeringsplan: wat hij de komende jaren gaat bouwen en waarom.\n\nHij verkoopt geen energie: dat doen energieleveranciers zoals Eneco of Vattenfall, en die kies je zelf. Je netbeheerder kies je niet.',
           ],
+          why: [
+            'Aansluiten, transport, onderhoud en storingen hangen allemaal aan dezelfde kabels, dus één partij die het hele net kent houdt het veilig. En omdat hij alleen kabels beheert en geen stroom verkoopt, behandelt hij elke leverancier hetzelfde.',
+            'Een kabel plan je jaren vooruit, want bouwen duurt lang. Het investeringsplan laat zien wat de netbeheerder verwacht en waarom hij daar geld voor nodig heeft. Een leverancier kies je omdat ze concurreren, de netbeheerder niet: er ligt één net.',
+          ],
           simpler: [
             'Een netbeheerder is de wegbeheerder van het net in jouw wijk. Hij legt de wegen aan, houdt ze open, repareert ze dag en nacht en vervangt een slijtende weg voordat die kapotgaat. Verkopen doet hij niets. Zijn vijf taken: aansluiten, transporteren, onderhouden, storingen verhelpen en de toekomst bouwen.',
             'Zoals een gemeente een wegenplan publiceert, publiceert de netbeheerder elke twee jaar een investeringsplan. Hij verkoopt geen energie: dat doet je leverancier, zoals Eneco of Vattenfall, en die kies je zelf. Je netbeheerder kies je niet.',
@@ -1606,6 +1697,10 @@ export default {
             kind: 'worked',
             text: 'Een klantminuut is één klant die één minuut zonder stroom zit; zo tel je storingen bij elkaar op. Deel je het totaal van een jaar door het aantal klanten, dan krijg je de uitvalminuten per klant.\n\nEén grote MS-storing waarbij 3.000 klanten 90 minuten zonder stroom zitten, is al 270.000 klantminuten. Daarom telt het zo om de meeste klanten snel terug te schakelen via een andere route, nog voordat de kabel gerepareerd is.',
           },
+          why: [
+            'In de straten ligt het meeste kabel, vlak onder de grond waar graafwerk zit. Het hoogspanningsnet is zo gebouwd dat één uitval niemand van stroom afsnijdt, dus een storing daar zet zelden een straat uit.',
+            'Een gemiddelde per klant telt de minuten dat elke klant zonder stroom zat bij elkaar en deelt ze door het aantal klanten. Zo zie je met één getal hoe lang het net uitvalt, en kun je jaren en netbeheerders vergelijken.',
+          ],
           simpler: [
             'Storingen komen meestal uit de wijk, niet uit het landelijke net: een graafmachine die een kabel raakt, een oude verbinding tussen twee kabelstukken die begeeft, een zekering die doorslaat. Dat is een lek in de straatleiding, niet in de hoofdleiding. MS-kabels lopen tussen de netstations, LS-kabels naar de huizen.',
             'Zoals je bij een treindienst vertraging in minuten telt, telt een netbeheerder uitvalminuten: hoeveel minuten een klant per jaar gemiddeld zonder stroom zit. Door onvoorziene storingen zijn dat zo’n twintig minuten, en gepland werk komt erbovenop. Daar sturen netbeheerders op.',
@@ -1618,6 +1713,10 @@ export default {
           teach: [
             'Een netbeheerder is een monopolist: elk heeft zijn eigen gebied en als klant kun je niet kiezen. Er ligt maar één stel kabels in je straat, dus een concurrent met lagere prijzen is er niet. Een monopolist zou te veel kunnen vragen. Daarom staat hij onder toezicht: hij is een gereguleerd monopolie.',
             'De toezichthouder is de ACM (Autoriteit Consument & Markt), een overheidsorganisatie. Ze doet drie dingen: ze bepaalt hoeveel geld een netbeheerder via de tarieven mag ophalen, ze legt de spelregels voor aansluiten en transport vast in codes, en ze controleert de kwaliteit.\n\nDe wet daaronder is sinds 1 januari 2026 de Energiewet, die de Elektriciteitswet 1998 verving.',
+          ],
+          why: [
+            'Een monopolist heeft geen concurrent die hem tot lage prijzen dwingt. De toezichthouder neemt die rol over: hij bepaalt hoeveel de netbeheerder mag ophalen, zodat een klant zonder keuze toch een eerlijk tarief betaalt.',
+            'De ACM heeft drie middelen en elk dicht een ander gat. Het geld bepaalt wat het mag kosten, de codes leggen vast wat klanten mogen verwachten, en de controle laat zien of het ook echt zo gebeurt.',
           ],
           simpler: [
             'Als er maar één supermarkt in je dorp is, kun je er niet weg als hij te duur wordt. Zo is het met je netbeheerder: er ligt één stel kabels in je straat. Omdat hij te veel zou kunnen vragen, staat hij onder toezicht. Dat heet een gereguleerd monopolie.',
@@ -1632,6 +1731,10 @@ export default {
             'De regionale netbeheerders zijn van provincies en gemeenten. Volgens de wet mogen die aandelen niet aan private partijen verkocht worden, dus een particulier fonds kan ze niet kopen.\n\nNetbeheerders moeten miljarden investeren in de energietransitie: de overstap naar schone energie met meer zonnepanelen, warmtepompen en laadpalen. Daarom brengt de Staat ook kapitaal in, bijvoorbeeld bij Stedin.',
             'TenneT, het bedrijf dat het landelijke hoogspanningsnet beheert, is helemaal van de Staat.\n\nReken op politieke aandacht: tarieven, wachtrijen en investeringstempo zijn landelijk nieuws.',
           ],
+          why: [
+            'Een net is een monopolie dat iedereen nodig heeft, dus houdt de wet de eigenaar publiek, zodat niemand het uitknijpt voor winst. De transitie-miljarden kunnen provincies en gemeenten niet alleen ophoesten, daarom brengt de Staat kapitaal in.',
+            'Het net is een voorziening waar iedereen op rekent. Tarieven, wachtrijen en tempo raken zo veel mensen tegelijk dat ze meteen politiek worden, ook omdat de eigenaar de overheid zelf is.',
+          ],
           simpler: [
             'De netbeheerders zijn van provincies en gemeenten, en de wet verbiedt dat die aandelen aan private partijen worden verkocht. Ze moeten miljarden steken in de energietransitie: de overstap naar schone energie met meer zonnepanelen, warmtepompen en laadpalen. Daarom brengt ook de Staat geld in, bijvoorbeeld bij Stedin.',
             'TenneT is helemaal van de Staat. Tarieven, wachtrijen en het tempo van bouwen raken iedereen, dus er is veel politieke aandacht. Reken erop dat dit onderwerp landelijk nieuws is.',
@@ -1644,6 +1747,10 @@ export default {
           teach: [
             'Het werk groeit snel. Door de energietransitie moeten netbeheerders meer klanten aansluiten en meer bouwen dan ooit, terwijl monteurs en materiaal schaars zijn. De sector komt duizenden monteurs tekort.\n\nDaarom werken ze aan standaardiseren: dezelfde klus steeds op dezelfde manier doen. En ze plannen werk in grotere pakketten: een hele straat in één keer in plaats van woning voor woning.',
             'Maar eerst moet je weten waar de tijd blijft, anders verbeter je het verkeerde stuk. Een aansluiting duurt weken, en daarvan is maar een deel handwerk. De rest is wachten op vergunningen, materiaal of planning.\n\nEen scherpe vraag voor elk verbeterproject: waar gaat de dag van een monteur echt naartoe?',
+          ],
+          why: [
+            'Elke aansluiting kost werk van monteurs, en dat werk groeit sneller dan er monteurs bijkomen. Een straat in één keer doen betekent één keer reizen en opzetten, en standaard werken scheelt het telkens opnieuw uitzoeken hoe een klus gaat.',
+            'Een aansluiting is een keten van stappen en de doorlooptijd is werk plus wachten. Sneller monteren helpt niet als het wachten op een vergunning of materiaal het grootste stuk is, dus eerst moet je zien waar de tijd blijft.',
           ],
           simpler: [
             'Net als op een bouwplaats met te weinig handen is er meer werk dan mensen. Door de energietransitie moeten netbeheerders meer aansluiten en bouwen, maar de sector komt duizenden monteurs tekort. Daarom doen ze dezelfde klus steeds op dezelfde manier en pakken ze een hele straat in één keer aan.',
@@ -1767,6 +1874,10 @@ export default {
             'De wet voor het energienet is sinds 1 januari 2026 de Energiewet. Die verving twee oudere wetten: de Elektriciteitswet 1998 en de Gaswet. Onder de wet hangt het Energiebesluit, dat de details uitwerkt.',
             'In oudere contracten, beleidsstukken en presentaties staat dus nog “de Elektriciteitswet”. Die wet geldt niet meer. Veel regels zijn overgenomen, maar niet elke regel.\n\nVraag bij elke regel uit een oud document daarom: geldt dit onder de Energiewet nog zo?',
           ],
+          why: [
+            'Een wet geeft het kader en een besluit eronder werkt de details uit. Zo hoeft niet elk detail door het parlement, en kunnen details sneller veranderen dan de wet zelf.',
+            'Een nieuwe wet vervangt de oude, en alleen wat hij opnieuw opschrijft, blijft gelden. Een regel uit een oud document kan dus vervallen of gewijzigd zijn, ook al zegt het document dat niet.',
+          ],
           simpler: [
             'De Energiewet is het wetboek voor het energienet, zoals de Wegenverkeerswet dat is voor het verkeer. Sinds 1 januari 2026 staat hij op de plek van twee oudere wetten: de Elektriciteitswet 1998 en de Gaswet. Het Energiebesluit werkt de details onder de wet uit.',
             'Een oud document is als een plattegrond van een verbouwd huis: veel kamers zitten nog op dezelfde plek, maar niet allemaal. In oudere stukken staat nog de Elektriciteitswet, die niet meer geldt. Veel regels zijn overgenomen, niet elke. Vraag dus: geldt dit onder de Energiewet nog zo?',
@@ -1779,6 +1890,10 @@ export default {
           teach: [
             'De wet geeft het kader; de details staan in codes. Een code is een regelboek dat de ACM, de toezichthouder, vaststelt. De belangrijkste is de Systeemcode elektriciteit: daarin staat hoe aansluiten, transport en congestiemanagement werken. Congestiemanagement is de aanpak als het net vol zit.\n\nTot februari 2026 heette die code de Netcode, en veel mensen zeggen dat nog.',
             'Twee andere codes zijn kleiner: de Tarievencode (hoe de tarieven zijn opgebouwd) en de Begrippencode (wat de vakwoorden betekenen). De officiële namen eindigen op “elektriciteit 2026”.\n\nDe netbeheerders stellen samen codewijzigingen voor via Netbeheer Nederland, hun brancheorganisatie; de ACM beslist. Die route, een formeel besluit van de ACM, kom je tegen zodra een idee niet binnen de code past.',
+          ],
+          why: [
+            'Techniek en markt veranderen sneller dan een wet. Details in een code kan de ACM bijstellen zonder dat de wet door het parlement hoeft, zodat het kader stabiel blijft en de uitwerking kan meebewegen.',
+            'Netbeheerders voeren de regels uit en zien dus als eersten waar ze knellen. Omdat ze er zelf belang bij hebben, beslist de ACM als onafhankelijke partij. Zo zijn de regels uitvoerbaar én eerlijk.',
           ],
           simpler: [
             'De wet geeft de grote lijn, de codes de details, zoals het spelregelboekje bij een bordspel. De ACM stelt ze vast. De belangrijkste is de Systeemcode elektriciteit, tot februari 2026 de Netcode. Daarin staat hoe aansluiten, transport en congestiemanagement werken, de aanpak als het net vol zit.',
@@ -1793,6 +1908,10 @@ export default {
             'Twee plichten staan centraal, en ze zijn niet hetzelfde. Denk aan een bedrijfsterrein met een eigen afrit naar de snelweg. De afrit is de aansluiting. Of er in de spits ook auto’s bij kunnen, hangt af van hoe vol de snelweg zit. Dat is het transport.',
             'De aansluitplicht (duty to connect): wie een aansluiting vraagt, krijgt die, binnen een redelijke termijn. De transportplicht (duty to transport): de netbeheerder moet stroom ook echt transporteren, maar mag dat weigeren of beperken als er redelijkerwijs geen capaciteit is.\n\nDaarom kun je in een gebied waar het net vol zit wel een aansluiting krijgen, maar geen of beperkte transportcapaciteit (transport capacity). Dat verschil is de bron van veel verwarring bij klanten.',
           ],
+          why: [
+            'Een aansluiting is een fysieke verbinding die je één keer maakt. Transport is een doorlopende dienst die capaciteit van het net vraagt, en dat heeft een grens. Het eerste kun je vrij toezeggen, het tweede alleen zolang er ruimte is.',
+            'Wordt een kabel te vol, dan raakt hij te warm of valt de spanning bij de klant te laag. Daarom mag de netbeheerder transport beperken als er geen ruimte is, ook al moet hij de aansluiting leveren.',
+          ],
           simpler: [
             'Denk aan een parkeergarage met een toegangspas. De pas laat je de poort door: dat is de aansluiting. Of er ook een plek vrij is, hangt af van hoe vol de garage zit: dat is het transport. Twee plichten, twee vragen: kom je binnen, en kun je ook echt parkeren?',
             'De aansluitplicht: wie een aansluiting vraagt, krijgt die. De transportplicht: de stroom moet ook echt vervoerd worden, maar de netbeheerder mag dat weigeren of beperken als er redelijkerwijs geen ruimte is. Je hebt dus een pas voor de poort, maar de garage kan vol zijn. Transportcapaciteit is die ruimte om stroom af te nemen of in te voeden.',
@@ -1805,6 +1924,10 @@ export default {
           teach: [
             'Splitsing (unbundling): een netbeheerder mag niet in één groep zitten met productie of levering van energie.\n\nDe reden: de netbeheerder beheert het net voor alle leveranciers. Zat hij in één groep met een leverancier, dan kon hij die bevoordelen. Door splitsing behandelt hij elke klant en elke leverancier onder dezelfde regels.',
             'Daarom gingen netbeheerders en energiebedrijven die ooit bij elkaar hoorden uit elkaar, zoals Stedin en Eneco en Liander en Nuon.\n\nDe ACM houdt toezicht en kan boetes opleggen. Een klant met een geschil kan bij de ACM terecht.',
+          ],
+          why: [
+            'Wie het net beheert, ziet als enige wie wat gebruikt en wie waar wil aansluiten. Is hij ook leverancier, dan kan hij dat voordeel gebruiken. Door de rollen te splitsen verdwijnt de prikkel om iemand te bevoordelen.',
+            'Een scheiding op papier werkt alleen als overtreden iets kost. Daarom controleert de ACM en kan ze boetes opleggen, en kan een klant bij haar terecht als hij denkt dat hij oneerlijk is behandeld.',
           ],
           simpler: [
             'Een scheidsrechter mag niet bij een van de teams horen. Zo mag een netbeheerder niet in dezelfde groep zitten als een leverancier of producent: hij beheert het net voor alle leveranciers en zou anders de eigen kant kunnen bevoordelen. Dat heet splitsing.',
@@ -1823,6 +1946,10 @@ export default {
             kind: 'worked',
             text: 'Een tuinder in het Westland wil een warmtepomp van 2 MW (2.000 kW) en vraagt een zwaardere aansluiting aan bij Westland Infra, zijn netbeheerder. Het gebied heeft geen ruimte meer voor extra afname.\n\nStap 1, aansluiting: de netbeheerder moet de aansluiting maken, binnen een redelijke termijn. Stap 2, transport: in de piek is er geen ruimte, dus de extra transportcapaciteit komt op de wachtrij, of de tuinder krijgt een contract met beperkingen. Stap 3, regels: welke contracten mogen en hoe de wachtrij werkt, staat in de Systeemcode.\n\nDe tuinder hoort dus “ja” voor de aansluiting en “nog niet helemaal” voor het transport.',
           },
+          why: [
+            'Een code geldt voor alle netbeheerders en klanten tegelijk. Daarom is een besluit van de ACM nodig en geen losse afspraak: anders kon elke netbeheerder een eigen wachtrij en contract maken, en werd dezelfde klant op twee plekken anders behandeld.',
+            'Een interne checklist raakt alleen de eigen werkwijze en niet de rechten van klanten, dus de netbeheerder mag hem zelf aanpassen. Wat klanten raakt, zoals volgorde en tarief, moet voor iedereen gelijk zijn en staat dus in de code.',
+          ],
           simpler: [
             'Een regel veranderen is als de statuten van een vereniging wijzigen: staat hij erin, dan duurt het maanden. Denk aan een ander soort contract of een andere volgorde in de wachtrij, de lijst klanten die in een vol gebied op transportcapaciteit wacht. Die volgorde volgt het prioriteringskader van de ACM.',
             'Niet alles staat in de statuten: een interne checklist of een planningsafspraak is van de netbeheerder zelf, en die kan hij vandaag aanpassen. Experts vragen zich af of de codes snel genoeg meebewegen met congestie. De scherpe vraag: is dit een interne afspraak, of staat het in de code?',
@@ -1942,6 +2069,10 @@ export default {
             'Een grootverbruiker (een fabriek, een distributiecentrum) heeft twee dingen die je moet scheiden. Denk aan een bedrijfsterrein met een afrit naar de snelweg.\n\nDe afrit is de aansluiting: de fysieke verbinding met kabel, schakelaars en meter. Zijn maximum is de aansluitcapaciteit (connection capacity), in kVA. Het transport is de afgesproken ruimte op de snelweg: het recht om stroom af te nemen of in te voeden, vastgelegd als gecontracteerd transportvermogen (GTV; contracted transport capacity), in kW.',
             'Ook als de afrit meer aankan, bepaalt het GTV hoeveel je mag sturen. Beide staan in één contract met de netbeheerder: de aansluit- en transportovereenkomst (ATO). Je energieleverancier en de balanceringsverantwoordelijke hebben eigen contracten.\n\nDe balanceringsverantwoordelijke zorgt dat afgenomen en ingekochte energie bij elkaar passen. Die regelt energie, geen transport.',
           ],
+          why: [
+            'Aansluiting en transport zijn twee losse beperkingen. De kabel heeft een fysiek maximum, en het net erachter heeft gedeelde capaciteit waar alle klanten tegelijk uit putten. Daarom leg je ze apart vast.',
+            'Eén contract met de netbeheerder legt beide vast, omdat het over dezelfde kabels gaat. Energie is een andere vraag: leverancier en balanceringsverantwoordelijke regelen de stroom zelf, en geen van beide gaat over wat er door de kabel past.',
+          ],
           simpler: [
             'Een bedrijf boekt een bus. De instapdeur bepaalt hoeveel mensen er per keer in kunnen: dat is de aansluiting met zijn maximum, de aansluitcapaciteit in kVA, de maat voor hoeveel de verbinding aankan. Het aantal gereserveerde stoelen bepaalt hoeveel er mogen meerijden: dat is het GTV, het recht om stroom af te nemen of in te voeden, in kW.',
             'Ook al is de deur breed, je mag niet meer stoelen gebruiken dan je hebt gereserveerd. Beide staan in één contract met de netbeheerder, de ATO. Je leverancier en je balanceringsverantwoordelijke hebben eigen contracten, over energie, niet over transport. Die laatste zorgt dat afgenomen en ingekochte energie bij elkaar passen.',
@@ -1955,6 +2086,10 @@ export default {
             'Kleinverbruik (huishoudens en kleine winkels, aansluitingen tot 3 × 80 A) betaalt een vast capaciteitstarief per jaar. Het hangt alleen af van de grootte van de aansluiting. Een 3 × 25 A, de gangbare huisaansluiting, betaalt hetzelfde, hoeveel kWh er ook doorheen gaat. Eén drukke ochtend kost zo’n klant niets extra.',
             'Grootverbruik betaalt onder meer voor het GTV per jaar en voor de hoogste gemeten kwartierwaarde per maand, de kWmax: het gemiddelde vermogen van het drukste kwartier van die maand.\n\nEén korte piek kost een grootverbruiker dus echt geld, bijvoorbeeld als alle machines op maandagochtend tegelijk aangaan. Dit tarief betaal je aan de netbeheerder, niet aan je leverancier.',
           ],
+          why: [
+            'De kosten van het net zitten in de capaciteit die het beschikbaar houdt, niet in hoeveel er doorheen gaat. De aansluitgrootte bepaalt die capaciteit, dus je betaalt een vast bedrag naar grootte, ongeacht de kWh.',
+            'Een grote klant kan met één piek veel capaciteit innemen, en het net moet die dragen. Daarom betaalt hij naar zijn hoogste kwartier, niet naar het gemiddelde: dat zegt niets over de ruimte die hij op het slechtste moment vraagt.',
+          ],
           simpler: [
             'Een abonnement op de sportschool: je betaalt een vast bedrag per jaar voor de grootte van je lidmaatschap, niet per bezoek. Zo betaalt kleinverbruik, tot 3 × 80 A, een vast capaciteitstarief dat alleen van de grootte van de aansluiting afhangt. Een gewone woningaansluiting van 3 × 25 A betaalt hetzelfde, hoeveel kWh er ook doorheen gaat.',
             'Bij grootverbruik telt je drukste moment mee, zoals bij een parkeergarage waar het drukste kwartier van de maand de prijs bepaalt. Dat heet de kWmax: het gemiddelde vermogen van dat kwartier. Eén ochtend waarop alle machines tegelijk aangaan, kost dus echt geld. Dit betaal je aan de netbeheerder, niet aan je leverancier.',
@@ -1967,6 +2102,10 @@ export default {
           teach: [
             'In een congestiegebied, waar het net op drukke momenten vol zit, komt een verzoek om een hoger GTV op de wachtrij, ook als de kabel het fysiek aankan. Het GTV is een recht dat de netbeheerder in de piek moet kunnen waarmaken.\n\nWie zijn GTV niet gebruikt, houdt dus ruimte bezet terwijl anderen wachten.',
             'Daarom mogen netbeheerders in congestiegebieden ongebruikt vermogen terugnemen: GOTORK, “gebruik op tijd of raak het kwijt” (use it or lose it).\n\nWie twaalf maanden hooguit de helft gebruikte, of 1 MW of meer liet liggen, kan na een gesprek een lager GTV krijgen (1 MW is 1.000 kW). Ziekenhuizen en andere vitale functies zijn uitgezonderd. De regel geldt ook voor klanten die al jaren zijn aangesloten, niet alleen voor nieuwe.',
+          ],
+          why: [
+            'Een recht op transport kan de netbeheerder alleen waarmaken als de ruimte in de piek echt vrij is. Wie ruimte vastlegt maar niet gebruikt, houdt hem bezet, en voor een ander is die ruimte dan dicht.',
+            'Is ruimte schaars, dan is vastgelegd maar ongebruikt vermogen verspild. Door het terug te kunnen nemen komt het vrij voor wie wacht. Vitale functies zoals ziekenhuizen kunnen worden uitgezonderd: inkrimpen kan essentiële diensten direct in gevaar brengen.',
           ],
           simpler: [
             'Een gereserveerd tafeltje dat nooit gebruikt wordt, blijft bezet terwijl anderen buiten wachten. In een vol gebied komt een verzoek om meer GTV op de wachtrij, ook als de kabel het fysiek aankan, want de netbeheerder moet het recht in de piek kunnen waarmaken. Wie zijn GTV niet gebruikt, houdt dus ruimte bezet.',
@@ -1987,6 +2126,10 @@ export default {
             ask: 'Wat adviseer je het bedrijf te doen met zijn laadplannen en zijn GTV?',
             reveal: 'Laden alle bussen tegelijk, dan komt de piek op de huidige 560 kW plus 660 kW, ongeveer 1.220 kW: net boven het GTV. Met slim laden, ’s nachts als de hallen rustig zijn, past het ruim, dus een hoger GTV is niet nodig.\n\nMaar het bedrijf gebruikt nu minder dan de helft van zijn GTV (560 van 1.200 kW). In een congestiegebied kan de netbeheerder dan met GOTORK een deel terugnemen. Zet de laadplannen dus nu concreet op papier, met aantallen en data, zodat het vermogen een onderbouwde bestemming heeft.',
           },
+          why: [
+            'Elke klant die ruim aanvraagt, legt ruimte vast voor een piek die er misschien nooit komt. In een vol gebied is ruimte schaars, dus wat jij vasthoudt, schuift een ander op in de rij.',
+            'Pieken ontstaan doordat apparaten tegelijk draaien. Laat je ze afwisselen, dan vallen de pieken niet samen en tel je ze niet allemaal op. Twintig laders van 50 kW zijn alleen 1.000 kW als ze op hetzelfde moment aan staan.',
+          ],
           simpler: [
             'Een restaurant dat voor tien gasten reserveert voor de zekerheid terwijl er meestal vier komen, laat anderen buiten staan. Zo is het met een te hoog GTV: wie ruim aanvraagt, maakt de wachtrij langer. Een goed gesprek gaat over het profiel: welke machines draaien wanneer, en wat kan naar een rustig moment?',
             'Een laadplein met 20 laders van 50 kW vraagt 1.000 kW als alles tegelijk aan staat. Laten de laders om beurten laden, zoals een gezin dat om beurten onder de douche gaat, dan blijft de piek op 600 kW. Een GTV van 600 kW is dan genoeg. Je vraagt minder en de wachtrij wordt korter.',
@@ -1999,6 +2142,10 @@ export default {
           teach: [
             'Experts discussiëren over de prijs van capaciteit. Een vast GTV kost evenveel of je het in de piek gebruikt of ’s nachts. Er bestaan inmiddels contracten met korting voor gebruik buiten de drukke uren, maar de tariefstructuur blijft in beweging.',
             'Twee typische fouten kosten geld. Een GTV dat jaren te hoog staat, kost elk jaar geld en houdt de wachtrij langer. Een hoge kWmax door één ochtend waarop alles tegelijk aanging, los je gratis op door het opstarten te spreiden.\n\nEen scherpe vraag: “Wat is ons GTV, wat was onze hoogste kwartierwaarde, en waarom verschillen die?”',
+          ],
+          why: [
+            'Een vast GTV betaal je voor de ruimte die je vasthoudt, niet voor het moment waarop je hem gebruikt. De schaarste zit alleen op de drukke uren, dus een korting voor gebruik buiten die uren heeft een reden.',
+            'Een te hoog GTV kost jaarlijks geld omdat je betaalt voor vastgelegde ruimte, ook als die leeg is. Een hoge kWmax komt van één kwartier, het hoogste van de maand. Spreid je het opstarten, dan verdwijnt dat kwartier.',
           ],
           simpler: [
             'Een parkeerabonnement kost evenveel of je in de spits of ’s nachts staat. Zo kost een vast GTV evenveel of je het in de piek gebruikt of ’s nachts. Er zijn nu contracten met korting voor gebruik buiten de drukke uren, maar de tariefstructuur beweegt nog.',
@@ -2133,6 +2280,10 @@ export default {
             'Een monopolist zonder toezicht zou te veel kunnen vragen. Daarom bepaalt de ACM hoeveel geld elke netbeheerder via de tarieven mag ophalen: de toegestane inkomsten (allowed revenue). Dat legt ze vast in een methodebesluit (method decision) voor een reguleringsperiode van vijf jaar, nu 2027 tot en met 2031. Uit het bedrag volgt elk jaar het nettarief dat klanten betalen.',
             'De inkomsten moeten de efficiënte kosten dekken: de bedrijfsvoering, de afschrijving van het net en een redelijk rendement op het geïnvesteerde geld.\n\nBedrijfsvoering zijn de lopende kosten, zoals monteurs en onderhoud. Afschrijving verdeelt de kosten van een kabel, die tientallen jaren meegaat, over die jaren. Het rendement zorgt dat de netbeheerder kan lenen en investeren. De energie zelf zit er niet in: die koop je bij je leverancier, op een aparte rekening.',
           ],
+          why: [
+            'Zonder concurrent bepaalt niets de prijs, dus stelt de ACM vooraf een bedrag vast dat de netbeheerder mag ophalen. Een periode van vijf jaar geeft rust om te investeren, en het tarief is dat bedrag verdeeld over de klanten.',
+            'Een kabel is tientallen jaren nodig maar kost nu veel. Door de kosten te verdelen over de levensduur betaalt elke jaargang klanten een deel van wat hij gebruikt. Het rendement zorgt dat iemand het geld wil lenen.',
+          ],
           simpler: [
             'De ACM geeft elke netbeheerder een budget, zoals een gemeente het bedrag voor wegonderhoud vastlegt. Dat bedrag, de toegestane inkomsten, legt ze vast voor een periode van vijf jaar, nu 2027 tot en met 2031. Daaruit volgt elk jaar het nettarief dat klanten betalen.',
             'Het budget dekt wat nette bedrijfsvoering kost, zoals bij een huurhuis: onderhoud en monteurs, de afschrijving (de kosten van een kabel verdeeld over de tientallen jaren dat hij meegaat) en een redelijk rendement, zodat de beheerder kan lenen en investeren. De energie zelf zit er niet in; die staat op de rekening van je leverancier.',
@@ -2145,6 +2296,10 @@ export default {
           teach: [
             'Tot en met 2026 werkte de ACM met maatstafconcurrentie (yardstick competition): de netbeheerders werden met elkaar vergeleken, en hun tarieven volgden de gemiddelde kosten van de sector. Wie goedkoper werkte dan het gemiddelde, hield het verschil als winst. Wie duurder werkte, leverde in.',
             'Vanaf 2027 verandert dat. Bij kostengebaseerde regulering (cost-based regulation) krijgt een netbeheerder zijn werkelijke efficiënte kosten terug, plus een rendement dat de ACM vooraf vaststelt. Elk jaar worden de tarieven bijgesteld van schatting naar werkelijke kosten.\n\nDe reden: sturen op gemiddelde kosten liet te weinig ruimte voor de investeringen die de energietransitie vraagt.',
+          ],
+          why: [
+            'Zonder echte concurrent maakt vergelijken met de anderen die prikkel na: wie minder uitgeeft dan het gemiddelde, houdt het verschil.',
+            'Moeten alle netbeheerders tegelijk veel bouwen, dan stijgt het gemiddelde zelf en past het bij niemand. Een tarief dat de werkelijke kosten volgt, betaalt het bouwen zodra het nodig is. De ACM bewaakt dat de kosten redelijk zijn.',
           ],
           simpler: [
             'Tot en met 2026 was het een wedstrijd om de laagste kosten. De ACM vergeleek de netbeheerders en de tarieven volgden de gemiddelde kosten van de sector. Wie goedkoper werkte, hield het verschil als winst. Wie duurder was, leverde in.',
@@ -2159,6 +2314,10 @@ export default {
             'Netbeheerders investeren meer dan ooit, in zwaardere kabels en stations voor zonnepanelen, warmtepompen en laadpalen. In 2024 was dat ruim €8 miljard. Naar verwachting is het richting 2040 zo’n €15 miljard per jaar.\n\nOver alle jaren tot 2040 samen lopen de schattingen uiteen van zo’n €195 tot €235 miljard, afhankelijk van de aannames.',
             'Dat geld betalen klanten niet in één keer. De netbeheerder leent het en verdient het over tientallen jaren terug via de tarieven, als afschrijving en rendement.\n\nIn november 2026 stelde de ACM de tarieven voor 2027 vast. Een gemiddeld huishouden betaalt dan zo’n €89 per jaar meer voor het transport van stroom.',
           ],
+          why: [
+            'Elke warmtepomp en laadpaal vraagt meer stroom, en meer stroom per kabel betekent zwaardere kabels en stations. Dat is graafwerk en materiaal, dus de kosten per jaar stijgen mee.',
+            'Een kabel gaat tientallen jaren mee, dus de kosten spreid je over de jaren dat hij dient. De netbeheerder leent het geld en betaalt het terug uit de tarieven, die daarom jaar na jaar iets hoger zijn.',
+          ],
           simpler: [
             'Netbeheerders vervangen en verzwaren kabels en stations zoals een stad die alle wegen breder maakt. In 2024 was dat ruim €8 miljard. Richting 2040 gaat het om zo’n €15 miljard per jaar. Over alle jaren tot 2040 samen schat men zo’n €195 tot €235 miljard, afhankelijk van de aannames.',
             'Zoals bij een hypotheek leent de netbeheerder het geld nu en betaalt hij het over tientallen jaren terug via de tarieven, als afschrijving en rendement. Klanten betalen dus niet in één keer. In november 2026 stelde de ACM de tarieven voor 2027 vast: een gemiddeld huishouden betaalt zo’n €89 per jaar meer voor transport.',
@@ -2171,6 +2330,10 @@ export default {
           teach: [
             'Krijgt een netbeheerder zijn werkelijke kosten terug, dan moet iemand letten op onnodig hoge kosten. Dat doet de ACM. Ze toetst de bedrijfsvoeringsprocessen en volgt de kosten, ze kan een verbeterplan eisen, en ze vergoedt geen kosten die ze evident inefficiënt vindt.\n\nOok de investeringsplannen gaat ze inhoudelijker toetsen.',
             'De nieuwe methode kwam er na een akkoord tussen netbeheerders, netgebruikers en de ACM. Partijen spraken af niet naar de rechter te stappen over de methode, op één punt na: de afschrijving van het bestaande net.\n\nDaarnaast brengen de Staat en de aandeelhouders extra kapitaal in, zodat de investeringen betaald kunnen worden.',
+          ],
+          why: [
+            'Als kosten worden terugbetaald, is er geen eigen prikkel meer om te besparen: elke euro die je uitgeeft komt terug. Daarom neemt de ACM die rol over met controle op of de kosten redelijk zijn.',
+            'Een lening krijg je alleen als de uitlener erop vertrouwt dat het terugbetaald wordt. Een methode waar partijen het over eens zijn, geeft die zekerheid, en extra kapitaal van de Staat vult aan wat leningen niet dekken.',
           ],
           simpler: [
             'Wie zijn kosten vergoed krijgt, heeft een controleur nodig, zoals bij een declaratie. Dat is de ACM: ze toetst de bedrijfsvoering, volgt de kosten, kan een verbeterplan eisen en vergoedt geen kosten die ze evident inefficiënt vindt. Ook de investeringsplannen gaat ze inhoudelijker toetsen.',
@@ -2191,6 +2354,10 @@ export default {
             ask: 'Hoe antwoord je de directie, en adviseer je door te gaan?',
             reveal: 'Bij de kostengebaseerde methode vanaf 2027 blijft de besparing geen winst: via de jaarlijkse correctie gaat ze als lagere tarieven naar de klanten. De netbeheerder gaat van 4% boven het sectorgemiddelde naar net eronder.\n\nToch loont het. Kosten ruim boven de sector roepen vragen van de ACM op en misschien een verbeterplan, en kosten die evident inefficiënt zijn, worden niet vergoed. Het sterkste argument is capaciteit: dezelfde mensen kunnen meer aansluiten en verzwaren. Vraag de afdeling regulering hoe de ACM ernaar zal kijken.',
           },
+          why: [
+            'Een tarief volgt de werkelijke kosten, dus lagere kosten betekenen een lager tarief. Het voordeel gaat naar de klanten en niet naar de eigenaar, omdat de ACM het bij de volgende afrekening corrigeert.',
+            'Wat een besparing wel oplevert, is tijd: dezelfde monteurs kunnen meer werk doen terwijl de vraag groeit. Ook valt een netbeheerder met hogere kosten dan de rest op bij de ACM, omdat die kosten vergelijkt.',
+          ],
           simpler: [
             'Denk aan een gezamenlijke spaarpot: bij kostengebaseerde regulering gaat een besparing niet naar beleggers maar via de jaarlijkse correctie naar de klanten, als lagere tarieven of meer werk voor hetzelfde geld. Houd dat voor ogen bij elke businesscase.',
             'Besparen heeft toch zin, zoals een team dat sneller werkt: dezelfde mensen kunnen meer aansluiten en verzwaren terwijl de wachtrij groeit, en kosten ruim boven de sector roepen vragen op bij de ACM. De valkuil is een besparing als winst presenteren. Vraag: hoe telt deze besparing mee in de regulering?',
@@ -2318,6 +2485,9 @@ export default {
           teach: [
             'Netcongestie betekent dat op piekmomenten de vraag naar transportcapaciteit groter is dan wat een deel van het net, een kabel, transformator of onderstation, veilig kan dragen.\n\nDat kan aan de afnamekant zijn, bijvoorbeeld een bedrijventerrein dat meer vermogen wil, of aan de invoedingskant (feed-in), bijvoorbeeld zonneparken in een landelijk gebied die stroom het net op duwen. Grote delen van Nederland zitten inmiddels vol voor een van beide of allebei.',
           ],
+          why: [
+            'Een kabel of transformator mag maar een bepaalde stroom dragen, anders wordt hij te warm. Vragen alle klanten op één moment samen meer, dan is er congestie. Dat geldt ook voor stroom die het net op wordt gedrukt.',
+          ],
           simpler: [
             'Netcongestie is een file: op piekmomenten willen er meer auto’s langs dan de weg aankan. De weg is de transportcapaciteit: hoeveel stroom een kabel, transformator of onderstation veilig kan doorlaten. Stroom staat niet stil in de file, maar het net raakt overbelast. Dat kan bij afname, zoals een bedrijventerrein, of invoeding, zoals zonneparken.',
           ],
@@ -2329,6 +2499,9 @@ export default {
           teach: [
             'In congestiegebieden komen nieuwe grootverbruikers (aansluitingen boven 3 × 80 A, zo’n 55 kVA: een supermarkt, een fabriek, een laadplein) en bestaande die meer capaciteit willen op een wachtrij (waiting list). Duizenden bedrijven wachten.\n\nVoor kleine aansluitingen, zoals woningen en winkels, werd capaciteit apart gehouden; sinds juli 2026 vallen ook zij onder dezelfde voorrangsregels, dus in sommige regio’s kunnen ook zij moeten wachten. De openbare capaciteitskaart laat zien waar nog ruimte is en waar niet.',
           ],
+          why: [
+            'Elke nieuwe aansluiting zet de piek verder boven de grens als het net al vol zit. De netbeheerder kan dus niet iedereen tegelijk aansluiten; wie niet kan, komt op de wachtrij en volgt als er ruimte vrijkomt.',
+          ],
           simpler: [
             'Grote aansluitingen, zoals een supermarkt, fabriek of laadplein, komen bij een vol net op een wachtrij, zoals bij een druk restaurant zonder vrije tafels. Sinds juli 2026 gelden dezelfde regels voor kleine aansluitingen, dus ook huishoudens kunnen op sommige plekken moeten wachten. De capaciteitskaart toont waar nog ruimte is.',
           ],
@@ -2339,6 +2512,9 @@ export default {
           title: 'Waarom bouwen jaren duurt',
           teach: [
             'Het net verzwaren kost jaren: een nieuw onderstation duurt vaak 5 tot 10 jaar, met vergunningen, grond en ruimte voor kabels onder de straat. MS-verzwaring gaat sneller, maar ook dat is maanden tot jaren. Monteurs, transformatoren en ruimte in de grond zijn allemaal schaars.\n\nAlleen bouwen lost netcongestie dit decennium dus niet op; het bestaande net moet beter benut worden.',
+          ],
+          why: [
+            'Een station bouwen vraagt grond, vergunning en ruimte in de grond voor kabels, en elk daarvan duurt al lang. Omdat alle netbeheerders tegelijk bouwen, is er een tekort aan monteurs en transformatoren.',
           ],
           simpler: [
             'Het net uitbreiden is als een weg verbreden: je hebt vergunningen, grond en ruimte onder de straat nodig, en mensen en materiaal zijn schaars. Een nieuw onderstation duurt vaak 5 tot 10 jaar. MS-verzwaring, het middenspanningsnet sterker maken met bijvoorbeeld dikkere kabels, gaat sneller maar duurt nog maanden tot jaren. Alleen bouwen lost het dit decennium dus niet op.',
@@ -2356,6 +2532,9 @@ export default {
             text: 'Een bedrijventerrein hangt aan een onderstation van 30 MVA. De piekbelasting is 29 MVA, en drie bedrijven willen samen 6 MVA extra. Het antwoord: een wachtrij tot het nieuwe onderstation klaar is, over zo’n 7 jaar.\n\nDe netbeheerder kijkt beter: de belasting zit maar 180 uur per jaar boven de 24 MVA, zo’n 2% van de tijd. Een koelhuis verschuift tegen een vergoeding 4 MVA koeling weg uit die uren, en één bedrijf accepteert een contract zonder capaciteit op de piekuren. Twee van de drie kunnen binnen een jaar aansluiten.',
           },
           film: true,
+          why: [
+            'Een net moet de hoogste piek dragen, maar die piek duurt kort en de rest van het jaar is de belasting lager. Zo kan een station maar een paar honderd uur vol zitten en duizenden uren ruimte over hebben.',
+          ],
           simpler: [
             'Een station zit zelden het hele jaar vol, zoals een snelweg die alleen in de spits vastzit. Van de 8.760 uur in een jaar zit het meestal maar tientallen tot een paar honderd uur boven zijn grens. Die grens, in MVA, is wat het station veilig aankan. Vraag dus: hoeveel uur zit het echt boven die grens?',
           ],
@@ -2367,6 +2546,9 @@ export default {
           teach: [
             'Congestiemanagement betekent dat klanten betaald of gecontracteerd worden om op piekmomenten minder af te nemen of minder in te voeden. Netbeheerders kopen die flexibiliteit vaak in via GOPACS, het gezamenlijke platform van de Nederlandse netbeheerders waar zij verzoeken plaatsen en bedrijven aanbieden om te schuiven.\n\nEen flexibel contract geeft een klant capaciteit behalve op de piekuren, of voor een vast deel van het jaar, meestal tegen een lager tarief. Omdat congestie meestal maar een paar honderd uur per jaar speelt, levert een beetje flexibiliteit veel ruimte op.',
           ],
+          why: [
+            'Duurt de piek maar een paar honderd uur, dan hoef je alleen dat stuk te verschuiven om onder de grens te blijven. Bouwen voor een paar uur per jaar is duurder, dus betaalt de netbeheerder klanten om te verplaatsen.',
+          ],
           simpler: [
             'Zoals bij spitsmijden: je krijgt een vergoeding als je buiten de spits reist. Zo betaalt een netbeheerder klanten om in de piek minder af te nemen of in te voeden. Vaak via GOPACS, het platform waar verzoeken en aanbiedingen om te schuiven samenkomen. Omdat congestie maar een paar honderd uur per jaar speelt, geeft een beetje flexibiliteit veel ruimte.',
           ],
@@ -2377,6 +2559,9 @@ export default {
           title: 'Wie schaarse capaciteit eerst krijgt',
           teach: [
             'Waar experts over discussiëren: wie de schaarse capaciteit het eerst krijgt. Sinds 2024 mogen netbeheerders van de ACM maatschappelijke projecten voorrang geven, in plaats van wie het eerst komt: eerst projecten die congestie verlichten, dan veiligheid (zoals ziekenhuizen), dan basisbehoeften (zoals wonen en onderwijs). De rechter vernietigde dat eerste kader in maart 2025; het nieuwe houdt dezelfde volgorde en geldt sinds juli 2026 ook voor kleine aansluitingen. Wie verderop staat, wacht langer.',
+          ],
+          why: [
+            'Is ruimte schaars, dan moet je kiezen wie hem krijgt, en wie het eerst komt negeert waarvoor de ruimte dient. Voorrang voor projecten die congestie verlichten maakt ruimte vrij, daarna volgt wat de maatschappij het hardst nodig heeft.',
           ],
           simpler: [
             'Bij een drukke afrit gaat de ambulance voor. Zo mogen netbeheerders van de ACM sinds 2024 maatschappelijke projecten voorrang geven: eerst projecten die congestie verlichten, dan veiligheid, dan wonen en onderwijs. De rechter vernietigde het eerste kader in maart 2025; het nieuwe houdt die volgorde en geldt ook voor kleine aansluitingen. Wie verderop staat, wacht langer.',
@@ -2512,6 +2697,10 @@ export default {
             'Twee woorden lopen in gesprekken vaak door elkaar. Netcongestie in strikte zin is overbelasting nu: op piekmomenten vraagt het net meer dan een kabel of station veilig kan dragen. Transportschaarste (transport scarcity) is een verwachting: vandaag is er misschien ruimte, maar de netbeheerder verwacht dat het straks tekortkomt.',
             'Hoe rekent hij dat uit? Die toekomstige piek is de huidige piek, plus de capaciteit die al aan nieuwe klanten is toegezegd (ook als die nog bouwen), plus de natuurlijke groei bij bestaande klanten. Denk aan een restaurant: vanavond zitten er maar weinig gasten, maar alle tafels zijn al gereserveerd.\n\nWat in het nieuws “netcongestie” heet, is meestal transportschaarste.',
           ],
+          why: [
+            'Een net moet niet alleen vandaag veilig zijn, maar ook straks. Toegezegde aansluitingen gaan ruimte gebruiken en bouwen duurt jaren, dus kijkt de netbeheerder naar wat er komt en niet alleen naar nu.',
+            'Een toegezegde aansluiting is een recht om de capaciteit te gebruiken, ook als de klant er nog niet is. Net als in het restaurant moet de netbeheerder dus rekenen met volle bezetting, niet met de lege tafels van vanavond.',
+          ],
           simpler: [
             'Netcongestie is een file die er nu staat. Transportschaarste is een hotel dat vanavond nog leeg is maar al helemaal geboekt: vandaag is er ruimte, maar de netbeheerder verwacht dat het straks tekortkomt.',
             'Zo telt de netbeheerder het uit: de huidige piek, plus de capaciteit die al aan nieuwe klanten is toegezegd, ook als die nog bouwen, plus de groei bij bestaande klanten. Net als bij het hotel tellen de boekingen mee, niet de gasten van vanavond. Wat in het nieuws netcongestie heet, is meestal transportschaarste.',
@@ -2524,6 +2713,10 @@ export default {
           teach: [
             'De capaciteitskaart (capacity map) is een openbare kaart van de netbeheerders. Hij laat per gebied zien of er nog ruimte is, apart voor afname (stroom van het net halen) en voor invoeding (stroom op het net zetten). Een gebied kan dus rood zijn voor afname en groen voor invoeding.',
             'Rood betekent transportschaarste: er komen geen nieuwe of zwaardere aansluitingen bij waarvan de capaciteit altijd beschikbaar is (vast transport), en aanvragen komen op een wachtrij. Rood is geen storing, en de kabels hoeven vandaag niet vol te zitten: het gaat om de verwachte piek. Tussenkleuren geven beperkte ruimte of een lopend onderzoek aan.\n\nDe kaart kijkt per station of gebied. Een rood gebied kan straten bevatten waar het lokale net nog ruimte heeft, en andersom.',
+          ],
+          why: [
+            'Afname en invoeding belasten het net op eigen momenten: afname op winteravonden, invoeding op zonnige middagen. Daarom heeft elke richting een eigen grens en een eigen kleur.',
+            'Rood komt uit een berekening van de verwachte piek, niet uit een meting van vandaag. Het station heeft nu misschien ruimte, maar toegezegde en verwachte vraag past er straks niet meer bij. De grens zit bij het station.',
           ],
           simpler: [
             'Een weerkaart voor het net: de capaciteitskaart laat per gebied zien of er nog ruimte is, apart voor afname (stroom halen) en invoeding (stroom terugzetten). Zo kan een gebied rood zijn voor afname en groen voor invoeding. Het is een openbare kaart van de netbeheerders.',
@@ -2538,6 +2731,10 @@ export default {
             'Voordat een netbeheerder nee zegt, moet hij onderzoeken of congestiemanagement ruimte kan maken. Dat betekent: zijn er klanten die tegen een vergoeding of met een ander contract hun piek willen verlagen? Dat verplicht de Systeemcode (tot februari 2026 de Netcode), het regelboek waaraan netbeheerders zich houden. Het onderzoek wordt gepubliceerd.',
             'Pas als het niet genoeg ruimte oplevert, komt de aanvraag op de wachtrij. Daar geldt standaard: wie het eerst komt, het eerst maalt. Zodra er capaciteit vrijkomt, wordt de klant aangesloten.\n\nBij maatschappelijk prioriteren gaan eerst projecten die congestie verlichten voor, dan veiligheid en dan basisbehoeften zoals wonen en onderwijs.',
           ],
+          why: [
+            'Een net benutten kan vaak sneller dan verzwaren. Pas als klanten hun piek niet willen of kunnen schuiven, bestaat er echt geen ruimte. Daarom moet de netbeheerder eerst onderzoeken en publiceren, zodat het controleerbaar is.',
+            'Wie het eerst komt is de eenvoudigste en meest neutrale volgorde. Voorrang is een uitzondering die alleen kan als de maatschappelijke reden duidelijk is: een project dat congestie verlicht maakt voor iedereen meer ruimte.',
+          ],
           simpler: [
             'Voordat een gemeente nee zegt tegen een vergunning, moet ze eerst kijken of het anders kan. Zo moet een netbeheerder eerst onderzoeken of klanten, tegen vergoeding of met een ander contract, hun piek willen verlagen: congestiemanagement. De Systeemcode, het regelboek van de netbeheerders, verplicht dat, en het onderzoek wordt gepubliceerd.',
             'Pas als er niet genoeg ruimte uit komt, gaat een aanvraag in de rij. Daar geldt standaard: wie het eerst komt, het eerst maalt, zoals bij een bakker. Komt er ruimte vrij, dan wordt de klant aangesloten. Bij maatschappelijk prioriteren gaan eerst projecten die congestie verlichten, dan veiligheid, dan wonen en onderwijs.',
@@ -2550,6 +2747,10 @@ export default {
           teach: [
             'De wachtrij (queue) is de lijst klanten die op transportcapaciteit wachten. Medio 2026 stonden bij de regionale netbeheerders (Liander, Enexis, Stedin en kleinere) zo’n 15.500 aanvragen voor afname van bedrijven en instellingen op de wachtrij, samen zo’n 10 GW (voortgangsrapportage van het kabinet, najaar 2026). Het getal verandert steeds.',
             'Kleinverbruik (woningen, kleine winkels) en grootverbruik (fabrieken, supermarkten) hadden eerst elk een eigen reservering. Sinds 1 juli 2026 is er één wachtrij voor beide, met dezelfde voorrangsregels; de aparte reservering voor kleinverbruik is gestopt.\n\nEen gemeente die woningen en scholen bouwt, wil ook een plek in die rij. Sinds het najaar van 2026 kunnen gemeenten daarvoor tot tien jaar vooruit capaciteit aanvragen. Dat maakt geen extra ruimte, wel een tijdige plek in de rij.',
+          ],
+          why: [
+            'De wachtrij is de optelsom van vragen die het net nog niet kan waarmaken. Hij schuift pas op als capaciteit vrijkomt door bouwen of door ruimte die iemand niet meer nodig heeft.',
+            'Eén rij met dezelfde voorrangsregels behandelt alle klanten gelijk, in plaats van dat ruimte voor één groep vastligt. Een gemeente vraagt vooruit aan omdat bouwen jaren duurt: wie pas aanvraagt als de woningen er staan, is te laat.',
           ],
           simpler: [
             'De wachtrij is een wachtlijst, zoals bij een sportclub: iedereen staat erop tot er plek is. Medio 2026 stonden bij de regionale netbeheerders zo’n 15.500 aanvragen van bedrijven en instellingen, samen zo’n 10 GW. Het getal verandert steeds.',
@@ -2568,6 +2769,10 @@ export default {
             kind: 'worked',
             text: 'Een onderstation van Liander kan 60 MW afname dragen. De piek vorig jaar was 48 MW, dus er lijkt 12 MW ruimte. Maar 9 MW is al toegezegd aan nieuwe klanten die nog bouwen, en bestaande klanten groeien zo’n 2 MW per jaar, twee jaar lang tot de verzwaring klaar is.\n\nSamen is de toekomstige piek 48 plus 9 plus 4, dus zo’n 61 MW. Dat is boven de 60 MW: transportschaarste, hoewel het station vandaag ruimte heeft. Nieuwe aanvragen komen op de wachtrij, en Liander start een onderzoek naar congestiemanagement.\n\nAls een deel van de 9 MW nooit gebruikt wordt, verandert het beeld; daarom telt GOTORK.',
           },
+          why: [
+            'De grens kan bij de regionale netbeheerder liggen of bij TenneT, en wat je doet verschilt per kant. Een aanvraag die voor de zekerheid te groot is, houdt ongebruikte ruimte vast en maakt de wachtrij langer dan nodig.',
+            'Toegezegde capaciteit telt mee voor de verwachte piek, ook als niemand hem gebruikt. Daardoor kan een gebied rood zijn terwijl het net nog maar half vol is. GOTORK haalt die ongebruikte toezegging weg, zodat de som kleiner wordt.',
+          ],
           simpler: [
             'Drie dingen zie je steeds: klanten die niet weten of het probleem bij de regionale netbeheerder of bij TenneT zit, aanvragen die voor de zekerheid te groot zijn en wachtrijen die niemand goed uitlegt. Zoals een route-app die zegt dat het druk is zonder te zeggen waar. TenneT beheert het landelijke hoogspanningsnet.',
             'Is een gebied rood door de drukte van nu of door beloftes? Zoals een restaurant dat zijn tafels al heeft toegezegd terwijl gasten niet komen opdagen. GOTORK, de regel dat toegezegde maar ongebruikte capaciteit kan worden teruggenomen, is een antwoord. Experts vragen zich af of het meetellen van beloftes een gebied te vroeg rood kleurt.',
@@ -2703,6 +2908,10 @@ export default {
             'Een klant op de wachtrij hoeft niet stil te zitten. Begin met het eigen profiel: hoeveel vermogen vraag je op welk moment? Je meter legt dat elk kwartier vast (kwartierwaarden). Zet ze in een grafiek en je ziet vaak dat de piek op een paar ochtenden ontstaat, doordat alle machines tegelijk opstarten.',
             'Peak shaving betekent: de hoogste pieken afknippen. Peak shaving achter de meter, met een sturing die laders of koeling even terugzet, verlaagt die piek zonder iets aan het net te veranderen. Achter de meter is aan jouw kant van de aansluiting.\n\nDat helpt twee keer. De kWmax op de rekening wordt lager: dat is het hoogste kwartiervermogen van de maand, waar je voor betaalt. En je blijft binnen je GTV, het transportvermogen dat je met de netbeheerder hebt afgesproken.',
           ],
+          why: [
+            'Kwartierwaarden laten zien wanneer de vraag boven de rest uitsteekt. Een piek ontstaat vaak doordat alles tegelijk opstart, niet door het totaal, en dat verander je zonder iets aan het net te doen.',
+            'Een lagere piek betekent minder vermogen vragen van het net. De rekening volgt het hoogste kwartier en het GTV is de ruimte die je moet kunnen waarmaken, dus één lagere piek helpt allebei.',
+          ],
           simpler: [
             'Een wachtende klant begint met zijn eigen profiel, zoals je je bankrekening bekijkt voordat je gaat bezuinigen. De meter legt elk kwartier vast hoeveel vermogen je vraagt. Zet je dat in een grafiek, dan zie je vaak dat de piek op een paar ochtenden ontstaat, doordat alle machines tegelijk opstarten.',
             'Peak shaving is de hoogste pieken afkappen, zoals een pretpark dat de drukte spreidt met tijdvakkaartjes. Achter de meter, aan jouw kant van de aansluiting, zet een sturing laders of koeling even terug. Dat helpt twee keer: de kWmax op je rekening (het hoogste kwartiervermogen van de maand) wordt lager en je blijft binnen je GTV.',
@@ -2715,6 +2924,14 @@ export default {
           teach: [
             'Een eigen batterij vangt pieken op: hij laadt als het rustig is en ontlaadt op de piek, zodat je op het drukste moment minder van het net haalt. Een batterij is wel duur.\n\nLet op als de batterij ook handelt op de stroommarkt. Dan laadt hij als stroom goedkoop is. Valt dat op het drukste moment van het net, dan komt zijn laden bovenop de piek in plaats van hem te verlagen.',
             'Eigen opwek, zoals zonnepanelen op het dak, dekt een deel van je gebruik ter plekke. Er komt dan minder van het net.\n\nEen hybride installatie (hybrid installation) heeft twee bronnen, zoals een elektrische boiler met de gasketel als reserve. Is er ruimte op het net, dan draait hij op stroom. Anders valt hij terug op gas.',
+          ],
+          why: [
+            'Een batterij verplaatst energie in de tijd: hij haalt stroom als het rustig is en geeft hem terug in de piek. Zo haal je op het drukste moment minder uit het net, terwijl het jaartotaal gelijk blijft.',
+            'Een hybride installatie kan op het drukste moment van bron wisselen: gas als het net vol zit, stroom als er ruimte is. Eigen opwek vult overdag direct aan, dus de kabel hoeft dat deel niet te dragen.',
+          ],
+          whyMore: [
+            'Een stroomprijs volgt de markt, niet de belasting van de lokale kabel. Goedkoop kan betekenen dat er veel zon of wind is, terwijl dezelfde uren op het lokale net juist druk zijn. Een batterij die op de prijs stuurt, kan dus tegelijk met de piek laden.',
+            null,
           ],
           simpler: [
             'Een batterij is een buffer, zoals een vriezer waar je brood bewaart: je vult hem als het rustig is en gebruikt hem als het druk is. Hij is wel duur. Pas op als hij ook op de stroommarkt handelt: laadt hij op het drukste moment van het net, dan komt dat laden bovenop de piek.',
@@ -2729,6 +2946,10 @@ export default {
             'Samen met buren kan meer. In een energiehub (energy hub) bundelen bedrijven op een terrein hun vraag, opwek en opslag, zodat de piek van het ene bedrijf in het dal van het andere valt. Een bakkerij draait ’s nachts, een koelhuis overdag, een laadplein ’s avonds. Samen vragen ze nooit alles tegelijk.',
             'Eind 2025 legde de ACM de groepstransportovereenkomst (GTO; group transport agreement) vast: bedrijven sluiten samen één transportcontract met de netbeheerder en verdelen het vermogen onderling. De eerste sloten netbeheerders al in 2025; vanaf 1 januari 2027 moeten ze hem aanbieden. De ACM is de toezichthouder op de energiemarkt.\n\nDe groep krijgt niet de som van de losse aanvragen. Ze heeft minder nodig, omdat de pieken niet samenvallen.',
           ],
+          why: [
+            'Pieken vallen niet samen als bedrijven op andere tijden werken. Een kabel moet de som van de gelijktijdige vraag dragen en niet de som van alle maxima. Bundelen maakt die som lager dan de optelling van losse aanvragen.',
+            'Een gezamenlijk contract laat bedrijven ruimte onderling verdelen en tijd laten schuiven, want ze delen één plafond. Omdat hun pieken niet samenvallen, is dat plafond lager dan de optelsom van losse GTV’s.',
+          ],
           simpler: [
             'Een energiehub is als een deelauto: bedrijven delen één voertuig omdat ze het op andere tijden nodig hebben. Een bakkerij draait ’s nachts, een koelhuis overdag, een laadplein ’s avonds. De piek van het ene valt in het dal van het andere, dus samen vragen ze nooit alles tegelijk.',
             'Het is als een gedeelde vergaderzaal: bedrijven sluiten samen één transportcontract met de netbeheerder en verdelen het vermogen onderling. Dat is de GTO, en de ACM legde hem vast. Vanaf 1 januari 2027 moeten netbeheerders hem aanbieden. De groep krijgt minder dan de som van de losse aanvragen, omdat de pieken niet samenvallen.',
@@ -2741,6 +2962,10 @@ export default {
           teach: [
             'Bij cable pooling delen twee opwekkers één aansluiting. Dat werkt als hun pieken niet samenvallen: de zon levert vooral midden op de dag en in de zomer, wind vaker in de winter en ’s nachts. Zo past er meer opwek op dezelfde kabel.',
             'Twee zonneparken delen is minder slim, want die leveren op hetzelfde moment en vullen de kabel samen om twaalf uur ’s middags. Een centrale die dag en nacht draait is ook een slechte partner: die gebruikt de kabel altijd.\n\nVoor flexibele contracten met de netbeheerder zelf, zoals een contract met tijden waarop de capaciteit beperkt is, is er een andere les: Netplanning en de energietransitie.',
+          ],
+          why: [
+            'Een kabel draagt maar een maximum, en een opwekker vult hem alleen als hij produceert. Zon en wind produceren op andere tijdstippen, dus als de een stilvalt, is de kabel vrij voor de ander. Samen gebruiken ze hem meer.',
+            'Twee opwekkers met dezelfde piek vullen de kabel tegelijk en moeten dus afremmen. Een opwekker die altijd draait laat geen ruimte over. Alleen als de pieken verschillen, past de ene in de dalen van de ander.',
           ],
           simpler: [
             'Bij cable pooling delen twee opwekkers één aansluiting, zoals twee mensen één auto delen die op andere tijden rijden. Zon werkt vooral overdag en in de zomer, wind vaker ’s nachts en in de winter. Zo botsen ze zelden, en past er meer opwek op dezelfde kabel.',
@@ -2761,6 +2986,10 @@ export default {
             ask: 'Adviseer je ze om apart of samen aan te vragen, en wat moeten ze eerst regelen?',
             reveal: 'Samen. Los aangevraagd telt het op tot 3 MW, en dat past niet in de 2 MW die over is. Maar de pieken vallen op verschillende momenten: ’s nachts vraagt alleen de bakkerij 1,2 MW, overdag het koelhuis 1,0 MW, en ’s avonds de laders 0,8 MW plus de kleine opstart van de bakkerij. Dat blijft onder 2 MW, als de laders slim laden.\n\nMet een groepstransportovereenkomst van 2 MW kunnen ze samen op het net, mits ze vooraf afspreken wie meet, wie stuurt en wie wat betaalt als iemand eruit stapt.',
           },
+          why: [
+            'Een optie is alleen iets waard als hij werkt in de koude week waarin het net het drukst is. Bij gedeelde afspraken hangt het af van meer partijen: wie meet, wie stuurt en wie aansprakelijk is, bepaalt of het houdt.',
+            'Elk vermogen dat een klant zelf wegschuift, hoeft de netbeheerder niet te bouwen. Het voordeel is dus wederzijds, en wie het meeste wint verschilt per geval.',
+          ],
           simpler: [
             'Een afspraak werkt alleen als iedereen zich eraan houdt, ook in een koude week. In de praktijk lopen deze opties vaker vast op organisatie dan op techniek, zoals een carpool die stukloopt op wie rijdt: wie is aansprakelijk als één bedrijf uit de hub stapt, wie meet, wie stuurt?',
             'Experts vragen zich af wie hier wie helpt. Een netbeheerder is blij met klanten die zelf schuiven, want wat zij wegschuiven hoeft niet gebouwd te worden, zoals een stad die blij is met mensen die buiten de spits rijden. Een scherpe vraag aan elke wachtende: kon u morgen 70% van uw aanvraag krijgen, buiten de piekuren, wat dan?',
@@ -2873,6 +3102,10 @@ export default {
             'Het jaarverbruik van stroom bleef sinds 2015 ongeveer gelijk of daalde licht, door zuinigere apparaten en hoge prijzen na 2021. Het probleem zit dus niet in hoeveel, maar in wanneer en waar. Een net is, net als een snelweg, gebouwd op de spits: het moment waarop iedereen tegelijk stroom vraagt.\n\nWarmtepompen en elektrische auto’s maken die spits hoger. Zo’n 1,3 miljoen stekkerauto’s (begin 2024) en ruim 620.000 extra warmtepompen sinds 2015 vragen veel vermogen op dezelfde momenten: warmtepompen draaien het hardst op koude avonden, auto’s laden als mensen thuiskomen.',
             'Netbeheer Nederland is de brancheorganisatie van de netbeheerders. Netbeheer Nederland schat dat het gemiddelde vermogen per woning in de piek steeg van zo’n 1,5 naar zo’n 5 kW. Daardoor passen er veel minder woningen op één transformator, de kast in het netstation die de spanning omlaag brengt.',
           ],
+          why: [
+            'Een net is gebouwd op de hoogste vraag, niet op het jaartotaal. Warmtepompen en auto’s vragen veel op dezelfde avonduren, dus ze tellen op tot een hoge piek, ook als het jaarverbruik nauwelijks stijgt.',
+            'Een transformator draagt een vast maximum. Vraagt elke woning in de piek meer, dan deel je dat maximum door een groter getal, en past er een kleiner aantal woningen op.',
+          ],
           simpler: [
             'Een snelweg is gebouwd op de spits. Het jaarverbruik bleef sinds 2015 ongeveer gelijk; het probleem is wanneer en waar, niet hoeveel. Warmtepompen draaien het hardst op koude avonden en auto’s laden als mensen thuiskomen, dus de spits wordt hoger. Zo’n 1,3 miljoen stekkerauto’s en ruim 620.000 extra warmtepompen vragen veel op dezelfde momenten.',
             'Per woning groeide de piek van zo’n 1,5 naar zo’n 5 kW, volgens Netbeheer Nederland, de brancheorganisatie van de netbeheerders. Een transformator, de kast in het netstation die de spanning omlaag brengt, is als een bus met een vast aantal stoelen: neemt elke woning meer stoelen in, dan passen er veel minder woningen in.',
@@ -2885,6 +3118,10 @@ export default {
           teach: [
             'Aan de opwekkant groeide het vermogen aan zonnepanelen sinds 2015 van zo’n 1,5 GW naar bijna 29 GW, ruim negentien keer zoveel. In 2024 kwam voor het eerst meer dan de helft (54%) van de stroom uit hernieuwbare bronnen, zoals zon en wind.',
             'Op zonnige middagen produceert Nederland soms meer dan het verbruikt. Dan stroomt het “verkeerd om”: van woonwijken omhoog naar het hoogspanningsnet. Het net is oorspronkelijk gebouwd voor stroom van de centrale naar de wijk, niet andersom.\n\nVeel zonneparken liggen bovendien waar het net van oudsher dun is, op het platteland. Daar loopt de invoeding het eerst tegen de grens.',
+          ],
+          why: [
+            'Panelen leveren alleen als de zon schijnt, en dan allemaal tegelijk. Veel panelen bij weinig verbruik leveren meer dan de woningen gebruiken, dus het overschot moet het net op. Daarom loopt de piek op zonnige middagen de andere kant op.',
+            'Het net is ontworpen voor een verwachte richting: van de centrale naar de wijk. Teruglevering belast kabels en stations op andere momenten en plekken, en op het platteland, waar het net dun is, raakt de grens het eerst.',
           ],
           simpler: [
             'Sinds 2015 groeiden zonnepanelen van zo’n 1,5 GW naar bijna 29 GW, als een beekje dat een rivier wordt. In 2024 was voor het eerst meer dan de helft (54%) van onze stroom hernieuwbaar, zoals zon en wind.',
@@ -2899,6 +3136,10 @@ export default {
             'Wat er gebeurt: het Landelijk Actieprogramma Netcongestie (LAN), sinds eind 2022, bundelt de aanpak van het Rijk, de netbeheerders, de ACM (de toezichthouder) en de provincies en gemeenten: sneller bouwen, het net beter benutten, slimmer verdelen.',
             'Om te bouwen moet je weten wat er komt. Netbeheerders werken daarom met scenario’s: verhalen over hoe de vraag in 2030 tot 2050 kan uitpakken, bijvoorbeeld hoeveel warmtepompen er komen. Een scenario is geen voorspelling: de echte vraag kan hoger of lager uitvallen. Investeringsplannen rekenen met zulke scenario’s, zoals de Integrale Infrastructuurverkenning 2030–2050 (II3050).\n\nToch groeit de vraag sneller dan er gebouwd kan worden: een uitbreiding in het hoogspanningsnet duurt al gauw zes tot tien jaar. Wie pas begint als de aanvragen binnen zijn, begint dus te laat.',
           ],
+          why: [
+            'Bouwen vraagt regels en geld van het Rijk, tarieven van de ACM, bouwwerk van de netbeheerders en ruimte en vergunningen van provincies en gemeenten. Lopen die niet in dezelfde pas, dan wacht de ene op de andere.',
+            'Bouwen duurt jaren, dus je bouwt voor een vraag die er nog niet is. Niemand weet vooraf hoe de vraag uitpakt, dus rekent men met scenario’s, elk een verhaal over hoe de wereld kan lopen.',
+          ],
           simpler: [
             'Het Landelijk Actieprogramma Netcongestie (LAN) is een gezamenlijk plan, zoals een buurt die samen een dijk aanpakt: het Rijk, de netbeheerders, de ACM en de provincies en gemeenten werken sinds eind 2022 samen aan sneller bouwen, het net beter benutten en slimmer verdelen.',
             'Netbeheerders plannen met scenario’s over de vraag in 2030 tot 2050, zoals een bouwer die rekent met een goed, een gemiddeld en een slecht jaar. Een scenario is geen voorspelling: de echte vraag kan hoger of lager zijn. Een uitbreiding in het hoogspanningsnet duurt zes tot tien jaar, dus wie pas begint als de aanvragen binnen zijn, begint te laat.',
@@ -2911,6 +3152,10 @@ export default {
           teach: [
             'De kern van het dilemma: bouw je voor wat zeker is, of voor wat waarschijnlijk komt? Anticiperend investeren (anticipatory investment) bouwt vooruit, met het risico van kabels die jaren ongebruikt blijven; wachten op zekerheid betekent wachtrijen. Voor ongebruikt net betalen klanten via hun tarief mee.\n\nDe ACM zegt dat het nieuwe methodebesluit alle nodige investeringen mogelijk maakt. Dat besluit bepaalt hoeveel een netbeheerder via de tarieven mag ophalen, dus ook hoeveel hij mag bouwen.',
             'Intussen verschuift het probleem. Warmtepompen draaien het hardst op koude winteravonden, dus een korte avondpiek wordt een lange koude winteravond van vele uren. Flexibiliteit, belasting schuiven naar een rustiger moment, helpt dan minder: bij een piek van twee uur kun je belasting naar daarna schuiven, bij een piek van acht uur is er weinig “daarna”.',
+          ],
+          why: [
+            'Het is een afweging tussen twee fouten. Bouw je te vroeg, dan betaal je voor ongebruikt net; bouw je te laat, dan wachten klanten jaren. Bouwen duurt zo lang dat je niet kunt bijsturen als je de vraag ziet komen.',
+            'Een warmtepomp draait zolang het koud is, en dat kan de hele avond zijn. Een piek van twee uur kun je verschuiven, maar een piek van acht uur laat geen rustig moment erna over.',
           ],
           simpler: [
             'Bouw je voor wat zeker is of voor wat waarschijnlijk komt? Vooruit bouwen is een school neerzetten voordat de wijk vol zit: lukt het niet, dan liggen er jaren lege kabels. Wachten betekent wachtrijen. Klanten betalen via hun tarief ook voor een net dat nog leeg is. De ACM zegt dat het nieuwe methodebesluit alle nodige investeringen mogelijk maakt.',
@@ -2931,6 +3176,10 @@ export default {
             ask: 'De verbouwing loopt in fasen over tien jaar. Adviseer je alles in één keer te verzwaren, of stap voor stap, en wat vraag je eerst?',
             reveal: 'Die groei vraagt zo’n acht netstations van 400 kVA in plaats van vier, of vijf van 630 kVA, plus zwaardere kabels in de straat.\n\nDe keuze: alles in één keer verzwaren tijdens de gasvrije verbouwing (de straat gaat toch open), of stap voor stap meegroeien met het tempo van de warmtepompen. Stap voor stap volgt de echte vraag en voorkomt stations die jaren ongebruikt staan. En 5 kW is een gemiddelde: goed geïsoleerde huizen en slim laden kunnen het lager maken. Vraag dus eerst hoe snel de warmtepompen echt komen, en welke signalen ons dat op tijd vertellen.',
           },
+          why: [
+            'Elke nieuwe warmtepomp, laadpaal en zonnepaneel is een aansluiting of verzwaring die iemand moet doen. De vraag naar werk groeit dus mee met de transitie, terwijl monteurs schaars zijn.',
+            'Dezelfde monteurs en transformatoren zijn nodig voor alle ambities tegelijk. Doe je alles tegelijk, dan wacht elk project op het schaarse materiaal van het andere, dus volgorde bepalen is net zo belangrijk als tempo maken.',
+          ],
           simpler: [
             'Voor een consultant is de energietransitie geen achtergrond maar de werkvoorraad, zoals een aannemer in een stad vol bouwplaatsen: meer aansluitingen, meer verzwaringen en schaarse monteurs.',
             'Het is als een verhuizing waarbij alle meubels tegelijk door één deur moeten. Industrie, woningen, wind op zee, waterstof en woningbouw willen allemaal net, terwijl monteurs en materiaal schaars zijn. Prioriteren en tempo horen dus bij elkaar. De vraag: welk scenario zit onder dit plan, en wat als het hoger of lager uitvalt?',
