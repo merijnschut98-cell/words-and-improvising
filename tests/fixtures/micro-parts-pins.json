@@ -1900,6 +1900,30 @@
       "target",
       "rules",
       "batch"
+    ],
+    "eng.process.batch": [
+      "cycle",
+      "levers",
+      "bottleneck",
+      "reports"
+    ],
+    "eng.process.scaleup": [
+      "cube",
+      "heat",
+      "mixing",
+      "stirrer"
+    ],
+    "eng.process.scheduling": [
+      "week",
+      "volume",
+      "order",
+      "plan"
+    ],
+    "eng.process.debottleneck": [
+      "profile",
+      "options",
+      "utilities",
+      "proven"
     ]
   }
 }

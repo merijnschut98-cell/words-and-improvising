@@ -40,6 +40,8 @@
     "eng.process.variables#r1": "13,200 kg/h mass flow sum (12 m3/h x 1,100 kg/m3), now: what you need besides the volume flow to know a mass flow (the density)",
     "eng.process.mass#r0": "416.7 kg/h dryer sum (500 kg/h at 20% water, 4% water out), now: which quantity to follow to find the dried-powder flow (the solids, which pass through untouched)",
     "eng.process.energy#r0": "35 kWh sum (500 kg x 4.2 x 60 degrees / 3,600), now: what happens to the heating energy when the mass doubles at the same temperature rise (it doubles: Q = m x cp x dT)",
-    "eng.process.energy#r1": "240 kW heater power sum (3 kg/s x 4.0 x 20 degrees), now: what happens to the heater power when the flow rises by half at the same temperature rise (it rises by half: power follows the mass flow)"
+    "eng.process.energy#r1": "240 kW heater power sum (3 kg/s x 4.0 x 20 degrees), now: what happens to the heater power when the flow rises by half at the same temperature rise (it rises by half: power follows the mass flow)",
+    "eng.process.batch#r0": "36,000 kg/day sum (24 h / 4 h cycle x 6,000 kg), now: what happens to the daily output when a lab wait is added to every cycle (it falls: capacity is batch size over cycle time)",
+    "eng.process.batch#r1": "14.3% output gain sum (cleaning from 60 to 30 minutes in a 240-minute cycle), now: what speeds up the cycle without touching the reaction (a faster lab test or an inline measurement)"
   }
 }

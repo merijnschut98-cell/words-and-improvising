@@ -2273,34 +2273,95 @@ export default {
           why: 'De output hangt af van de totale cyclustijd, hier 300 minuten; elke minuut telt even zwaar.',
         },
       ],
-      teach: [
-        'Een batchvat produceert in cycli. De batchcyclustijd is alles tussen twee starts: vullen, opwarmen, reageren of mengen, afkoelen, legen, reinigen, en het wachten op een operator, een labuitslag of een vrije tank verderop.\n\nCapaciteit per vat = batchgrootte / cyclustijd. Een cyclus van 5 uur met 4 ton geeft 0,8 ton per uur, zo’n 19 ton per dag als hij dag en nacht draait.',
-        'Elke minuut in de cyclus telt even zwaar. Engineers willen graag de reactie korter maken, maar vullen, legen, reinigen en wachten nemen vaak een derde van de cyclus in en zijn makkelijker in te korten.\n\nTwee grote: QC-vrijgave, de goedkeuring van het lab voordat een batch door mag, en CIP, cleaning in place: tanks en leidingen spoelen met heet water en reinigingsmiddel zonder ze uit elkaar te halen. Snellere labtests, een inline meting in de leiding of een korter CIP-programma leveren capaciteit op.',
-        'Met meerdere vaten achter elkaar is de bottleneck de stap die de hele fabriek beperkt: die met de langste tijd per batch, als je de tijd van elke stap eerst deelt door het aantal parallelle vaten in die stap.\n\nEen reactor van 6 uur die een filter van 3 uur voedt, geeft één batch per 6 uur. Zet er een tweede reactor naast en de fabriek maakt elke 3 uur een batch, zolang het filter het bijhoudt.',
-        'Batchbesturing volgt vaak een standaard die ISA-88 heet: een recept is opgebouwd uit kleine stappen, die elk een fase heten (doseren, opwarmen, aanhouden, overpompen), met instelwaarden, uitgevoerd door het besturingssysteem.\n\nHet besturingssysteem legt elke fase vast in een batchrapport (batch report). Vraag naar de echte tijd per fase over de laatste 50 batches. Het verschil tussen de snelste en de traagste batches is vaak de grootste capaciteitswinst op de hele locatie.',
-        'Experts discussiëren over reinigen: na elke batch, of eerst een campagne van meerdere batches van hetzelfde product? Campagnes sparen CIP-tijd, maar vragen bewijs dat het hygiënisch blijft en langere opslag.\n\nTypische valkuil: vaten die vol staan bij de ploegwissel of in pauzes, omdat niemand de volgende fase start. Scherpe vraag: “Hoeveel minuten per batch staat dit vat te wachten op een mens, het lab of een vrije tank?”',
+      parts: [
+        {
+          id: 'cycle',
+          title: 'De batchcyclus',
+          teach: [
+            'Een batchvat produceert in cycli. De batchcyclustijd is alles tussen twee starts: vullen, opwarmen, reageren of mengen, afkoelen, legen, reinigen, en het wachten op een operator, een labuitslag of een vrije tank verderop.\n\nCapaciteit per vat = batchgrootte / cyclustijd. Een cyclus van 5 uur met 4 ton geeft 0,8 ton per uur, zo’n 19 ton per dag als hij dag en nacht draait.',
+          ],
+          why: [
+            'Een vat start pas een nieuwe batch als de vorige klaar is en het vat leeg en schoon is. Ook wachten houdt het vat bezet. De lengte van het hele rondje bepaalt dus hoeveel batches er in een dag passen.',
+          ],
+          simpler: [
+            'Denk aan een veerboot. De tijd van een rondje is niet alleen het varen, maar ook inladen, uitladen en wachten op de volgende afspraak. Per dag haalt de boot zoveel rondjes als er in de dag passen.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'levers',
+          title: 'Waar je tijd wint',
+          teach: [
+            'Elke minuut in de cyclus telt even zwaar. Engineers willen graag de reactie korter maken, maar vullen, legen, reinigen en wachten nemen vaak een derde van de cyclus in en zijn makkelijker in te korten.\n\nTwee grote: QC-vrijgave, de goedkeuring van het lab voordat een batch door mag, en CIP, cleaning in place: tanks en leidingen spoelen met heet water en reinigingsmiddel zonder ze uit elkaar te halen. Snellere labtests, een inline meting in de leiding of een korter CIP-programma leveren capaciteit op.',
+          ],
+          why: [
+            'Het vat levert alleen product tijdens het reageren, de rest van de cyclus staat het vol of leeg te wachten. Elke minuut die je daar wint, is een minuut extra voor de volgende batch, net zoals een minuut reactietijd.',
+          ],
+          simpler: [
+            'Denk aan een bezorger. De rit zelf is zelden sneller te maken, maar parkeren, bellen en wachten op de klant wel. Elke minuut die je daar wint, telt even zwaar als een minuut op de weg.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'bottleneck',
+          title: 'De bottleneck in een keten',
+          teach: [
+            'Met meerdere vaten achter elkaar is de bottleneck de stap die de hele fabriek beperkt: die met de langste tijd per batch, als je de tijd van elke stap eerst deelt door het aantal parallelle vaten in die stap.\n\nEen reactor van 6 uur die een filter van 3 uur voedt, geeft één batch per 6 uur. Zet er een tweede reactor naast en de fabriek maakt elke 3 uur een batch, zolang het filter het bijhoudt.',
+          ],
+          why: [
+            'Een batch kan niet sneller de fabriek uit dan de traagste stap hem doorlaat. Een extra vat in die stap laat er meer tegelijk doorheen, tot een andere stap de grens wordt.',
+          ],
+          simpler: [
+            'Denk aan een keuken waar de koks de gerechten klaarmaken en een afwasser ze afwast. Hoe snel de koks ook zijn, het gaat net zo snel als de afwasser. Komt er een extra kok bij, dan blijft de afwasser de grens.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'reports',
+          title: 'Echte tijden en campagnes',
+          teach: [
+            'Batchbesturing volgt vaak een standaard die ISA-88 heet: een recept is opgebouwd uit kleine stappen, die elk een fase heten (doseren, opwarmen, aanhouden, overpompen), met instelwaarden, uitgevoerd door het besturingssysteem.\n\nHet besturingssysteem legt elke fase vast in een batchrapport (batch report). Vraag naar de echte tijd per fase over de laatste 50 batches. Het verschil tussen de snelste en de traagste batches is vaak de grootste capaciteitswinst op de hele locatie.',
+            'Experts discussiëren over reinigen: na elke batch, of eerst een campagne van meerdere batches van hetzelfde product? Campagnes sparen CIP-tijd, maar vragen bewijs dat het hygiënisch blijft en langere opslag.\n\nTypische valkuil: vaten die vol staan bij de ploegwissel of in pauzes, omdat niemand de volgende fase start. Scherpe vraag: “Hoeveel minuten per batch staat dit vat te wachten op een mens, het lab of een vrije tank?”',
+          ],
+          why: [
+            'Een recept uit vaste fasen laat het besturingssysteem elke fase een tijd geven. Daardoor staat de echte duur per fase in het batchrapport, en zie je waar de ene batch tijd verliest ten opzichte van de andere.',
+            'Bij een campagne blijft het vat tussen batches van hetzelfde product ongereinigd, dus de reinigingstijd vervalt. Het risico is dat er restproduct achterblijft, daarom is bewijs nodig. Een vat dat vol staat te wachten, maakt niets.',
+          ],
+          simpler: [
+            'Denk aan een recept in een kookboek. Het bestaat uit kleine stappen: afwegen, roeren, laten sudderen. Schrijf je bij elke stap de echte tijd op, dan zie je na een tijdje koken waar de ene batch veel langer duurt dan de andere.',
+            'Denk aan een bakker die broden van hetzelfde deeg achter elkaar bakt. De oven hoeft tussendoor niet schoon. Dat scheelt tijd, maar je moet dan wel zeker weten dat er niets blijft hangen en niets verbrandt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een mengvat voor verf maakt 3.000 kg per batch. Cyclus: vullen 40 minuten, dispergeren 90 (het pigmentpoeder fijn verdelen in de vloeistof), wachten op het QC-monster 50, bijstellen 20, aftappen 60, reinigen 40: 300 minuten. Capaciteit: 3.000 kg / 5 uur = 600 kg per uur. Het wachten op QC duurt lang omdat het lab de hele locatie bedient.\n\nEen inline viscositeitsmeter (die meet in de leiding hoe dik de verf is) plus een vast spoedmoment voor monsters brengt het wachten terug naar 15 minuten. Nieuwe cyclus: 265 minuten, dus 3.000 / 4,417 uur = 679 kg per uur: 13% meer uit hetzelfde vat, zonder aan het dispergeren te komen.',
+          },
+          film: true,
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een mengvat voor verf maakt 3.000 kg per batch. Cyclus: vullen 40 minuten, dispergeren 90 (het pigmentpoeder fijn verdelen in de vloeistof), wachten op het QC-monster 50, bijstellen 20, aftappen 60, reinigen 40: 300 minuten. Capaciteit: 3.000 kg / 5 uur = 600 kg per uur. Het wachten op QC duurt lang omdat het lab de hele locatie bedient.\n\nEen inline viscositeitsmeter (die meet in de leiding hoe dik de verf is) plus een vast spoedmoment voor monsters brengt het wachten terug naar 15 minuten. Nieuwe cyclus: 265 minuten, dus 3.000 / 4,417 uur = 679 kg per uur: 13% meer uit hetzelfde vat, zonder aan het dispergeren te komen.',
-      },
       said: 'Wat engineers zeggen: “De reactor is niet traag. Hij staat elke batch 50 minuten op het lab te wachten.”',
       recall: [
         {
-          q: 'Een vat maakt batches van 6.000 kg. Eén volledige cyclus, van begin vullen tot het volgende begin vullen, duurt 4 uur. Het draait 24 uur per dag zonder onderbrekingen. Hoeveel kg maakt het per dag?',
-          number: 36000,
-          tolerance: 100,
-          unit: 'kg/dag',
-          hint: 'Tel eerst de batches per dag: uren per dag gedeeld door de cyclustijd.',
-          why: '24 / 4 = 6 batches per dag × 6.000 kg = 36.000 kg.',
+          q: 'Een vat maakt batches van 6.000 kg met een cyclus van 4 uur. De fabriek voegt aan elke cyclus een uur wachten op het lab toe. Wat gebeurt er met de output per dag?',
+          why: 'Capaciteit is batchgrootte gedeeld door cyclustijd. Een langere cyclus betekent minder batches per dag, ook als het vat in die tijd alleen wacht.',
+          options: [
+            'Ze blijft gelijk, want de batchgrootte is gelijk',
+            'Ze stijgt, want het product wordt beter gecontroleerd',
+            'Ze daalt, want er passen minder batches in een dag',
+            'Ze blijft gelijk, want het lab hoort niet bij het werk van de reactor',
+          ],
+          answer: 'Ze daalt, want er passen minder batches in een dag',
         },
         {
-          q: 'Een vat maakt batches van 6.000 kg met een cyclus van 240 minuten. Het reinigen gaat van 60 naar 30 minuten en verder verandert er niks. Met hoeveel procent stijgt de output per dag?',
-          number: 14.3,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Het aantal batches per dag schaalt met 1 / cyclustijd: deel de oude cyclus door de nieuwe, kortere.',
-          why: 'De cyclus gaat van 240 naar 210 minuten; 240 / 210 = 1,143, dus zo’n 14,3% meer batches per dag. (Niet 30 / 240 = 12,5%: je deelt door de nieuwe, kortere cyclus.)',
+          q: 'Een vat wacht elke batch op een labuitslag. Wat versnelt de cyclus zonder de reactie aan te raken?',
+          why: 'Het wachten op het lab zit in de cyclus maar is geen reactietijd. Een snellere test of inline meting haalt die wachttijd weg, en elke minuut daarvan is een minuut extra capaciteit.',
+          options: [
+            'Een kortere reactie door een hogere temperatuur',
+            'Een langer CIP-programma voor schonere tanks',
+            'Minder vaak monsters nemen, zodat het lab minder werk heeft',
+            'Een snellere labtest of een meting direct in de leiding',
+          ],
+          answer: 'Een snellere labtest of een meting direct in de leiding',
         },
         {
           q: 'Twee stappen achter elkaar, zelfde batchgrootte: één reactor van 6 uur per batch, daarna één filter van 2,5 uur per batch. Er komt een tweede, identieke reactor bij; beide delen het filter. Hoe vaak verlaat er nu op z’n best een batch de fabriek?',
@@ -2318,6 +2379,37 @@ export default {
           ],
           answer: 'Batchrapporten met de echte fasetijden over veel batches',
           why: 'Die laten zien waar de tijd echt heen gaat en hoe ver de trage batches van de snelle af zitten.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke dingen horen bij de batchcyclustijd van een vat? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het jaarlijkse overleg over het budget van de fabriek',
+            'Wachten op een labuitslag',
+            'Reinigen na de batch',
+            'Wachten op een vrije tank verderop',
+            'Vullen en opwarmen',
+          ],
+          answers: [
+            'Wachten op een labuitslag',
+            'Reinigen na de batch',
+            'Wachten op een vrije tank verderop',
+            'Vullen en opwarmen',
+          ],
+          why: 'De cyclustijd is alles tussen twee starts, ook het wachten. Een budgetoverleg houdt het vat niet bezet.',
+        },
+        {
+          q: 'Koppel elke term aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['QC-vrijgave', 'De goedkeuring van het lab voordat een batch door mag'],
+            ['CIP', 'Tanks en leidingen spoelen zonder ze uit elkaar te halen'],
+            ['Fase', 'Een kleine stap uit een recept, zoals doseren'],
+            ['Batchrapport', 'Het vastgelegde tijdverloop van elke fase'],
+          ],
+          why: 'QC-vrijgave en CIP zijn twee grote tijdposten in de cyclus. Fasen en het batchrapport laten zien hoe lang elke stap echt duurt.',
         },
       ],
       situation: {
@@ -2366,17 +2458,71 @@ export default {
           why: 'Oppervlak groeit met de maat in het kwadraat (2 × 2 = 4), volume met de maat tot de derde (2 × 2 × 2 = 8).',
         },
       ],
-      teach: [
-        'Een recept dat werkt in een glazen kolf van 2 liter gaat vaak mis in een reactor van 10 m³ (10.000 liter). Opschalen is de weg van lab via proeffabriek naar productie, en het gaat mis op wat niet evenredig meegroeit: warmteoverdracht (heat transfer), menging en tijd.\n\nEen proeffabriek is een kleine installatie die op de productie lijkt, vaak 50 tot 500 liter, om een proces te testen voordat het op volle schaal gaat.',
-        'Volume groeit met de maat tot de derde, oppervlak met de maat in het kwadraat. Maak een vat in elke maat tien keer groter en het volume wordt 1.000 keer zo groot, het wandoppervlak maar 100 keer. De oppervlak-volumeverhouding, oppervlak per m³, wordt tien keer kleiner: per kg product is er tien keer minder koeloppervlak.\n\nDe meeste reactoren koel je via een mantel: een dubbele wand waar koelwater tussen de twee huiden stroomt.',
-        'Een reactie die warmte afgeeft heet exotherm. In een kolf is die makkelijk te beheersen; in de fabriek kan hij oververhitten.\n\nHet gevaar is een runaway, een op hol geslagen reactie: warmer maakt de reactie sneller, sneller geeft meer warmte, tot de druk oploopt en een veiligheidsklep of breekplaat (een dunne plaat die bij een vaste druk openscheurt) opengaat. Fabrieken voorkomen dat met koelspiralen, externe koelers, of door een van de reagerende grondstoffen langzaam te doseren zodat hij reageert terwijl hij erin gaat.',
-        'Mengtijd groeit met de schaal. In een kolf is alles in een paar seconden gemengd; in een grote tank kan dat een minuut of langer duren.\n\nLoopt een reactie sneller dan de menging, dan krijg je plaatselijk hete plekken of een overmaat van een grondstof, en daarmee bijproducten (by-products): ongewenste stoffen die opbrengst en kwaliteit drukken. Waar je doseert, het type roerder en het toerental doen er in de fabriek meer toe dan in het lab.',
-        'Experts discussiëren over hoe je een roerder opschaalt: gelijk vermogen per m³ houden, of gelijke snelheid van de bladpunten (tipsnelheid)? Allebei kan niet, en de keuze verandert de menging en hoe hard het product wordt belast.\n\nOpschalen gaat dus in stappen, met proefbatches en extra monsters bij elke stap. Handige vragen: “Wat is hier de traagste stap: de reactie, de warmteafvoer of de menging?” en “Wat is er veranderd tussen de proeffabriek en de fabriek?”',
+      parts: [
+        {
+          id: 'cube',
+          title: 'Volume en oppervlak',
+          teach: [
+            'Een recept dat werkt in een glazen kolf van 2 liter gaat vaak mis in een reactor van 10 m³ (10.000 liter). Opschalen is de weg van lab via proeffabriek naar productie, en het gaat mis op wat niet evenredig meegroeit: warmteoverdracht (heat transfer), menging en tijd.\n\nEen proeffabriek is een kleine installatie die op de productie lijkt, vaak 50 tot 500 liter, om een proces te testen voordat het op volle schaal gaat.',
+            'Volume groeit met de maat tot de derde, oppervlak met de maat in het kwadraat. Maak een vat in elke maat tien keer groter en het volume wordt 1.000 keer zo groot, het wandoppervlak maar 100 keer. De oppervlak-volumeverhouding, oppervlak per m³, wordt tien keer kleiner: per kg product is er tien keer minder koeloppervlak.\n\nDe meeste reactoren koel je via een mantel: een dubbele wand waar koelwater tussen de twee huiden stroomt.',
+          ],
+          why: [
+            'Wat in een kolf werkt, werkt in een tank anders, omdat niet alles even snel meegroeit. De warmte, de menging en de tijd veranderen met de schaal, en juist daar zit het risico.',
+            'Het volume groeit met de maat tot de derde macht, het oppervlak maar met het kwadraat. Per kilo product is er dus minder wand om warmte door af te voeren.',
+          ],
+          simpler: [
+            'Denk aan een recept voor een gezin dat je opeens voor een hele school moet koken. Pan, vuur en roeren werken anders in het groot. Wat in de kleine keuken goed ging, loopt in de kantine mis op warmte en mengen.',
+            'Denk aan een cupcake en een grote taart met dezelfde vorm. Een cupcake is snel gaar, want de warmte komt overal dichtbij. In de grote taart zit meer deeg per stukje korst, dus het midden blijft lang rauw.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'heat',
+          title: 'Warmte en op hol slaan',
+          teach: [
+            'Een reactie die warmte afgeeft heet exotherm. In een kolf is die makkelijk te beheersen; in de fabriek kan hij oververhitten.\n\nHet gevaar is een runaway, een op hol geslagen reactie: warmer maakt de reactie sneller, sneller geeft meer warmte, tot de druk oploopt en een veiligheidsklep of breekplaat (een dunne plaat die bij een vaste druk openscheurt) opengaat. Fabrieken voorkomen dat met koelspiralen, externe koelers, of door een van de reagerende grondstoffen langzaam te doseren zodat hij reageert terwijl hij erin gaat.',
+          ],
+          why: [
+            'Een exotherme reactie geeft warmte af, en warmte maakt de reactie sneller. Wordt de warmte niet snel genoeg afgevoerd, dan versnelt de reactie zichzelf. In de fabriek is er per kilo minder wand, dus gebeurt dat daar eerder.',
+          ],
+          simpler: [
+            'Denk aan een microfoon die te dicht bij de speaker staat. Het geluid wordt luider, de microfoon vangt het op en dat maakt het weer luider. Zo versterkt een reactie die warmte afgeeft zichzelf als de warmte blijft hangen.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'mixing',
+          title: 'Mengen kost tijd',
+          teach: [
+            'Mengtijd groeit met de schaal. In een kolf is alles in een paar seconden gemengd; in een grote tank kan dat een minuut of langer duren.\n\nLoopt een reactie sneller dan de menging, dan krijg je plaatselijk hete plekken of een overmaat van een grondstof, en daarmee bijproducten (by-products): ongewenste stoffen die opbrengst en kwaliteit drukken. Waar je doseert, het type roerder en het toerental doen er in de fabriek meer toe dan in het lab.',
+          ],
+          why: [
+            'Een mengstroom moet de hele tank rondgaan, en een grotere tank heeft een langere weg. Zolang het mengen nog loopt, zit er plaatselijk te veel grondstof, en die reageert tot bijproduct.',
+          ],
+          simpler: [
+            'Denk aan een druppel kleurstof in een glas water. Met een lepel is het snel gemengd. In een grote ton water duurt het veel langer, en tot die tijd zijn er donkere plekken waar de kleurstof nog geconcentreerd zit.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'stirrer',
+          title: 'Een roerder opschalen',
+          teach: [
+            'Experts discussiëren over hoe je een roerder opschaalt: gelijk vermogen per m³ houden, of gelijke snelheid van de bladpunten (tipsnelheid)? Allebei kan niet, en de keuze verandert de menging en hoe hard het product wordt belast.\n\nOpschalen gaat dus in stappen, met proefbatches en extra monsters bij elke stap. Handige vragen: “Wat is hier de traagste stap: de reactie, de warmteafvoer of de menging?” en “Wat is er veranderd tussen de proeffabriek en de fabriek?”',
+          ],
+          why: [
+            'Een groter vat vraagt grotere bladen. Houd je het vermogen per m³ gelijk, dan lopen de bladpunten sneller; houd je de snelheid gelijk, dan daalt het vermogen per m³. Allebei tegelijk kan niet.',
+          ],
+          simpler: [
+            'Denk aan een draaimolen. Maak je de draaimolen groter en laat je haar net zo snel draaien, dan gaat de rand veel harder. Houd je de randsnelheid gelijk, dan moet de draaimolen trager draaien. Allebei hetzelfde houden kan niet.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een reactie gaat van een labreactor van 10 liter naar een fabrieksreactor van 10 m³ met dezelfde vorm: het volume wordt 1.000 keer zo groot en het wandoppervlak 100 keer. In het lab gaf een uur doseren 0,5 kW warmte, makkelijk af te voeren.\n\nStel dat de grondstof meteen reageert zodra hij erin gaat, zodat de warmteproductie het doseertempo volgt. In de fabriek geeft dezelfde doseertijd dan 500 kW. De mantel heeft 25 m² en voert hooguit 250 kW af.\n\nDe fabriek moet het doseren dus minstens twee keer zo lang laten duren, en met marge nog langer: in 2,5 uur is de warmte zo’n 200 kW. De batch duurt dan minstens anderhalf uur langer: een opschaalkost die in de capaciteitsplanning hoort.',
+          },
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een reactie gaat van een labreactor van 10 liter naar een fabrieksreactor van 10 m³ met dezelfde vorm: volume × 1.000, dus elke maat × 10 en het wandoppervlak × 100. In het lab gaf een uur doseren 0,5 kW warmte, makkelijk af te voeren.\n\nStel dat de grondstof meteen reageert zodra hij erin gaat, zodat de warmteproductie het doseertempo volgt. In de fabriek geeft dezelfde doseertijd 1.000 × 0,5 = 500 kW. De mantel heeft 25 m² en voert bij vol koelwater hooguit 10 kW per m² af: 250 kW.\n\nTwee keer zo langzaam doseren, in 2 uur, halveert de warmteproductie naar 250 kW: precies de grens van de mantel, zonder marge. Dus doseert de fabriek in 2,5 uur of langer, met zo’n 200 kW. De batch duurt minstens anderhalf uur langer: een opschaalkost die in de capaciteitsplanning hoort.',
-      },
       said: 'Wat engineers zeggen: “In het lab is menging hooguit de beperking. In de fabriek is het de warmte, dus de mantel bepaalt hoe snel we doseren.”',
       recall: [
         {
@@ -2414,6 +2560,42 @@ export default {
           ],
           answer: 'Plaatselijk een overmaat grondstof en hete plekken, dus meer bijproducten',
           why: 'Waar de grondstof binnenkomt, reageert die al voordat hij is verdeeld.',
+        },
+        {
+          q: 'Een team schaalt een roerder op en wil zowel het vermogen per m³ als de snelheid van de bladpunten gelijk houden aan het lab. Wat merkt het?',
+          options: [
+            'Dat beide vanzelf gelijk blijven als het vat dezelfde vorm houdt',
+            'Dat de bladpunten vanzelf even snel blijven maar het vermogen per m³ daalt',
+            'Dat het met een grotere motor allebei lukt',
+            'Dat beide niet tegelijk kunnen, dus het team kiest wat het behoudt',
+          ],
+          answer: 'Dat beide niet tegelijk kunnen, dus het team kiest wat het behoudt',
+          why: 'Bij gelijk vermogen per m³ lopen de bladpunten sneller, bij gelijke tipsnelheid daalt het vermogen per m³. Het team moet dus kiezen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een vat wordt in elke maat groter, met dezelfde vorm. Koppel elke grootheid aan wat ermee gebeurt.',
+          kind: 'match',
+          pairs: [
+            ['Volume', 'Groeit met de maat tot de derde'],
+            ['Wandoppervlak', 'Groeit met de maat in het kwadraat'],
+            ['Koeloppervlak per kg product', 'Wordt kleiner'],
+            ['Mengtijd', 'Wordt langer'],
+          ],
+          why: 'Het volume groeit sneller dan het oppervlak, dus per kg product is er minder wand om te koelen. Een grotere tank heeft ook een langere weg om te mengen.',
+        },
+        {
+          q: 'Een reactie die warmte afgeeft slaat in de fabriek op hol. Zet de gebeurtenissen in de volgorde waarin ze elkaar versterken.',
+          kind: 'order',
+          items: [
+            'De reactie geeft warmte af',
+            'De warmte wordt niet snel genoeg afgevoerd',
+            'De temperatuur stijgt en de reactie gaat sneller',
+            'Er komt nog meer warmte vrij',
+            'De druk loopt op en een breekplaat gaat open',
+          ],
+          why: 'Warmte maakt de reactie sneller en meer reactie geeft meer warmte. Zonder genoeg koeling loopt dat uit op een drukstijging waar de veiligheidsvoorziening op let.',
         },
       ],
       situation: {
@@ -2467,19 +2649,73 @@ export default {
           why: 'Draai je het allergeenproduct als laatste, in één run, dan heb je maar één lange reiniging nodig, aan het eind.',
         },
       ],
-      teach: [
-        'De meeste batchfabrieken maken meerdere producten op gedeelde vaten, en de reiniging hangt af van wat ervoor kwam. De module Capaciteit en flow behandelt dat als volgordeafhankelijke omstelling, met de omstelmatrix en het productwiel. In voedingsbedrijven zijn allergenen het lastigste geval.\n\nEen allergeen is een stof die bij gevoelige mensen een reactie kan geven; EU-verordening 1169/2011 noemt er 14 die vermeld moeten worden, zoals noten, melk en granen met gluten. Van een product met allergeen naar een zonder vraagt een volledige reiniging.',
-        'Planners tekenen de week als een Gantt-diagram (Gantt chart): één rij per vat, een balk voor elke batch en elke reiniging langs een tijdlijn. Je ziet meteen waar vaten op elkaar wachten.\n\nOverlap is de truc. Voorafwegen bereidt de grondstoffen voor de volgende batch voor terwijl de huidige nog in het vat zit. Dan duurt het vullen minuten in plaats van een uur, en wordt de cyclus korter.',
-        'Elk vat heeft een werkvolume: het bereik tussen de minimale vulling, waarbij de roerder onder staat en de sensoren werken, en de maximale vulling, die ruimte laat voor schuim en uitzetting. Het datablad van het vat geeft het.\n\nEen order die niet past, kost capaciteit. 20 m³ in een vat met hooguit 8 m³ per batch vraagt 3 batches, die samen 24 m³ hadden kunnen bevatten.',
-        'Allergeenvolgorde zet allergeenvrije producten eerst en allergeenproducten als laatste, en groepeert de allergeenproducten in één run. Na de volledige reiniging controleert de site of die gewerkt heeft, bijvoorbeeld met een swabtest op allergeenresten.\n\nDezelfde logica werkt voor kleuren, smaken en koosjere of biologische productie: zet het gevoeligste product direct na de volledige reiniging.',
-        'Experts discussiëren over planningssoftware tegenover het whiteboard van de planner. Software kan veel randvoorwaarden aan; het whiteboard is waar de dienst echt naar kijkt. Allebei falen ze als ze de vrijgavetijd van het lab of de echte reinigingstijden negeren.\n\nTypische fout: een planning die op papier vol zit maar elke dag uitloopt omdat de volledige reiniging 4 uur duurt, niet de geplande 3. Scherpe vraag: “Welke wissel in onze volgorde kost de meeste uren, en kunnen we die naar het eind van de week schuiven?”',
+      parts: [
+        {
+          id: 'week',
+          title: 'De week plannen',
+          teach: [
+            'De meeste batchfabrieken maken meerdere producten op gedeelde vaten, en de reiniging hangt af van wat ervoor kwam: de tijd die een wissel kost, hangt af van de volgorde. In voedingsbedrijven zijn allergenen het lastigste geval.\n\nEen allergeen is een stof die bij gevoelige mensen een reactie kan geven; EU-verordening 1169/2011 noemt er 14 die vermeld moeten worden, zoals noten, melk en granen met gluten. Van een product met allergeen naar een zonder vraagt een volledige reiniging.',
+            'Planners tekenen de week als een Gantt-diagram (Gantt chart): één rij per vat, een balk voor elke batch en elke reiniging langs een tijdlijn. Je ziet meteen waar vaten op elkaar wachten.\n\nOverlap is de truc. Voorafwegen bereidt de grondstoffen voor de volgende batch voor terwijl de huidige nog in het vat zit. Dan duurt het vullen minuten in plaats van een uur, en wordt de cyclus korter.',
+          ],
+          why: [
+            'Een rest allergeen kan bij een gevoelig mens een reactie geven. Na een allergeenproduct moet het vat dus volledig schoon voor een product zonder. De andere kant op is een spoeling genoeg.',
+            'Op een Gantt-diagram ligt elke batch als balk op de tijdlijn, dus een gat of botsing tussen twee vaten is meteen zichtbaar. Voorafwegen haalt het wegen uit de cyclus, omdat het klaar is terwijl het vat nog bezet is.',
+          ],
+          simpler: [
+            'Denk aan een feest waar iemand een notenallergie heeft. Dezelfde snijplank voor noten en voor fruit is niet veilig, tenzij je de plank grondig schoonmaakt. Zo is het ook voor een vat dat tussen producten wisselt.',
+            'Denk aan een vliegtuig op het platform. Terwijl de passagiers uitstappen, staat het eten voor de volgende vlucht al klaar. Zo staat het toestel niet langer stil dan nodig. Voorafwegen werkt op dezelfde manier.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'volume',
+          title: 'Past de order in het vat?',
+          teach: [
+            'Elk vat heeft een werkvolume: het bereik tussen de minimale vulling, waarbij de roerder onder staat en de sensoren werken, en de maximale vulling, die ruimte laat voor schuim en uitzetting. Het datablad van het vat geeft het.\n\nEen order die niet past, kost capaciteit. 20 m³ in een vat met hooguit 8 m³ per batch vraagt 3 batches, die samen 24 m³ hadden kunnen bevatten.',
+          ],
+          why: [
+            'Onder de minimale vulling bereikt de roerder of de sensor het product niet, boven de maximale is er geen ruimte voor schuim en uitzetting. Een order die niet past, moet dus in delen, en elk deel bezet het vat volledig.',
+          ],
+          simpler: [
+            'Denk aan een blenderkan. Is er te weinig in, dan raken de messen het niet. Is de kan te vol, dan spat het over. Past je hoeveelheid niet, dan moet je in delen blenden en dat kost extra rondes.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'order',
+          title: 'Allergeenvolgorde',
+          teach: [
+            'Allergeenvolgorde zet allergeenvrije producten eerst en allergeenproducten als laatste, en groepeert de allergeenproducten in één run. Na de volledige reiniging controleert de site of die gewerkt heeft, bijvoorbeeld met een swabtest op allergeenresten.\n\nDezelfde logica werkt voor kleuren, smaken en koosjere of biologische productie: zet het gevoeligste product direct na de volledige reiniging.',
+          ],
+          why: [
+            'Een allergeen dat in een vat achterblijft, besmet het volgende product. Wie allergeenvrij eerst doet en de allergeenproducten groepeert, hoeft maar eenmaal volledig te reinigen. De swabtest laat zien dat die reiniging werkte.',
+          ],
+          simpler: [
+            'Denk aan schoonmaken met dezelfde doek: eerst de slaapkamer, dan de keuken, als laatste het toilet. Begin je bij het toilet, dan neem je het vuil overal mee naartoe. Zo gaat de vuilste klus altijd achteraan.',
+          ],
+          ask: ['r1', 'r2', 'c1'],
+        },
+        {
+          id: 'plan',
+          title: 'Waarom planningen uitlopen',
+          teach: [
+            'Experts discussiëren over planningssoftware tegenover het whiteboard van de planner. Software kan veel randvoorwaarden aan; het whiteboard is waar de dienst echt naar kijkt. Allebei falen ze als ze de vrijgavetijd van het lab of de echte reinigingstijden negeren.\n\nTypische fout: een planning die op papier vol zit maar elke dag uitloopt omdat de volledige reiniging 4 uur duurt, niet de geplande 3. Scherpe vraag: “Welke wissel in onze volgorde kost de meeste uren, en kunnen we die naar het eind van de week schuiven?”',
+          ],
+          why: [
+            'Op papier heeft een reiniging een vaste lengte, in het vat duurt hij zo lang als het vuil vraagt. Een planning met een te korte tijd loopt elke dag uit. Software die dat niet weet, maakt dezelfde fout.',
+          ],
+          simpler: [
+            'Denk aan een verhuisdag. Je plant te weinig tijd in voor het inpakken, dus elke klus erna schuift op. Aan het eind van de dag loopt alles uit, hoe vol de dag er op papier ook uitzag.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Eén mengvat heeft 120 uur per week. Er moeten 8 batches gewone saus en 4 batches notensaus in, van 6 uur per batch: 72 uur mengen. Een wissel vraagt een spoeling van 0,5 uur, behalve van noten naar gewoon: dat vraagt een allergeenreiniging van 3 uur.\n\nWisselt de planner af, gewoon en noten, vier keer, dan zijn er 4 allergeenreinigingen en 7 spoelingen: 87,5 uur. Met een campagne van eerst alle gewone saus en dan alle notensaus is er één allergeenreiniging: 80,5 uur.',
+            ask: 'Een klant vraagt om één extra batch deze week. Maakt het uit of dat gewone saus of notensaus is, en waar zet je hem?',
+            reveal: 'Zet hem bij zijn eigen groep: een extra gewone batch in de gewone run, een extra notenbatch in de notenrun. Dat kost zijn 6 uur mengen plus een spoeling van 0,5 uur: 6,5 uur, ruim binnen de 120 uur.\n\nZet je een gewone batch na de noten, dan breek je de campagne en heb je een extra allergeenreiniging nodig: 9,5 uur. Daarom krijgen allergeenproducten één vaste plek in de week.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Eén mengvat, 120 uur beschikbaar per week. Producten: gewone saus, 8 batches; notensaus, 4 batches; 6 uur per batch, dus 72 uur mengen. Elke wissel behalve noten-naar-gewoon vraagt een spoeling van 0,5 uur; noten-naar-gewoon vraagt een allergeenreiniging van 3 uur. In een week van 12 batches zitten 11 wissels.\n\nNu wisselt de planner af: gewoon, noten, gewoon, noten … vier keer, daarna vier keer gewoon. Dat geeft 4 wissels van noten naar gewoon en 7 spoelingen.',
-        ask: 'Hoeveel uur gebruikt het vat nu, en hoeveel met een campagne van eerst 8 keer gewoon en dan 4 keer noten, met één allergeenreiniging aan het eind van de week? Hoeveel uur komt er vrij?',
-        reveal: 'Nu: 72 + 4 × 3 + 7 × 0,5 = 72 + 12 + 3,5 = 87,5 uur.\n\nCampagne: 11 spoelingen × 0,5 = 5,5 uur, plus één allergeenreiniging van 3 uur vóór de gewone saus van volgende week: 72 + 5,5 + 3 = 80,5 uur. Vrij: 7 uur per week, ruimte voor één extra batch met zijn spoeling.',
-      },
       said: 'Wat engineers zeggen: “Noten gaan vrijdag als laatste. Eén grote reiniging per week in plaats van vier.”',
       recall: [
         {
@@ -2494,12 +2730,15 @@ export default {
           why: '20 m³ vraagt drie batches van hooguit 8 m³, die samen 24 m³ hadden kunnen bevatten. Een batch kost de volle cyclus, ook als de laatste maar half vol is, dus de half lege batch verspilt capaciteit.',
         },
         {
-          q: 'Een lijn wisselt 5 keer per week van een product met allergeen naar een allergeenvrij product, en elke wissel vraagt een allergeenreiniging van 3 uur. Een campagneplan brengt dat terug tot 1 wissel per week. Hoeveel uur per week komt er vrij?',
-          number: 12,
-          tolerance: 0.1,
-          unit: 'uur',
-          hint: 'Elke wissel die je vermijdt, spaart één volledige allergeenreiniging uit.',
-          why: '5 − 1 = 4 wissels vermeden × 3 uur = 12 uur per week.',
+          q: 'Een plan brengt de allergeenreinigingen op een lijn terug van vijf per week naar één. Wat beschrijft het effect het best?',
+          why: 'Een reiniging bezet het vat zonder dat er product uitkomt. Elke reiniging die je vermijdt, geeft dezelfde tijd terug aan productie.',
+          options: [
+            'De lijn draait sneller, want de reinigingen vertraagden de reactie',
+            'Vier volledige reinigingen worden productietijd op dezelfde lijn',
+            'Er verandert niets, want het reinigen moet toch een keer gebeuren',
+            'De batches worden groter, want het vat is schoner',
+          ],
+          answer: 'Vier volledige reinigingen worden productietijd op dezelfde lijn',
         },
         {
           q: 'Een vat maakt in één week producten in verschillende kleuren, met en zonder allergenen. Welke volgorderegel past daar het best bij?',
@@ -2522,6 +2761,41 @@ export default {
           ],
           answer: 'Het haalt de voorbereiding uit de cyclus van het vat, die korter wordt',
           why: 'De grondstoffen staan klaar voordat het vat vrij is, dus het vullen duurt minuten en het vat besteedt minder tijd per batch.',
+        },
+        {
+          q: 'Een planning ziet er op papier vol uit maar loopt elke dag uit. Wat is de meest waarschijnlijke oorzaak?',
+          options: [
+            'De operators werken te langzaam aan de batches zelf',
+            'De planningssoftware kan geen reinigingen inplannen',
+            'De volledige reiniging duurt in het vat langer dan de geplande tijd',
+            'Het werkvolume van het vat is te groot voor de orders',
+          ],
+          answer: 'De volledige reiniging duurt in het vat langer dan de geplande tijd',
+          why: 'Een reiniging die in werkelijkheid langer duurt dan op papier, schuift alles erna op. Zo loopt de planning elke dag een stuk verder uit.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Gantt-diagram', 'Per vat de batches en reinigingen langs een tijdlijn'],
+            ['Voorafwegen', 'Grondstoffen klaarzetten terwijl de vorige batch nog in het vat zit'],
+            ['Werkvolume', 'Het bereik tussen de minimale en de maximale vulling'],
+            ['Allergeen', 'Een stof die bij gevoelige mensen een reactie kan geven'],
+          ],
+          why: 'Het Gantt-diagram laat zien waar vaten wachten, voorafwegen haalt tijd uit de cyclus en het werkvolume begrenst de ordergrootte. Het allergeen bepaalt hoe streng de reiniging is.',
+        },
+        {
+          q: 'Je plant een week met en zonder allergeen. Zet de stappen in een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Alle sauzen zonder allergeen',
+            'Daarna de sauzen met een allergeen, in één run',
+            'Een volledige reiniging aan het eind van de run',
+            'Een swabtest op allergeenresten',
+          ],
+          why: 'Allergeenvrij gaat eerst, zodat er niets besmet raakt. De allergeenproducten volgen in één groep, en na de volledige reiniging laat de swabtest zien of die gewerkt heeft.',
         },
       ],
       situation: {
@@ -2575,19 +2849,73 @@ export default {
           why: 'Met twee drogers kost de droogstap 2,25 uur per batch, maar de twee reactoren geven één batch per 8 / 2 = 4 uur. Dat wordt de grens.',
         },
       ],
-      teach: [
-        'Debottlenecken is de capaciteit van een bestaande fabriek stap voor stap verhogen. Begin met een capaciteitsprofiel: de capaciteit van elke stap, inclusief de utilities, in dezelfde eenheid, zoals uren per batch of ton per dag, naast de vraag.\n\nDe laagste is de bottleneck. Los je die op, dan duikt de volgende op, dus reken na elke stap uit waar de grens naartoe gaat.',
-        'Werk de opties af van goedkoop naar duur. Eerst de tijd: wachten, reinigen en labvrijgave, te vinden in de batchrapporten (batch reports). Dan een grotere batch binnen het werkvolume, als warmteafvoer en menging het toelaten, zoals in de les over opschalen. Dan een parallelle unit. Een nieuwe lijn komt als laatste.\n\nEen eerste filter is de kosten per extra ton: investering gedeeld door de extra tonnen per jaar. Terugverdientijd en risico komen daarna.',
-        'In gereguleerde fabrieken is een wijziging niet alleen techniek. In de farma, en in een groot deel van de voeding, gaat een nieuwe batchgrootte of een nieuw apparaat door wijzigingsbeheer (change control): een formele beoordeling van het risico, de documenten en de testen die nodig zijn.\n\nIn de farma kan dat nieuwe validatiebatches vragen; de richtlijn van de Amerikaanse FDA uit 2011 over procesvalidatie noemt drie fasen: procesontwerp, proceskwalificatie en doorlopende procesverificatie. Dat kan maanden kosten, dus vraag vroeg wat een wijziging in gang zet.',
-        'Utilities zijn verborgen bottlenecks: stoom, koelwater, ijswater, perslucht, CIP-stations (reiniging ter plaatse), de afvalwaterzuivering. Een reactor die 20% sneller draait, heeft op zijn piek misschien 20% meer koeling nodig, en die heeft de koelmachine (chiller) misschien niet.\n\nGrenzen van pompen en warmtewisselaars staan in de module Pompen, stroming en warmte. Geef in een capaciteitsprofiel elke utility een eigen regel.',
-        'Experts discussiëren over welke capaciteit je gebruikt. Ontwerpcapaciteit is waarvoor de fabriek gebouwd is; aangetoonde capaciteit is het beste tempo dat ze werkelijk heeft volgehouden, bijvoorbeeld over een maand. Plannen op ontwerpcapaciteit vallen meestal tegen.\n\nTypische fout: een tweede unit kopen voor een stap die nooit de bottleneck was. Scherpe vraag: “Wat is onze aangetoonde capaciteit per stap, en welke stap is de volgende na deze oplossing?”',
+      parts: [
+        {
+          id: 'profile',
+          title: 'Het capaciteitsprofiel',
+          teach: [
+            'Debottlenecken is de capaciteit van een bestaande fabriek stap voor stap verhogen. Begin met een capaciteitsprofiel: de capaciteit van elke stap, inclusief de utilities, in dezelfde eenheid, zoals uren per batch of ton per dag, naast de vraag.\n\nDe laagste is de bottleneck. Los je die op, dan duikt de volgende op, dus reken na elke stap uit waar de grens naartoe gaat.',
+          ],
+          why: [
+            'Een fabriek kan niet sneller dan haar traagste stap, dus alleen die stap versnellen helpt. Zodra hij sneller is, is de volgende stap de grens. Daarom reken je na elke aanpassing opnieuw uit waar de grens naartoe gaat.',
+          ],
+          simpler: [
+            'Denk aan een snelweg waar een stuk smaller is dan de rest. Verbreed je dat stuk, dan staat de file bij het volgende smalle stuk. Zo duikt na elke oplossing een nieuwe bottleneck op, en moet je opnieuw kijken.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'options',
+          title: 'Goedkoop eerst, wijzigingsbeheer',
+          teach: [
+            'Werk de opties af van goedkoop naar duur. Eerst de tijd: wachten, reinigen en labvrijgave, te vinden in de batchrapporten (batch reports). Dan een grotere batch binnen het werkvolume, als warmteafvoer en menging het toelaten: een grotere batch koelt en mengt slechter. Dan een parallelle unit. Een nieuwe lijn komt als laatste.\n\nEen eerste filter is de kosten per extra ton: investering gedeeld door de extra tonnen per jaar. Terugverdientijd en risico komen daarna.',
+            'In gereguleerde fabrieken is een wijziging niet alleen techniek. In de farma, en in een groot deel van de voeding, gaat een nieuwe batchgrootte of een nieuw apparaat door wijzigingsbeheer (change control): een formele beoordeling van het risico, de documenten en de testen die nodig zijn.\n\nIn de farma kan dat nieuwe validatiebatches vragen; de richtlijn van de Amerikaanse FDA uit 2011 over procesvalidatie noemt drie fasen: procesontwerp, proceskwalificatie en doorlopende procesverificatie. Dat kan maanden kosten, dus vraag vroeg wat een wijziging in gang zet.',
+          ],
+          why: [
+            'Tijd winnen kost geen apparatuur, een grotere batch of parallelle unit wel, en een nieuwe lijn kost een nieuwe fabriek. Probeer het goedkope eerst, en betaal het dure pas als dat niet genoeg is.',
+            'Een wijziging aan een gereguleerd proces moet bewijzen dat het product nog hetzelfde is. Dat bewijs, in documenten en testbatches, kost tijd, dus het moet vroeg meetellen in de planning.',
+          ],
+          simpler: [
+            'Denk aan een tochtige werkplaats die te koud is. Eerst de kieren dichten, dan een betere kachel, en pas als laatste een nieuw gebouw neerzetten. Zo betaal je het dure pas als het goedkope niet genoeg was.',
+            'Denk aan een lift die wordt aangepast. Voor de lift weer open mag, moet een keurder alles beoordelen. Dat kost tijd en hoort dus vroeg in je planning, anders staat de lift stil terwijl iedereen wacht.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'utilities',
+          title: 'Verborgen bottlenecks',
+          teach: [
+            'Utilities zijn verborgen bottlenecks: stoom, koelwater, ijswater, perslucht, CIP-stations (reiniging ter plaatse), de afvalwaterzuivering. Een reactor die 20% sneller draait, heeft op zijn piek misschien 20% meer koeling nodig, en die heeft de koelmachine (chiller) misschien niet.\n\nGeef in een capaciteitsprofiel elke utility een eigen regel, met wat de pomp of de warmtewisselaar maximaal kan leveren.',
+          ],
+          why: [
+            'Een utility moet op de piek genoeg leveren voor alle eenheden tegelijk. Maak je een eenheid sneller, dan vraagt hij op zijn piek meer, en de utility heeft die reserve vaak niet.',
+          ],
+          simpler: [
+            'Denk aan een stekkerdoos waar je steeds meer apparaten in steekt. Elk apparaat werkt prima, maar samen trekken ze meer stroom dan de groep aankan, en dan klapt de stop. Een utility is zo’n stekkerdoos.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'proven',
+          title: 'Aangetoonde capaciteit',
+          teach: [
+            'Experts discussiëren over welke capaciteit je gebruikt. Ontwerpcapaciteit is waarvoor de fabriek gebouwd is; aangetoonde capaciteit is het beste tempo dat ze werkelijk heeft volgehouden, bijvoorbeeld over een maand. Plannen op ontwerpcapaciteit vallen meestal tegen.\n\nTypische fout: een tweede unit kopen voor een stap die nooit de bottleneck was. Scherpe vraag: “Wat is onze aangetoonde capaciteit per stap, en welke stap is de volgende na deze oplossing?”',
+          ],
+          why: [
+            'Een ontwerpcapaciteit gaat uit van ideale omstandigheden. Aangetoonde capaciteit bevat alle echte verstoringen, zoals wachten en storingen. Daarom valt een plan op ontwerpcapaciteit meestal tegen.',
+          ],
+          simpler: [
+            'Denk aan een marathonloper. Het tempo waar de loper van droomt, is sneller dan het tempo dat in de laatste wedstrijden is volgehouden. Plan je op het droomtempo, dan kom je te laat.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een batchfabriek maakt 2 ton per batch en draait 8.000 uur per jaar. Stappen: twee reactoren van 8 uur (samen 4 uur per batch), één filter van 3,5 uur en één droger van 4,5 uur. De droger is de bottleneck: 3.556 ton per jaar.\n\nOptie A: een beter filterdoek laat minder water in de filterkoek (filter cake), waardoor drogen 3,8 uur kost. Kosten € 150.000. Dan beperken de reactoren met 4 uur per batch: 4.000 ton per jaar, 444 ton meer.\n\nOptie B: een tweede droger, dus 2,25 uur per batch. Kosten € 2,5 miljoen. Ook dan beperken de reactoren: dezelfde 4.000 ton.',
+            ask: 'Welke optie kies je, en wat is je volgende vraag als de fabriek daarna nog meer wil halen?',
+            reveal: 'Optie A: dezelfde extra 444 ton voor ongeveer € 340 per ton per jaar, tegen ongeveer € 5.600 bij optie B. De tweede droger koopt niets voorbij de grens van de reactoren.\n\nDe volgende vraag is wat de reactoren kunnen: kan hun cyclustijd korter (reinigen, wachten, labvrijgave), of is er een extra reactor nodig? Pas daarna loopt de volgende stap tegen zijn grens.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een batchfabriek maakt 2 ton per batch en draait 8.000 uur per jaar. Stappen: twee reactoren van 8 uur (samen 4 uur per batch), één filter van 3,5 uur, één droger van 4,5 uur. De droger is de bottleneck: 8.000 / 4,5 × 2 = 3.556 ton per jaar.\n\nOptie A: een beter filterdoek laat minder water in de filterkoek (filter cake), waardoor drogen nog 3,8 uur kost. Kosten € 150.000.\nOptie B: een tweede droger, dus 2,25 uur per batch. Kosten € 2,5 miljoen.',
-        ask: 'Wat is met elke optie de nieuwe bottleneck en de capaciteit per jaar? Wat kost elke optie per extra ton per jaar?',
-        reveal: 'Met A duurt drogen 3,8 uur, dus worden de reactoren met 4 uur de bottleneck: 8.000 / 4 × 2 = 4.000 ton, 444 ton meer. € 150.000 / 444 = ongeveer € 340 per ton per jaar.\n\nMet B beperken de reactoren het ook tot 4.000 ton: dezelfde 444 ton, voor € 2,5 miljoen / 444 = ongeveer € 5.600 per ton. De tweede droger koopt niets voorbij de grens van de reactoren.',
-      },
       said: 'Wat engineers zeggen: “Een tweede droger schuift de bottleneck alleen naar de reactoren. Los eerst de filterkoek op.”',
       recall: [
         {
@@ -2602,12 +2930,15 @@ export default {
           why: 'Parallelle eenheden delen het werk: twee reactoren samen leveren een batch in de helft van de tijd van één. De bottleneck is de stap met de langste tijd per batch na het meetellen van parallelle eenheden, dus vergelijk dat getal, niet de tijd van één eenheid.',
         },
         {
-          q: 'Een optie kost € 400.000 en voegt 800 ton per jaar capaciteit toe. Wat kost die per extra ton per jaar, in euro?',
-          number: 500,
-          tolerance: 1,
-          unit: '€ per t/jaar',
-          hint: 'Deel de investering door de extra tonnen per jaar.',
-          why: '€ 400.000 / 800 ton = € 500 per ton jaarcapaciteit.',
+          q: 'Een fabriek vergelijkt twee opties die voor een verschillend bedrag een verschillend aantal extra tonnen per jaar opleveren. Welk getal zet de twee als eerste naast elkaar?',
+          why: 'Een optie die veel kost maar ook veel oplevert, kan goedkoper per ton zijn dan een kleine optie. Alleen de kosten per extra ton zetten ze op gelijke voet.',
+          options: [
+            'De totale investering van de duurste optie',
+            'Het aantal operators dat een optie nodig heeft',
+            'De investering gedeeld door de extra tonnen per jaar',
+            'De afschrijvingsduur van de investering',
+          ],
+          answer: 'De investering gedeeld door de extra tonnen per jaar',
         },
         {
           q: 'Een manager wil weten hoeveel de fabriek echt kan halen voor een nieuwe order. Wat is de aangetoonde capaciteit?',
@@ -2630,6 +2961,41 @@ export default {
           ],
           answer: 'Welke stap of utility nu de grens wordt, en bij welk tempo',
           why: 'Is één bottleneck weg, dan bepaalt de volgende stap of utility de grens; weten welke en hoeveel vertelt je wat de oplossing echt waard is.',
+        },
+        {
+          q: 'Een team maakt een reactor 20% sneller. Welke utility-vraag stel je voordat je blij bent?',
+          options: [
+            'Is er genoeg ruimte in het magazijn voor de extra grondstof?',
+            'Haalt de koelmachine op de piek genoeg warmte weg voor de snellere reactie?',
+            'Staat de reactor nog op de juiste plek in het blokschema?',
+            'Heeft de reactor een nieuwe typeplaat nodig?',
+          ],
+          answer: 'Haalt de koelmachine op de piek genoeg warmte weg voor de snellere reactie?',
+          why: 'Een snellere reactor geeft in dezelfde tijd meer warmte af. Heeft de koeling geen reserve, dan wordt zij de nieuwe bottleneck.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je zoekt extra capaciteit in een bestaande fabriek. Zet de opties in de volgorde waarin je ze probeert, van goedkoop naar duur.',
+          kind: 'order',
+          items: [
+            'Tijd winnen: wachten, reinigen en labvrijgave',
+            'Een grotere batch binnen het werkvolume',
+            'Een parallelle unit',
+            'Een nieuwe lijn',
+          ],
+          why: 'Tijd winnen kost het minst en een nieuwe lijn het meest. Elke goedkopere stap die genoeg oplevert, maakt de duurdere onnodig.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Ontwerpcapaciteit', 'Waarvoor de fabriek is gebouwd'],
+            ['Aangetoonde capaciteit', 'Het beste tempo dat echt is volgehouden'],
+            ['Wijzigingsbeheer', 'Een formele beoordeling van risico, documenten en testen'],
+            ['Capaciteitsprofiel', 'De capaciteit van elke stap naast de vraag'],
+          ],
+          why: 'Ontwerp en aangetoond zijn twee verschillende getallen, en het profiel zet de stappen naast de vraag. Wijzigingsbeheer is het bewijs dat een aanpassing veilig is.',
         },
       ],
       situation: {

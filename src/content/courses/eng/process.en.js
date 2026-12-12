@@ -2270,34 +2270,95 @@ export default {
           why: 'Output depends on the total cycle time, here 300 minutes; every minute counts the same.',
         },
       ],
-      teach: [
-        'A batch vessel produces in cycles. The batch cycle time is everything between two starts: fill, heat, react or mix, cool, empty, clean, and the waiting for an operator, a lab result or a free tank downstream.\n\nCapacity per vessel = batch size / cycle time. A 5-hour cycle of 4 tonnes gives 0.8 tonnes per hour, about 19 tonnes per day if it runs around the clock.',
-        'Every minute in the cycle counts the same. Engineers like to shorten the reaction, but filling, emptying, cleaning and waiting often take a third of the cycle and are easier to cut.\n\nTwo big ones: QC release, the lab’s approval before a batch may move on, and CIP, cleaning in place: rinsing tanks and pipes with hot water and detergent without taking them apart. Faster lab tests, an inline measurement in the pipe, or a shorter CIP programme all add capacity.',
-        'With several vessels in a row, the bottleneck is the stage that limits the whole plant: the one with the longest time per batch, once you divide each stage’s time by its number of parallel vessels.\n\nA 6-hour reactor feeding a 3-hour filter gives one batch per 6 hours. Add a second reactor and the plant makes a batch every 3 hours, as long as the filter keeps pace.',
-        'Batch control often follows a standard called ISA-88: a recipe is built from small steps, each called a phase (charge, heat, hold, transfer), with set values, run by the control system.\n\nThe control system logs each phase in a batch report. Ask for the actual time per phase over the last 50 batches. The gap between the fastest and slowest batches is often the biggest capacity gain on site.',
-        'Experts argue about cleaning: clean after every batch, or run a campaign of several batches of the same product first? Campaigns save CIP time but need hygiene proof and longer storage.\n\nA typical failure: vessels sitting full at shift change or in breaks because nobody is there to start the next phase. A sharp question: “Per batch, how many minutes does this vessel sit waiting for a person, the lab or a free tank?”',
+      parts: [
+        {
+          id: 'cycle',
+          title: 'The batch cycle',
+          teach: [
+            'A batch vessel produces in cycles. The batch cycle time is everything between two starts: fill, heat, react or mix, cool, empty, clean, and the waiting for an operator, a lab result or a free tank downstream.\n\nCapacity per vessel = batch size / cycle time. A 5-hour cycle of 4 tonnes gives 0.8 tonnes per hour, about 19 tonnes per day if it runs around the clock.',
+          ],
+          why: [
+            'A vessel starts a new batch only once the previous one is done and the vessel is empty and clean. Waiting keeps it busy too. The length of the whole round therefore decides how many batches fit in a day.',
+          ],
+          simpler: [
+            'Think of a ferry. The time of a round trip is not just the crossing, but also loading, unloading and waiting for the next appointment. Per day the boat makes as many rounds as fit into the day.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'levers',
+          title: 'Where you win time',
+          teach: [
+            'Every minute in the cycle counts the same. Engineers like to shorten the reaction, but filling, emptying, cleaning and waiting often take a third of the cycle and are easier to cut.\n\nTwo big ones: QC release, the lab’s approval before a batch may move on, and CIP, cleaning in place: rinsing tanks and pipes with hot water and detergent without taking them apart. Faster lab tests, an inline measurement in the pipe, or a shorter CIP programme all add capacity.',
+          ],
+          why: [
+            'The vessel only makes product while it reacts, the rest of the cycle it stands full or empty, waiting. Every minute you win there is a minute extra for the next batch, just like a minute of reaction time.',
+          ],
+          simpler: [
+            'Think of a delivery driver. The drive itself can rarely be made faster, but parking, calling and waiting for the customer can. Every minute you win there counts as much as a minute on the road.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'bottleneck',
+          title: 'The bottleneck in a chain',
+          teach: [
+            'With several vessels in a row, the bottleneck is the stage that limits the whole plant: the one with the longest time per batch, once you divide each stage’s time by its number of parallel vessels.\n\nA 6-hour reactor feeding a 3-hour filter gives one batch per 6 hours. Add a second reactor and the plant makes a batch every 3 hours, as long as the filter keeps pace.',
+          ],
+          why: [
+            'A batch cannot leave the plant faster than the slowest step lets it through. An extra vessel in that step lets more through at once, until another step becomes the limit.',
+          ],
+          simpler: [
+            'Think of a kitchen where the cooks prepare the dishes and a dishwasher washes them up. However fast the cooks are, it goes only as fast as the dishwasher. If an extra cook joins, the dishwasher remains the limit.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'reports',
+          title: 'Real times and campaigns',
+          teach: [
+            'Batch control often follows a standard called ISA-88: a recipe is built from small steps, each called a phase (charge, heat, hold, transfer), with set values, run by the control system.\n\nThe control system logs each phase in a batch report. Ask for the actual time per phase over the last 50 batches. The gap between the fastest and slowest batches is often the biggest capacity gain on site.',
+            'Experts argue about cleaning: clean after every batch, or run a campaign of several batches of the same product first? Campaigns save CIP time but need hygiene proof and longer storage.\n\nA typical failure: vessels sitting full at shift change or in breaks because nobody is there to start the next phase. A sharp question: “Per batch, how many minutes does this vessel sit waiting for a person, the lab or a free tank?”',
+          ],
+          why: [
+            'A recipe made of fixed phases lets the control system time every phase. So the real duration of each phase is in the batch report, and you see where one batch loses time compared with another.',
+            'In a campaign the vessel stays uncleaned between batches of the same product, so the cleaning time goes. The risk is that product residue stays behind, so proof is needed. A vessel that stands full and waiting makes nothing.',
+          ],
+          simpler: [
+            'Think of a recipe in a cookbook. It is made of small steps: weigh, stir, simmer. If you write down the real time of every step, then after a while of cooking you see where one batch takes much longer than another.',
+            'Think of a baker who bakes loaves of the same dough in a row. The oven does not need cleaning in between. That saves time, but you must then be sure that nothing sticks and nothing burns.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A paint mixing vessel makes 3,000 kg per batch. Cycle: fill 40 minutes, disperse 90 (break up the pigment powder into the liquid), wait for the QC sample 50, adjust 20, fill off 60, clean 40: 300 minutes. Capacity: 3,000 kg / 5 hours = 600 kg per hour. The QC wait is long because the lab serves the whole site.\n\nAn inline viscosity meter (it measures how thick the paint is, in the pipe) plus a fast-track sample slot cuts the wait to 15 minutes. New cycle: 265 minutes, so 3,000 / 4.417 hours = 679 kg per hour: 13% more from the same vessel, without touching the dispersing step.',
+          },
+          film: true,
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A paint mixing vessel makes 3,000 kg per batch. Cycle: fill 40 minutes, disperse 90 (break up the pigment powder into the liquid), wait for the QC sample 50, adjust 20, fill off 60, clean 40: 300 minutes. Capacity: 3,000 kg / 5 hours = 600 kg per hour. The QC wait is long because the lab serves the whole site.\n\nAn inline viscosity meter (it measures how thick the paint is, in the pipe) plus a fast-track sample slot cuts the wait to 15 minutes. New cycle: 265 minutes, so 3,000 / 4.417 hours = 679 kg per hour: 13% more from the same vessel, without touching the dispersing step.',
-      },
       said: 'What engineers say: “The reactor isn’t slow. It sits for 50 minutes waiting for the lab every batch.”',
       recall: [
         {
-          q: 'A vessel makes batches of 6,000 kg. One full cycle, from the start of filling to the next start of filling, takes 4 hours. It runs 24 hours a day without interruptions. How many kg does it make per day?',
-          number: 36000,
-          tolerance: 100,
-          unit: 'kg/day',
-          hint: 'Count the batches per day first: hours per day divided by the cycle time.',
-          why: '24 / 4 = 6 batches per day × 6,000 kg = 36,000 kg.',
+          q: 'A vessel makes batches of 6,000 kg with a 4-hour cycle. The plant adds an hour of waiting for the lab to every cycle. What happens to the output per day?',
+          why: 'Capacity is batch size divided by cycle time. A longer cycle means fewer batches per day, even when the vessel only waits during that time.',
+          options: [
+            'It stays the same, because the batch size is the same',
+            'It rises, because the product is checked better',
+            'It falls, because fewer batches fit in a day',
+            'It stays the same, because the lab is not part of the reactor’s work',
+          ],
+          answer: 'It falls, because fewer batches fit in a day',
         },
         {
-          q: 'A vessel makes batches of 6,000 kg with a 240-minute cycle. Cleaning is cut from 60 to 30 minutes and nothing else changes. By how many percent does output per day rise?',
-          number: 14.3,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Batches per day scale with 1 / cycle time: divide the old cycle by the new, shorter one.',
-          why: 'The cycle goes from 240 to 210 minutes; 240 / 210 = 1.143, so about 14.3% more batches per day. (Not 30 / 240 = 12.5%: you divide by the new, shorter cycle.)',
+          q: 'A vessel waits for a lab result every batch. What speeds up the cycle without touching the reaction?',
+          why: 'The wait for the lab is part of the cycle but is not reaction time. A faster test or inline measurement removes that wait, and every minute of it is a minute of extra capacity.',
+          options: [
+            'A shorter reaction through a higher temperature',
+            'A longer CIP programme for cleaner tanks',
+            'Sampling less often, so the lab has less work',
+            'A faster lab test or a measurement directly in the pipe',
+          ],
+          answer: 'A faster lab test or a measurement directly in the pipe',
         },
         {
           q: 'Two stages in a row, same batch size: one reactor taking 6 hours per batch, then one filter taking 2.5 hours per batch. A second identical reactor is added; both share the filter. How often does a batch now leave the plant, at best?',
@@ -2315,6 +2376,37 @@ export default {
           ],
           answer: 'Batch reports with actual phase times over many batches',
           why: 'They show where time really goes and how far the slow batches are from the fast ones.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which things belong in the batch cycle time of a vessel? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The yearly budget meeting of the plant',
+            'Waiting for a lab result',
+            'Cleaning after the batch',
+            'Waiting for a free tank downstream',
+            'Filling and heating up',
+          ],
+          answers: [
+            'Waiting for a lab result',
+            'Cleaning after the batch',
+            'Waiting for a free tank downstream',
+            'Filling and heating up',
+          ],
+          why: 'The cycle time is everything between two starts, waiting too. A budget meeting does not keep the vessel busy.',
+        },
+        {
+          q: 'Match each term with what it is.',
+          kind: 'match',
+          pairs: [
+            ['QC release', 'The lab’s approval before a batch may move on'],
+            ['CIP', 'Rinsing tanks and pipes without taking them apart'],
+            ['Phase', 'A small step of a recipe, such as dosing'],
+            ['Batch report', 'The recorded timing of every phase'],
+          ],
+          why: 'QC release and CIP are two big time items in the cycle. Phases and the batch report show how long each step really takes.',
         },
       ],
       situation: {
@@ -2363,17 +2455,71 @@ export default {
           why: 'Area grows with size squared (2 × 2 = 4), volume with size cubed (2 × 2 × 2 = 8).',
         },
       ],
-      teach: [
-        'A recipe that works in a 2-litre glass flask often misbehaves in a 10 m³ reactor (10,000 litres). Scale-up is the path from lab to pilot plant to production, and it fails on what doesn’t grow in proportion: heat transfer, mixing and time.\n\nA pilot plant is a small, production-like installation, often 50 to 500 litres, built to test a process before it goes to full size.',
-        'Volume grows with size cubed, surface with size squared. Make a vessel ten times larger in every dimension and its volume rises 1,000-fold, its wall area only 100-fold. The surface-to-volume ratio, area per m³, drops tenfold: per kg of product there is ten times less cooling surface.\n\nMost reactors are cooled through a jacket: a double wall with cooling water flowing between the two skins.',
-        'A reaction that gives off heat is exothermic. It is easy to control in a flask and can overheat in the plant.\n\nThe danger is a runaway: hotter makes the reaction faster, faster makes more heat, until pressure builds and a safety valve or bursting disc (a thin plate that tears open at a set pressure) opens. Plants prevent it with cooling coils, external coolers, or dosing a reagent (one of the reacting raw materials) slowly so it reacts as it goes in.',
-        'Mixing time grows with scale. In a flask everything is mixed in seconds; in a big tank it can take a minute or more.\n\nIf a reaction runs faster than the mixing, you get local hot spots or a local excess of a reagent, and with that by-products: unwanted substances that lower yield and quality. Where you dose, the type of stirrer and its speed matter more in the plant than in the lab.',
-        'Experts argue about how to scale a stirrer: keep the power per m³ the same, or the speed of the blade tips? You can’t keep both, and the choice changes mixing and shear: how hard the blades tear at the product.\n\nSo scale-up goes in steps, with test batches and extra samples at each one. Useful questions: “Which is the slowest step here: the reaction, the heat removal or the mixing?” and “What changed between the pilot and the plant?”',
+      parts: [
+        {
+          id: 'cube',
+          title: 'Volume and surface',
+          teach: [
+            'A recipe that works in a 2-litre glass flask often misbehaves in a 10 m³ reactor (10,000 litres). Scale-up is the path from lab to pilot plant to production, and it fails on what doesn’t grow in proportion: heat transfer, mixing and time.\n\nA pilot plant is a small, production-like installation, often 50 to 500 litres, built to test a process before it goes to full size.',
+            'Volume grows with size cubed, surface with size squared. Make a vessel ten times larger in every dimension and its volume rises 1,000-fold, its wall area only 100-fold. The surface-to-volume ratio, area per m³, drops tenfold: per kg of product there is ten times less cooling surface.\n\nMost reactors are cooled through a jacket: a double wall with cooling water flowing between the two skins.',
+          ],
+          why: [
+            'What works in a flask works differently in a tank, because not everything grows at the same rate. Heat, mixing and time change with scale, and that is where the risk lies.',
+            'Volume grows with size to the third power, area only with the square. So per kilo of product there is less wall to remove heat through.',
+          ],
+          simpler: [
+            'Think of a recipe for a family that you suddenly have to cook for a whole school. Pan, fire and stirring work differently on a large scale. What went well in the small kitchen goes wrong in the canteen on heat and mixing.',
+            'Think of a cupcake and a big cake of the same shape. A cupcake is done quickly, because the heat reaches everywhere. In the big cake there is more dough per bit of crust, so the middle stays raw for a long time.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'heat',
+          title: 'Heat and runaway',
+          teach: [
+            'A reaction that gives off heat is exothermic. It is easy to control in a flask and can overheat in the plant.\n\nThe danger is a runaway: hotter makes the reaction faster, faster makes more heat, until pressure builds and a safety valve or bursting disc (a thin plate that tears open at a set pressure) opens. Plants prevent it with cooling coils, external coolers, or dosing a reagent (one of the reacting raw materials) slowly so it reacts as it goes in.',
+          ],
+          why: [
+            'An exothermic reaction gives off heat, and heat makes the reaction faster. If the heat is not removed quickly enough, the reaction speeds itself up. In the plant there is less wall per kilo, so that happens sooner.',
+          ],
+          simpler: [
+            'Think of a microphone held too close to the speaker. The sound gets louder, the microphone picks it up and that makes it louder again. A reaction that gives off heat reinforces itself in the same way if the heat stays.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'mixing',
+          title: 'Mixing takes time',
+          teach: [
+            'Mixing time grows with scale. In a flask everything is mixed in seconds; in a big tank it can take a minute or more.\n\nIf a reaction runs faster than the mixing, you get local hot spots or a local excess of a reagent, and with that by-products: unwanted substances that lower yield and quality. Where you dose, the type of stirrer and its speed matter more in the plant than in the lab.',
+          ],
+          why: [
+            'A mixing flow must go all the way round the tank, and a larger tank has a longer way. While mixing is still going on, there is locally too much reagent, and it reacts into by-product.',
+          ],
+          simpler: [
+            'Think of a drop of food colouring in a glass of water. With a spoon it is mixed quickly. In a large barrel of water it takes much longer, and until then there are dark patches where the colour is still concentrated.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'stirrer',
+          title: 'Scaling up a stirrer',
+          teach: [
+            'Experts argue about how to scale a stirrer: keep the power per m³ the same, or the speed of the blade tips? You can’t keep both, and the choice changes mixing and shear: how hard the blades tear at the product.\n\nSo scale-up goes in steps, with test batches and extra samples at each one. Useful questions: “Which is the slowest step here: the reaction, the heat removal or the mixing?” and “What changed between the pilot and the plant?”',
+          ],
+          why: [
+            'A larger vessel needs larger blades. Keep the power per m³ equal and the blade tips run faster; keep the speed equal and the power per m³ drops. Both at once is not possible.',
+          ],
+          simpler: [
+            'Think of a merry-go-round. If you make it bigger and keep it turning at the same rate, the rim goes much faster. If you keep the rim speed the same, it has to turn slower. You cannot keep both the same.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A reaction goes from a 10-litre lab reactor to a 10 m³ plant reactor of the same shape: the volume becomes 1,000 times as large and the wall area 100 times. In the lab, dosing over 1 hour released 0.5 kW of heat, easily removed.\n\nSuppose the reagent reacts as soon as it goes in, so the heat release follows the dosing rate. In the plant, the same dosing time then releases 500 kW. The jacket has 25 m² and removes at most 250 kW.\n\nSo the plant must stretch the dosing to at least twice as long, and with some margin longer still: over 2.5 hours the heat is about 200 kW. The batch then takes at least 1.5 hours longer: a scale-up cost that belongs in the capacity plan.',
+          },
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A reaction is scaled from a 10-litre lab reactor to a 10 m³ plant reactor of the same shape: volume × 1,000, so every dimension × 10 and wall area × 100. In the lab, dosing the reagent over 1 hour released 0.5 kW, easily removed.\n\nAssume the reagent reacts as fast as it is dosed, so heat release follows the dosing rate. In the plant the same dosing time releases 1,000 × 0.5 = 500 kW. The jacket has 25 m² and removes at most 10 kW per m² at full cooling water flow: 250 kW.\n\nDosing twice as slowly, over 2 hours, halves the heat release to 250 kW: exactly the jacket’s limit, with no margin. So the plant doses over 2.5 hours or more, at about 200 kW. The batch gets at least 1.5 hours longer: a scale-up cost that belongs in the capacity plan.',
-      },
       said: 'What engineers say: “In the lab it’s mixing-limited at worst. In the plant it’s heat-limited, so the dosing rate is set by the jacket.”',
       recall: [
         {
@@ -2411,6 +2557,42 @@ export default {
           ],
           answer: 'Local excess of a reagent and hot spots, so more by-products',
           why: 'Where the reagent enters, it reacts before it is spread out.',
+        },
+        {
+          q: 'A team scales up a stirrer and wants to keep both the power per m³ and the tip speed the same as in the lab. What do they find?',
+          options: [
+            'That both stay the same by themselves if the vessel keeps its shape',
+            'That the tips stay equally fast by themselves but the power per m³ drops',
+            'That a bigger motor makes both possible',
+            'That both cannot be kept at once, so the team chooses what it keeps',
+          ],
+          answer: 'That both cannot be kept at once, so the team chooses what it keeps',
+          why: 'At equal power per m³ the blade tips run faster, at equal tip speed the power per m³ drops. So the team has to choose.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A vessel gets bigger in every dimension, with the same shape. Match each quantity with what happens to it.',
+          kind: 'match',
+          pairs: [
+            ['Volume', 'Grows with size to the third power'],
+            ['Wall area', 'Grows with the square of the size'],
+            ['Cooling surface per kg of product', 'Gets smaller'],
+            ['Mixing time', 'Gets longer'],
+          ],
+          why: 'Volume grows faster than area, so per kg of product there is less wall to cool through. A larger tank also has a longer way to mix.',
+        },
+        {
+          q: 'A heat-releasing reaction runs away in the plant. Put the events in the order in which they reinforce each other.',
+          kind: 'order',
+          items: [
+            'The reaction gives off heat',
+            'The heat is not removed quickly enough',
+            'The temperature rises and the reaction speeds up',
+            'Even more heat is released',
+            'The pressure builds up and a rupture disc opens',
+          ],
+          why: 'Heat makes the reaction faster and more reaction gives more heat. Without enough cooling that ends in a pressure rise that the safety device is there for.',
         },
       ],
       situation: {
@@ -2464,19 +2646,73 @@ export default {
           why: 'Running the allergen product last, in one run, needs only one long clean, at the end.',
         },
       ],
-      teach: [
-        'Most batch plants make several products on shared vessels, and the cleaning depends on what came before. The module Capacity and flow covers this as a sequence-dependent changeover, with the changeover matrix and the product wheel. In food plants the hardest case is allergens.\n\nAn allergen is a substance that can cause a reaction in sensitive people; EU Regulation 1169/2011 lists 14 that must be declared, such as nuts, milk and cereals with gluten. Going from an allergen product to one without needs a full clean.',
-        'Planners draw the week as a Gantt chart: one row per vessel, a bar for each batch and each clean along a time line. It shows at once where vessels wait for each other.\n\nOverlap is the trick. Pre-weighing prepares the raw materials for the next batch while the current one is still in the vessel. Then charging takes minutes instead of an hour, and the cycle gets shorter.',
-        'Each vessel has a working volume: the range between the minimum fill, where the stirrer is covered and the sensors work, and the maximum fill, which leaves room for foam and expansion. The vessel’s data sheet gives it.\n\nAn order that does not fit wastes capacity. 20 m³ in a vessel with at most 8 m³ per batch takes 3 batches, which could have held 24 m³.',
-        'Allergen sequencing puts allergen-free products first and allergen products last, and groups the allergen products in one run. After the full clean, the site checks it worked, for example with a swab test for allergen residue.\n\nThe same logic works for colours, flavours and kosher or organic production: put the most sensitive product right after the full clean.',
-        'Experts argue about scheduling software versus the planner’s whiteboard. Software handles many constraints; the whiteboard is what the shift actually looks at. Both fail if they ignore lab release times or the real cleaning times.\n\nA typical failure: a schedule full on paper that slips daily because the full clean takes 4 hours, not the planned 3. A sharp question: “Which changeover in our sequence costs the most hours, and can we move it to the end of the week?”',
+      parts: [
+        {
+          id: 'week',
+          title: 'Planning the week',
+          teach: [
+            'Most batch plants make several products on shared vessels, and the cleaning depends on what came before: the time a changeover takes depends on the order. In food plants the hardest case is allergens.\n\nAn allergen is a substance that can cause a reaction in sensitive people; EU Regulation 1169/2011 lists 14 that must be declared, such as nuts, milk and cereals with gluten. Going from an allergen product to one without needs a full clean.',
+            'Planners draw the week as a Gantt chart: one row per vessel, a bar for each batch and each clean along a time line. It shows at once where vessels wait for each other.\n\nOverlap is the trick. Pre-weighing prepares the raw materials for the next batch while the current one is still in the vessel. Then charging takes minutes instead of an hour, and the cycle gets shorter.',
+          ],
+          why: [
+            'A trace of allergen can cause a reaction in a sensitive person. After an allergen product the vessel must therefore be fully clean for a product without. The other way round, a rinse is enough.',
+            'On a Gantt chart every batch is a bar on the time line, so a gap or clash between vessels shows at once. Pre-weighing takes weighing out of the cycle, because it is done while the vessel is busy.',
+          ],
+          simpler: [
+            'Think of a party where someone has a nut allergy. The same cutting board for nuts and for fruit is not safe unless you clean it thoroughly. It is the same for a vessel that switches between products.',
+            'Think of an aeroplane on the apron. While the passengers get off, the food for the next flight is already waiting. That way the plane does not stand still longer than needed. Pre-weighing works in the same way.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'volume',
+          title: 'Does the order fit the vessel?',
+          teach: [
+            'Each vessel has a working volume: the range between the minimum fill, where the stirrer is covered and the sensors work, and the maximum fill, which leaves room for foam and expansion. The vessel’s data sheet gives it.\n\nAn order that does not fit wastes capacity. 20 m³ in a vessel with at most 8 m³ per batch takes 3 batches, which could have held 24 m³.',
+          ],
+          why: [
+            'Below the minimum fill the stirrer or sensor does not reach the product, above the maximum there is no room for foam and expansion. An order that does not fit must go in parts, each filling the vessel.',
+          ],
+          simpler: [
+            'Think of a blender jug. If there is too little in it, the blades do not reach it. If it is too full, it splashes over. If your amount does not fit, you have to blend in parts and that costs extra rounds.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'order',
+          title: 'Allergen sequencing',
+          teach: [
+            'Allergen sequencing puts allergen-free products first and allergen products last, and groups the allergen products in one run. After the full clean, the site checks it worked, for example with a swab test for allergen residue.\n\nThe same logic works for colours, flavours and kosher or organic production: put the most sensitive product right after the full clean.',
+          ],
+          why: [
+            'An allergen left in a vessel contaminates the next product. Whoever runs allergen-free first and groups the allergen products needs only one full clean. The swab test shows that the clean worked.',
+          ],
+          simpler: [
+            'Think of cleaning with the same cloth: first the bedroom, then the kitchen, last the toilet. If you start at the toilet, you carry the dirt everywhere. So the dirtiest job always goes last.',
+          ],
+          ask: ['r1', 'r2', 'c1'],
+        },
+        {
+          id: 'plan',
+          title: 'Why plans slip',
+          teach: [
+            'Experts argue about scheduling software versus the planner’s whiteboard. Software handles many constraints; the whiteboard is what the shift actually looks at. Both fail if they ignore lab release times or the real cleaning times.\n\nA typical failure: a schedule full on paper that slips daily because the full clean takes 4 hours, not the planned 3. A sharp question: “Which changeover in our sequence costs the most hours, and can we move it to the end of the week?”',
+          ],
+          why: [
+            'On paper a clean has a fixed length, in the vessel it takes as long as the dirt needs. A schedule with too short a time slips a bit every day. Software that does not know this repeats the mistake.',
+          ],
+          simpler: [
+            'Think of a moving day. You plan too little time for packing, so every job after it moves back. At the end of the day the whole plan is a lot late, however full it looked on paper.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'One mixing vessel has 120 hours a week. It must fit 8 batches of plain sauce and 4 of nut sauce, at 6 hours per batch: 72 hours of mixing. A changeover needs a 0.5-hour rinse, except nut-to-plain, which needs a 3-hour allergen clean.\n\nIf the planner alternates plain and nut four times, there are 4 allergen cleans and 7 rinses: 87.5 hours. With a campaign of all plain sauce first and then all nut sauce, there is one allergen clean: 80.5 hours.',
+            ask: 'A customer asks for one extra batch this week. Does it matter whether it is plain or nut sauce, and where do you put it?',
+            reveal: 'Put it with its own group: an extra plain batch in the plain run, an extra nut batch in the nut run. That costs its 6 hours of mixing plus a 0.5-hour rinse: 6.5 hours, well within the 120 hours.\n\nIf you put a plain batch after the nuts, you break the campaign and need an extra allergen clean: 9.5 hours. That is why allergen products get one fixed place in the week.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'One mixing vessel, 120 hours available a week. Products: plain sauce, 8 batches; nut sauce, 4 batches; 6 hours per batch, so 72 hours of mixing. Any change except nut-to-plain needs a 0.5-hour rinse; nut-to-plain needs a 3-hour allergen clean. There are 11 changes in a week of 12 batches.\n\nToday the planner alternates: plain, nut, plain, nut … four times, then four plain. That gives 4 nut-to-plain changes and 7 rinses.',
-        ask: 'How many hours does the vessel use today, and how many with a campaign of 8 plain then 4 nut, with one allergen clean at the end of the week? How many hours are freed?',
-        reveal: 'Today: 72 + 4 × 3 + 7 × 0.5 = 72 + 12 + 3.5 = 87.5 hours.\n\nCampaign: 11 rinses × 0.5 = 5.5 hours, plus one allergen clean of 3 hours before next week’s plain sauce: 72 + 5.5 + 3 = 80.5 hours. Freed: 7 hours a week, room for one extra batch with its rinse.',
-      },
       said: 'What engineers say: “Nuts go last on Friday. One deep clean a week instead of four.”',
       recall: [
         {
@@ -2491,12 +2727,15 @@ export default {
           why: '20 m³ needs three batches of at most 8 m³, which could have held 24 m³. A batch takes its full cycle even when the last one is only half full, so the part-empty batch wastes capacity.',
         },
         {
-          q: 'A line switches from an allergen product to an allergen-free one 5 times a week, and each switch needs a 3-hour allergen clean. A campaign plan cuts that to 1 switch a week. How many hours a week are freed?',
-          number: 12,
-          tolerance: 0.1,
-          unit: 'hours',
-          hint: 'Each switch you avoid saves one full allergen clean.',
-          why: '5 − 1 = 4 switches avoided × 3 hours = 12 hours a week.',
+          q: 'A plan cuts the allergen cleans on a line from five a week to one. Which statement describes the effect best?',
+          why: 'A clean occupies the vessel without any product coming out. Every clean you avoid gives the same time back to production.',
+          options: [
+            'The line runs faster, because the cleans slowed the reaction',
+            'Four full cleans turn into production time on the same line',
+            'Nothing changes, because the cleaning has to happen at some point anyway',
+            'The batches get bigger, because the vessel is cleaner',
+          ],
+          answer: 'Four full cleans turn into production time on the same line',
         },
         {
           q: 'One vessel makes products in several colours, with and without allergens, in a single week. Which sequence rule fits best?',
@@ -2519,6 +2758,41 @@ export default {
           ],
           answer: 'It takes preparation out of the vessel’s cycle, which gets shorter',
           why: 'The raw materials are ready before the vessel is free, so charging takes minutes and the vessel spends less time per batch.',
+        },
+        {
+          q: 'A schedule looks full on paper but slips every day. What is the most likely cause?',
+          options: [
+            'The operators are too slow with the batches themselves',
+            'The scheduling software cannot plan cleans',
+            'The full clean takes longer in the vessel than the planned time',
+            'The working volume of the vessel is too big for the orders',
+          ],
+          answer: 'The full clean takes longer in the vessel than the planned time',
+          why: 'A clean that takes longer in reality than on paper pushes everything after it back. So the schedule slips a little further every day.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term with what it is.',
+          kind: 'match',
+          pairs: [
+            ['Gantt chart', 'Per vessel the batches and cleans along a time line'],
+            ['Pre-weighing', 'Setting out raw materials while the previous batch is still in the vessel'],
+            ['Working volume', 'The range between the minimum and maximum fill'],
+            ['Allergen', 'A substance that can cause a reaction in sensitive people'],
+          ],
+          why: 'The Gantt chart shows where vessels wait, pre-weighing takes time out of the cycle and the working volume limits the order size. The allergen decides how strict the cleaning is.',
+        },
+        {
+          q: 'You plan a week with and without allergen products. Put the steps in a sensible order.',
+          kind: 'order',
+          items: [
+            'All sauces without allergen',
+            'Then the sauces with an allergen, in one run',
+            'A full clean at the end of the run',
+            'A swab test for allergen residue',
+          ],
+          why: 'Allergen-free goes first, so that nothing is contaminated. The allergen products follow as one group, and after the full clean the swab test shows whether it worked.',
         },
       ],
       situation: {
@@ -2572,19 +2846,73 @@ export default {
           why: 'With two dryers the dryer stage takes 2.25 hours per batch, but the two reactors give one batch per 8 / 2 = 4 hours. That becomes the limit.',
         },
       ],
-      teach: [
-        'Debottlenecking means raising the capacity of an existing plant step by step. Start with a capacity profile: the capacity of every stage, including utilities, in the same unit, such as hours per batch or tonnes per day, next to the demand.\n\nThe lowest one is the bottleneck. Fix it and the next one shows up, so always calculate where the limit goes after each step.',
-        'Work through the options from cheap to expensive. First the time: waiting, cleaning and lab release, found in the batch reports. Then a bigger batch within the working volume, if heat removal and mixing allow it, as in the scale-up lesson. Then a parallel unit. A new line comes last.\n\nA first filter is cost per added tonne: investment divided by the extra tonnes per year. Payback and risk come after.',
-        'In regulated plants a change is not just engineering. In pharma, and in much of food, a new batch size or a new piece of equipment goes through change control: a formal review of the risk, the documents and the tests needed.\n\nIn pharma it may need new validation batches; the US FDA’s 2011 guidance on process validation names three stages: process design, process qualification and continued process verification. That can add months, so ask early what a change triggers.',
-        'Utilities are hidden bottlenecks: steam, cooling water, chilled water, compressed air, CIP stations, the waste water plant. A reactor that runs 20% faster may need 20% more cooling at its peak, and the chiller may not have it.\n\nPump and heat exchanger limits are covered in the module Pumps, flow and heat. In a capacity profile, give each utility its own line.',
-        'Experts argue about which capacity to use. Design capacity is what the plant was built for; demonstrated capacity is the best rate it has sustained, for example over a month. Plans built on design capacity tend to fall short.\n\nA typical failure: buying a second unit for a stage that was never the bottleneck. A sharp question: “What is our demonstrated capacity per stage, and which stage is next after this fix?”',
+      parts: [
+        {
+          id: 'profile',
+          title: 'The capacity profile',
+          teach: [
+            'Debottlenecking means raising the capacity of an existing plant step by step. Start with a capacity profile: the capacity of every stage, including utilities, in the same unit, such as hours per batch or tonnes per day, next to the demand.\n\nThe lowest one is the bottleneck. Fix it and the next one shows up, so always calculate where the limit goes after each step.',
+          ],
+          why: [
+            'A plant cannot go faster than its slowest step, so only speeding up that step helps. Once it is faster, the next step is the limit. That is why you recalculate after every change where the limit moves to.',
+          ],
+          simpler: [
+            'Think of a motorway where one stretch is narrower than the rest. If you widen that stretch, the queue moves to the next narrow stretch. So after every fix a new bottleneck appears, and you have to look again.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'options',
+          title: 'Cheap first, change control',
+          teach: [
+            'Work through the options from cheap to expensive. First the time: waiting, cleaning and lab release, found in the batch reports. Then a bigger batch within the working volume, if heat removal and mixing allow it: a bigger batch cools and mixes worse. Then a parallel unit. A new line comes last.\n\nA first filter is cost per added tonne: investment divided by the extra tonnes per year. Payback and risk come after.',
+            'In regulated plants a change is not just engineering. In pharma, and in much of food, a new batch size or a new piece of equipment goes through change control: a formal review of the risk, the documents and the tests needed.\n\nIn pharma it may need new validation batches; the US FDA’s 2011 guidance on process validation names three stages: process design, process qualification and continued process verification. That can add months, so ask early what a change triggers.',
+          ],
+          why: [
+            'Winning time needs no new equipment, a bigger batch or a parallel unit costs equipment, a new line costs a new plant. Try cheap first, and pay for the expensive only if the cheap fall short.',
+            'A change to a regulated process must prove that the product is still the same. That proof, in documents and test batches, takes time, so it has to count early in the plan.',
+          ],
+          simpler: [
+            'Think of a draughty workshop that is too cold. First seal the gaps, then a better heater, and only as a last step put up a new building. That way you pay for the costly step only when the cheap fixes fall short.',
+            'Think of a lift that is being modified. Before it may open again, an inspector must assess everything. That takes time and so belongs early in your plan, otherwise the lift stands still while everyone waits.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'utilities',
+          title: 'Hidden bottlenecks',
+          teach: [
+            'Utilities are hidden bottlenecks: steam, cooling water, chilled water, compressed air, CIP stations, the waste water plant. A reactor that runs 20% faster may need 20% more cooling at its peak, and the chiller may not have it.\n\nIn a capacity profile, give each utility its own line, with the most the pump or the heat exchanger can deliver.',
+          ],
+          why: [
+            'A utility must deliver enough at the peak for all units at once. If you make one unit faster, it asks for more at its peak, and the utility often has no such reserve.',
+          ],
+          simpler: [
+            'Think of a power strip into which you plug more and more appliances. Each appliance works fine, but together they draw more current than the circuit can take, and then the fuse blows. A utility is such a power strip.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'proven',
+          title: 'Demonstrated capacity',
+          teach: [
+            'Experts argue about which capacity to use. Design capacity is what the plant was built for; demonstrated capacity is the best rate it has sustained, for example over a month. Plans built on design capacity tend to fall short.\n\nA typical failure: buying a second unit for a stage that was never the bottleneck. A sharp question: “What is our demonstrated capacity per stage, and which stage is next after this fix?”',
+          ],
+          why: [
+            'A design capacity assumes ideal conditions. Demonstrated capacity contains all the real disturbances, such as waiting and breakdowns. That is why a plan on design capacity usually disappoints.',
+          ],
+          simpler: [
+            'Think of a marathon runner. The pace the runner dreams of is faster than the pace that was sustained in the latest races. If you plan on the dream pace, you will be late.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A batch plant makes 2 tonnes per batch and runs 8,000 hours a year. Stages: two reactors of 8 hours (4 hours per batch together), one filter of 3.5 hours, one dryer of 4.5 hours. The dryer is the bottleneck: 3,556 tonnes a year.\n\nOption A: a better filter cloth leaves less water in the cake, which cuts drying to 3.8 hours. Cost €150,000. The reactors at 4 hours per batch then limit it: 4,000 tonnes a year, 444 more.\n\nOption B: a second dryer, so 2.25 hours per batch. Cost €2.5 million. The reactors limit it then too: the same 4,000 tonnes.',
+            ask: 'Which option do you pick, and what is your next question if the plant wants to get still more out afterwards?',
+            reveal: 'Option A: the same extra 444 tonnes for about €340 per tonne per year, against about €5,600 for option B. The second dryer buys nothing beyond the reactor limit.\n\nThe next question is what the reactors can do: can their cycle time get shorter (cleaning, waiting, lab release), or is an extra reactor needed? Only then does the next step run into its limit.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A batch plant makes 2 tonnes per batch and runs 8,000 hours a year. Stages: two reactors of 8 hours (4 hours per batch together), one filter of 3.5 hours, one dryer of 4.5 hours. The dryer is the bottleneck: 8,000 / 4.5 × 2 = 3,556 tonnes a year.\n\nOption A: a better filter cloth leaves less water in the cake, which cuts drying to 3.8 hours. Cost €150,000.\nOption B: a second dryer, so 2.25 hours per batch. Cost €2.5 million.',
-        ask: 'What is the new bottleneck and the yearly capacity with each option? What does each cost per added tonne per year?',
-        reveal: 'With A the dryer takes 3.8 hours, so the reactors at 4 hours become the bottleneck: 8,000 / 4 × 2 = 4,000 tonnes, 444 tonnes more. €150,000 / 444 = about €340 per tonne per year.\n\nWith B the reactors also limit it to 4,000 tonnes: the same 444 tonnes, at €2.5 million / 444 = about €5,600 per tonne. The second dryer buys nothing beyond the reactor limit.',
-      },
       said: 'What engineers say: “A second dryer just moves the bottleneck to the reactors. Fix the filter cake first.”',
       recall: [
         {
@@ -2599,12 +2927,15 @@ export default {
           why: 'Parallel units share the work: two reactors together deliver a batch in half the time of one. The bottleneck is the stage with the longest time per batch after counting its parallel units, so compare that figure, not the time of a single unit.',
         },
         {
-          q: 'An option costs €400,000 and adds 800 tonnes a year of capacity. What is its cost per added tonne per year, in euros?',
-          number: 500,
-          tolerance: 1,
-          unit: '€ per t/year',
-          hint: 'Divide the investment by the extra tonnes per year.',
-          why: '€400,000 / 800 tonnes = €500 per tonne of yearly capacity.',
+          q: 'A plant compares two options that give a different number of extra tonnes per year for a different amount of money. Which figure do you put side by side first?',
+          why: 'An option that costs a lot but also gives a lot can be cheaper per tonne than a small one. Only the cost per added tonne puts them on equal footing.',
+          options: [
+            'The total investment of the dearest option',
+            'The number of operators an option needs',
+            'The investment divided by the extra tonnes per year',
+            'The depreciation period of the investment',
+          ],
+          answer: 'The investment divided by the extra tonnes per year',
         },
         {
           q: 'A manager wants to know how much the plant can really deliver for a new order. What is the demonstrated capacity?',
@@ -2627,6 +2958,41 @@ export default {
           ],
           answer: 'Which stage or utility becomes the limit now, and at what rate',
           why: 'Once one bottleneck goes, the next stage or utility sets the limit; knowing which and how much tells you what the fix is really worth.',
+        },
+        {
+          q: 'A team makes a reactor 20% faster. Which utility question do you ask before you are pleased?',
+          options: [
+            'Is there enough room in the warehouse for the extra raw material?',
+            'Can the chiller remove enough heat at the peak for the faster reaction?',
+            'Is the reactor still in the right place on the block diagram?',
+            'Does the reactor need a new nameplate?',
+          ],
+          answer: 'Can the chiller remove enough heat at the peak for the faster reaction?',
+          why: 'A faster reactor gives off more heat in the same time. If the cooling has no reserve, it becomes the new bottleneck.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You look for extra capacity in an existing plant. Put the options in the order in which you try them, from cheap to expensive.',
+          kind: 'order',
+          items: [
+            'Win time: waiting, cleaning and lab release',
+            'A bigger batch within the working volume',
+            'A parallel unit',
+            'A new line',
+          ],
+          why: 'Winning time costs the least and a new line the most. Every cheaper step that gives enough makes the more expensive one unnecessary.',
+        },
+        {
+          q: 'Match each term with what it is.',
+          kind: 'match',
+          pairs: [
+            ['Design capacity', 'What the plant was built for'],
+            ['Demonstrated capacity', 'The best rate that was really sustained'],
+            ['Change control', 'A formal review of risk, documents and tests'],
+            ['Capacity profile', 'The capacity of each step beside the demand'],
+          ],
+          why: 'Design and demonstrated are two different numbers, and the profile puts the steps beside the demand. Change control is the proof that a change is safe.',
         },
       ],
       situation: {
