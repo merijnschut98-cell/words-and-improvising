@@ -1853,6 +1853,29 @@
       "interface",
       "campaign",
       "trace"
+    ],
+    "eng.process.variables": [
+      "pressure",
+      "massflow",
+      "meters",
+      "leveltemp"
+    ],
+    "eng.process.loops": [
+      "loop",
+      "deadtime",
+      "manual"
+    ],
+    "eng.process.strategies": [
+      "cascade",
+      "ratio",
+      "split",
+      "fail"
+    ],
+    "eng.process.variability": [
+      "squeeze",
+      "giveaway",
+      "base",
+      "shift"
     ]
   }
 }

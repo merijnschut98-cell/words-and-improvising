@@ -763,17 +763,71 @@ export default {
           why: 'Absolute druk = overdruk + ongeveer 1 bar atmosferische druk = ongeveer 3 bar.',
         },
       ],
-      teach: [
-        'Vier grootheden sturen de meeste procesfabrieken: druk, temperatuur, debiet en niveau. Druk is kracht per oppervlak, in bar (of kPa; psi op Amerikaanse apparatuur). Overdruk (gauge pressure), geschreven als bar(g), meet je ten opzichte van de buitenlucht; absolute druk, bar(a), ten opzichte van volledig vacuüm.\n\nOp zeeniveau drukt de lucht zelf zo’n 1 bar, dus absoluut = overdruk + ongeveer 1 bar. Vacuüm zie je als negatieve overdruk of lage absolute druk. Noemt iemand een druk, vraag dan welke.',
-        'Debiet (flow) is volume per tijd (m³/h, liter per minuut) of massa per tijd (kg/h, ton per uur). Massadebiet = volumedebiet × dichtheid (density), de massa van één kubieke meter.\n\nWater is zo’n 1.000 kg/m³, dus 1 m³/h water is ongeveer 1.000 kg/h; een siroop van 1.250 kg/m³ geeft 1.250 kg/h. Recepten en balansen rekenen in kilo’s, dus vraag wat een meter echt toont: volume of massa.',
-        'Gangbare debietmeters. Een magnetisch-inductieve meter meet de snelheid van een vloeistof die stroom geleidt, dus hij faalt op heel zuiver water of olie. Een Coriolismeter laat een buis trillen en leest de verdraaiing die de stromende massa geeft: hij meet direct massa, op zo’n 0,1%, maar kost duizenden euro’s. Vortex- en drukverschilmeters lezen snelheid of drukverlies bij een vernauwing.\n\nEen meter is zo goed als zijn laatste kalibratie (calibration): de controle tegen een bekende referentie.',
-        'Niveau meet je met een druksensor onderin, een radar van bovenaf of een vlotter.\n\nEen druksensor meet eigenlijk het gewicht van de vloeistofkolom erboven. Wijkt de dichtheid af van waar hij op is ingesteld, dan klopt de hoogte niet, al klopt de massa die eruit volgt nog wel. Schuim kan een radar foppen, en kleverig product laat een vlotter vastlopen. Leest een niveau raar, vraag dan op welk principe de meter werkt.',
-        'Temperatuur: een verschil van 1 °C is gelijk aan 1 K (kelvin, de schaal die bij het absolute nulpunt begint), dus warmtesommen met verschillen mogen in °C.\n\nDe meeste sensoren zijn een Pt100, een platina weerstand die bij gewone procestemperaturen op een paar tiende graad nauwkeurig is, of een thermokoppel, twee verschillende metalen die aan het uiteinde aan elkaar zitten: groter bereik, minder nauwkeurig. De sensor zit in een beschermhuls (thermowell). In een leiding met weinig stroming loopt hij minuten achter, dus de regeling reageert te laat.',
+      parts: [
+        {
+          id: 'pressure',
+          title: 'Overdruk en absolute druk',
+          teach: [
+            'Vier grootheden sturen de meeste procesfabrieken: druk, temperatuur, debiet en niveau. Druk is kracht per oppervlak, in bar (of kPa; psi op Amerikaanse apparatuur). Overdruk (gauge pressure), geschreven als bar(g), meet je ten opzichte van de buitenlucht; absolute druk, bar(a), ten opzichte van volledig vacuüm.\n\nOp zeeniveau drukt de lucht zelf zo’n 1 bar, dus absoluut = overdruk + ongeveer 1 bar. Vacuüm zie je als negatieve overdruk of lage absolute druk. Noemt iemand een druk, vraag dan welke.',
+          ],
+          why: [
+            'De meeste manometers vergelijken de druk in het vat met de lucht buiten het vat. Wat ze tonen is dus een verschil. Pas als je de luchtdruk erbij optelt, krijg je de absolute druk.',
+          ],
+          simpler: [
+            'Denk aan een bandenspanningsmeter. Een lege band wijst nul aan, maar er zit gewoon lucht in, met de druk van de buitenlucht. De meter toont alleen het verschil met buiten. De echte druk is dat getal plus de luchtdruk.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'massflow',
+          title: 'Volume of massa',
+          teach: [
+            'Debiet (flow) is volume per tijd (m³/h, liter per minuut) of massa per tijd (kg/h, ton per uur). Massadebiet = volumedebiet × dichtheid (density), de massa van één kubieke meter.\n\nWater is zo’n 1.000 kg/m³, dus 1 m³/h water is ongeveer 1.000 kg/h; een siroop van 1.250 kg/m³ geeft 1.250 kg/h. Recepten en balansen rekenen in kilo’s, dus vraag wat een meter echt toont: volume of massa.',
+          ],
+          why: [
+            'Een meter kan alleen meten wat hij fysiek ziet langskomen: een volume per tijd, of een snelheid. Massa is volume maal het gewicht van één kubieke meter, dus zonder die dichtheid ken je de massa niet.',
+          ],
+          simpler: [
+            'Denk aan een zak aardappels en een zak veren van dezelfde grootte. Het volume is gelijk, het gewicht niet. Wil je weten hoeveel kilo er in een zak zit, dan moet je weten hoe zwaar het spul per zak is.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'meters',
+          title: 'Welke debietmeter?',
+          teach: [
+            'Gangbare debietmeters. Een magnetisch-inductieve meter meet de snelheid van een vloeistof die stroom geleidt, dus hij faalt op heel zuiver water of olie. Een Coriolismeter laat een buis trillen en leest de verdraaiing die de stromende massa geeft: hij meet direct massa, op zo’n 0,1%, maar kost duizenden euro’s. Vortex- en drukverschilmeters lezen snelheid of drukverlies bij een vernauwing.\n\nEen meter is zo goed als zijn laatste kalibratie (calibration): de controle tegen een bekende referentie.',
+          ],
+          why: [
+            'Elke debietmeter gebruikt een ander natuurverschijnsel. Een magnetische meter heeft een vloeistof nodig die stroom geleidt, een Coriolismeter voelt de massa aan de trilling. Het verschijnsel bepaalt wat de meter kan en waar hij faalt.',
+          ],
+          simpler: [
+            'Denk aan een keukenweegschaal en een maatbeker. De weegschaal meet direct het gewicht, de maatbeker alleen het volume. Elke meter heeft zijn eigen manier en zijn eigen valkuil, en een weegschaal die niet is afgesteld, geeft een verkeerd getal.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'leveltemp',
+          title: 'Niveau en temperatuur',
+          teach: [
+            'Niveau meet je met een druksensor onderin, een radar van bovenaf of een vlotter.\n\nEen druksensor meet eigenlijk het gewicht van de vloeistofkolom erboven. Wijkt de dichtheid af van waar hij op is ingesteld, dan klopt de hoogte niet, al klopt de massa die eruit volgt nog wel. Schuim kan een radar foppen, en kleverig product laat een vlotter vastlopen. Leest een niveau raar, vraag dan op welk principe de meter werkt.',
+            'Temperatuur: een verschil van 1 °C is gelijk aan 1 K (kelvin, de schaal die bij het absolute nulpunt begint), dus warmtesommen met verschillen mogen in °C.\n\nDe meeste sensoren zijn een Pt100, een platina weerstand die bij gewone procestemperaturen op een paar tiende graad nauwkeurig is, of een thermokoppel, twee verschillende metalen die aan het uiteinde aan elkaar zitten: groter bereik, minder nauwkeurig. De sensor zit in een beschermhuls (thermowell). In een leiding met weinig stroming loopt hij minuten achter, dus de regeling reageert te laat.',
+          ],
+          why: [
+            'Een druksensor onderin voelt hoe zwaar de kolom erboven is. Zwaardere vloeistof drukt harder bij dezelfde hoogte, dus de meter kan hoogte en gewicht niet uit elkaar houden zonder de dichtheid.',
+            'Een sensor meet zijn eigen temperatuur, en die moet eerst die van het product worden. Dat gaat via de huls en kost tijd, zeker als er weinig product langskomt om warmte af te geven.',
+          ],
+          simpler: [
+            'Denk aan een duiker die onder water de druk op zijn oren voelt. De druk zegt hoe diep de duiker zit, maar alleen als je weet hoe zwaar het water is. In zout water is dezelfde diepte zwaarder dan in zoet water.',
+            'Denk aan een koortsthermometer onder je tong. Je moet even wachten voordat het getal klopt. Ligt de thermometer in koude lucht, dan duurt het langer. Een sensor in een leiding met weinig stroming doet er net zo lang over.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een tank heeft een niveaumeter die werkt op de druk onderin, ingesteld op water (1.000 kg/m³). Er staat nu siroop van 1.250 kg/m³ in, echt 2,0 m hoog.\n\nSiroop is 1,25 keer zo zwaar als water, dus het drukt 1,25 keer zo hard op de bodem. De meter denkt dat het water is en leest daardoor 1,25 × 2,0 = 2,5 m. Het scherm zegt 2,5 m terwijl het echt 2,0 m is, dus het hoog-niveaualarm kan te vroeg afgaan en de tank lijkt voller dan hij is.\n\nDe massa die de meter aangeeft klopt wel, want de druk onderin is het gewicht van de inhoud per vierkante meter. Oplossing: de juiste dichtheid invoeren, of de tank in kg aflezen.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een tank heeft een niveaumeter die werkt op de druk onderin, ingesteld op water (1.000 kg/m³). Er staat nu siroop van 1.250 kg/m³ in, echt 2,0 m hoog. De druk onderin = dichtheid × g (9,81 m/s², de zwaartekracht) × hoogte = 1.250 × 9,81 × 2,0 = 24.525 Pa.\n\nDe meter deelt door de dichtheid van water: 24.525 / (1.000 × 9,81) = 2,5 m. Het scherm zegt 2,5 m terwijl het echt 2,0 m is, dus het hoog-niveaualarm kan te vroeg afgaan en de tank lijkt voller dan hij is.\n\nDe massa die de meter aangeeft klopt wel, want druk × bodemoppervlak / g is de massa van de inhoud (bij een tank met rechte, verticale wanden). Oplossing: de juiste dichtheid invoeren, of de tank in kg aflezen.',
-      },
       said: 'Wat engineers zeggen: “Die niveautransmitter (de niveaumeter die zijn waarde naar de controlekamer stuurt) staat op water. Met siroop leest hij een halve meter te hoog, dus vertrouw dat alarm niet.”',
       recall: [
         {
@@ -784,11 +838,15 @@ export default {
           why: 'Absoluut = overdruk + atmosferisch = 6 + 1 = ongeveer 7 bar(a).',
         },
         {
-          q: 'Een debietmeter toont 12 m³ per uur van een vloeistof met een dichtheid van 1.100 kg per m³. Wat is het massadebiet, in kg per uur?',
-          number: 13200,
-          tolerance: 50,
-          unit: 'kg/h',
-          why: 'Massadebiet = volumedebiet × dichtheid = 12 m³/h × 1.100 kg/m³ = 13.200 kg per uur.',
+          q: 'Een debietmeter toont 12 m³ per uur siroop. Het recept rekent in kilo’s per uur. Wat heb je nog nodig om het massadebiet te weten?',
+          why: 'Massadebiet is volumedebiet maal dichtheid. Zonder de dichtheid blijft het een volume, en een recept rekent in kilo’s.',
+          options: [
+            'De druk in de leiding',
+            'De viscositeit van de siroop',
+            'De dichtheid van de siroop',
+            'De diameter van de leiding',
+          ],
+          answer: 'De dichtheid van de siroop',
         },
         {
           q: 'Welk type debietmeter meet het massadebiet direct?',
@@ -801,6 +859,36 @@ export default {
           options: ['60 K', '333 K', '353 K', '80 K'],
           answer: '60 K',
           why: 'Een verschil van 1 °C is 1 K, dus 60 °C erbij is 60 K erbij. (353 K is de eindtemperatuur zelf op de kelvinschaal.)',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een manometer meet overdruk. Welke uitspraken over druk kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Op zeeniveau is de absolute druk lager dan de overdruk',
+            'Overdruk meet je ten opzichte van de buitenlucht',
+            'Overdruk en absolute druk zijn op zeeniveau hetzelfde getal',
+            'Absolute druk meet je ten opzichte van volledig vacuüm',
+            'Vacuüm zie je als negatieve overdruk',
+          ],
+          answers: [
+            'Overdruk meet je ten opzichte van de buitenlucht',
+            'Absolute druk meet je ten opzichte van volledig vacuüm',
+            'Vacuüm zie je als negatieve overdruk',
+          ],
+          why: 'Overdruk is het verschil met de buitenlucht, absolute druk het verschil met vacuüm. Onder de buitenlucht wordt de overdruk negatief. Op zeeniveau is de absolute druk ongeveer 1 bar hoger dan de overdruk.',
+        },
+        {
+          q: 'Elke niveau- en temperatuurmeter heeft een zwakke plek. Koppel de meter aan zijn zwakke plek.',
+          kind: 'match',
+          pairs: [
+            ['Druksensor onderin', 'Een andere dichtheid dan ingesteld geeft een verkeerde hoogte'],
+            ['Radar van bovenaf', 'Schuim kan hem foppen'],
+            ['Vlotter', 'Kleverig product laat hem vastlopen'],
+            ['Sensor in een leiding met weinig stroming', 'De meting loopt minuten achter'],
+          ],
+          why: 'Elke meter heeft een eigen werkprincipe en dus een eigen fout: de druksensor voelt gewicht, de radar kaatst terug, de vlotter beweegt mee en de sensor moet eerst opwarmen.',
         },
       ],
       situation: {
@@ -854,26 +942,72 @@ export default {
           why: 'Het product heeft tijd nodig om bij de sensor te komen. Tot het er is, ziet de regelaar geen effect en blijft hij duwen, dus schiet hij door.',
         },
       ],
-      teach: [
-        'Procesfabrieken draaien op honderden regelkringen. Een regelkring meet een grootheid, vergelijkt die met het setpoint (de gewenste waarde) en verstelt een regelorgaan (final element) om bij te sturen: een regelklep, of het toerental van een pomp.\n\nDe module Tekeningen en regeling legt de kring en het instellen van een PID-regelaar uit. Deze les gaat over waarom kringen in een procesfabriek zo verschillend reageren, en wat dat betekent voor operators en output.',
-        'Kringen verschillen in snelheid. Een debietkring reageert in seconden. Een drukkring is meestal ook snel. Een temperatuurkring op een groot vat met mantel duurt vele minuten, omdat er veel massa moet opwarmen.\n\nDe tijdconstante beschrijft dat: de tijd die een grootheid nodig heeft om na een stap ongeveer 63% van haar eindverandering te maken. Niveaukringen zijn een geval apart: op een buffertank moeten ze juist traag zijn.',
-        'Dode tijd is erger dan traagheid: de vertraging voordat de meting überhaupt iets ziet. In een leiding is het transportvertraging: leidingvolume tussen klep en sensor gedeeld door het debiet. Zestig liter leiding bij 1 liter per seconde geeft 60 seconden.\n\nIn die minuut ziet de regelaar niets en blijft hij duwen, en dan schiet hij door. Regeltechnici zeggen: is de dode tijd groot ten opzichte van de tijdconstante, dan moet een kring trager worden ingesteld; een vaste grens waarover iedereen het eens is, bestaat niet.',
-        'Gaat een kring slingeren, dan zetten operators hem in handbediening (manual mode): de regelaar grijpt niet meer in en de operator zet de klep met de hand. Dat werkt voor een dienst, en wordt dan blijvend.\n\nIn een onderzoek naar zo’n 26.000 PID-kringen (Desborough en Miller, Honeywell, 2002) werkte maar ongeveer een derde goed, en regelde 36% feitelijk niet: in handbediening of meer dan 30% van de tijd vast tegen een grens. Dat past bij de onderzoeken in Tekeningen en regeling. Kringen in handbediening schuiven variatie door naar mensen.',
-        'Veelvoorkomende oorzaken zijn fysiek, geen software: een klep die blijft hangen, een veel te grote klep die bijna dicht werkt, een sensor op de verkeerde plek, of een debiet dat ’s nachts halveert zodat de dode tijd verdubbelt.\n\nExperts discussiëren of je eerst opnieuw instelt of eerst de hardware repareert; de meesten beginnen bij de klep. Scherpe vraag: “Hoeveel kringen op dit scherm staan in handbediening, en waarom?”',
+      parts: [
+        {
+          id: 'loop',
+          title: 'Een regelkring en zijn snelheid',
+          teach: [
+            'Procesfabrieken draaien op honderden regelkringen. Een regelkring meet een grootheid, vergelijkt die met het setpoint (de gewenste waarde) en verstelt een regelorgaan (final element) om bij te sturen: een regelklep, of het toerental van een pomp.\n\nDe regelaar die dit doet, is meestal een PID-regelaar: hij kijkt naar de afwijking, hoe lang die duurt en hoe snel ze verandert, en bepaalt hoeveel de klep verstelt. Deze les gaat over waarom kringen zo verschillend reageren, en wat dat betekent voor operators en output.',
+            'Kringen verschillen in snelheid. Een debietkring reageert in seconden. Een drukkring is meestal ook snel. Een temperatuurkring op een groot vat met mantel duurt vele minuten, omdat er veel massa moet opwarmen.\n\nDe tijdconstante beschrijft dat: de tijd die een grootheid nodig heeft om na een stap ongeveer 63% van haar eindverandering te maken. Niveaukringen zijn een geval apart: op een buffertank moeten ze juist traag zijn.',
+          ],
+          why: [
+            'Een regelkring is een terugkoppeling: meten, vergelijken, bijsturen. Hij kan alleen bijsturen op wat hij ziet, dus alles wat hij te laat of verkeerd ziet, werkt hij verkeerd weg.',
+            'Een grootheid verandert pas als er genoeg energie of massa is verplaatst. Een groot vat met veel inhoud heeft veel warmte nodig voordat de temperatuur beweegt, een stroom is al veranderd zodra de klep beweegt.',
+          ],
+          simpler: [
+            'Denk aan fietsen met een vaste snelheid. Je kijkt op de teller, ziet dat je te langzaam gaat en trapt harder. Je blijft kijken en bijsturen. Een regelkring doet hetzelfde: meten, vergelijken met het doel, en de klep bijstellen.',
+            'Denk aan een emmer water en een zwembad. De emmer is zo opgewarmd, het zwembad kost dagen. Hoe meer water er moet opwarmen, hoe trager de temperatuur reageert. Een groot vat met mantel is zo’n zwembad, een debiet is de emmer.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'deadtime',
+          title: 'Dode tijd',
+          teach: [
+            'Dode tijd is erger dan traagheid: de vertraging voordat de meting überhaupt iets ziet. In een leiding is het transportvertraging: leidingvolume tussen klep en sensor gedeeld door het debiet. Zestig liter leiding bij 1 liter per seconde geeft 60 seconden.\n\nIn die minuut ziet de regelaar niets en blijft hij duwen, en dan schiet hij door. Regeltechnici zeggen: is de dode tijd groot ten opzichte van de tijdconstante, dan moet een kring trager worden ingesteld; een vaste grens waarover iedereen het eens is, bestaat niet.',
+          ],
+          why: [
+            'Zolang het effect van de klep nog onderweg is, ziet de sensor niets. De regelaar leest dat als: er gebeurt niets, dus duwt hij harder. Komt het effect dan aan, dan is het te veel.',
+          ],
+          simpler: [
+            'Denk aan een douche met een lange leiding. Je draait de kraan open, maar het warme water komt pas na een tijd. Draai je ondertussen steeds verder, dan wordt het straks te heet. Zo schiet een regelaar door als de sensor ver weg zit.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een warmtewisselaar verwarmt een saus met stoom. De temperatuursensor zit 30 meter verder in een leiding met 2 liter inhoud per meter: 60 liter tussen wisselaar en sensor. Bij 3,6 m³ per uur, dat is 1 liter per seconde, is de dode tijd 60 / 1 = 60 seconden.\n\nDe regelaar opent de stoomklep en ziet een hele minuut niets, dus opent hij verder, en de temperatuur schiet door. Operators klagen dat de kring ‘pendelt’, op en neer slingert, en zetten hem in handbediening.\n\nDe sensor verplaatsen naar 2 meter na de wisselaar verkleint het leidingvolume tot 4 liter: een dode tijd van 4 seconden. ’s Nachts halveert het debiet naar 0,5 liter per seconde, en de oude dode tijd zou verdubbeld zijn tot 120 seconden. Daarom kan een kring die overdag goed is ingesteld ’s nachts pendelen.',
+          },
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'manual',
+          title: 'Handbediening en hardware',
+          teach: [
+            'Gaat een kring slingeren, dan zetten operators hem in handbediening (manual mode): de regelaar grijpt niet meer in en de operator zet de klep met de hand. Dat werkt voor een dienst, en wordt dan blijvend.\n\nIn een onderzoek naar zo’n 26.000 PID-kringen (Desborough en Miller, Honeywell, 2002) werkte maar ongeveer een derde goed, en regelde 36% feitelijk niet: in handbediening of meer dan 30% van de tijd vast tegen een grens. Kringen in handbediening schuiven variatie door naar mensen.',
+            'Veelvoorkomende oorzaken zijn fysiek, geen software: een klep die blijft hangen, een veel te grote klep die bijna dicht werkt, een sensor op de verkeerde plek, of een debiet dat ’s nachts halveert zodat de dode tijd verdubbelt.\n\nExperts discussiëren of je eerst opnieuw instelt of eerst de hardware repareert; de meesten beginnen bij de klep. Scherpe vraag: “Hoeveel kringen op dit scherm staan in handbediening, en waarom?”',
+          ],
+          why: [
+            'In handbediening zit de regelaar niet meer in de lus, dus er is geen terugkoppeling. Elke verstoring gaat ongehinderd door tot een mens ingrijpt. De variatie verdwijnt niet, ze verschuift naar de operator.',
+            'Een regelaar kan alleen sturen via wat de klep en de sensor doen. Een klep die hangt, beweegt in sprongen, en een te grote klep maakt van een kleine stap een grote verandering. Geen instelling maakt dat goed.',
+          ],
+          simpler: [
+            'Denk aan een automatische deur die blijft haperen, dus iemand gaat ernaast staan om de deur met de hand te openen. Dat lost het vandaag op, maar voortaan moet er altijd iemand staan. Zo schuift handbediening het werk door naar mensen.',
+            'Denk aan een gitaar die vals klinkt. Je kunt eindeloos aan de stemknoppen draaien, maar zit er een scheur in de klankkast, dan lukt het nooit. Bij een regelkring zit het probleem vaak ook in de hardware, niet in de instelling.',
+          ],
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een warmtewisselaar verwarmt een saus met stoom. De temperatuursensor zit 30 meter verder in een leiding met 2 liter inhoud per meter: 60 liter tussen wisselaar en sensor. Bij 3,6 m³ per uur, dat is 1 liter per seconde, is de dode tijd 60 / 1 = 60 seconden.\n\nDe regelaar opent de stoomklep en ziet een hele minuut niets, dus opent hij verder, en de temperatuur schiet door. Operators klagen dat de kring ‘pendelt’, op en neer slingert, en zetten hem in handbediening.\n\nDe sensor verplaatsen naar 2 meter na de wisselaar verkleint het leidingvolume tot 4 liter: een dode tijd van 4 seconden. ’s Nachts halveert het debiet naar 0,5 liter per seconde, en de oude dode tijd zou verdubbeld zijn tot 120 seconden. Daarom kan een kring die overdag goed is ingesteld ’s nachts pendelen.',
-      },
       said: 'Wat engineers zeggen: “Die kring is niet slecht ingesteld, de sensor zit dertig meter verderop. Verplaats de sensor voordat je aan de PID zit.”',
       recall: [
         {
-          q: 'Een sensor zit 15 meter stroomafwaarts van een regelklep. De leiding bevat 3 liter per meter, en het debiet is 1,5 liter per seconde. Wat is de dode tijd, in seconden?',
-          number: 30,
-          tolerance: 1,
-          unit: 's',
-          hint: 'Reken eerst het leidingvolume tussen klep en sensor uit, en deel dat door het debiet per seconde.',
-          why: 'Leidingvolume 15 × 3 = 45 liter; 45 / 1,5 = 30 seconden.',
+          q: 'De sensor van een temperatuurkring zit ver achter de stoomklep in de leiding. Wat is de dode tijd van die kring?',
+          why: 'Dode tijd is de vertraging voordat de meting iets ziet, hier de reistijd van het product tussen klep en sensor. De tijdconstante is iets anders: de tijd om 63% van de verandering te maken.',
+          options: [
+            'De tijd die de stoomklep nodig heeft om helemaal open te gaan',
+            'De tijd die het product nodig heeft om van de klep naar de sensor te stromen',
+            'De tijd die de temperatuur nodig heeft om 63% van haar eindverandering te maken',
+            'De tijd waarin de operator de kring in handbediening heeft staan',
+          ],
+          answer: 'De tijd die het product nodig heeft om van de klep naar de sensor te stromen',
         },
         {
           q: '’s Nachts halveert het debiet in een leiding en verandert er verder niets. Wat gebeurt er met de dode tijd tussen klep en sensor?',
@@ -907,6 +1041,30 @@ export default {
           ],
           answer: 'Waarom elke kring in hand ging: slingeren, een hangende klep, een slechte sensor',
           why: 'Een kring gaat met een reden in handbediening, meestal hardware of instelling. Los je die oorzaak op, dan gaat hij terug naar automatisch en haal je de variatie bij de operators weg.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke kring aan hoe snel hij meestal reageert.',
+          kind: 'match',
+          pairs: [
+            ['Debietkring', 'In seconden'],
+            ['Drukkring', 'Meestal ook snel'],
+            ['Temperatuurkring van een groot vat met mantel', 'In vele minuten'],
+            ['Niveaukring op een buffertank', 'Juist traag, om schommelingen te dempen'],
+          ],
+          why: 'Hoe meer massa er moet opwarmen of vullen, hoe trager de kring. Een buffertank wil juist traag zijn, zodat hij schokken opvangt.',
+        },
+        {
+          q: 'Een kring slingert en staat in handbediening. Zet de stappen in een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Zie dat de kring in handbediening staat',
+            'Vraag waarom hij in hand ging',
+            'Controleer klep, sensorplek en dode tijd',
+            'Stel pas daarna de regelaar opnieuw in',
+          ],
+          why: 'Eerst de oorzaak: een hangende klep, een te grote klep of een sensor op de verkeerde plek. Een nieuwe instelling op kapotte hardware lost niets op.',
         },
       ],
       situation: {
@@ -960,28 +1118,85 @@ export default {
           why: 'Is het siroopsetpoint het waterdebiet maal de receptverhouding, dan blijft de mix goed wat het waterdebiet ook doet.',
         },
       ],
-      teach: [
-        'Eén kring per grootheid is vaak niet genoeg. Cascaderegeling stapelt twee kringen. De buitenste kring, bijvoorbeeld de producttemperatuur in een reactor, stuurt de klep niet zelf; hij geeft het setpoint aan een snelle binnenste kring, bijvoorbeeld de manteltemperatuur of het stoomdebiet.\n\nDe binnenste kring haalt verstoringen weg, zoals een dip in de stoomdruk, voordat ze het product bereiken. Een gangbare richtlijn is dat de binnenste kring een aantal keer sneller moet zijn dan de buitenste.',
-        'Verhoudingsregeling (ratio control) houdt twee stromen in een vaste verhouding: siroop op water, room op melk, een chemisch middel op afvalwater.\n\nDe hoofdstroom (wild flow) meet je wel maar regel je hier niet. De regelaar vermenigvuldigt hem met de receptverhouding en gebruikt de uitkomst als setpoint van het doseerdebiet. Zakt de hoofdstroom 10%, dan zakt de dosering ook 10%, vanzelf.',
-        'Terugkoppeling (feedback) wacht op een afwijking voordat ze ingrijpt. Voorwaartskoppeling (feedforward) meet een verstoring en grijpt in voordat het product er last van heeft.\n\nVoorbeeld: het voedingsdebiet naar een verwarmer stijgt 20%. Voorwaartskoppeling verhoogt de stoom meteen met ongeveer 20%, in plaats van te wachten tot de temperatuur zakt. Ze heeft een model nodig van hoeveel er bijgestuurd moet worden, en wordt bijna altijd gecombineerd met terugkoppeling, die corrigeert wat het model mist.',
-        'Met een split-range-regeling stuurt één regelaar twee kleppen, elk over een deel van zijn uitgang. Op een vat dat verwarmd en gekoeld moet worden, beweegt de uitgang van 0 tot 50% bijvoorbeeld de koelklep van helemaal open naar dicht, en van 50 tot 100% de stoomklep van dicht naar helemaal open.\n\nHet splitspunt moet zo staan dat beide kleppen nooit tegelijk open zijn; anders verwarm en koel je tegelijk en betaal je voor allebei.',
-        'Deze structuren falen op typische manieren. Een cascade waarvan de binnenste kring in handbediening staat, doet helemaal niets. Voorwaartskoppeling met een verkeerd model maakt het erger dan terugkoppeling alleen. En soms bouwen engineers ingewikkelde regelingen om een probleem dat een betere klep zou oplossen.\n\nScherpe vraag bij elke regelstructuur: “Welke verstoring haalt dit weg, en staat elke binnenste kring echt in automatisch?”',
+      parts: [
+        {
+          id: 'cascade',
+          title: 'Cascade: twee kringen',
+          teach: [
+            'Eén kring per grootheid is vaak niet genoeg. Cascaderegeling stapelt twee kringen. De buitenste kring, bijvoorbeeld de producttemperatuur in een reactor, stuurt de klep niet zelf; hij geeft het setpoint aan een snelle binnenste kring, bijvoorbeeld de manteltemperatuur of het stoomdebiet.\n\nDe binnenste kring haalt verstoringen weg, zoals een dip in de stoomdruk, voordat ze het product bereiken. Een gangbare richtlijn is dat de binnenste kring een aantal keer sneller moet zijn dan de buitenste.',
+          ],
+          why: [
+            'Een verstoring bij de stoom komt bij de binnenste kring eerder aan dan bij het product. Die snelle kring corrigeert haar dus al, voordat de trage buitenste kring er iets van merkt.',
+          ],
+          simpler: [
+            'Denk aan een manager die een doel geeft aan een teamleider, die de details op de werkvloer regelt. Gaat er onderweg iets mis, dan grijpt de teamleider direct in. De manager merkt er niets van, want het probleem is al opgelost.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'ratio',
+          title: 'Verhoudingsregeling',
+          teach: [
+            'Verhoudingsregeling (ratio control) houdt twee stromen in een vaste verhouding: siroop op water, room op melk, een chemisch middel op afvalwater.\n\nDe hoofdstroom (wild flow) meet je wel maar regel je hier niet. De regelaar vermenigvuldigt hem met de receptverhouding en gebruikt de uitkomst als setpoint van het doseerdebiet. Zakt de hoofdstroom 10%, dan zakt de dosering ook 10%, vanzelf.',
+            'Terugkoppeling (feedback) wacht op een afwijking voordat ze ingrijpt. Voorwaartskoppeling (feedforward) meet een verstoring en grijpt in voordat het product er last van heeft.\n\nVoorbeeld: het voedingsdebiet naar een verwarmer stijgt 20%. Voorwaartskoppeling verhoogt de stoom meteen met ongeveer 20%, in plaats van te wachten tot de temperatuur zakt. Ze heeft een model nodig van hoeveel er bijgestuurd moet worden, en wordt bijna altijd gecombineerd met terugkoppeling, die corrigeert wat het model mist.',
+          ],
+          why: [
+            'Als de hoofdstroom verandert, verandert de benodigde dosering evenredig mee. Door het setpoint uit die stroom te rekenen, volgt de dosering direct, zonder dat het product eerst moet afwijken.',
+            'Terugkoppeling weet pas dat er iets mis is als het product al afwijkt. Wie de verstoring zelf meet, kan corrigeren terwijl het product nog goed is. Daarvoor moet het model wel kloppen.',
+          ],
+          simpler: [
+            'Denk aan het mengen van cement. Er hoort een vaste verhouding van zand en cement in. Schep je meer zand, dan moet je ook meer cement nemen. Met een verhoudingsregeling gaat dat vanzelf: de dosering volgt de stroom die je meet.',
+            'Denk aan een jas aantrekken als je de wolken ziet aankomen, in plaats van pas als je nat bent. Voorwaartskoppeling grijpt in op wat eraan komt. Terugkoppeling is de jas aantrekken nadat het al regent.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een frisdranklijn mengt siroop en water in een verhouding van 1 : 5,5 in volume. Het water is de hoofdstroom, gemeten op 22 m³ per uur. De verhoudingsregeling zet het siroopsetpoint op 22 gedeeld door 5,5, dus 4 m³ per uur.\n\nDan start een andere lijn op dezelfde wateraanvoer, en het waterdebiet zakt 10% naar 19,8 m³ per uur. De verhoudingsregeling zet het siroopsetpoint daarop op 3,6 m³ per uur.',
+            ask: 'Wat was er met de mix gebeurd als de siroop op een vaste 4 m³ per uur was gebleven? En waarom houdt de verhoudingsregeling de mix wel gelijk?',
+            reveal: 'Een vaste 4 m³ per uur zou 19,8 / 4 = 4,95 delen water per deel siroop geven: een verhouding van 1 : 4,95. Dat is ongeveer 11% meer siroop per liter water dan het recept, dus de drank is te zoet en kost meer siroop, tot iemand het merkt.\n\nDe verhoudingsregeling rekent het setpoint steeds uit de gemeten hoofdstroom: 19,8 / 5,5 = 3,6 m³ per uur. Zo blijft de mix 1 : 5,5, vanzelf.',
+          },
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'split',
+          title: 'Split-range: twee kleppen',
+          teach: [
+            'Met een split-range-regeling stuurt één regelaar twee kleppen, elk over een deel van zijn uitgang. Op een vat dat verwarmd en gekoeld moet worden, beweegt de uitgang van 0 tot 50% bijvoorbeeld de koelklep van helemaal open naar dicht, en van 50 tot 100% de stoomklep van dicht naar helemaal open.\n\nHet splitspunt moet zo staan dat beide kleppen nooit tegelijk open zijn; anders verwarm en koel je tegelijk en betaal je voor allebei.',
+          ],
+          why: [
+            'Een thermostaatknop met nul in het midden bedient koelen en verwarmen met één beweging. Verdeel je de uitgang van de regelaar zo over twee kleppen, dan hoeft er maar één regelaar te zijn.',
+          ],
+          simpler: [
+            'Denk aan een airco met één draaiknop: naar links koelen, naar rechts verwarmen, in het midden uit. Staan koelen en verwarmen tegelijk aan, dan werkt de installatie tegen zichzelf en betaal je voor allebei.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'fail',
+          title: 'Waar het misgaat',
+          teach: [
+            'Deze structuren falen op typische manieren. Een cascade waarvan de binnenste kring in handbediening staat, doet helemaal niets. Voorwaartskoppeling met een verkeerd model maakt het erger dan terugkoppeling alleen. En soms bouwen engineers ingewikkelde regelingen om een probleem dat een betere klep zou oplossen.\n\nScherpe vraag bij elke regelstructuur: “Welke verstoring haalt dit weg, en staat elke binnenste kring echt in automatisch?”',
+          ],
+          why: [
+            'Een cascade geeft zijn opdracht door aan de binnenste kring. Staat die in hand, dan luistert hij niet. Een model dat niet klopt, stuurt juist verkeerd bij, en dan is terugkoppeling alleen beter.',
+          ],
+          simpler: [
+            'Denk aan een routeplanner met verouderde kaarten. De adviezen kloppen niet, en wie ze blindelings volgt, komt slechter uit dan wie zelf de borden volgt. Zo is voorwaartskoppeling met een verkeerd model slechter dan alleen terugkoppeling.',
+          ],
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een frisdranklijn mengt siroop en water in een verhouding van 1 : 5,5 in volume. Het water is de hoofdstroom, gemeten op 22 m³ per uur. De verhoudingsregeling zet het siroopsetpoint op 22 / 5,5 = 4 m³ per uur.\n\nDan start een andere lijn op dezelfde wateraanvoer, en het waterdebiet zakt 10% naar 19,8 m³ per uur.',
-        ask: 'Welk siroopsetpoint geeft de verhoudingsregeling nu? En wat was er met de mix gebeurd als de siroop op een vaste 4 m³ per uur was gebleven?',
-        reveal: 'Verhoudingsregeling: 19,8 / 5,5 = 3,6 m³ per uur, dus de mix blijft 1 : 5,5.\n\nEen vaste 4 m³ per uur zou 19,8 / 4 = 4,95 delen water per deel siroop geven: een verhouding van 1 : 4,95. Dat is ongeveer 11% meer siroop per liter water dan het recept, dus de drank is te zoet en kost meer siroop, tot iemand het merkt.',
-      },
       said: 'Wat engineers zeggen: “Zet de siroop in verhouding op het water. Dan komt een dip in de waterdruk niet in de fles terecht.”',
       recall: [
         {
-          q: 'Een doseerpomp voegt een reinigingsmiddel toe aan een waterstroom in een verhouding van 1 : 8 (middel : water). Het waterdebiet wordt gemeten op 36 m³ per uur. Welk setpoint geeft de verhoudingsregeling het doseerdebiet, in m³ per uur?',
-          number: 4.5,
-          tolerance: 0.05,
-          unit: 'm³/h',
-          hint: 'Het doseersetpoint is het gemeten waterdebiet gedeeld door de verhouding.',
-          why: '36 / 8 = 4,5 m³ per uur.',
+          q: 'Een reactor heeft cascaderegeling op de producttemperatuur, maar de binnenste manteltemperatuurkring staat in handbediening. Wat doet de cascade dan?',
+          why: 'De buitenste kring geeft alleen een setpoint aan de binnenste kring. Staat die in hand, dan luistert hij daar niet naar, en er verandert niets aan de klep.',
+          options: [
+            'Hij werkt gewoon door: de buitenste kring regelt het product rechtstreeks',
+            'Hij doet niets: de opdracht van de buitenste kring komt nergens aan',
+            'Hij werkt trager, maar het product blijft goed op temperatuur',
+            'Hij schakelt zelf terug naar een gewone terugkoppeling',
+          ],
+          answer: 'Hij doet niets: de opdracht van de buitenste kring komt nergens aan',
         },
         {
           q: 'Een reactor met mantel gebruikt cascaderegeling op de producttemperatuur. Welke kring is de binnenste?',
@@ -1015,6 +1230,36 @@ export default {
           ],
           answer: 'De koelklep is dicht en de stoomklep staat deels open',
           why: 'Van 0 tot 50% beweegt alleen de koelklep; van 50 tot 100% alleen de stoomklep. Bij 80% is de koelklep dicht en staat de stoomklep deels open.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke regelstructuur aan wat hij doet.',
+          kind: 'match',
+          pairs: [
+            ['Cascade', 'Een buitenste kring geeft het setpoint aan een snelle binnenste kring'],
+            ['Verhoudingsregeling', 'Twee stromen in een vaste verhouding houden'],
+            ['Voorwaartskoppeling', 'Een verstoring meten en ingrijpen voordat het product afwijkt'],
+            ['Terugkoppeling', 'Wachten op een afwijking voordat je ingrijpt'],
+          ],
+          why: 'Cascade stapelt kringen, verhouding koppelt stromen, voorwaartskoppeling kijkt vooruit en terugkoppeling reageert achteraf.',
+        },
+        {
+          q: 'Een vat wordt verwarmd en gekoeld door één regelaar. Welke uitspraken over split-range kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Eén regelaar stuurt twee kleppen',
+            'Er zijn twee regelaars nodig, één per klep',
+            'De uitgang wordt over de twee kleppen verdeeld',
+            'Beide kleppen mogen tegelijk helemaal open staan',
+            'Het splitspunt zorgt dat de kleppen niet tegelijk open zijn',
+          ],
+          answers: [
+            'Eén regelaar stuurt twee kleppen',
+            'De uitgang wordt over de twee kleppen verdeeld',
+            'Het splitspunt zorgt dat de kleppen niet tegelijk open zijn',
+          ],
+          why: 'Bij split-range verdeelt één regelaar zijn uitgang over twee kleppen, en het splitspunt houdt ze uit elkaars weg. Tegelijk verwarmen en koelen is verspilling.',
         },
       ],
       situation: {
@@ -1068,28 +1313,85 @@ export default {
           why: 'Met minder spreiding kun je dichter bij de grens mikken zonder hem te overschrijden. Het extra vocht verkoop je tegen de prijs van poeder.',
         },
       ],
-      teach: [
-        'Betere regeling betaalt zich pas terug als iemand het streefpunt verschuift. Eerst verklein je de spreiding (variability) rond het gemiddelde. Daarna schuif je het setpoint dichter naar de grens. In de praktijk heet dat squeeze and shift: eerst knijpen, dan opschuiven; regelspecialisten benadrukken dat het geld pas bij het verschuiven komt.\n\nHet streefpunt ligt op veilige afstand van de grens, vaak drie standaardafwijkingen: setpoint = grens − 3 × standaardafwijking. Kleinere spreiding betekent kleinere afstand.',
-        'Weggegeven product (giveaway) geef je gratis weg: een zak die boven het etiketgewicht is gevuld, poeder dat droger is dan nodig, eiwit boven de specificatie. Het staat nooit in een afkeurrapport, want het product is goed.\n\nEen beetje overvulling moet: de EU-regels voor voorverpakte waren (het ℮-teken) eisen dat het gemiddelde minstens het etiketgewicht is. Voorbeeld: een vuller die gemiddeld 1.015 g vult op een etiket van 1.000 g geeft 15 g per zak weg. Bij 50.000 zakken per dag is dat 750 kg per dag.',
-        'Waar komt de spreiding vandaan? Vaak uit de basislaag: kleppen, sensoren en instelling. In het Honeywell-onderzoek naar zo’n 26.000 PID-kringen (Desborough en Miller, 2002) werkte maar ongeveer een derde goed; 36% stond in handbediening of meer dan 30% van de tijd vast tegen een grens.\n\nEen audit van de regelkringen is daarom vaak het goedkoopste begin. Modelgebaseerde regeling (model predictive control, MPC), software die met een procesmodel meerdere grootheden tegelijk stuurt, komt pas als de basislaag werkt.',
-        'Alarmen horen ook bij regelen. Een operator die elke minuut een alarm krijgt, leest ze niet meer. De richtlijn EEMUA 191 noemt ongeveer één alarm per 10 minuten per operator bij normaal bedrijf zeer waarschijnlijk acceptabel.\n\nEen alarmvloed (alarm flood) begint als er meer dan 10 alarmen in 10 minuten binnenkomen. In zo’n vloed verdrinkt het belangrijke alarm: vóór de explosie in de raffinaderij van Milford Haven in 1994 kregen twee operators 275 alarmen in de laatste 11 minuten.',
-        'Experts discussiëren over MPC: leveranciers melden grote winsten, maar die cijfers komen uit hun eigen praktijkvoorbeelden, en de winst verdwijnt als de basiskringen in handbediening staan. Anderen zeggen dat de grootste winst simpelweg zit in setpoints die operators ‘voor de zekerheid’ ver van de grens houden.\n\nTypische fout: de spreiding halveren en het streefpunt laten staan. Scherpe vraag: “Als we de variatie halveren, waar gaat het setpoint dan heen, en wie beslist dat?”',
+      parts: [
+        {
+          id: 'squeeze',
+          title: 'Eerst knijpen, dan schuiven',
+          teach: [
+            'Betere regeling betaalt zich pas terug als iemand het streefpunt verschuift. Eerst verklein je de spreiding (variability) rond het gemiddelde. Daarna schuif je het setpoint dichter naar de grens. In de praktijk heet dat squeeze and shift: eerst knijpen, dan opschuiven; regelspecialisten benadrukken dat het geld pas bij het verschuiven komt.\n\nHet streefpunt ligt op veilige afstand van de grens, vaak drie standaardafwijkingen: setpoint = grens − 3 × standaardafwijking. Kleinere spreiding betekent kleinere afstand.',
+          ],
+          why: [
+            'Minder spreiding betekent dat het product dichter rond het gemiddelde blijft. Daardoor past het gemiddelde dichter bij de grens, zonder dat veel product erover valt. De ruimte komt van knijpen, het geld van schuiven.',
+          ],
+          simpler: [
+            'Denk aan een schutter op een schietschijf. Hoe preciezer de schutter, hoe dichter bij de rand van de roos er gemikt kan worden zonder ernaast te schieten. Eerst preciezer worden, dan pas dichter bij de rand richten.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'giveaway',
+          title: 'Weggegeven product',
+          teach: [
+            'Weggegeven product (giveaway) geef je gratis weg: een zak die boven het etiketgewicht is gevuld, poeder dat droger is dan nodig, eiwit boven de specificatie. Het staat nooit in een afkeurrapport, want het product is goed.\n\nEen beetje overvulling moet: de EU-regels voor voorverpakte waren (het ℮-teken) eisen dat het gemiddelde minstens het etiketgewicht is. Voorbeeld: een vuller die gemiddeld 1.015 g vult op een etiket van 1.000 g geeft 15 g per zak weg. Bij 50.000 zakken per dag is dat 750 kg per dag.',
+          ],
+          why: [
+            'Een zak die iets te vol is, voldoet aan de eisen en wordt dus nergens afgekeurd. Pas als je vergelijkt wat erin zit met wat erop staat, zie je dat er met elke zak iets verdwijnt.',
+          ],
+          simpler: [
+            'Denk aan een barman die bier steeds iets te vol inschenkt. Elk glas is goed, dus niemand klaagt. Toch verdwijnt er elke avond bier in het glas dat je nooit in rekening brengt. Dat staat op geen enkel rapport.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'base',
+          title: 'Basislaag en alarmen',
+          teach: [
+            'Waar komt de spreiding vandaan? Vaak uit de basislaag: kleppen, sensoren en instelling. In het Honeywell-onderzoek naar zo’n 26.000 PID-kringen (Desborough en Miller, 2002) werkte maar ongeveer een derde goed; 36% stond in handbediening of meer dan 30% van de tijd vast tegen een grens.\n\nEen audit van de regelkringen is daarom vaak het goedkoopste begin. Modelgebaseerde regeling (model predictive control, MPC), software die met een procesmodel meerdere grootheden tegelijk stuurt, komt pas als de basislaag werkt.',
+            'Alarmen horen ook bij regelen. Een operator die elke minuut een alarm krijgt, leest ze niet meer. De richtlijn EEMUA 191 noemt ongeveer één alarm per 10 minuten per operator bij normaal bedrijf zeer waarschijnlijk acceptabel.\n\nEen alarmvloed (alarm flood) begint als er meer dan 10 alarmen in 10 minuten binnenkomen. In zo’n vloed verdrinkt het belangrijke alarm: vóór de explosie in de raffinaderij van Milford Haven in 1994 kregen twee operators 275 alarmen in de laatste 11 minuten.',
+          ],
+          why: [
+            'Een regelaar kan niet beter werken dan de klep en de sensor die hij stuurt. Pas als die kloppen, kan een slimmer model iets toevoegen. Verbeter dus eerst de basis.',
+            'De aandacht van een operator is beperkt. Komen er meer alarmen dan hij kan lezen, dan gaat hij ze negeren. Eén storing geeft bovendien een reeks gevolgalarmen, waartussen het belangrijke alarm verdrinkt.',
+          ],
+          simpler: [
+            'Denk aan een huis met een lekkend dak. Je kunt duur meubilair kopen, maar het wordt toch nat. Eerst het dak repareren, dan pas de slimme dingen. Zo is het met regelkringen: eerst kleppen en sensoren, daarna slimme software.',
+            'Denk aan een rookmelder die bij elke maaltijd afgaat. Na een tijd let niemand er meer op, ook niet als er echt brand is. Een operator met te veel alarmen reageert op dezelfde manier: het belangrijke alarm gaat verloren in het lawaai.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'shift',
+          title: 'Wie schuift het setpoint?',
+          teach: [
+            'Experts discussiëren over MPC: leveranciers melden grote winsten, maar die cijfers komen uit hun eigen praktijkvoorbeelden, en de winst verdwijnt als de basiskringen in handbediening staan. Anderen zeggen dat de grootste winst simpelweg zit in setpoints die operators ‘voor de zekerheid’ ver van de grens houden.\n\nTypische fout: de spreiding halveren en het streefpunt laten staan. Scherpe vraag: “Als we de variatie halveren, waar gaat het setpoint dan heen, en wie beslist dat?”',
+          ],
+          why: [
+            'Wie het setpoint opschuift, neemt een risico: komt er een overschrijding, dan ligt de schuld daar. Een ruime marge kost niets zichtbaars. Daarom blijft het streefpunt vaak ver van de grens.',
+          ],
+          simpler: [
+            'Denk aan iemand die de wekker ruim te vroeg zet voor de zekerheid. Het kost niets zichtbaars, maar elke ochtend gaat slaap verloren. Wie het tijdstip later wil zetten, moet het risico nemen dat het misgaat. Daarom blijft het zo.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een melkpoederdroger maakt 2.000 kg poeder per uur, met hooguit 4,0% vocht. De standaardafwijking van het vocht is 0,25 procentpunt, dus het streefpunt is 4,0 − 3 × 0,25 = 3,25%.\n\nNa het repareren van een hangende klep en voorwaartskoppeling op de voeding zakt de standaardafwijking naar 0,10. Het nieuwe streefpunt is 4,0 − 3 × 0,10 = 3,70%. Uit dezelfde droge stof komt dan zo’n 9 kg poeder per uur meer: ongeveer € 168.000 per jaar bij 6.000 draaiuren en € 3 per kg.',
+            ask: 'De spreiding is kleiner, maar het geld is er nog niet. Wat moet er gebeuren voordat die € 168.000 echt wordt verdiend?',
+            reveal: 'Het streefpunt moet echt naar 3,70%. Operators houden het vaak lager ‘voor de zekerheid’, en zonder besluit om te schuiven blijft de winst op papier staan.\n\nLaat dus iemand beslissen dat het setpoint omhoog gaat, en meet daarna of het product binnen de grens blijft. De reparatie van de klep was het begin; het opschuiven levert het geld.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een melkpoederdroger maakt 2.000 kg poeder per uur, met hooguit 4,0% vocht. De standaardafwijking van het vocht is 0,25 procentpunt, dus het streefpunt is 4,0 − 3 × 0,25 = 3,25%. Dat poeder bevat 2.000 × (1 − 0,0325) = 1.935 kg droge stof (dry matter) per uur.\n\nNa het repareren van een hangende klep en voorwaartskoppeling op de voeding zakt de standaardafwijking naar 0,10. Het nieuwe streefpunt is 4,0 − 3 × 0,10 = 3,70%.',
-        ask: 'Hoeveel kg poeder per uur maakt dezelfde 1.935 kg droge stof bij 3,70% vocht? Wat is dat per jaar waard bij 6.000 draaiuren en, zeg, € 3 per kg?',
-        reveal: '1.935 / (1 − 0,037) = 2.009,3 kg per uur: ongeveer 9,3 kg poeder per uur meer, uit water dat je tegen de prijs van poeder verkoopt.\n\nPer jaar: 9,3 × 6.000 × € 3 ≈ € 168.000, voor een klepreparatie en wat regelwerk. De winst bestaat alleen als het streefpunt echt naar 3,70% gaat.',
-      },
       said: 'Wat engineers zeggen: “We hebben de spreiding maanden geleden verkleind, maar niemand heeft het setpoint verschoven. Tot nu toe hebben we niks verdiend.”',
       recall: [
         {
-          q: 'Een product mag hooguit 5,0% vocht bevatten. De standaardafwijking is 0,2 procentpunt, en de site houdt drie standaardafwijkingen tussen streefpunt en grens. Wat is het streefvocht, in procent?',
-          number: 4.4,
-          tolerance: 0.05,
-          unit: '%',
-          hint: 'Trek drie standaardafwijkingen van de grens af.',
-          why: '5,0 − 3 × 0,2 = 5,0 − 0,6 = 4,4%.',
+          q: 'Een droger mikt op 4,4% vocht bij een grens van 5,0%. Waarom mikt de fabriek niet gewoon op 5,0%?',
+          why: 'Het vocht schommelt rond het gemiddelde. Mikt het gemiddelde op de grens, dan zit ongeveer de helft van het product erboven. De afstand van drie standaardafwijkingen voorkomt dat.',
+          options: [
+            'Omdat de droger dan meer energie verbruikt',
+            'Omdat de meting van het vocht dan nauwkeuriger moet zijn',
+            'Omdat de spreiding de helft van het product dan boven de grens zou brengen',
+            'Omdat klanten liever een droger product krijgen dan de grens zegt',
+          ],
+          answer: 'Omdat de spreiding de helft van het product dan boven de grens zou brengen',
         },
         {
           q: 'Een vuller vult gemiddeld 1.015 g per zak op een etiket van 1.000 g. Waarom komt die extra 15 g per zak niet terug op het afkeurrapport van de fabriek?',
@@ -1123,6 +1425,30 @@ export default {
           ],
           answer: 'Niemand heeft het setpoint dichter naar de grens geschoven',
           why: 'Minder variatie schept ruimte; het geld komt pas als het streefpunt die ruimte in schuift.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een betere regeling moet geld opleveren. Zet de stappen op volgorde.',
+          kind: 'order',
+          items: [
+            'Zoek waar de spreiding vandaan komt',
+            'Verklein de spreiding',
+            'Schuif het setpoint dichter naar de grens',
+            'Controleer dat het product binnen de grens blijft',
+          ],
+          why: 'Eerst de spreiding verkleinen, want die geeft de ruimte. Daarna het setpoint opschuiven, want dat geeft het geld, en tot slot controleren of de grens veilig blijft.',
+        },
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Basislaag', 'Kleppen, sensoren en instelling van de kringen'],
+            ['Modelgebaseerde regeling', 'Software die met een procesmodel meer grootheden tegelijk stuurt'],
+            ['Alarmvloed', 'Zo veel alarmen in korte tijd dat het belangrijke verdrinkt'],
+            ['Handbediening', 'De operator zet de klep zelf, zonder regelaar'],
+          ],
+          why: 'De basislaag moet kloppen voordat modelgebaseerde regeling iets toevoegt. Een alarmvloed en handbediening zijn tekenen dat operators al te veel zelf moeten doen.',
         },
       ],
       situation: {

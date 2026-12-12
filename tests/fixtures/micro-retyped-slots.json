@@ -36,6 +36,7 @@
     "eng.gridplanning.loadflow#r1": "173 A current sum (3 MVA / (1.73 x 10 kV)), now: how much of a common MV cable's rating a 3 MVA connection at 10 kV takes (a good half of 250 to 300 A)",
     "eng.gridplanning.storage#r1": "200 kWh energy sum (50 kW x 4 hours), now: what a four-hour evening peak asks of a battery (enough MWh, not only enough MW)",
     "eng.gridplanning.investment#r0": "2033 minus 8 years = 2025 start-year sum, now: how the latest start year follows (count back from the ready date with the lead time)",
-    "eng.gridplanning.execution#r0": "8 x 3 x 45 = 1,080 jobs sum, now: what sets how many jobs a preparation team finishes per year (people, jobs per week and working weeks, less rework)"
+    "eng.gridplanning.execution#r0": "8 x 3 x 45 = 1,080 jobs sum, now: what sets how many jobs a preparation team finishes per year (people, jobs per week and working weeks, less rework)",
+    "eng.process.variables#r1": "13,200 kg/h mass flow sum (12 m3/h x 1,100 kg/m3), now: what you need besides the volume flow to know a mass flow (the density)"
   }
 }

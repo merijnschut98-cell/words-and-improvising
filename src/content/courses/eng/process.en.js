@@ -763,17 +763,71 @@ export default {
           why: 'Absolute pressure = gauge pressure + about 1 bar of atmospheric pressure = about 3 bar.',
         },
       ],
-      teach: [
-        'Four variables run most process plants: pressure, temperature, flow and level. Pressure is force per area, in bar (or kPa; psi on American equipment). Gauge pressure, written bar(g), is measured relative to the air around you; absolute pressure, bar(a), relative to a perfect vacuum.\n\nAt sea level the air itself presses about 1 bar, so absolute = gauge + about 1 bar. A vacuum shows as a negative gauge pressure or a low absolute one. When someone quotes a pressure, ask which.',
-        'Flow is volume per time (m³/h, litres per minute) or mass per time (kg/h, tonnes per hour). Mass flow = volume flow × density, the mass of one cubic metre.\n\nWater is about 1,000 kg/m³, so 1 m³/h of water is about 1,000 kg/h; a syrup of 1,250 kg/m³ gives 1,250 kg/h. Recipes and balances work in kilograms, so ask what a meter really shows: volume or mass.',
-        'Common flow meters. A magnetic meter measures the speed of a liquid that conducts electricity, so it fails on very pure water or oil. A Coriolis meter vibrates a tube and reads the twist the flowing mass causes: it gives mass flow directly, to about 0.1%, but costs thousands of euros. Vortex and differential pressure meters read speed or pressure loss at a restriction.\n\nA meter is only as good as its last calibration: the check against a known reference.',
-        'Level is measured with a pressure sensor at the bottom, radar from the top, or a float.\n\nA pressure sensor really measures the weight of the liquid column above it. If the density differs from what it was set up for, the height reading is off, though the mass it implies is still right. Foam can fool a radar, and sticky product can jam a float. When a level reads oddly, ask what principle the meter uses.',
-        'Temperature: a difference of 1 °C equals 1 K (kelvin, the scale that starts at absolute zero), so heat sums with differences can use °C.\n\nMost sensors are a Pt100, a platinum resistor accurate to a few tenths of a degree at normal process temperatures, or a thermocouple, two different metals joined at the tip: wider range, less accurate. The sensor sits in a thermowell, a metal pocket. In a slow-flowing pipe it can lag the real temperature by minutes, so the control system reacts late.',
+      parts: [
+        {
+          id: 'pressure',
+          title: 'Gauge and absolute pressure',
+          teach: [
+            'Four variables run most process plants: pressure, temperature, flow and level. Pressure is force per area, in bar (or kPa; psi on American equipment). Gauge pressure, written bar(g), is measured relative to the air around you; absolute pressure, bar(a), relative to a perfect vacuum.\n\nAt sea level the air itself presses about 1 bar, so absolute = gauge + about 1 bar. A vacuum shows as a negative gauge pressure or a low absolute one. When someone quotes a pressure, ask which.',
+          ],
+          why: [
+            'Most gauges compare the pressure in the vessel with the air outside it. What they show is therefore a difference. Only when you add the air pressure do you get the absolute pressure.',
+          ],
+          simpler: [
+            'Think of a tyre pressure gauge. A flat tyre reads zero, yet there is plain air in it, at the pressure of the outside air. The gauge shows only the difference from outside. The real pressure is that number plus the air pressure.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'massflow',
+          title: 'Volume or mass',
+          teach: [
+            'Flow is volume per time (m³/h, litres per minute) or mass per time (kg/h, tonnes per hour). Mass flow = volume flow × density, the mass of one cubic metre.\n\nWater is about 1,000 kg/m³, so 1 m³/h of water is about 1,000 kg/h; a syrup of 1,250 kg/m³ gives 1,250 kg/h. Recipes and balances work in kilograms, so ask what a meter really shows: volume or mass.',
+          ],
+          why: [
+            'A meter can only measure what it physically sees pass: a volume per time, or a speed. Mass is volume times the weight of one cubic metre, so without that density you do not know the mass.',
+          ],
+          simpler: [
+            'Think of a sack of potatoes and a sack of feathers of the same size. The volume is the same, the weight is not. If you want to know how many kilograms are in a sack, you must know how heavy the stuff is per sack.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'meters',
+          title: 'Which flow meter?',
+          teach: [
+            'Common flow meters. A magnetic meter measures the speed of a liquid that conducts electricity, so it fails on very pure water or oil. A Coriolis meter vibrates a tube and reads the twist the flowing mass causes: it gives mass flow directly, to about 0.1%, but costs thousands of euros. Vortex and differential pressure meters read speed or pressure loss at a restriction.\n\nA meter is only as good as its last calibration: the check against a known reference.',
+          ],
+          why: [
+            'Every flow meter uses a different physical effect. A magnetic meter needs a liquid that conducts electricity, a Coriolis meter feels the mass in the vibration. The effect decides what the meter can do and where it fails.',
+          ],
+          simpler: [
+            'Think of a kitchen scale and a measuring jug. The scale measures weight directly, the jug only volume. Every meter has its own way and its own trap, and a scale that is not set up gives a wrong number.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'leveltemp',
+          title: 'Level and temperature',
+          teach: [
+            'Level is measured with a pressure sensor at the bottom, radar from the top, or a float.\n\nA pressure sensor really measures the weight of the liquid column above it. If the density differs from what it was set up for, the height reading is off, though the mass it implies is still right. Foam can fool a radar, and sticky product can jam a float. When a level reads oddly, ask what principle the meter uses.',
+            'Temperature: a difference of 1 °C equals 1 K (kelvin, the scale that starts at absolute zero), so heat sums with differences can use °C.\n\nMost sensors are a Pt100, a platinum resistor accurate to a few tenths of a degree at normal process temperatures, or a thermocouple, two different metals joined at the tip: wider range, less accurate. The sensor sits in a thermowell, a metal pocket. In a slow-flowing pipe it can lag the real temperature by minutes, so the control system reacts late.',
+          ],
+          why: [
+            'A pressure sensor at the bottom feels how heavy the column above it is. A heavier liquid presses harder at the same height, so the meter cannot tell height from weight without the density.',
+            'A sensor measures its own temperature, and that must first become the temperature of the product. That happens through the sleeve and takes time, especially when little product passes to give up heat.',
+          ],
+          simpler: [
+            'Think of a diver who feels the pressure on the ears under water. The pressure tells how deep the diver is, but only if you know how heavy the water is. In salt water the same depth presses harder than in fresh water.',
+            'Think of a fever thermometer under your tongue. You have to wait before the number is right. In cold air it takes longer. A sensor in a pipe with little flow takes just as long.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A tank has a level meter that works on pressure at the bottom, set up for water (1,000 kg/m³). It now holds syrup of 1,250 kg/m³ to a real height of 2.0 m.\n\nSyrup is 1.25 times as heavy as water, so it presses 1.25 times as hard on the bottom. The meter thinks it is water and so reads 1.25 × 2.0 = 2.5 m. The screen shows 2.5 m while the real level is 2.0 m, so the high-level alarm may trip early and the tank looks fuller than it is.\n\nThe mass the meter implies is still correct, because the pressure at the bottom is the weight of the contents per square metre. The fix: enter the right density, or read the tank in kg.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A tank has a level meter that works on pressure at the bottom, set up for water (1,000 kg/m³). It now holds syrup of 1,250 kg/m³ to a real height of 2.0 m. The pressure at the bottom = density × g (9.81 m/s², the pull of gravity) × height = 1,250 × 9.81 × 2.0 = 24,525 Pa.\n\nThe meter divides by the density of water: 24,525 / (1,000 × 9.81) = 2.5 m. The screen shows 2.5 m while the real level is 2.0 m, so the high-level alarm may trip early and the tank looks fuller than it is.\n\nThe mass the meter implies is still correct, because pressure × tank floor area / g is the mass of what is in it (for a tank with straight vertical walls). The fix: enter the right density, or read the tank in kg.',
-      },
       said: 'What engineers say: “That level transmitter (the level meter that sends its reading to the control room) is set up for water. With syrup it reads half a metre high, so don’t trust the alarm.”',
       recall: [
         {
@@ -784,11 +838,15 @@ export default {
           why: 'Absolute = gauge + atmospheric = 6 + 1 = about 7 bar(a).',
         },
         {
-          q: 'A flow meter shows 12 m³ per hour of a liquid with a density of 1,100 kg per m³. What is the mass flow, in kg per hour?',
-          number: 13200,
-          tolerance: 50,
-          unit: 'kg/h',
-          why: 'Mass flow = volume flow × density = 12 m³/h × 1,100 kg/m³ = 13,200 kg per hour.',
+          q: 'A flow meter shows 12 m³ per hour of syrup. The recipe works in kilograms per hour. What else do you need to know the mass flow?',
+          why: 'Mass flow is volume flow times density. Without the density it stays a volume, and a recipe works in kilograms.',
+          options: [
+            'The pressure in the pipe',
+            'The viscosity of the syrup',
+            'The density of the syrup',
+            'The diameter of the pipe',
+          ],
+          answer: 'The density of the syrup',
         },
         {
           q: 'Which type of flow meter measures mass flow directly?',
@@ -801,6 +859,36 @@ export default {
           options: ['60 K', '333 K', '353 K', '80 K'],
           answer: '60 K',
           why: 'A difference of 1 °C equals 1 K, so a 60 °C rise is a 60 K rise. (353 K is the end temperature itself on the kelvin scale.)',
+        },
+      ],
+      practice: [
+        {
+          q: 'A pressure gauge shows gauge pressure. Which statements about pressure are true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'At sea level the absolute pressure is lower than the gauge pressure',
+            'Gauge pressure is measured against the outside air',
+            'Gauge pressure and absolute pressure are the same number at sea level',
+            'Absolute pressure is measured against a full vacuum',
+            'A vacuum shows as a negative gauge pressure',
+          ],
+          answers: [
+            'Gauge pressure is measured against the outside air',
+            'Absolute pressure is measured against a full vacuum',
+            'A vacuum shows as a negative gauge pressure',
+          ],
+          why: 'Gauge pressure is the difference from the outside air, absolute pressure the difference from vacuum. Below the outside air the gauge pressure turns negative. At sea level the absolute pressure is about 1 bar higher than the gauge pressure.',
+        },
+        {
+          q: 'Each level and temperature meter has a weak spot. Match the meter with its weak spot.',
+          kind: 'match',
+          pairs: [
+            ['Pressure sensor at the bottom', 'A different density than set gives a wrong height'],
+            ['Radar from above', 'Foam can fool it'],
+            ['Float', 'Sticky product makes it stick'],
+            ['Sensor in a pipe with little flow', 'The reading runs minutes behind'],
+          ],
+          why: 'Each meter has its own working principle and so its own error: the pressure sensor feels weight, the radar bounces back, the float moves along and the sensor must warm up first.',
         },
       ],
       situation: {
@@ -854,26 +942,72 @@ export default {
           why: 'Product needs time to travel to the sensor. Until it arrives, the controller sees no effect and keeps pushing, so it overshoots.',
         },
       ],
-      teach: [
-        'Process plants run on hundreds of control loops. A control loop measures a variable, compares it with the setpoint (the value you want) and moves a final element to correct it: a control valve, or the speed of a pump.\n\nThe module Drawings and control explains the loop and PID tuning. This lesson is about why loops in a process plant behave so differently, and what that means for operators and for output.',
-        'Loops differ in speed. A flow loop reacts in seconds. A pressure loop is usually fast too. A temperature loop on a large jacketed vessel takes many minutes, because a lot of mass has to warm up.\n\nThe time constant describes that: the time a variable needs to make about 63% of its final change after a step. Level loops are a special case: on a buffer tank they should be slow on purpose.',
-        'Dead time is worse than slowness: the delay before the measurement sees anything at all. In a pipe it is transport delay: pipe volume between the valve and the sensor divided by the flow. Sixty litres of pipe at 1 litre per second gives 60 seconds.\n\nDuring that minute the controller sees nothing and keeps pushing, then overshoots. Control engineers say that when dead time is large compared with the time constant, a loop must be tuned slower; there is no single agreed limit.',
-        'When a loop oscillates, operators put it in manual mode: the controller stops acting and the operator sets the valve by hand. That works for a shift, then becomes permanent.\n\nIn a survey of about 26,000 PID loops (Desborough and Miller, Honeywell, 2002), only about a third performed well, and 36% were effectively not controlling: in manual or stuck at a limit for over 30% of the time. That fits the surveys in Drawings and control. Loops in manual move variation onto people.',
-        'Common causes are physical, not software: a sticking valve, a valve far too big that works almost closed, a sensor in the wrong place, or a flow that halves at night so the dead time doubles.\n\nExperts argue whether to retune or fix the hardware first; most start with the valve. A sharp question: “How many of the loops on this screen are in manual, and why?”',
+      parts: [
+        {
+          id: 'loop',
+          title: 'A control loop and its speed',
+          teach: [
+            'Process plants run on hundreds of control loops. A control loop measures a variable, compares it with the setpoint (the value you want) and moves a final element to correct it: a control valve, or the speed of a pump.\n\nThe controller that does this is usually a PID controller: it looks at the deviation, how long it lasts and how fast it changes, and decides how far to move the valve. This lesson is about why loops behave so differently, and what that means for operators and output.',
+            'Loops differ in speed. A flow loop reacts in seconds. A pressure loop is usually fast too. A temperature loop on a large jacketed vessel takes many minutes, because a lot of mass has to warm up.\n\nThe time constant describes that: the time a variable needs to make about 63% of its final change after a step. Level loops are a special case: on a buffer tank they should be slow on purpose.',
+          ],
+          why: [
+            'A control loop is a feedback loop: measure, compare, correct. It can only correct on what it sees, so whatever it sees late or wrongly, it corrects wrongly.',
+            'A variable only changes once enough energy or mass has moved. A large vessel with much content needs a lot of heat before the temperature moves, a flow has changed as soon as the valve moves.',
+          ],
+          simpler: [
+            'Think of cycling at a steady speed. You look at the display, see you are too slow and pedal harder. You keep looking and adjusting. A control loop does the same: measure, compare with the target, and adjust the valve.',
+            'Think of a bucket of water and a swimming pool. The bucket is warmed up in no time, the pool takes days. The more water has to warm up, the slower the temperature responds. A large jacketed vessel is such a pool, a flow is the bucket.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'deadtime',
+          title: 'Dead time',
+          teach: [
+            'Dead time is worse than slowness: the delay before the measurement sees anything at all. In a pipe it is transport delay: pipe volume between the valve and the sensor divided by the flow. Sixty litres of pipe at 1 litre per second gives 60 seconds.\n\nDuring that minute the controller sees nothing and keeps pushing, then overshoots. Control engineers say that when dead time is large compared with the time constant, a loop must be tuned slower; there is no single agreed limit.',
+          ],
+          why: [
+            'While the effect of the valve is still on its way, the sensor sees nothing. The controller reads that as nothing happening, so it pushes harder. When the effect arrives, it is too much.',
+          ],
+          simpler: [
+            'Think of a shower with a long pipe. You turn the tap open, but the hot water only arrives after a while. If you keep turning in the meantime, it gets too hot soon. That is how a controller overshoots when the sensor is far away.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A heat exchanger heats a sauce with steam. The temperature sensor sits 30 metres further along a pipe that holds 2 litres per metre: 60 litres between the exchanger and the sensor. At 3.6 m³ per hour, which is 1 litre per second, the dead time is 60 / 1 = 60 seconds.\n\nThe controller opens the steam valve and sees nothing for a full minute, so it opens further, and the temperature overshoots. Operators complain the loop “hunts”, swinging up and down, and put it in manual.\n\nMoving the sensor to 2 metres after the exchanger cuts the pipe volume to 4 litres: a dead time of 4 seconds. At night the flow halves to 0.5 litres per second, and the old dead time would have doubled to 120 seconds. That is why a loop tuned by day can hunt at night.',
+          },
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'manual',
+          title: 'Manual mode and hardware',
+          teach: [
+            'When a loop oscillates, operators put it in manual mode: the controller stops acting and the operator sets the valve by hand. That works for a shift, then becomes permanent.\n\nIn a survey of about 26,000 PID loops (Desborough and Miller, Honeywell, 2002), only about a third performed well, and 36% were effectively not controlling: in manual or stuck at a limit for over 30% of the time. Loops in manual move variation onto people.',
+            'Common causes are physical, not software: a sticking valve, a valve far too big that works almost closed, a sensor in the wrong place, or a flow that halves at night so the dead time doubles.\n\nExperts argue whether to retune or fix the hardware first; most start with the valve. A sharp question: “How many of the loops on this screen are in manual, and why?”',
+          ],
+          why: [
+            'In manual the controller is no longer in the loop, so there is no feedback. Disturbances pass unhindered until a person steps in. The variation does not go away, it moves to the operator.',
+            'A controller can only steer through what the valve and the sensor do. A valve that sticks moves in jumps, and one that is too big turns a small step into a large change. No tuning makes up for that.',
+          ],
+          simpler: [
+            'Think of an automatic door that keeps jamming, so someone stands next to it to open the door by hand. That solves today, but from now on someone has to stand there. Manual mode moves the work onto people in the same way.',
+            'Think of a guitar that sounds out of tune. You can turn the tuning pegs endlessly, but if there is a crack in the body, it never works. With a control loop the problem is often in the hardware too, not in the tuning.',
+          ],
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A heat exchanger heats a sauce with steam. The temperature sensor sits 30 metres further along a pipe that holds 2 litres per metre: 60 litres between the exchanger and the sensor. At 3.6 m³ per hour, which is 1 litre per second, the dead time is 60 / 1 = 60 seconds.\n\nThe controller opens the steam valve and sees nothing for a full minute, so it opens further, and the temperature overshoots. Operators complain the loop “hunts”, swinging up and down, and put it in manual.\n\nMoving the sensor to 2 metres after the exchanger cuts the pipe volume to 4 litres: a dead time of 4 seconds. At night the flow halves to 0.5 litres per second, and the old dead time would have doubled to 120 seconds. That is why a loop tuned by day can hunt at night.',
-      },
       said: 'What engineers say: “That loop isn’t badly tuned, the sensor is thirty metres away. Move the sensor before you touch the PID.”',
       recall: [
         {
-          q: 'A sensor sits 15 metres downstream of a control valve. The pipe holds 3 litres per metre, and the flow is 1.5 litres per second. What is the dead time, in seconds?',
-          number: 30,
-          tolerance: 1,
-          unit: 's',
-          hint: 'Work out the pipe volume between valve and sensor first, then divide by the flow per second.',
-          why: 'Pipe volume 15 × 3 = 45 litres; 45 / 1.5 = 30 seconds.',
+          q: 'The sensor of a temperature loop sits far downstream of the steam valve in the pipe. What is the dead time of that loop?',
+          why: 'Dead time is the delay before the measurement sees anything, here the travel time of product between valve and sensor. The time constant is something else: the time to make 63% of the change.',
+          options: [
+            'The time the steam valve needs to open fully',
+            'The time the product needs to travel from the valve to the sensor',
+            'The time the temperature needs to make 63% of its final change',
+            'The time the operator keeps the loop in manual mode',
+          ],
+          answer: 'The time the product needs to travel from the valve to the sensor',
         },
         {
           q: 'At night the flow in a line halves and nothing else changes. What happens to the dead time between the valve and the sensor?',
@@ -907,6 +1041,30 @@ export default {
           ],
           answer: 'Why each loop went to manual: oscillation, a sticking valve, a bad sensor',
           why: 'A loop goes to manual for a reason, usually hardware or tuning. Fixing that cause gets it back into automatic and takes the variation off the operators.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each loop with how fast it usually responds.',
+          kind: 'match',
+          pairs: [
+            ['Flow loop', 'In seconds'],
+            ['Pressure loop', 'Usually fast too'],
+            ['Temperature loop of a large jacketed vessel', 'In many minutes'],
+            ['Level loop on a buffer tank', 'Deliberately slow, to smooth swings'],
+          ],
+          why: 'The more mass has to heat up or fill, the slower the loop. A buffer tank wants to be slow, so that it absorbs shocks.',
+        },
+        {
+          q: 'A loop oscillates and sits in manual mode. Put the steps in a sensible order.',
+          kind: 'order',
+          items: [
+            'See that the loop is in manual mode',
+            'Ask why it went to manual',
+            'Check the valve, the sensor position and the dead time',
+            'Only then retune the controller',
+          ],
+          why: 'The cause first: a sticking valve, an oversized valve or a sensor in the wrong place. A new tuning on faulty hardware solves nothing.',
         },
       ],
       situation: {
@@ -960,28 +1118,85 @@ export default {
           why: 'If the syrup setpoint is the water flow times the recipe ratio, the mix stays right whatever the water flow does.',
         },
       ],
-      teach: [
-        'One loop per variable is often not enough. Cascade control stacks two loops. The outer loop, for example product temperature in a reactor, does not move the valve itself; it sets the setpoint of a fast inner loop, for example jacket temperature or steam flow.\n\nThe inner loop removes disturbances, such as a dip in steam pressure, before they reach the product. A common guideline is that the inner loop should be several times faster than the outer one.',
-        'Ratio control keeps two streams in a fixed proportion: syrup to water, cream to milk, a chemical to waste water.\n\nThe main stream is the wild flow: you measure it but do not control it here. The controller multiplies it by the recipe ratio and uses the result as the setpoint of the dosing flow. If the wild flow drops by 10%, the dosing drops by 10% too, automatically.',
-        'Feedback waits for an error before it acts. Feedforward measures a disturbance and acts before the product is affected.\n\nExample: the feed flow to a heater rises by 20%. Feedforward raises the steam by about 20% straight away, instead of waiting for the temperature to drop. It needs a model of how much to correct, and is almost always combined with feedback, which trims what the model gets wrong.',
-        'Split range lets one controller drive two valves. On a vessel that must be heated and cooled, the output from 0 to 50% may move the cooling valve from fully open to closed, and from 50 to 100% the steam valve from closed to fully open.\n\nThe split point must be set so both valves are never open at once; otherwise you heat and cool at the same time and pay for both.',
-        'These structures fail in typical ways. A cascade whose inner loop is in manual does nothing at all. Feedforward with a wrong model makes things worse than feedback alone. And sometimes engineers build complex control around a problem a better valve would solve.\n\nA sharp question for any control structure: “Which disturbance does this remove, and is every inner loop actually in automatic?”',
+      parts: [
+        {
+          id: 'cascade',
+          title: 'Cascade: two loops',
+          teach: [
+            'One loop per variable is often not enough. Cascade control stacks two loops. The outer loop, for example product temperature in a reactor, does not move the valve itself; it sets the setpoint of a fast inner loop, for example jacket temperature or steam flow.\n\nThe inner loop removes disturbances, such as a dip in steam pressure, before they reach the product. A common guideline is that the inner loop should be several times faster than the outer one.',
+          ],
+          why: [
+            'A disturbance in the steam reaches the inner loop sooner than the product. That fast loop therefore corrects it already, before the slow outer loop notices anything.',
+          ],
+          simpler: [
+            'Think of a manager who gives a target to a team leader, who handles the details on the shop floor. If something goes wrong along the way, the team leader steps in immediately. The manager notices nothing, because the problem is already solved.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'ratio',
+          title: 'Ratio control',
+          teach: [
+            'Ratio control keeps two streams in a fixed proportion: syrup to water, cream to milk, a chemical to waste water.\n\nThe main stream is the wild flow: you measure it but do not control it here. The controller multiplies it by the recipe ratio and uses the result as the setpoint of the dosing flow. If the wild flow drops by 10%, the dosing drops by 10% too, automatically.',
+            'Feedback waits for an error before it acts. Feedforward measures a disturbance and acts before the product is affected.\n\nExample: the feed flow to a heater rises by 20%. Feedforward raises the steam by about 20% straight away, instead of waiting for the temperature to drop. It needs a model of how much to correct, and is almost always combined with feedback, which trims what the model gets wrong.',
+          ],
+          why: [
+            'When the main flow changes, the dose needed changes in proportion. By working the setpoint out from that flow, the dose follows directly, without the product first having to deviate.',
+            'Feedback only knows something is wrong once the product already deviates. Whoever measures the disturbance can correct while the product is still good. For that the model must be right.',
+          ],
+          simpler: [
+            'Think of mixing cement. There is a fixed ratio of sand and cement. If you scoop more sand, you must also take more cement. With ratio control that happens by itself: the dose follows the flow you measure.',
+            'Think of putting on a jacket when you see the clouds coming, instead of when you are already wet. Feedforward acts on what is coming. Feedback is putting on the jacket after it is already raining.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A soft-drink line mixes syrup and water in a ratio of 1 : 5.5 by volume. The water flow is the wild flow, measured at 22 m³ per hour. The ratio station sets the syrup setpoint to 22 divided by 5.5, so 4 m³ per hour.\n\nThen another line starts on the same water supply, and the water flow dips by 10% to 19.8 m³ per hour. The ratio station then sets the syrup setpoint to 3.6 m³ per hour.',
+            ask: 'What would have happened to the mix if the syrup had stayed at a fixed 4 m³ per hour? And why does ratio control keep the mix right?',
+            reveal: 'A fixed 4 m³ per hour would give 19.8 / 4 = 4.95 parts water per part syrup: a ratio of 1 : 4.95. That is about 11% more syrup per litre of water than the recipe, so the drink is too sweet, and costs more syrup, until someone notices.\n\nRatio control works the setpoint out again and again from the measured wild flow: 19.8 / 5.5 = 3.6 m³ per hour. So the mix stays 1 : 5.5, by itself.',
+          },
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'split',
+          title: 'Split range: two valves',
+          teach: [
+            'Split range lets one controller drive two valves. On a vessel that must be heated and cooled, the output from 0 to 50% may move the cooling valve from fully open to closed, and from 50 to 100% the steam valve from closed to fully open.\n\nThe split point must be set so both valves are never open at once; otherwise you heat and cool at the same time and pay for both.',
+          ],
+          why: [
+            'A thermostat dial with zero in the middle operates cooling and heating with one movement. If you split the controller output over two valves like that, only one controller is needed.',
+          ],
+          simpler: [
+            'Think of an air conditioner with one dial: left for cooling, right for heating, middle for off. If cooling and heating are on at the same time, the system works against itself and you pay for both.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'fail',
+          title: 'Where it goes wrong',
+          teach: [
+            'These structures fail in typical ways. A cascade whose inner loop is in manual does nothing at all. Feedforward with a wrong model makes things worse than feedback alone. And sometimes engineers build complex control around a problem a better valve would solve.\n\nA sharp question for any control structure: “Which disturbance does this remove, and is every inner loop actually in automatic?”',
+          ],
+          why: [
+            'A cascade passes its order to the inner loop. If that is in manual, it does not listen. A model that is wrong corrects in the wrong direction, and then feedback alone is better.',
+          ],
+          simpler: [
+            'Think of a route planner with outdated maps. Its advice is wrong, and whoever follows it blindly ends up worse off than someone who follows the road signs. Feedforward with a wrong model is worse than feedback alone in the same way.',
+          ],
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A soft-drink line mixes syrup and water in a ratio of 1 : 5.5 by volume. The water flow is the wild flow, measured at 22 m³ per hour. The ratio station sets the syrup setpoint to 22 / 5.5 = 4 m³ per hour.\n\nThen another line starts on the same water supply, and the water flow dips by 10% to 19.8 m³ per hour.',
-        ask: 'What syrup setpoint does the ratio station give now? And what would have happened to the mix if the syrup had stayed at a fixed 4 m³ per hour?',
-        reveal: 'Ratio control: 19.8 / 5.5 = 3.6 m³ per hour, so the mix stays at 1 : 5.5.\n\nA fixed 4 m³ per hour would give 19.8 / 4 = 4.95 parts water per part syrup: a ratio of 1 : 4.95. That is about 11% more syrup per litre of water than the recipe, so the drink is too sweet, and costs more syrup, until someone notices.',
-      },
       said: 'What engineers say: “Put the syrup on ratio to the water. Then a dip in water pressure doesn’t end up in the bottle.”',
       recall: [
         {
-          q: 'A dosing pump adds a cleaning agent to a water stream in a ratio of 1 : 8 (agent : water). The water flow is measured at 36 m³ per hour. What setpoint does ratio control give the dosing flow, in m³ per hour?',
-          number: 4.5,
-          tolerance: 0.05,
-          unit: 'm³/h',
-          hint: 'The dosing setpoint is the measured water flow divided by the ratio.',
-          why: '36 / 8 = 4.5 m³ per hour.',
+          q: 'A reactor has cascade control on product temperature, but the inner jacket temperature loop is in manual mode. What does the cascade then do?',
+          why: 'The outer loop only gives a setpoint to the inner loop. If that is in manual, it ignores it, and nothing changes at the valve.',
+          options: [
+            'It keeps working: the outer loop controls the product directly',
+            'It does nothing: the order of the outer loop arrives nowhere',
+            'It works more slowly, but the product stays on temperature',
+            'It switches itself back to ordinary feedback',
+          ],
+          answer: 'It does nothing: the order of the outer loop arrives nowhere',
         },
         {
           q: 'A jacketed reactor uses cascade control on product temperature. Which loop is the inner loop?',
@@ -1015,6 +1230,36 @@ export default {
           ],
           answer: 'The cooling valve is closed and the steam valve is partly open',
           why: 'From 0 to 50% only the cooling valve moves; from 50 to 100% only the steam valve moves. At 80% the cooling valve is closed and the steam valve is partly open.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each control structure with what it does.',
+          kind: 'match',
+          pairs: [
+            ['Cascade', 'An outer loop gives the setpoint to a fast inner loop'],
+            ['Ratio control', 'Keeping two streams in a fixed proportion'],
+            ['Feedforward', 'Measuring a disturbance and acting before the product deviates'],
+            ['Feedback', 'Waiting for a deviation before acting'],
+          ],
+          why: 'Cascade stacks loops, ratio links streams, feedforward looks ahead and feedback reacts afterwards.',
+        },
+        {
+          q: 'A vessel is heated and cooled by one controller. Which statements about split range are true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'One controller drives two valves',
+            'Two controllers are needed, one per valve',
+            'The output is divided over the two valves',
+            'Both valves may be fully open at the same time',
+            'The split point keeps the valves from being open together',
+          ],
+          answers: [
+            'One controller drives two valves',
+            'The output is divided over the two valves',
+            'The split point keeps the valves from being open together',
+          ],
+          why: 'In split range one controller divides its output over two valves, and the split point keeps them out of each other’s way. Heating and cooling at once is waste.',
         },
       ],
       situation: {
@@ -1068,28 +1313,85 @@ export default {
           why: 'With less spread you can aim closer to the limit without breaking it. The extra moisture is sold at the price of powder.',
         },
       ],
-      teach: [
-        'Better control only pays when someone moves the target. First you reduce variability, the spread of a variable around its average. Then you move the setpoint closer to the limit. Practitioners call this squeeze and shift; control specialists stress that the money only appears with the shift.\n\nThe target sits a safety distance from the limit, often three standard deviations: setpoint = limit − 3 × standard deviation. A smaller spread means a smaller distance.',
-        'Giveaway is product you give away for free: a bag filled above its label weight, powder drier than it needs to be, protein above the spec. It never shows in a scrap report, because the product is good.\n\nSome overfill is needed: EU rules for packed goods (the ℮-mark) require the average to be at least the label weight. Example: a filler that averages 1,015 g on a 1,000 g label gives away 15 g per bag. At 50,000 bags a day that is 750 kg a day.',
-        'Where does the spread come from? Often from the base layer: valves, sensors and tuning. In the Honeywell survey of about 26,000 PID loops (Desborough and Miller, 2002), only about a third performed well; 36% were in manual or stuck at a limit for over 30% of the time.\n\nA loop audit is therefore often the cheapest start. Model predictive control (MPC), software that steers several variables at once with a process model, comes after the base layer works.',
-        'Alarms are part of control too. An operator who gets an alarm every minute stops reading them. The guideline EEMUA 191 treats about one alarm per 10 minutes per operator in normal running as very likely acceptable.\n\nAn alarm flood starts when more than 10 alarms arrive in 10 minutes. In a flood the important alarm drowns: before the 1994 explosion at the Milford Haven refinery, two operators faced 275 alarms in the last 11 minutes.',
-        'Experts argue about MPC: vendors report large gains, but those figures come from their own case studies, and the gains vanish if the base loops are in manual. Others argue the biggest win is simply moving setpoints that operators keep far from limits “to be safe”.\n\nA typical failure: halving the spread and leaving the target where it was. A sharp question: “If we halve the variation, where does the setpoint go, and who decides?”',
+      parts: [
+        {
+          id: 'squeeze',
+          title: 'First squeeze, then shift',
+          teach: [
+            'Better control only pays when someone moves the target. First you reduce variability, the spread of a variable around its average. Then you move the setpoint closer to the limit. Practitioners call this squeeze and shift; control specialists stress that the money only appears with the shift.\n\nThe target sits a safety distance from the limit, often three standard deviations: setpoint = limit − 3 × standard deviation. A smaller spread means a smaller distance.',
+          ],
+          why: [
+            'Less spread means the product stays closer around the average. So the average fits closer to the limit without much product going over it. The room comes from squeezing, the money from shifting.',
+          ],
+          simpler: [
+            'Think of a marksman at a target. The more precise the shooter, the closer to the edge of the bullseye they can aim without missing. First become more precise, only then aim closer to the edge.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'giveaway',
+          title: 'Giveaway',
+          teach: [
+            'Giveaway is product you give away for free: a bag filled above its label weight, powder drier than it needs to be, protein above the spec. It never shows in a scrap report, because the product is good.\n\nSome overfill is needed: EU rules for packed goods (the ℮-mark) require the average to be at least the label weight. Example: a filler that averages 1,015 g on a 1,000 g label gives away 15 g per bag. At 50,000 bags a day that is 750 kg a day.',
+          ],
+          why: [
+            'A bag that is slightly too full meets the requirements and is therefore rejected nowhere. Only when you compare what is inside with what is on the label do you see that something disappears with every bag.',
+          ],
+          simpler: [
+            'Think of a barman who always pours beer slightly too full. Every glass is fine, so nobody complains. Still, every evening beer disappears into glasses that you never charge for. It appears on no report.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'base',
+          title: 'The base layer and alarms',
+          teach: [
+            'Where does the spread come from? Often from the base layer: valves, sensors and tuning. In the Honeywell survey of about 26,000 PID loops (Desborough and Miller, 2002), only about a third performed well; 36% were in manual or stuck at a limit for over 30% of the time.\n\nA loop audit is therefore often the cheapest start. Model predictive control (MPC), software that steers several variables at once with a process model, comes after the base layer works.',
+            'Alarms are part of control too. An operator who gets an alarm every minute stops reading them. The guideline EEMUA 191 treats about one alarm per 10 minutes per operator in normal running as very likely acceptable.\n\nAn alarm flood starts when more than 10 alarms arrive in 10 minutes. In a flood the important alarm drowns: before the 1994 explosion at the Milford Haven refinery, two operators faced 275 alarms in the last 11 minutes.',
+          ],
+          why: [
+            'A controller cannot work better than the valve and sensor it drives. Only when those are right can a smarter model add something. So improve the basics first.',
+            'An operator’s attention is limited. If more alarms arrive than they can read, they start ignoring them. One fault also triggers a series of follow-on alarms, among which the important one drowns.',
+          ],
+          simpler: [
+            'Think of a house with a leaking roof. You can buy expensive furniture, but it still gets wet. Repair the roof first, then the clever things. Control loops work like that: valves and sensors first, smart software after.',
+            'Think of a smoke detector that goes off at every meal. After a while nobody pays attention, not even when there is a real fire. An operator with too many alarms reacts the same way: the important alarm is lost in the noise.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'shift',
+          title: 'Who moves the setpoint?',
+          teach: [
+            'Experts argue about MPC: vendors report large gains, but those figures come from their own case studies, and the gains vanish if the base loops are in manual. Others argue the biggest win is simply moving setpoints that operators keep far from limits “to be safe”.\n\nA typical failure: halving the spread and leaving the target where it was. A sharp question: “If we halve the variation, where does the setpoint go, and who decides?”',
+          ],
+          why: [
+            'Whoever moves the setpoint takes a risk: if the limit is exceeded, the blame lands there. A wide margin costs nothing visible. That is why the target often stays far from the limit.',
+          ],
+          simpler: [
+            'Think of someone who sets the alarm clock well too early to be safe. It costs nothing visible, but sleep is lost every morning. Whoever wants to set it later must take the risk that it goes wrong. That is why it stays this way.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A milk powder dryer makes 2,000 kg of powder per hour, with at most 4.0% moisture allowed. The standard deviation of moisture is 0.25 percentage points, so the target is 4.0 − 3 × 0.25 = 3.25%.\n\nAfter fixing a sticking valve and adding feedforward on the feed, the standard deviation drops to 0.10. The new target is 4.0 − 3 × 0.10 = 3.70%. The same dry solids then make about 9 kg more powder per hour: roughly €168,000 a year at 6,000 running hours and €3 per kg.',
+            ask: 'The spread is smaller, but the money is not there yet. What must happen before that €168,000 is really earned?',
+            reveal: 'The target must really move to 3.70%. Operators often keep it lower “to be safe”, and without a decision to shift, the gain stays on paper.\n\nSo someone must decide that the setpoint goes up, and then check that the product stays within the limit. Repairing the valve was the start; shifting the target earns the money.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A milk powder dryer makes 2,000 kg of powder per hour, with at most 4.0% moisture allowed. The standard deviation of moisture is 0.25 percentage points, so the target is 4.0 − 3 × 0.25 = 3.25%. That powder holds 2,000 × (1 − 0.0325) = 1,935 kg of dry solids per hour.\n\nAfter fixing a sticking valve and adding feedforward on the feed, the standard deviation drops to 0.10. The new target is 4.0 − 3 × 0.10 = 3.70%.',
-        ask: 'How many kg of powder per hour does the same 1,935 kg of solids make at 3.70% moisture? What is that worth per year at 6,000 running hours and, say, €3 per kg?',
-        reveal: '1,935 / (1 − 0.037) = 2,009.3 kg per hour: about 9.3 kg more powder per hour, from water sold at the price of powder.\n\nPer year: 9.3 × 6,000 × €3 ≈ €168,000, for a valve repair and some control work. The gain only exists if the target really moves to 3.70%.',
-      },
       said: 'What engineers say: “We squeezed the spread months ago, but nobody shifted the setpoint. So far we’ve earned nothing.”',
       recall: [
         {
-          q: 'A product may contain at most 5.0% moisture. The standard deviation is 0.2 percentage points, and the site keeps three standard deviations between target and limit. What is the target moisture, in percent?',
-          number: 4.4,
-          tolerance: 0.05,
-          unit: '%',
-          hint: 'Subtract three standard deviations from the limit.',
-          why: '5.0 − 3 × 0.2 = 5.0 − 0.6 = 4.4%.',
+          q: 'A dryer aims at 4.4% moisture with a limit of 5.0%. Why does the plant not simply aim at 5.0%?',
+          why: 'The moisture varies around the average. If the average aims at the limit, about half of the product sits above it. A distance of three standard deviations prevents that.',
+          options: [
+            'Because the dryer would then use more energy',
+            'Because the measurement of the moisture would then have to be more accurate',
+            'Because the spread would put about half of the product above the limit',
+            'Because customers prefer drier product than the limit says',
+          ],
+          answer: 'Because the spread would put about half of the product above the limit',
         },
         {
           q: 'A filler averages 1,015 g per bag on a 1,000 g label. Why does the extra 15 g per bag not show up in the plant’s scrap report?',
@@ -1123,6 +1425,30 @@ export default {
           ],
           answer: 'Nobody moved the setpoint closer to the limit',
           why: 'Less variation creates room; the money comes only when the target moves into that room.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Better control has to earn money. Put the steps in order.',
+          kind: 'order',
+          items: [
+            'Find where the spread comes from',
+            'Reduce the spread',
+            'Move the setpoint closer to the limit',
+            'Check that the product stays within the limit',
+          ],
+          why: 'First reduce the spread, because that gives the room. Then move the setpoint, because that gives the money, and finally check that the limit stays safe.',
+        },
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['Base layer', 'Valves, sensors and tuning of the loops'],
+            ['Model predictive control', 'Software that steers several variables at once with a process model'],
+            ['Alarm flood', 'So many alarms in a short time that the important one drowns'],
+            ['Manual mode', 'The operator sets the valve without a controller'],
+          ],
+          why: 'The base layer must be right before model predictive control adds anything. An alarm flood and manual mode are signs that operators already have to do too much themselves.',
         },
       ],
       situation: {
