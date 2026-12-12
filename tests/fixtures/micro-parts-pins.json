@@ -2051,6 +2051,169 @@
       "machining",
       "swap",
       "approval"
+    ],
+    "eng.machining.processes": [
+      "turn",
+      "mill",
+      "drill",
+      "grind",
+      "route"
+    ],
+    "eng.machining.cutting": [
+      "speed",
+      "feed",
+      "trade",
+      "floor",
+      "pass"
+    ],
+    "eng.machining.turnfinish": [
+      "groove",
+      "chips",
+      "slender",
+      "shaft"
+    ],
+    "eng.machining.turncell": [
+      "cell",
+      "axes",
+      "night",
+      "wins",
+      "flange"
+    ],
+    "eng.machining.mill": [
+      "centre",
+      "cutters",
+      "shapes",
+      "lid"
+    ],
+    "eng.machining.millfeeds": [
+      "speed",
+      "engage",
+      "floor",
+      "pocket"
+    ],
+    "eng.machining.millstrategy": [
+      "climb",
+      "thin",
+      "troch",
+      "pocket"
+    ],
+    "eng.machining.fiveaxis": [
+      "machine",
+      "sim",
+      "pay",
+      "housing"
+    ],
+    "eng.machining.drill": [
+      "drill",
+      "walk",
+      "rpm",
+      "holes",
+      "plate"
+    ],
+    "eng.machining.holes": [
+      "h7",
+      "fit",
+      "ream",
+      "tap",
+      "plate"
+    ],
+    "eng.machining.deephole": [
+      "ld",
+      "peck",
+      "gun",
+      "block"
+    ],
+    "eng.machining.holequality": [
+      "tol",
+      "calc",
+      "causes",
+      "manager",
+      "pump"
+    ],
+    "eng.machining.cnc": [
+      "cnc",
+      "zero",
+      "first",
+      "master",
+      "flange"
+    ],
+    "eng.machining.gcode": [
+      "words",
+      "modal",
+      "codes",
+      "read",
+      "slot"
+    ],
+    "eng.machining.offsets": [
+      "three",
+      "split",
+      "crash",
+      "auto",
+      "cell"
+    ],
+    "eng.machining.cam": [
+      "post",
+      "sim",
+      "trial",
+      "manage",
+      "toolshop"
+    ],
+    "eng.machining.toolbasics": [
+      "material",
+      "insert",
+      "code",
+      "group",
+      "shaft"
+    ],
+    "eng.machining.tools": [
+      "wear",
+      "life",
+      "coolant",
+      "mgmt",
+      "insertlife"
+    ],
+    "eng.machining.toollife": [
+      "taylor",
+      "speed",
+      "end",
+      "mgmt",
+      "turning"
+    ],
+    "eng.machining.toolcost": [
+      "pieces",
+      "levers",
+      "std",
+      "sister"
+    ],
+    "eng.machining.fixtures": [
+      "hold",
+      "dof",
+      "force",
+      "change",
+      "error",
+      "housing"
+    ],
+    "eng.machining.quality": [
+      "ra",
+      "meas",
+      "holes",
+      "temp",
+      "errors",
+      "shaft"
+    ],
+    "eng.machining.metrology": [
+      "res",
+      "grr",
+      "judge",
+      "why",
+      "shaft"
+    ],
+    "eng.machining.capable": [
+      "growth",
+      "counter",
+      "cpk",
+      "loop",
+      "bore"
     ]
   }
 }

@@ -42,6 +42,12 @@
     "eng.mechanics.stress#r1": "3 mm elongation sum (210 MPa / 210,000 x 3,000 mm), now: what it tells you when a steel bar springs back to its old length after loading (the stress stayed in the elastic range)",
     "eng.mechanics.strength#r1": "900 MPa bolt yield sum (class 10.9: 10 x 100 x 90%), now: what swapping a 10.9 bolt for an 8.8 bolt lowers (the tensile strength and the yield strength)",
     "eng.mechanics.fatigue#r0": "960,000 cycles per day sum (1,000 rpm x 60 x 16), now: why a bending shaft collects millions of load cycles (each turn swaps tension and compression at the edge)",
-    "eng.mechanics.materials#r0": "2.7 kg aluminium weight sum (7.85 kg of steel x 2,700 / 7,850), now: why an aluminium part of the same shape weighs less (its density is about a third of steel)"
+    "eng.mechanics.materials#r0": "2.7 kg aluminium weight sum (7.85 kg of steel x 2,700 / 7,850), now: why an aluminium part of the same shape weighs less (its density is about a third of steel)",
+    "eng.machining.cutting#r0": "1,194 rpm sum (150 x 1,000 / (pi x 40)), now: what happens to the spindle speed when the diameter gets smaller at the same cutting speed (it goes up)",
+    "eng.machining.cutting#r1": "30 s cut-time sum (100 mm / (0.2 mm/rev x 1,000 rpm)), now: what a higher feed does to the time of a pass at the same spindle speed (it gets shorter)",
+    "eng.machining.cnc#r0": "4,172 euro scrap sum (149 x 28), now: why the first piece is measured in full before the series runs (an error repeats on every part, so one scrapped piece is the most you lose)",
+    "eng.machining.tools#r0": "0.08 euro per piece sum (16 / 4 / 50), now: what the control does at the tool-life limit (call the sister tool or stop for a change)",
+    "eng.machining.fixtures#r1": "8.67 hours sum (65 min x 8 changeovers), now: why a zero-point system and pallet shorten the changeover (the part is clamped outside the machine and returns to the same place)",
+    "eng.machining.quality#r0": "0.115 mm sum (0.5 m x 0.023 x 10 C), now: what a warm part measures like compared with 20 C and why you let it cool first (it is bigger when warm, and aluminium more than steel)"
   }
 }
