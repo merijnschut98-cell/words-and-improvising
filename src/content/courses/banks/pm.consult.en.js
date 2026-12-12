@@ -5,7 +5,7 @@ export default {
       id: 'b1',
       topic: 'offer',
       level: 1,
-      source: { lesson: 'pm.consult.proposal', quote: "A proposal wins on its first page: start with the client's problem in his numbers" },
+      source: { lesson: 'pm.consult.proposal', quote: "A proposal wins on its first page: start with the client's problem in their numbers" },
       kind: 'mc',
       q: 'After a first meeting, a brewery’s sales director asks you for a proposal. She says the bottling line stops about 22 times per shift, around 6 minutes each time, and she wants fewer than 10 stops per shift by October. Which opening for page one of your proposal works best?',
       options: [

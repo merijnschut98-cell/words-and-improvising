@@ -3,7 +3,7 @@ export default {
   lessons: [
     {
       id: 'pm.consult.proposal',
-      gist: 'A proposal wins on its first page: start with the client\'s problem in his numbers, and offer two or three options.',
+      gist: 'A proposal wins on its first page: start with the client\'s problem in their numbers, and offer two or three options.',
       title: 'A proposal that wins',
       pre: [
         {
@@ -26,7 +26,7 @@ export default {
             'A result can only be proven against a starting point. Without a baseline, “it got better” becomes an opinion, and an opinion can be argued.',
           ],
           simpler: [
-            'Think of a family doctor. You only trust him once he sums up your complaint well, before he prescribes anything. A proposal that opens with the client’s problem does the same: it shows you listened, before you say what you will do.',
+            'Think of a family doctor. You only trust them once they sum up your complaint well, before they prescribe anything. A proposal that opens with the client’s problem does the same: it shows you listened, before you say what you will do.',
             'Someone who wants to lose weight steps on the scale first. Without that starting point the number after three months says nothing, because you do not know where you came from. With a measure and a baseline you can show later that it really got better.',
           ],
           ask: ['r4'],
@@ -41,7 +41,7 @@ export default {
             'Only with real data do you know what the work costs. A small first step lets the client decide on facts instead of on your guess.',
           ],
           simpler: [
-            'A builder who first comes to look at your broken roof for a small fee names a price for the whole job only afterwards. That is fairer than naming an amount blind, for you and for him. A diagnostic phase works the same way.',
+            'A builder who first comes to look at your broken roof for a small fee names a price for the whole job only afterwards. That is fairer than naming an amount blind, for both sides. A diagnostic phase works the same way.',
           ],
           ask: ['r0', 'r3', 'r6'],
         },
@@ -217,7 +217,7 @@ export default {
           ],
           simpler: [
             'A taxi meter charges per minute: if the taxi sits in traffic, you pay more. A ride price agreed in advance makes the traffic the driver’s problem. Day rate and fixed price differ in the same way: who carries the risk of overrun?',
-            'Think of a salesperson who gets a share of what he sells. He earns more when the business earns more, but it is only fair if he can really influence that revenue. A value fee works like that: the reward follows the outcome.',
+            'Think of a salesperson who gets a share of what they sell. They earn more when the business earns more, but it is only fair if they can really influence that revenue. A value fee works like that: the reward follows the outcome.',
           ],
           ask: ['r1', 'r4'],
         },
@@ -231,7 +231,7 @@ export default {
             'With a fixed price you pay every extra day yourself. A margin works like an insurance premium: you charge up front what overrun costs on average.',
           ],
           simpler: [
-            'A builder who takes on a renovation for a fixed sum keeps a buffer for whatever turns up behind the wall. Without one, he pays for the surprise out of his own pocket. A risk margin is that buffer.',
+            'A builder who takes on a renovation for a fixed sum keeps a buffer for whatever turns up behind the wall. Without one, they pay for the surprise out of their own pocket. A risk margin is that buffer.',
           ],
           ask: ['r0'],
         },
@@ -242,10 +242,10 @@ export default {
             'Extra work is work outside the scope. Put it in a short written agreement (change request): what is added or what drops out, with days and price. Guard the scope in the moment, in a friendly way.\n\nIf the client asks for “one more analysis”, say: “Happy to. It falls outside what we agreed and is about three days. Shall I add it as extra work, or swap it for the second workshop?”',
           ],
           why: [
-            'People count on what worked last time. If the client gets something free once, he expects it again. A clear price in the moment prevents an argument afterwards.',
+            'People count on what worked last time. If the client gets something free once, they expect it again. A clear price in the moment prevents an argument afterwards.',
           ],
           simpler: [
-            'In a building meeting the contractor says: an extra window is possible, it costs this, or we drop the dormer. He is friendly and clear at once. Extra work should go the same way: say yes, name the cost and leave the choice with the client.',
+            'In a building meeting the contractor says: an extra window is possible, it costs this, or we drop the dormer. They are friendly and clear at once. Extra work should go the same way: say yes, name the cost and leave the choice with the client.',
           ],
           ask: ['r2'],
         },
@@ -256,10 +256,10 @@ export default {
             'A 10% discount looks small, but you have to work some 11% more days to earn the same.\n\nIf you give a discount, trade it: a longer assignment, a named reference case, faster payment or less scope. A bare discount teaches the client that your price is the start of a negotiation. A good counter-question when someone asks for a discount: “What do you want to leave out?”',
           ],
           why: [
-            'A discount with nothing in return tells the client there was air in your price. What he gets once, he asks for again next time.',
+            'A discount with nothing in return tells the client there was air in your price. What they get once, they ask for again next time.',
           ],
           simpler: [
-            'A market trader does not just hand out discounts. He says: take two and the price drops. That keeps his price credible, because the customer gives something back. A free discount teaches the buyer that the first price was only an opening bid.',
+            'A market trader does not just hand out discounts. They say: take two and the price drops. That keeps their price credible, because the customer gives something back. A free discount teaches the buyer that the first price was only an opening bid.',
           ],
           ask: ['r3'],
         },
@@ -419,10 +419,10 @@ export default {
             'It starts with the value conversation, before any price. What are the goals? How do we measure whether it worked? What is that worth to you? “If cancellations go from 14% to 9%, what does that mean in crew days and euros?”\n\nThen offer two or three options at different value levels. The client then chooses how much value to buy, instead of whether to accept a price.',
           ],
           why: [
-            'When the client names what the result is worth, the amount is his own estimate and not your demand. That makes a higher fee feel more reasonable.',
+            'When the client names what the result is worth, the amount is their own estimate and not your demand. That makes a higher fee feel more reasonable.',
           ],
           simpler: [
-            'A hairdresser first asks what you want: a quick trim or a colour treatment for a wedding. Only then does he name a price. Value works the same: first ask what the result means for the client, only then an amount.',
+            'A hairdresser first asks what you want: a quick trim or a colour treatment for a wedding. Only then do they name a price. Value works the same: first ask what the result means for the client, only then an amount.',
           ],
           ask: ['r3'],
         },
@@ -433,10 +433,10 @@ export default {
             'Variants share the risk. With a success fee part of the fee depends on the measured result, for example € 20k fixed plus € 10k if scrap stays below an agreed level for three months. A hybrid fee is that kind of mix of fixed and variable.\n\nAll variants need a baseline, a measuring period and one person who measures, such as the controller.',
           ],
           why: [
-            'Someone who is paid partly on the outcome shows he believes in it and shares the risk. Without a measurement agreed in advance, the outcome becomes a source of dispute.',
+            'Someone who is paid partly on the outcome shows they believe in it and shares the risk. Without a measurement agreed in advance, the outcome becomes a source of dispute.',
           ],
           simpler: [
-            'A football coach sometimes gets a base salary plus a bonus if the club wins the league. He and the club share the risk. What counts as winning must be settled beforehand, or the quarrel starts after the season.',
+            'A football coach sometimes gets a base salary plus a bonus if the club wins the league. Coach and club share the risk. What counts as winning must be settled beforehand, or the quarrel starts after the season.',
           ],
           ask: ['r4'],
         },
@@ -452,8 +452,8 @@ export default {
             'If you earn from a higher figure, you start reading that figure more kindly without noticing. A client who suspects it believes your analysis less.',
           ],
           simpler: [
-            'When a club wins the league, the coach credits his tactics, the striker his goals and the keeper his saves. Everyone has a point, and nobody can prove their exact share. The same goes for a saved amount: who did it?',
-            'A referee who earns part of his pay when the home team wins whistles differently. Even if he wants to be fair, his interest weighs in. A consultant with a success fee on a figure he measures himself is in the same position.',
+            'When a club wins the league, the coach credits their tactics, the striker their goals and the keeper their saves. Everyone has a point, and nobody can prove their exact share. The same goes for a saved amount: who did it?',
+            'A referee who earns part of their pay when the home team wins whistles differently. Even if they want to be fair, their interest weighs in. A consultant with a success fee on a figure they measure themselves is in the same position.',
           ],
           ask: ['r1', 'r2'],
         },
@@ -492,13 +492,13 @@ export default {
         },
         {
           q: 'Part of your fee depends on the savings measured at the client. Why can that strain your independence?',
-          options: ['Your income then depends on a number you help measure', 'The client then may no longer check the result himself', 'The client then pays far more than the work is really worth', 'It makes the proposal too long and complex for purchasing'],
+          options: ['Your income then depends on a number you help measure', 'The client then may no longer check the result themselves', 'The client then pays far more than the work is really worth', 'It makes the proposal too long and complex for purchasing'],
           answer: 'Your income then depends on a number you help measure',
           why: 'When you gain from a higher savings figure, your analysis of that figure is no longer neutral.',
         },
         {
           q: 'In the value conversation, what do you agree with the client before you name a fee?',
-          options: ['Your day rate, the number of days and travel costs', 'The objectives, how they are measured, and their worth', 'What the client paid consultants in the past', 'What worth the client himself attaches to your assignment'],
+          options: ['Your day rate, the number of days and travel costs', 'The objectives, how they are measured, and their worth', 'What the client paid consultants in the past', 'How the fee is invoiced and when it is paid'],
           answer: 'The objectives, how they are measured, and their worth',
           why: 'The fee is anchored in an agreed value; without that, it is just a high price.',
         },
@@ -518,7 +518,7 @@ export default {
           kind: 'all',
           options: [
             'The film supplier changes the same figure, so attribution becomes a discussion',
-            'The saving is expressed in euros',
+            'The client wants to pay for results instead of days',
             'With 20% at stake your own analysis of the saving is no longer neutral',
             'The client has a controller who measures the figures',
             'A success fee is not allowed in the Netherlands',
@@ -527,7 +527,7 @@ export default {
             'The film supplier changes the same figure, so attribution becomes a discussion',
             'With 20% at stake your own analysis of the saving is no longer neutral',
           ],
-          why: 'The new film supplier and the summer volumes move the same figure, and a large share makes your analysis non-neutral. That the figure is in euros and that the client has a controller are not objections.',
+          why: 'The new film supplier and the summer volumes move the same figure, and a large share makes your analysis non-neutral. That the client wants to pay for results and has a controller are not objections.',
         },
       ],
       situation: {
@@ -549,7 +549,7 @@ export default {
       terms: [
         {
           term: 'Return on investment',
-          def: 'The value the client gets divided by what he pays; Weiss aims for at least ten to one.',
+          def: 'The value the client gets divided by what they pay; Weiss aims for at least ten to one.',
         },
         {
           term: 'Value conversation',
@@ -594,7 +594,7 @@ export default {
             'A flat margin is too much for a clear job and too little for a risky project. Chance times extra days adds up, per project, what surprises cost on average.',
           ],
           simpler: [
-            'Someone booking a trip counts the flight and the hotel. Then he adds an amount for the unexpected, such as a missed train. A bid is built the same way: first what you know for sure, then a separate amount for what could go wrong.',
+            'Someone booking a trip counts the flight and the hotel. Then they add an amount for the unexpected, such as a missed train. A bid is built the same way: first what you know for sure, then a separate amount for what could go wrong.',
             'A weather forecast says: forty percent chance of rain. Someone working outdoors takes a raincoat then, but not a tent. That is how you weigh each risk: how big is the chance, and what does it cost if it happens?',
           ],
           ask: ['r0'],
@@ -606,10 +606,10 @@ export default {
             'Some risks are better moved than priced. Write them down as an assumption: “data available in week 1”. If that is not true, extra work follows.\n\nOr choose a contract form that shares the risk. Time and materials with a cap (not-to-exceed) means you charge the days worked at your rate up to a maximum, above which you stop or agree again. Alternatives: a fixed price per phase, or shared overrun, where above an agreed amount the client pays half of your rate.',
           ],
           why: [
-            'Risk belongs with whoever can do most about it. The client controls his own data, so it is fairer and cheaper if he carries that risk than if you cover it with a margin.',
+            'Risk belongs with whoever can do most about it. The client controls their own data, so it is fairer and cheaper if they carry that risk than if you cover it with a margin.',
           ],
           simpler: [
-            'When buying a house the buyer says: I will buy if the bank grants the mortgage. That risk does not sit with the seller but with whoever can influence it. An assumption in a bid does the same: what the client must arrange becomes his business.',
+            'A courier says: I deliver tomorrow if someone is home. If nobody opens the door, you pay for the second trip. The risk sits with the person who knows whether they will be home. An assumption in a bid works the same way: what the client must arrange stays with the client.',
           ],
           ask: ['r1', 'r5'],
         },
@@ -617,13 +617,13 @@ export default {
           id: 'terms',
           title: 'Terms that protect you',
           teach: [
-            'Then the terms. A payment schedule, partly up front and partly per milestone, protects a one-person firm from months of unpaid work. Without agreement the statutory payment term between businesses is 30 days (article 6:119a of the Dutch Civil Code). Since 1 July 2022 a large company must pay a small supplier, such as a freelancer, within 30 days; a longer agreed term is void.\n\nAlso add a cancellation clause and a cap on what the client can claim from you after a mistake.',
+            'Then the terms. A payment schedule, partly up front and partly per milestone (an agreed stage of the work), protects a one-person firm from months of unpaid work. Without agreement the statutory payment term between businesses is 30 days (article 6:119a of the Dutch Civil Code). Since 1 July 2023 a large company must pay a small supplier, such as a freelancer, within 30 days; a longer agreed term is void.\n\nAlso add a cancellation clause and a cap on what the client can claim from you after a mistake.',
           ],
           why: [
             'A one-person firm has little buffer, so every month of unpaid work squeezes the cash. Paying per milestone keeps the risk small for both sides.',
           ],
           simpler: [
-            'A builder asks for an advance for materials and a second payment when the shell is done. Not because he distrusts you, but because he would otherwise pre-finance for months. A payment schedule in a bid works the same way.',
+            'A builder asks for an advance for materials and a second payment when the shell is done. Not because they distrust you, but because they would otherwise pre-finance for months. A payment schedule in a bid works the same way.',
           ],
           ask: ['r2'],
         },
@@ -637,7 +637,7 @@ export default {
             'Under pressure in the conversation you agree to a bad price more easily. A limit you set calmly beforehand holds you up when the other side pushes.',
           ],
           simpler: [
-            'Someone going to buy a second-hand car decides beforehand the most he will pay. Once he stands at the dealer, every extra amount looks small. A consultant’s floor is that same limit from the other side: a line drawn at home.',
+            'Someone going to buy a second-hand car decides beforehand the most they will pay. Once they stand at the dealer, every extra amount looks small. A consultant’s floor is that same limit from the other side: a line drawn at home.',
           ],
           ask: ['r3'],
         },
@@ -648,7 +648,7 @@ export default {
             kind: 'faded',
             text: 'A grid operator asks Vantage for a fixed price: a diagnosis and redesign of work planning in three regions. Your base estimate is 36 days at € 1,200, so € 43,200.\n\nTwo risks: a 60% chance that the work-order data sits in two systems that must be merged, worth 8 extra days; and a 25% chance that the works council, which represents the employees, wants extra sessions, worth 4 days. Purchasing wants one number and payment at the end.',
             ask: 'How do you build the bid and the terms?',
-            reveal: 'Expected days: 0.6 × 8 = 4.8 and 0.25 × 4 = 1, so about 6 days, € 7,200. The bid comes to around € 50,400.\n\nMove what you can: write “one data source per region, available in week 1” as an assumption, so merging becomes extra work. Or let the client do the merging himself at a lower price.\n\nTerms: payment per region, for example 30/40/30%, not at the end. Offer as an option time and materials with a cap of € 52,000. Decide beforehand that you will not go below about € 46,000.',
+            reveal: 'Expected days: 0.6 × 8 = 4.8 and 0.25 × 4 = 1, so about 6 days, € 7,200. The bid comes to around € 50,400.\n\nMove what you can: write “one data source per region, available in week 1” as an assumption, so merging becomes extra work. Or let the client do the merging themselves at a lower price.\n\nTerms: payment per region, for example 30/40/30%, not at the end. Offer as an option time and materials with a cap of € 52,000. Decide beforehand that you will not go below about € 46,000.',
           },
           ask: ['r4'],
         },
@@ -768,11 +768,11 @@ export default {
           ],
           why: [
             'Trust is the feeling that someone means well by you and is able to deliver. That is why skill and deeds count, and self-interest acts as a brake.',
-            'A divisor acts as a brake: even if the rest is high, the total gets small once self-orientation is large. People forgive mistakes sooner than the impression that you mainly think of yourself.',
+            'A divisor acts as a brake: even if the rest is high, the total gets small once self-orientation is large. A client who suspects your own interest comes first starts to doubt everything else you say.',
           ],
           simpler: [
-            'Think of your car mechanic. You trust him when he knows his trade, does what he promises and is honest about what is needed. But if you suspect he mainly wants to sell extra parts, his skill suddenly stops counting.',
-            'Think of a neighbour who keeps the key to your house. He knows the house, gives the key back and listens to your worries. But if he keeps talking about himself and what he gets out of it, those three things weigh far less.',
+            'Think of your car mechanic. You trust them when they know their trade, do what they promise and are honest about what is needed. But if you suspect they mainly want to sell extra parts, their skill suddenly stops counting.',
+            'Think of a neighbour who keeps the key to your house. They know the house, gives the key back and listens to your worries. But if they keep talking about themselves and what they get out of it, those three things weigh far less.',
           ],
           ask: ['r0', 'r4'],
         },
@@ -812,8 +812,8 @@ export default {
             'The formula is a way of thinking, not a measurement. Use it to diagnose: if trust is low, ask which part is weak.\n\nWhat junior consultants get wrong most often: they invest in credibility, more slides and more analysis, while the client is waiting for reliability and a listening ear. A sharp question after a meeting: “Who talked the most, and about whose problem?”',
           ],
           why: [
-            'The other person feels self-orientation when they notice the conversation is really about you. Someone thinking mainly of his next phase listens less, and the client hears it.',
-            'You prefer to invest in what you already do well, such as analysis. But the weakest link sets the total, so that is where the gain is.',
+            'The other person feels self-orientation when they notice the conversation is really about you. Someone thinking mainly of their next phase listens less, and the client hears it.',
+            'You prefer to invest in what you already do well, such as analysis, because it feels safe. But extra analysis helps little when reliability or self-orientation is what holds trust back.',
           ],
           simpler: [
             'A salesperson who keeps pushing the most expensive model, even when you ask for something simple, you notice at once. A salesperson who says: you do not need to buy this, gets your trust. That second one is what builds trust.',
@@ -834,7 +834,7 @@ export default {
       said: 'What you hear in projects: “He’s clever, but I’m never quite sure whose side he’s on.”',
       recall: [
         {
-          q: 'An adviser scores high on credibility and reliability but lets it show that his own interest comes first. What happens to trust, according to the equation?',
+          q: 'An adviser scores high on credibility and reliability but lets it show that their own interest comes first. What happens to trust, according to the equation?',
           options: [
             'It rises, because self-confidence adds to his credibility',
             'It falls, because his own interest divides the other three',
@@ -846,7 +846,7 @@ export default {
         },
         {
           q: 'The sponsor tells you in confidence that she doubts her plant manager. What builds intimacy?',
-          options: ['Passing it on to her manager so he can step in', 'Mentioning it to the plant manager so he can improve', 'Checking with the plant manager whether she is right', 'Keeping it to yourself; it only shapes your approach'],
+          options: ['Passing it on to her manager so they can step in', 'Mentioning it to the plant manager so they can improve', 'Checking with the plant manager whether she is right', 'Keeping it to yourself; it only shapes your approach'],
           answer: 'Keeping it to yourself; it only shapes your approach',
           why: 'A confidence kept is what makes the next confidence possible.',
         },
@@ -941,12 +941,12 @@ export default {
           id: 'block',
           title: 'Block’s three roles',
           teach: [
-            'Peter Block, author of Flawless Consulting, distinguishes three roles. In the expert role the client hands you the problem and you solve it. As a pair of hands you do what the client asks: he keeps the direction, you supply capacity. In the collaborative role you solve it together: the client brings knowledge of his business, you bring the method, and you decide together.',
+            'Peter Block, author of Flawless Consulting, distinguishes three roles. In the expert role the client hands you the problem and you solve it. As a pair of hands you do what the client asks: they keep the direction, you supply capacity. In the collaborative role you solve it together: the client brings knowledge of their business, you bring the method, and you decide together.',
             'Every role has a price. The expert’s solution is often not owned by the client. A pair of hands becomes hired capacity with little influence. The collaborative role starts slower, because you involve people, but more stays when you leave. According to Block that role leaves the most behind.',
           ],
           why: [
             'People who work out the solution themselves feel they own it. The role decides who does the thinking, and so who makes sure it keeps working afterwards.',
-            'What the client helped build, he can run and adjust himself after you leave. What was handed to him remains yours and disappears with you.',
+            'What the client helped build, they can run and adjust it themselves after you leave. What was handed to them remains yours and disappears with you.',
           ],
           simpler: [
             'Think of a garden. A gardener can lay it out for you (expert), carry out your instructions (pair of hands) or design and plant it together with you (collaborating). The more you take part yourself, the better you know the garden.',
@@ -958,13 +958,13 @@ export default {
           id: 'schein',
           title: 'How you help, according to Schein',
           teach: [
-            'Edgar Schein (Helping, 2009) sees three ways of helping. The expert supplies information or a service. In the doctor role you make a diagnosis and prescribe something. As a process consultant you help the client see and solve the problem himself.\n\nSchein advises starting as a process consultant: ask more than you tell, because at the start you do not yet know what is really wrong. The doctor risks a diagnosis the client does not accept.',
+            'Edgar Schein (Helping, 2009) sees three ways of helping. The expert supplies information or a service. In the doctor role you make a diagnosis and prescribe something. As a process consultant you help the client see and solve the problem themselves.\n\nSchein advises starting as a process consultant: ask more than you tell, because at the start you do not yet know what is really wrong. The doctor risks a diagnosis the client does not accept.',
           ],
           why: [
             'Someone who gives a verdict early builds it on too little knowledge. And a diagnosis the client did not take part in feels imposed on him, so he resists it.',
           ],
           simpler: [
-            'A good family doctor starts with questions: since when, where, what helps? Only once he has the picture does he prescribe. Someone who hands out a prescription at once often misses the real cause. A process consultant does in a company what that doctor does in his consulting room.',
+            'A good family doctor starts with questions: since when, where, what helps? Only once they have the picture do they prescribe. Someone who hands out a prescription at once often misses the real cause. A process consultant does in a company what that doctor does in their consulting room.',
           ],
           ask: ['r1', 'r3'],
         },
@@ -976,12 +976,12 @@ export default {
             'Where people differ: Block clearly chooses collaboration. Others find the expert role fine when the client lacks the knowledge and the time, as in a crisis. Most assignments mix roles over time.\n\nA common junior mistake: taking the pair-of-hands role to be liked, and then being surprised that nobody follows your advice. A sharp question: “Who owns this solution when I am gone?”',
           ],
           why: [
-            'A client seldom says which role he wants, but his sentences give it away. If you do not agree the role, you slide into the role he expects, and that is usually the one with the least influence.',
-            'Someone taking the pair-of-hands role is in effect saying the client is right. A client follows the advice of someone he sees as an equal or a specialist, not of a hired hand.',
+            'A client seldom says which role they want, but their sentences give it away. If you do not agree the role, you slide into the role they expect, and that is usually the one with the least influence.',
+            'Someone taking the pair-of-hands role is in effect saying the client is right. A client follows the advice of someone they see as an equal or a specialist, not of a hired hand.',
           ],
           simpler: [
-            'Someone who walks into a garage and says: replace the brakes gets exactly that. If he says: the car pulls to one side, what do you think?, he gets an opinion. The sentence you open with decides which role the other expects of you.',
-            'A stand-in who says yes to everything is treated as a stand-in. Someone who presents himself as a partner is taken seriously. In consulting it is the same: the role you accept decides how much weight your words get.',
+            'Someone who walks into a garage and says: replace the brakes gets exactly that. If they say: the car pulls to one side, what do you think?, they get an opinion. The sentence you open with decides which role the other expects of you.',
+            'A stand-in who says yes to everything is treated as a stand-in. Someone who presents themselves as a partner is taken seriously. In consulting it is the same: the role you accept decides how much weight your words get.',
           ],
           ask: ['r5'],
         },
@@ -1005,7 +1005,7 @@ export default {
         },
         {
           q: 'Why does Schein advise starting in the process mode in a first conversation?',
-          options: ['Clients pay more for process consultation', 'The doctor role is not allowed for juniors', 'You get faster access to the client’s management that way', 'You don’t yet know what is really wrong'],
+          options: ['Clients pay more for process consultation', 'Giving advice quickly comes across as arrogant', 'You get faster access to the client’s management that way', 'You don’t yet know what is really wrong'],
           answer: 'You don’t yet know what is really wrong',
           why: 'Asking first prevents a quick diagnosis of the wrong problem.',
         },
@@ -1118,8 +1118,8 @@ export default {
       pre: [
         {
           q: 'The sponsor asks for more data for the third time on a finding the data already supports. What is most likely going on?',
-          options: ['Resistance to what the outcome means for him', 'He has not yet read your earlier analysis', 'The data really is too thin to decide on', 'He finds the way you present the data unclear'],
-          answer: 'Resistance to what the outcome means for him',
+          options: ['Resistance to what the outcome means for them', 'They have not yet read your earlier analysis', 'The data really is too thin to decide on', 'They find the way you present the data unclear'],
+          answer: 'Resistance to what the outcome means for them',
           why: 'When answered questions keep returning, the issue is usually emotional, not factual.',
         },
       ],
@@ -1134,7 +1134,7 @@ export default {
             'Resistance comes from a feeling of threat, not from a lack of information. You cannot argue a fear away: new facts only give the fear a new subject.',
           ],
           simpler: [
-            'Someone afraid of the dentist does not ask for more information about drilling. He says: not right now, my diary is full. Answer the diary, and the next reason arrives. It is not about the reason but about the fear behind it.',
+            'Someone afraid of the dentist does not ask for more information about drilling. They say: not right now, my diary is full. Answer the diary, and the next reason arrives. It is not about the reason but about the fear behind it.',
           ],
           ask: ['r1'],
         },
@@ -1156,16 +1156,16 @@ export default {
           id: 'steps',
           title: 'Three steps and silence',
           teach: [
-            'Block’s three steps. One: recognise in your own head which form the resistance takes. Two: name it in neutral language: describe what you see, without blame. “We have gone back to the data three times. My feeling is that the conclusion itself is uncomfortable.”\n\nThree: be silent. Let the client respond, however long the silence feels. Most people then say what is really bothering them.',
-            'What surfaces is often about control: “If this is right, my meeting is the problem.” Then give the client real choices in how he tests or introduces the change, so he keeps the direction.\n\nDo not take it personally. Resistance is aimed at the situation, not at you, even when it sounds like an attack on your method.',
+            'Block’s three steps. One: recognise in your own head which form the resistance takes. Two: name it in neutral language: describe what you see, without blame. “We have gone back to the data three times. My feeling is that the conclusion itself is uncomfortable.”\n\nThree: be silent. Let the client respond, however long the silence feels. Often they then say what is really bothering them.',
+            'What surfaces is often about control: “If this is right, my meeting is the problem.” Then give the client real choices in how they test or introduces the change, so they keep the direction.\n\nDo not take it personally. Resistance is aimed at the situation, not at you, even when it sounds like an attack on your method.',
           ],
           why: [
-            'If you describe what you see without judgement, the other does not have to defend himself. A silence leaves room to voice the discomfort himself, and that brings relief.',
+            'If you describe what you see without judgement, the other does not have to defend themselves. A silence leaves room to voice the discomfort themselves, and that brings relief.',
             'Fear of losing control eases when the client has something to choose again. Someone who may decide how the change goes feels less that something is being done to him.',
           ],
           simpler: [
             'When someone gets angry, “do not be like that” does not help. If you say calmly: you sound angry, do you want to tell me why?, and then wait, the story often comes out by itself. Naming without blame and then staying silent works that way.',
-            'A patient afraid of a treatment dares to say yes more readily when he may choose between two ways. Someone who still has something to choose feels he keeps control. That largely removes the fear of losing it.',
+            'A patient afraid of a treatment dares to say yes more readily when they may choose between two ways. Someone who still has something to choose feels they keep control. That largely removes the fear of losing it.',
           ],
           ask: ['r0', 'r2'],
         },
@@ -1173,13 +1173,13 @@ export default {
           id: 'case',
           title: 'A sponsor wanting more data',
           teach: [
-            'Where people differ: some find naming too blunt in a hierarchical setting and raise it one-to-one first, over coffee. Block would say that a quiet one-to-one conversation is also naming, as long as you simply describe the behaviour.\n\nA common mistake: delivering the tenth analysis in answer to the tenth request for data. A sharp question to yourself: “What is this person afraid of losing?”',
+            'Where people differ: some find naming too blunt in a hierarchical setting and raise it one-to-one first, over coffee. Block’s steps still work one-to-one: a quiet talk over coffee is also naming, as long as you simply describe the behaviour.\n\nA common mistake: delivering the tenth analysis in answer to the tenth request for data. A sharp question to yourself: “What is this person afraid of losing?”',
           ],
           why: [
             'It is not about the form but about the room the other gets to say what is going on. One-to-one that room is often larger, because nobody has to fear losing face.',
           ],
           simpler: [
-            'A coach who keeps giving a new drill to a player afraid of the match solves nothing. He had better talk to him on his own. The same with a client who keeps asking for data: look for what lies behind it, not for the next answer.',
+            'A coach who keeps giving a new drill to a player afraid of the match solves nothing. The coach had better talk to the player on their own. The same with a client who keeps asking for data: look for what lies behind it, not for the next answer.',
           ],
           example: {
             kind: 'faded',
@@ -1323,7 +1323,7 @@ export default {
             'People speak openly to someone who sees them as a person, not as a role. What they then tell you is often exactly the piece that stays out of a businesslike conversation.',
           ],
           simpler: [
-            'To the cashier you say nothing personal, to a good colleague you do. That is the difference between a businesslike and a personal relationship. What someone tells you depends on whether he sees you as a person or as a function.',
+            'To the cashier you say nothing personal, to a good colleague you do. That is the difference between a businesslike and a personal relationship. What someone tells you depends on whether they see you as a person or as a function.',
           ],
           ask: ['r0'],
         },
@@ -1331,15 +1331,15 @@ export default {
           id: 'how',
           title: 'Humble asking and small steps',
           teach: [
-            'How do you build a Level 2 relationship? Personization: show something of yourself and show interest in the other as a person, not only in his role. And humble inquiry: ask questions you do not know the answer to, out of real curiosity. Schein sums up the attitude as the wish to help, curiosity and care for the other.',
+            'How do you build a Level 2 relationship? Personization: show something of yourself and show interest in the other as a person, not only in their role. And humble inquiry: ask questions you do not know the answer to, out of real curiosity. Schein sums up the attitude as the wish to help, curiosity and care for the other.',
             'Instead of a complete plan Schein proposes the adaptive move: a small step you take together, after which you look at the effect and choose the next. In a mess consequences are hard to predict, so the step itself is the diagnosis.',
           ],
           why: [
-            'A truly open question lets the other tell his own story instead of confirming yours. Interest in the person makes him feel safe enough to do so.',
+            'A truly open question lets the other tell their own story instead of confirming yours. Interest in the person makes them feel safe enough to do so.',
             'In a mess you cannot calculate the effect of an intervention in advance. A small step costs little if it fails and yields a lot of information, so you learn faster than with a big plan.',
           ],
           simpler: [
-            'Someone discovering a new village does not pick a route on the map but walks into a street and sees what is there. Then he picks the next street. That is an adaptive move: walking a bit together and looking, instead of planning everything in advance.',
+            'Someone discovering a new village does not pick a route on the map but walks into a street and sees what is there. Then they pick the next street. That is an adaptive move: walking a bit together and looking, instead of planning everything in advance.',
             'A taster at the baker shows whether you like it before you order the whole cake. A small step is such a taster: little risk, much information. Afterwards you decide together whether and how to go on.',
           ],
           ask: ['r1', 'r4'],
@@ -1351,7 +1351,7 @@ export default {
             'The limits: the evidence consists mostly of case stories from Schein’s own practice. A Level 2 relationship takes time that purchasing may not pay for. And closeness can blur boundaries: bringing bad news is harder to someone who feels like a friend.\n\nSo stay personal and independent at the same time. A sharp question after a first conversation: “What did I learn about this person, and not only about the problem?”',
           ],
           why: [
-            'The more you care about someone, the more it costs to disappoint him. So you unconsciously delay or soften bad news, which is exactly what an independent consultant must not do.',
+            'The more you care about someone, the more it costs to disappoint them. So you unconsciously delay or soften bad news, which is exactly what an independent consultant must not do.',
           ],
           simpler: [
             'A doctor who is also a good friend finds it hard to give you a bad result. Closeness makes honesty harder. A consultant with a personal bond must therefore take extra care to stay independent.',
@@ -1396,7 +1396,7 @@ export default {
             'The client then expects you to keep working for free',
             'You may no longer ask the client critical questions',
             'Closeness can make bad news harder to deliver',
-            'According to Schein, that form is meant for therapists, not advisers',
+            'The client will start to hold back what is really going on',
           ],
           answer: 'Closeness can make bad news harder to deliver',
           why: 'Being personal must not cost you your independence.',
@@ -1491,13 +1491,13 @@ export default {
           id: 'independent',
           title: 'Staying independent',
           teach: [
-            'Your advice is only worth something if it is independent: for your advice you get money from nobody but the client. A referral fee is money from a supplier for every client you send him. It breaks your independence, because the client can no longer see whether it bent your advice.\n\nIf you have a tie to a supplier, a partner or a former employer, disclose it in writing before you advise. Disclosure up front costs nothing. Being caught later costs you the client and your name.',
+            'Your advice is only worth something if it is independent: for your advice you get money from nobody but the client. A referral fee is money from a supplier for every client you send them. It breaks your independence, because the client can no longer see whether it bent your advice.\n\nIf you have a tie to a supplier, a partner or a former employer, disclose it in writing before you advise. Disclosure up front costs nothing. Being caught later costs you the client and your name.',
           ],
           why: [
-            'A client cannot look inside your head. Whether your advice is sound or bent by money he can only infer from what you tell him in advance, so trust depends on openness.',
+            'A client cannot look inside your head. Whether your advice is sound or bent by money they can only infer from what you tell him in advance, so trust depends on openness.',
           ],
           simpler: [
-            'An estate agent who looks for a house for you but also gets a bonus from the seller can no longer advise purely. You do not know whether he recommends the house because it suits you or because it pays him. That is why such a tie must be on the table beforehand.',
+            'An estate agent who looks for a house for you but also gets a bonus from the seller can no longer advise purely. You do not know whether they recommend the house because it suits you or because it pays them. That is why such a tie must be on the table beforehand.',
           ],
           ask: ['r0'],
         },
@@ -1508,7 +1508,7 @@ export default {
             'Telling the client what he does not want to hear: prepare it. First the facts, then your conclusion, then your advice. Say it first to the sponsor alone, before any group.\n\nThis is how: “I have to tell you something you will not like. The data shows the planning tool is not the reason for the many cancellations; the materials process is. I would rather tell you now than later with the board present.” Then stop and let him react.',
           ],
           why: [
-            'Someone hearing bad news in front of a group has to save face and react at the same time. One-to-one he can first take it in, so he listens better and stays an ally.',
+            'Someone hearing bad news in front of a group has to save face and react at the same time. One-to-one they can first take it in, so they listen better and stays an ally.',
           ],
           simpler: [
             'A doctor gives a bad result in the consulting room, not in the waiting room. That way the patient can be shocked, ask questions and recover without others watching. Bad news for a sponsor needs the same protected space.',
@@ -1527,8 +1527,8 @@ export default {
             'A rule on paper works like an agreement you made beforehand with your profession. That makes it easier to say no under pressure, because it is not only your own choice.',
           ],
           simpler: [
-            'A referee who happens to support one of the clubs can whistle ever so fairly, it still looks suspect. So he reports it beforehand or leaves the match to someone else. A conflict of interest works like that: the appearance matters as much as the intention.',
-            'A football association has rules about players betting, so that not every player has to decide for himself where the line is. A code of conduct does that for consultants: it names beforehand what is not acceptable, so a no under pressure is easier.',
+            'A referee who happens to support one of the clubs can whistle ever so fairly, it still looks suspect. So they report it beforehand or leaves the match to someone else. A conflict of interest works like that: the appearance matters as much as the intention.',
+            'A football association has rules about players betting, so that not every player has to decide for themselves where the line is. A code of conduct does that for consultants: it names beforehand what is not acceptable, so a no under pressure is easier.',
           ],
           ask: ['r2', 'r4'],
         },
@@ -1542,7 +1542,7 @@ export default {
             'Clients only share sensitive information with someone they expect not to pass it on. One leak at one client makes the next client hold back, even if it concerns a different company.',
           ],
           simpler: [
-            'A hairdresser hears a lot, and does not tell the next customer what the last one said. If he did, nobody would tell him anything any more. A consultant is in the same position: what he hears at one client does not go to another.',
+            'A hairdresser hears a lot, and does not tell the next customer what the last one said. If they did, nobody would tell them anything any more. A consultant is in the same position: what they hear at one client does not go to another.',
           ],
           example: {
             kind: 'worked',
@@ -1592,7 +1592,7 @@ export default {
           kind: 'all',
           options: [
             'Working for two competing manufacturers on the same subject',
-            'Sending an invoice after the project',
+            'Charging a fixed fee for your advice',
             'Being hired to confirm a decision already made',
             'Advising a client in a sector you know a lot about',
             'Advising on a follow-up project you would carry out yourself',
@@ -1602,7 +1602,7 @@ export default {
             'Being hired to confirm a decision already made',
             'Advising on a follow-up project you would carry out yourself',
           ],
-          why: 'Working for two competitors on the same subject, being hired to confirm a decision and advising on a project you carry out yourself all bend your advice. An invoice after the job or a client in his own sector do not.',
+          why: 'Working for two competitors on the same subject, being hired to confirm a decision and advising on a project you carry out yourself all bend your advice. A fixed fee or a client in their own sector do not.',
         },
         {
           q: 'Put the steps with the plant director in the order in which you take them.',
@@ -1672,15 +1672,15 @@ export default {
           title: 'Personal data and the GDPR',
           teach: [
             'You work with a lot of client data: production figures, costs, customer names and often personal data. That is anything about a person you can identify, such as an operator’s stop times, a planner’s output or someone’s sickness absence.\n\nPersonal data falls under the GDPR, the General Data Protection Regulation (AVG in Dutch). It applies to work data too, not just to private matters.',
-            'If you process personal data on behalf of the client, the client usually stays responsible and you work for him. The GDPR then requires a processor agreement: what you may do with the data, how you protect it and when you delete it.\n\nMany clients also ask you to sign a non-disclosure agreement (NDA) covering all their information. Read both before week 1, not after.',
+            'If you process personal data on behalf of the client, the client usually stays responsible and you work for them. The GDPR then requires a processor agreement: what you may do with the data, how you protect it and when you delete it.\n\nMany clients also ask you to sign a non-disclosure agreement (NDA) covering all their information. Read both before week 1, not after.',
           ],
           why: [
-            'A person deserves protection because data about him can harm him: a low score can affect his job. That is why everything traceable to him counts, even if it consists only of work figures.',
-            'The client decides why and how the data is used, so he stays responsible. When you work on his behalf, he must be able to show you handle it with care, and you record that in an agreement.',
+            'A person deserves protection because data about them can harm them: a low score can affect their job. That is why everything traceable to them counts, even if it consists only of work figures.',
+            'The client decides why and how the data is used, so they stay responsible. When you work on their behalf, they must be able to show you handle it with care, and you record that in an agreement.',
           ],
           simpler: [
             'A photo of a queue is not sensitive, but a photo in which you recognise someone you know is. It is about recognisability. Stop times without a name say nothing about a person, stop times with a name do, and the stricter rules then apply.',
-            'A plumber in your house works under your rules: he may not rummage in your drawers and must return the key. A processor agreement fixes that for data: what you may do with it, how you keep it and when you hand it back.',
+            'A plumber in your house works under your rules: they may not rummage in your drawers and must return the key. A processor agreement fixes that for data: what you may do with it, how you keep it and when you hand it back.',
           ],
           ask: ['r0', 'r4'],
         },
@@ -1741,13 +1741,13 @@ export default {
         },
         {
           q: 'What does data minimisation mean in practice?',
-          options: ['Ask only for the data your question needs', 'Replace names with codes so nobody recognises the people', 'Delete all data the day the project starts', 'Keep only the data the client finds positive'],
+          options: ['Ask only for the data your question needs', 'Replace names with codes so nobody recognises the people', 'Ask for all available data, so nothing is missing later', 'Keep the data as long as possible, for later projects'],
           answer: 'Ask only for the data your question needs',
           why: 'Less personal data means less risk and fewer rules to meet.',
         },
         {
           q: 'A client wants a dashboard showing each operator’s performance by name. What do you check first?',
-          options: ['Whether the data refreshes to the minute', 'Whether the operators like dashboards', 'Whether the works council has a consent right', 'Whether IT can host it on its own internal server'],
+          options: ['Whether the data refreshes to the minute', 'Whether the dashboard shows enough detail per shift', 'Whether the works council has a consent right', 'Whether IT can host it on its own internal server'],
           answer: 'Whether the works council has a consent right',
           why: 'A system that can monitor staff performance may need the works council’s consent.',
         },
@@ -1846,7 +1846,7 @@ export default {
             'In a dilemma every choice gains something and costs something, because both values are justified. That is why a rule does not settle it: you must choose which loss you can best defend.',
           ],
           simpler: [
-            'You promised a friend to help with a move and your child falls ill that day. Both duties are justified, and choosing one costs you something with the other. Such a choice is a dilemma. Pocketing a till receipt is not: you simply do not do it.',
+            'You promised a friend to help with a move and your child falls ill that day. Both duties are justified, and choosing one costs you something with the other. Such a choice is a dilemma. Taking money from the till is not: you simply do not do it.',
           ],
           ask: ['r4'],
         },
@@ -1876,7 +1876,7 @@ export default {
             'Quiet cases only become a problem when they surface later. Raising them early gives the client the chance to decide with you, instead of discovering afterwards that you kept something quiet.',
           ],
           simpler: [
-            'A teacher who accepts a present from a pupil just before the grade is no longer unbiased, even if he says he is. So he declines or waits until after the assessment. A consultant does the same with tickets or a dinner.',
+            'A teacher who accepts a present from a pupil just before the grade is no longer unbiased, even if they say they are. So they decline or waits until after the assessment. A consultant does the same with tickets or a dinner.',
             'A quiet mistake in your accounts gets bigger if you hide it and smaller if you report it at once. Interests work the same: name them early and the client decides along. Whoever waits lets the client find out afterwards that there was something.',
           ],
           ask: ['r1', 'r3'],
@@ -1891,7 +1891,7 @@ export default {
             'Explaining aloud forces you to put your reasoning in order, and another person sees what your own interest hides from you. Your own story always sounds more reasonable from the inside than from the outside.',
           ],
           simpler: [
-            'Someone writing a text no longer sees his own mistakes and has someone else read it. That person sees at once what you skim over. A colleague on an ethical choice does the same: he sees the gap in your reasoning that you no longer see yourself.',
+            'Someone writing a text no longer sees their own mistakes and has someone else read it. That person sees at once what you skim over. A colleague on an ethical choice does the same: they see the gap in your reasoning that you no longer see yourself.',
           ],
           example: {
             kind: 'faded',
@@ -1906,7 +1906,7 @@ export default {
       recall: [
         {
           q: 'Midway through an assignment you must choose between two things that both matter. What is the first step?',
-          options: ['Ask the sponsor which option he prefers', 'Choose the option that keeps the client', 'Say in one sentence which values clash', 'Look up whether the options are legal'],
+          options: ['Ask the sponsor which option they prefer', 'Choose the option that keeps the client', 'Say in one sentence which values clash', 'Look up whether the options are legal'],
           answer: 'Say in one sentence which values clash',
           why: 'Until you can say which values clash, you can’t weigh the options.',
         },
@@ -1996,7 +1996,7 @@ export default {
             'Your name and your judgement are what a client buys. If you have to vouch for something that is not true, you damage that for all clients, and leaving costs less than staying.',
           ],
           simpler: [
-            'An accountant who must sign annual accounts that are not right refuses. His signature is his worth. A consultant puts his name under a report. If he has to defend something the data contradicts, he would rather step out of the assignment.',
+            'An accountant who must sign annual accounts that are not right refuses. Their signature is their worth. A consultant puts their name under a report. If they have to defend something the data contradicts, they would rather step out of the assignment.',
           ],
           ask: ['r4'],
         },
@@ -2010,7 +2010,7 @@ export default {
             'A sponsor given a way out one-to-one does not have to lose face and can come round. Putting it in writing makes it serious and later shows what you said when.',
           ],
           simpler: [
-            'A manager who wants to let a poorly performing colleague go first talks to him, then records in writing what is wrong and allows a chance to improve. Only then comes dismissal. Withdrawing from an assignment follows the same staircase: first talk, then write, only then leave.',
+            'A manager who wants to let a poorly performing colleague go first talks to them, then records in writing what is wrong and allows a chance to improve. Only then comes dismissal. Withdrawing from an assignment follows the same staircase: first talk, then write, only then leave.',
           ],
           ask: ['r0'],
         },
@@ -2021,7 +2021,7 @@ export default {
             'If you do withdraw, look at the termination clause in your contract: the notice period and what you get for work done. Hand over what you have, so the client loses nothing. Write a short, factual letter, without accusations.\n\nConfidentiality continues after you have gone. No public fight, no stories at the next networking event.',
           ],
           why: [
-            'The client has done nothing to deserve the loss of the work with your departure. A handover limits his damage, and staying factual protects your name when he tells the story later.',
+            'The client has done nothing to deserve the loss of the work with your departure. A handover limits the damage, and staying factual protects your name when they tell the story later.',
           ],
           simpler: [
             'Someone leaving a rented house keeps to the notice period, leaves the house tidy and does not speak badly of the landlord afterwards. That keeps a door open. A consultant who withdraws hands over his work and stays confidential.',
@@ -2038,7 +2038,7 @@ export default {
             'A protected title rests on a law, a voluntary code on the will of the profession itself. Without legal force the code works mainly through reputation and mutual agreement.',
           ],
           simpler: [
-            'A family doctor may only use that title with a degree and registration. Someone calling himself a coach need not prove anything. Organisation consultant is like that second case: anyone may say it. A code of conduct is then proof that you bind yourself to rules voluntarily.',
+            'A family doctor may only use that title with a degree and registration. Someone calling themselves a coach need not prove anything. Organisation consultant is like that second case: anyone may say it. A code of conduct is then proof that you bind yourself to rules voluntarily.',
           ],
           ask: ['r1'],
         },
@@ -2046,13 +2046,13 @@ export default {
           id: 'protect',
           title: 'Protect yourself',
           teach: [
-            'Protect yourself too. Professional liability insurance covers claims for mistakes in your advice. A liability cap in your general terms limits what a client can claim, often to the fee of the assignment.\n\nWhere people differ: one leaves early to protect his name; another stays longer to limit the damage for the client. A sharp question: “What would I have to sign that I cannot defend?”',
+            'Protect yourself too. Professional liability insurance covers claims for mistakes in your advice. A liability cap in your general terms limits what a client can claim, often to the fee of the assignment.\n\nWhere people differ: one leaves early to protect their name; another stays longer to limit the damage for the client. A sharp question: “What would I have to sign that I cannot defend?”',
           ],
           why: [
             'One big claim can destroy a one-person firm, even for a small mistake. Insurance and a cap make the outcome of a mistake limited and predictable.',
           ],
           simpler: [
-            'A cyclist with insurance and a helmet knows that a fall will not cost him all his savings. Insurance and a cap in the terms do that for a consultant: the damage of one mistake stays limited, and he can keep working calmly.',
+            'A cyclist with liability insurance knows that a fall will not cost them all their savings. Insurance and a cap in the terms do that for a consultant: the damage of one mistake stays limited, and they can keep working calmly.',
           ],
           example: {
             kind: 'faded',
@@ -2181,7 +2181,7 @@ export default {
             'The other source is a referral: a client telling a colleague elsewhere “call her”. Those come from results people can repeat in one sentence, so give them that sentence: “cancellations from 14% to 9%”.\n\nWhat goes wrong: vanishing after the last invoice, or selling something in every meeting.',
           ],
           why: [
-            'A client who already knows your work no longer has to guess whether you are good. That saves him searching and you selling, so the next project is cheaper for both sides.',
+            'A client who already knows your work no longer has to guess whether you are good. That saves them searching and you selling, so the next project is cheaper for both sides.',
             'People only recommend what they can easily retell. A result in one sentence is so easy to pass on that it spreads by itself.',
           ],
           simpler: [
@@ -2200,7 +2200,7 @@ export default {
             'A result nobody maintains often slides back to the old habit. Looking in after a while protects the work, and the client notices it is about him and not about the invoice.',
           ],
           simpler: [
-            'A gardener who comes back after planting to see whether everything has taken shows that he cares about the garden. That is follow-up: checking that the result lasts, without an invoice. And often the owner then tells him what else he wants.',
+            'A gardener who comes back after planting to see whether everything has taken shows that they care about the garden. That is follow-up: checking that the result lasts, without an invoice. And often the owner then tells them what else they want.',
           ],
           ask: ['r1'],
         },
@@ -2211,7 +2211,7 @@ export default {
             'An adjacent problem lies close to what you solved and was something you saw during the work, such as the maintenance backlog (waiting repairs) behind the line stops, or the poor data behind the planning problems. It is the honest route to more work.\n\nNote them, and raise them once, usually at the close-out, the last meeting in which you hand over the results: “Two things I saw outside our scope that you should know.” Then let the client decide whether he wants help, and from whom.',
           ],
           why: [
-            'During the work you see things the client does not see from within his busyness. Naming them once at the close-out feels like a service, while pressing again and again feels like a sales pitch.',
+            'During the work you see things the client does not see from within their busyness. Naming them once at the close-out feels like a service, while pressing again and again feels like a sales pitch.',
           ],
           simpler: [
             'A plumber who fixes a broken tap and sees a pipe further on rusting says so once and lets you decide. That is not selling but helping. An adjacent problem works like that: seen during the work, mentioned once.',
@@ -2222,7 +2222,7 @@ export default {
           id: 'broaden',
           title: 'Knowing more people',
           teach: [
-            'Broaden the relationships. If you know only the sponsor, the client relationship ends when she changes jobs. Build real contact with two or three others: the controller who guards the figures, the line manager who must deliver the yield, the IT lead. Not with lunches, but by being useful to them in the project.\n\nAnd when someone you worked with moves to another company, congratulate him: your next client often comes from there.',
+            'Broaden the relationships. If you know only the sponsor, the client relationship ends when she changes jobs. Build real contact with two or three others: the controller who guards the figures, the line manager who must deliver the yield, the IT lead. Not with lunches, but by being useful to them in the project.\n\nAnd when someone you worked with moves to another company, congratulate them: your next client often comes from there.',
           ],
           why: [
             'A relationship with only the sponsor is as strong as her job. Each extra contact is a second thread that holds when the first snaps, and being useful in the project builds that thread.',
@@ -2271,7 +2271,7 @@ export default {
         {
           q: 'Why is a second project at a known client more attractive than finding a new client? Select all that apply.',
           kind: 'all',
-          options: ['A second project takes a few hours of talking', 'With an existing client you do not need to show results', 'The client already knows your work', 'An existing client automatically pays a higher rate', 'A new client takes months of conversations and proposals'],
+          options: ['A second project takes a few hours of talking', 'An existing client will not compare you with anyone else', 'The client already knows your work', 'A second project is usually bigger than the first', 'A new client takes months of conversations and proposals'],
           answers: ['A second project takes a few hours of talking', 'The client already knows your work', 'A new client takes months of conversations and proposals'],
           why: 'A second project takes a few hours of talking, the client already knows your work, and a new client takes months of conversations and proposals. Showing results is needed with every client.',
         },
@@ -2343,7 +2343,7 @@ export default {
             'A day of acquisition, writing a proposal or learning earns nothing that day but is needed to keep work coming. So only part of your working days ends up on an invoice.',
           ],
           simpler: [
-            'A taxi driver does not drive with a customer all day: he waits, fuels up and books rides. He earns only on the rides driven. A consultant also earns only on billable days, not on all working days.',
+            'A taxi driver does not drive with a customer all day: they wait, fuels up and books rides. They earn only on the rides driven. A consultant also earns only on billable days, not on all working days.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -2351,7 +2351,7 @@ export default {
           id: 'position',
           title: 'Choose who you are for',
           teach: [
-            'Positioning is choosing who you are for: “I help grid operators and manufacturers turn their performance figures into steering that management acts on.”\n\nNarrow feels risky, but a narrow position is easier to remember and to pass on. A plant director does not remember “a consultant”; he remembers “the one who got our cancellation rate down”.',
+            'Positioning is choosing who you are for: “I help grid operators and manufacturers turn their performance figures into steering that management acts on.”\n\nNarrow feels risky, but a narrow position is easier to remember and to pass on. A plant director does not remember “a consultant”; they remember “the one who got our cancellation rate down”.',
           ],
           why: [
             'People remember a sharp picture and forget a broad one. Whoever gives the client one sentence is passed on; whoever does everything remains a name without a face.',
@@ -2385,7 +2385,7 @@ export default {
             'What you put into the pipeline now only pays months later. A dip in proposals therefore shows in your diary only when it is already too late, which is why you count ahead.',
           ],
           simpler: [
-            'A farmer who sows today harvests only months later. If he sows too little he notices only at harvest. Proposals are like that: what you write now gives work only later, so you must calculate well in advance.',
+            'A farmer who sows today harvests only months later. If they sow too little they notice only at harvest. Proposals are like that: what you write now gives work only later, so you must calculate well in advance.',
           ],
           ask: ['r1', 'c3'],
         },
@@ -2399,7 +2399,7 @@ export default {
             'A wrong project occupies days you could have spent on good work and yields no case that takes you further. Saying no therefore protects your position in the long run.',
           ],
           simpler: [
-            'A shop that takes every product becomes a junk shop. Whoever says no to what does not fit keeps a clear name. A consultant thus protects his position and the room for work that helps him on.',
+            'A shop that takes every product becomes a junk shop. Whoever says no to what does not fit keeps a clear name. A consultant thus protects their position and the room for work that helps them on.',
           ],
           example: {
             kind: 'worked',
@@ -2456,9 +2456,9 @@ export default {
             'Subcontracting is not allowed by law',
             'You would work for a large firm instead of a small one',
             'Together that is 160 days, more than the 120 to 140 you can bill',
-            '€ 850 a day is higher than your normal rate',
+            'Subcontracting days are not billable days',
           ],
-          answer: '€ 850 a day is higher than your normal rate',
+          answer: 'Together that is 160 days, more than the 120 to 140 you can bill',
           why: 'Together that is 160 days within about a year, more than the 120 to 140 you can bill, and then there is no time left for acquisition or cases.',
         },
       ],
@@ -2472,7 +2472,7 @@ export default {
             'His day rate is too low for 200 days',
           ],
           answer: 'Acquisition and administration cost days that are not billable',
-          why: 'Acquisition, administration, writing and learning take 30 to 40% of his working days, so part of those 200 days is not billable.',
+          why: 'Acquisition, administration, writing and learning take 30 to 40% of their working days, so part of those 200 days is not billable.',
         },
         {
           q: 'Which sentence is the best positioning for a new practice?',
@@ -2496,7 +2496,7 @@ export default {
         {
           q: 'Fewer of your proposals are being won and your pipeline dropped last month. When will you notice that in your diary?',
           options: ['You do not notice; a dip in the pipeline has no effect', 'About a quarter later, when the empty months arrive', 'At once, the next day, because a proposal is immediate work', 'Not until your pipeline is full again'],
-          answer: 'At once, the next day, because a proposal is immediate work',
+          answer: 'About a quarter later, when the empty months arrive',
           why: 'What you put in the pipeline now pays only months later, so the empty months arrive about a quarter after the dip.',
         },
       ],
@@ -2559,7 +2559,7 @@ export default {
           id: 'pov',
           title: 'A view people can argue with',
           teach: [
-            'Thought leadership means sharing a clear, usable point of view on a problem your clients have, so that they think of you before they need you. A point of view says something people can disagree with.\n\n“Performance management is important” is not one. “Most OEE dashboards fail because nobody owns the weekly conversation, not because of the data” is.',
+            'Thought leadership means sharing a clear, usable point of view on a problem your clients have, so that they think of you before they need you. A point of view says something people can disagree with.\n\n“Performance management is important” is not one. “Most OEE dashboards fail because nobody owns the weekly conversation, not because of the data” is. (OEE is the share of planned time that a machine makes good pieces at full speed.)',
           ],
           why: [
             'A point of view forces the reader to choose: yes or no. Only then does it stick and a conversation start. A general truth provokes no reaction, so it is forgotten at once.',
@@ -2577,12 +2577,12 @@ export default {
             'Build every piece on your own cases, anonymised and with permission. With three cases you write about what you saw in those cases and where it may not hold. Do not sell a grand theory.\n\nThat is also the difference with a case: it proves a result. Thought leadership explains a pattern.',
           ],
           why: [
-            'Someone who shares his ideas shows how he thinks, which is exactly what a client wants to know before hiring anyone. The execution in his own company he cannot do himself anyway.',
+            'Someone who shares their ideas shows how they think, which is exactly what a client wants to know before hiring anyone. The execution in their own company they cannot do themselves anyway.',
             'Your own cases are the only thing you have real evidence for. About what you saw yourself you speak honestly, while a grand theory promises more than three cases can carry.',
           ],
           simpler: [
-            'A chef who shares his recipes gets guests who want to eat at his place. The recipe itself does not make a dinner. Free ideas attract clients who want you there to make them work in their own kitchen.',
-            'A traveller who writes about the three countries where he lived is credible. A traveller who describes the whole world is not. Build on what you saw yourself, and say where it may not hold.',
+            'A chef who shares their recipes gets guests who want to eat at their place. The recipe itself does not make a dinner. Free ideas attract clients who want you there to make them work in their own kitchen.',
+            'A traveller who writes about the three countries where they lived is credible. A traveller who describes the whole world is not. Build on what you saw yourself, and say where it may not hold.',
           ],
           ask: ['r0', 'r3'],
         },
@@ -2607,10 +2607,10 @@ export default {
             'Where people differ: one says every independent should be visible online weekly; another finds one strong piece a quarter, shared personally with twenty clients, works better.\n\nCommon mistakes: reheated trends, posting about yourself instead of about the client’s problem, and stopping after three months. A sharp question before you publish: “Would a plant manager forward this to a colleague?”',
           ],
           why: [
-            'A story gets forwarded when it says something useful about the reader’s problem. Whoever writes about himself or reheats a trend gives nobody a reason to forward it.',
+            'A story gets forwarded when it says something useful about the reader’s problem. Whoever writes about themselves or reheats a trend gives nobody a reason to forward it.',
           ],
           simpler: [
-            'A neighbour who keeps talking about himself is not invited. Someone who gives handy tips is. An article is for the reader: a tip he can pass on to a colleague, without it being about the writer.',
+            'A neighbour who keeps talking about themselves is not invited. Someone who gives handy tips is. An article is for the reader: a tip they can pass on to a colleague, without it being about the writer.',
           ],
           example: {
             kind: 'faded',
@@ -2733,7 +2733,7 @@ export default {
           id: 'maister',
           title: 'Maister’s three kinds of work',
           teach: [
-            'David Maister (Managing the Professional Service Firm, 1993) divides work into three kinds. Brains work: new, complex problems, high rates, few people. Grey-hair work: problems the client has seen elsewhere, so he pays for experience. Procedure work: known, repeatable problems where the client buys efficiency.\n\nAs a kind of work becomes better known, it shifts from brains to procedure work, and prices fall.',
+            'David Maister (Managing the Professional Service Firm, 1993) divides work into three kinds. Brains work: new, complex problems, high rates, few people. Grey-hair work: problems the client has seen elsewhere, so they pay for experience. Procedure work: known, repeatable problems where the client buys efficiency.\n\nAs a kind of work becomes better known, it shifts from brains to procedure work, and prices fall.',
           ],
           why: [
             'What is new almost nobody can do, so it costs a lot. As more firms know it, the client can compare and the cheapest wins, so the price falls.',
@@ -2761,13 +2761,13 @@ export default {
           id: 'concentration',
           title: 'Too dependent on one client',
           teach: [
-            'Client concentration is the share of your revenue that comes from your largest client. Many consultants use the rule of thumb that one client above about a third, and certainly above half, is a risk: if you lose him it hurts, and saying no to him becomes hard, which costs your independence.\n\nIt is a rule of thumb, not a law. Track it every quarter.',
+            'Client concentration is the share of your revenue that comes from your largest client. Many consultants use the rule of thumb that one client above about a third, and certainly above half, is a risk: if you lose them it hurts, and saying no to them becomes hard, which costs your independence.\n\nIt is a rule of thumb, not a law. Track it every quarter.',
           ],
           why: [
-            'Someone whose income depends on one client can say no only at a price he cannot afford. So he goes along sooner, even when the advice does not improve.',
+            'Someone whose income depends on one client can say no only at a price they cannot afford. So they go along sooner, even when the advice does not improve.',
           ],
           simpler: [
-            'A shop that gets half its revenue from one big buyer does everything to keep him happy, even when he becomes unreasonable. So your freedom to say no depends on how big your largest client is.',
+            'A shop that gets half its revenue from one big buyer does everything to keep them happy, even when they become unreasonable. So your freedom to say no depends on how big your largest client is.',
           ],
           ask: ['r1'],
         },
@@ -2775,13 +2775,13 @@ export default {
           id: 'fake',
           title: 'False self-employment',
           teach: [
-            'In the Netherlands there is a second risk: false self-employment, working as a freelancer while the relationship resembles employment. Signals: working long for one client, under his direction, embedded in his team.\n\nThe tax authority enforces these rules (under the DBA Act) again since 1 January 2025, with fines coming back step by step, and many clients now limit how long they hire the same freelancer. Check the current rules with a tax adviser; they keep changing.',
+            'In the Netherlands there is a second risk: false self-employment, working as a freelancer while the relationship resembles employment. Signals: working long for one client, under their direction, embedded in their team.\n\nThe tax authority enforces these rules (under the DBA Act) again since 1 January 2025, with fines coming back step by step, and many clients now limit how long they hire the same freelancer. Check the current rules with a tax adviser; they keep changing.',
           ],
           why: [
             'The rules look at how the relationship is in practice, not at what the contract says. Someone who works long, under direction and embedded looks like an employee, even if he sends an invoice.',
           ],
           simpler: [
-            'A duck is a duck, even if you call it a chicken. Someone working for years in a fixed place under the direction of the client behaves like an employee, even with his own company. Practice counts, not the name on the contract.',
+            'A duck is a duck, even if you call it a chicken. Someone working for years in a fixed place under the direction of the client behaves like an employee, even with their own company. Practice counts, not the name on the contract.',
           ],
           ask: ['r2'],
         },

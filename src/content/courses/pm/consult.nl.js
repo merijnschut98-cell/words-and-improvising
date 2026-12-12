@@ -493,7 +493,7 @@ export default {
         },
         {
           q: 'Wat spreek je in het waardegesprek met de klant af voordat je een fee noemt?',
-          options: ['Je dagtarief, het aantal dagen en de reiskosten', 'De doelen, hoe ze gemeten worden, en wat ze waard zijn', 'Wat de klant in het verleden aan adviseurs betaalde', 'Welke waarde de klant zelf aan je opdracht hecht'],
+          options: ['Je dagtarief, het aantal dagen en de reiskosten', 'De doelen, hoe ze gemeten worden, en wat ze waard zijn', 'Wat de klant in het verleden aan adviseurs betaalde', 'Hoe de fee wordt gefactureerd en wanneer die betaald wordt'],
           answer: 'De doelen, hoe ze gemeten worden, en wat ze waard zijn',
           why: 'De fee is verankerd in een afgesproken waarde; zonder dat is het gewoon een hoge prijs.',
         },
@@ -513,7 +513,7 @@ export default {
           kind: 'all',
           options: [
             'De folieleverancier verandert hetzelfde cijfer, dus de toerekening wordt een discussie',
-            'De besparing is in euro’s uitgedrukt',
+            'De klant wil betalen voor resultaat in plaats van voor dagen',
             'Met 20% op het spel is je eigen analyse van de besparing niet meer neutraal',
             'Er is bij de klant een controller die de cijfers meet',
             'Een succesfee mag in Nederland niet',
@@ -522,7 +522,7 @@ export default {
             'De folieleverancier verandert hetzelfde cijfer, dus de toerekening wordt een discussie',
             'Met 20% op het spel is je eigen analyse van de besparing niet meer neutraal',
           ],
-          why: 'De nieuwe folieleverancier en de zomervolumes bewegen hetzelfde cijfer, en een groot aandeel maakt je analyse niet neutraal. Dat het getal in euro’s is en dat de klant een controller heeft, zijn geen bezwaren.',
+          why: 'De nieuwe folieleverancier en de zomervolumes bewegen hetzelfde cijfer, en een groot aandeel maakt je analyse niet neutraal. Dat de klant voor resultaat wil betalen en een controller heeft, zijn geen bezwaren.',
         },
       ],
       situation: {
@@ -611,7 +611,7 @@ export default {
             'Het risico hoort bij degene die er het meest aan kan doen. De klant beheert zijn eigen data, dus is het eerlijker en goedkoper als hij dat risico draagt dan jij met een opslag.',
           ],
           simpler: [
-            'Bij een huisverkoop zegt de koper: ik koop als de bank de hypotheek geeft. Dat risico ligt niet bij de verkoper maar bij wie het kan beïnvloeden. Een aanname in een offerte doet hetzelfde: wat de klant moet regelen, wordt zijn zaak.',
+            'Een bezorger zegt: ik lever morgen als er iemand thuis is. Doet niemand open, dan betaal jij de tweede rit. Het risico ligt bij degene die kan weten of er iemand thuis is. Een aanname in een offerte werkt zo: wat de klant moet regelen, blijft bij de klant.',
           ],
           ask: ['r1', 'r5'],
         },
@@ -619,7 +619,7 @@ export default {
           id: 'terms',
           title: 'Voorwaarden die je beschermen',
           teach: [
-            'Dan de voorwaarden. Een betaalschema (payment schedule), deels vooraf en deels per mijlpaal, beschermt een eenmanszaak tegen maanden onbetaald werk. Zonder afspraak is de wettelijke betaaltermijn tussen bedrijven 30 dagen (artikel 6:119a BW). Sinds 1 juli 2022 moet een groot bedrijf een kleine leverancier, zoals een zzp’er, binnen 30 dagen betalen; een langere afgesproken termijn is nietig.\n\nVoeg ook een annuleringsregeling toe en een plafond op wat de klant bij een fout van je kan claimen.',
+            'Dan de voorwaarden. Een betaalschema (payment schedule), deels vooraf en deels per mijlpaal (een afgesproken stap in het werk), beschermt een eenmanszaak tegen maanden onbetaald werk. Zonder afspraak is de wettelijke betaaltermijn tussen bedrijven 30 dagen (artikel 6:119a BW). Sinds 1 juli 2023 moet een groot bedrijf een kleine leverancier, zoals een zzp’er, binnen 30 dagen betalen; een langere afgesproken termijn is nietig.\n\nVoeg ook een annuleringsregeling toe en een plafond op wat de klant bij een fout van je kan claimen.',
           ],
           why: [
             'Een eenmanszaak heeft weinig buffer, dus elke maand onbetaald werk knijpt de kas af. Betalen per mijlpaal houdt het risico klein voor beide kanten.',
@@ -774,7 +774,7 @@ export default {
           ],
           why: [
             'Vertrouwen is het gevoel dat iemand het goed met je voorheeft én het kan. Daarom tellen kunde en daden mee, en werkt eigenbelang als een rem.',
-            'Een deler werkt als een rem: ook als de rest hoog is, wordt het totaal klein zodra zelfgerichtheid groot is. Mensen vergeven fouten eerder dan de indruk dat jij vooral aan jezelf denkt.',
+            'Een deler werkt als een rem: ook als de rest hoog is, wordt het totaal klein zodra zelfgerichtheid groot is. Een klant die vermoedt dat jouw eigenbelang voorgaat, gaat aan al het andere twijfelen wat je zegt.',
           ],
           simpler: [
             'Denk aan de monteur van je auto. Je vertrouwt hem als hij zijn vak kent, doet wat hij belooft en eerlijk is over wat nodig is. Maar vermoed je dat hij vooral extra onderdelen wil verkopen, dan telt zijn kunde ineens niet meer.',
@@ -819,7 +819,7 @@ export default {
           ],
           why: [
             'Zelfgerichtheid voel je als de ander merkt dat het gesprek eigenlijk over jou gaat. Wie vooral aan zijn volgende fase denkt, luistert minder, en dat hoort de klant.',
-            'Je investeert het liefst in wat je al goed kunt, zoals analyse. Maar de zwakste schakel bepaalt het totaal, dus daar zit de winst.',
+            'Je investeert het liefst in wat je al goed kunt, zoals analyse, want dat voelt veilig. Maar extra analyse helpt weinig als betrouwbaarheid of zelfgerichtheid het vertrouwen remt.',
           ],
           simpler: [
             'Een verkoper die steeds het duurste model aanprijst, ook als je naar iets simpels vraagt, merk je meteen. Een verkoper die zegt: dit hoeft u niet te kopen, krijgt je vertrouwen. Dat tweede is wat vertrouwen bouwt.',
@@ -1024,7 +1024,7 @@ export default {
         },
         {
           q: 'Waarom raadt Schein aan in een eerste gesprek als procesadviseur te beginnen?',
-          options: ['Klanten betalen meer voor procesadvies', 'De doktersrol is niet toegestaan voor juniors', 'Je krijgt dan sneller toegang tot de directie van de klant', 'Je weet nog niet wat er echt mis is'],
+          options: ['Klanten betalen meer voor procesadvies', 'Snel advies geven komt arrogant over', 'Je krijgt dan sneller toegang tot de directie van de klant', 'Je weet nog niet wat er echt mis is'],
           answer: 'Je weet nog niet wat er echt mis is',
           why: 'Eerst vragen voorkomt een snelle diagnose van het verkeerde probleem.',
         },
@@ -1180,7 +1180,7 @@ export default {
           id: 'steps',
           title: 'Drie stappen en zwijgen',
           teach: [
-            'De drie stappen van Block. Eén: herken in je eigen hoofd welke vorm de weerstand heeft. Twee: benoem hem in neutrale taal (neutral language): beschrijf wat je ziet, zonder verwijt. “We zijn drie keer teruggegaan naar de data. Mijn gevoel is dat de conclusie zelf ongemakkelijk is.”\n\nDrie: zwijg. Laat de klant reageren, hoe lang de stilte ook voelt. De meeste mensen zeggen dan wat hen echt dwarszit.',
+            'De drie stappen van Block. Eén: herken in je eigen hoofd welke vorm de weerstand heeft. Twee: benoem hem in neutrale taal (neutral language): beschrijf wat je ziet, zonder verwijt. “We zijn drie keer teruggegaan naar de data. Mijn gevoel is dat de conclusie zelf ongemakkelijk is.”\n\nDrie: zwijg. Laat de klant reageren, hoe lang de stilte ook voelt. Vaak zeggen ze dan wat hen echt dwarszit.',
             'Wat bovenkomt, gaat vaak over controle: “Als dit klopt, is mijn overleg het probleem.” Geef de klant dan echte keuzes in hoe hij de verandering test of invoert, zodat hij de regie houdt.\n\nNeem het niet persoonlijk. Weerstand richt zich op de situatie, niet op jou, ook als het klinkt als een aanval op je methode.',
           ],
           why: [
@@ -1197,7 +1197,7 @@ export default {
           id: 'case',
           title: 'Een sponsor die meer data wil',
           teach: [
-            'Waar mensen verschillen: sommigen vinden benoemen te bot in een hiërarchische omgeving en brengen het eerst onder vier ogen in, bij de koffie. Block zou zeggen dat een rustig gesprek onder vier ogen ook benoemen is, zolang je het gedrag gewoon beschrijft.\n\nEen veelgemaakte fout: op de tiende vraag om data de tiende analyse leveren. Een scherpe vraag aan jezelf: “Wat is deze persoon bang om kwijt te raken?”',
+            'Waar mensen verschillen: sommigen vinden benoemen te bot in een hiërarchische omgeving en brengen het eerst onder vier ogen in, bij de koffie. De stappen van Block werken ook onder vier ogen: een rustig gesprek bij de koffie is ook benoemen, zolang je het gedrag gewoon beschrijft.\n\nEen veelgemaakte fout: op de tiende vraag om data de tiende analyse leveren. Een scherpe vraag aan jezelf: “Wat is deze persoon bang om kwijt te raken?”',
           ],
           why: [
             'Het gaat niet om de vorm, maar om de ruimte die de ander krijgt om te zeggen wat er speelt. Onder vier ogen is die ruimte vaak groter, omdat niemand gezichtsverlies hoeft te vrezen.',
@@ -1425,7 +1425,7 @@ export default {
             'De klant verwacht daarna dat je gratis blijft werken',
             'Je mag de klant dan geen kritische vragen meer stellen',
             'Nabijheid kan slecht nieuws brengen lastiger maken',
-            'Volgens Schein is die vorm bedoeld voor therapeuten, niet voor adviseurs',
+            'De klant gaat achterhouden wat er echt speelt',
           ],
           answer: 'Nabijheid kan slecht nieuws brengen lastiger maken',
           why: 'Persoonlijk zijn mag je je onafhankelijkheid niet kosten.',
@@ -1625,7 +1625,7 @@ export default {
           kind: 'all',
           options: [
             'Voor twee concurrerende fabrikanten aan hetzelfde onderwerp werken',
-            'Na afloop van het project een factuur sturen',
+            'Een vast bedrag rekenen voor je advies',
             'Ingehuurd worden om een al genomen besluit te bevestigen',
             'Een klant adviseren in een sector waar je veel van weet',
             'Adviseren over een vervolgproject dat je zelf zou uitvoeren',
@@ -1635,7 +1635,7 @@ export default {
             'Ingehuurd worden om een al genomen besluit te bevestigen',
             'Adviseren over een vervolgproject dat je zelf zou uitvoeren',
           ],
-          why: 'Voor twee concurrenten aan hetzelfde onderwerp werken, ingehuurd worden om een besluit te bevestigen en adviseren over een project dat je zelf uitvoert buigen je advies. Een factuur na afloop of een klant in zijn eigen sector doen dat niet.',
+          why: 'Voor twee concurrenten aan hetzelfde onderwerp werken, ingehuurd worden om een besluit te bevestigen en adviseren over een project dat je zelf uitvoert buigen je advies. Een vast bedrag of een klant in zijn eigen sector doen dat niet.',
         },
         {
           q: 'Zet de stappen met de plantdirecteur in de volgorde waarin je ze zet.',
@@ -1772,15 +1772,15 @@ export default {
           options: [
             'Alleen de data vragen die je vraag nodig heeft',
             'Namen vervangen door codes zodat niemand de personen herkent',
-            'Alle data wissen op de dag dat het project start',
-            'Alleen de data bewaren die de klant positief vindt',
+            'Alle beschikbare data vragen, zodat er later niets ontbreekt',
+            'De data zo lang mogelijk bewaren, voor latere projecten',
           ],
           answer: 'Alleen de data vragen die je vraag nodig heeft',
           why: 'Minder persoonsgegevens betekent minder risico en minder regels om aan te voldoen.',
         },
         {
           q: 'Een klant wil een dashboard met de prestaties van elke operator op naam. Wat check je als eerste?',
-          options: ['Of de data op de minuut ververst wordt', 'Of de operators dashboards leuk vinden', 'Of de OR er instemmingsrecht op heeft', 'Of IT het op een eigen server kan draaien'],
+          options: ['Of de data op de minuut ververst wordt', 'Of het dashboard genoeg detail per dienst toont', 'Of de OR er instemmingsrecht op heeft', 'Of IT het op een eigen server kan draaien'],
           answer: 'Of de OR er instemmingsrecht op heeft',
           why: 'Een systeem dat prestaties van medewerkers kan volgen, kan instemming van de OR vragen.',
         },
@@ -1874,7 +1874,7 @@ export default {
             'Bij een dilemma wint elke keuze iets en kost iets, omdat beide waarden terecht zijn. Daarom lost een regel het niet op: je moet kiezen welk verlies je het best kunt verdedigen.',
           ],
           simpler: [
-            'Je belooft een vriend te helpen verhuizen en je kind wordt die dag ziek. Beide verplichtingen zijn terecht, en kiezen voor het ene kost je iets bij het andere. Zo’n keuze is een dilemma. Een kassabon in je zak steken is dat niet: dat doe je gewoon niet.',
+            'Je belooft een vriend te helpen verhuizen en je kind wordt die dag ziek. Beide verplichtingen zijn terecht, en kiezen voor het ene kost je iets bij het andere. Zo’n keuze is een dilemma. Geld uit de kassa nemen is dat niet: dat doe je gewoon niet.',
           ],
           ask: ['r4'],
         },
@@ -2110,7 +2110,7 @@ export default {
             'Eén grote claim kan een eenmanszaak om zeep helpen, ook bij een kleine fout. Een verzekering en een plafond maken de uitkomst van een fout begrensd en voorspelbaar.',
           ],
           simpler: [
-            'Een fietser met een verzekering en een helm weet dat een val niet zijn hele spaargeld kost. Een verzekering en een plafond in de voorwaarden doen dat voor een adviseur: de schade van één fout blijft beperkt, en hij kan rustig blijven werken.',
+            'Een fietser met een aansprakelijkheidsverzekering weet dat een ongeluk niet al het spaargeld kost. Een verzekering en een plafond in de voorwaarden doen dat voor een adviseur: de schade van één fout blijft beperkt, en je kunt rustig blijven werken.',
           ],
           example: {
             kind: 'faded',
@@ -2341,9 +2341,9 @@ export default {
           kind: 'all',
           options: [
             'Een tweede project kost een paar uur praten',
-            'Bij een bestaande klant hoef je geen resultaat te laten zien',
+            'Een bestaande klant vergelijkt je niet met anderen',
             'De klant kent je werk al',
-            'Een bestaande klant betaalt automatisch een hoger tarief',
+            'Een tweede project is meestal groter dan het eerste',
             'Een nieuwe klant kost maanden aan gesprekken en offertes',
           ],
           answers: ['Een tweede project kost een paar uur praten', 'De klant kent je werk al', 'Een nieuwe klant kost maanden aan gesprekken en offertes'],
@@ -2534,9 +2534,9 @@ export default {
             'Een onderaanneming is bij wet niet toegestaan',
             'Je zou voor een groot bureau werken in plaats van voor een klein bureau',
             'Samen zijn het 160 dagen, meer dan de 120 tot 140 die je kunt declareren',
-            '€ 850 per dag is hoger dan je gewone tarief',
+            'Dagen onderaanneming zijn geen declarabele dagen',
           ],
-          answer: '€ 850 per dag is hoger dan je gewone tarief',
+          answer: 'Samen zijn het 160 dagen, meer dan de 120 tot 140 die je kunt declareren',
           why: 'Samen zijn het 160 dagen binnen ongeveer een jaar, meer dan de 120 tot 140 die je kunt declareren, en dan is er geen tijd meer voor acquisitie of cases.',
         },
       ],
@@ -2579,7 +2579,7 @@ export default {
             'Meteen, de volgende dag, want een offerte is direct werk',
             'Zodra je pijplijn weer vol zit, niet eerder',
           ],
-          answer: 'Meteen, de volgende dag, want een offerte is direct werk',
+          answer: 'Ongeveer een kwartaal later, als de lege maanden aanbreken',
           why: 'Wat je nu in de pijplijn stopt, betaalt pas maanden later, dus de lege maanden komen ongeveer een kwartaal na de dip.',
         },
       ],
@@ -2646,7 +2646,7 @@ export default {
           id: 'pov',
           title: 'Een standpunt dat prikkelt',
           teach: [
-            'Thought leadership betekent een helder, bruikbaar standpunt (point of view) delen over een probleem dat je klanten hebben, zodat ze aan je denken voordat ze je nodig hebben. Een standpunt zegt iets waar mensen het oneens mee kunnen zijn.\n\n“Prestatiemanagement is belangrijk” is er geen. “De meeste OEE-dashboards mislukken omdat niemand eigenaar is van het wekelijkse gesprek, niet door de data” wel.',
+            'Thought leadership betekent een helder, bruikbaar standpunt (point of view) delen over een probleem dat je klanten hebben, zodat ze aan je denken voordat ze je nodig hebben. Een standpunt zegt iets waar mensen het oneens mee kunnen zijn.\n\n“Prestatiemanagement is belangrijk” is er geen. “De meeste OEE-dashboards mislukken omdat niemand eigenaar is van het wekelijkse gesprek, niet door de data” wel. (OEE is het deel van de geplande tijd dat een machine goede stukken maakt op volle snelheid.)',
           ],
           why: [
             'Een standpunt dwingt de lezer te kiezen: ja of nee. Alleen dan blijft het hangen en begint er een gesprek. Een algemene waarheid roept geen reactie op, dus wordt ze gelijk vergeten.',
@@ -2920,7 +2920,7 @@ export default {
         },
         {
           q: 'Welk patroon vergroot voor een zelfstandige in Nederland het risico op schijnzelfstandigheid?',
-          options: ['Lang voor één klant werken, onder diens leiding', 'Drie klanten tegelijk hebben in verschillende sectoren', 'Ieder project tegen een vaste prijs doen', 'Je eigen laptop en je eigen methodes gebruiken'],
+          options: ['Lang voor één klant werken, onder diens leiding', 'Drie klanten tegelijk hebben in verschillende sectoren', 'Ieder project tegen een vaste prijs doen', 'Je eigen laptop en methodes voor de klant gebruiken'],
           answer: 'Lang voor één klant werken, onder diens leiding',
           why: 'Lang werk onder leiding, ingebed bij één klant, lijkt op een dienstverband.',
         },
