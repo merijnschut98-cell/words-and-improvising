@@ -104,8 +104,8 @@ export default {
         {
           q: 'Een fabriek wil dat 92% van de orders op tijd bij de klant komt; nu is dat 82%. Er lopen vijf projecten. Welke horen in een programma voor dit doel? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een nieuw proces dat materiaal op tijd klaarzet voor de productie', 'Een aanpassing in de planningstool, zodat orders eerder zichtbaar zijn', 'Een project dat het energieverbruik van de persen verlaagt', 'Een training voor ploegleiders om afwijkingen in de projecten meteen te melden', 'Een nieuw verlofsysteem voor de planners'],
-          answers: ['Een nieuw proces dat materiaal op tijd klaarzet voor de productie', 'Een aanpassing in de planningstool, zodat orders eerder zichtbaar zijn', 'Een training voor ploegleiders om afwijkingen in de projecten meteen te melden'],
+          options: ['Een nieuw proces dat materiaal op tijd klaarzet voor de productie', 'Een aanpassing in de planningstool, zodat orders eerder zichtbaar zijn', 'Een project dat het energieverbruik van de persen verlaagt', 'Een andere manier waarop verkoop levertijden belooft, zodat beloftes passen bij wat de planning kan leveren', 'Een nieuw verlofsysteem voor de planners'],
+          answers: ['Een nieuw proces dat materiaal op tijd klaarzet voor de productie', 'Een aanpassing in de planningstool, zodat orders eerder zichtbaar zijn', 'Een andere manier waarop verkoop levertijden belooft, zodat beloftes passen bij wat de planning kan leveren'],
           why: 'Schrap je een van deze drie, dan haal je het doel niet meer. Energiebesparing en een verlofsysteem kunnen de moeite waard zijn, maar ze raken het doel niet: ze staan in het portfolio, niet in dit programma.',
         },
         {
@@ -215,7 +215,7 @@ export default {
           title: 'Baten per tranche',
           teach: [
             'Baten tel je vanaf de livegang (go-live): de dag dat een tranche in gebruik gaat. Levert tranche 1 € 300k per jaar, dan is dat € 25k per maand. Gaat hij in maand 9 live en loopt het programma tot maand 24, dan zijn dat 15 maanden: € 375k binnen voordat het programma klaar is.',
-            'MSP is grondig en documentzwaar. Critici zeggen dat het beter past bij de overheid dan bij een fabriek van 300 mensen. Veel praktijkmensen gebruiken de ideeën (visie, tranches, de drie rollen) zonder al het papierwerk.\n\nScherpe vraag bij elk programma: “Wie is de SRO, en hoeveel van haar tijd geeft ze er echt aan?”',
+            'MSP is grondig en documentzwaar. Critici zeggen dat het beter past bij de overheid dan bij een fabriek van 300 mensen. Veel praktijkmensen gebruiken de ideeën (visie, tranches, de drie rollen) zonder al het papierwerk.\n\nScherpe vraag bij elk programma: “Wie is de SRO, en hoeveel tijd geeft die er echt aan?”',
           ],
           why: [
             'Een systeem levert pas geld op als mensen ermee werken, dus de teller start bij livegang, niet bij de start van het project. Eerdere livegang betekent meer maanden met baten.',
@@ -480,7 +480,7 @@ export default {
           ],
           simpler: [
             'Denk aan een jongleur die er steeds een bal bij krijgt. Eén bal gaat prima, twee ook, maar bij te veel valt alles. Elke bal is op zich licht, maar de jongleur draagt ze allemaal. Zo is het met ploegleiders en projecten.',
-            'Denk aan een weegschaal die per bord op tafel laat zien hoe zwaar het is. Zo zie je welk bord overvol is voordat het valt, zonder dat iemand hoeft te zeggen dat het zwaar voelt.',
+            'Denk aan een lift met een bordje voor het maximale gewicht. Elke passagier weegt weinig, maar samen kunnen ze te zwaar zijn. Het bordje toont de som voordat de kabel het moet bewijzen. Een heatmap doet hetzelfde voor een groep mensen: hij telt de last van alle projecten op.',
           ],
           ask: ['r0', 'r2', 'c0'],
         },
@@ -628,7 +628,7 @@ export default {
           ],
           simpler: [
             'Denk aan het kiezen van een restaurant met vrienden. Zonder criteria wint wie het hardst roept. Spreek je af dat het betaalbaar, dichtbij en lekker moet zijn, dan praat je over de keuzes in plaats van over wie het zegt.',
-            'Denk aan een supermarkt met maar één open kassa. Hoeveel klanten per uur wegkomen hangt van die kassa af, niet van hoeveel er in de winkel lopen. Zet je die kassa bij wat per minuut het meeste oplevert, dan win je het meest.',
+            'Denk aan een supermarkt met maar één open kassa. Hoeveel klanten per uur wegkomen hangt van die kassa af, niet van hoeveel er in de winkel lopen. Help dus eerst de klanten die per minuut aan de kassa het meeste opleveren, niet gewoon de grootste karren.',
           ],
           ask: ['r0', 'r1', 'c0'],
         },
@@ -941,13 +941,13 @@ export default {
           ],
           simpler: [
             'Denk aan twee klanten bij één kassa met dezelfde haast. De ene heeft twee boodschappen, de andere veertig. Laat je de grote klant eerst, dan wacht de kleine zonder reden lang. De korte eerst kost samen de minste wachttijd.',
-            'Denk aan twee lekken in huis voor één loodgieter. Het ene lekt elke dag veel water, het andere bijna niets. Hij begint bij het grote lek. Wie de totale schade per volgorde vergelijkt, ziet waarom.',
+            'Denk aan één loodgieter en twee lekken. Het grote lek kost een hele dag werk, het kleine een paar minuten. Begin bij het kleine: dat staat meteen stil en het grote lek wacht nauwelijks langer. Wat telt is hoeveel lekkage elk uur werk van de loodgieter stopt.',
           ],
           example: {
             kind: 'faded',
             text: 'De investeringscommissie van een zuivelfabriek heeft één engineeringteam voor drie projecten.\n\nC, een nieuwe CIP-installatie (clean-in-place: automatisch reinigen van tanks en leidingen): bespaart € 25k per maand, duurt 4 maanden. D, energieterugwinning uit de koelers: € 15k per maand, 2 maanden. E, een inpaklijn voor een nieuwe klant: het contract start in maand 6, en elke maand daarna zonder lijn kost € 60k; duurt 3 maanden.',
             ask: 'In welke volgorde zou jij ze doen, en waarom?',
-            reveal: 'E heeft een vaste datum: uiterlijk in maand 3 starten. CD3 voor de andere twee: D 15 ÷ 2 = 7,5, C 25 ÷ 4 = 6,25.\n\nVolgorde D, E, C: D klaar in maand 2, E in maand 5 (op tijd), C wacht 5 maanden: 5 × 25 = € 125k. Volgorde C, E, D: E is een maand te laat (€ 60k) en D wacht 7 maanden (€ 105k): € 165k. Volgorde E, D, C: D wacht 3 maanden (€ 45k), C wacht 5 (€ 125k): € 170k. Dus D, E, C, en je laat de commissie alle drie de totalen zien.',
+            reveal: 'E heeft een vaste datum: hij moet eind maand 6 klaar zijn, dus uiterlijk in maand 4 starten. CD3 voor de andere twee: D 15 ÷ 2 = 7,5, C 25 ÷ 4 = 6,25.\n\nVolgorde D, E, C: D klaar in maand 2, E in maand 5 (op tijd), C wacht 5 maanden: 5 × 25 = € 125k. Volgorde C, E, D: E is een maand te laat (€ 60k) en D wacht 7 maanden (€ 105k): € 165k. Volgorde E, D, C: D wacht 3 maanden (€ 45k), C wacht 5 (€ 125k): € 170k. Dus D, E, C, en je laat de commissie alle drie de totalen zien.',
           },
           ask: ['r0', 'r2', 'c1'],
         },
@@ -1958,7 +1958,7 @@ export default {
             'Een systeem op zich verandert niets. Alleen als mensen anders gaan werken ontstaat een baat, dus tussen wat je bouwt en wat je wilt bereiken zit altijd een verandering in gedrag.',
           ],
           simpler: [
-            'Denk aan een routekaart van je doel naar je startpunt. Het doel is de bestemming, de baten zijn de plekken waar je ziet dat je er bijna bent, de veranderingen zijn de wegen die je moet nemen, en de middelen zijn de auto en de benzine.',
+            'Denk aan een routekaart van je doel naar je startpunt. Het doel is de bestemming, de baten zijn de plekken waar je ziet dat je er bijna bent, de veranderingen zijn het rijden dat je echt moet doen, en de middelen zijn de auto en de benzine.',
           ],
           ask: ['r0'],
         },
@@ -1972,7 +1972,7 @@ export default {
             'Begin je bij de middelen, dan bouw je wat je al had gepland en zoek je er achteraf een nut bij. Vanaf het doel terugredeneren laat zien wat echt nodig is en wat overbodig is.',
           ],
           simpler: [
-            'Denk aan het plannen van een verjaardagsfeest. Je begint bij hoe het feest moet zijn, en vraagt dan wat je daarvoor moet regelen. Een tent die nergens bij hoort kun je schrappen, en een feest zonder gasten blijft een wens.',
+            'Denk aan het plannen van een verjaardagsfeest. Je begint bij hoe het feest moet zijn, en vraagt dan wat je daarvoor moet regelen. Een tent die bij niets van je plan hoort kun je schrappen, en de wens voor een gezellig feest zonder dat er iets voor geregeld is blijft een wens.',
           ],
           ask: ['r2', 'c1'],
         },
@@ -2048,7 +2048,7 @@ export default {
         {
           q: 'Je maakt de batenkaart voor een programma. Wat hoort er op? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De dagplanning van de projecten', 'De bedrijfsveranderingen tussen middelen en baten', 'Het budget van de projecten per kwartaal', 'De negatieve baten, met een eigenaar'],
+          options: ['De detailplanning van de projecten', 'De bedrijfsveranderingen tussen middelen en baten', 'Het budget van de projecten per kwartaal', 'De negatieve baten, met een eigenaar'],
           answers: ['De bedrijfsveranderingen tussen middelen en baten', 'De negatieve baten, met een eigenaar'],
           why: 'Een batenkaart laat zien hoe middelen via bedrijfsveranderingen tot baten en doelen leiden, en neemt de negatieve baten mee. Dagplanning en kwartaalbudget horen in het plan van de projecten.',
         },
@@ -2201,7 +2201,7 @@ export default {
         {
           q: 'Koppel elk begrip uit het baten volgen aan wat het betekent.',
           kind: 'match',
-          pairs: [['Meerdere projecten claimen dezelfde euro', 'Dubbeltelling'], ['Baten groeien aan: een kwart in het eerste kwartaal', 'Aanloopcurve'], ['Het aandeel orders dat in het systeem wordt gepland', 'Voorlopende indicator'], ['De leverbetrouwbaarheid over het hele jaar', 'Achterlopende indicator']],
+          pairs: [['Meerdere projecten claimen dezelfde euro', 'Dubbeltelling'], ['Baten groeien aan: een kwart van het totaal in het eerste kwartaal', 'Aanloopcurve'], ['Het aandeel orders dat in het systeem wordt gepland', 'Voorlopende indicator'], ['De leverbetrouwbaarheid over het hele jaar', 'Achterlopende indicator']],
           why: 'Dezelfde euro twee keer claimen is dubbeltelling, groeiende baten volg je tegen de aanloopcurve, wat eerst beweegt is voorlopend, en wat het eindresultaat toont is achterlopend.',
         },
       ],
@@ -2279,7 +2279,7 @@ export default {
           ],
           simpler: [
             'Denk aan het inschatten hoe lang je over een reis doet. Kijk je naar je eigen plan, dan reken je op geen files. Kijk je naar hoe lang de vorige keren duurde, dan weet je wat echt gebeurt.',
-            'Denk aan een kok die een recept volgt maar de kookgids heeft zien mislukken bij tien anderen. Hij corrigeert vooraf, omdat de gids bij anderen steeds iets te mooi was, ook al verwacht hij zelf een goed gerecht.',
+            'Denk aan een kok die gehoord heeft dat een bepaald kookboek altijd gerechten belooft die langer duren dan er staat. Hij verwacht zelf een snel gerecht, maar plant vooraf extra tijd in, omdat wat de anderen overkwam een betere gids is.',
           ],
           ask: ['r1', 'r2'],
         },

@@ -104,8 +104,8 @@ export default {
         {
           q: 'A grid operator wants 92% of orders on time and has five projects running. Which belong in a programme for this goal? Select all that apply.',
           kind: 'all',
-          options: ['A new process that has materials ready for production in time', 'A change in the planning tool, so orders show up earlier', 'A project that lowers the energy use of the presses', 'A training for shift leaders to report deviations in the projects at once', 'A new leave system for the planners'],
-          answers: ['A new process that has materials ready for production in time', 'A change in the planning tool, so orders show up earlier', 'A training for shift leaders to report deviations in the projects at once'],
+          options: ['A new process that has materials ready for production in time', 'A change in the planning tool, so orders show up earlier', 'A project that lowers the energy use of the presses', 'A change in how sales promise delivery dates, so promises match what planning can deliver', 'A new leave system for the planners'],
+          answers: ['A new process that has materials ready for production in time', 'A change in the planning tool, so orders show up earlier', 'A change in how sales promise delivery dates, so promises match what planning can deliver'],
           why: 'Drop any of these three and the goal is no longer reached. Energy savings and a leave system can be worth doing, but they do not touch the goal: they sit in the portfolio, not in this programme.',
         },
         {
@@ -153,7 +153,7 @@ export default {
       pre: [
         {
           q: 'In MSP, the British programme method, who is accountable for the programme delivering its benefits?',
-          options: ['The Senior Responsible Owner, a senior manager from the business', 'The programme manager, who runs the day-to-day work and the plan', 'The project managers jointly, per project for his own share of it', 'The programme office, which collects the reports and figures'],
+          options: ['The Senior Responsible Owner, a senior manager from the business', 'The programme manager, who runs the day-to-day work and the plan', 'The project managers jointly, per project for their own share of it', 'The programme office, which collects the reports and figures'],
           answer: 'The Senior Responsible Owner, a senior manager from the business',
           why: 'MSP puts accountability with one senior person from the business, because benefits only appear when the business changes how it works.',
         },
@@ -215,7 +215,7 @@ export default {
           title: 'Benefits per tranche',
           teach: [
             'You count benefits from go-live: the day a tranche goes into use. If tranche 1 delivers €300k a year, that is €25k a month. If it goes live in month 9 and the programme runs to month 24, that is 15 months: €375k in before the programme is finished.',
-            'MSP is thorough and paper-heavy. Critics say it suits government better than a factory of 300 people. Many practitioners use the ideas (vision, tranches, the three roles) without all the paperwork.\n\nA sharp question for any programme: “Who is the SRO, and how much of her time does she really give it?”',
+            'MSP is thorough and paper-heavy. Critics say it suits government better than a factory of 300 people. Many practitioners use the ideas (vision, tranches, the three roles) without all the paperwork.\n\nA sharp question for any programme: “Who is the SRO, and how much of their time do they really give it?”',
           ],
           why: [
             'A system only earns money when people work with it, so the counter starts at go-live, not at project start. An earlier go-live means more months of benefits.',
@@ -480,7 +480,7 @@ export default {
           ],
           simpler: [
             'Think of a juggler who keeps being handed another ball. One ball is fine, two too, but with too many everything falls. Each ball is light on its own, but the juggler carries them all. That is how it is for shift leaders and projects.',
-            'Think of scales that show how heavy each plate on the table is. You see which plate is overloaded before it falls, without anyone having to say it feels heavy.',
+            'Think of a lift with a sign for the maximum load. Each passenger weighs little, but together they can be too heavy. The sign shows the total before the cable has to prove it. A heatmap does the same for a group of people: it adds up the load of every project.',
           ],
           ask: ['r0', 'r2', 'c0'],
         },
@@ -628,7 +628,7 @@ export default {
           ],
           simpler: [
             'Think of picking a restaurant with friends. Without criteria, whoever shouts loudest wins. Agree that it must be affordable, close and tasty, and you talk about the choices instead of about who says what.',
-            'Think of a supermarket with only one checkout open. How many customers get through per hour depends on that checkout, not on how many are in the shop. Put that checkout on whatever earns most per minute and you gain the most.',
+            'Think of a supermarket with only one checkout open. How many customers get through per hour depends on that checkout, not on how many are in the shop. So serve first the customers who bring in the most money for each minute at the till, not simply the biggest baskets.',
           ],
           ask: ['r0', 'r1', 'c0'],
         },
@@ -749,10 +749,10 @@ export default {
       title: 'The same experts everywhere',
       pre: [
         {
-          q: 'A key engineer is booked for a quarter of his time on each of four projects. What usually happens?',
-          options: ['Each project waits for him, and switching eats much of his week', 'He delivers full value on all four, as long as he is senior enough', 'The projects finish sooner, because they run in parallel', 'Nothing changes, as long as he keeps a good personal plan'],
-          answer: 'Each project waits for him, and switching eats much of his week',
-          why: 'Spreading one expert thin turns him into the bottleneck of four projects at once.',
+          q: 'A key engineer is booked for a quarter of their time on each of four projects. What usually happens?',
+          options: ['Each project waits for them, and switching eats much of their week', 'They deliver full value on all four, as long as they are senior enough', 'The projects finish sooner, because they run in parallel', 'Nothing changes, as long as they keep a good personal plan'],
+          answer: 'Each project waits for them, and switching eats much of their week',
+          why: 'Spreading one expert thin turns them into the bottleneck of four projects at once.',
         },
       ],
       parts: [
@@ -796,8 +796,8 @@ export default {
             'A project that keeps waiting until the expert has time stands still for most of the calendar. A fixed block turns that waiting time into working time.',
           ],
           simpler: [
-            'Think of a cook who watches five pans at once. At every pan he has to work out again what is in it and how long it has been on. A large part of his time goes into the switching, not the cooking.',
-            'Think of a plumber who works two fixed days a week at your place instead of an hour a day at five customers. Then he can finish a job, and you know when he is coming.',
+            'Think of a cook who watches five pans at once. At every pan they have to work out again what is in it and how long it has been on. A large part of their time goes into the switching, not the cooking.',
+            'Think of a plumber who works two fixed days a week at your place instead of an hour a day at five customers. Then they can finish a job, and you know when they are coming.',
           ],
           ask: ['r3'],
         },
@@ -826,12 +826,12 @@ export default {
       said: 'What you hear in projects: “Can’t we just borrow Fatima for a few days?”',
       recall: [
         {
-          q: 'An expert has 190 available days a year and spends 70% on the day job. How many project days does he have per year?',
+          q: 'An expert has 190 available days a year and spends 70% on the day job. How many project days do they have per year?',
           number: 57,
           tolerance: 1,
           unit: 'days',
           why: '30% of 190 is 57 days, about five a month.',
-          hint: 'Work out which share of his time is left after the day job, and take that share of the available days.',
+          hint: 'Work out which share of their time is left after the day job, and take that share of the available days.',
         },
         {
           q: 'What do you put in a capacity matrix?',
@@ -941,13 +941,13 @@ export default {
           ],
           simpler: [
             'Think of two customers at one checkout in the same hurry. One has two items, the other forty. Serve the big shop first and the small one waits long for no reason. The short one first costs the least waiting time overall.',
-            'Think of two leaks in a house and one plumber. One leaks a lot of water every day, the other hardly any. He starts with the big leak. Whoever compares the total damage for each order sees why.',
+            'Think of one plumber and two leaks. The big leak takes a whole day to fix, the small one a few minutes. Start with the small one: it stops at once and the big leak hardly waits longer. What counts is how much leaking each hour of the plumber’s work stops.',
           ],
           example: {
             kind: 'faded',
             text: 'The capex committee of a dairy plant has one engineering team for three projects.\n\nC, a new clean-in-place system (automatic cleaning of tanks and pipes): saves €25k a month, takes 4 months. D, energy recovery from the coolers: €15k a month, 2 months. E, a packing line for a new customer: the contract starts in month 6, and every month after that without the line costs €60k; takes 3 months.',
             ask: 'In which order would you do them, and why?',
-            reveal: 'E has a fixed date: it must start by month 3 at the latest. CD3 for the others: D 15 ÷ 2 = 7.5, C 25 ÷ 4 = 6.25.\n\nOrder D, E, C: D ready in month 2, E in month 5 (in time), C waits 5 months: 5 × 25 = €125k. Order C, E, D: E is a month late (€60k) and D waits 7 months (€105k): €165k. Order E, D, C: D waits 3 months (€45k), C waits 5 (€125k): €170k. So D, E, C, and you show the committee all three totals.',
+            reveal: 'E has a fixed date: it must be finished by the end of month 6, so it can start in month 4 at the latest. CD3 for the others: D 15 ÷ 2 = 7.5, C 25 ÷ 4 = 6.25.\n\nOrder D, E, C: D ready in month 2, E in month 5 (in time), C waits 5 months: 5 × 25 = €125k. Order C, E, D: E is a month late (€60k) and D waits 7 months (€105k): €165k. Order E, D, C: D waits 3 months (€45k), C waits 5 (€125k): €170k. So D, E, C, and you show the committee all three totals.',
           },
           ask: ['r0', 'r2', 'c1'],
         },
@@ -1291,8 +1291,8 @@ export default {
         },
         {
           q: 'One steering group member never commits to anything. What is the most likely reason?',
-          options: ['He is not interested', 'The papers arrive too late and are too unclear', 'He quietly disagrees with the project goal', 'He lacks a mandate from his own boss'],
-          answer: 'He lacks a mandate from his own boss',
+          options: ['They are not interested', 'The papers arrive too late and are too unclear', 'They quietly disagree with the project goal', 'They lack a mandate from their own boss'],
+          answer: 'They lack a mandate from their own boss',
           why: 'People who cannot commit their department avoid deciding; fix the mandate, not the person.',
         },
       ],
@@ -1391,7 +1391,7 @@ export default {
           id: 'criteria',
           title: 'Criteria and the funnel',
           teach: [
-            'Gate criteria are set in advance. Knock-out requirements (must-meet) throw a project out if they are not met: safety, legislation, strategic fit. Wish requirements (should-meet) are scored: value, risk, payback.\n\nPayback is the investment divided by the yearly saving. If a robot costs €200k and saves €100k a year, that is 2 years. The company sets a norm: the payback it accepts at most.',
+            'Gate criteria are set in advance. Knock-out requirements (must-meet) throw a project out if they are not met: safety, legislation, strategic fit. Wish requirements (should-meet) are scored: value, risk, payback.\n\nPayback is the investment divided by the yearly saving. If a robot costs €200k and saves €100k a year, that is 2 years. The company sets a norm, the hurdle: the payback it accepts at most.',
             'Gates fail when they never stop anything. Everything gets a go, the pipeline fills up, and the gate becomes a rubber stamp. A healthy funnel narrows: more ideas at the first gate than projects at the approval gate.',
           ],
           why: [
@@ -1400,7 +1400,7 @@ export default {
           ],
           simpler: [
             'Think of buying a house. First there are requirements it cannot do without, like a roof that does not leak. Then you look at what is nice, like the kitchen. Payback is how long it takes to earn the costs back.',
-            'Think of a doorman at a party where everyone gets in. Then he is pointless and it gets too crowded inside. A good doorman lets fewer people in than are waiting outside.',
+            'Think of a doorman at a party where everyone gets in. Then the doorman is pointless and it gets too crowded inside. A good doorman lets fewer people in than are waiting outside.',
           ],
           ask: ['r1', 'c0'],
         },
@@ -1440,7 +1440,7 @@ export default {
           hint: 'Divide the investment by the yearly saving.',
         },
         {
-          q: 'A manager splits a €400k investment into eight requests of €50k, each within his own approval limit. What is this called?',
+          q: 'A manager splits a €400k investment into eight requests of €50k, each within their own approval limit. What is this called?',
           options: ['Rolling wave planning', 'Fast-tracking', 'Salami slicing', 'Capacity allocation'],
           answer: 'Salami slicing',
           why: 'Cutting one investment into slices hides it from the level that should decide on it.',
@@ -1525,7 +1525,7 @@ export default {
           ],
           simpler: [
             'Think of a newspaper headline. You read first what happened and only then the background. Whoever stops after the headline still knows the main thing. That is how you write a board paper: the decision is in the headline.',
-            'Think of a short cooking class. If the cook spends most of the time on his childhood, you can no longer cook together. Keep the explanation short, so time is left for the conversation.',
+            'Think of a short cooking class. If the cook spends most of the time on their childhood, you can no longer cook together. Keep the explanation short, so time is left for the conversation.',
           ],
           ask: ['r0', 'r1', 'c0'],
         },
@@ -1958,7 +1958,7 @@ export default {
             'A system on its own changes nothing. Only when people work differently does a benefit arise, so between what you build and what you want to achieve there is always a change in behaviour.',
           ],
           simpler: [
-            'Think of a route map from your goal back to your start. The goal is the destination, the benefits are the landmarks that show you are nearly there, the changes are the roads you must take, and the enablers are the car and the fuel.',
+            'Think of a route map from your goal back to your start. The goal is the destination, the benefits are the landmarks that show you are nearly there, the changes are the driving you must actually do, and the enablers are the car and the fuel.',
           ],
           ask: ['r0'],
         },
@@ -1972,7 +1972,7 @@ export default {
             'If you start at the enablers, you build what you had already planned and look for a use afterwards. Reasoning back from the goal shows what is really needed and what is superfluous.',
           ],
           simpler: [
-            'Think of planning a birthday party. You start with how the party should be, and then ask what you must arrange for that. A tent that goes with nothing can be scrapped, and a party without guests stays a wish.',
+            'Think of planning a birthday party. You start with how the party should be, and then ask what you must arrange for that. A tent that serves nothing you planned can be scrapped, and a wish for a lively party with nothing arranged behind it stays a wish.',
           ],
           ask: ['r2', 'c1'],
         },
@@ -2048,7 +2048,7 @@ export default {
         {
           q: 'You are making the benefits map for a programme. What belongs on it? Select all that apply.',
           kind: 'all',
-          options: ['The day planning of the projects', 'The business changes between enablers and benefits', 'The budget of the projects per quarter', 'The dis-benefits, with an owner'],
+          options: ['The detailed planning of the projects', 'The business changes between enablers and benefits', 'The budget of the projects per quarter', 'The dis-benefits, with an owner'],
           answers: ['The business changes between enablers and benefits', 'The dis-benefits, with an owner'],
           why: 'A benefits map shows how enablers lead through business changes to benefits and goals, and includes the dis-benefits. Day planning and quarterly budget belong in the projects’ plan.',
         },
@@ -2201,7 +2201,7 @@ export default {
         {
           q: 'Match each term from following up benefits to what it means.',
           kind: 'match',
-          pairs: [['Several projects claim the same euro', 'Double counting'], ['Benefits build up: a quarter in the first quarter', 'Ramp-up'], ['The share of orders planned in the system', 'Leading indicator'], ['Delivery reliability over the whole year', 'Lagging indicator']],
+          pairs: [['Several projects claim the same euro', 'Double counting'], ['Benefits build up: a quarter of the full amount in the first quarter', 'Ramp-up'], ['The share of orders planned in the system', 'Leading indicator'], ['Delivery reliability over the whole year', 'Lagging indicator']],
           why: 'Claiming the same euro twice is double counting, growing benefits are tracked against the ramp-up, what moves first is leading, and what shows the end result is lagging.',
         },
       ],
@@ -2279,7 +2279,7 @@ export default {
           ],
           simpler: [
             'Think of estimating how long a journey takes. If you look at your own plan, you count on no traffic jams. If you look at how long the previous trips took, you know what really happens.',
-            'Think of a cook who follows a recipe but has seen the cookbook fail for ten others. They correct beforehand, because the book was a bit too flattering for others each time, although they expect a good dish themselves.',
+            'Think of a cook who has heard that a certain recipe book always promises dishes that take longer than printed. They still expect their own dish to be quick, but they plan extra time beforehand, because what happened to the others is the better guide.',
           ],
           ask: ['r1', 'r2'],
         },
@@ -2300,7 +2300,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'The capex committee of a metal group reviews an automation case from one plant: €1.1M investment, €400k a year in savings, so a payback of 2.75 years against a group hurdle of 3 years.\n\nThe group controller has the post-investment reviews of the last four automation projects: on average they delivered 65% of the promised savings, and the savings started about six months later than planned.',
+            text: 'The capex committee of a metal group reviews an automation case from one plant: €1.1M investment, €400k a year in savings, so a payback of 2.75 years against a group hurdle (the longest payback the group accepts) of 3 years.\n\nThe group controller has the post-investment reviews of the last four automation projects: on average they delivered 65% of the promised savings, and the savings started about six months later than planned.',
             ask: 'What would you advise the committee?',
             reveal: 'Correct the case with the reference class: 65% of €400k is €260k a year, so a payback of 1.1 ÷ 0.26 = 4.2 years, plus the usual six months of delay. That misses the hurdle.\n\nDon’t reject it outright. Send it back with questions: which assumptions carry the savings, can it be phased (one cell first), and who signs as benefit owner? Agree that every case from now on gets the same correction, and plan the post-investment review for this one now.',
           },
