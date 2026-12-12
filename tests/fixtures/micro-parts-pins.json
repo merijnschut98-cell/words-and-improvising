@@ -1441,6 +1441,98 @@
       "msa",
       "finding",
       "trail"
+    ],
+    "pm.run.status": [
+      "colours",
+      "melon",
+      "news",
+      "people"
+    ],
+    "pm.run.steerco": [
+      "gate",
+      "pack",
+      "nemawashi",
+      "agenda"
+    ],
+    "pm.run.earned": [
+      "values",
+      "read",
+      "count",
+      "light"
+    ],
+    "pm.run.exception": [
+      "bounds",
+      "eac",
+      "assumption",
+      "report"
+    ],
+    "pm.run.scope": [
+      "creep",
+      "goal",
+      "price",
+      "plating"
+    ],
+    "pm.run.change": [
+      "process",
+      "mandate",
+      "triage"
+    ],
+    "pm.run.replan": [
+      "baseline",
+      "reserves",
+      "levers"
+    ],
+    "pm.run.rescope": [
+      "case",
+      "sunk",
+      "kill",
+      "ask"
+    ],
+    "pm.run.rhythm": [
+      "three",
+      "agenda",
+      "minutes",
+      "people"
+    ],
+    "pm.run.team": [
+      "power",
+      "capacity",
+      "manager"
+    ],
+    "pm.run.conflict": [
+      "interests",
+      "team",
+      "talk",
+      "client"
+    ],
+    "pm.run.workstreams": [
+      "split",
+      "seams",
+      "misses",
+      "system"
+    ],
+    "pm.run.issues": [
+      "risk",
+      "log",
+      "old",
+      "health"
+    ],
+    "pm.run.decisions": [
+      "note",
+      "log",
+      "escalate",
+      "people"
+    ],
+    "pm.run.tiers": [
+      "rule",
+      "boards",
+      "feedback"
+    ],
+    "pm.run.multiparty": [
+      "joint",
+      "matrix",
+      "penalty",
+      "default"
     ]
   }
 }

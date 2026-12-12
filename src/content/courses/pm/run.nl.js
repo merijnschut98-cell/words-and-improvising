@@ -13,18 +13,86 @@ export default {
           why: 'Oranje: er is risico, maar het team kan het met eigen acties herstellen. Rood is voor wat zonder ingrijpen van de stuurgroep niet haalbaar is. Groen laten staan verbergt het risico.',
         },
       ],
-      teach: [
-        'De meeste projecten melden een RAG-status: rood, oranje of groen (red, amber, green). Die werkt alleen als je aan het begin afspreekt wat de kleuren betekenen.\n\nEen werkbare set: groen, op koers voor de volgende mijlpaal, een controlepunt met datum zoals “pilot start”, zonder extra hulp. Oranje, risico, maar het team kan het met eigen acties herstellen. Rood, we halen het niet tenzij de stuurgroep ingrijpt.\n\nDan is rood geen falen, maar een vraag om een besluit.',
-        'Het watermeloenproject: groen van buiten, rood van binnen. Rapportages blijven groen tot twee weken voor de deadline en springen dan op rood. Mensen hopen het in te halen en zijn bang dat de boodschapper het moet ontgelden. Psychologen noemen die aarzeling om slecht nieuws door te geven het MUM-effect, naar het Engelse “keep mum”, je mond houden (Rosen en Tesser, 1970).\n\nDe prijs: dan zijn de opties weg. Slecht nieuws vroeg is goedkoop; slecht nieuws laat is duur.',
-        'Breng slecht nieuws in vier delen: wat er gebeurd is, wat het betekent voor de mijlpaal, wat ik voorstel, wat ik van je nodig heb.\n\n“De systeemtoegang is zes weken te laat. Daardoor schuift de pilot van week 8 naar week 12. Ik stel voor de pilot in week 8 op papier te starten. Ik heb jouw akkoord nodig en een belletje van jou naar de IT-manager.” Dat laatste is een escalatie: een probleem neerleggen bij iemand die kan beslissen of helpen, met een voorstel.',
-        'De mensenkant: teamleden bij de klant vragen je misschien om het “nog even groen te houden”. Ga daar niet op de gang over in discussie. Zeg: “Snap ik, niemand houdt van rood. Maar als we het nu zeggen, kan de sponsor nog helpen. Over zes weken niet meer.”\n\nAls buitenstaander kun je vaak zeggen wat insiders niet kunnen. Ga daar zorgvuldig mee om, en vertel het altijd eerst de eigenaar voordat de sponsor het hoort.',
-        'Meld een prognose, niet alleen voortgang: waar komen we aan het eind uit, met wat we nu weten? “70% van de taken af” zegt weinig; “de besparing komt uit op 180.000 euro, niet 300.000” zegt veel.\n\nWat vaak misgaat: kleuren op gevoel. Stel in elke review de scherpe vraag: “Wat zou er moeten gebeuren voordat dit rood wordt?” Kan niemand dat zeggen, dan betekent het groen niks.',
+      parts: [
+        {
+          id: 'colours',
+          title: 'Wat de kleuren betekenen',
+          teach: [
+            'Drie mensen melden alle drie “groen”. De een bedoelt dat alles loopt, de ander dat hij zich geen zorgen maakt, de derde dat het nog niet erg is. De meeste projecten melden een RAG-status: rood, oranje of groen (red, amber, green). Die werkt alleen als je aan het begin afspreekt wat elke kleur betekent.',
+            'Een werkbare afspraak. Groen: op koers voor de volgende mijlpaal, een controlepunt met datum zoals “pilot start”, zonder extra hulp. Oranje: risico, maar het team kan het met eigen acties herstellen. Rood: we halen het niet tenzij de stuurgroep ingrijpt. De stuurgroep is het overleg van de managers die over het project beslissen.\n\nRood is dus geen falen, maar een vraag om een besluit.',
+          ],
+          why: [
+            'Een kleur zonder afspraak is een mening: iedereen legt zijn eigen drempel erin. Met een vaste definitie zeggen twee meldingen van twee mensen hetzelfde.',
+            'Een status helpt pas als hij zegt wat de lezer moet doen. Definieer je elke kleur door wie moet handelen, dan is het een instructie: niemand, het team, de stuurgroep. Dus vraagt rood om hulp en oordeelt het niet.',
+          ],
+          simpler: [
+            'Denk aan een stoplicht dat niemand heeft uitgelegd. De ene automobilist stopt bij oranje, de ander geeft gas. Pas met een afgesproken regel betekent dezelfde kleur voor iedereen hetzelfde.',
+            'Denk aan een rookmelder, een brandblusser en de brandweer. Bij een klein vuurtje blus je zelf, bij een groot vuur bel je de brandweer. Bellen is geen schande: het vuur is gewoon groter dan jij aankunt.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.status.rag',
+              alt: 'Tabel van de drie RAG-kleuren en wat ze betekenen: groen op koers, oranje risico dat het team zelf kan herstellen, rood mislukt tenzij de stuurgroep ingrijpt.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'melon',
+          title: 'Slecht nieuws vroeg melden',
+          teach: [
+            'Het watermeloenproject: groen van buiten, rood van binnen. De rapportage blijft groen tot twee weken voor de deadline en springt dan op rood. Mensen hopen het nog in te halen en zijn bang dat de boodschapper het moet ontgelden. Die aarzeling om slecht nieuws door te geven heet het MUM-effect, van het Engelse “keep mum”: je mond houden.',
+            'De prijs van laat melden is dat de opties weg zijn. Meld je het rood met vijf maanden te gaan, dan kan de sponsor, de manager die het project betaalt en erover beslist, nog extra mensen of tijd regelen. Twee weken voor de deadline kan dat niet meer. Slecht nieuws vroeg is goedkoop; slecht nieuws laat is duur.',
+          ],
+          why: [
+            'Wie slecht nieuws meldt, betaalt daar meteen voor met ongemak, terwijl het voordeel van vroeg melden pas later komt. Daarom stellen mensen het uit en hopen ze dat het vanzelf goed komt.',
+            'Een oplossing heeft tijd, geld en mensen nodig, en die zijn er vooral aan het begin. Elke week die verstrijkt valt er een optie af, omdat de deadline dichterbij komt.',
+          ],
+          simpler: [
+            'Denk aan een lekke band die je een week negeert, omdat je hoopt dat het vanzelf overgaat en niemand de boodschapper wil zijn. Van buiten ziet de auto er prima uit, terwijl de band van binnen steeds platter wordt.',
+            'Denk aan het annuleren van een hotelboeking. Een maand van tevoren krijg je je geld terug en kun je nog opnieuw boeken. Op de dag zelf is de kamer weg en zijn alle keuzes verdwenen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'news',
+          title: 'Slecht nieuws in vier delen',
+          teach: [
+            'Breng slecht nieuws in vier delen, in deze volgorde: wat er gebeurd is, wat het betekent voor de mijlpaal, wat je voorstelt en wat je van de ander nodig hebt. Wie het veroorzaakte laat je weg: dat maakt er een schuldgesprek van.',
+            'Bijvoorbeeld: “De systeemtoegang is zes weken te laat. Daardoor schuift de pilot van week 8 naar week 12. Ik stel voor de pilot in week 8 op papier te starten. Ik heb jouw akkoord nodig en een belletje van jou naar de IT-manager.” Dat laatste is een escalatie: een probleem neerleggen bij iemand die kan beslissen of helpen, met een voorstel erbij.',
+          ],
+          why: [
+            'De ontvanger moet snel kunnen kiezen. Eerst het feit en het gevolg, dan een voorstel en een vraag: zo hoeft hij niets zelf uit te zoeken en kan hij meteen ja of nee zeggen.',
+            'Een probleem alleen laat de ander het antwoord zelf bedenken. Een voorstel met een concrete vraag geeft hem iets om ja of nee op te zeggen, en beslissen kost minder moeite dan ontwerpen.',
+          ],
+          simpler: [
+            'Denk aan een bericht aan de huisarts: ik heb sinds gisteren koorts, ik ben bang dat het de longen zijn, ik wil graag een afspraak. Zo’n bericht zegt wat er is, wat het betekent en wat je wilt. De arts hoeft niets uit te vragen.',
+            'Denk aan een kind dat zegt: mijn fiets is kapot. De ouder kan niets doen. Zegt het kind: de ketting is eraf, kun je me helpen hem terug te zetten, dan weet de ouder precies wat er van hem gevraagd wordt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Week 6 van een project bij een netbeheerder. De pilot heeft systeemtoegang nodig, die IT voor week 5 beloofde. Die is er niet en IT zegt nu week 11.\n\nJe teamleider wil oranje rapporteren. Je checkt de definities: het team kan IT niet zelf oplossen, en de pilot schuift vier weken op tenzij iemand ingrijpt. Dat is rood.\n\nJe vertelt eerst de teamleider en je contact bij IT wat je gaat rapporteren. In de stuurgroep: “Rood op de pilot. De toegang is zes weken te laat, daardoor schuift de pilot van week 8 naar week 12. Voorstel: in week 8 op papier starten met twee planners. Ik heb jouw akkoord nodig, en een belletje van jou naar de IT-manager over de datum.” De sponsor stemt in en belt dezelfde middag.',
+          },
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'people',
+          title: 'Als ze groen willen houden',
+          teach: [
+            'Teamleden bij de klant vragen je misschien om het “nog even groen te houden”. Ga daar niet op de gang over in discussie. Zeg: “Snap ik, niemand houdt van rood. Maar als we het nu zeggen, kan de sponsor nog helpen. Over zes weken niet meer.”\n\nVertel het altijd eerst de eigenaar van het werk voordat de sponsor het hoort.',
+            'Meld een prognose, niet alleen voortgang: waar komen we aan het eind uit, met wat we nu weten? “70% van de taken af” zegt weinig; “de besparing komt uit op 180.000 euro, niet 300.000” zegt veel.\n\nStel in elke review de scherpe vraag: “Wat zou er moeten gebeuren voordat dit rood wordt?” Kan niemand dat zeggen, dan betekent het groen niks.',
+          ],
+          why: [
+            'Mensen vragen om groen uit angst voor de reactie, niet uit onwil. Erken je die angst en laat je zien wat vroeg melden hun oplevert, dan verandert de afweging voor hen.',
+            'Een percentage afgeronde taken zegt hoeveel er gedaan is, niet of het doel gehaald wordt. Een prognose rekent door naar het einde, en alleen daaraan zie je dat de uitkomst afwijkt.',
+          ],
+          simpler: [
+            'Denk aan een vriend die je smeekt zijn partner niets te vertellen over een parkeerboete. Zeg je vriendelijk dat je het begrijpt, maar dat betalen vandaag goedkoop is en de boete alleen maar groeit, dan ziet hij dat het in zijn eigen belang is. Een botte nee laat hem dichtklappen.',
+            'Denk aan een marathonloper die zegt dat hij al vijftien kilometer gelopen heeft. Dat is voortgang. De coach vraagt: hoe laat kom je binnen als je dit tempo vasthoudt? Dat is de prognose, en die zegt of je de finish haalt.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      pictures: [{ id: 'pm.run.status.rag', after: 0, alt: 'Tabel van de drie RAG-kleuren en wat ze betekenen: groen op koers, oranje risico dat het team zelf kan herstellen, rood mislukt tenzij de stuurgroep ingrijpt.' }],
-      example: {
-        kind: 'worked',
-        text: 'Week 6 van een project bij een netbeheerder. De pilot heeft systeemtoegang nodig, die IT voor week 5 beloofde. Die is er niet en IT zegt nu week 11.\n\nJe teamleider wil oranje rapporteren. Je checkt de definities: het team kan IT niet zelf oplossen, en de pilot schuift vier weken op tenzij iemand ingrijpt. Dat is rood.\n\nJe vertelt eerst de teamleider en je contact bij IT wat je gaat rapporteren. In de stuurgroep: “Rood op de pilot. De toegang is zes weken te laat, daardoor schuift de pilot van week 8 naar week 12. Voorstel: in week 8 op papier starten met twee planners. Ik heb jouw akkoord nodig, en een belletje van jou naar de IT-manager over de datum.” De sponsor stemt in en belt dezelfde middag.',
-      },
       said: 'Wat je hoort in projecten: “Laten we het nog even op oranje houden. Als we rood zeggen, zit de directeur er meteen bovenop.”',
       recall: [
         {
@@ -52,6 +120,34 @@ export default {
           answer: '“Snap ik, niemand houdt van rood, maar nu kan de sponsor nog helpen.”',
           close: '“Dat kan niet: rapporteren is mijn werk en de kleur is niet aan jullie.”',
           why: 'Je erkent de angst en geeft een reden die ook in zijn belang is. De harde weigering klopt in de inhoud en wint alleen als hij vraagt de cijfers aan te passen; twee weken wachten laat de opties verdwijnen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je project werkt met de afgesproken kleuren. Welke van deze situaties zijn oranje? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een mijlpaal is twee weken achter en het team plant overwerk om het in te halen',
+            'De toegang tot een systeem komt zes weken te laat en de directie moet dat bij IT afdwingen',
+            'De taken liggen op schema voor de volgende mijlpaal',
+            'Een leverancier meldt een week vertraging, die het team kan opvangen door een andere bestelling naar voren te halen',
+          ],
+          answers: [
+            'Een mijlpaal is twee weken achter en het team plant overwerk om het in te halen',
+            'Een leverancier meldt een week vertraging, die het team kan opvangen door een andere bestelling naar voren te halen',
+          ],
+          why: 'Oranje is risico dat het team met eigen acties herstelt. Een vertraging die alleen de directie kan oplossen is rood, en op schema is groen.',
+        },
+        {
+          q: 'Je meldt slecht nieuws over de pilot. Koppel elk deel van je melding aan de zin die erbij hoort.',
+          kind: 'match',
+          pairs: [
+            ['Wat er gebeurd is', 'De systeemtoegang is zes weken te laat'],
+            ['Wat het betekent', 'De pilot schuift van week 8 naar week 12'],
+            ['Wat ik voorstel', 'We starten de pilot in week 8 op papier'],
+            ['Wat ik nodig heb', 'Jouw akkoord en een belletje naar de IT-manager'],
+          ],
+          why: 'Eerst het feit, dan het gevolg voor de mijlpaal, dan jouw voorstel en tot slot wat je van de ander vraagt.',
         },
       ],
       situation: {
@@ -97,17 +193,80 @@ export default {
           why: 'Het stuurgroepstuk is één pagina status plus per besluit een besluitnotitie, twee werkdagen vooraf. Meer is niet te lezen, later is niet voorbereid.',
         },
       ],
-      teach: [
-        'De stuurgroep is het overleg waar de sponsor en een paar senior managers besluiten nemen die het team niet kan nemen. Een goede stuurgroep wordt grotendeels vóór de vergadering gewonnen.\n\nDrie dingen bepalen dat: het stuurgroepstuk dat je vooraf stuurt, de gesprekken die je vooraf voert, en de volgorde van de agenda. In de module Plannen (Rollen en de sponsor) leer je wie erin zit en wat de sponsor toezegt; hier gaat het om het draaiend houden ervan.',
-        'Het stuurgroepstuk (steering pack) is wat de leden twee werkdagen vooraf krijgen: één A4’tje met de status, plus per besluit een besluitnotitie. Meer niet.\n\nIn Lean-bedrijven heet die ene pagina vaak een A3-statusrapport: het A3-formaat (twee A4’tjes naast elkaar) dat Toyota gebruikt voor probleemoplossing, voorstellen en status (John Shook, Managing to Learn, 2008). Links: doel, planning tegen werkelijkheid, prognose. Rechts: problemen, tegenmaatregelen en de gevraagde besluiten.',
-        'Nemawashi is Japans voor “de wortels losmaken” voordat je een boom verplant. In Lean betekent het: elk stuurgroeplid vooraf kort spreken over het voorstel, zijn zorgen horen en het voorstel waar nodig aanpassen.\n\nHet kost per lid tien tot twintig minuten. Het levert op dat niemand in de zaal verrast wordt en dat bezwaren al op tafel liggen. Vraag: “Wat zou jou tegenhouden om hier ja op te zeggen?”',
-        'Houd je aan de geen-verrassingenregel: niemand hoort slecht nieuws voor het eerst in de stuurgroep, zeker de sponsor niet. Bel haar een dag vooraf als een kleur op rood gaat.\n\nZet besluiten bovenaan de agenda, niet onder de status. Mensen zijn dan nog fris en de tijd is er nog. Begin met: “Vandaag hebben we twee besluiten nodig.” In DMAIC is de stuurgroep ook de fasepoort (tollgate): aan het eind van elke fase besluit zij of het project doorgaat.',
-        'Wat misgaat: een stuk van dertig slides dat niemand leest, waarna je het in de zaal alsnog voorleest. Of een nemawashi die doorslaat, zodat de vergadering alleen nog een stempel zet en echte discussie ontbreekt.\n\nExperts verschillen hier: sommigen willen elk besluit vooraf rond, anderen laten bewust één open vraag over voor het gesprek. Een scherpe vraag aan jezelf: “Weet ik van elk lid wat hij gaat zeggen?”',
+      parts: [
+        {
+          id: 'gate',
+          title: 'Waarvoor een stuurgroep dient',
+          teach: [
+            'Bij een netbeheerder wil het team een extra monteur voor drie maanden. Dat besluit mag het team niet zelf nemen: het kost geld en haalt iemand van ander werk. Daarvoor is de stuurgroep: het overleg waarin de sponsor (de manager die het project betaalt en erover beslist) en een paar senior managers besluiten nemen die het team niet kan nemen.',
+            'In DMAIC, de vijf stappen van een verbeterproject (Define, Measure, Analyse, Improve, Control), is de stuurgroep ook de fasepoort (tollgate): aan het eind van elke fase besluit zij of het project doorgaat. Deze module draait vooral om Improve, de fase waarin de verbetering wordt ingevoerd.\n\nEen goede stuurgroep wordt grotendeels vóór de vergadering gewonnen.',
+          ],
+          why: [
+            'Een besluit hoort bij wie het geld en de prioriteiten beheert. Het team kan een monteur niet zelf vrijmaken, dus het besluit gaat naar wie dat wel kan.',
+            'Aan het eind van een fase is er nieuwe kennis, en het vervolg kost nieuw geld. Een vast besluitmoment dwingt iemand met mandaat om dan te kijken, in plaats van door te lopen op de automatische piloot.',
+          ],
+          simpler: [
+            'Denk aan een gezin waarin de kinderen zelf kiezen wat ze op brood willen, maar een verre vakantie door de ouders wordt besloten. De stuurgroep is die tafel voor besluiten die te groot zijn voor het team.',
+            'Denk aan een bouwkeuring. Na de fundering komt de inspecteur kijken voordat de muren worden gemetseld. De fasepoort is die keuring: pas na akkoord begint de volgende fase.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'pack',
+          title: 'Het stuurgroepstuk',
+          teach: [
+            'Het stuurgroepstuk (steering pack) is wat de leden twee werkdagen vooraf krijgen: één A4’tje met de status, plus per besluit een besluitnotitie. Meer niet.\n\nEen besluitnotitie is één A4 over één besluit, met de vraag, de opties en jouw advies.',
+            'In Lean-bedrijven heet die status vaak een A3-statusrapport: één groot vel (A3, twee A4’tjes naast elkaar) dat Toyota gebruikt voor probleemoplossing, voorstellen en status. Links: doel, planning tegen werkelijkheid, prognose. Rechts: problemen, tegenmaatregelen en de gevraagde besluiten.\n\nWaarom zo kort? Een vergadering kost de tijd van iedereen erbij: een uur met vijf mensen is vijf persoonsuren. Wie het stuk niet vooraf leest, leest het in de zaal, op kosten van allemaal.',
+          ],
+          why: [
+            'Leden hebben weinig tijd en veel ander werk. Eén pagina is in een paar minuten gelezen, en per besluit staat er precies wat ze nodig hebben om te kiezen.',
+            'Een vast vel dwingt je het probleem op één plek te zetten: wat is het doel, waar staan we, wat nu. Wat niet op het vel past, is meestal ook niet nodig voor het besluit.',
+          ],
+          simpler: [
+            'Denk aan het vertrekbord op een station. Het toont alleen spoor, tijd en vertraging, niet het hele spoorboekje. Een reiziger beslist in een paar seconden. Het stuurgroepstuk is dat bord voor een besluit.',
+            'Denk aan het scherm van een navigatie. Aan de ene kant zie je waar je staat ten opzichte van de route, aan de andere kant de file voor je en de keuzes die je hebt. In één oogopslag zie je de stand en het besluit. Het A3 doet dat voor een project.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'nemawashi',
+          title: 'Nemawashi: vooraf spreken',
+          teach: [
+            'Nemawashi is Japans voor “de wortels losmaken” voordat je een boom verplant. In Lean betekent het: elk stuurgroeplid vooraf kort spreken over het voorstel, zijn zorgen horen en het voorstel waar nodig aanpassen.',
+            'Het kost per lid tien tot twintig minuten. Het levert op dat niemand in de zaal verrast wordt en dat bezwaren al op tafel liggen. Vraag: “Wat zou jou tegenhouden om hier ja op te zeggen?”',
+          ],
+          why: [
+            'Een boom die je zonder voorbereiding verplant, gaat vaak dood; met losgemaakte wortels overleeft hij de verhuizing. Een voorstel werkt hetzelfde: wie vooraf zijn zorg kwijt kan, hoeft zich in de zaal niet te verzetten.',
+            'Mensen verzetten zich het hardst tegen wat hen overvalt en in het openbaar gebeurt. Vraag je onder vier ogen wat hen tegenhoudt, dan pas je het voorstel aan voordat iemand zijn gezicht in de zaal moet verdedigen.',
+          ],
+          simpler: [
+            'Denk aan iemand die een straatfeest organiseert en eerst aan de buren vraagt wat hen dwarszit: de muziek, de tijden, het parkeren. De bezwaren worden opgelost voordat de vergunning wordt aangevraagd, en niet op het feest geroepen. Nemawashi is dat gesprek, maar dan voor een voorstel.',
+            'Denk aan een verjaardag waarvoor je vooraf aan de gasten vraagt of er iets is wat ze niet lusten. Dan ontdek je dat niet pas aan tafel. De vraag wat iemand tegenhoudt doet hetzelfde met een voorstel.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je bent junior Lean-consultant bij een zuivelfabriek, in een project om omsteltijden te verkorten. De stuurgroep is dinsdag, met de plantmanager als sponsor, de productiemanager, de onderhoudsmanager en de controller.\n\nDonderdag ervoor: je maakt een A3-statusrapport. Links: omsteltijd van 95 naar 70 minuten, doel 50. Rechts: één besluit, een extra monteur voor drie maanden.\n\nVrijdag: vier gesprekken van een kwartier. De controller wil weten wat het kost; je zet het bedrag erbij. De onderhoudsmanager vreest dat de monteur daarna weer verdwijnt; je voegt toe dat het na drie maanden opnieuw bekeken wordt.\n\nDinsdag staat het besluit bovenaan. Het is na twaalf minuten genomen.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'agenda',
+          title: 'Geen verrassingen, besluiten eerst',
+          teach: [
+            'Houd je aan de geen-verrassingenregel: niemand hoort slecht nieuws voor het eerst in de stuurgroep, zeker de sponsor niet. Bel haar een dag vooraf als een kleur op rood gaat.',
+            'Zet besluiten bovenaan de agenda, niet onder de status. Mensen zijn dan nog fris en de tijd is er nog. Begin met: “Vandaag hebben we twee besluiten nodig.”\n\nWat misgaat: een stuk van dertig slides dat niemand leest, of een voorbereiding die zo ver gaat dat de vergadering alleen nog een stempel zet. Vraag jezelf: “Weet ik van elk lid wat hij gaat zeggen?”',
+          ],
+          why: [
+            'Wie slecht nieuws in de zaal hoort, moet meteen reageren zonder na te denken, en dat voelt als een val. Een persoonlijk telefoontje geeft haar tijd om het te verwerken en te bedenken wat ze wil.',
+            'Overleggen lopen vaak uit, dus wat laatst komt, wordt weggedrukt. Mensen zijn ook het scherpst aan het begin. Wat bovenaan staat krijgt de beste aandacht en de meeste tijd; de status stond al in het stuk.',
+          ],
+          simpler: [
+            'Denk aan een arts die een slechte uitslag niet halverwege een drukke wachtkamer meedeelt, maar je eerst uitnodigt voor een rustig gesprek. Je kunt dan nadenken in plaats van schrikken voor iedereen.',
+            'Denk aan een boer die het zwaarste veldwerk in de koele ochtend doet en de lichte klusjes voor de hete middag bewaart. Besluiten zijn het zware werk van een stuurgroep: ze horen in het frisse begin.',
+          ],
+          ask: ['r1', 'r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Je bent junior Lean-consultant bij een zuivelfabriek, in een project om omsteltijden te verkorten. De stuurgroep is dinsdag, met de plantmanager als sponsor, de productiemanager, de onderhoudsmanager en de controller.\n\nDonderdag ervoor: je maakt een A3-statusrapport. Links: omsteltijd van 95 naar 70 minuten, doel 50. Rechts: één besluit, een extra monteur voor drie maanden.\n\nVrijdag: vier gesprekken van een kwartier. De controller wil weten wat het kost; je zet het bedrag erbij. De onderhoudsmanager vreest dat de monteur daarna weer verdwijnt; je voegt toe dat het na drie maanden opnieuw bekeken wordt.\n\nDinsdag staat het besluit bovenaan. Het is na twaalf minuten genomen.',
-      },
       said: 'Wat je hoort in projecten: “Waarom hoor ik dit nu pas? Dit had ik vooraf willen weten.”',
       recall: [
         {
@@ -137,6 +296,47 @@ export default {
           unit: 'persoonsuren',
           hint: 'Zet de minuten om in uren en vermenigvuldig met het aantal mensen.',
           why: '90 minuten = 1,5 uur; 1,5 × 6 = 9 persoonsuren. Daarom loont een goed stuk vooraf.',
+        },
+        {
+          q: 'Een verbeterproject heeft de fase Analyse afgerond. Wie besluit of het naar Improve gaat, en hoe heet dat moment?',
+          options: [
+            'Het team, bij de statusupdate in het weekoverleg',
+            'De consultant, bij de oplevering van het rapport',
+            'De stuurgroep, bij de fasepoort (tollgate)',
+            'De lijnmanager van het team, bij het wekelijkse overleg',
+          ],
+          answer: 'De stuurgroep, bij de fasepoort (tollgate)',
+          why: 'In DMAIC is de stuurgroep ook de fasepoort: aan het eind van elke fase besluit zij of het project doorgaat. Het team en de consultant leveren de input, maar beslissen dit niet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je maakt het A3-statusrapport voor de stuurgroep. Welke onderdelen horen erin? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het doel van het project',
+            'Het volledige verslag van de teamoverleggen van de laatste maanden',
+            'De planning tegen de werkelijkheid',
+            'Een lijst met de namen van de leden van de stuurgroep',
+            'De gevraagde besluiten',
+          ],
+          answers: [
+            'Het doel van het project',
+            'De planning tegen de werkelijkheid',
+            'De gevraagde besluiten',
+          ],
+          why: 'Het vel laat doel, stand en besluiten zien. Verslagen en urenlijsten zijn detail dat de leden niet nodig hebben om te kiezen.',
+        },
+        {
+          q: 'Een nieuwe collega vraagt wat de begrippen rond de stuurgroep betekenen. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Nemawashi', 'Elk lid vooraf kort spreken en zijn zorgen meenemen'],
+            ['Fasepoort', 'Het besluit aan het eind van een fase of het project doorgaat'],
+            ['Besluitnotitie', 'Eén A4 over één besluit, met opties en advies'],
+            ['Geen-verrassingenregel', 'Niemand hoort slecht nieuws voor het eerst in de zaal'],
+          ],
+          why: 'Elk begrip brengt de stuurgroep een stap verder zonder verrassing: vooraf spreken, een korte notitie, een vast besluitmoment en slecht nieuws vooraf.',
         },
       ],
       situation: {
@@ -181,20 +381,85 @@ export default {
           why: 'Uitgaven zeggen wat het kostte, niet wat het opleverde. Daarvoor moet je weten hoeveel werk er echt af is.',
         },
       ],
-      teach: [
-        'Earned value (EVM: earned value management) vergelijkt drie getallen op hetzelfde moment, allemaal in euro’s.\n\nDe geplande waarde (planned value, PV): wat er volgens plan nu af had moeten zijn, uitgedrukt in budget. De verdiende waarde (earned value, EV): het budget van het werk dat echt af is. De werkelijke kosten (actual cost, AC): wat er echt is uitgegeven.\n\nDe methode komt uit Amerikaanse defensieprojecten van de jaren zestig, is gangbaar in de bouw en staat beschreven in de PMI-standaard voor earned value management.',
-        'Twee verhoudingen vertellen het verhaal. De SPI (schedule performance index) is EV gedeeld door PV: onder 1 loop je achter op schema. De CPI (cost performance index) is EV gedeeld door AC: onder 1 kost het werk meer dan begroot.\n\nVoorbeeld: PV 80.000 euro, EV 60.000, AC 75.000. SPI = 0,75, je hebt driekwart gedaan van wat gepland was. CPI = 0,8, elke euro levert 80 cent aan werk op.',
-        'Het lastige deel is EV: hoeveel werk is echt af? “We zijn op 80%” is een gevoel. Gebruik liever een harde regel per werkpakket, zoals de 0/100-regel: een pakket telt pas als het klaar en geaccepteerd is. Of 50/50: de helft bij de start, de rest bij oplevering.\n\nDat sluit aan bij wat je in Projecten leiden buiten je vakgebied leert: mijlpalen met bewijs, niet met procenten.',
-        'In verbeterprojecten is earned value minder gangbaar dan in de bouw. Het werk is lastiger op te knippen en een deel van de waarde zit in gedrag dat verandert. Gebruik het daar licht: tel opgeleverde werkpakketten, niet uren.\n\nHet blijft nuttig om één ding te zien dat een RAG-kleur verbergt: of je achterloopt, te duur bent, of allebei.',
-        'Wat misgaat: EV schatten op gevoel, zodat de SPI altijd net onder 1 blijft hangen. Of alleen naar de CPI kijken terwijl het schema wegloopt.\n\nLet ook op: aan het eind van een project gaat de SPI altijd naar 1, ook als je maanden te laat bent, omdat uiteindelijk al het geplande werk verdiend is. Kijk daarom ook naar de datum. Een scherpe vraag: “Welk werkpakket telt hier als af, en wie heeft het geaccepteerd?”',
+      parts: [
+        {
+          id: 'values',
+          title: 'Drie bedragen, twee getallen',
+          teach: [
+            'Week 6 van 12 en de helft van het geld is uitgegeven. Gaat het goed? Dat weet je pas als je weet hoeveel werk er echt af is. Earned value (EVM: earned value management) vergelijkt daarom drie bedragen op hetzelfde moment, alle drie in euro’s.\n\nDe geplande waarde (planned value, PV): wat er volgens plan nu af had moeten zijn, in budget uitgedrukt. De verdiende waarde (earned value, EV): het budget van het werk dat echt af is. De werkelijke kosten (actual cost, AC): wat er echt is uitgegeven.',
+            'Twee verhoudingen vertellen het verhaal. De SPI (schedule performance index) is EV gedeeld door PV: onder 1 loop je achter op schema. De CPI (cost performance index) is EV gedeeld door AC: onder 1 kost het werk meer dan begroot.\n\nVoorbeeld: PV 100.000 euro, EV 70.000, AC 80.000. SPI = 0,7: je hebt zeventig procent gedaan van wat gepland was. CPI = 0,875: elke euro levert ongeveer 88 cent aan werk op.',
+          ],
+          why: [
+            'Uitgaven meten alleen wat het kostte, niet wat het opleverde. Pas als je ook weet wat er af is, kun je kosten en tempo tegen elkaar leggen.',
+            'Een verhouding van twee bedragen geeft één getal dat je overal kunt vergelijken. Precies 1 betekent: zoals gepland. Eronder krijg je minder dan je verwachtte, in tijd of in geld.',
+          ],
+          simpler: [
+            'Denk aan het breien van een sjaal voor een deadline. Tot nu toe had je een bepaalde lengte moeten breien, er is een kortere lengte echt af, en je hebt al meer wol verbruikt dan dat stuk nodig had. Wat gepland was, wat echt af is en wat het kostte zijn drie aparte dingen.',
+            'Denk aan een bakker die per uur vijftig broden hoort te bakken. Bakt hij er veertig, dan loopt hij achter. Kosten die broden meer meel dan verwacht, dan is het duurder. Twee verhoudingen, twee verschillende vragen.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.earned.indices',
+              alt: 'Tabel van de twee indices: SPI is EV gedeeld door PV, CPI is EV gedeeld door AC, en onder 1 loop je achter of kost het meer.',
+            },
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'read',
+          title: 'De twee samen lezen',
+          teach: [
+            'Lees SPI en CPI samen. SPI onder 1 en CPI boven 1: je loopt achter, maar het werk kost minder dan begroot. SPI boven 1 en CPI onder 1: je bent snel, maar duur. Allebei onder 1: achter én te duur.\n\nDat is wat een RAG-kleur verbergt: of je achterloopt, te duur bent, of allebei.',
+            'Let op het eind van een project: dan gaat de SPI altijd naar 1, ook als je maanden te laat bent, omdat uiteindelijk al het geplande werk verdiend is. Kijk daarom ook naar de datum.\n\nEn kijk niet alleen naar de CPI terwijl het schema wegloopt.',
+          ],
+          why: [
+            'De SPI meet tempo en de CPI meet kosten per euro werk. Ze meten twee verschillende dingen, dus ze kunnen elk een andere kant op wijzen.',
+            'Aan het eind is al het geplande werk verdiend, dus EV is gelijk aan PV en de SPI is 1, hoe laat het ook af kwam. De index kijkt naar hoeveel werk er af is, niet naar wanneer.',
+          ],
+          simpler: [
+            'Denk aan een fietscomputer. De snelheid zegt hoe hard je rijdt, de hartslag zegt wat het je kost. Je kunt snel en uitgeput zijn, of langzaam en ontspannen. Eén scherm zegt niet welke van de twee afwijkt.',
+            'Denk aan een student die altijd te laat inleverde, maar uiteindelijk alle opdrachten gemaakt heeft. Aan het eind staat bij elke opdracht een vinkje. Dat vinkje zegt niets over de datum waarop hij inleverde.',
+          ],
+          ask: ['r2', 'c1', 'c2'],
+        },
+        {
+          id: 'count',
+          title: 'Wanneer telt werk als af?',
+          teach: [
+            'Het lastige deel is EV: hoeveel werk is echt af? “We zijn op 80%” is een gevoel. Gebruik liever een harde regel per werkpakket, een afgebakend stuk werk met een eigen budget.\n\nDe 0/100-regel: een pakket telt pas als het klaar en geaccepteerd is. De 50/50-regel: de helft bij de start, de rest bij oplevering.',
+            'Wat misgaat: EV schatten op gevoel, zodat de SPI altijd net onder 1 blijft hangen. Met een harde regel valt er niets te schatten.\n\nEen scherpe vraag: “Welk werkpakket telt hier als af, en wie heeft het geaccepteerd?”',
+          ],
+          why: [
+            'Een gevoel over voortgang is meestal te rooskleurig, want het laatste stuk kost vaak meer dan het lijkt. Een harde regel als “geaccepteerd” laat zien wat echt klaar is en niet wat bijna klaar lijkt.',
+            'Wie de EV schat, kan de uitkomst ongemerkt mooier maken. Met een afgesproken regel en een tweede persoon die accepteert, valt er niets meer te schatten, dus is de SPI veel moeilijker mooi te praten.',
+          ],
+          simpler: [
+            'Denk aan een pakketvolger. “Bijna bij je voordeur” telt niet: je hebt het pakket pas als het is bezorgd en getekend. Zo telt een werkpakket pas mee als het is opgeleverd en geaccepteerd.',
+            'Denk aan een examen: een half antwoord is geen goed antwoord. De docent geeft pas punten voor wat af is. Zo telt een werkpakket pas mee als het is opgeleverd en goedgekeurd.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant in een project bij een kunststofverwerker: 120.000 euro budget, 12 weken, met gelijke werkpakketten van 10.000 euro per week gepland. Het is eind week 6.\n\nVolgens plan zijn zes pakketten af. Echt af en geaccepteerd: vier en een half pakket, dus 45.000 euro aan werk. Uitgegeven tot nu toe: 54.000 euro. De projecteigenaar zegt: “We zitten op de helft van de tijd en de helft van het geld, dus prima.”',
+            ask: 'Wat zijn de SPI en de CPI, en wat zeg je tegen de projecteigenaar?',
+            reveal: 'PV = 60.000, EV = 45.000, AC = 54.000. SPI = 45 / 60 = 0,75: driekwart van het geplande werk is af. CPI = 45 / 54 ≈ 0,83: elke euro levert ongeveer 83 cent aan werk op. Uitgegeven: 54 / 120 = 45% van het budget; af: 45 / 120 = 37,5% van het werk.\n\nTegen de projecteigenaar: “We hebben 45% van het geld uitgegeven, maar pas 37,5% van het werk gedaan. Blijft dit zo, dan komen we tijd en geld tekort. Laten we kijken welke pakketten vastzitten en waarom.”',
+          },
+          ask: ['r3', 'c3'],
+        },
+        {
+          id: 'light',
+          title: 'Licht gebruiken in verbeterwerk',
+          teach: [
+            'In verbeterprojecten is earned value minder gangbaar dan in de bouw. Het werk is lastiger op te knippen en een deel van de waarde zit in gedrag dat verandert. Gebruik het daar licht: tel opgeleverde werkpakketten, niet uren.',
+          ],
+          why: [
+            'Verbeterwerk bestaat vaak uit overleggen, meten en gedragsverandering, en dat laat zich niet in afgeronde stukken met een prijs knippen. Tellen wat wel af is, geeft dan het eerlijkste beeld.',
+          ],
+          simpler: [
+            'Denk aan een kookles. Een afgemaakte schotel kun je tellen, maar “beter leren koken” niet. Tel daarom wat af is, gerechten, en niet de uren in de keuken.',
+          ],
+          ask: ['r4', 'c4'],
+        },
       ],
-      pictures: [{ id: 'pm.run.earned.indices', after: 1, alt: 'Tabel van de twee indices: SPI is EV gedeeld door PV, CPI is EV gedeeld door AC, en onder 1 loop je achter of kost het meer.' }],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant in een project bij een kunststofverwerker: 120.000 euro budget, 12 weken, met gelijke werkpakketten van 10.000 euro per week gepland. Het is eind week 6.\n\nVolgens plan zijn zes pakketten af. Echt af en geaccepteerd: vier en een half pakket, dus 45.000 euro aan werk. Uitgegeven tot nu toe: 54.000 euro. De projecteigenaar zegt: “We zitten op de helft van de tijd en de helft van het geld, dus prima.”',
-        ask: 'Wat zijn de SPI en de CPI, en wat zeg je tegen de projecteigenaar?',
-        reveal: 'PV = 60.000, EV = 45.000, AC = 54.000. SPI = 45 / 60 = 0,75: driekwart van het geplande werk is af. CPI = 45 / 54 ≈ 0,83: elke euro levert ongeveer 83 cent aan werk op. Uitgegeven: 54 / 120 = 45% van het budget; af: 45 / 120 = 37,5% van het werk.\n\nTegen de projecteigenaar: “We hebben 45% van het geld uitgegeven, maar pas 37,5% van het werk gedaan. Blijft dit zo, dan komen we tijd en geld tekort. Laten we kijken welke pakketten vastzitten en waarom.”',
-      },
       said: 'Wat je hoort in projecten: “We zitten op 90%.” Al drie weken.',
       recall: [
         {
@@ -224,6 +489,79 @@ export default {
           options: ['Voor 80% van zijn budget, want het team kent het werk het best', 'Voor niets: het telt pas mee als het klaar en geaccepteerd is', 'Voor de helft, zoals bij de 50/50-regel, tot het pakket is opgeleverd', 'Voor 80% van zijn budget, met een notitie dat het nog niet is geaccepteerd'],
           answer: 'Voor niets: het telt pas mee als het klaar en geaccepteerd is',
           why: 'De 0/100-regel telt een pakket pas bij klaar en geaccepteerd. De helft hoort bij de 50/50-regel; procenten van het team zijn juist het gevoel dat de regel vervangt.',
+        },
+        {
+          q: 'In een verbeterproject bij een fabriek laat het werk zich lastig in stukken knippen en zit een deel van de waarde in gedrag dat verandert. Hoe gebruik je earned value het best?',
+          options: [
+            'Volledig: boek de uren van ieder teamlid als eigen werkpakket',
+            'Nee: earned value is bedoeld voor de bouw en past hier niet',
+            'Op gevoel: het team schat per week hoeveel procent er af is',
+            'Licht: tel opgeleverde werkpakketten en geen uren',
+          ],
+          answer: 'Licht: tel opgeleverde werkpakketten en geen uren',
+          why: 'Opgeleverde pakketten zijn hard te tellen, ook als het werk lastig op te knippen is. Uren zeggen niets over wat af is, en schatten op gevoel geeft een te mooi beeld.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt de afkortingen van earned value uit aan een collega. Koppel elke afkorting aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['PV', 'Wat volgens plan nu af had moeten zijn, in budget'],
+            ['EV', 'Het budget van het werk dat echt af is'],
+            ['AC', 'Wat er echt is uitgegeven'],
+            ['CPI', 'EV gedeeld door AC'],
+          ],
+          why: 'PV, EV en AC zijn de drie bedragen; de CPI is de verhouding tussen wat het werk opleverde en wat het kostte.',
+        },
+        {
+          q: 'Een project meldt een SPI van 1,1 en een CPI van 0,8. Welke conclusie past bij die twee cijfers samen?',
+          options: [
+            'Snel maar duur: het werk loopt voor, maar levert per euro minder op dan begroot',
+            'Langzaam en duur: het werk loopt achter en kost ook meer dan begroot',
+            'Snel en zuinig: het werk loopt voor en kost minder dan begroot',
+            'Langzaam maar zuinig: het werk loopt achter, maar kost minder dan begroot',
+          ],
+          answer: 'Snel maar duur: het werk loopt voor, maar levert per euro minder op dan begroot',
+          why: 'SPI boven 1 betekent voor op schema; CPI onder 1 betekent dat het werk meer kost dan begroot. De combinatie is snel maar duur.',
+        },
+        {
+          q: 'Een project is bijna klaar, maar maanden te laat. De SPI staat op 1,0 en iemand zegt dat het dus goed gaat. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Aan het eind van een project gaat de SPI naar 1, ook bij maanden vertraging',
+            'Een SPI van 1 aan het eind bewijst dat het project op tijd klaar was',
+            'Je kijkt naar de datum, naast de SPI',
+            'De SPI meet hoeveel geplande werk is verdiend, niet wanneer dat gebeurde',
+          ],
+          answers: [
+            'Aan het eind van een project gaat de SPI naar 1, ook bij maanden vertraging',
+            'Je kijkt naar de datum, naast de SPI',
+            'De SPI meet hoeveel geplande werk is verdiend, niet wanneer dat gebeurde',
+          ],
+          why: 'Aan het eind is al het geplande werk verdiend, dus de SPI is 1, hoe laat het ook af kwam. Een SPI van 1 bewijst dus niets over de tijd.',
+        },
+        {
+          q: 'Je wilt de SPI van een project eerlijk berekenen. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Spreek per werkpakket een harde regel af, zoals de 0/100-regel',
+            'Laat een pakket pas tellen als het klaar en geaccepteerd is',
+            'Tel het budget van de afgeronde pakketten op: dat is de EV',
+            'Deel de EV door de PV: dat is de SPI',
+          ],
+          why: 'Eerst de regel, dan wat meetelt, dan optellen tot EV, en pas dan kun je de SPI uitrekenen.',
+        },
+        {
+          q: 'Een manager wil in een verbeterproject elke week de uren van het team als werkpakket bijhouden om earned value te kunnen berekenen. Wat zeg je?',
+          options: [
+            'Doe het licht: tel opgeleverde werkpakketten, want uren zeggen weinig over wat af is',
+            'Doe het zwaar: hoe meer uren je boekt, hoe preciezer de SPI wordt',
+            'Doe het niet: earned value werkt pas als het team de uren zelf mag schatten',
+            'Doe het per teamlid: dan ziet de sponsor wie achterloopt',
+          ],
+          answer: 'Doe het licht: tel opgeleverde werkpakketten, want uren zeggen weinig over wat af is',
+          why: 'In verbeterwerk telt wat is opgeleverd. Uren boeken maakt het zwaar zonder te laten zien wat er af is.',
         },
       ],
       situation: {
@@ -270,20 +608,88 @@ export default {
           why: 'Je escaleert op de prognose, niet pas als de grens echt overschreden is. Dan zijn er nog opties.',
         },
       ],
-      teach: [
-        'Sturen op uitzondering (management by exception) is een principe uit PRINCE2, de Britse projectmethode. Je kwam het tegen in Intake (Fasering en wijzigingen) en Plannen (Basislijn, toleranties en rollende planning): er worden grenzen afgesproken en de projectleider stuurt daarbinnen zelf. Deze les gaat over het uitvoeren ervan.\n\nZolang het project binnen de grenzen blijft, krijgt de stuurgroep een korte voortgangsrapportage (in PRINCE2: highlight report) en hoeft ze niks te doen. Dat spaart tijd van senior mensen en geeft de projectleider ruimte.',
-        'Die grenzen heten toleranties: de toegestane afwijking van het plan. PRINCE2 7 (2023) noemt zeven aspecten: tijd, kosten, kwaliteit, scope, risico, baten en duurzaamheid. Voorbeeld: “kosten plus of min 10%, tijd plus twee weken, scope: geen enkel must-have deel mag vervallen”.\n\nToleranties zijn getrapt: het management boven het project stelt de projecttolerantie vast, de stuurgroep geeft de projectleider per fase een tolerantie, en hij geeft elk team per werkpakket een kleinere. In DMAIC valt zo’n fasegrens samen met de fasepoort aan het eind van een fase.',
-        'Dreigt een tolerantie overschreden te worden, dan schrijf je een uitzonderingsrapport (exception report): wat er gebeurt, waarom, de gevolgen, de opties en je advies. Belangrijk: je meldt het als de prognose buiten de grens valt, niet pas als het al gebeurd is.\n\nDe prognose van de kosten heet de EAC (estimate at completion). Een veelgebruikte formule is BAC gedeeld door CPI, met BAC (budget at completion) als het totale budget.',
-        'Die formule veronderstelt dat de huidige kostenefficiëntie zo doorloopt. Was de overschrijding eenmalig, dan gebruik je liever AC plus het resterende werk tegen budget. Kies en zeg welke aanname je gebruikt.\n\nVoorbeeld: BAC 200.000 euro, CPI 0,8. EAC = 200.000 / 0,8 = 250.000 euro. Met een tolerantie van 10% ligt de grens op 220.000: tijd voor een uitzonderingsrapport.',
-        'Wat misgaat: toleranties die nooit zijn afgesproken, zodat elke afwijking naar de stuurgroep gaat of geen enkele. Of een projectleider die een prognose “bijstelt” tot hij net binnen de grens valt.\n\nExperts verschillen over hoe breed de toleranties moeten zijn: smal geeft controle maar veel escalaties, breed geeft ruimte maar meer verrassingen. Een scherpe vraag in de eerste stuurgroep: “Bij welke afwijking willen jullie dat ik bel?”',
+      parts: [
+        {
+          id: 'bounds',
+          title: 'Grenzen waarbinnen je vrij bent',
+          teach: [
+            'Een stuurgroep die elk detail beoordeelt, kost senior mensen veel tijd en laat de projectleider weinig ruimte. Daarom bestaat sturen op uitzondering (management by exception), een principe uit PRINCE2, de Britse projectmethode: er worden grenzen afgesproken en de projectleider stuurt daarbinnen zelf.\n\nZolang het project binnen de grenzen blijft, krijgt de stuurgroep een korte voortgangsrapportage (highlight report) en hoeft ze niets te doen.',
+            'Die grenzen heten toleranties: de toegestane afwijking van het plan. Voorbeeld: “kosten plus of min 10%, tijd plus twee weken, scope: geen enkel must-have deel mag vervallen”. Bij een budget van 50.000 euro ligt de kostengrens dan op 55.000.\n\nToleranties zijn getrapt: het management boven het project stelt de projecttolerantie vast, de stuurgroep geeft de projectleider per fase een tolerantie, en hij geeft elk team per werkpakket een kleinere. In DMAIC valt zo’n fasegrens samen met de fasepoort.',
+          ],
+          why: [
+            'Senior mensen hebben weinig aandacht te besteden. Met een grens kan de projectleider afwijkingen opvangen waarvan de gevolgen binnen blijven wat de stuurgroep al had afgesproken te dragen. Pas een afwijking daarbuiten vraagt haar besluit.',
+            'Een grens maakt vooraf duidelijk wanneer iets voor de stuurgroep is en wanneer niet. Zo hoeft de projectleider niet elke keer te raden of hij moet bellen.',
+          ],
+          simpler: [
+            'Denk aan een kind dat zelf mag kiezen wat het koopt voor een tientje zakgeld, maar bij een grote aankoop eerst vraagt. De ouders hoeven niet elke snoepaankoop te zien. De stuurgroep werkt zo met de projectleider.',
+            'Denk aan een budget voor het schoolreisje: een bedrag met wat marge erboven. Blijf je daarbinnen, dan regelt de leerkracht het zelf. Ga je erover, dan moet de directeur akkoord geven. Die marge is de tolerantie.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.exception.cascade',
+              alt: 'Stroomschema van toleranties van het management boven het project, via de stuurgroep per fase, naar de projectleider per werkpakket.',
+            },
+          ],
+          ask: ['r2', 'c0', 'c1'],
+        },
+        {
+          id: 'eac',
+          title: 'De prognose van de kosten',
+          teach: [
+            'Dreigt een tolerantie overschreden te worden, dan schrijf je een uitzonderingsrapport (exception report). Belangrijk: je meldt het als de prognose buiten de grens valt, niet pas als het al gebeurd is. Een project kan nu nog onder budget zitten en toch op weg zijn naar een overschrijding.',
+            'De prognose van de kosten heet de EAC (estimate at completion): wat het hele project naar verwachting gaat kosten. Een veelgebruikte formule is BAC gedeeld door CPI. De BAC (budget at completion) is het totale budget; de CPI is de verhouding tussen verdiende waarde en werkelijke kosten (EV gedeeld door AC).\n\nVoorbeeld: BAC 90.000 euro en CPI 0,9. Dan is EAC = 90.000 / 0,9 = 100.000 euro.',
+          ],
+          why: [
+            'Als je wacht tot de grens is gehaald, is het geld al uitgegeven en kan de stuurgroep alleen nog achteraf toekijken. Een prognose geeft tijd om bij te sturen.',
+            'Levert elke uitgegeven euro maar negentig cent aan werk op, dan kost het hele werk een tiende meer dan begroot. Delen door de CPI rekent die verhouding door tot het eind.',
+          ],
+          simpler: [
+            'Denk aan een tankbeurt: je ziet de brandstofmeter nog op de helft staan, maar je rekent uit dat je er niet meer mee thuiskomt. Dan tank je nu, niet pas als de motor stopt.',
+            'Denk aan een taxameter. Hij rekent per kilometer al meer dan de offerte zei. Blijft dat tarief zo doorlopen, dan kun je de eindprijs uitrekenen lang voordat je er bent.',
+          ],
+          ask: ['r0', 'c2'],
+        },
+        {
+          id: 'assumption',
+          title: 'Welke aanname gebruik je?',
+          teach: [
+            'Die formule veronderstelt dat de huidige kostenefficiëntie zo doorloopt. Was de overschrijding eenmalig, dan gebruik je liever AC plus het resterende werk tegen budget: EAC = AC + (BAC − EV). Kies en zeg welke aanname je gebruikt.',
+            'Voorbeeld: BAC 100.000 euro en CPI 0,8. Dan is EAC = 100.000 / 0,8 = 125.000 euro. Met een tolerantie van 10% ligt de grens op 110.000: tijd voor een uitzonderingsrapport.',
+          ],
+          why: [
+            'De CPI van nu voorspelt de toekomst alleen goed als de oorzaak van de dure start blijft. Was het een eenmalige tegenvaller, dan hoort die niet nog eens mee te tellen in het resterende werk.',
+            'Een prognose is zo goed als haar aanname. Zeg je erbij welke aanname je gebruikt, dan kan de stuurgroep zelf beoordelen of ze de uitkomst gelooft.',
+          ],
+          simpler: [
+            'Denk aan een reis waarbij je de eerste dag door een file twee uur vertraging had. Rij je daarna normaal, dan was de vertraging eenmalig. Blijft het druk, dan loopt ze door. Welke van de twee geldt bepaalt je aankomsttijd.',
+            'Denk aan een weerbericht dat zegt: als de wind blijft, regent het morgen. Door de voorwaarde erbij te noemen kun je zelf beslissen of je het gelooft. Een prognose met haar aanname erbij werkt hetzelfde.',
+          ],
+          ask: ['r3', 'c3'],
+        },
+        {
+          id: 'report',
+          title: 'Het uitzonderingsrapport',
+          teach: [
+            'Een uitzonderingsrapport bevat: wat er gebeurt, waarom, de gevolgen, de opties en je advies. De stuurgroep moet kunnen kiezen; een bedrag alleen laat niets te kiezen.',
+            'Wat misgaat: toleranties die nooit zijn afgesproken, zodat elke afwijking naar de stuurgroep gaat of geen enkele. Of een projectleider die een prognose “bijstelt” tot hij net binnen de grens valt.\n\nSmalle grenzen geven controle maar veel escalaties; brede grenzen geven ruimte maar meer verrassingen. Een scherpe vraag in de eerste stuurgroep: “Bij welke afwijking willen jullie dat ik bel?”',
+          ],
+          why: [
+            'Een stuurgroep kan alleen kiezen uit opties die je haar voorlegt. Alleen een bedrag laat haar achter met een probleem; opties en een advies maken er een besluit van.',
+            'Een grens die niet is afgesproken geeft geen houvast: dan escaleert iedereen te veel of te weinig. Wie de prognose bijstelt om binnen de grens te blijven, haalt de reden voor de grens weg.',
+          ],
+          simpler: [
+            'Denk aan een bezoek aan de garage. Zegt de monteur alleen dat het duur wordt, dan sta je met lege handen. Zegt hij wat er kapot is, wat het kost, de twee manieren om het te herstellen en wat hij zou kiezen, dan kun je beslissen.',
+            'Denk aan een spamfilter die nooit is afgesteld: óf alles komt bij je binnen, óf belangrijke mail verdwijnt. Pas als je vooraf bepaalt wat spam is, helpt het filter.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant bij een levensmiddelenfabriek. De fase “pilot op lijn 2” heeft een budget (BAC) van 80.000 euro, kostentolerantie plus 10%, tijdtolerantie plus twee weken. In week 8 is de CPI 0,9. De planning loopt op schema. De projectleider wil niks melden: “We zitten nog onder de 80.000 aan uitgaven.”',
+            ask: 'Wat is de prognose (EAC), valt die binnen de tolerantie, en wat doe je?',
+            reveal: 'EAC = 80.000 / 0,9 ≈ 88.900 euro. De grens is 80.000 × 1,1 = 88.000 euro. De prognose valt er net buiten.\n\nDat is een uitzonderingsrapport, ook al zijn de uitgaven nog onder budget. Eerst checken of de overschrijding structureel is of eenmalig; was het één dure meting, dan komt de prognose lager uit. Is het structureel, dan naar de stuurgroep met opties: extra budget, een kleinere scope, of goedkoper werken. Met een advies.',
+          },
+          ask: ['r1', 'c4', 'c5'],
+        },
       ],
-      pictures: [{ id: 'pm.run.exception.cascade', after: 1, alt: 'Stroomschema van toleranties van het management boven het project, via de stuurgroep per fase, naar de projectleider per werkpakket.' }],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant bij een levensmiddelenfabriek. De fase “pilot op lijn 2” heeft een budget (BAC) van 80.000 euro, kostentolerantie plus 10%, tijdtolerantie plus twee weken. In week 8 is de CPI 0,9. De planning loopt op schema. De projectleider wil niks melden: “We zitten nog onder de 80.000 aan uitgaven.”',
-        ask: 'Wat is de prognose (EAC), valt die binnen de tolerantie, en wat doe je?',
-        reveal: 'EAC = 80.000 / 0,9 ≈ 88.900 euro. De grens is 80.000 × 1,1 = 88.000 euro. De prognose valt er net buiten.\n\nDat is een uitzonderingsrapport, ook al zijn de uitgaven nog onder budget. Eerst checken of de overschrijding structureel is of eenmalig; was het één dure meting, dan komt de prognose lager uit. Is het structureel, dan naar de stuurgroep met opties: extra budget, een kleinere scope, of goedkoper werken. Met een advies.',
-      },
       said: 'Wat je hoort in projecten: “We gaan er nog niet over, dus er is niks te melden.”',
       recall: [
         {
@@ -313,6 +719,79 @@ export default {
           options: ['EAC is 200 duizend: het budget blijft staan, want de fase is nog niet klaar', 'EAC is 220 duizend: het budget gedeeld door de CPI, de overschrijding loopt door', 'EAC is 210 duizend: de werkelijke kosten plus het resterende werk tegen budget', 'EAC is 100 duizend: de verdiende waarde, want dat is het werk dat af is'],
           answer: 'EAC is 210 duizend: de werkelijke kosten plus het resterende werk tegen budget',
           why: 'De overschrijding was eenmalig, dus het resterende werk van 100 kost wat begroot was: 110 + (200 − 100) = 210. BAC / CPI = 200 / 0,91 ≈ 220 gaat ervan uit dat het zo doorloopt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt een nieuwe collega uit hoe toleranties in een project doorlopen. Koppel elke rol aan wat die doet.',
+          kind: 'match',
+          pairs: [
+            ['Management boven het project', 'Stelt de projecttolerantie vast'],
+            ['Stuurgroep', 'Geeft de projectleider per fase een tolerantie'],
+            ['Projectleider', 'Geeft elk team per werkpakket een kleinere tolerantie'],
+            ['Voortgangsrapportage', 'Korte update zolang het project binnen de grenzen blijft'],
+          ],
+          why: 'De toleranties lopen van boven naar beneden steeds kleiner, en binnen de grenzen volstaat een korte rapportage.',
+        },
+        {
+          q: 'De stuurgroep bepaalt toleranties voor een project. Welke van deze zijn voorbeelden van toleranties? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Kosten mogen 10% van het budget afwijken',
+            'De stuurgroep vergadert op de eerste dinsdag van de maand',
+            'De einddatum mag twee weken schuiven',
+            'Geen must-have deel van de scope mag vervallen',
+            'De projectleider stuurt op vrijdag een voortgangsrapportage',
+          ],
+          answers: [
+            'Kosten mogen 10% van het budget afwijken',
+            'De einddatum mag twee weken schuiven',
+            'Geen must-have deel van de scope mag vervallen',
+          ],
+          why: 'Een tolerantie is een toegestane afwijking van het plan, zoals in kosten, tijd of scope. Een vergaderdag en een rapportagemoment zijn geen afwijking.',
+        },
+        {
+          q: 'Een project heeft een budget (BAC) van 60 duizend euro en een CPI van 0,75. De efficiëntie blijft gelijk. Welke prognose (EAC) hoort daarbij?',
+          options: ['45 duizend euro', '80 duizend euro', '60 duizend euro', '75 duizend euro'],
+          answer: '80 duizend euro',
+          why: 'EAC = BAC / CPI = 60 / 0,75 = 80 duizend euro. Vermenigvuldigen geeft 45 en laat de overschrijding verdwijnen.',
+        },
+        {
+          q: 'Je twijfelt welke aanname bij je prognose past. Welke situaties passen bij “AC plus het resterende werk tegen budget”? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het team werkt structureel duurder dan verwacht',
+            'Een eenmalige overschrijding, zoals één dure meting',
+            'Week na week blijkt het werk duurder, zonder duidelijke reden',
+            'Een leverancier vroeg eenmalig een toeslag en rekent nu weer normaal',
+          ],
+          answers: [
+            'Een eenmalige overschrijding, zoals één dure meting',
+            'Een leverancier vroeg eenmalig een toeslag en rekent nu weer normaal',
+          ],
+          why: 'Die aanname past bij een eenmalige tegenvaller. Bij structureel duurder werk loopt de overschrijding door en past BAC gedeeld door CPI.',
+        },
+        {
+          q: 'Je merkt dat de prognose buiten de kostentolerantie valt. Zet je stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Reken de prognose (EAC) uit en zeg welke aanname je gebruikt',
+            'Vergelijk de prognose met de grens van de tolerantie',
+            'Schrijf het uitzonderingsrapport met oorzaak, gevolgen, opties en advies',
+            'Leg het rapport voor aan de stuurgroep, nadat je de betrokkenen hebt ingelicht',
+          ],
+          why: 'Eerst de prognose en haar aanname, dan de toets aan de grens, dan het rapport, en pas dan de stuurgroep.',
+        },
+        {
+          q: 'De prognose van een fase komt net boven de grens van de tolerantie uit. De projectleider wil de CPI nog wat “bijstellen” zodat de prognose er net onder valt. Wat zeg je?',
+          options: [
+            'Dat kan, zolang je de aanpassing in het rapport onderbouwt met een extra zinnetje',
+            'Meld de prognose met oorzaak, opties en advies; een bijgestelde prognose haalt de reden voor de grens weg',
+            'Wacht tot de uitgaven de grens echt raken, dan is er geen discussie meer over de prognose',
+            'Laat de stuurgroep zelf de CPI kiezen die zij het meest aannemelijk vindt',
+          ],
+          answer: 'Meld de prognose met oorzaak, opties en advies; een bijgestelde prognose haalt de reden voor de grens weg',
+          why: 'De grens bestaat om vroeg te escaleren. Bijstellen tot je er net onder valt verbergt precies wat de stuurgroep moet weten.',
         },
       ],
       situation: {
@@ -358,17 +837,80 @@ export default {
           why: 'Een klein verzoek dat niemand formeel afspreekt is scope creep. Een wijzigingsverzoek is schriftelijk met impact en de sponsor beslist; gold plating is wat het team zelf toevoegt.',
         },
       ],
-      teach: [
-        'Scope is wat het project wel en niet oplevert. Scope creep is die scope die ongemerkt groeit zonder dat iemand het formeel afspreekt. Het komt als “als je toch bezig bent, kun je ook even naar lijn 4 kijken?” of “kun je aanschuiven bij het overleg over het nieuwe ERP?”, het bedrijfsbrede systeem voor orders, voorraad en planning. Elk verzoek is klein en redelijk.\n\nSignalen: nieuwe mensen bij je overleggen, een doelzin die verschuift, en jij die ’s avonds doorwerkt terwijl de planning zegt dat je op koers ligt.',
-        'De doelzin is één regel die zegt wat het project moet bereiken, bijvoorbeeld “afgezegde klussen in de week voor uitvoering van 18% naar onder de 8% voor juni”. Toets elk verzoek daaraan.\n\nMaak daarna elk verzoek zichtbaar: wat er gevraagd wordt, door wie, waarom, en wat het doet met tijd, kosten, risico en het doel. Kleine dingen gaan op een lijst die je wekelijks doorloopt. Grotere worden een wijzigingsverzoek: een schriftelijk verzoek met de impact, waar de sponsor over beslist.',
-        'Zeg “ja, en dit kost het”. “We kunnen lijn 4 erbij nemen. Dat is ongeveer drie weken extra, of de ploegoverdracht valt af. Wat heeft je voorkeur?”\n\nJe zegt geen nee; je laat de afweging zien: wat je opgeeft om iets anders te krijgen. De meeste verzoeken krimpen of verdwijnen zodra ze een prijs hebben. Beslis nooit alleen over scope; het is niet jouw project, het is het hunne.',
-        'De mensenkant: als junior voelt het riskant om een senior klant tegen te spreken. Je spreekt hem ook niet tegen; je vraagt de sponsor om te kiezen.\n\nSoms is de wijziging terecht, omdat het oorspronkelijke doel niet klopte. Pas de scope dan officieel aan, met een nieuwe doelzin en planning, in plaats van hem te laten wegdrijven. Formele projecten hebben daarvoor een wijzigingscommissie (change control board); in de meeste verbeterprojecten doet de stuurgroep dat.',
-        'Let ook op je eigen kant. Gold plating is dat het team extra’s toevoegt waar niemand om vroeg: een mooier dashboard, nog één analyse. Het voelt als service, maar het eet dezelfde uren op als scope creep.\n\nExperts verschillen over hoe streng je moet zijn. Sommigen tellen elk uur; anderen houden een kleine reserve voor gunsten die goodwill opleveren, vaak zo’n 10% van het budget: een vuistregel, geen norm. Vraag in elk geval wekelijks: “Dient alles waar we deze week aan werkten de doelzin?”',
+      parts: [
+        {
+          id: 'creep',
+          title: 'Scope die ongemerkt groeit',
+          teach: [
+            'Scope is wat het project wel en niet oplevert. Scope creep is die scope die ongemerkt groeit zonder dat iemand het formeel afspreekt. Het komt als “als je toch bezig bent, kun je ook even naar lijn 4 kijken?” of “kun je aanschuiven bij het overleg over het nieuwe ERP?”, het bedrijfsbrede systeem voor orders, voorraad en planning. Elk verzoek is klein en redelijk.',
+            'Signalen: nieuwe mensen bij je overleggen, een doelzin die verschuift, en jij die ’s avonds doorwerkt terwijl de planning zegt dat je op koers ligt.',
+          ],
+          why: [
+            'Elk verzoek afzonderlijk is klein genoeg om ja op te zeggen, en niemand telt ze bij elkaar op. Zo groeit het werk in kleine stappen die niemand als een besluit voelt.',
+            'Elk teken is het spoor van een verzoek dat nooit is afgewogen: nieuwe mensen komen met nieuwe wensen, de doelzin schuift mee met het toegevoegde werk, en avondwerk laat zien dat het plan niet meer bij de echte belasting past.',
+          ],
+          simpler: [
+            'Denk aan een bord dat steeds een scheppeltje extra krijgt van de gastheer. Geen scheppeltje is een probleem, maar na een paar rondes is het bord vol en past er niets meer bij. Niemand heeft besloten dat het vol zou raken.',
+            'Denk aan een rugzak voor een dagwandeling. Als je halverwege merkt dat hij zwaarder wordt en je heupen pijn doen, terwijl je niets hebt ingepakt dat je kunt aanwijzen, heeft iemand er onderweg steentjes ingestopt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'goal',
+          title: 'De doelzin als toets',
+          teach: [
+            'De doelzin is één regel die zegt wat het project moet bereiken, bijvoorbeeld “afgezegde klussen in de week voor uitvoering van 18% naar onder de 8% voor juni”. Toets elk verzoek daaraan: dient het de doelzin?',
+            'Maak daarna elk verzoek zichtbaar: wat er gevraagd wordt, door wie, waarom, en wat het doet met tijd, kosten, risico en het doel. Kleine dingen gaan op een lijst die je wekelijks doorloopt. Grotere worden een wijzigingsverzoek: een schriftelijk verzoek met de impact, waar de sponsor over beslist. De sponsor is de manager die het project betaalt.',
+          ],
+          why: [
+            'Een project heeft één doel, en werk dat daar niet aan bijdraagt kost uren zonder opbrengst. Een scherpe doelzin geeft je een toets die niet van je gevoel afhangt.',
+            'Een verzoek dat onzichtbaar blijft, wordt nooit afgewogen en groeit stilletjes. Op papier kun je het naast de planning leggen en ziet de sponsor wat het kost.',
+          ],
+          simpler: [
+            'Denk aan een boodschappenbriefje. Staat erop wat je voor het avondeten nodig hebt, dan zie je meteen dat een bak ijs er niet bij hoort. Zonder briefje koop je alles wat je tegenkomt. De doelzin is dat briefje.',
+            'Denk aan een incheckbalie op een luchthaven. Een raamplaats regelt de medewerker zelf; voor een extra zware koffer roept ze een leidinggevende, die weet wat het kost. Zo is de prijs bekend en loopt de rij niet vast.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'price',
+          title: '“Ja, en dit kost het”',
+          teach: [
+            'Zeg “ja, en dit kost het”. “We kunnen lijn 4 erbij nemen. Dat is ongeveer drie weken extra, of de ploegoverdracht valt af. Wat heeft je voorkeur?”\n\nJe zegt geen nee; je laat de afweging zien: wat je opgeeft om iets anders te krijgen. De meeste verzoeken krimpen of verdwijnen zodra ze een prijs hebben.',
+            'Beslis nooit alleen over scope; het is niet jouw project, het is het hunne. Als junior voelt het riskant om een senior klant tegen te spreken. Je spreekt hem ook niet tegen; je vraagt de sponsor om te kiezen.\n\nSoms is de wijziging terecht, omdat het oorspronkelijke doel niet klopte. Pas de scope dan officieel aan, met een nieuwe doelzin en planning. In de meeste verbeterprojecten doet de stuurgroep dat.',
+          ],
+          why: [
+            'Een prijs dwingt de vrager na te denken of het hem dat waard is. Een nee roept verzet op, en een ja zonder prijs maakt jou verantwoordelijk voor het gat in de planning.',
+            'Scope is een afweging tussen doel, tijd en geld, en alleen de sponsor kan zo’n keuze maken. De consultant ziet het project; de sponsor draagt de gevolgen.',
+          ],
+          simpler: [
+            'Denk aan een aannemer die op een extra raam niet nee zegt, maar de prijs en de extra weken noemt. Veel klanten laten het raam dan zitten. De aannemer heeft niets geweigerd, alleen het verschil zichtbaar gemaakt.',
+            'Denk aan een kok die gevraagd wordt een gerecht toe te voegen aan het menu. Hij beslist dat niet alleen: de eigenaar van het restaurant kiest, want die betaalt en draagt de gevolgen als het misgaat.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je project bij een kabelfabrikant om de weekplanning te verbeteren is begroot op 40 consultantdagen, de tijd van de consultant die de klant betaalt.\n\nIn week 5 heb je ja gezegd tegen vijf kleine verzoeken: een rapportage voor verkoop, een check op voorraadniveaus, een sessie met het nieuwe ERP-team en twee extra analyses. Elk ongeveer 2 dagen. Samen: 10 dagen, 25% extra, en de planning staat nog op groen.\n\nJe zet de lijst met de impact op papier en legt hem bij de sponsor: “Deze vijf kwamen binnen. Samen kosten ze 10 dagen. Optie A: we houden ze en de einddatum schuift twee weken. Optie B: de voorraadcheck en de ERP-sessie vallen af.” Hij kiest B en vertelt het verkoop zelf.',
+          },
+          ask: ['r2', 'r0', 'c1'],
+        },
+        {
+          id: 'plating',
+          title: 'Gold plating en de weekvraag',
+          teach: [
+            'Let ook op je eigen kant. Gold plating is dat het team extra’s toevoegt waar niemand om vroeg: een mooier dashboard, nog één analyse. Het voelt als service, maar het eet dezelfde uren op als scope creep.',
+            'Experts verschillen over hoe streng je moet zijn. Sommigen tellen elk uur; anderen houden een kleine reserve voor gunsten die goodwill opleveren, vaak zo’n 10% van het budget: een vuistregel, geen norm. Vraag in elk geval wekelijks: “Dient alles waar we deze week aan werkten de doelzin?”',
+          ],
+          why: [
+            'Extra werk voelt als service omdat de klant het ziet, maar de uren komen van het werk dat wel gevraagd was. Zo schuift de planning op zonder dat iemand heeft gekozen.',
+            'Een kleine reserve voor gunsten houdt de relatie goed zonder het project uit te hollen. Een vaste weekvraag houdt afwijkingen klein voordat ze zich opstapelen.',
+          ],
+          simpler: [
+            'Denk aan een kapper die er gratis een extra masker bij geeft. De klant is blij, maar die minuten komen van de volgende klant, die nu moet wachten. Niemand heeft dat besloten, het schuift gewoon op.',
+            'Denk aan een databundel op je telefoon. Af en toe een beetje over je bundel gaan kost weinig, maar kijk je nooit naar je verbruik, dan loopt het elke maand op. Wekelijks kijken houdt het klein.',
+          ],
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Je project bij een kabelfabrikant om de weekplanning te verbeteren is begroot op 40 consultantdagen, de tijd van de consultant die de klant betaalt.\n\nIn week 5 heb je ja gezegd tegen vijf kleine verzoeken: een rapportage voor verkoop, een check op voorraadniveaus, een sessie met het nieuwe ERP-team en twee extra analyses. Elk ongeveer 2 dagen. Samen: 10 dagen, 25% extra, en de planning staat nog op groen.\n\nJe zet de lijst met de impact op papier en legt hem bij de sponsor: “Deze vijf kwamen binnen. Samen kosten ze 10 dagen. Optie A: we houden ze en de einddatum schuift twee weken. Optie B: de voorraadcheck en de ERP-sessie vallen af.” Hij kiest B en vertelt het verkoop zelf.',
-      },
       said: 'Wat je hoort in projecten: “Het is maar één klein dingetje extra. Je bent hier toch al?”',
       recall: [
         {
@@ -396,6 +938,41 @@ export default {
           options: ['De sponsor stelt in de stuurgroep kritische vragen over de voortgang', 'Het team bespreekt de risico’s wekelijks in het teamoverleg', 'Een leverancier levert een week later dan afgesproken', 'Nieuwe mensen aan tafel en een doelzin die verschuift'],
           answer: 'Nieuwe mensen aan tafel en een doelzin die verschuift',
           why: 'Nieuwe stakeholders brengen nieuwe wensen en een verschuivend doel laat zien dat het project verandert. Kritische vragen of wekelijkse risico’s horen bij een gezond project, en een late levering is een issue, geen groei van de scope.',
+        },
+        {
+          q: 'Je team bouwt een extra rapportage in het dashboard omdat het mooi is. Niemand vroeg erom. Wat is dit?',
+          options: [
+            'Scope creep: de klant voegt ongemerkt werk toe',
+            'Een wijzigingsverzoek dat de sponsor moet goedkeuren',
+            'Een terechte verbetering: extra service verhoogt de tevredenheid',
+            'Gold plating: het team voegt zelf extra’s toe, en dat eet dezelfde uren op',
+          ],
+          answer: 'Gold plating: het team voegt zelf extra’s toe, en dat eet dezelfde uren op',
+          why: 'Gold plating is werk dat het team zelf toevoegt zonder dat iemand erom vroeg. Het kost dezelfde uren als scope creep, ook al voelt het als service.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt een nieuwe collega de begrippen rond scope uit. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Scope creep', 'Scope die ongemerkt groeit zonder dat iemand het afspreekt'],
+            ['Gold plating', 'Extra’s die het team zelf toevoegt zonder dat iemand erom vroeg'],
+            ['Wijzigingsverzoek', 'Een schriftelijk verzoek met de impact, waar de sponsor over beslist'],
+            ['Doelzin', 'Eén regel die zegt wat het project moet bereiken'],
+          ],
+          why: 'Scope creep en gold plating zijn twee kanten van ongemerkte groei; het wijzigingsverzoek en de doelzin zijn je middelen ertegen.',
+        },
+        {
+          q: 'Een klant vraagt of lijn 4 er ook bij kan. Zet je reactie op een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Toets het verzoek aan de doelzin',
+            'Maak zichtbaar wat het kost aan tijd, kosten, risico en doel',
+            'Zeg “ja, en dit kost het” en laat de afweging zien',
+            'Laat de sponsor kiezen',
+          ],
+          why: 'Eerst de toets aan het doel, dan de prijs, dan de afweging naar de klant, en tot slot kiest de sponsor.',
         },
       ],
       situation: {
@@ -442,18 +1019,69 @@ export default {
           why: 'Kleine wijzigingen tellen op. Wat afzonderlijk binnen het mandaat valt, kan samen een besluit van de sponsor vragen.',
         },
       ],
-      teach: [
-        'In de les over scope creep leerde je wijzigingen zichtbaar maken, en in Intake een wijzigingsverzoek schrijven. Op dit niveau richt je daar een vast proces voor in: wijzigingsbeheer (change control). Vijf stappen: vastleggen, de impact analyseren, beslissen, uitvoeren en communiceren.\n\nElk verzoek krijgt een regel in de wijzigingslog: nummer, datum, wie vraagt het, wat en waarom, de impact, het besluit en wie besliste. Eén tabblad naast de besluitenlijst is genoeg.',
-        'De impactanalyse kijkt verder dan tijd en geld. Vraag per verzoek: wat doet het met de planning, het budget, de kwaliteit, de risico’s en de baten, de opbrengst waarvoor het project bestaat?\n\nVraag ook: wie merkt het nog meer? Een extra lijn in een pilot raakt ook de planner, het onderhoud en de leverancier van de sensoren. Schat het in met de mensen die het werk doen, niet alleen achter je laptop.',
-        'Niet elke wijziging hoeft naar de stuurgroep. Spreek een mandaat (delegated authority) af: wie mag tot welke grens zelf beslissen. Bijvoorbeeld: de projectleider tot twee dagen werk en geen gevolg voor de einddatum; de sponsor tot 10% van het budget; daarboven de stuurgroep.\n\nTel goedgekeurde wijzigingen op. Drie keer “klein” kan samen boven de grens van de sponsor uitkomen.',
-        'Triage is het snel sorteren van verzoeken voordat je er veel tijd in steekt: direct ja (klein, binnen mandaat, past bij de doelzin), analyseren, of direct nee (buiten het doel). Doe het wekelijks met de projectleider, in een kwartier.\n\nZo blijft het proces licht. Een wijzigingsproces dat drie weken per verzoek kost, wordt omzeild via de gang.',
-        'Wat misgaat: een log die alleen de grote verzoeken bevat, terwijl de kleine via de achterdeur binnenkomen. Of goedgekeurde wijzigingen die nooit in de planning terechtkomen, zodat de planning niet meer klopt met wat er gebeurt.\n\nIn agile projecten loopt dit anders: nieuwe wensen gaan op de backlog en de product owner kiest wat eraf gaat (zie de module Agile en Scrum). Een scherpe vraag: “Wat valt er af als dit erbij komt?”',
+      parts: [
+        {
+          id: 'process',
+          title: 'Een vast proces voor wijzigingen',
+          teach: [
+            'Eén verzoek onthoud je, twintig niet. Daarom richt je een vast proces in: wijzigingsbeheer (change control), een vaste route voor elk verzoek om het plan te veranderen. Vijf stappen: vastleggen, de impact analyseren, beslissen, uitvoeren en communiceren.\n\nElk verzoek krijgt een regel in de wijzigingslog: nummer, datum, wie vraagt het, wat en waarom, de impact, het besluit en wie besliste. Eén tabblad naast de besluitenlijst is genoeg.',
+            'De impactanalyse kijkt verder dan tijd en geld. Vraag per verzoek: wat doet het met de planning, het budget, de kwaliteit, de risico’s en de baten, de opbrengst waarvoor het project bestaat?\n\nVraag ook: wie merkt het nog meer? Een extra lijn in een pilot raakt ook de planner, het onderhoud en de leverancier van de sensoren. Schat het in met de mensen die het werk doen, niet alleen achter je laptop.',
+          ],
+          why: [
+            'Verzoeken die via de gang en de mail binnenkomen raken zoek en worden twee keer beslist of nooit. Eén vaste plek zorgt dat elk verzoek dezelfde route volgt en terug te vinden is.',
+            'Een wijziging raakt zelden alleen het onderdeel dat je ziet. Wie alleen naar geld kijkt, mist de gevolgen voor planning, kwaliteit en mensen, die later als nieuw probleem terugkomen.',
+          ],
+          simpler: [
+            'Denk aan een postkamer. Zonder vakjes belandt elke brief op een hoop en weet niemand wat is beantwoord. Met een vast vakje per stap ziet iedereen waar een brief is en wie hem moet openen.',
+            'Denk aan een extra kamer aanbouwen. Het kost geld, maar het raakt ook de tuin, de buren, de verwarming en je uitzicht. Wie alleen de bouwkosten telt, krijgt later nog rekeningen.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.change.steps',
+              alt: 'Stroomschema van de vijf stappen van wijzigingsbeheer: vastleggen, de impact analyseren, beslissen, uitvoeren en communiceren.',
+            },
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'mandate',
+          title: 'Wie mag wat beslissen',
+          teach: [
+            'Niet elke wijziging hoeft naar de stuurgroep. Spreek een mandaat (delegated authority) af: wie mag tot welke grens zelf beslissen. Bijvoorbeeld: de projectleider tot twee dagen werk en geen gevolg voor de einddatum; de sponsor, de manager die het project betaalt, tot 10% van het budget; daarboven de stuurgroep.',
+            'Tel goedgekeurde wijzigingen op. Meerdere “kleine” goedkeuringen kunnen samen boven de grens uitkomen van wie ze goedkeurde. Drie goedgekeurde wijzigingen van 2, 3 en 4 dagen zijn samen 9 dagen: ruim boven de twee dagen die de projectleider zelf mocht beslissen.',
+          ],
+          why: [
+            'Beslissen kost tijd van senior mensen. Een grens per persoon houdt kleine besluiten bij wie het werk kent en bewaart de tijd van de sponsor voor wat echt telt.',
+            'Elke wijziging afzonderlijk blijft binnen de grens, maar de gevolgen tellen op. Wie alleen per stuk kijkt, ziet pas te laat dat het totaal groter is dan wat iemand mocht beslissen.',
+          ],
+          simpler: [
+            'Denk aan een hotelreceptionist die zelf een kleine korting mag geven, terwijl de manager over een grotere beslist en de eigenaar over een heel grote. Zo hoeft niet elk klein gunstje naar boven.',
+            'Denk aan pinbetalingen: een koffie is elke keer klein, maar aan het eind van de maand staat er een flink bedrag. Je ziet het pas als je alle kleine bedragen bij elkaar optelt.',
+          ],
+          ask: ['r2', 'r0'],
+        },
+        {
+          id: 'triage',
+          title: 'Snel sorteren en licht houden',
+          teach: [
+            'Triage is het snel sorteren van verzoeken voordat je er veel tijd in steekt: direct ja (klein, binnen mandaat, past bij de doelzin), analyseren (groter of onzeker: eerst de impact bekijken) of direct nee (buiten het doel). Doe het wekelijks met de projectleider, in een kwartier.',
+            'Zo blijft het proces licht. Een wijzigingsproces dat drie weken per verzoek kost, wordt omzeild via de gang.\n\nWat misgaat: een log met alleen de grote verzoeken, terwijl de kleine via de achterdeur binnenkomen. Of goedgekeurde wijzigingen die nooit in de planning terechtkomen. Een scherpe vraag: “Wat valt er af als dit erbij komt?”',
+          ],
+          why: [
+            'Veel verzoeken zijn simpel te beslissen en een zware analyse zou ze onnodig vertragen. Snel sorteren laat de analysetijd naar de verzoeken gaan die het verdienen.',
+            'Mensen kiezen de route met de minste moeite. Is het proces te traag, dan gaan ze eromheen, en dan klopt de log niet meer met wat er werkelijk gebeurt.',
+          ],
+          simpler: [
+            'Denk aan een eerstehulppost: een schaafwond krijgt direct een pleister, een gebroken been wordt eerst bekeken, en wie niet bij de post hoort, wordt doorverwezen. Zo zit niemand te lang in de wachtkamer.',
+            'Denk aan een lift die altijd te langzaam is: mensen nemen de trap. Een procedure die te lang duurt wordt net zo omzeild. Daarom houd je het licht en leg je de kleine verzoeken ook vast.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je bent junior Lean-consultant bij een metaalbedrijf, in een 5S-project (een methode om werkplekken op orde te brengen) met een budget van 60 consultantdagen. Mandaat: de projectleider tot 5 dagen per wijziging, de sponsor tot 10 dagen in totaal, daarboven de stuurgroep.\n\nIn maand twee komen drie verzoeken binnen. Je zet ze in de log en doet triage met de projectleider. Extra afdeling magazijn: 5 dagen. Fotoborden per werkplek: 3 dagen. Een audit-app: buiten het doel, nee.\n\nJe telt op: 5 + 3 = 8 dagen, onder de 10 van de sponsor, maar een eerdere wijziging van 4 dagen brengt het totaal op 12. Je legt het pakket bij de sponsor neer, met wat er dan schuift.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      pictures: [{ id: 'pm.run.change.steps', after: 0, alt: 'Stroomschema van de vijf stappen van wijzigingsbeheer: vastleggen, de impact analyseren, beslissen, uitvoeren en communiceren.' }],
-      example: {
-        kind: 'worked',
-        text: 'Je bent junior Lean-consultant bij een metaalbedrijf, in een 5S-project (een methode om werkplekken op orde te brengen) met een budget van 60 consultantdagen. Mandaat: de projectleider tot 5 dagen per wijziging, de sponsor tot 10 dagen in totaal, daarboven de stuurgroep.\n\nIn maand twee komen drie verzoeken binnen. Je zet ze in de log en doet triage met de projectleider. Extra afdeling magazijn: 5 dagen. Fotoborden per werkplek: 3 dagen. Een audit-app: buiten het doel, nee.\n\nJe telt op: 5 + 3 = 8 dagen, onder de 10 van de sponsor, maar een eerdere wijziging van 4 dagen brengt het totaal op 12. Je legt het pakket bij de sponsor neer, met wat er dan schuift.',
-      },
       said: 'Wat je hoort in projecten: “Dat was toch allang afgesproken? Dat heb ik in de kantine al tegen je gezegd.”',
       recall: [
         {
@@ -481,6 +1109,31 @@ export default {
           options: ['De verzoeken bundelen voor de volgende stuurgroep, zodat die ze samen beoordeelt', 'Van de verzoeken die binnenkomen meteen een volledige impactanalyse maken', 'De verzoeken van klanten voorrang geven boven die van het team', 'De verzoeken snel sorteren in direct ja, eerst analyseren of direct nee'],
           answer: 'De verzoeken snel sorteren in direct ja, eerst analyseren of direct nee',
           why: 'Triage sorteert snel, zodat analysetijd naar de verzoeken gaat die het verdienen. Bundelen laat verzoeken wekenlang liggen en een volledige analyse van alles maakt het proces zwaar.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een verzoek komt binnen en jij volgt het proces voor wijzigingsbeheer. Zet de vijf stappen op volgorde.',
+          kind: 'order',
+          items: [
+            'Leg het verzoek vast in de wijzigingslog',
+            'Analyseer de impact op planning, budget, kwaliteit, risico en baten',
+            'Laat degene met het mandaat beslissen',
+            'Voer de goedgekeurde wijziging uit',
+            'Vertel de betrokkenen wat er besloten is en wat het betekent',
+          ],
+          why: 'Eerst vastleggen, dan de impact, dan het besluit, dan uitvoeren, en tot slot communiceren.',
+        },
+        {
+          q: 'Je doet de wekelijkse triage van wijzigingsverzoeken. Koppel elke uitkomst aan wanneer die past.',
+          kind: 'match',
+          pairs: [
+            ['Direct ja', 'Klein, binnen het mandaat en past bij de doelzin'],
+            ['Analyseren', 'Groter of onzeker: eerst de impact bekijken'],
+            ['Direct nee', 'Het verzoek valt buiten het doel van het project'],
+            ['Wijzigingslog', 'Eén lijst met elk verzoek, de impact en het besluit'],
+          ],
+          why: 'Triage sorteert snel in ja, analyseren of nee; de log bewaart wat er van elk verzoek werd.',
         },
       ],
       situation: {
@@ -526,20 +1179,71 @@ export default {
           why: 'Overlappen (fast-tracken) kost vooral risico, niet geld. Extra mensen (crashen) kost geld, en versnellen buiten het kritieke pad verandert de einddatum niet.',
         },
       ],
-      teach: [
-        'Het basisplan (baseline plan) is de goedgekeurde scope, planning en budget samen: de scopebasislijn en de basisplanning uit de module Plannen, plus het budget. Daartegen meet je de voortgang. Let op: dat is iets anders dan de nulmeting (baseline), het gemeten startpunt van het proces.\n\nHet basisplan verander je niet stilletjes. Je meet ertegen, je meldt afwijkingen, en alleen een goedgekeurde wijziging leidt tot een nieuw basisplan. Bewaar het oude, zodat je laat zien hoe het project veranderde.',
-        'Een goed budget heeft twee reserves (PMI, PMBOK); hoe je ze bepaalt staat in Plannen (Risico’s in geld en reserves). De risicoreserve (contingency reserve) is voor bekende risico’s die misschien niet gebeuren, zoals een late leverancier. Die zit in de kostenbasislijn (cost baseline), het budget waarop de projectleider stuurt, en hij beheert hem.\n\nDe managementreserve (management reserve) is voor wat niemand zag aankomen. Die valt buiten de kostenbasislijn; gebruiken vraagt een besluit van de sponsor. Bronnen verschillen in de details; spreek bij de start af welke reserve waar zit.',
-        'Volg hoe snel de risicoreserve opraakt. Is halverwege het werk al 60% verbruikt, dan is de rest waarschijnlijk te krap. Dat is een vroeg signaal, ook als het project nog groen staat.\n\nLoopt de planning uit, dan heb je de twee hefbomen uit Plannen (Versnellen en de planning bewaken) om tijd terug te winnen op het kritieke pad, de keten van taken die de einddatum bepaalt.',
-        'Crashen (crashing) is extra mensen, overwerk of geld inzetten op taken van het kritieke pad: het kost geld, vaak uit de reserve. Fast-tracken (fast-tracking) is taken die na elkaar stonden deels tegelijk doen: het kost weinig geld, maar meer risico dat je werk moet overdoen. Beide helpen alleen op het kritieke pad.\n\nEn denk aan de wet van Brooks (1975): extra mensen op een laat project maken het vaak later, omdat inwerken tijd kost.',
-        'Wanneer maak je een nieuw basisplan? Als de afwijking structureel is en de stuurgroep een nieuwe koers kiest, bijvoorbeeld na een uitzonderingsrapport. Niet elke maand om de kleuren groen te houden; dan meet je niks meer.\n\nExperts verschillen over hoe vaak dat mag. Een vuistregel uit de praktijk: hooguit bij elke fasegrens of na een groot besluit. Een scherpe vraag: “Tegen welk plan meten we nu, en wie heeft het goedgekeurd?”',
+      parts: [
+        {
+          id: 'baseline',
+          title: 'Het basisplan en wanneer een nieuw',
+          teach: [
+            'Het basisplan (baseline plan) is de goedgekeurde scope, planning en budget samen. Daartegen meet je de voortgang. Let op: dat is iets anders dan de nulmeting (baseline), het gemeten startpunt van het proces.\n\nHet basisplan verander je niet stilletjes. Je meet ertegen, je meldt afwijkingen, en alleen een goedgekeurde wijziging leidt tot een nieuw basisplan. Bewaar het oude, zodat je laat zien hoe het project veranderde.',
+            'Wanneer maak je een nieuw basisplan? Als de afwijking structureel is en de stuurgroep een nieuwe koers kiest, bijvoorbeeld na een uitzonderingsrapport: het rapport waarmee je de stuurgroep om een besluit vraagt als een grens dreigt te worden overschreden. Niet elke maand om de kleuren groen te houden; dan meet je niks meer.\n\nEen scherpe vraag: “Tegen welk plan meten we nu, en wie heeft het goedgekeurd?”',
+          ],
+          why: [
+            'Een meetlat die meebeweegt met wat je meet, laat nooit een afwijking zien. Pas als het plan vastligt, kun je zien hoeveel het project ervan afwijkt.',
+            'Een structurele afwijking blijft, dus het oude plan beschrijft de werkelijkheid niet meer en een nieuwe koers heeft een nieuwe maatstaf nodig. Bij een tijdelijke dip hoort het plan niet te veranderen, want die herstelt zich vanzelf.',
+          ],
+          simpler: [
+            'Denk aan een weegschaal waarvan je de nulstand steeds verschuift zodat je op je streefgewicht uitkomt. Je ziet nooit meer dat je aankomt. Houd de nulstand vast en schrijf op wanneer je hem bewust verandert.',
+            'Denk aan een reisroute. Is een brug definitief afgesloten, dan kies je een nieuwe route en gebruik je die voortaan. Staat er alleen een kort werkverkeer, dan houd je de oude route en wacht je. Het hangt af van hoe lang het blijft.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'reserves',
+          title: 'Twee reserves',
+          teach: [
+            'Een goed budget heeft twee reserves (PMI, PMBOK). De risicoreserve (contingency reserve) is voor bekende risico’s die misschien niet gebeuren, zoals een late leverancier. Die zit in de kostenbasislijn (cost baseline), het budget waarop de projectleider stuurt, en hij beheert hem.',
+            'De managementreserve (management reserve) is voor wat niemand zag aankomen. Die valt buiten de kostenbasislijn; gebruiken vraagt een besluit van de sponsor. Bronnen verschillen in de details; spreek bij de start af welke reserve waar zit.\n\nVolg hoe snel de risicoreserve opraakt. Is halverwege het werk al 60% verbruikt, dan is de rest waarschijnlijk te krap.',
+          ],
+          why: [
+            'Een bekend risico kun je vooraf benoemen en inschatten, dus de projectleider kan er geld voor opzijzetten en vrijgeven als het zich voordoet. Daarom zit deze reserve binnen het budget waarop hij stuurt.',
+            'Het onvoorziene is groot en onzeker, dus het besluit erover hoort bij iemand met meer geld en overzicht dan de projectleider. De verbruikssnelheid van de risicoreserve laat vroeg zien of het budget klopt.',
+          ],
+          simpler: [
+            'Denk aan de keukenla waarin een huishouden geld bewaart voor kleine tegenvallers, een kapotte lamp of een vergeten verjaardagscadeau. Je weet dat er iets komt en je mag er zelf uit putten zonder iemand te vragen.',
+            'Denk aan een gezamenlijke spaarrekening waarvoor je allebei akkoord moet geven. Voor een lekkend dak beslis je samen. En is de keukenla al in het voorjaar leeg, dan weet je dat hij te krap bemeten was.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.replan.reserves',
+              alt: 'Boom van de twee reserves: risicoreserve voor bekende risico’s binnen de basislijn, beheerd door de projectleider; managementreserve voor het onvoorziene, erbuiten, beslist door de sponsor.',
+            },
+          ],
+          ask: ['r2', 'r0'],
+        },
+        {
+          id: 'levers',
+          title: 'Tijd terugwinnen',
+          teach: [
+            'Loopt de planning uit, dan win je tijd terug op het kritieke pad: de keten van taken die de einddatum bepaalt. Wat buiten dat pad vertraagt of versnelt, verandert de einddatum niet.',
+            'Crashen (crashing) is extra mensen, overwerk of geld inzetten op taken van het kritieke pad: het kost geld, vaak uit de reserve. Fast-tracken (fast-tracking) is taken die na elkaar stonden deels tegelijk doen: het kost weinig geld, maar meer risico dat je werk moet overdoen.\n\nEn denk aan de wet van Brooks (1975): extra mensen op een laat project maken het vaak later, omdat inwerken tijd kost.',
+          ],
+          why: [
+            'De einddatum is de som van de taken die op elkaar wachten. Een taak met speling mag later klaar zijn zonder dat het eind opschuift, dus versnellen levert daar niets op.',
+            'Crashen koopt tijd met geld, fast-tracken met risico, omdat taken die op elkaar wachtten nu zonder elkaars uitkomst starten. Nieuwe mensen moeten eerst ingewerkt worden, en dat kost de tijd van de mensen die al werken.',
+          ],
+          simpler: [
+            'Denk aan een etentje waarbij de soep het langst duurt. De sla sneller snijden helpt niet, want je kunt pas eten als de soep klaar is. Wie sneller wil zijn, moet de soep versnellen, niet de sla.',
+            'Denk aan een verhuizing die uitloopt. Extra verhuizers inhuren kost geld, en je moet ze eerst uitleggen waar alles heen moet. Alvast de keuken inpakken terwijl de kamer nog gesleept wordt gaat sneller, maar je moet soms dozen herpakken.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant bij een frisdrankfabriek, in een project om een tweede vullijn te verbeteren. Budget 200.000 euro, waarvan 25.000 risicoreserve. Het werk is voor 50% af. Er is 20.000 euro van de risicoreserve verbruikt aan twee late leveringen. Daarnaast loopt de planning twee weken achter op het kritieke pad: eerst de nieuwe sensoren installeren (3 weken), dan de operators trainen (2 weken). De projectleider stelt voor om twee extra monteurs in te huren.',
+            ask: 'Hoeveel van de risicoreserve is verbruikt, wat zegt dat, en welke optie stel jij voor om tijd te winnen?',
+            reveal: '20.000 / 25.000 = 80% verbruikt bij 50% van het werk: de reserve raakt sneller op dan het werk vordert. Meld dat nu in de status.\n\nVoor de tijd: kijk eerst naar fast-tracken. De training kan deels starten op de sensoren die al hangen, met minder geld en een klein risico op een herhaalsessie. Crashen met twee monteurs kost geld uit een reserve die al krap is, en inwerken kost ook tijd. Leg beide opties met kosten en risico bij de sponsor.',
+          },
+          ask: ['r1', 'c1'],
+        },
       ],
-      pictures: [{ id: 'pm.run.replan.reserves', after: 1, alt: 'Boom van de twee reserves: risicoreserve voor bekende risico’s binnen de basislijn, beheerd door de projectleider; managementreserve voor het onvoorziene, erbuiten, beslist door de sponsor.' }],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant bij een frisdrankfabriek, in een project om een tweede vullijn te verbeteren. Budget 200.000 euro, waarvan 30.000 risicoreserve. Het werk is voor 50% af. Er is 18.000 euro van de risicoreserve verbruikt aan twee late leveringen. Daarnaast loopt de planning twee weken achter op het kritieke pad: eerst de nieuwe sensoren installeren (3 weken), dan de operators trainen (2 weken). De projectleider stelt voor om twee extra monteurs in te huren.',
-        ask: 'Hoeveel van de risicoreserve is verbruikt, wat zegt dat, en welke optie stel jij voor om tijd te winnen?',
-        reveal: '18.000 / 30.000 = 60% verbruikt bij 50% van het werk: de reserve raakt sneller op dan het werk vordert. Meld dat nu in de status.\n\nVoor de tijd: kijk eerst naar fast-tracken. De training kan deels starten op de sensoren die al hangen, met minder geld en een klein risico op een herhaalsessie. Crashen met twee monteurs kost geld uit een reserve die al krap is, en inwerken kost ook tijd. Leg beide opties met kosten en risico bij de sponsor.',
-      },
       said: 'Wat je hoort in projecten: “We passen de planning gewoon even aan, dan staan we weer op groen.”',
       recall: [
         {
@@ -567,6 +1271,34 @@ export default {
           options: ['Het plan maandelijks bijstellen, zodat de kleuren groen blijven', 'Een nieuw basisplan laten goedkeuren en het oude plan bewaren', 'Het oude plan laten staan en de prognose aanpassen', 'Het oude plan vervangen en weggooien: het nieuwe is de enige waarheid'],
           answer: 'Een nieuw basisplan laten goedkeuren en het oude plan bewaren',
           why: 'Bij een structurele koerswijziging hoort een goedgekeurd nieuw basisplan, met het oude bewaard om te laten zien hoe het project veranderde. Maandelijks bijstellen om groen te blijven betekent dat je niets meer meet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een project loopt achter en de stuurgroep overweegt een nieuw basisplan. Welke situaties rechtvaardigen dat? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De afwijking is structureel en de stuurgroep kiest na een uitzonderingsrapport een nieuwe koers',
+            'De projectleider wil dat de kleuren in het rapport weer groen worden',
+            'Het project is een nieuwe koers ingeslagen die de stuurgroep heeft goedgekeurd',
+            'Een leverancier is een week te laat, maar het team haalt dat in zonder besluit',
+          ],
+          answers: [
+            'De afwijking is structureel en de stuurgroep kiest na een uitzonderingsrapport een nieuwe koers',
+            'Het project is een nieuwe koers ingeslagen die de stuurgroep heeft goedgekeurd',
+          ],
+          why: 'Een nieuw basisplan hoort bij een structurele afwijking met een goedgekeurde nieuwe koers. Groen willen zien of een kleine vertraging die het team inhaalt rechtvaardigt het niet.',
+        },
+        {
+          q: 'Je legt uit hoe je het kritieke pad kunt versnellen en wat de reserves doen. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Risicoreserve', 'Voor bekende risico’s, binnen de kostenbasislijn, beheerd door de projectleider'],
+            ['Managementreserve', 'Voor het onvoorziene, buiten de kostenbasislijn, besluit van de sponsor'],
+            ['Crashen', 'Extra mensen, overwerk of geld op taken van het kritieke pad'],
+            ['Fast-tracken', 'Taken deels tegelijk doen, met meer risico op overdoen'],
+          ],
+          why: 'De twee reserves verschillen in wie erover beslist; crashen kost geld en fast-tracken kost risico.',
         },
       ],
       situation: {
@@ -613,19 +1345,79 @@ export default {
           why: 'Wat al is uitgegeven komt niet terug. Alleen toekomstige kosten en opbrengsten veranderen door je besluit.',
         },
       ],
-      teach: [
-        'Soms klopt niet alleen de planning niet meer, maar ook het doel. De markt verandert, een nieuwe directeur kiest anders, of de verwachte besparing blijkt veel kleiner. Dan is de vraag niet meer “hoe maken we het af?” maar “moeten we het nog afmaken, en in welke vorm?”\n\nPRINCE2 noemt dit doorlopende rechtvaardiging (continued business justification): het project moet op elk moment de moeite waard blijven, niet alleen bij de start. Na Analyse mag in DMAIC de scope veranderen als de oorzaak elders blijkt, aan de fasepoort en niet ongemerkt.',
-        'Twee valkuilen houden slechte projecten in leven. Verzonken kosten (sunk costs) zijn kosten die al gemaakt zijn en niet terugkomen. Arkes en Blumer (1985) lieten zien dat mensen die al geïnvesteerd hebben, de kans op succes hoger inschatten.\n\nEscalatie van commitment (escalation of commitment) is het steeds meer investeren in een gekozen koers omdat je die zelf koos (Staw, 1976). “We kunnen nu niet stoppen, we zitten er al zo diep in.”',
-        'Bescherm je ertegen met stopcriteria (kill criteria): bij de start afgesproken voorwaarden waaronder het project stopt of herzien wordt. Bijvoorbeeld: “Als de pilot na acht weken minder dan 5% stilstand wegneemt, herzien we de aanpak.” Vooraf afspreken is makkelijker dan midden in het project.\n\nToets het besluit aan de businesscase (business case): de onderbouwing van kosten, opbrengsten en risico’s. Werk die bij met alleen toekomstige kosten en opbrengsten.',
-        'Er zijn meestal meer opties dan doorgaan of stoppen. Verklein de scope tot het deel met de meeste waarde. Pauzeer tot een voorwaarde vervuld is. Of stuur bij naar een ander doel dat wel waarde heeft.\n\nStoppen is geen falen als je het goed doet: leg vast wat je geleerd hebt, draag over wat bruikbaar is, en bedank het team zichtbaar. Een herstart van een vastgelopen project vind je in de module Als je vastzit.',
-        'Wat misgaat: niemand durft het te zeggen, omdat de sponsor het project zelf heeft bedacht. Als buitenstaander kun jij de vraag stellen, zorgvuldig en eerst onder vier ogen.\n\nExperts verschillen over wie het besluit moet voorbereiden. Sommigen laten een onafhankelijke reviewer kijken, omdat het eigen team te betrokken is. Een scherpe vraag: “Als we vandaag zouden moeten kiezen of we dit project starten, met wat we nu weten, zouden we het dan doen?”',
+      parts: [
+        {
+          id: 'case',
+          title: 'Blijft het project de moeite waard?',
+          teach: [
+            'Soms klopt niet alleen de planning niet meer, maar ook het doel. De markt verandert, een nieuwe directeur kiest anders, of de verwachte besparing blijkt veel kleiner. Dan is de vraag niet meer “hoe maken we het af?” maar “moeten we het nog afmaken, en in welke vorm?”\n\nPRINCE2 noemt dit doorlopende rechtvaardiging (continued business justification): het project moet op elk moment de moeite waard blijven, niet alleen bij de start.',
+            'Toets het besluit aan de businesscase (business case): de onderbouwing van kosten, opbrengsten en risico’s. Werk die bij met alleen toekomstige kosten en opbrengsten. Kost afmaken nog 20.000 euro en levert het daarna 30.000 op, dan is doorgaan 10.000 waard, wat er ook al is uitgegeven.\n\nIn DMAIC mag de scope na Analyse veranderen als de oorzaak elders blijkt, aan de fasepoort en niet ongemerkt.',
+          ],
+          why: [
+            'Een besluit om te starten rust op verwachte kosten en opbrengsten. Veranderen die, dan verandert de afweging, ook als het plan nog klopt.',
+            'Een besluit verandert alleen wat nog komt. Wat al is uitgegeven, ligt vast ongeacht of je doorgaat of stopt, dus het kan het verschil tussen de twee keuzes niet maken.',
+          ],
+          simpler: [
+            'Denk aan een huis dat je wilt verbouwen. Staat halverwege vast dat de buurman een flat voor je uitzicht bouwt, dan vraag je je af of de dure serre nog zin heeft. Het bouwplan klopt, maar de reden is weg.',
+            'Denk aan een lange rit. Onderweg vraag je niet hoeveel kilometers je al hebt gereden, alleen of het stuk dat nog voor je ligt de moeite waard is, nu het regent en een weg is afgesloten. De kilometers achter je kun je niet terugrijden.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'sunk',
+          title: 'Verzonken kosten en escalatie',
+          teach: [
+            'Twee valkuilen houden slechte projecten in leven. Verzonken kosten (sunk costs) zijn kosten die al gemaakt zijn en niet terugkomen. Arkes en Blumer (1985) lieten zien dat mensen die al betaald of geïnvesteerd hebben langer doorgaan, ook als het niet meer loont.',
+            'Escalatie van commitment (escalation of commitment) is het steeds meer investeren in een gekozen koers omdat je die zelf koos (Staw, 1976). “We kunnen nu niet stoppen, we zitten er al zo diep in.”',
+          ],
+          why: [
+            'Stoppen maakt het al uitgegeven geld tot een zeker verlies, en dat doet meer pijn dan een nieuwe uitgave van dezelfde omvang. Doorgaan houdt de hoop levend dat je het terugverdient.',
+            'Wie een koers koos, voelt zijn eigen oordeel op het spel staan. Meer investeren lijkt dan verstandiger dan toegeven dat de keuze verkeerd was.',
+          ],
+          simpler: [
+            'Denk aan een lege bioscoopzaal waar de film slecht is. Je blijft zitten omdat je betaald hebt. Maar of je blijft of weggaat, het geld is weg: alleen de vraag of je de rest van de film nog iets vindt, hoort bij het besluit.',
+            'Denk aan iemand die in een casino na elk verlies nog één keer inzet, om zijn verlies terug te winnen. Hij zet steeds meer in op dezelfde plek, omdat stoppen voelt als toegeven dat de eerste inzet fout was.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'kill',
+          title: 'Stopcriteria en andere opties',
+          teach: [
+            'Bescherm je met stopcriteria (kill criteria): bij de start afgesproken voorwaarden waaronder het project stopt of herzien wordt. Bijvoorbeeld: “Als de pilot na acht weken minder dan 5% stilstand wegneemt, herzien we de aanpak.” Vooraf afspreken is makkelijker dan midden in het project.',
+            'Er zijn meestal meer opties dan doorgaan of stoppen. Verklein de scope tot het deel met de meeste waarde. Pauzeer tot een voorwaarde vervuld is. Of stuur bij naar een ander doel dat wel waarde heeft.\n\nStoppen is geen falen als je het goed doet: leg vast wat je geleerd hebt, draag over wat bruikbaar is, en bedank het team zichtbaar.',
+          ],
+          why: [
+            'Vooraf heeft nog niemand geld of reputatie in de koers gestoken, dus is het oordeel nuchter. Midden in het project voelt elke grens als een aanval op wie de koers koos.',
+            'Een project is een bundel onderdelen, en niet elk onderdeel verliest evenveel waarde. Door te kiezen wat wel loont, houd je het deel dat nog opbrengt en laat je het deel los dat dat niet meer doet.',
+          ],
+          simpler: [
+            'Denk aan een bergwandeling waarbij je afspreekt: om twee uur keren we om, wat er ook gebeurt. Het is veel makkelijker dat thuis aan tafel te beslissen dan met moeite bovenop een helling, vlak onder de top.',
+            'Denk aan een tuin die te groot is geworden. Je hoeft niet alles te laten staan of alles te slopen. Je houdt het stuk waar je plezier van hebt en laat de rest rustig overgroeien. Zo verklein je de tuin.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'ask',
+          title: 'De vraag durven stellen',
+          teach: [
+            'Wat misgaat: niemand durft het te zeggen, omdat de sponsor het project zelf heeft bedacht. Als buitenstaander kun jij de vraag stellen, zorgvuldig en eerst onder vier ogen.\n\nExperts verschillen over wie het besluit moet voorbereiden. Sommigen laten een onafhankelijke reviewer kijken, omdat het eigen team te betrokken is. Een scherpe vraag: “Als we vandaag zouden moeten kiezen of we dit project starten, met wat we nu weten, zouden we het dan doen?”',
+          ],
+          why: [
+            'Iemand die het project bedacht heeft er zijn gezicht in zitten, en zijn team durft hem niet tegen te spreken. Een buitenstaander heeft minder te verliezen en kan de vraag stellen zonder dat iemand zijn gezicht hoeft te verliezen.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe collega die zonder oordeel vraagt: waarom doen we het eigenlijk zo? Iedereen die het sinds jaren zo doet, voelt zich bijna gedwongen het te verdedigen. Een nieuwkomer kan zulke vragen stellen waar de rest niet over durft te beginnen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant bij een groothandel in bouwmaterialen, in een project om het magazijn opnieuw in te delen. Er is 150.000 euro uitgegeven. Afmaken kost nog 80.000 euro. De verwachte besparing was 120.000 euro per jaar, maar omdat de grootste klant vertrekt, is dat nu 60.000 euro per jaar. De businesscase rekent met twee jaar. De sponsor zegt: “We hebben al 150.000 uitgegeven, we gaan dit gewoon afmaken.”',
+            ask: 'Is doorgaan nog de moeite waard, en hoe breng je het bij de sponsor?',
+            reveal: 'Alleen de toekomst telt: 60.000 × 2 = 120.000 euro opbrengst tegen 80.000 euro kosten, dus doorgaan levert nog 40.000 euro op. De 150.000 doet niet mee.\n\nDoorgaan is dus verdedigbaar, maar om de goede reden. Zeg onder vier ogen: “Ik denk dat afmaken klopt, maar niet vanwege wat al uitgegeven is. Met de nieuwe cijfers levert het nog 40.000 op. Zullen we ook kijken of een kleinere versie meer oplevert?”',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant bij een groothandel in bouwmaterialen, in een project om het magazijn opnieuw in te delen. Er is 150.000 euro uitgegeven. Afmaken kost nog 90.000 euro. De verwachte besparing was 120.000 euro per jaar, maar omdat de grootste klant vertrekt, is dat nu 70.000 euro per jaar. De businesscase rekent met twee jaar. De sponsor zegt: “We hebben al 150.000 uitgegeven, we gaan dit gewoon afmaken.”',
-        ask: 'Is doorgaan nog de moeite waard, en hoe breng je het bij de sponsor?',
-        reveal: 'Alleen de toekomst telt: 70.000 × 2 = 140.000 euro opbrengst tegen 90.000 euro kosten, dus doorgaan levert nog 50.000 euro op. De 150.000 doet niet mee.\n\nDoorgaan is dus verdedigbaar, maar om de goede reden. Zeg onder vier ogen: “Ik denk dat afmaken klopt, maar niet vanwege wat al uitgegeven is. Met de nieuwe cijfers levert het nog 50.000 op. Zullen we ook kijken of een kleinere versie meer oplevert?”',
-      },
       said: 'Wat je hoort in projecten: “We zitten er nu al zo diep in, stoppen is geen optie meer.”',
       recall: [
         {
@@ -653,6 +1445,34 @@ export default {
           options: ['“Zouden we dit project vandaag starten, met wat we nu weten?”', '“Hoeveel hebben we al uitgegeven ten opzichte van de begroting?”', '“Kunnen we het project nog redden door het team uit te breiden?”', '“Wie heeft dit project bedacht en wie moet het afmaken?”'],
           answer: '“Zouden we dit project vandaag starten, met wat we nu weten?”',
           why: 'Die vraag kijkt alleen naar de toekomst, zonder het gewicht van eerdere keuzes. De uitgaven of het team uitbreiden houden de focus op het verleden of op doorgaan.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een sponsor twijfelt of een project nog moet doorgaan. Welke van deze bedragen tellen mee in dat besluit? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Wat afmaken nog gaat kosten',
+            'Wat er tot nu toe is uitgegeven',
+            'De verwachte opbrengst nadat het project is afgerond',
+            'De uren die het team er al in heeft gestoken',
+          ],
+          answers: [
+            'Wat afmaken nog gaat kosten',
+            'De verwachte opbrengst nadat het project is afgerond',
+          ],
+          why: 'Alleen wat nog komt verandert door het besluit. Wat al is uitgegeven, in geld of uren, is verzonken en hoort er niet in.',
+        },
+        {
+          q: 'Je bespreekt een vastgelopen project met een collega. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Verzonken kosten', 'Kosten die al gemaakt zijn en niet terugkomen'],
+            ['Escalatie van commitment', 'Steeds meer investeren omdat je de koers zelf koos'],
+            ['Stopcriteria', 'Vooraf afgesproken voorwaarden waaronder het project stopt of herzien wordt'],
+            ['Doorlopende rechtvaardiging', 'Het project moet op elk moment de moeite waard blijven'],
+          ],
+          why: 'De eerste twee zijn valkuilen die slechte projecten in leven houden; stopcriteria en doorlopende rechtvaardiging zijn je beschermers ertegen.',
         },
       ],
       situation: {
@@ -698,18 +1518,86 @@ export default {
           why: 'Alleen een punt dat om ja of nee vraagt levert een besluit op; een open vraag over voortgang, resultaten of de volgende fase levert een gesprek op.',
         },
       ],
-      teach: [
-        'Een project draait op drie overleggen. Een stand-up: 15 minuten staand bij een whiteboard, twee of drie keer per week, waarin ieder zegt wat hij af heeft, wat de volgende stap is en wat hem tegenhoudt. Het komt uit agile methodes zoals Scrum: werken in korte cycli.\n\nEen wekelijks teamoverleg, 45 tot 60 minuten: voortgang, blokkades, benodigde besluiten. En een stuurgroep elke vier tot zes weken, 60 tot 90 minuten: de sponsor, de senior manager die eigenaar is van doel en budget, plus een paar afdelingshoofden.',
-        'Agenda’s die eindigen in besluiten. Label elk punt: besluiten, bespreken of informeren.\n\nSchrijf besluitpunten als vraag: “Breiden we de pilot vanaf week 12 uit naar regio Noord?” Stuur de agenda twee dagen vooraf, met een besluitnotitie: één A4 met de vraag, de opties, jouw advies en de deadline. Informatiepunten gaan in een schriftelijke update, niet in het overleg.',
-        'De notulen zijn het schriftelijke verslag van een overleg. Houd ze bij besluiten en acties, verder niks: wat is besloten, wie doet wat voor wanneer. Stuur ze dezelfde dag.\n\nBegin het volgende overleg met de acties. Als acties steeds uitlopen, zegt dat meer over het project dan welke statusslide ook. Stel de scherpe vraag: “Welke acties van vorige week zijn af?”',
-        'De mensenkant: mensen bij de klant verzuipen in overleggen. Elk overleg dat jij toevoegt kost ze uren. Houd de jouwe kort, begin op tijd, stop eerder als het kan, en zeg af als er niets te besluiten is.\n\nZegt de sponsor de stuurgroep steeds af, dan is dat een signaal, geen pech. Vraag: “Is dit nog het goede moment, of moeten we een andere manier vinden waarop jij beslist?” Het overlegritme loopt door alle fasen van DMAIC en is in Improve het drukst.',
-        'Wat misgaat: het weekoverleg groeit naar twaalf mensen die alleen luisteren, en de stuurgroep wordt een diavoorstelling waarin niks besloten wordt.\n\nExperts verschillen over hoe vaak je overlegt. Agile teams, die fulltime in korte cycli werken, zweren bij een dagelijkse stand-up; klantteams die parttime meedraaien hebben vaak genoeg aan twee per week. Test het: loopt een stand-up steeds over de 15 minuten, of noemt niemand ooit een blokkade, verander dan de vorm.',
+      parts: [
+        {
+          id: 'three',
+          title: 'Drie overleggen',
+          teach: [
+            'Een project zonder vast ritme leeft van losse mails en gangpraatjes. Een project draait op drie overleggen. Een stand-up: 15 minuten staand bij een whiteboard, twee of drie keer per week, waarin ieder zegt wat hij af heeft, wat de volgende stap is en wat hem tegenhoudt. Het komt uit agile methodes zoals Scrum: werken in korte rondes.',
+            'Een wekelijks teamoverleg, 45 tot 60 minuten: voortgang, blokkades, benodigde besluiten. En een stuurgroep elke vier tot zes weken, 60 tot 90 minuten: de sponsor, de senior manager die eigenaar is van doel en budget, plus een paar afdelingshoofden.',
+          ],
+          why: [
+            'Kort en vaak houdt blokkades klein: wat vandaag vastloopt, hoort de rest binnen een paar dagen in plaats van na weken. Staand blijft het vanzelf kort.',
+            'Elk overleg heeft een ander tempo en een andere vraag: het team draait op dagen, de stuurgroep beslist over weken. Zo komt elke vraag bij het overleg dat erover kan beslissen.',
+          ],
+          simpler: [
+            'Denk aan een voetbalteam dat voor de wedstrijd kort bij elkaar staat: wie speelt waar, wie is geblesseerd. Geen lange uitleg, alleen wat nu nodig is. Een stand-up is dat korte kringetje.',
+            'Denk aan een schip. De bemanning draagt elke wacht over, de officieren overleggen wekelijks en de kapitein bespreekt om de paar weken de koers met de eigenaar. Elk overleg stelt zijn eigen vraag in zijn eigen tempo.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.rhythm.three',
+              alt: 'Tabel van de drie projectoverleggen: stand-up, wekelijks teamoverleg en stuurgroep, elk met duur en frequentie.',
+            },
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'agenda',
+          title: 'Agenda’s die in besluiten eindigen',
+          teach: [
+            'Agenda’s die eindigen in besluiten. Label elk punt: besluiten, bespreken of informeren.\n\nSchrijf besluitpunten als vraag: “Breiden we de pilot vanaf week 12 uit naar regio Noord?”',
+            'Stuur de agenda twee dagen vooraf, met een besluitnotitie: één A4 met de vraag, de opties, jouw advies en de deadline. Informatiepunten gaan in een schriftelijke update, niet in het overleg.',
+          ],
+          why: [
+            'Een open onderwerp nodigt uit tot praten en een ja-neevraag tot kiezen. Wie weet wat er gevraagd wordt, komt voorbereid en het overleg eindigt met een antwoord.',
+            'Lezen kan iedereen alleen en sneller dan voorlezen. De overlegtijd die je zo bespaart, kan naar wat alleen samen kan: kiezen.',
+          ],
+          simpler: [
+            'Denk aan een vriendengroep die vraagt: waar gaan we eten? Het gesprek duurt een uur. Vraag je: Italiaan of Thai, stem nu? Dan is het in een minuut klaar. Een besluitpunt als vraag werkt zo.',
+            'Denk aan een belastingadviseur die je vraagt je papieren vooraf op te sturen. De afspraak kan dan over de keuzes gaan en niet over het voorlezen van bonnetjes. Wat je kunt lezen, hoef je niet samen te horen.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'minutes',
+          title: 'Notulen en acties',
+          teach: [
+            'De notulen zijn het schriftelijke verslag van een overleg. Houd ze bij besluiten en acties, verder niks: wat is besloten, wie doet wat voor wanneer. Stuur ze dezelfde dag.',
+            'Begin het volgende overleg met de acties. Als acties steeds uitlopen, zegt dat meer over het project dan welke statusslide ook. Stel de scherpe vraag: “Welke acties van vorige week zijn af?”',
+          ],
+          why: [
+            'Een kort verslag wordt gelezen en uitgevoerd, een volledig verslag niet. Met een eigenaar en een datum bij elke actie weet iedereen wie het moet doen en wanneer het gecontroleerd wordt.',
+            'Een actie die niet wordt nagelopen, wordt vanzelf niet gedaan, want niemand merkt het. Wie begint met de acties, laat zien dat afspraken ertoe doen.',
+          ],
+          simpler: [
+            'Denk aan een briefje voor de collega die je tijdens je vakantie vervangt: alleen wat hij moet doen en voor wanneer. Niemand wil het hele verhaal. Een kort briefje wordt gebruikt, een lang verslag blijft in de la liggen.',
+            'Denk aan de afspraak om de volgende week de gootsteen te repareren. Als niemand de week erna vraagt of het gedaan is, blijft de lekkage bestaan. Een korte vraag aan het begin houdt de belofte levend.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een project om stilstand (downtime: de uren dat een lijn stilstaat terwijl hij zou moeten draaien) terug te dringen bij een frisdrankfabriek. Stand-up maandag en donderdag om 08:30 bij het bord op de vloer, 15 minuten, vijf mensen.\n\nWeekoverleg dinsdag 13:00, 45 minuten: 10 minuten acties, 15 minuten voortgang tegen de planning op één A4, 15 minuten twee besluiten (welke lijn hierna, of we de leverancier erbij halen), 5 minuten volgende week. Stuurgroep elke vijf weken, 60 minuten, drie besluitpunten, besluitnotitie de vrijdag ervoor verstuurd.\n\nNa de eerste stuurgroep past het verslag op een half A4: drie besluiten, vier acties, om 16:00 dezelfde dag verstuurd.',
+          },
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'people',
+          title: 'Overlegmoe en afzeggende sponsors',
+          teach: [
+            'De mensenkant: mensen bij de klant verzuipen in overleggen. Elk overleg dat jij toevoegt kost ze uren. Houd de jouwe kort, begin op tijd, stop eerder als het kan, en zeg af als er niets te besluiten is.\n\nZegt de sponsor de stuurgroep steeds af, dan is dat een signaal, geen pech. Vraag: “Is dit nog het goede moment, of moeten we een andere manier vinden waarop jij beslist?”',
+            'Wat misgaat: het weekoverleg groeit naar twaalf mensen die alleen luisteren, en de stuurgroep wordt een diavoorstelling waarin niks besloten wordt.\n\nExperts verschillen over hoe vaak je overlegt. Agile teams, die fulltime in korte rondes werken, zweren bij een dagelijkse stand-up; klantteams die parttime meedraaien hebben vaak genoeg aan twee per week. Test het: loopt een stand-up steeds over de 15 minuten, of noemt niemand ooit een blokkade, verander dan de vorm.',
+          ],
+          why: [
+            'Uren in overleg komen van het eigenlijke werk, en wie al vol zit, ervaart een extra overleg als een aanslag. Wie steeds afzegt, laat zien dat het ritme niet bij zijn agenda past.',
+            'Een overleg krijgt de neiging te groeien tot iedereen erbij zit, ook wie niets te beslissen heeft. Zonder besluit wordt het een rondje voorlezen, en dat kost tijd zonder opbrengst.',
+          ],
+          simpler: [
+            'Denk aan een buurtvereniging waar elke week een vergadering is. Wie al twee verenigingen heeft, zegt vaak af en haakt dan helemaal af. Kijken of een andere vorm past houdt hem erbij.',
+            'Denk aan een kantoor waar iedereen bij elk telefoongesprek moet meeluisteren, ook bij gesprekken tussen twee mensen. De meesten zitten werkloos terwijl de uren wegtikken. Het werkt beter als alleen wie het aangaat meedoet.',
+          ],
+          ask: ['r2'],
+        },
       ],
-      pictures: [{ id: 'pm.run.rhythm.three', after: 0, alt: 'Tabel van de drie projectoverleggen: stand-up, wekelijks teamoverleg en stuurgroep, elk met duur en frequentie.' }],
-      example: {
-        kind: 'worked',
-        text: 'Een project om stilstand (downtime: de uren dat een lijn stilstaat terwijl hij zou moeten draaien) terug te dringen bij een frisdrankfabriek. Stand-up maandag en donderdag om 08:30 bij het bord op de vloer, 15 minuten, vijf mensen.\n\nWeekoverleg dinsdag 13:00, 45 minuten: 10 minuten acties, 15 minuten voortgang tegen de planning op één A4, 15 minuten twee besluiten (welke lijn hierna, of we de leverancier erbij halen), 5 minuten volgende week. Stuurgroep elke vijf weken, 60 minuten, drie besluitpunten, besluitnotitie de vrijdag ervoor verstuurd.\n\nNa de eerste stuurgroep past het verslag op een half A4: drie besluiten, vier acties, om 16:00 dezelfde dag verstuurd.',
-      },
       said: 'Wat je hoort in projecten: “Wéér een overleg? Ik zit nu al de halve week in overleggen over overleggen.”',
       recall: [
         {
@@ -735,6 +1623,30 @@ export default {
           options: ['Binnen een kwartier checken wat af is, wat de volgende stap is en wat blokkeert', 'De planning voor de komende maanden uitgebreid bespreken met het hele team', 'De sponsor informeren over de status en de gevraagde besluiten', 'De prioriteiten van het team herzien en de taken opnieuw verdelen'],
           answer: 'Binnen een kwartier checken wat af is, wat de volgende stap is en wat blokkeert',
           why: 'Kort en vaak, zodat blokkades binnen dagen boven komen in plaats van binnen weken. Planning en besluiten horen in het weekoverleg en de stuurgroep.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt een nieuwe collega uit hoe de overleggen van het project verschillen. Koppel elk overleg aan wat daar thuishoort.',
+          kind: 'match',
+          pairs: [
+            ['Stand-up', 'Kort staand: wat is af, wat is de volgende stap en wat houdt je tegen'],
+            ['Wekelijks teamoverleg', 'Voortgang, blokkades en benodigde besluiten'],
+            ['Stuurgroep', 'Besluiten van de sponsor en senior managers, elke vier tot zes weken'],
+            ['Notulen', 'Verslag met alleen besluiten en acties, dezelfde dag verstuurd'],
+          ],
+          why: 'Elk overleg heeft zijn eigen tempo en vraag; de notulen leggen vast wat is besloten en wie wat doet.',
+        },
+        {
+          q: 'Je bereidt een besluitpunt voor de stuurgroep voor. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Label het punt als besluiten, bespreken of informeren',
+            'Schrijf het besluitpunt als een ja-neevraag',
+            'Maak de besluitnotitie met de vraag, de opties, je advies en de deadline',
+            'Stuur de agenda en de notitie twee dagen vooraf',
+          ],
+          why: 'Eerst bepaal je wat voor punt het is, dan formuleer je het als vraag, dan werk je het uit en stuur je het op tijd.',
         },
       ],
       situation: {
@@ -780,17 +1692,63 @@ export default {
           why: 'Mensen bij de klant doen projecten naast hun baan; als het druk wordt, verliest het project. Ga eerst uit van capaciteit, niet van houding.',
         },
       ],
-      teach: [
-        'Leidinggeven zonder macht betekent werk gedaan krijgen door mensen die niet aan jou rapporteren. Je team rapporteert aan hun lijnmanager, de baas die hun prioriteiten zet en ze beoordeelt. Je stuurt met wat je hebt: duidelijkheid, hulp en erkenning.\n\nMensen werken aan een project als het hun eigen pijn oplost, als voortgang zichtbaar is, en als hun naam aan het succes hangt. Vraag vroeg: “Wat zou dit project voor jou de moeite waard maken?”',
-        'Een toezegging die standhoudt is klein, concreet en in eigen woorden. Niet “kun je even naar de data kijken?” maar “wat kun je donderdag af hebben?”\n\nLaat ze het hardop zeggen in het teamoverleg en schrijf het op het bord. Check het in het volgende overleg. Mensen houden zich aan beloftes die ze in het openbaar deden; de psycholoog Robert Cialdini noemt dat commitment en consistentie.',
-        'Levert iemand niet, ga dan eerst uit van capaciteit, niet van houding. Capaciteit is het aantal uren dat iemand naast zijn gewone werk echt vrij heeft voor jouw project. Vraag het in een één-op-ééngesprek, met z’n tweeën: “Ik zag dat de analyse er nog niet is. Wat zit er in de weg?”\n\nVaak is het het gewone werk, een leidinggevende die van niks weet, of een onduidelijke taak. Help het weg te halen: kleiner stuk, duidelijkere taak, of een belletje naar de lijnmanager voor tijd.',
-        'Blijft het gebeuren, praat dan met de leidinggevende, maar vertel het de persoon eerst: “Ik ga je leidinggevende vragen of je de vier uur per week kunt krijgen die we afspraken. Is dat goed?” Ga nooit om iemand heen.\n\nEn geef hardop erkenning: noem in de stuurgroep wie het werk gedaan heeft. Zichtbare waardering van senior mensen is een van de weinige beloningen die jij kunt geven.',
-        'Maak capaciteit aan het begin expliciet: “vier uur per week, dinsdagochtend, afgesproken met je leidinggevende” is beter dan “hij helpt waar hij kan”. Wie voor 20% op je project zit, heeft één dag per week, min overleggen.\n\nEen veelgemaakte fout: de consultant doet stilletjes de taken van de klant om op schema te blijven. De planning ziet er goed uit, maar niemand bij de klant kan het straks zelf. Vraag jezelf wekelijks: “Wiens handen deden het werk van deze week?”',
+      parts: [
+        {
+          id: 'power',
+          title: 'Sturen zonder baas te zijn',
+          teach: [
+            'Leidinggeven zonder macht betekent werk gedaan krijgen door mensen die niet aan jou rapporteren. Je team rapporteert aan hun lijnmanager, de baas die hun prioriteiten zet en ze beoordeelt. Je stuurt met wat je hebt: duidelijkheid, hulp en erkenning.\n\nMensen werken aan een project als het hun eigen pijn oplost, als voortgang zichtbaar is, en als hun naam aan het succes hangt. Vraag vroeg: “Wat zou dit project voor jou de moeite waard maken?”',
+            'Een toezegging die standhoudt is klein, concreet en in eigen woorden. Niet “kun je even naar de data kijken?” maar “wat kun je donderdag af hebben?”\n\nLaat ze het hardop zeggen in het teamoverleg en schrijf het op het bord. Check het in het volgende overleg. Mensen houden zich vaker aan beloftes die ze in het openbaar deden; de psycholoog Robert Cialdini noemt dat commitment en consistentie.',
+          ],
+          why: [
+            'Jij kunt niemand straffen of belonen met salaris, dus werkt alleen wat de ander zelf wil. Wie ziet wat het hem oplevert, maakt er uit eigen beweging tijd voor vrij.',
+            'Wie iets hardop voor collega’s zegt, wil niet inconsequent lijken. Een belofte die van henzelf komt, voelt als hun eigen woord, en dat breken ze minder snel.',
+          ],
+          simpler: [
+            'Denk aan een vrijwilliger bij de sportclub: de voorzitter kan hem niets bevelen. Hij komt omdat hij het leuk vindt, zijn werk gezien wordt en hij zich ergens thuis voelt. Zo werkt een projectteam zonder macht ook.',
+            'Denk aan iemand die aan vrienden vertelt dat hij gaat stoppen met roken. Nu weten ze het, en dat maakt volhouden makkelijker dan een stille voorgenomen belofte. Een toezegging voor het team werkt zo.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'capacity',
+          title: 'Als iemand niet levert',
+          teach: [
+            'Levert iemand niet, ga dan eerst uit van capaciteit, niet van houding. Capaciteit is het aantal uren dat iemand naast zijn gewone werk echt vrij heeft voor jouw project. Vraag het in een één-op-ééngesprek, met z’n tweeën: “Ik zag dat de analyse er nog niet is. Wat zit er in de weg?”',
+            'Vaak is het het gewone werk, een leidinggevende die van niks weet, of een onduidelijke taak. Help het weg te halen: kleiner stuk, duidelijkere taak, of een belletje naar de lijnmanager voor tijd.\n\nMaak capaciteit aan het begin expliciet: “vier uur per week, dinsdagochtend, afgesproken met je leidinggevende” is beter dan “hij helpt waar hij kan”. Wie voor 20% op je project zit, heeft één dag per week, min overleggen.',
+          ],
+          why: [
+            'Vaak zit de oorzaak in het gewone werk dat voorgaat, niet in onwil. Een vraag naar het obstakel levert dus de echte reden, terwijl een waarom-vraag een verdediging oproept.',
+            'Een afspraak met uren en een moment is controleerbaar, “waar hij kan” niet. Wie het begin vastlegt, voorkomt dat de leidinggevende later zegt dat hij er nooit van wist.',
+          ],
+          simpler: [
+            'Denk aan een buurman die je beloofde te helpen verhuizen maar niet komt. Vraag je “waarom liet je me zitten?”, dan verdedigt hij zich. Vraag je “wat kwam er tussen?”, dan hoor je dat zijn auto kapot was.',
+            'Denk aan een oppas: “ik kom wel eens langs” helpt je niet, “dinsdag van vier tot zes” wel. Dan kun je je week plannen. Met uren voor een projectteamlid is dat net zo.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'manager',
+          title: 'Lijnmanager, erkenning, valkuil',
+          teach: [
+            'Blijft het gebeuren, praat dan met de leidinggevende, maar vertel het de persoon eerst: “Ik ga je leidinggevende vragen of je de vier uur per week kunt krijgen die we afspraken. Is dat goed?” Ga nooit om iemand heen.\n\nEn geef hardop erkenning: noem in de stuurgroep, het overleg met de sponsor en andere senior mensen, wie het werk gedaan heeft. Zichtbare waardering van senior mensen is een van de weinige beloningen die jij kunt geven.',
+            'Een veelgemaakte fout: de consultant doet stilletjes de taken van de klant om op schema te blijven. De planning ziet er goed uit, maar niemand bij de klant kan het straks zelf. Vraag jezelf wekelijks: “Wiens handen deden het werk van deze week?”',
+          ],
+          why: [
+            'Wie ontdekt dat je achter zijn rug om naar zijn baas ging, vertrouwt je niet meer. Zichtbare waardering is wat jij wel kunt geven, en senior mensen die iemand noemen, tellen voor die persoon zwaar.',
+            'Het werk zelf doen lost het tekort aan capaciteit niet op maar verbergt het. Als jij weggaat, verdwijnt ook de kennis, en blijft de klant zonder wat hij moest leren.',
+          ],
+          simpler: [
+            'Denk aan een collega die bij de chef over je klaagt zonder het eerst tegen jou te zeggen. Je voelt je verraden. Zegt de chef daarentegen tijdens de borrel dat jij het gedaan hebt, dan voel je je gezien.',
+            'Denk aan een ouder die het huiswerk van het kind maakt: de opdracht is op tijd klaar en het cijfer is goed. Bij de toets blijkt dat het kind niets geleerd heeft. De klant is dat kind.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een levensmiddelenfabriek zou onderhoudsengineer Ahmed donderdag een storingslijst opleveren. Het is maandag, er is niks.\n\nJe vraagt hem mee voor koffie: “De lijst is er nog niet. Wat zit er in de weg?” Hij vertelt dat twee storingen vorige week zijn tijd opslokten en dat zijn leidinggevende vroeg die voorrang te geven. Je maakt de taak kleiner: alleen de top 10 storingen van lijn 3, voor woensdag.\n\nDaarna vraag je zijn leidinggevende om de vier uur per week die aan het begin waren afgesproken, nadat je Ahmed hebt gezegd dat je dat zou doen. Woensdag ligt de lijst er. In de stuurgroep zeg je: “Uit de lijst van Ahmed blijkt dat 60% van de stilstand uit drie oorzaken komt.”',
+          },
+          ask: ['r2', 'r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een levensmiddelenfabriek zou onderhoudsengineer Ahmed donderdag een storingslijst opleveren. Het is maandag, er is niks.\n\nJe vraagt hem mee voor koffie: “De lijst is er nog niet. Wat zit er in de weg?” Hij vertelt dat twee storingen vorige week zijn tijd opslokten en dat zijn leidinggevende vroeg die voorrang te geven. Je maakt de taak kleiner: alleen de top 10 storingen van lijn 3, voor woensdag.\n\nDaarna vraag je zijn leidinggevende om de vier uur per week die aan het begin waren afgesproken, nadat je Ahmed hebt gezegd dat je dat zou doen. Woensdag ligt de lijst er. In de stuurgroep zeg je: “Uit de lijst van Ahmed blijkt dat 60% van de stilstand uit drie oorzaken komt.”',
-      },
       said: 'Wat je hoort in projecten: “Sorry, ik ben er gewoon nog niet aan toegekomen. Het gewone werk gaat voor, snap je.”',
       recall: [
         {
@@ -816,6 +1774,36 @@ export default {
           options: ['Onder vier ogen, zodat niemand zich buitengesloten voelt', 'Hardop, ook in de stuurgroep, met zijn naam erbij', 'In het eindrapport van het project, bij de dankwoorden', 'Met een persoonlijk bedankje zodra het project voorbij is'],
           answer: 'Hardop, ook in de stuurgroep, met zijn naam erbij',
           why: 'Zichtbare erkenning van senior mensen is een van de weinige beloningen die jij kunt geven. Onder vier ogen of aan het eind van het project mist dat effect.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je oefent met een collega hoe je omgaat met een teamlid dat niet levert. Koppel elke situatie aan de beste reactie.',
+          kind: 'match',
+          pairs: [
+            ['Een teamlid mist voor het eerst een deadline', 'Vragen wat er in de weg zit, zonder schuldvraag'],
+            ['Het gewone werk van het teamlid voert steeds de boventoon', 'De taak kleiner maken of om tijd vragen bij de lijnmanager'],
+            ['Je gaat de lijnmanager om uren vragen', 'Het teamlid eerst vertellen dat je dat gaat doen'],
+            ['Het werk is gedaan', 'Hardop de naam noemen bij senior mensen'],
+          ],
+          why: 'Bij elke stap sta je naast de persoon: obstakel zoeken, eerlijk zijn over de lijnmanager en het resultaat zichtbaar maken.',
+        },
+        {
+          q: 'Welke dingen helpen een toezegging van een teamlid waar te maken? Kies alle goede.',
+          kind: 'all',
+          options: [
+            'De taak groter maken dan hij zelf noemde, om zeker te zijn',
+            'Hem de toezegging hardop laten zeggen in het teamoverleg',
+            'De toezegging opschrijven op het bord en in het volgende overleg nagaan',
+            'De taak klein en concreet maken, met een duidelijk moment',
+            'De afspraak in een mail aan zijn leidinggevende zetten, zonder het in het overleg te noemen',
+          ],
+          answers: [
+            'Hem de toezegging hardop laten zeggen in het teamoverleg',
+            'De toezegging opschrijven op het bord en in het volgende overleg nagaan',
+            'De taak klein en concreet maken, met een duidelijk moment',
+          ],
+          why: 'Klein, concreet, in eigen woorden en in het openbaar: zo wordt de belofte van hem en wordt ze nagegaan.',
         },
       ],
       situation: {
@@ -861,19 +1849,73 @@ export default {
           why: 'Achter standpunten zitten belangen, en aan belangen kun je vaak allebei voldoen. Het verschil delen lost niets op en kiezen zet de ander schaakmat.',
         },
       ],
-      teach: [
-        'Standpunten tegenover belangen, uit het boek Getting to Yes van Fisher en Ury (1981). Een standpunt is wat iemand zegt te willen: “geen stops door de week”. Een belang is waarom: “we mogen de wekelijkse levering aan onze grootste klant niet missen”.\n\nStandpunten botsen; belangen vaak niet. Misschien werkt een stop van vier uur op maandagochtend, als de order al de deur uit is, voor allebei. Vraag “waar heb je het voor nodig?” en “waar maak je je zorgen over?”',
-        'In het team: luister eerst apart naar beide kanten. Kies geen kant, ook niet als een van de twee gelijk heeft.\n\nBreng ze daarna samen met de belangen op tafel: “Jullie willen allebei dat de lijn betrouwbaar draait. Jullie verschillen over wanneer je hem stilzet.” Zoek opties die beide dienen, en beslis op objectieve criteria, feiten die beide kanten vooraf accepteren, zoals stilstanduren of gemiste leveringen, niet op wie het hardst roept.',
-        'Een lastig gesprek is het gesprek dat je liever uit de weg gaat. Voer het in vier stappen.\n\nWat ik zag, feitelijk: “Deze maand was de data twee keer niet klaar op maandag.” Het effect: “Het planningsoverleg beslist dan op gevoel.” Vraag naar hun kijk, en luister: “Hoe zie jij het?”\n\nSpreek samen de volgende stap af. Bereid de eerste zin voor; de rest volgt.',
-        'Met de klant: als een manager je project de schuld geeft, verdedig je dan niet in de zaal. “Ik hoor dat je niet tevreden bent over hoe dit loopt. Kunnen we morgen twintig minuten nemen om het door te lopen?”\n\nGebruik dan dezelfde vier stappen. Weet je niet wat je moet doen, haal de mensen dan uit elkaar, praat met ieder apart, en vraag een senior collega voordat je iets doet.',
-        'Ken de BATNA (best alternative to a negotiated agreement) van elke kant, ook een begrip uit Getting to Yes: het beste alternatief als er geen afspraak komt. Zonder gezamenlijke stop is het alternatief voor onderhoud een storing, en voor productie een gemiste levering. Wie dat ziet, vindt een afspraak aantrekkelijker.\n\nWat misgaat: het verschil delen. Twee uur in plaats van vier maakt niemand blij en lost niks op. En sommige conflicten gaan over waarden of status, niet over belangen; escaleer dan naar iemand die kan beslissen.',
+      parts: [
+        {
+          id: 'interests',
+          title: 'Standpunt of belang',
+          teach: [
+            'Standpunten tegenover belangen, uit het boek Getting to Yes van Fisher en Ury (1981). Een standpunt is wat iemand zegt te willen: “geen stops door de week”. Een belang is waarom: “we mogen de wekelijkse levering aan onze grootste klant niet missen”.\n\nStandpunten botsen; belangen vaak niet. Misschien werkt een stop van vier uur op maandagochtend, als de order al de deur uit is, voor allebei. Vraag “waar heb je het voor nodig?” en “waar maak je je zorgen over?”',
+          ],
+          why: [
+            'Twee mensen kunnen niet allebei “ja” krijgen op hetzelfde standpunt, maar vaak wel op hun onderliggende zorg. Wie het waarom kent, kan een oplossing bedenken die dat waarom dient.',
+          ],
+          simpler: [
+            'Twee kinderen willen allebei de laatste sinaasappel. Vraagt de ouder waarvoor, dan wil de een het sap en de ander de schil voor een cake. Ze krijgen allebei wat ze nodig hebben, terwijl ruzie over de hele sinaasappel niets oplost.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'team',
+          title: 'Conflict in het team',
+          teach: [
+            'In het team: luister eerst apart naar beide kanten. Kies geen kant, ook niet als een van de twee gelijk heeft.\n\nBreng ze daarna samen met de belangen op tafel: “Jullie willen allebei dat de lijn betrouwbaar draait. Jullie verschillen over wanneer je hem stilzet.” Zoek opties die beide dienen, en beslis op objectieve criteria, feiten die beide kanten vooraf accepteren, zoals stilstanduren of gemiste leveringen, niet op wie het hardst roept.',
+            'Ken de BATNA (best alternative to a negotiated agreement) van elke kant, ook een begrip uit Getting to Yes: het beste alternatief als er geen afspraak komt. Zonder gezamenlijke stop is het alternatief voor onderhoud een storing, en voor productie een gemiste levering. Wie dat ziet, vindt een afspraak aantrekkelijker.\n\nWat misgaat: het verschil delen. Twee uur in plaats van vier maakt niemand blij en lost niks op. En sommige conflicten gaan over waarden of status, niet over belangen; escaleer dan naar iemand die kan beslissen.',
+          ],
+          why: [
+            'Apart luisteren haalt het publiek weg, waardoor mensen eerlijker zijn. Een criterium dat beide kanten vooraf accepteren, maakt de uitkomst een uitkomst van feiten in plaats van macht.',
+            'Wie ziet wat zonder afspraak dreigt, gaat een afspraak meer waarderen. Het verschil delen negeert de belangen: het levert een getal op dat niemand dient.',
+          ],
+          simpler: [
+            'Denk aan twee buren in ruzie over een heg. Praat je eerst met ieder apart, dan vertellen ze eerlijk wat hen dwarszit. Meet je daarna samen de erfgrens op een kadasterkaart, dan beslist de kaart en niet wie het hardst praat.',
+            'Denk aan twee mensen die een huis verkopen. Weet de koper dat hij anders nog maanden in een huurflat zit en de verkoper dat het huis anders leegstaat, dan zoeken ze eerder een prijs. Het gemiddelde van de biedingen past meestal bij niemand.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'talk',
+          title: 'Het lastige gesprek',
+          teach: [
+            'Een lastig gesprek is het gesprek dat je liever uit de weg gaat. Voer het in vier stappen.\n\nWat ik zag, feitelijk: “Deze maand was de data twee keer niet klaar op maandag.” Het effect: “Het planningsoverleg beslist dan op gevoel.” Vraag naar hun kijk, en luister: “Hoe zie jij het?”\n\nSpreek samen de volgende stap af. Bereid de eerste zin voor; de rest volgt.',
+          ],
+          why: [
+            'Een feit roept minder verdediging op dan een oordeel, en het effect laat zien waarom het ertoe doet. Door daarna hun kijk te vragen, maak je het een gesprek en geen verwijt.',
+          ],
+          simpler: [
+            'Denk aan een vriend die vaak te laat komt. “Je bent onbetrouwbaar” sluit hem af. “Je kwam gisteren twintig minuten later en ik stond in de kou; hoe zie jij dat?” opent een gesprek. Het feit, het effect en dan zijn kant.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'client',
+          title: 'Conflict met de klant',
+          teach: [
+            'Met de klant: als een manager je project de schuld geeft, verdedig je dan niet in de zaal. “Ik hoor dat je niet tevreden bent over hoe dit loopt. Kunnen we morgen twintig minuten nemen om het door te lopen?”\n\nGebruik dan dezelfde vier stappen. Weet je niet wat je moet doen, haal de mensen dan uit elkaar, praat met ieder apart, en vraag een senior collega voordat je iets doet.',
+          ],
+          why: [
+            'Verdedigen voor publiek maakt van de kritiek een gezichtskwestie, waarop niemand meer toegeeft. Een apart gesprek geeft de manager ruimte om zonder gezichtsverlies zijn zorg te vertellen.',
+          ],
+          simpler: [
+            'Denk aan een ober die in een vol restaurant te horen krijgt dat de soep koud is. Weerspreekt hij het luid, dan ontstaat ruzie. Zegt hij “ik haal een warme en kom zo bij u terug”, dan is het binnen een minuut opgelost.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant bij een zuivelfabriek. De productiemanager en de onderhoudsmanager botsen in je weekoverleg. Productie: “Geen stops meer op lijn 1, we lopen achter.” Onderhoud: “Dan gaat hij stuk, en dat is erger.”\n\nJe stopt de discussie en praat met ieder apart. Het belang van productie: elke donderdag gaat er een grote order naar een retailer (supermarktketen). Het belang van onderhoud: drie uur per week om versleten afdichtingen te vervangen voordat ze falen.',
+            ask: 'Welk gedeeld belang benoem je als je ze weer bij elkaar brengt, en welke optie leg je op tafel?',
+            reveal: 'Gedeeld belang: “Jullie willen allebei dat lijn 1 donderdag betrouwbaar draait.” Productie vreest een gemiste levering; onderhoud vreest een storing waardoor die levering ook mislukt.\n\nOptie: een stop van drie uur op vrijdagochtend, de dag na de donderdaglevering. Beslis op objectieve criteria: spreek af het vier weken te proberen en dan naar stilstanduren en gemiste leveringen te kijken, niet naar wie het hardst riep.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant bij een zuivelfabriek. De productiemanager en de onderhoudsmanager botsen in je weekoverleg. Productie: “Geen stops meer op lijn 1, we lopen achter.” Onderhoud: “Dan gaat hij stuk, en dat is erger.”\n\nJe stopt de discussie en praat met ieder apart. Het belang van productie: elke donderdag gaat er een grote order naar een retailer (supermarktketen). Het belang van onderhoud: drie uur per week om versleten afdichtingen te vervangen voordat ze falen.',
-        ask: 'Welk gedeeld belang benoem je als je ze weer bij elkaar brengt, en welke optie leg je op tafel?',
-        reveal: 'Gedeeld belang: “Jullie willen allebei dat lijn 1 donderdag betrouwbaar draait.” Productie vreest een gemiste levering; onderhoud vreest een storing waardoor die levering ook mislukt.\n\nOptie: een stop van drie uur op vrijdagochtend, de dag na de donderdaglevering. Beslis op objectieve criteria: spreek af het vier weken te proberen en dan naar stilstanduren en gemiste leveringen te kijken, niet naar wie het hardst riep.',
-      },
       said: 'Wat je hoort in projecten: “Als onderhoud gewoon zijn werk had gedaan, hadden we dit hele project niet nodig gehad.”',
       recall: [
         {
@@ -901,6 +1943,30 @@ export default {
           answer: 'Erkennen dat hij ontevreden is en voorstellen morgen twintig minuten door te lopen',
           close: 'Vragen waar hij ontevreden over is en dat meteen in het weekoverleg doorlopen',
           why: 'Je verdedigt je niet in de zaal en laat zien dat je het serieus neemt. Meteen doorlopen in het overleg is goed als de voorzitter het vraagt en iedereen erbij hoort, maar het blijft dan in het openbaar.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je helpt twee teamleden die botsen over een onderhoudsstop. Koppel elk begrip aan wat het in dit conflict betekent.',
+          kind: 'match',
+          pairs: [
+            ['Standpunt', '“Geen stops meer door de week.”'],
+            ['Belang', '“We mogen de donderdaglevering niet missen.”'],
+            ['Objectief criterium', 'Stilstanduren en gemiste leveringen, vooraf afgesproken'],
+            ['BATNA', 'Een storing voor onderhoud en een gemiste levering voor productie'],
+          ],
+          why: 'Het standpunt zegt wat, het belang zegt waarom; het criterium is een feit dat beide accepteren, en de BATNA is wat er zonder afspraak dreigt.',
+        },
+        {
+          q: 'Je gaat het lastige gesprek over de te late data voeren. Zet de stappen in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Benoem wat je zag, feitelijk',
+            'Benoem het effect van het gedrag',
+            'Vraag naar hun kijk en luister',
+            'Spreek samen de volgende stap af',
+          ],
+          why: 'Eerst het feit, dan het effect, dan hun kijk. Pas daarna spreek je de volgende stap samen af.',
         },
       ],
       situation: {
@@ -946,19 +2012,73 @@ export default {
           why: 'Bij 4 mensen zijn er 6 paren, bij 8 mensen 28. Het aantal lijnen groeit veel sneller dan het team.',
         },
       ],
-      teach: [
-        'Grotere projecten splitsen het werk in werkstromen (workstreams): deelteams met een eigen doel, zoals “planning”, “data” en “training”. Elke werkstroom heeft een werkstroomleider (workstream lead) die zijn eigen ritme draait en aan de projectleider rapporteert.\n\nDat houdt teams klein. Maar het verplaatst het risico naar de naden: wat de ene werkstroom oplevert, heeft de andere nodig.',
-        'Frederick Brooks liet in The Mythical Man-Month (1975) zien waarom grote teams traag worden. Het aantal communicatielijnen (communication channels) tussen mensen is n × (n − 1) / 2. Bij 4 mensen zijn dat er 6, bij 8 al 28, bij 15 al 105.\n\nDe wet van Brooks (Brooks’s law) zegt: extra mensen op een laat softwareproject maken het later. Buiten software geldt het als vuistregel.',
-        'Stuur daarom op de afhankelijkheden (dependencies): de plekken waar de ene werkstroom op de andere wacht. Zet ze op één bord: wie levert wat aan wie, voor welke datum. Bespreek alleen die in het wekelijkse leidersoverleg, niet de details van elke werkstroom.\n\nIn agile programma’s heet zo’n bord een programmabord (zie Opschalen: SAFe en verder).',
-        'Het overlegsysteem wordt dan zelf iets om te ontwerpen. Per werkstroom een stand-up; één leidersoverleg van 30 tot 45 minuten met alleen de werkstroomleiders; de stuurgroep zoals altijd. De rest krijgt een schriftelijke update.\n\nReken de kosten uit: 10 mensen die wekelijks anderhalf uur vergaderen, 30 weken lang, zijn 450 persoonsuren. Dat is een flink werkpakket.',
-        'Wat misgaat: alle werkstroomleiders én hun teams in één groot weekoverleg. Of werkstromen die elk groen zijn, terwijl het geheel rood is omdat de overdracht ertussen niet loopt.\n\nExperts verschillen over hoeveel werkstromen werkbaar zijn; in de praktijk worden vaak drie tot vijf genoemd, maar dat is een vuistregel. Een scherpe vraag in het leidersoverleg: “Waar wacht jouw werkstroom deze week op een ander?”',
+      parts: [
+        {
+          id: 'split',
+          title: 'Werkstromen en Brooks',
+          teach: [
+            'Grotere projecten splitsen het werk in werkstromen (workstreams): deelteams met een eigen doel, zoals “planning”, “data” en “training”. Elke werkstroom heeft een werkstroomleider (workstream lead) die zijn eigen ritme draait en aan de projectleider rapporteert.\n\nDat houdt teams klein. Maar het verplaatst het risico naar de naden: wat de ene werkstroom oplevert, heeft de andere nodig.',
+            'Frederick Brooks liet in The Mythical Man-Month (1975) zien waarom grote teams traag worden. Het aantal communicatielijnen (communication channels) tussen mensen is n × (n − 1) / 2. Bij 4 mensen zijn dat er 6, bij 6 mensen 15, bij 12 mensen al 66.\n\nDe wet van Brooks (Brooks’s law) zegt: extra mensen op een laat softwareproject maken het later. Buiten software geldt het als vuistregel.',
+          ],
+          why: [
+            'Een klein team heeft weinig paren om af te stemmen en blijft dus snel. Maar wat de teams van elkaar nodig hebben verdwijnt niet: het verschuift naar de plekken waar hun werk elkaar raakt, de naden.',
+            'Elk nieuw teamlid moet met iedereen afstemmen, dus het aantal paren groeit sneller dan het aantal mensen. Dat afstemmen kost tijd die van het werk af gaat.',
+          ],
+          simpler: [
+            'Denk aan een theaterproductie met een decorploeg, een lichtploeg en de acteurs. Elke groep werkt snel in zijn eigen hoek. Het misgaat waar de lichtploeg moet wachten tot het decor klaar is: op de overdracht.',
+            'Denk aan gasten op een feest die elk alle andere gasten willen begroeten. Met een paar gasten is dat zo gebeurd. Naarmate het feest groeit, nemen de begroetingen veel sneller toe dan de gasten, en gaat een groot deel van de avond op aan begroeten.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'seams',
+          title: 'Sturen op de naden',
+          teach: [
+            'Stuur daarom op de afhankelijkheden (dependencies): de plekken waar de ene werkstroom op de andere wacht. Zet ze op één bord: wie levert wat aan wie, voor welke datum. Bespreek alleen die in het wekelijkse leidersoverleg, niet de details van elke werkstroom.\n\nIn agile programma’s, waar meerdere teams in korte rondes samenwerken, heet zo’n bord een programmabord.',
+          ],
+          why: [
+            'De leider van een werkstroom ziet zijn eigen naden niet altijd, want die liggen buiten zijn team. Een gedeeld bord maakt zichtbaar wie wacht en wie moet leveren.',
+          ],
+          simpler: [
+            'Denk aan een estafette. De snelheid van elke loper doet er minder toe dan of het stokje goed wordt doorgegeven. Een trainer let daarom vooral op de wisselvakken en niet op hoe hard iedereen apart rent.',
+          ],
+          ask: ['r2', 'c2', 'c3'],
+        },
+        {
+          id: 'misses',
+          title: 'Als het geheel rood is',
+          teach: [
+            'Wat misgaat: alle werkstroomleiders én hun teams in één groot weekoverleg. Of werkstromen die elk groen zijn, terwijl het geheel rood is omdat de overdracht ertussen niet loopt.\n\nExperts verschillen over hoeveel werkstromen werkbaar zijn; in de praktijk worden vaak drie tot vijf genoemd, maar dat is een vuistregel. Een scherpe vraag in het leidersoverleg: “Waar wacht jouw werkstroom deze week op een ander?”',
+          ],
+          why: [
+            'Een status per werkstroom meet alleen de binnenkant. Wacht de ene op de andere, dan is niemand schuldig en meldt dus niemand rood, terwijl het programma stilstaat.',
+          ],
+          simpler: [
+            'Denk aan een bouwplaats waar de metselaars, de loodgieters en de schilders elk zeggen dat ze op schema zijn. Toch kan de schilder niet beginnen, omdat de loodgieter nog niet klaar is. Samen zijn ze te laat.',
+          ],
+          ask: ['r3', 'c5'],
+        },
+        {
+          id: 'system',
+          title: 'Het overlegsysteem ontwerpen',
+          teach: [
+            'Het overlegsysteem wordt dan zelf iets om te ontwerpen. Een stand-up is een kort overleg, staand; de stuurgroep is het overleg met de sponsor. Per werkstroom een stand-up; één leidersoverleg van 30 tot 45 minuten met alleen de werkstroomleiders; de stuurgroep zoals altijd. De rest krijgt een schriftelijke update.\n\nReken de kosten uit: aantal mensen × uren per overleg × aantal weken. Dat loopt snel op tot een flink werkpakket.',
+          ],
+          why: [
+            'Elk overleg kost de uren van alle aanwezigen, dus een groot weekoverleg is een dure post. Door alleen de leiders te laten overleggen, houd je de uren voor het werk zelf.',
+          ],
+          simpler: [
+            'Denk aan een krant waar de hele redactie elke week een lange vergadering heeft. Daar gaan veel uren in zitten. Overlegt elke sectie kort en komen alleen de sectiehoofden samen, dan blijft er tijd over om te schrijven.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant bij een netbeheerder, in een programma om de werkvoorbereiding te verbeteren. Drie werkstromen: planning (5 mensen), data (3 mensen) en training (3 mensen). Iedereen zit nu in één weekoverleg van 90 minuten: 11 mensen, plus jij en de projectleider. De datastroom levert de nieuwe klusgegevens die de planners nodig hebben voor hun pilot. Die levering is al twee keer geschoven, maar elke werkstroom meldt groen.',
+            ask: 'Hoe richt jij het overlegsysteem opnieuw in, en hoe vang je de vertraagde levering op?',
+            reveal: 'Elke werkstroom krijgt een eigen korte stand-up. Het weekoverleg wordt een leidersoverleg van 45 minuten met de drie werkstroomleiders, de projectleider en jij. De anderen krijgen op vrijdag een schriftelijke update.\n\nZet de afhankelijkheden op één bord, met de datalevering voor de planningspilot bovenaan: wie levert, wat, wanneer. Die levering krijgt een eigen status. Schuift hij opnieuw, dan is het programma oranje, ook al melden de werkstromen groen.',
+          },
+          ask: ['r1', 'c1', 'c4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant bij een netbeheerder, in een programma om de werkvoorbereiding te verbeteren. Drie werkstromen: planning (5 mensen), data (3 mensen) en training (3 mensen). Iedereen zit nu in één weekoverleg van 90 minuten: 11 mensen, plus jij en de projectleider. De datastroom levert de nieuwe klusgegevens die de planners nodig hebben voor hun pilot. Die levering is al twee keer geschoven, maar elke werkstroom meldt groen.',
-        ask: 'Hoe richt jij het overlegsysteem opnieuw in, en hoe vang je de vertraagde levering op?',
-        reveal: 'Elke werkstroom krijgt een eigen korte stand-up. Het weekoverleg wordt een leidersoverleg van 45 minuten met de drie werkstroomleiders, de projectleider en jij. De anderen krijgen op vrijdag een schriftelijke update.\n\nZet de afhankelijkheden op één bord, met de datalevering voor de planningspilot bovenaan: wie levert, wat, wanneer. Die levering krijgt een eigen status. Schuift hij opnieuw, dan is het programma oranje, ook al melden de werkstromen groen.',
-      },
       said: 'Wat je hoort in projecten: “Mijn werkstroom ligt op schema. Dat zij op ons wachten, is hun probleem.”',
       recall: [
         {
@@ -990,6 +2110,82 @@ export default {
           answer: 'Oranje: de overdracht tussen de werkstromen loopt niet',
           close: 'Rood, want twee keer schuiven wijst op een structureel probleem',
           why: 'Het geheel kan rood zijn terwijl elk deel groen is; de overdracht verdient een eigen status. Rood wint zodra blijkt dat de leiders het niet zelf kunnen oplossen en de stuurgroep moet ingrijpen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Twee kleine teams van 4 mensen worden samengevoegd tot één team van 8. Wat gebeurt er met het aantal communicatielijnen?',
+          kind: 'mc',
+          options: [
+            'Het verdubbelt van 6 per team naar 12 voor het geheel',
+            'Het stijgt van 12 voor de twee teams samen naar 28',
+            'Het blijft gelijk, want de mensen zijn dezelfde',
+            'Het halveert, want er is nu één leider',
+          ],
+          answer: 'Het stijgt van 12 voor de twee teams samen naar 28',
+          why: 'Twee teams van 4 hebben samen 12 lijnen; één team van 8 heeft er 28. De extra lijnen zitten tussen de twee groepen.',
+        },
+        {
+          q: 'Je legt het overlegsysteem van een programma uit. Koppel elk overleg aan wie erbij zit.',
+          kind: 'match',
+          pairs: [
+            ['Stand-up van een werkstroom', 'Het team van die werkstroom'],
+            ['Leidersoverleg', 'De werkstroomleiders en de projectleider'],
+            ['Stuurgroep', 'De sponsor en de senior managers'],
+            ['Schriftelijke update', 'De overige betrokkenen, per mail'],
+          ],
+          why: 'Elk niveau krijgt een eigen overleg, zodat niet iedereen bij alles zit.',
+        },
+        {
+          q: 'Welke dingen horen op het afhankelijkhedenbord van het programma? Kies alle goede.',
+          kind: 'all',
+          options: [
+            'Het detailplan van de werkstromen, taak voor taak',
+            'Wie wat aan welke andere werkstroom levert',
+            'De datum waarvoor die levering nodig is',
+            'Welke levering al geschoven is en wie erop wacht',
+          ],
+          answers: [
+            'Wie wat aan welke andere werkstroom levert',
+            'De datum waarvoor die levering nodig is',
+            'Welke levering al geschoven is en wie erop wacht',
+          ],
+          why: 'Het bord laat de naden zien: wie levert, wanneer en wie wacht. De details horen bij de werkstroom zelf.',
+        },
+        {
+          q: 'Een leider zegt in het leidersoverleg: “Wij liggen op schema.” Welke vraag stel je dan?',
+          kind: 'mc',
+          options: [
+            'Waar wacht jouw werkstroom deze week op een ander?',
+            'Kun je het detailplan van je werkstroom laten zien?',
+            'Hoeveel uur heeft je team deze week gewerkt?',
+            'Hoeveel taken heeft je team nog open?',
+          ],
+          answer: 'Waar wacht jouw werkstroom deze week op een ander?',
+          why: 'Het risico zit op de naden. Deze vraag haalt de afhankelijkheden boven, ook als de werkstroom zelf groen is.',
+        },
+        {
+          q: 'Je richt het overlegsysteem van een programma opnieuw in. Zet de stappen op volgorde.',
+          kind: 'order',
+          items: [
+            'Zet de afhankelijkheden op één bord',
+            'Geef elke werkstroom een korte eigen stand-up',
+            'Maak een leidersoverleg met alleen de werkstroomleiders',
+            'Stuur de rest een schriftelijke update',
+          ],
+          why: 'Eerst maak je de naden zichtbaar, dan geef je elk niveau zijn overleg, en wie nergens bij hoeft, leest de update.',
+        },
+        {
+          q: 'Elke werkstroom meldt groen, maar de levering van de ene aan de andere is geschoven. Wat is het beste antwoord van de projectleider?',
+          kind: 'mc',
+          options: [
+            'De overdracht een eigen status geven en die meewegen in het geheel',
+            'De werkstromen op groen laten staan, want de delen zijn op koers',
+            'De werkstroomleiders vragen hun eigen status te verlagen',
+            'De levering uit het programmabord halen om de status te beperken',
+          ],
+          answer: 'De overdracht een eigen status geven en die meewegen in het geheel',
+          why: 'Het geheel kan rood zijn terwijl elk deel groen is. De overdracht verdient een eigen status, zodat niemand het kan verbergen.',
         },
       ],
       situation: {
@@ -1035,17 +2231,77 @@ export default {
           why: 'Een risico kan gebeuren; een issue is al gebeurd of gebeurt nu. Deze vertraging is een feit.',
         },
       ],
-      teach: [
-        'Een issue is een probleem dat nu speelt en actie vraagt: een late levering, een zieke sleutelpersoon, een systeem dat niet werkt. Een risico is iets dat misschien gaat gebeuren. Risico’s houd je bij in de risicolijst uit de module Plannen.\n\nAls een risico werkelijkheid wordt, verhuist het van de risicolijst naar de issuelog. Een issue dat de scope verandert, wordt bovendien een wijzigingsverzoek. Issues spelen in elke fase van DMAIC, het meest in Improve, als de oplossing wordt ingevoerd.',
-        'De issuelog (issue log) is de lijst van alle open problemen. Per issue: nummer, datum, korte omschrijving, gevolg, prioriteit, eigenaar, de volgende actie en een datum. Hij wordt elke week in het teamoverleg doorgelopen, niet alleen in de stuurgroep.\n\nPRINCE2 maakt nog onderscheid tussen soorten issues: een verzoek tot wijziging, een product dat niet aan de afspraak voldoet, en overige problemen of zorgen.',
-        'Elk issue heeft één eigenaar: de persoon die zorgt dat het opgelost wordt, niet per se degene die het werk doet. “Het team” of “IT” is geen eigenaar; een naam wel.\n\nGeef elk issue een prioriteit. Kijk naar het gevolg (wat gebeurt er als het blijft liggen?) en de urgentie (hoe snel wordt het erger?). Een issue dat de volgende mijlpaal raakt, gaat voor.',
-        'Houd bij hoe oud issues zijn. Een issue dat drie weken openstaat zonder nieuwe actie, is geen issue meer, het is een besluit dat niemand neemt. Dan hoort het bij de sponsor.\n\nEen handig getal: welk deel van de open issues is over de datum? Staat een kwart over de datum, dan werkt de log niet.',
-        'Wat misgaat: een log met zestig regels waarvan niemand weet welke er nog toe doen. Of issues die alleen in mails staan, zodat ze verdwijnen als iemand op vakantie gaat.\n\nHoud het klein: sluit issues hardop en zichtbaar. Een scherpe vraag in elk teamoverleg: “Welk issue houdt ons deze week het meest tegen, en wie is de eigenaar?”',
+      parts: [
+        {
+          id: 'risk',
+          title: 'Risico of issue',
+          teach: [
+            'Een issue is een probleem dat nu speelt en actie vraagt: een late levering, een zieke sleutelpersoon, een systeem dat niet werkt. Een risico is iets dat misschien gaat gebeuren. Risico’s houd je bij in de risicolijst, de lijst van mogelijke problemen die je bij het plannen opstelt.',
+            'Als een risico werkelijkheid wordt, verhuist het van de risicolijst naar de issuelog. Een issue dat de scope verandert, wordt bovendien een wijzigingsverzoek. Issues spelen in elke fase van DMAIC, de vijf stappen van een verbeterproject (Define, Measure, Analyse, Improve, Control), het meest in Improve, als de oplossing wordt ingevoerd.',
+          ],
+          why: [
+            'Bij een risico kun je nog voorkomen of voorbereiden, bij een issue is het al te laat voor voorkomen en moet je oplossen. Daarom heeft elk een eigen lijst en aanpak.',
+            'Een risico is een kans; zodra het gebeurd is, is het een concreet probleem met een eigenaar en een actie nodig. De meeste problemen komen boven in Improve, omdat de oplossing dan voor het eerst in gebruik komt.',
+          ],
+          simpler: [
+            'Denk aan het weerbericht: “morgen kans op regen” is een risico, je neemt een paraplu mee. Staat je gezelschap eenmaal in de stromende regen, dan is het een issue: je moet nu ergens schuilen.',
+            'Denk aan een lijst met dingen die mis kunnen gaan op vakantie. Als de auto echt stukgaat, schrijf je hem niet meer op de lijst van zorgen maar op een lijstje met wat je nu moet regelen. Een risico wordt dan een issue.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'log',
+          title: 'De issuelog en eigenaar',
+          teach: [
+            'De issuelog (issue log) is de lijst van alle open problemen. Per issue: nummer, datum, korte omschrijving, gevolg, prioriteit, eigenaar, de volgende actie en een datum. Hij wordt elke week in het teamoverleg doorgelopen, niet alleen in de stuurgroep, het overleg met de sponsor.\n\nPRINCE2, een veelgebruikte projectmethode, maakt nog onderscheid tussen soorten issues: een verzoek tot wijziging, een product dat niet aan de afspraak voldoet, en overige problemen of zorgen.',
+            'Elk issue heeft één eigenaar: de persoon die zorgt dat het opgelost wordt, niet per se degene die het werk doet. “Het team” of “IT” is geen eigenaar; een naam wel.\n\nGeef elk issue een prioriteit. Kijk naar het gevolg (wat gebeurt er als het blijft liggen?) en de urgentie (hoe snel wordt het erger?). Een issue dat de volgende mijlpaal raakt, gaat voor.',
+          ],
+          why: [
+            'Een log met alle velden laat zien wie wat doet en tot wanneer, dus niets blijft vaag. Wekelijks doorlopen houdt hem actueel voordat een probleem groot wordt.',
+            'Wat van een groep is, is van niemand: iedereen verwacht dat een ander opbelt. Eén naam maakt duidelijk wie het moet najagen, en wie dat is, kan erop worden aangesproken.',
+          ],
+          simpler: [
+            'Denk aan een klussenlijst op de koelkast: wat, wie, voor wanneer. Elke zaterdag loop je hem samen langs. Zo blijft het kapotte kraantje niet maanden liggen omdat iedereen denkt dat een ander het doet.',
+            'Denk aan een straat waar de lantaarnpaal kapot is. Als iedere buurman denkt dat een ander het meldt, gebeurt er niks. Wijst de buurtvereniging één persoon aan, dan is het binnen een dag geregeld.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'old',
+          title: 'Oude issues horen bij de sponsor',
+          teach: [
+            'Houd bij hoe oud issues zijn. Een issue dat drie weken openstaat zonder nieuwe actie, is geen issue meer, het is een besluit dat niemand neemt. Dan hoort het bij de sponsor, de senior manager die eigenaar is van doel en budget.',
+          ],
+          why: [
+            'Als het team het in drie weken niet kon oplossen, ontbreekt iets wat het team niet zelf kan geven: een besluit, geld of een prioriteit. Alleen de sponsor kan dat leveren.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe collega die op een laptop wacht. De helpdesk wordt een keer gevraagd, twee keer, en na drie weken is er niets. Een derde verzoek helpt niet: de helpdesk kan de aanschaf niet goedkeuren. Je moet naar wie het budget beheert en kan beslissen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je bent junior Lean-consultant bij een frisdrankfabriek, in een project om stilstand op lijn 2 te verminderen. Maandag in het teamoverleg komen drie problemen boven.\n\nDe nieuwe tellers op de vulmachine geven verkeerde cijfers: gevolg, de nulmeting klopt niet. Eigenaar: de chef technische dienst, actie: leverancier bellen, voor woensdag. De operator die de stilstand bijhield, is drie weken ziek: eigenaar de ploegleider, actie: een vervanger inwerken, voor vrijdag. De koffieautomaat in de kantine is kapot: geen projectissue.\n\nJe zet de twee in de issuelog. De tellers krijgen prioriteit hoog, want ze raken de mijlpaal “nulmeting klaar” over twee weken.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'health',
+          title: 'Gezonde log, valkuilen',
+          teach: [
+            'Een handig getal: welk deel van de open issues is over de datum? Staat een kwart over de datum, dan werkt de log niet.\n\nWat misgaat: een log met zestig regels waarvan niemand weet welke er nog toe doen. Of issues die alleen in mails staan, zodat ze verdwijnen als iemand op vakantie gaat.',
+            'Houd het klein: sluit issues hardop en zichtbaar. Een scherpe vraag in elk teamoverleg: “Welk issue houdt ons deze week het meest tegen, en wie is de eigenaar?”',
+          ],
+          why: [
+            'Het aandeel over de datum meet of afspraken worden nagekomen, zonder elke regel te lezen. Een lange log of losse mails verbergen dat, zodat issues pas opvallen als het te laat is.',
+            'Zichtbaar sluiten laat zien dat de log werkt en houdt hem kort. De vraag dwingt tot één prioriteit met één naam, in plaats van een lijst waar iedereen maar wat uitkiest.',
+          ],
+          simpler: [
+            'Denk aan een treinregeling. Rijdt een kwart van de treinen te laat, dan weet je dat het systeem niet werkt, zonder elke trein na te lopen. Het aandeel over de datum zegt hetzelfde over een log.',
+            'Denk aan een mailbox die je elke dag leegmaakt. De paar berichten die overblijven vallen op en je ziet meteen waar een antwoord op moet. Issues zichtbaar sluiten houdt de log net zo helder.',
+          ],
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Je bent junior Lean-consultant bij een frisdrankfabriek, in een project om stilstand op lijn 2 te verminderen. Maandag in het teamoverleg komen drie problemen boven.\n\nDe nieuwe tellers op de vulmachine geven verkeerde cijfers: gevolg, de nulmeting klopt niet. Eigenaar: de chef technische dienst, actie: leverancier bellen, voor woensdag. De operator die de stilstand bijhield, is drie weken ziek: eigenaar de ploegleider, actie: een vervanger inwerken, voor vrijdag. De koffieautomaat in de kantine is kapot: geen projectissue.\n\nJe zet de twee in de issuelog. De tellers krijgen prioriteit hoog, want ze raken de mijlpaal “nulmeting klaar” over twee weken.',
-      },
       said: 'Wat je hoort in projecten: “Dat probleem kennen we al maanden. Daar wordt aan gewerkt.”',
       recall: [
         {
@@ -1073,6 +2329,30 @@ export default {
           options: ['Bij de sponsor, want er ontbreekt een besluit dat niemand neemt', 'Bij de ploegleider, die het issue beter moet opvolgen', 'Bij het team, met een nieuwe actie voor volgende week', 'In de risicolijst, want het speelt kennelijk nog niet echt'],
           answer: 'Bij de sponsor, want er ontbreekt een besluit dat niemand neemt',
           why: 'Een issue dat drie weken zonder actie openstaat is een besluit dat niemand neemt; dan hoort het bij de sponsor. Een nieuwe actie voor het team herhaalt wat al drie weken niet werkt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je loopt de problemen van het project langs. Koppel elk probleem aan wat je ermee doet.',
+          kind: 'match',
+          pairs: [
+            ['Een leverancier kan misschien later leveren', 'Op de risicolijst zetten'],
+            ['De leverancier meldt dat de levering twee weken later komt', 'In de issuelog zetten, met een eigenaar'],
+            ['Het issue vraagt een uitbreiding van de scope', 'Ook een wijzigingsverzoek indienen'],
+            ['Een issue staat drie weken open zonder nieuwe actie', 'Bij de sponsor neerleggen als open besluit'],
+          ],
+          why: 'Een risico kan nog gebeuren en blijft op de risicolijst; een issue gebeurt nu en gaat in de log, met een eigenaar.',
+        },
+        {
+          q: 'Er komt een nieuw issue binnen. Zet de stappen in een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Zet het issue in de log met nummer en datum',
+            'Wijs één eigenaar met een naam aan',
+            'Bepaal de prioriteit op gevolg en urgentie',
+            'Spreek de volgende actie en een datum af',
+          ],
+          why: 'Eerst leg je het vast, dan maak je het van iemand, dan bepaal je hoe belangrijk het is en wat de volgende stap is.',
         },
       ],
       situation: {
@@ -1118,17 +2398,77 @@ export default {
           why: 'Het maakt van vage twijfel een concrete voorwaarde, of laat zien dat geen enkele data het besluit verandert.',
         },
       ],
-      teach: [
-        'Kom met opties en een advies, niet met een probleem. Een advies is de optie die jij aanraadt, met de reden. Geef twee of drie echte opties, de besluitcriteria die tellen (kosten, tijd, risico, impact op mensen), en de voor- en nadelen. Zet erbij wat er gebeurt als er niet besloten wordt.\n\nEén A4. Op een goed A4 beslist een manager in tien minuten; een vage vraag kost drie overleggen.',
-        'Houd een besluitenlijst bij: datum, besluit, wie besliste, waarom, en welke alternatieven afvielen. Dat kost twee minuten per besluit.\n\nAls in maand vier iemand zegt “wie heeft dat eigenlijk besloten?”, open je de lijst in plaats van de discussie opnieuw te voeren. Zet hem waar iedereen hem ziet, bijvoorbeeld als tabblad in het projectbestand.',
-        'Spreek aan het begin een escalatieroute af: de niveaus waarlangs een vastgelopen besluit gaat, team, projecteigenaar, sponsor, met een termijn per niveau. “Als we er vrijdag niet uit zijn, gaat het naar de sponsor.” Escaleer het besluit, niet de persoon.\n\nVertel de betrokkenen dat je gaat escaleren voordat je het doet. En zet een standaardoptie, wat er gebeurt als niemand beslist: “Als er op de 15e geen besluit is, gaan we door met optie A.”',
-        'De mensenkant: managers schuiven besluiten door omdat ze bang zijn het fout te doen, of omdat iemand boven hen het er niet mee eens is. Vraag: “Wat zou je moeten zien om te beslissen?” Is het antwoord vaag, vraag dan: “Wie moet zich hier nog meer goed bij voelen?”\n\nWeet jij niet welke optie de beste is, zeg dat dan en adviseer een kleine test.',
-        'Niet elk besluit verdient evenveel zorg. Jeff Bezos van Amazon (aandeelhoudersbrief, 2015) deelde besluiten in als eenrichtingsdeuren, moeilijk terug te draaien, en tweerichtingsdeuren, makkelijk ongedaan te maken. Neem die laatste snel, zo laag mogelijk in de organisatie.\n\nWat misgaat: het besluit dat twee keer genomen wordt, in de stuurgroep afgesproken en daarna op de gang weer opengebroken. Experts verschillen over consensus; velen kiezen “disagree and commit” (oneens zijn en toch meegaan), een uitdrukking van Intel die Bezos bij Amazon bekend maakte: open discussiëren, daarna draagt iedereen het besluit.',
+      parts: [
+        {
+          id: 'note',
+          title: 'Opties en een advies',
+          teach: [
+            'Kom bij de stuurgroep met opties en een advies, niet met een probleem. De stuurgroep is het overleg waarin de sponsor, de manager die het project betaalt, en een paar senior managers de grote besluiten nemen. Een advies is de optie die jij aanraadt, met de reden. Geef twee of drie echte opties, de besluitcriteria die tellen (kosten, tijd, risico, impact op mensen), en de voor- en nadelen. Zet erbij wat er gebeurt als er niet besloten wordt.',
+            'Eén A4. Op een goed A4 beslist een manager in tien minuten; een vage vraag kost drie overleggen.',
+          ],
+          why: [
+            'Een manager heeft weinig tijd en kiest sneller uit een kort rijtje dan hij een probleem uitzoekt. Wat uitstel kost, maakt van niets doen ook een keuze met een prijs.',
+            'Beperkte ruimte dwingt jou tot kiezen wat telt. Een lezer die alles op één bladzijde ziet, hoeft niet om meer uitleg te vragen.',
+          ],
+          simpler: [
+            'Denk aan een reisadviseur die vraagt “Waar wil je heen?” tegenover “Lissabon of Rome, ik raad Lissabon aan, en de aanbieding loopt vrijdag af.” Bij het tweede kies je in een minuut, en je weet dat wachten ook een keuze is.',
+            'Denk aan een menukaart van één kantje tegenover een boek met honderd gerechten. Met het kantje bestel je binnen een paar minuten, met het boek zit je er een uur over en vraag je de ober nog van alles.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'log',
+          title: 'De besluitenlijst',
+          teach: [
+            'Houd een besluitenlijst bij: datum, besluit, wie besliste, waarom, en welke alternatieven afvielen. Dat kost twee minuten per besluit.\n\nAls in maand vier iemand zegt “wie heeft dat eigenlijk besloten?”, open je de lijst in plaats van de discussie opnieuw te voeren. Zet hem waar iedereen hem ziet, bijvoorbeeld als tabblad in het projectbestand.',
+          ],
+          why: [
+            'Zonder opgeschreven reden vergeet iedereen later waarom een optie afviel en komt hij terug. Wie het kan aanwijzen, voorkomt dat afgesloten discussies opnieuw beginnen.',
+          ],
+          simpler: [
+            'Denk aan een vereniging die in de notulen heeft staan dat de contributie niet omhoog gaat vanwege het clubhuis. Een jaar later vraagt een lid er weer naar: het antwoord staat er, en niemand hoeft het opnieuw uit te vechten.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'escalate',
+          title: 'Escaleren en de standaardoptie',
+          teach: [
+            'Spreek aan het begin een escalatieroute af: de niveaus waarlangs een vastgelopen besluit gaat, team, projecteigenaar, sponsor (de senior manager die doel en budget beheert), met een termijn per niveau. “Als we er vrijdag niet uit zijn, gaat het naar de sponsor.” Escaleer het besluit, niet de persoon.',
+            'Vertel de betrokkenen dat je gaat escaleren voordat je het doet. En zet een standaardoptie, wat er gebeurt als niemand beslist: “Als er op de 15e geen besluit is, gaan we door met optie A.”',
+          ],
+          why: [
+            'Als de route vooraf bekend is, voelt escaleren als de afspraak en niet als een aanval. Het besluit hoger leggen laat de mensen hun gezicht houden, een klacht over iemand niet.',
+            'Een standaardoptie houdt het project in beweging, want zwijgen is dan ook een uitkomst. Vooraf waarschuwen laat zien dat je niemand verrast of omzeilt.',
+          ],
+          simpler: [
+            'Denk aan een spel waarbij de regels zeggen: komen we er niet uit, dan beslist de scheidsrechter. Niemand neemt het de scheidsrechter kwalijk. Maar roep je de trainer van de tegenpartij erbij, dan is het ruzie.',
+            'Denk aan een groepsapp die zegt: “Reageert niemand voor vrijdag, dan boeken we de pizzeria.” Niemand hoeft te antwoorden en de avond gaat door. Wie een andere voorkeur heeft, moet nu voor vrijdag iets zeggen.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'people',
+          title: 'Twijfelende managers en deuren',
+          teach: [
+            'De mensenkant: managers schuiven besluiten door omdat ze bang zijn het fout te doen, of omdat iemand boven hen het er niet mee eens is. Vraag: “Wat zou je moeten zien om te beslissen?” Is het antwoord vaag, vraag dan: “Wie moet zich hier nog meer goed bij voelen?”\n\nWeet jij niet welke optie de beste is, zeg dat dan en adviseer een kleine test.',
+            'Niet elk besluit vraagt evenveel zorg. Jeff Bezos van Amazon (aandeelhoudersbrief, 2015) deelde besluiten in als eenrichtingsdeuren, moeilijk terug te draaien, en tweerichtingsdeuren, makkelijk ongedaan te maken. Neem die laatste snel, zo laag mogelijk in de organisatie.\n\nWat misgaat: het besluit dat twee keer genomen wordt, in de stuurgroep (de sponsor en managers) afgesproken en daarna op de gang weer opengebroken. Experts verschillen over consensus; velen kiezen “disagree and commit” (oneens zijn en toch meegaan), een uitdrukking van Intel die Bezos bekend maakte: open discussiëren, daarna draagt iedereen het besluit.',
+          ],
+          why: [
+            'Uitstel komt vaak door angst om te falen of door een onzichtbare tegenstander, niet door een tekort aan data. De vragen halen de echte voorwaarde of persoon naar voren, zodat je daarop kunt inspelen.',
+            'Een omkeerbaar besluit kost bij een fout weinig, dus wachten kost meer dan vergissen. Een besluit dat later weer opengaat, verspilt de tijd van iedereen die al had geknikt.',
+          ],
+          simpler: [
+            'Denk aan iemand die steeds zegt “ik ga erover nadenken” bij een autokoop. Vaak twijfelt hij niet aan de auto maar aan wat zijn partner ervan vindt. Vraag je naar die ander, dan komt het eigenlijke bezwaar op tafel.',
+            'Denk aan het verschuiven van een bank tegenover het slopen van een muur. Staat de bank verkeerd, dan schuif je hem morgen terug, dus probeer maar. Een muur zet je niet terug, dus daar neem je de tijd voor.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een kunststofverwerker komt het team er niet uit waar te beginnen: lijn 2 (meeste stilstand, 14% van de geplande productie-uren) of lijn 5 (kleinere verliezen, maar een teamleider die graag wil). Je schrijft één A4.\n\nOptie A, lijn 2: grootste besparing, ongeveer 90.000 euro per jaar, maar de ploegleider daar is sceptisch. Optie B, lijn 5: ongeveer 40.000, snelle start, gemotiveerd team. Optie C: vier weken op lijn 5 laten zien dat de aanpak werkt, dan lijn 2.\n\nAdvies: C, omdat een zichtbaar succes op lijn 5 helpt om lijn 2 te overtuigen. Geen besluit voor vrijdag, dan start het team met C. De operations manager kiest C in het overleg, en jij zet het met de reden in de besluitenlijst.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een kunststofverwerker komt het team er niet uit waar te beginnen: lijn 2 (meeste stilstand, 14% van de geplande productie-uren) of lijn 5 (kleinere verliezen, maar een teamleider die graag wil). Je schrijft één A4.\n\nOptie A, lijn 2: grootste besparing, ongeveer 90.000 euro per jaar, maar de ploegleider daar is sceptisch. Optie B, lijn 5: ongeveer 40.000, snelle start, gemotiveerd team. Optie C: vier weken op lijn 5 laten zien dat de aanpak werkt, dan lijn 2.\n\nAdvies: C, omdat een zichtbaar succes op lijn 5 helpt om lijn 2 te overtuigen. Geen besluit voor vrijdag, dan start het team met C. De operations manager kiest C in het overleg, en jij zet het met de reden in de besluitenlijst.',
-      },
       said: 'Wat je hoort in projecten: “Laten we dit even offline oppakken en er volgende week op terugkomen.”',
       recall: [
         {
@@ -1154,6 +2494,46 @@ export default {
           options: ['Het maakt zichtbaar wat er gebeurt als niemand voor de deadline beslist', 'Het vervangt een besluit van de sponsor, zodat die niets meer hoeft te doen', 'Het houdt de notitie korter, omdat de andere opties dan wegvallen', 'Het legt vast wie verantwoordelijk is als optie A verkeerd uitpakt'],
           answer: 'Het maakt zichtbaar wat er gebeurt als niemand voor de deadline beslist',
           why: 'Een standaardoptie houdt het project in beweging en maakt uitstel zichtbaar. Ze vervangt het besluit niet en wijst geen schuldige aan.',
+        },
+        {
+          q: 'Welk besluit neem je het best snel en zo laag mogelijk in de organisatie?',
+          options: [
+            'Een tweerichtingsdeur: een besluit dat je makkelijk ongedaan kunt maken',
+            'Een eenrichtingsdeur: een besluit dat moeilijk terug te draaien is',
+            'Een besluit waar de sponsor al een sterke mening over heeft',
+            'Een besluit met grote gevolgen voor de planning van het project',
+          ],
+          answer: 'Een tweerichtingsdeur: een besluit dat je makkelijk ongedaan kunt maken',
+          why: 'Bij een omkeerbaar besluit kost een vergissing weinig, dus snelheid wint. Moeilijk terug te draaien besluiten verdienen meer zorg.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je bereidt een besluit voor de stuurgroep voor. Welke dingen horen in de notitie of erbij? Kies alle goede.',
+          kind: 'all',
+          options: [
+            'Het probleem en de oorzaken, zonder opties',
+            'Twee of drie echte opties met de besluitcriteria',
+            'Je eigen advies met de reden',
+            'Wat er gebeurt als er niet besloten wordt',
+          ],
+          answers: [
+            'Twee of drie echte opties met de besluitcriteria',
+            'Je eigen advies met de reden',
+            'Wat er gebeurt als er niet besloten wordt',
+          ],
+          why: 'Een goed A4 geeft opties, criteria, advies en de prijs van uitstel. Alleen het probleem is nog geen besluit.',
+        },
+        {
+          q: 'Je regelt hoe besluiten lopen. Koppel elk hulpmiddel aan wat het doet.',
+          kind: 'match',
+          pairs: [
+            ['Besluitenlijst', 'Laat later zien wie wat besliste en waarom'],
+            ['Escalatieroute', 'Zegt welk niveau een vastgelopen besluit krijgt en na welke termijn'],
+            ['Standaardoptie', 'Bepaalt wat er gebeurt als niemand beslist'],
+            ['Besluitnotitie', 'Zet opties, criteria en advies op één A4'],
+          ],
+          why: 'Elk hulpmiddel haalt een ander stuk van het uitstel weg: onduidelijkheid, vastlopen, stilstand en vage vragen.',
         },
       ],
       situation: {
@@ -1199,20 +2579,68 @@ export default {
           why: 'Tier-overleg is gebouwd op vaste escalatie: wat de ene laag niet kan oplossen, gaat snel naar de volgende.',
         },
       ],
-      teach: [
-        'In Lean-fabrieken draait de dagelijkse sturing (daily management) op tier-overleg (tiered meetings): korte, gekoppelde overleggen op vaste tijden. Tier 1 bij het bord van het team aan het begin van de dienst, tier 2 voor de afdeling, tier 3 voor de fabrieksleiding. Elk overleg duurt vaak 10 tot 20 minuten; bronnen verschillen.\n\nHet doel is niet praten maar escaleren: problemen gaan in uren omhoog, niet in weken.',
-        'Je kunt dat in een project toepassen. Tier 1 is de stand-up van een werkstroom, tier 2 het overleg van de projectleider met de werkstroomleiders, tier 3 de sponsor of stuurgroep.\n\nHet hart is een escalatieregel: hoe lang een issue op een laag mag blijven. Bijvoorbeeld: één werkdag op tier 1, twee op tier 2, dan naar tier 3. Een issue zit dan nooit langer dan drie werkdagen vast voordat de sponsor het ziet.',
-        'Visueel management (visual management) maakt dat zichtbaar: borden waarop iedereen in één oogopslag ziet hoe het gaat, met rood en groen, open acties en hun ouderdom.\n\nEen obeya (Japans voor “grote kamer”) is een ruimte waar alle borden van een project of programma samen hangen. Toyota ontwikkelde het voor productontwikkeling; de Prius-hoofdingenieur Takeshi Uchiyamada wordt genoemd als bedenker. Teams kunnen het ook digitaal doen.',
-        'Wat het tier-overleg werkend houdt: tier 2 behandelt alleen wat tier 1 niet kon oplossen, anders wordt het een tweede tier 1. En een hogere laag stuurt altijd antwoord terug naar beneden, ook als het antwoord “nee” is. Zonder terugkoppeling stoppen mensen met escaleren.\n\nMeet hoe lang het duurt van escalatie tot oplossing. Dat getal zegt meer over het systeem dan het aantal overleggen.',
-        'Wat misgaat: borden die na drie maanden niemand meer bijwerkt, of een tier 3 die elke escalatie ziet als falen van tier 1. Dan escaleert niemand meer en verstoppen problemen zich.\n\nExperts verschillen over hoe strak de regels moeten zijn. Sommigen werken met vaste uren, anderen met “zodra je vastzit”. Een scherpe vraag aan het team: “Welk probleem had gisteren al een laag hoger moeten liggen?”',
+      parts: [
+        {
+          id: 'rule',
+          title: 'Tier-overleg en de regel',
+          teach: [
+            'In Lean-fabrieken draait de dagelijkse sturing (daily management) op tier-overleg (tiered meetings): korte, gekoppelde overleggen op vaste tijden. Tier 1 bij het bord van het team aan het begin van de dienst, tier 2 voor de afdeling, tier 3 voor de fabrieksleiding. Elk overleg duurt vaak 10 tot 20 minuten; bronnen verschillen.\n\nHet doel is niet praten maar escaleren: problemen gaan in uren omhoog, niet in weken.',
+            'Je kunt dat in een project toepassen. Tier 1 is de stand-up van een werkstroom, tier 2 het overleg van de projectleider met de werkstroomleiders, tier 3 de sponsor of stuurgroep. (Een stand-up is een kort overleg, staand; een werkstroom een deelteam met een eigen doel; de stuurgroep het overleg met de sponsor.)\n\nHet hart is een escalatieregel: hoe lang een issue op een laag mag blijven. Bijvoorbeeld: één werkdag op tier 1, twee op tier 2, dan naar tier 3.',
+          ],
+          why: [
+            'Een vast tijdstip betekent dat een probleem de volgende ronde al een laag hoger ligt, ook als niemand erom vraagt. Zo blijft het niet liggen tot iemand er toevallig over begint.',
+            'Een tijdslimiet per laag maakt het maximale wachten voorspelbaar: de dagen tellen op. Zonder limiet kan elke laag nog even proberen, en dat is hoe een probleem weken wegzakt.',
+          ],
+          simpler: [
+            'Denk aan een scoutingkamp. Elke ochtend melden de patrouilleleiders aan de troepleider wat ze in hun patrouille niet konden oplossen, en de troepleider brengt wat te groot is naar de kampleiding. Elke ronde gaat het een stap omhoog, zonder dat iemand hoeft te zoeken.',
+            'Denk aan een klantenservice die zegt: eerste lijn lost het binnen een dag op, tweede lijn binnen twee, anders gaat het naar de manager. Je weet dan dat je klacht uiterlijk na drie dagen bij iemand met macht ligt.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.tiers.escalation',
+              alt: 'Stroomschema van de drie escalatieniveaus: de stand-up van een werkstroom, het overleg van de projectleider met de werkstroomleiders, en de sponsor of stuurgroep.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'boards',
+          title: 'Borden en de obeya',
+          teach: [
+            'Visueel management (visual management) maakt dat zichtbaar: borden waarop iedereen in één oogopslag ziet hoe het gaat, met rood en groen, open acties en hun ouderdom.\n\nEen obeya (Japans voor “grote kamer”) is een ruimte waar alle borden van een project of programma samen hangen. Toyota ontwikkelde het voor productontwikkeling; de Prius-hoofdingenieur Takeshi Uchiyamada wordt genoemd als bedenker. Teams kunnen het ook digitaal doen.',
+          ],
+          why: [
+            'Een probleem dat je met je ogen ziet, hoef je niet uit te leggen. En als alle borden naast elkaar hangen, zie je ook hoe de ene werkstroom op de andere wacht, zonder een extra vergadering.',
+          ],
+          simpler: [
+            'Denk aan het dashboard van een auto: één blik en je ziet de snelheid, de brandstof en een waarschuwingslampje. Je hoeft niemand te vragen wat er aan de hand is. Een obeya is dat dashboard voor een heel programma, in één kamer.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant bij een netbeheerder, in een programma met drie werkstromen. Problemen blijven nu weken liggen: een planner meldt in de stand-up dat hij geen toegang heeft tot het nieuwe systeem, en vier weken later staat het er nog. De sponsor hoort het pas in de stuurgroep. De projectleider vraagt je om een voorstel.',
+            ask: 'Hoe richt je het in, met welke escalatieregel, en wat zie je op de borden?',
+            reveal: 'Drie lagen. Tier 1: de stand-up per werkstroom, om 08:30. Tier 2: om 09:00 een kwartier met de projectleider en de werkstroomleiders, alleen voor wat tier 1 niet kon oplossen. Tier 3: twee keer per week een kwartier met de sponsor.\n\nEscalatieregel: één werkdag op tier 1, één op tier 2. Het toegangsprobleem was dan na twee werkdagen bij de sponsor aangekomen, bij het eerstvolgende van de twee wekelijkse momenten, en niet pas na vier weken. Op de borden: open issues met eigenaar en ouderdom, rood als ze de regel overschrijden, en elk antwoord van een hogere laag.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'feedback',
+          title: 'Terugkoppeling en valkuilen',
+          teach: [
+            'Wat het tier-overleg werkend houdt: tier 2 behandelt alleen wat tier 1 niet kon oplossen, anders wordt het een tweede tier 1. En een hogere laag stuurt altijd antwoord terug naar beneden, ook als het antwoord “nee” is. Zonder terugkoppeling stoppen mensen met escaleren.\n\nMeet hoe lang het duurt van escalatie tot oplossing. Dat getal zegt meer over het systeem dan het aantal overleggen.',
+            'Wat misgaat: borden die na drie maanden niemand meer bijwerkt, of een tier 3 die elke escalatie ziet als falen van tier 1. Dan escaleert niemand meer en verstoppen problemen zich.\n\nExperts verschillen over hoe strak de regels moeten zijn. Sommigen werken met vaste uren, anderen met “zodra je vastzit”. Een scherpe vraag aan het team: “Welk probleem had gisteren al een laag hoger moeten liggen?”',
+          ],
+          why: [
+            'Als tier 2 ook de kleine punten doet, verdrinkt het echte probleem in de lijst. En wie nooit antwoord krijgt, concludeert dat melden zinloos is.',
+            'Wie bij een escalatie wordt aangekeken alsof hij faalde, houdt problemen voortaan voor zich. Dan merkt de leiding ze pas als ze groot zijn, en dat maakt ze duurder.',
+          ],
+          simpler: [
+            'Denk aan een ideeënbus voor personeel. Hoor je nooit iets terug, ook geen “dit doen we niet”, dan doe je geen suggesties meer. Een antwoord met een reden, ook een nee, houdt de ideeën op gang.',
+            'Denk aan een kind dat iets kapotmaakt en een uitbrander krijgt. De volgende keer verstopt het de scherven. Reageert de ouder rustig, dan komt het kind de volgende keer meteen zeggen dat er iets stuk is.',
+          ],
+          ask: ['r1', 'r2', 'c1'],
+        },
       ],
-      pictures: [{ id: 'pm.run.tiers.escalation', after: 1, alt: 'Stroomschema van de drie escalatieniveaus: de stand-up van een werkstroom, het overleg van de projectleider met de werkstroomleiders, en de sponsor of stuurgroep.' }],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant bij een netbeheerder, in een programma met drie werkstromen. Problemen blijven nu weken liggen: een planner meldt in de stand-up dat hij geen toegang heeft tot het nieuwe systeem, en vier weken later staat het er nog. De sponsor hoort het pas in de stuurgroep. De projectleider vraagt je om een voorstel.',
-        ask: 'Hoe richt je het in, met welke escalatieregel, en wat zie je op de borden?',
-        reveal: 'Drie lagen. Tier 1: de stand-up per werkstroom, om 08:30. Tier 2: om 09:00 een kwartier met de projectleider en de werkstroomleiders, alleen voor wat tier 1 niet kon oplossen. Tier 3: twee keer per week een kwartier met de sponsor.\n\nEscalatieregel: één werkdag op tier 1, twee op tier 2. Het toegangsprobleem had dan na drie werkdagen bij de sponsor gelegen. Op de borden: open issues met eigenaar en ouderdom, rood als ze de regel overschrijden, en elk antwoord van een hogere laag.',
-      },
       said: 'Wat je hoort in projecten: “Ik wilde niet meteen moeilijk doen, dus ik heb het nog even zelf geprobeerd.”',
       recall: [
         {
@@ -1240,6 +2668,30 @@ export default {
           options: ['Een extra stand-up van vijftien minuten voor de werkstromen', 'Een gezamenlijk archief waarin de besluiten van het programma staan', 'Een tweede stuurgroep per werkstroom, met een eigen sponsor', 'Een obeya: één ruimte waar alle borden van het programma samen hangen'],
           answer: 'Een obeya: één ruimte waar alle borden van het programma samen hangen',
           why: 'Een obeya, “grote kamer”, laat alles op één plek zien, zodat problemen snel boven komen. Extra overleggen of archieven maken problemen niet zichtbaar.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt het tier-overleg van een project uit. Koppel elke laag aan wie of wat erbij hoort.',
+          kind: 'match',
+          pairs: [
+            ['Tier 1', 'De stand-up van een werkstroom, dagelijks bij het bord'],
+            ['Tier 2', 'De projectleider met de werkstroomleiders, alleen wat tier 1 niet oploste'],
+            ['Tier 3', 'De sponsor of stuurgroep, die altijd antwoord terugstuurt'],
+            ['Obeya', 'Een kamer waar alle borden van het programma samen hangen'],
+          ],
+          why: 'Elke laag pakt op wat de laag eronder niet oploste, en de obeya maakt alles in één kamer zichtbaar.',
+        },
+        {
+          q: 'Je maakt een issue in het project zichtbaar op de borden. Zet de stappen in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Het team meldt het issue in de stand-up van de werkstroom',
+            'Na de afgesproken tijd gaat het naar de projectleider en de werkstroomleiders',
+            'Daarna gaat het naar de sponsor of stuurgroep',
+            'De hogere laag stuurt een antwoord terug naar beneden',
+          ],
+          why: 'Elke laag heeft een vaste tijd; pas als die om is, gaat het omhoog. Het antwoord gaat altijd terug, ook als het nee is.',
         },
       ],
       situation: {
@@ -1285,20 +2737,79 @@ export default {
           why: 'Wie meteen naar de top gaat, beschadigt de relatie op het niveau waar het werk gebeurt en heeft daarna geen stap meer over.',
         },
       ],
-      teach: [
-        'Veel projecten lopen over bedrijfsgrenzen heen: een fabriek met een automatiseringsleverancier, een netbeheerder met een aannemer. De opdrachtgever (client) koopt het werk; de opdrachtnemer (contractor) levert het. Issues tussen hen zijn lastiger, omdat ieder zijn eigen belang, baas en contract heeft.\n\nDe basis: één gezamenlijke issuelog (joint issue log) die beide partijen zien en bijwerken, en die in het gezamenlijke projectoverleg wordt doorgelopen.',
-        'Spreek bij de start een escalatiematrix (escalation matrix) af: per niveau wie aan beide kanten met elkaar praat, en na hoeveel tijd een issue een niveau omhoog gaat. Bijvoorbeeld: projectleider met projectleider, vijf werkdagen; dan accountmanager met sponsor; dan directeur met directeur.\n\nZo escaleren beide kanten tegelijk en naar elkaars gelijke. Een directeur die een projectleider belt, zet de verhoudingen scheef.',
-        'Ken het contract, of vraag iemand die het kent. Veel contracten hebben een boeteclausule (penalty clause): een vooraf afgesproken bedrag bij te late levering, vaak een percentage per week met een maximum. In het Nederlands recht heet dat een boetebeding (BW 6:91–6:94); een rechter kan een buitensporige boete matigen, en de details verschillen per contract.\n\nVoorbeeld: 0,5% per week te laat, maximaal 10% van de contractwaarde. Bij 400.000 euro en zes weken te laat is dat 12.000 euro.',
-        'Een ingebrekestelling (notice of default, BW 6:82) is de formele brief waarin je de andere partij een laatste redelijke termijn geeft. Vaak is die nodig voordat de leverancier in verzuim is (juridisch te laat, zodat de boete gaat lopen); bij een vaste leverdatum kan het verzuim ook zonder ingaan (BW 6:83). En voor vertraging die de leverancier niet te verwijten is, is geen boete verschuldigd (BW 6:92).\n\nDat is juridisch werk: schakel inkoop of juristen in, en doe dit niet zelf per mail. Wie de clausules kent, onderhandelt vooral rustiger.',
-        'Wat misgaat: elke partij houdt een eigen issuelog met een andere waarheid. Of een opdrachtgever die bij elk probleem met het contract zwaait, zodat de leverancier alleen nog het minimum doet.\n\nExperts verschillen over hoe snel je het contract erbij haalt. Velen adviseren: eerst samen oplossen, het contract als vangnet. Een scherpe vraag aan de leverancier: “Wat heb jij van ons nodig om deze datum te halen?”',
+      parts: [
+        {
+          id: 'joint',
+          title: 'Eén gezamenlijke issuelog',
+          teach: [
+            'Veel projecten lopen over bedrijfsgrenzen heen: een fabriek met een automatiseringsleverancier, een netbeheerder met een aannemer. De opdrachtgever (client) koopt het werk; de opdrachtnemer (contractor) levert het. Issues tussen hen zijn lastiger, omdat ieder zijn eigen belang, baas en contract heeft.\n\nDe basis: één gezamenlijke issuelog (joint issue log), de lijst van open problemen, die beide partijen zien en bijwerken, en die in het gezamenlijke projectoverleg wordt doorgelopen.',
+          ],
+          why: [
+            'Twee logs geven twee versies van dezelfde levering, en dan gaat het gesprek over wie gelijk heeft. Eén gedeelde log legt de feiten vast, zodat het over de oplossing kan gaan.',
+          ],
+          simpler: [
+            'Denk aan twee mensen die samen een huis laten verbouwen en elk een eigen schriftelijke afspraak met de aannemer hebben. Ze twisten over wat er is toegezegd. Eén gedeeld document waarin beide kanten schrijven, voorkomt die ruzie.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'matrix',
+          title: 'De escalatiematrix',
+          teach: [
+            'Spreek bij de start een escalatiematrix (escalation matrix) af: per niveau wie aan beide kanten met elkaar praat, en na hoeveel tijd een issue een niveau omhoog gaat. Bijvoorbeeld: projectleider met projectleider, vijf werkdagen; dan accountmanager met sponsor; dan directeur met directeur.\n\nZo escaleren beide kanten tegelijk en naar elkaars gelijke. Een directeur die een projectleider belt, zet de verhoudingen scheef.',
+          ],
+          why: [
+            'Praten met je gelijke houdt het gesprek op één hoogte, zodat niemand zich onder druk gezet voelt. Een vaste termijn maakt het omhoog gaan een afspraak in plaats van een dreiging.',
+          ],
+          simpler: [
+            'Denk aan twee winkeliers met een geschil over een gedeelde luifel. Eerst praten de medewerkers, dan de filiaalmanagers, dan de eigenaren. Belt de ene eigenaar meteen de medewerker van de andere winkel, dan voelt die zich overvallen.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.multiparty.matrix',
+              alt: 'Stroomschema van de escalatiematrix tussen twee bedrijven: projectleider met projectleider binnen vijf werkdagen, dan accountmanager met sponsor, dan directeur met directeur.',
+            },
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'penalty',
+          title: 'Het contract en de boete',
+          teach: [
+            'Ken het contract, of vraag iemand die het kent. Veel contracten hebben een boeteclausule (penalty clause): een vooraf afgesproken bedrag bij te late levering, vaak een percentage per week met een maximum. In het Nederlands recht heet dat een boetebeding (BW 6:91–6:94); een rechter kan een buitensporige boete matigen, en de details verschillen per contract.\n\nBereken de boete zo: aantal weken te laat × percentage per week, en controleer het maximum.',
+          ],
+          why: [
+            'Een vooraf afgesproken bedrag bespaart je het bewijzen van de werkelijke schade en prikkelt de leverancier om op tijd te leveren. Wie weet hoe het wordt berekend, kan er rustig over praten in plaats van te bluffen.',
+          ],
+          simpler: [
+            'Denk aan een bibliotheekboete van vijftig cent per dag, met een maximum van tien euro. Je weet vooraf wat te laat inleveren kost. Wie het maximum kent, hoeft niet te schrikken en kan zelf uitrekenen wat het wordt.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'default',
+          title: 'Ingebrekestelling en samen oplossen',
+          teach: [
+            'Een ingebrekestelling (notice of default, BW 6:82) is de formele brief waarin je de andere partij een laatste redelijke termijn geeft. Vaak is die nodig voordat de leverancier in verzuim is (juridisch te laat, zodat de boete gaat lopen); bij een vaste leverdatum kan het verzuim ook zonder ingaan (BW 6:83). En voor vertraging die de leverancier niet te verwijten is, is geen boete verschuldigd (BW 6:92).\n\nDat is juridisch werk: schakel inkoop of juristen in, en doe dit niet zelf per mail.',
+            'Wat misgaat: elke partij houdt een eigen issuelog met een andere waarheid. Of een opdrachtgever die bij elk probleem met het contract zwaait, zodat de leverancier alleen nog het minimum doet.\n\nExperts verschillen over hoe snel je het contract erbij haalt. Velen adviseren: eerst samen oplossen, het contract als vangnet. Een scherpe vraag aan de leverancier: “Wat heb jij van ons nodig om deze datum te halen?”',
+          ],
+          why: [
+            'Het recht wil dat de ander eerst een laatste kans krijgt, behalve als de datum vaststond. Een foute brief of termijn kan betekenen dat de leverancier niet in verzuim is en er geen boete volgt. Laat het vakmensen doen.',
+            'Wie bij elk probleem het contract noemt, maakt van een partner een tegenpartij, en die doet alleen wat moet. Samen oplossen houdt de goodwill, en het contract blijft als vangnet.',
+          ],
+          simpler: [
+            'Denk aan een huurder die achterloopt met de huur. De verhuurder stuurt eerst een laatste aanmaning met een termijn voordat hij maatregelen neemt. Stond de huurdatum vast en gebeurde er niets, dan is het al te laat.',
+            'Denk aan een opdrachtgever die bij elke kleine vraag aan een freelance ontwerper het contract aanhaalt. De ontwerper doet dan precies wat er staat en niets extra’s. Wie vriendelijk vraagt, krijgt die extra zorg er ook bij.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant bij een voedingsmiddelenfabriek. Een automatiseringsleverancier bouwt een nieuwe verpakkingscel; contractwaarde 250.000 euro, boeteclausule 0,5% per week te laat, maximaal 10%. De cel komt zes weken te laat. De productiemanager wil “meteen de boete eisen” en de directeur van de leverancier bellen. Uit de gezamenlijke issuelog blijkt dat twee van de zes weken komen doordat de fabriek de tekeningen van de vloer te laat aanleverde.',
+            ask: 'Hoe hoog zou de boete zijn, en hoe pak je dit aan?',
+            reveal: '6 × 0,5% = 3% van 250.000 = 7.500 euro, ruim onder het maximum van 25.000. Maar twee weken komen door de fabriek zelf. Voor vertraging die de leverancier niet te verwijten is, is geen boete verschuldigd, dus het kan eerder 4 × 0,5% = 2% worden, of 5.000 euro.\n\nVolg de escalatiematrix: eerst de projectleiders, met de gezamenlijke issuelog op tafel. Vraag wat de leverancier nodig heeft om niet verder uit te lopen. Leg het contractdeel bij inkoop. Escaleer pas naar de directeuren als de projectleiders er binnen de afgesproken termijn niet uitkomen.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      pictures: [{ id: 'pm.run.multiparty.matrix', after: 1, alt: 'Stroomschema van de escalatiematrix tussen twee bedrijven: projectleider met projectleider binnen vijf werkdagen, dan accountmanager met sponsor, dan directeur met directeur.' }],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant bij een voedingsmiddelenfabriek. Een automatiseringsleverancier bouwt een nieuwe verpakkingscel; contractwaarde 400.000 euro, boeteclausule 0,5% per week te laat, maximaal 10%. De cel komt zes weken te laat. De productiemanager wil “meteen de boete eisen” en de directeur van de leverancier bellen. Uit de gezamenlijke issuelog blijkt dat twee van de zes weken komen doordat de fabriek de tekeningen van de vloer te laat aanleverde.',
-        ask: 'Hoe hoog zou de boete zijn, en hoe pak je dit aan?',
-        reveal: '6 × 0,5% = 3% van 400.000 = 12.000 euro, ruim onder het maximum van 40.000. Maar twee weken komen door de fabriek zelf. Voor vertraging die de leverancier niet te verwijten is, is geen boete verschuldigd, dus het kan eerder 4 × 0,5% = 2% worden, of 8.000 euro.\n\nVolg de escalatiematrix: eerst de projectleiders, met de gezamenlijke issuelog op tafel. Vraag wat de leverancier nodig heeft om niet verder uit te lopen. Leg het contractdeel bij inkoop. Escaleer pas naar de directeuren als de projectleiders er binnen de afgesproken termijn niet uitkomen.',
-      },
       said: 'Wat je hoort in projecten: “Dat staat in het contract. Laat hun dat maar oplossen.”',
       recall: [
         {
@@ -1326,6 +2837,35 @@ export default {
           options: ['De leverancier lost voortaan ook de issues op die bij de fabriek liggen', 'De fabriek bepaalt voortaan de prioriteit van de issues van de leverancier', 'Het contract verplicht dat de log gedeeld wordt, dus conflicten verdwijnen', 'Beide partijen gaan uit van dezelfde feiten en praten over oplossingen'],
           answer: 'Beide partijen gaan uit van dezelfde feiten en praten over oplossingen',
           why: 'Twee logs geven twee waarheden; één log maakt het gesprek over oplossingen. Een gezamenlijke log verandert niets aan wie een issue oplost of aan het contract.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je werkt met een leverancier. Koppel elk hulpmiddel aan wat het doet.',
+          kind: 'match',
+          pairs: [
+            ['Gezamenlijke issuelog', 'Beide partijen werken met dezelfde feiten'],
+            ['Escalatiematrix', 'Beide kanten gaan tegelijk omhoog naar elkaars gelijke'],
+            ['Boeteclausule', 'Vooraf afgesproken bedrag bij te late levering'],
+            ['Ingebrekestelling', 'Formele brief met een laatste termijn'],
+          ],
+          why: 'De log en matrix houden het gesprek eerlijk en gelijk; boete en ingebrekestelling zijn het juridische vangnet.',
+        },
+        {
+          q: 'De leverancier is te laat. Welke stappen zijn verstandig? Kies alle goede.',
+          kind: 'all',
+          options: [
+            'Meteen de directeur van de leverancier bellen',
+            'Eerst de projectleiders laten praten, volgens de escalatiematrix',
+            'Het contractdeel door inkoop of een jurist laten beoordelen',
+            'Vragen wat de leverancier nodig heeft om de datum te halen',
+          ],
+          answers: [
+            'Eerst de projectleiders laten praten, volgens de escalatiematrix',
+            'Het contractdeel door inkoop of een jurist laten beoordelen',
+            'Vragen wat de leverancier nodig heeft om de datum te halen',
+          ],
+          why: 'Begin op het niveau van het werk, houd het contract bij vakmensen en help de ander het probleem op te lossen. Een directeur bellen komt later.',
         },
       ],
       situation: {
