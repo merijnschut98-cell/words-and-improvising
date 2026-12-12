@@ -1727,7 +1727,7 @@ export default {
             'People defeat a protection that gets in the way of their work. A stricter rule only moves that around, while a design that keeps the protection out of the way removes the reason.',
           ],
           simpler: [
-            'Think of a smoke detector that beeps when you fry bacon. People take out the battery and forget to put it back. A rule then helps little. A detector that does not beep needlessly does help. The same goes for protections on machines.',
+            'Think of a gap in a hedge that people walk through because the fence is a long way round. A sign forbidding it helps little. A gate where people actually walk does help. The same goes for protections that get in the way of the work.',
           ],
           example: {
             kind: 'worked',

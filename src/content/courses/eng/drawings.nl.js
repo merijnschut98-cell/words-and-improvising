@@ -1733,7 +1733,7 @@ export default {
             'Mensen omzeilen een beveiliging die hun werk in de weg zit. Een strengere regel verplaatst dat alleen, terwijl een ontwerp dat de beveiliging niet in de weg laat zitten de reden wegneemt.',
           ],
           simpler: [
-            'Denk aan een rookmelder die piept bij het bakken van spek. Mensen halen de batterij eruit, en vergeten hem terug te zetten. Een regel helpt dan weinig. Een melder die niet onnodig piept helpt wel. Zo gaat het ook met beveiligingen op machines.',
+            'Denk aan een gat in een haag waar mensen doorheen lopen omdat het hek ver omlopen is. Een bord dat het verbiedt helpt weinig. Een poort op de plek waar mensen lopen helpt wel. Zo gaat het met beveiligingen die het werk in de weg zitten.',
           ],
           example: {
             kind: 'worked',
