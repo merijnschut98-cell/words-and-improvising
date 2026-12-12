@@ -69,7 +69,7 @@ test('en/nl parity: where a simpler text is must match', () => {
   assert.match(validateModule(sampleModule('en'), withS('nl', text), SAMPLE_META).join('\n'), /parts differ between en and nl/);
 });
 
-test('the pilot: the lessons of eng.gridbasics have simpler texts in nl and en, in the same places, and no other module has any', async () => {
+test('the pilot: the lessons of eng.gridbasics and of pm.intake have simpler texts in nl and en, in the same places, and no other module has any', async () => {
   const { MODULES, loadModule } = await import('../src/content/courses/index.js');
   const where = {};
   for (const lang of ['nl', 'en']) {
@@ -82,6 +82,7 @@ test('the pilot: the lessons of eng.gridbasics have simpler texts in nl and en, 
   }
   assert.deepEqual(where.nl, where.en);
   assert.ok(where.nl.length >= 4);
-  assert.ok(where.nl.every((x) => x.startsWith('eng.gridbasics.')), where.nl.join());
+  assert.ok(where.nl.every((x) => x.startsWith('eng.gridbasics.') || x.startsWith('pm.intake.')), where.nl.join());
+  assert.ok(where.nl.some((x) => x.startsWith('pm.intake.')), 'pm.intake has simpler texts');
   for (const id of ['voltage', 'levels', 'path', 'balance', 'backbone', 'roles', 'law', 'contract', 'regulation', 'congestion', 'scarcity', 'options', 'transition']) assert.ok(where.nl.some((x) => x.startsWith(`eng.gridbasics.${id}/`)), `${id} has simpler texts`);
 });

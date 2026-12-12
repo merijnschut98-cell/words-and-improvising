@@ -837,6 +837,35 @@
       "dutch",
       "two",
       "profile"
+    ],
+    "pm.intake.ask": [
+      "layers",
+      "dig",
+      "cost",
+      "kpi",
+      "people",
+      "hypo"
+    ],
+    "pm.intake.firsttalk": [
+      "shape",
+      "morepies",
+      "talk",
+      "resist",
+      "leave"
+    ],
+    "pm.intake.problemstatement": [
+      "statement",
+      "strict",
+      "gemba",
+      "isisnot",
+      "traps"
+    ],
+    "pm.intake.issuetree": [
+      "hypo",
+      "tree",
+      "pick",
+      "request",
+      "bias"
     ]
   }
 }

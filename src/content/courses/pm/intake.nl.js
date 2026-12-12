@@ -8,49 +8,191 @@ export default {
       pre: [
         {
           q: 'Een plantmanager (de baas van de hele fabriek) begint met: “We hebben een nieuwe planningstool nodig.” Wat is dat waarschijnlijk?',
-          options: ['Een oplossing die ze al gekozen hebben', 'Het probleem waar het project iets aan moet doen', 'Een symptoom dat ze dagelijks op de vloer zien', 'Het doel dat meetbaar anders moet worden'],
+          options: [
+            'Een oplossing die ze al gekozen hebben',
+            'Het probleem waar het project iets aan moet doen',
+            'Een symptoom dat ze dagelijks op de vloer zien',
+            'Het doel dat meetbaar anders moet worden',
+          ],
           answer: 'Een oplossing die ze al gekozen hebben',
           why: 'Een planningstool is een middel: een gekozen oplossing. Het probleem is de oorzaak eronder en het doel is het meetbare verschil; jij zoekt eerst waar de tool voor bedoeld is.',
         },
       ],
-      teach: [
-        'Klanten komen zelden met een probleem. Ze komen met een oplossing (“we willen een dashboard”, een scherm vol cijfers) of een symptoom (“orders zijn te laat”).\n\nHaal drie lagen uit elkaar. Het symptoom is wat ze zien. Het probleem is de oorzaak eronder, waar een project echt iets aan kan doen. Het doel is wat er meetbaar anders moet zijn als het opgelost is.\n\nEen project op het symptoom lost niks op; een project op hun gekozen oplossing lost misschien het verkeerde op.',
-        'Vragen die eronder komen: “Waaraan merk je het?”, “Sinds wanneer?”, “Wat hebben jullie al geprobeerd?”\n\nBreng dan de omvang in beeld: “Wat kost het je per week?” en “Wat gebeurt er als er een jaar niks verandert?” Dat zijn de kosten van niksdoen (cost of inaction). Die vertellen je of een project het waard is.\n\nVraag naar één recent geval: “Neem me eens mee in die late order van vorige week dinsdag.” Een concreet geval laat het echte mechanisme zien; het algemene beeld hun mening.',
-        'Vaak opent iemand met een target op een KPI (key performance indicator: een getal waar het management op stuurt), bijvoorbeeld de OEE. OEE (overall equipment effectiveness) is het deel van de geplande tijd dat een machine op volle snelheid goede producten maakt.\n\n85% heet vaak “wereldklasse”, een vakafspraak, geen norm; veel fabrieken zitten rond de 60%. “Van 58 naar 75%” is nog een wens op symptoomniveau. Vraag waar de 42 procentpunten heen gaan: storingen, omstellen (de machine ombouwen voor een ander product), langzaam draaien of afkeur (afgekeurde producten).',
-        'De mensenkant: wie de vraag stelt, heeft vaak zijn naam verbonden aan die oplossing. Ga er niet tegenin. Zeg: “Zo’n planningstool kan best onderdeel van de oplossing zijn. Om zeker te weten dat hij iets oplevert: mag ik eerst zien waar de vertraging vandaan komt?”\n\nWeerstand klinkt als “dat hebben we al geanalyseerd”. Antwoord: “Mooi, dan gaat het snel. Kun je het me laten zien?” Kunnen ze het niet laten zien, dan weet je ook iets.\n\nIn DMAIC is dit Define: je legt het probleem vast voordat je gaat meten.',
-        'Experts verschillen in hoe hard je doordrukt. Sommigen zeggen: neem nooit de oplossing van de klant over voordat je het probleem gezien hebt. Anderen: een klant die al een tool koos, heeft het vaak half gediagnosticeerd. Een eerlijk midden: zie hun oplossing als hypothese, een vermoeden dat je in een week of twee met data checkt.\n\nKen je de techniek nog niet, zeg dat: “Ik ken jullie proces nog niet, dus ik stel wat naïeve vragen.” Schrijf hun woorden letterlijk op; die gebruik je straks in de doelzin.',
+      parts: [
+        {
+          id: 'layers',
+          title: 'Vraag en echte behoefte',
+          teach: [
+            'Een plantmanager (de baas van de hele fabriek) zegt: “We hebben een nieuwe planningstool nodig.” Dat klinkt als een probleem, maar het is een oplossing die hij al gekozen heeft. Klanten komen zelden met een probleem. Ze komen met een oplossing (“een dashboard”, een scherm vol cijfers) of een symptoom (“orders zijn te laat”).',
+            'Haal daarom drie lagen uit elkaar. Het symptoom is wat ze zien: orders zijn te laat. Het probleem is de oorzaak eronder, waar een project echt iets aan kan doen. Het doel is wat er meetbaar anders moet zijn als het opgelost is.\n\nEen project op het symptoom lost niks op. Een project op zijn gekozen oplossing lost misschien het verkeerde op.',
+          ],
+          why: [
+            'Een klant ziet alleen wat hij elke dag tegenkomt. De oorzaak zit vaak elders in het proces, buiten zijn zicht, dus zijn eerste woorden wijzen naar het meest zichtbare stuk.',
+            'Een symptoom verdwijnt tijdelijk als je eraan morrelt, maar de oorzaak maakt het steeds opnieuw. Alleen een doel in getallen laat later zien of er echt iets veranderd is.',
+          ],
+          simpler: [
+            'Denk aan iemand die bij de huisarts zegt: ik wil antibiotica. Hij heeft de oplossing al gekozen. De arts vraagt eerst wat hij voelt en sinds wanneer, want de pil kan het verkeerde behandelen.',
+            'Denk aan een lekkend plafond. De natte plek is het symptoom, de kapotte dakpan is het probleem, en droog blijven na de volgende bui is het doel. Een emmer neerzetten verhelpt de plek, niet het dak.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'dig',
+          title: 'Doorvragen naar een echt geval',
+          teach: [
+            'Vragen die eronder komen: “Waaraan merk je het?”, “Sinds wanneer?”, “Wat hebben jullie al geprobeerd?”\n\nVraag daarna naar één recent geval: “Neem me eens mee in die late order van vorige week dinsdag.” Een concreet geval laat het echte mechanisme zien; een algemeen beeld geeft vooral hun mening.',
+          ],
+          why: [
+            'Een mening is een samenvatting die iemand al in zijn hoofd heeft gemaakt, met alle details eruit. Een concreet geval dwingt hem stap voor stap te vertellen wat er gebeurde, en daar zit de oorzaak.',
+          ],
+          simpler: [
+            'Denk aan een monteur die vraagt wat er met je auto is. “Hij doet raar” helpt hem niet. “Gisteren, bij het optrekken, hoorde ik een tik” wel. Een geval geeft details waar een mening alleen een indruk geeft.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een netbeheerder (het bedrijf dat het regionale stroomnet beheert) vraagt een teamleider om “een beter dashboard voor de werkorders”, de klussen die voor de monteurs gepland staan. Je vraagt wat hij ermee zou doen.\n\n“Zien welke klussen vastlopen.” Waar lopen ze vast? “Op vergunningen en materiaal.”\n\nHoeveel? Hij kijkt: 140 van de 600 openstaande orders wachten al langer dan 4 weken, 90 daarvan op materiaal.\n\nSymptoom: orders lopen vast. Probleem: materiaalreserveringen zijn niet gekoppeld aan de planning. Doel: geen order wacht langer dan 4 weken op materiaal.\n\nHet dashboard wordt een klein onderdeel, niet het project.',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'cost',
+          title: 'Wat kost niks doen?',
+          teach: [
+            'Breng dan de omvang in beeld: “Wat kost het je per week?” en “Wat gebeurt er als er een jaar niks verandert?” Het antwoord zijn de kosten van niksdoen (cost of inaction): wat het de klant kost als hij het probleem laat zitten.\n\nZo weet je of een project het waard is. Vraag het aan de sponsor, de manager die het project betaalt en erover beslist.',
+          ],
+          why: [
+            'Een project kost tijd en geld. Pas als je weet wat niets doen kost, kun je die twee naast elkaar leggen. Zonder dat getal blijft het probleem een gevoel dat elke afdeling anders groot ziet.',
+          ],
+          simpler: [
+            'Denk aan een dak dat lekt. Je kunt het laten zitten, maar elke bui kost je een natte vloer. Pas als je weet wat die vloer per jaar kost, zie je of de dakdekker de moeite waard is.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'kpi',
+          title: 'Een target op een getal: OEE',
+          teach: [
+            'Soms opent iemand met een target op een KPI (key performance indicator: een getal waar het management op stuurt). Bijvoorbeeld de OEE, overall equipment effectiveness: het deel van de geplande tijd dat een machine op volle snelheid goede producten maakt.\n\n“Van 58 naar 75%” is nog een wens. Je weet niet waar het verlies zit.',
+            'Een OEE van 58% betekent dat 42 procentpunten verloren gaan, en die gaan naar vier verliezen: storingen, omstellen (de machine ombouwen voor een ander product), langzaam draaien en afkeur (afgekeurde producten). Vraag dus waar ze heen gaan. 85% heet “wereldklasse”, maar dat is een vakafspraak, geen norm; veel fabrieken zitten rond de 60%.',
+          ],
+          why: [
+            'Eén getal telt vier soorten verlies bij elkaar op. Een target zegt dus hoe ver je weg bent, niet waarom. Het waarom zit in de verliezen die erachter schuilgaan.',
+            'Elk verlies heeft een andere oorzaak en een andere aanpak. Storingen los je anders op dan omstellen. Wie ze niet uit elkaar haalt, pakt gemakkelijk het verkeerde aan.',
+          ],
+          simpler: [
+            'Denk aan je bankrekening. “Ik wil er meer op hebben” is een wens. Pas als je ziet waar je geld heen gaat, weet je wat je moet doen. Een KPI is zo’n totaalsaldo: het zegt hoeveel, niet waarom.',
+            'Denk aan een gat in je budget dat uit vier potjes komt: abonnementen, boodschappen, uit eten en benzine. Je weet pas wat je moet schrappen als je per potje kijkt. Met de verliezen van een machine is het net zo.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'people',
+          title: 'Hun oplossing, jouw vraag',
+          teach: [
+            'De mensenkant: wie de vraag stelt, heeft vaak zijn naam verbonden aan die oplossing. Ga er niet tegenin. Zeg: “Zo’n planningstool kan best onderdeel van de oplossing zijn. Om zeker te weten dat hij iets oplevert: mag ik eerst zien waar de vertraging vandaan komt?”',
+            'Weerstand klinkt als “dat hebben we al geanalyseerd”. Antwoord: “Mooi, dan gaat het snel. Kun je het me laten zien?” Kunnen ze het niet laten zien, dan weet je ook iets.\n\nIn DMAIC, de vaste vijf stappen van een verbeterproject (Define, Measure, Analyse, Improve, Control), is dit de eerste stap: Define. Je legt het probleem vast voordat je gaat meten.',
+          ],
+          why: [
+            'Wie een oplossing heeft gekozen, heeft er energie en soms zijn reputatie in gestoken. Gaat iemand ertegenin, dan verdedigt hij zijn keuze in plaats van na te denken.',
+            'Een vraag om iets te laten zien is een uitnodiging, geen aanval. Is er een analyse, dan bespaar je werk. Is die er niet, dan merkt de klant dat zelf, zonder dat jij het zegt.',
+          ],
+          simpler: [
+            'Denk aan een vriend die al een nieuwe bank heeft uitgezocht. Zeg je dat die lelijk is, dan gaat hij hem verdedigen. Vraag je waar de oude bank tekortschiet, dan denkt hij mee.',
+            'Denk aan een docent die zegt: laat je uitwerking maar zien. De student die het gemaakt heeft, doet dat graag. Wie het niet gemaakt heeft, merkt zelf dat het gat er is, zonder dat iemand het zegt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'hypo',
+          title: 'Hun idee als hypothese',
+          teach: [
+            'Experts verschillen in hoe hard je doordrukt. Sommigen zeggen: neem nooit de oplossing van de klant over voordat je het probleem gezien hebt. Anderen: een klant die al een tool koos, heeft het vaak half gediagnosticeerd.\n\nEen eerlijk midden: zie hun oplossing als hypothese, een vermoeden dat je in een week of twee met data checkt.',
+            'Ken je de techniek nog niet, zeg dat: “Ik ken jullie proces nog niet, dus ik stel wat naïeve vragen.” Schrijf hun woorden letterlijk op; die gebruik je straks in de doelzin.',
+          ],
+          why: [
+            'Een vermoeden dat je mag toetsen, kost de klant zijn gezicht niet. Je neemt zijn idee serieus en laat de data beslissen, zodat niemand hoeft te winnen.',
+            'Letterlijke woorden zijn van de klant zelf. Een doelzin in zijn taal herkent hij als de zijne, en dan steunt hij hem eerder dan een zin in jouw jargon.',
+          ],
+          simpler: [
+            'Denk aan een wetenschapper met een idee. Hij roept niet dat het waar is, hij zet een proef op. Klopt het, mooi. Klopt het niet, dan heeft hij iets geleerd. Het plan van de klant mag zo’n idee zijn.',
+            'Denk aan een nieuwe collega die zegt: ik ken de afdeling nog niet, mag ik wat simpele vragen stellen? Dat neemt niemand kwalijk. De antwoorden geven je bovendien de woorden die de afdeling zelf gebruikt.',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een netbeheerder (het bedrijf dat het regionale stroomnet beheert) vraagt een teamleider om “een beter dashboard voor de werkorders”, de klussen die voor de monteurs gepland staan. Je vraagt wat hij ermee zou doen.\n\n“Zien welke klussen vastlopen.” Waar lopen ze vast? “Op vergunningen en materiaal.”\n\nHoeveel? Hij kijkt: 140 van de 600 openstaande orders wachten al langer dan 4 weken, 90 daarvan op materiaal.\n\nSymptoom: orders lopen vast. Probleem: materiaalreserveringen zijn niet gekoppeld aan de planning. Doel: geen order wacht langer dan 4 weken op materiaal.\n\nHet dashboard wordt een klein onderdeel, niet het project.',
-      },
       said: 'Wat je hoort in projecten: “We hebben geen onderzoek nodig, we hebben iemand nodig die gewoon die tool bouwt.” Met onderzoek bedoelen ze de analyse van waar het probleem vandaan komt.',
       recall: [
         {
           q: 'Bij een intake zegt een manager: “Onze orders gaan te laat de deur uit.” Welke van de drie lagen is dit?',
-          options: ['Het probleem, want het is wat er misgaat', 'Het doel, want het zegt wat anders moet', 'Het symptoom, want het is wat de klant ziet', 'Een oplossing die de manager al heeft gekozen'],
+          options: [
+            'Het probleem, want het is wat er misgaat',
+            'Het doel, want het zegt wat anders moet',
+            'Het symptoom, want het is wat de klant ziet',
+            'Een oplossing die de manager al heeft gekozen',
+          ],
           answer: 'Het symptoom, want het is wat de klant ziet',
           why: 'Late orders zijn wat de klant ziet: het symptoom. Het probleem is de oorzaak eronder, bijvoorbeeld reserveringen die niet aan de planning hangen; het doel is het meetbare verschil.',
         },
         {
           kind: 'best',
           q: 'Een teamleider vraagt om een beter dashboard voor de werkorders. Wat is de beste eerste vraag?',
-          options: ['“Neem me eens mee in een order van vorige week die vastliep.”', '“Wat hebben jullie al geprobeerd om dit op te lossen, en wat kostte dat?”', '“Welke cijfers moeten er op het dashboard komen?”', '“Wanneer moet het dashboard klaar zijn?”'],
+          options: [
+            '“Neem me eens mee in een order van vorige week die vastliep.”',
+            '“Wat hebben jullie al geprobeerd om dit op te lossen, en wat kostte dat?”',
+            '“Welke cijfers moeten er op het dashboard komen?”',
+            '“Wanneer moet het dashboard klaar zijn?”',
+          ],
           answer: '“Neem me eens mee in een order van vorige week die vastliep.”',
           close: '“Wat hebben jullie al geprobeerd om dit op te lossen, en wat kostte dat?”',
           why: 'Een concreet recent geval laat het echte mechanisme zien, niet de mening. “Wat is er al geprobeerd” is ook goed en wint als je het mechanisme al kent maar de geschiedenis niet; de twee vragen over het dashboard gaan al in op zijn gekozen oplossing.',
         },
         {
           q: 'De plantmanager houdt vol dat hij een planningstool wil. Je hebt nog geen data over waar de vertraging zit. Wat is de beste reactie?',
-          options: ['Akkoord gaan en de analyse parkeren tot de tool er staat', 'Uitleggen dat een tool zonder analyse de vertraging waarschijnlijk niet oplost', 'Om een formele aanvraag met onderbouwing vragen voordat je verder praat', 'De tool als mogelijk onderdeel erkennen en eerst zien waar de vertraging zit'],
+          options: [
+            'Akkoord gaan en de analyse parkeren tot de tool er staat',
+            'Uitleggen dat een tool zonder analyse de vertraging waarschijnlijk niet oplost',
+            'Om een formele aanvraag met onderbouwing vragen voordat je verder praat',
+            'De tool als mogelijk onderdeel erkennen en eerst zien waar de vertraging zit',
+          ],
           answer: 'De tool als mogelijk onderdeel erkennen en eerst zien waar de vertraging zit',
           why: 'Je houdt zijn idee overeind en checkt of het het echte probleem oplost. Tegen zijn oplossing ingaan zet zijn naam tegenover jouw analyse; akkoord gaan laat je het misschien verkeerde bouwen.',
         },
         {
           q: 'Een sponsor vindt late orders vervelend maar kan niet zeggen wat het kost. Waarom vraag je naar de kosten van niksdoen?',
-          options: ['Om een eerlijk uurtarief voor het project te kunnen bepalen en bij de inkoper te verdedigen', 'Om de omvang te kennen en het probleem tegen de inspanning af te wegen', 'Om vast te stellen welke afdeling het probleem veroorzaakt', 'Om de sponsor te overtuigen dat een project nodig is'],
+          options: [
+            'Om een eerlijk uurtarief voor het project te kunnen bepalen en bij de inkoper te verdedigen',
+            'Om de omvang te kennen en het probleem tegen de inspanning af te wegen',
+            'Om vast te stellen welke afdeling het probleem veroorzaakt',
+            'Om de sponsor te overtuigen dat een project nodig is',
+          ],
           answer: 'Om de omvang te kennen en het probleem tegen de inspanning af te wegen',
           why: 'Een probleem zonder omvang kun je niet prioriteren of afwegen tegen een project. Het gaat niet om je tarief, schuld of overtuigen: het is een som die laat zien of het de moeite waard is.',
+        },
+        {
+          q: 'Een plantmanager noemt de OEE van een lijn: 58%. Koppel elk verlies aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Storing', 'De machine staat stil door een defect'],
+            ['Omstellen', 'De machine wordt omgebouwd voor een ander product'],
+            ['Langzaam draaien', 'De machine loopt onder haar volle snelheid'],
+            ['Afkeur', 'Producten worden afgekeurd en tellen niet mee'],
+          ],
+          why: 'Elk verlies haalt tijd of goede producten weg uit de OEE. Ze hebben ieder een andere oorzaak, dus je moet ze uit elkaar halen voor je een aanpak kiest.',
+        },
+        {
+          q: 'Een manager zegt: “We hebben een nieuw dashboard nodig.” Welke reacties behandelen zijn idee als hypothese? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            '“Een dashboard kan onderdeel zijn; mag ik eerst zien waar het vastloopt?”',
+            '“Dat is niet het probleem; we beginnen met een analyse.”',
+            '“Laten we in een paar weken met data checken of het helpt.”',
+            '“Prima, bouw het dashboard en we kijken later wel.”',
+          ],
+          answers: [
+            '“Een dashboard kan onderdeel zijn; mag ik eerst zien waar het vastloopt?”',
+            '“Laten we in een paar weken met data checken of het helpt.”',
+          ],
+          why: 'Een hypothese neem je serieus en toets je met data. Een nee zet de manager op scherp, en meteen bouwen toetst niets.',
         },
       ],
       situation: {
@@ -68,20 +210,31 @@ export default {
             '“Zes maanden, dat heb ik de directie beloofd. Als jij met analyse begint, zijn we er twee kwijt.”',
           ],
           model: '“Terecht, jij kent die persen veel beter dan ik. Dan gaat het snel: laat me deze week jullie verliezen per soort zien, en maandag zetten we het team op het grootste verlies. Geen maanden analyse; één week, dan gaan we aan de slag.”',
-          rubric: [
-            'Erkent zijn kennis en zijn deadline',
-            'Houdt vast aan eerst weten waar het verlies zit',
-            'Stelt een korte stap met een datum voor',
-          ],
+          rubric: ['Erkent zijn kennis en zijn deadline', 'Houdt vast aan eerst weten waar het verlies zit', 'Stelt een korte stap met een datum voor'],
         },
       },
       sayIt: 'Leg een nieuwe collega in 60 seconden het verschil uit tussen symptoom, probleem en doel, met late orders als voorbeeld.',
       terms: [
-        { term: 'Symptoom', def: 'Wat de klant ziet en waar hij over klaagt, zoals late orders.' },
-        { term: 'Probleem', def: 'De oorzaak onder het symptoom, waar een project iets aan kan veranderen.' },
-        { term: 'Doel', def: 'Wat er meetbaar anders moet zijn als het probleem is opgelost.' },
-        { term: 'Kosten van niksdoen', def: 'Wat het de klant kost als er niks verandert, per week of per jaar; zo bepaal je hoe groot het probleem is.' },
-        { term: 'OEE', def: 'Overall equipment effectiveness: het deel van de geplande tijd dat een machine op volle snelheid goede producten maakt.' },
+        {
+          term: 'Symptoom',
+          def: 'Wat de klant ziet en waar hij over klaagt, zoals late orders.',
+        },
+        {
+          term: 'Probleem',
+          def: 'De oorzaak onder het symptoom, waar een project iets aan kan veranderen.',
+        },
+        {
+          term: 'Doel',
+          def: 'Wat er meetbaar anders moet zijn als het probleem is opgelost.',
+        },
+        {
+          term: 'Kosten van niksdoen',
+          def: 'Wat het de klant kost als er niks verandert, per week of per jaar; zo bepaal je hoe groot het probleem is.',
+        },
+        {
+          term: 'OEE',
+          def: 'Overall equipment effectiveness: het deel van de geplande tijd dat een machine op volle snelheid goede producten maakt.',
+        },
       ],
     },
     {
@@ -91,49 +244,177 @@ export default {
       pre: [
         {
           q: 'Je spreekt een productiemanager een uur voor een eerste gesprek over een mogelijk project. Hoeveel van de tijd laat je hem praten?',
-          options: ['Ongeveer de helft, zodat het een gesprek blijft', 'Ongeveer driekwart, met jouw samenvatting aan het eind', 'Ongeveer 90%, jij praat vooral om af te sluiten', 'Ongeveer een kwart, want jij moet de opbouw van het gesprek uitleggen'],
+          options: [
+            'Ongeveer de helft, zodat het een gesprek blijft',
+            'Ongeveer driekwart, met jouw samenvatting aan het eind',
+            'Ongeveer 90%, jij praat vooral om af te sluiten',
+            'Ongeveer een kwart, want jij moet de opbouw van het gesprek uitleggen',
+          ],
           answer: 'Ongeveer driekwart, met jouw samenvatting aan het eind',
           why: 'Je leert door te luisteren: mik op 70 tot 80% spreektijd voor de klant. Bij de helft hoor je te weinig; bij 90% krijgt hij geen samenvatting terug om te corrigeren.',
         },
       ],
-      teach: [
-        'Een simpele opbouw voor een intake van een uur.\n\nOpenen (5 minuten): waarom je er zit en waarmee je weg wilt. Verkennen (35): hun verhaal, het probleem, de mensen. Checken (10): samenvatten, vragen wat er mist. Afsluiten (10): volgende stap met een datum.\n\nBenoem die opbouw aan het begin: “Ik wil vandaag vooral luisteren en eindigen met een concrete volgende stap. Is dat goed?” Dat geeft rust.',
-        'Gebruik MORE PIES als luisterchecklist.\n\nMood: lees de sfeer. Open vragen: vragen waar je geen ja of nee op kunt zeggen, zoals “Hoe gaat een gewone maandag?”. Reflecteren: het gevoel benoemen dat je hoort, “Dat klinkt frustrerend.”\n\nEmpathie. Parafraseren: de kern in je eigen woorden teruggeven, “Dus het grootste probleem is…”. Inquiry: doorvragen op één ding. Experience: deel kort je eigen ervaring, alleen voor vertrouwen. Silence: wacht drie tellen na een antwoord.',
-        'Waarom dit werkt: mensen corrigeren een verkeerde samenvatting veel makkelijker dan dat ze uit zichzelf het hele verhaal vertellen. In die correctie zit het echte punt.\n\nMik op 70 tot 80% spreektijd voor de klant. Merk je dat je twee minuten achter elkaar praat, stop dan en stel een vraag. Junioren vullen stiltes vaak op uit zenuwen; de belangrijkste zin komt vaak net na de stilte.',
-        'Weerstand in een eerste gesprek is meestal stil: korte antwoorden, “het staat allemaal in het rapport”, een telefoon met het scherm naar boven op tafel. Benoem het luchtig: “Ik krijg de indruk dat hier al eerder naar gekeken is. Hoe ging dat toen?”\n\nVaak heeft een vorige consultant een mooi slidedeck achtergelaten en is er niks veranderd. Laat ze dat verhaal vertellen; dan weet je wat je niet moet herhalen. Over aantekeningen op een laptop verschillen experts; een papieren notitieboek voelt minder als een verhoor.',
-        'Ga weg met vijf dingen: het probleem in hun woorden, drie namen van mensen om te spreken, welke data je mag zien, wat succes is voor de sponsor (de manager die betaalt en beslist), en een datum voor de volgende stap.\n\nStuur binnen 24 uur een intakesamenvatting: één A4 met die vijf dingen. Wat je nog niet weet, zet je erin als open vraag, niet als aanname. Een scherpe slotvraag: “Wanneer zeg jij over een half jaar: dit was het waard?”',
+      parts: [
+        {
+          id: 'shape',
+          title: 'Een uur, vier stappen',
+          teach: [
+            'Een eerste gesprek van een uur heeft vier stappen. Openen (5 minuten): waarom je er zit en waarmee je weg wilt. Verkennen (35): hun verhaal, het probleem, de mensen. Checken (10): samenvatten en vragen wat er mist. Afsluiten (10): de volgende stap met een datum.',
+            'Vertel die opbouw aan het begin: “Ik wil vandaag vooral luisteren en eindigen met een concrete volgende stap. Is dat goed?” Dat geeft rust. De klant weet wat er komt en dat jij niets komt verkopen.',
+          ],
+          why: [
+            'Een gesprek zonder opbouw loopt vol met de eerste zorg van de klant. Een vaste verdeling geeft zijn verhaal ruimte en laat aan het eind nog tijd voor een afspraak.',
+            'Mensen worden gespannen van onbekend gedrag. Zeg je vooraf wat er gaat gebeuren, dan hoeft de klant niet te raden en kan hij zich op zijn verhaal richten.',
+          ],
+          simpler: [
+            'Denk aan een etentje met een reservering. Eerst bestellen, dan eten, dan afrekenen. Zonder volgorde zit je laat nog naar de kaart te kijken. Een vaste opbouw zorgt dat het verhaal en de afspraak er allebei in passen.',
+            'Denk aan een gids die bij de ingang zegt: eerst door de hal, dan naar boven, en straks staan we weer buiten. Niemand hoeft te raden. Iedereen kan genieten van de rondleiding.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'morepies',
+          title: 'Luisteren met MORE PIES',
+          teach: [
+            'MORE PIES is een luisterchecklist: een geheugensteun van acht letters. Mood: lees de sfeer. Open vragen: vragen waar je geen ja of nee op kunt zeggen, zoals “Hoe gaat een gewone maandag?”. Reflecteren: het gevoel benoemen dat je hoort, “Dat klinkt frustrerend.”',
+            'Empathie: laat merken dat je het begrijpt. Parafraseren: de kern in je eigen woorden teruggeven, “Dus het grootste probleem is…”. Inquiry: doorvragen op één ding. Experience: deel kort je eigen ervaring, alleen voor vertrouwen. Silence: wacht drie tellen na een antwoord.',
+          ],
+          why: [
+            'Luisteren gaat vanzelf mis als je tegelijk nadenkt over je volgende vraag. Een lijstje met losse handelingen geeft je iets om op te letten, zodat je aandacht bij de klant blijft.',
+            'Na een antwoord vult de klant een stilte vaak zelf op met iets wat hij eerst niet wilde zeggen. Je wacht dus niet voor niks: je geeft hem de ruimte om het belangrijkste te zeggen.',
+          ],
+          simpler: [
+            'Denk aan een piloot met een checklist. Hij kent het vliegtuig, maar de lijst zorgt dat hij niets vergeet als het druk is. MORE PIES is zo’n lijst voor luisteren: acht dingen om op te letten, zodat je niet in je eigen hoofd raakt.',
+            'Denk aan een kamer waarin niemand iets zegt. Na een paar tellen gaat iemand toch praten, en dat is vaak het eerlijke deel. Wacht je even, dan geef je de klant die ruimte. Praat je zelf door, dan mis je het.',
+          ],
+          ask: ['r2', 'r5'],
+        },
+        {
+          id: 'talk',
+          title: 'Samenvatten en de stilte laten',
+          teach: [
+            'Mensen corrigeren een verkeerde samenvatting veel makkelijker dan dat ze uit zichzelf het hele verhaal vertellen. Geef daarom na een stuk verhaal de kern in je eigen woorden terug. Klopt het niet, dan zegt de klant wat er wél klopt, en daar zit het echte punt. Dat teruggeven heet parafraseren.',
+            'Mik op 70 tot 80% spreektijd voor de klant. Merk je dat je twee minuten achter elkaar praat, stop dan en stel een vraag. Junioren vullen stiltes vaak op uit zenuwen; de belangrijkste zin komt vaak net na de stilte.',
+          ],
+          why: [
+            'Een samenvatting geeft de klant iets concreets om op te reageren. Dat is minder werk dan zelf bij nul beginnen, en een fout valt hem meteen op, omdat hij zijn eigen verhaal kent.',
+            'Stiltes voelen ongemakkelijk, dus wie net begint praat ze weg. Maar de klant denkt in die stilte door en zegt daarna vaak de zin waar het om draait. Praat jij door, dan stopt dat denken.',
+          ],
+          simpler: [
+            'Denk aan een kaart die je tekent voor iemand die de weg kent. Hij ziet meteen wat niet klopt en zegt: nee, de brug zit daar. Dat is makkelijker dan hem zelf een kaart uit zijn hoofd te laten tekenen. Een samenvatting werkt zo.',
+            'Denk aan een kind dat net iets heeft gedaan. Blijf je even stil, dan vertelt het vaak vanzelf waarom. Wie meteen doorvraagt, krijgt een kort antwoord. Een klant is niet anders: de stilte laat hem verder vertellen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een zuivelfabriek spreek je de productiemanager een uur. Minuut 0 tot 5: je zegt wat je doel is.\n\n5 tot 40: ze vertelt over een afvullijn met 6 omstellingen per dag (de lijn ombouwen voor een ander product, changeover) van 50 minuten. Je parafraseert: “Dus er gaan vijf uur per dag naar omstellen, en dat houdt het extra volume tegen?”\n\nZe corrigeert je: “Nee, het reinigen is het grotere probleem.” Die correctie is goud waard.\n\n40 tot 50: je vat samen. 50 tot 60: je spreekt af donderdag de lijn op te gaan en twee ploegleiders te spreken. De samenvatting gaat dezelfde avond de deur uit.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'resist',
+          title: 'Stille weerstand herkennen',
+          teach: [
+            'Weerstand in een eerste gesprek is meestal stil: korte antwoorden, “het staat allemaal in het rapport”, een telefoon met het scherm naar boven op tafel. Benoem het luchtig: “Ik krijg de indruk dat hier al eerder naar gekeken is. Hoe ging dat toen?”',
+            'Vaak heeft een vorige consultant een mooi slidedeck achtergelaten en is er niks veranderd. Laat ze dat verhaal vertellen; dan weet je wat je niet moet herhalen. Over aantekeningen op een laptop verschillen experts; een papieren notitieboek voelt minder als een verhoor.',
+          ],
+          why: [
+            'Wie al eens is gevraagd en toen niets zag veranderen, verwacht dat het weer zo gaat. Zijn korte antwoorden beschermen hem tegen weer een teleurstelling.',
+            'Een klant die zijn verhaal over het vorige project kwijt kan, voelt zich gehoord. Daarna hoeft hij zich niet meer te verdedigen, en kun je werken aan wat nu nodig is.',
+          ],
+          simpler: [
+            'Denk aan iemand die al drie keer een enquête heeft ingevuld zonder dat er iets gebeurde. De vierde keer geeft hij korte antwoorden. Dat is geen onwil maar verwachting: het gaat toch niets veranderen. Benoem dat luchtig.',
+            'Denk aan een buurman die al eens een aannemer had die de klus half deed. Vraag hoe dat ging, en hij heeft een uur te vertellen. Daarna luistert hij met meer vertrouwen naar jouw plan.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'leave',
+          title: 'Waarmee je weggaat',
+          teach: [
+            'Ga weg met vijf dingen: het probleem in hun woorden, drie namen van mensen om te spreken, welke data je mag zien, wat succes is voor de sponsor (de manager die betaalt en beslist), en een datum voor de volgende stap.',
+            'Stuur binnen 24 uur een intakesamenvatting: één A4 met die vijf dingen. Wat je nog niet weet, zet je erin als open vraag, niet als aanname. Een scherpe slotvraag: “Wanneer zeg jij over een half jaar: dit was het waard?”',
+          ],
+          why: [
+            'Zonder namen, data en een datum heb je na het gesprek niets om mee verder te gaan. Elk van de vijf is een toegangsbewijs tot de volgende stap, dus mis je er één, dan blijft die stap hangen.',
+            'Een kort verslag meteen na het gesprek laat de klant corrigeren zolang het vers is. Een open vraag zegt eerlijk wat je niet weet, en een aanname verstopt dat.',
+          ],
+          simpler: [
+            'Denk aan iemand die na een verhuizing zijn sleutels, adres, klantnummer en afspraak nodig heeft. Mist hij er één, dan loopt hij vast. Zo is het met de vijf dingen: elk geeft je toegang tot een volgende stap.',
+            'Denk aan een kort bericht na een vergadering: dit hebben we besloten, dit weten we nog niet. Iedereen kan meteen zeggen wat niet klopt, en niemand denkt later dat een gok een feit was.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een zuivelfabriek spreek je de productiemanager een uur. Minuut 0 tot 5: je zegt wat je doel is.\n\n5 tot 40: ze vertelt over een afvullijn met 6 omstellingen per dag (de lijn ombouwen voor een ander product, changeover) van 50 minuten. Je parafraseert: “Dus er gaan vijf uur per dag naar omstellen, en dat houdt het extra volume tegen?”\n\nZe corrigeert je: “Nee, het reinigen is het grotere probleem.” Die correctie is goud waard.\n\n40 tot 50: je vat samen. 50 tot 60: je spreekt af donderdag de lijn op te gaan en twee ploegleiders te spreken. De samenvatting gaat dezelfde avond de deur uit.',
-      },
       said: 'Wat je hoort in projecten: “We hebben hier eerder consultants gehad. Mooie slides, er veranderde niks.”',
       recall: [
         {
           q: 'De productiemanager vertelt dat omstellen het probleem is. Jij zegt: “Dus omstellen houdt het extra volume tegen?” Hij antwoordt: “Nee, het reinigen is het grotere probleem.” Wat levert je samenvatting op?',
-          options: ['Het bewijs dat je goed geluisterd hebt, zodat hij je vertrouwt', 'Een correctie die laat zien waar jouw beeld van het zijne afwijkt', 'Een bevestiging dat jouw hypothese klopt, zodat je door kunt', 'Tijd om je aantekeningen bij te werken tijdens het gesprek'],
+          options: [
+            'Het bewijs dat je goed geluisterd hebt, zodat hij je vertrouwt',
+            'Een correctie die laat zien waar jouw beeld van het zijne afwijkt',
+            'Een bevestiging dat jouw hypothese klopt, zodat je door kunt',
+            'Tijd om je aantekeningen bij te werken tijdens het gesprek',
+          ],
           answer: 'Een correctie die laat zien waar jouw beeld van het zijne afwijkt',
           why: 'Mensen corrigeren een verkeerde samenvatting veel makkelijker dan dat ze zelf het hele verhaal vertellen; in die correctie zit het echte punt. Vertrouwen en hypotheses komen daarna.',
         },
         {
           q: 'Je zit een kwartier in het gesprek. De assetmanager geeft korte antwoorden, zijn telefoon ligt op tafel en hij zegt: “het staat allemaal in het rapport”. Wat doe je?',
-          options: ['Samen het rapport pagina voor pagina doorlopen', 'Overstappen op ja/nee-vragen om snel de feiten van hem te krijgen', 'Het gesprek afronden en een nieuw moment prikken', 'Het luchtig benoemen en vragen hoe het de vorige keer ging'],
+          options: [
+            'Samen het rapport pagina voor pagina doorlopen',
+            'Overstappen op ja/nee-vragen om snel de feiten van hem te krijgen',
+            'Het gesprek afronden en een nieuw moment prikken',
+            'Het luchtig benoemen en vragen hoe het de vorige keer ging',
+          ],
           answer: 'Het luchtig benoemen en vragen hoe het de vorige keer ging',
           why: 'Stille weerstand komt vaak voort uit een eerder project dat op niets uitliep. Het benoemen laat hem dat verhaal vertellen; het rapport doorlopen of gesloten vragen verstevigt het verhoor-gevoel.',
         },
         {
           kind: 'best',
           q: 'Een klant geeft een kort antwoord en valt stil. De stilte duurt al een paar seconden. Wat is volgens MORE PIES de beste reactie?',
-          options: ['Drie tellen wachten; vaak komt dan de belangrijkste zin', 'De stilte opvullen met een korte eigen ervaring', 'Meteen een nieuwe open vraag stellen om de vaart te houden', 'Zijn antwoord parafraseren zodat hij weet dat je het begrijpt'],
+          options: [
+            'Drie tellen wachten; vaak komt dan de belangrijkste zin',
+            'De stilte opvullen met een korte eigen ervaring',
+            'Meteen een nieuwe open vraag stellen om de vaart te houden',
+            'Zijn antwoord parafraseren zodat hij weet dat je het begrijpt',
+          ],
           answer: 'Drie tellen wachten; vaak komt dan de belangrijkste zin',
           close: 'Zijn antwoord parafraseren zodat hij weet dat je het begrijpt',
           why: 'Silence: mensen vullen de stilte op, vaak met het belangrijkste. Parafraseren is ook sterk en wint als het antwoord lang of ingewikkeld was en je wilt checken of je het goed hebt; hier nodigt wachten uit tot meer.',
         },
         {
           q: 'Het uur is om. Je hebt het probleem in zijn woorden gehoord. Wat moet je op dit moment hebben om verder te kunnen?',
-          options: ['Een getekend voorstel en een eerste betaaltermijn', 'Een samenvatting met de oplossingen die de klant al noemde', 'Namen van mensen om te spreken en een datum voor de volgende stap', 'Akkoord over het budget en de einddatum van het project'],
+          options: [
+            'Een getekend voorstel en een eerste betaaltermijn',
+            'Een samenvatting met de oplossingen die de klant al noemde',
+            'Namen van mensen om te spreken en een datum voor de volgende stap',
+            'Akkoord over het budget en de einddatum van het project',
+          ],
           answer: 'Namen van mensen om te spreken en een datum voor de volgende stap',
           why: 'Een eerste gesprek is voor begrip en toegang: probleem in hun woorden, drie namen, data, wat succes is en een datum voor de volgende stap. Voorstel, budget en einddatum komen later.',
+        },
+        {
+          q: 'Zet de vier stappen van een eerste gesprek van een uur in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Openen: zeggen waarom je er zit en waarmee je weg wilt',
+            'Verkennen: het verhaal, het probleem en de mensen horen',
+            'Checken: samenvatten en vragen wat er mist',
+            'Afsluiten: de volgende stap met een datum afspreken',
+          ],
+          why: 'Eerst vertel je wat je komt doen, dan luister je het langst, dan check je of je het goed hebt, en pas dan spreek je af hoe het verdergaat.',
+        },
+        {
+          q: 'Een klant vertelt over trage leveringen. Welke reacties van jou zijn parafraseren of reflecteren? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            '“Bij mijn vorige klant ging het net zo mis.”',
+            '“Dus als ik het goed begrijp, wacht de lijn vooral op materiaal?”',
+            '“Heb je daar een rapport van?”',
+            '“Dat klinkt behoorlijk frustrerend voor je team.”',
+          ],
+          answers: ['“Dus als ik het goed begrijp, wacht de lijn vooral op materiaal?”', '“Dat klinkt behoorlijk frustrerend voor je team.”'],
+          why: 'Parafraseren geeft de kern terug en reflecteren benoemt het gevoel. Je eigen ervaring delen is een andere stap en een vraag naar een rapport haalt hem uit zijn verhaal.',
         },
       ],
       situation: {
@@ -160,11 +441,26 @@ export default {
       },
       sayIt: 'Leg een collega in 60 seconden uit hoe je een eerste klantgesprek aanpakt, van opening tot waarmee je weggaat.',
       terms: [
-        { term: 'MORE PIES', def: 'Luisterchecklist: Mood, Open vragen, Reflecteren, Empathie, Parafraseren, Inquiry, Experience, Silence.' },
-        { term: 'Open vragen', def: 'Vragen waar je geen ja of nee op kunt zeggen, zodat de ander het verhaal vertelt.' },
-        { term: 'Reflecteren', def: 'Het gevoel benoemen dat je hoort (“dat klinkt frustrerend”), zodat iemand zich gehoord voelt en verder vertelt.' },
-        { term: 'Parafraseren', def: 'De kern van wat iemand zei in je eigen woorden teruggeven, zodat hij kan bevestigen of corrigeren.' },
-        { term: 'Intakesamenvatting', def: 'Eén A4 binnen 24 uur: probleem, mensen, data, succes, volgende stap, open vragen.' },
+        {
+          term: 'MORE PIES',
+          def: 'Luisterchecklist: Mood, Open vragen, Reflecteren, Empathie, Parafraseren, Inquiry, Experience, Silence.',
+        },
+        {
+          term: 'Open vragen',
+          def: 'Vragen waar je geen ja of nee op kunt zeggen, zodat de ander het verhaal vertelt.',
+        },
+        {
+          term: 'Reflecteren',
+          def: 'Het gevoel benoemen dat je hoort (“dat klinkt frustrerend”), zodat iemand zich gehoord voelt en verder vertelt.',
+        },
+        {
+          term: 'Parafraseren',
+          def: 'De kern van wat iemand zei in je eigen woorden teruggeven, zodat hij kan bevestigen of corrigeren.',
+        },
+        {
+          term: 'Intakesamenvatting',
+          def: 'Eén A4 binnen 24 uur: probleem, mensen, data, succes, volgende stap, open vragen.',
+        },
       ],
     },
     {
@@ -174,29 +470,119 @@ export default {
       pre: [
         {
           q: 'Je schrijft de probleemstelling voor het project over lijn 2. Welke zin gebruik je?',
-          options: ['Lijn 2 haalt het dagplan vaak niet omdat de operators van de nachtdienst te weinig getraind zijn', 'Lijn 2 mist een planningssysteem dat het dagplan haalbaar maakt, dus voeren we dat voor de zomerpiek in', 'Lijn 2 haalde in mei op 8 van de 20 werkdagen het dagplan niet; vorig jaar was dat 2 van de 20', 'Lijn 2 presteert dit jaar slecht en de directie vindt dat het dagplan echt beter moet worden'],
+          options: [
+            'Lijn 2 haalt het dagplan vaak niet omdat de operators van de nachtdienst te weinig getraind zijn',
+            'Lijn 2 mist een planningssysteem dat het dagplan haalbaar maakt, dus voeren we dat voor de zomerpiek in',
+            'Lijn 2 haalde in mei op 8 van de 20 werkdagen het dagplan niet; vorig jaar was dat 2 van de 20',
+            'Lijn 2 presteert dit jaar slecht en de directie vindt dat het dagplan echt beter moet worden',
+          ],
           answer: 'Lijn 2 haalde in mei op 8 van de 20 werkdagen het dagplan niet; vorig jaar was dat 2 van de 20',
           why: 'Alleen de derde zegt wat, waar, wanneer en hoeveel, met een vergelijking. De andere hebben een oorzaak (training), een oplossing (systeem) of een oordeel zonder getal.',
         },
       ],
-      teach: [
-        'Een probleemstelling (problem statement) is één of twee zinnen die beschrijven wat er misgaat: wat, waar, wanneer, hoeveel, en vergeleken met welke norm. Er staat geen oorzaak in, geen oplossing en geen schuldige.\n\n“Lijn 2 haalde in mei op 8 van de 20 werkdagen het dagplan niet; vorig jaar waren dat er 2.” Dat kan iedereen controleren. “De planners doen het niet goed” is een oordeel, en het sluit het onderzoek voordat het begint.',
-        'Waarom zo streng? Zodra er een oorzaak in de zin staat, gaat iedereen die oorzaak bewijzen. Zet je er een oplossing in, dan wordt het project “de tool invoeren” in plaats van “het plan halen”.\n\nIn Lean (de verbeteraanpak die uit het productiesysteem van Toyota komt) staat de probleemstelling bovenaan het A3-rapport (A3 report). John Shook beschrijft dat in Managing to Learn (Lean Enterprise Institute, 2008): eerst het probleem helder, dan pas oorzaken.',
-        'Ga eerst kijken. Gemba is Japans voor “de plek waar het gebeurt”: de lijn, het magazijn, de bus van de monteur. Wat je daar ziet en telt, maakt de probleemstelling scherp.\n\nDaarna zoek je oorzaken, bijvoorbeeld met 5 keer waarom (5 Whys): je vraagt bij elk antwoord opnieuw “waarom?” tot je bij iets komt waar je wat aan kunt doen. Taiichi Ohno, de bedenker van het Toyota-productiesysteem, maakte de methode bekend in zijn boek uit 1978; vijf is een vuistregel, geen wet.',
-        'Een is/is-niet-analyse (is/is-not analysis) maakt het probleem kleiner. Je zet naast elkaar waar het probleem wel en niet optreedt: welke lijn wel, welke niet; welke dienst wel, welke niet; sinds wanneer wel, daarvoor niet.\n\nDe methode komt van Kepner en Tregoe (The Rational Manager, 1965). De verschillen zijn je aanwijzingen: gebeurt het alleen in de nachtdienst, dan zoek je naar wat er ’s nachts anders is.\n\nGemba, 5 keer waarom en is/is-niet zijn in Define een eerste blik; het echte oorzaakwerk doe je in de fase Analyse.',
-        'Waar experts het over oneens zijn: critici zeggen dat 5 keer waarom te makkelijk één oorzakenketen oplevert, terwijl er vaak meerdere oorzaken tegelijk spelen. Gebruik het dan ook als gesprekstechniek, niet als bewijs, en check elke stap met data.\n\nEen veelgemaakte fout is een probleemstelling die stiekem al een oplossing bevat: “er is geen dashboard”. Scherpe vraag: “Als we morgen alles goed deden, welk getal zou er dan anders zijn?”',
+      parts: [
+        {
+          id: 'statement',
+          title: 'Wat, waar, wanneer, hoeveel',
+          teach: [
+            'Vergelijk twee zinnen over dezelfde fabriek. “De planners doen het niet goed.” En: “Lijn 2 haalde in mei op 8 van de 20 werkdagen het dagplan niet; vorig jaar waren dat er 2.” De eerste is een oordeel. De tweede kan iedereen controleren.',
+            'De tweede is een probleemstelling (problem statement): één of twee zinnen die zeggen wat er misgaat. Er staat in: wat, waar, wanneer, hoeveel, en vergeleken met welke norm. Een norm is het niveau waar het zou moeten zijn. Zit een fabriek op 15% te laat en is de norm 5%, dan zit ze 10 procentpunt boven de norm.',
+          ],
+          why: [
+            'Een oordeel kun je niet controleren, dus daar begint de discussie over wie gelijk heeft. Met tellen en een norm ziet iedereen hetzelfde cijfer, dus het gesprek gaat over wat je eraan doet.',
+            'Een norm geeft het getal betekenis. Zonder norm weet niemand of 15% veel is of weinig. Het verschil met de norm laat zien hoe groot het probleem echt is.',
+          ],
+          simpler: [
+            'Denk aan twee berichten over een trein. “De spoorwegen doen het slecht.” Of: “Mijn trein was dit jaar op acht van de twintig dagen te laat.” Het eerste is een gevoel, het tweede is een feit dat je kunt nalopen.',
+            'Denk aan je gewicht op de weegschaal. “Ik ben te zwaar” zegt niets. Pas bij “vijf kilo boven wat mijn huisarts zegt” weet je hoe groot het is. De norm geeft het getal zijn betekenis.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'strict',
+          title: 'Zonder oorzaak, oplossing of schuldige',
+          teach: [
+            'Waarom zo streng? Zodra er een oorzaak in de zin staat, gaat iedereen die oorzaak bewijzen en kijkt niemand meer naar andere. Zet je er een oplossing in, dan wordt het project “de tool invoeren” in plaats van “het plan halen”.',
+            'Lean is de verbeteraanpak die uit het productiesysteem van Toyota komt. Daar staat de probleemstelling bovenaan het A3-rapport (A3 report): één blad waarop het probleem, de oorzaken en het plan staan. Eerst het probleem helder, dan pas de oorzaken.',
+          ],
+          why: [
+            'Een zin die al een oorzaak noemt, stuurt het onderzoek. Mensen zoeken dan bewijs voor wat er staat en missen wat er niet staat. Een oplossing in de zin maakt van het project een bouwklus.',
+            'Een blad dwingt je het probleem kort te houden en vóór de oplossing te zetten. Wie niet kan zeggen wat er misgaat, kan ook niet zeggen of het later beter is.',
+          ],
+          simpler: [
+            'Denk aan een arts die in het dossier schrijft: buikpijn door te veel koffie. Zo is de uitkomst al bedacht, en de volgende arts zoekt alleen nog naar koffie. Schrijft hij alleen: buikpijn sinds maandag, dan blijft alles open.',
+            'Denk aan een boodschappenbriefje met bovenaan wat er vandaag op tafel moet komen. Eerst het doel, dan pas het menu. Zo helpt het blad van Toyota: eerst weten wat er misgaat, dan pas bedenken waarom.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'gemba',
+          title: 'Eerst kijken, dan oorzaken zoeken',
+          teach: [
+            'Voor je een probleemstelling schrijft, ga je kijken. Gemba is Japans voor “de plek waar het gebeurt”: de lijn, het magazijn, de bus van de monteur. Wat je daar ziet en telt, maakt de probleemstelling scherp.',
+            'Daarna zoek je oorzaken, bijvoorbeeld met 5 keer waarom (5 Whys): je vraagt bij elk antwoord opnieuw “waarom?” tot je bij iets komt waar je iets aan kunt doen. Vijf is een vuistregel, geen wet. Het levert één keten van mogelijke oorzaken, terwijl er vaak meer tegelijk spelen. Gebruik het dus als gesprekstechniek en check elke stap met data.',
+          ],
+          why: [
+            'Je ziet op de vloer wat een rapport weglaat: omwegen, wachttijden, afspraken die niemand heeft opgeschreven. Getelde feiten van de plek zelf zijn sterker dan wat je van horen zeggen hebt.',
+            'Elk antwoord op “waarom?” leidt naar een stap eerder in het proces. Maar processen kennen vaak meer dan één oorzaak, dus één keten is een gok die je met data moet toetsen.',
+          ],
+          simpler: [
+            'Denk aan een loodgieter die niet door de telefoon gokt maar komt kijken. Hij ziet de roest en de druppel waar jij niet aan dacht. Gemba is dat kijken: de plek bekijken waar het gebeurt, in plaats van erover te praten.',
+            'Denk aan een kind dat steeds vraagt: waarom? Waarom regent het? Omdat er wolken zijn. Waarom? Zo kom je ver, maar elk antwoord is een gok tot je het nakijkt. Een rij waarom-vragen is een speurtocht, geen bewijs.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'isisnot',
+          title: 'Is/is-niet: het probleem kleiner maken',
+          teach: [
+            'Een is/is-niet-analyse (is/is-not analysis) maakt het probleem kleiner. Je zet naast elkaar waar het probleem wel en niet optreedt: welke lijn wel, welke niet; welke dienst wel, welke niet; sinds wanneer wel, daarvoor niet.',
+            'De verschillen zijn je aanwijzingen: gebeurt het alleen in de nachtdienst, dan zoek je naar wat er ’s nachts anders is. Je hoeft nog niet te weten waarom. De methode komt van Kepner en Tregoe, twee managementadviseurs uit de jaren zestig.',
+          ],
+          why: [
+            'Een probleem dat overal gebeurt, wijst nergens heen. Een probleem dat alleen op één plek of moment gebeurt, heeft daar iets bijzonders. Het verschil tussen wel en niet is dus een spoor.',
+            'Vergelijken kost geen experiment, alleen data die er vaak al is. Daardoor weet je in een paar uur waar je moet zoeken, in plaats van na weken te beginnen op een willekeurige plek.',
+          ],
+          simpler: [
+            'Denk aan een verkoudheid waar maar de helft van het kantoor last van heeft. Wie ziet dat het alleen de mensen bij het raam zijn, kijkt naar de airco daar. Zoek wat de zieken delen en de anderen niet.',
+            'Denk aan een speurder die alleen kijkt naar wat de verdachte onderscheidt van de rest, niet naar alles. Zo is het met data: eerst zien waar het wel gebeurt en waar niet, dan pas zoeken naar de reden.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een netbeheerder zegt de teamleider werkvoorbereiding: “De aannemers leveren slecht werk, we moeten ze strenger controleren.” Je telt in het systeem: van de 220 opgeleverde aansluitingen in het eerste kwartaal moesten er 33 opnieuw bezocht worden. Bij aannemer A waren dat 6 van de 110, bij aannemer B 27 van de 110. Bij B zitten de herbezoeken vooral bij aansluitingen met een tweede meter.',
+            ask: 'Schrijf de probleemstelling en zeg wat de is/is-niet-analyse je vertelt.',
+            reveal: 'Probleemstelling: “In Q1 moest 15% van de opgeleverde aansluitingen (33 van 220) opnieuw bezocht worden, tegen een norm van 5%.” Geen woord over slecht werk of strenger controleren.\n\nIs/is-niet: het speelt bij aannemer B (25%) en nauwelijks bij A (5%), en vooral bij aansluitingen met een tweede meter. Dus de vraag wordt: wat doet B anders bij die aansluitingen? Misschien een andere werkinstructie of een ander type meter. Ga met B mee op twee van die klussen voordat iemand over controle praat.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'traps',
+          title: 'Stiekeme oplossingen herkennen',
+          teach: [
+            'Een veelgemaakte fout is een probleemstelling die stiekem al een oplossing bevat: “er is geen dashboard”. Dat zegt wat er ontbreekt, niet wat er misgaat. Scherpe vraag: “Als we morgen alles goed deden, welk getal zou er dan anders zijn?”',
+            'Gemba, 5 keer waarom en is/is-niet zijn in Define een eerste blik. Define is de eerste van de vijf stappen van DMAIC. Het echte oorzaakwerk doe je in de fase Analyse.',
+          ],
+          why: [
+            'Wie een oplossing als gebrek opschrijft (“er is geen dashboard”), draait het probleem om en slaat de vraag over wat er misgaat. Het getal dat verandert dwingt je terug naar het echte effect.',
+            'In Define wil je snel weten wat het probleem is, niet bewijzen waarom. Bewijs kost weken data en hoort bij Analyse. Zo blijft Define kort en kan het project snel beginnen.',
+          ],
+          simpler: [
+            'Denk aan iemand die zegt: ik heb een nieuwe fiets nodig. Dat is een oplossing. Het echte probleem is dat hij te laat op werk komt. Met de vraag welk getal verandert zie je dat: aankomsttijd, niet fietsen.',
+            'Denk aan een eerste blik op een plattegrond voor een verhuizing. Je ziet waar het grote werk zit, maar je tilt nog geen dozen. Dat doe je later. Define is die plattegrond, Analyse het echte sjouwen.',
+          ],
+          ask: ['r4', 'r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een netbeheerder zegt de teamleider werkvoorbereiding: “De aannemers leveren slecht werk, we moeten ze strenger controleren.” Je telt in het systeem: van de 220 opgeleverde aansluitingen in het eerste kwartaal moesten er 33 opnieuw bezocht worden. Bij aannemer A waren dat 6 van de 110, bij aannemer B 27 van de 110. Bij B zitten de herbezoeken vooral bij aansluitingen met een tweede meter.',
-        ask: 'Schrijf de probleemstelling en zeg wat de is/is-niet-analyse je vertelt.',
-        reveal: 'Probleemstelling: “In Q1 moest 15% van de opgeleverde aansluitingen (33 van 220) opnieuw bezocht worden, tegen een norm van 5%.” Geen woord over slecht werk of strenger controleren.\n\nIs/is-niet: het speelt bij aannemer B (25%) en nauwelijks bij A (5%), en vooral bij aansluitingen met een tweede meter. Dus de vraag wordt: wat doet B anders bij die aansluitingen? Misschien een andere werkinstructie of een ander type meter. Ga met B mee op twee van die klussen voordat iemand over controle praat.',
-      },
       said: 'Wat je hoort in projecten: “Het probleem is gewoon dat we geen goed systeem hebben.” Dat is geen probleem; dat is een oplossing in vermomming.',
       recall: [
         {
           q: 'Een teamleider schrijft in het voorstel: “In mei haalde lijn 2 het dagplan 8 van de 20 werkdagen niet, door de slecht getrainde nachtdienst.” Wat doe je met die zin?',
-          options: ['Niets: hij noemt wat, waar, wanneer en hoeveel, dus hij is klaar', 'De oorzaak schrappen en de norm erbij zetten', 'De norm erbij zetten en de oorzaak laten staan als context', 'De oorzaak laten staan als data hem bevestigt'],
+          options: [
+            'Niets: hij noemt wat, waar, wanneer en hoeveel, dus hij is klaar',
+            'De oorzaak schrappen en de norm erbij zetten',
+            'De norm erbij zetten en de oorzaak laten staan als context',
+            'De oorzaak laten staan als data hem bevestigt',
+          ],
           answer: 'De oorzaak schrappen en de norm erbij zetten',
           why: 'Een oorzaak hoort niet in de probleemstelling, ook niet als ze waar lijkt: iedereen gaat die oorzaak bewijzen en het onderzoek is dicht voor het begint. Met de norm erbij wordt de zin controleerbaar.',
         },
@@ -210,16 +596,50 @@ export default {
         {
           kind: 'best',
           q: 'Op lijn 4 komt afkeur alleen voor in de nachtdienst en pas sinds mei. Wat is de beste eerste stap om het probleem kleiner te maken?',
-          options: ['5 keer waarom beginnen bij de afkeur zelf', 'Een vragenboom met afkeur, snelheid en storingen als takken', 'Een gemba-ronde in de nachtdienst om zelf te zien wat er anders gaat', 'Een is/is-niet-analyse op de afkeurdata per lijn, dienst en week'],
+          options: [
+            '5 keer waarom beginnen bij de afkeur zelf',
+            'Een vragenboom met afkeur, snelheid en storingen als takken',
+            'Een gemba-ronde in de nachtdienst om zelf te zien wat er anders gaat',
+            'Een is/is-niet-analyse op de afkeurdata per lijn, dienst en week',
+          ],
           answer: 'Een is/is-niet-analyse op de afkeurdata per lijn, dienst en week',
           close: 'Een gemba-ronde in de nachtdienst om zelf te zien wat er anders gaat',
           why: 'Een is/is-niet-analyse zet naast elkaar waar het wel en niet speelt, met data die er al is; het verschil is je aanwijzing. Een gemba-ronde in de nacht is ook goed en wint als er geen data per dienst bestaat; 5 keer waarom zoekt al een oorzaak voordat het probleem klein is.',
         },
         {
           q: 'Een ploegleider doet 5 keer waarom op een afkeurprobleem en komt uit op “de operator volgde de instructie niet”. Hij wil dat in de probleemstelling zetten. Wat zeg je?',
-          options: ['Vijf keer is te weinig; vraag door tot je bij het management uitkomt en neem dat op', 'Prima: de operator is de oorzaak waar het team zelf iets aan kan doen, dus leg dat vast', 'Eén keten van mogelijke oorzaken: check de stappen met data en houd het buiten de probleemstelling', 'De methode komt uit de auto-industrie en past daarom niet goed op een afkeurprobleem in jouw eigen fabriek'],
+          options: [
+            'Vijf keer is te weinig; vraag door tot je bij het management uitkomt en neem dat op',
+            'Prima: de operator is de oorzaak waar het team zelf iets aan kan doen, dus leg dat vast',
+            'Eén keten van mogelijke oorzaken: check de stappen met data en houd het buiten de probleemstelling',
+            'De methode komt uit de auto-industrie en past daarom niet goed op een afkeurprobleem in jouw eigen fabriek',
+          ],
           answer: 'Eén keten van mogelijke oorzaken: check de stappen met data en houd het buiten de probleemstelling',
           why: 'De kritiek op 5 keer waarom is dat het vaak één oorzakenketen geeft terwijl er meer spelen. Gebruik het als gesprekstechniek, niet als bewijs, en houd een oorzaak buiten de probleemstelling.',
+        },
+        {
+          q: 'Welke van deze zinnen bevatten stiekem een oorzaak of oplossing in plaats van alleen het probleem? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            '“Er is geen dashboard voor de planners.”',
+            '“Lijn 2 haalde in mei op 8 van de 20 werkdagen het dagplan niet.”',
+            '“De afkeur is hoog door de nachtdienst.”',
+            '“We moeten de aannemers strenger controleren.”',
+            '“In het eerste kwartaal moest 15% van de aansluitingen opnieuw bezocht worden.”',
+          ],
+          answers: ['“Er is geen dashboard voor de planners.”', '“De afkeur is hoog door de nachtdienst.”', '“We moeten de aannemers strenger controleren.”'],
+          why: 'Een ontbrekend dashboard en strengere controle zijn oplossingen, en “door de nachtdienst” is een oorzaak. De twee zinnen met tellen en een tijdstip beschrijven alleen wat er misgaat.',
+        },
+        {
+          q: 'Koppel elk hulpmiddel aan wat je ermee doet.',
+          kind: 'match',
+          pairs: [
+            ['Gemba', 'Kijken op de plek waar het gebeurt'],
+            ['5 keer waarom', 'Bij elk antwoord opnieuw “waarom?” vragen'],
+            ['Is/is-niet', 'Naast elkaar zetten waar het wel en niet optreedt'],
+            ['Probleemstelling', 'Wat, waar, wanneer en hoeveel, zonder oorzaak'],
+          ],
+          why: 'Gemba geeft de feiten, de probleemstelling legt ze vast, is/is-niet maakt het probleem kleiner en 5 keer waarom zoekt de keten van mogelijke oorzaken.',
         },
       ],
       situation: {
@@ -246,10 +666,22 @@ export default {
       },
       sayIt: 'Leg een collega in 60 seconden uit wat er wel en niet in een probleemstelling hoort, met een voorbeeld uit een fabriek.',
       terms: [
-        { term: 'Probleemstelling', def: 'Eén of twee zinnen over wat er misgaat: wat, waar, wanneer, hoeveel en tegen welke norm, zonder oorzaak of oplossing.' },
-        { term: 'Gemba', def: 'Japans voor “de plek waar het gebeurt”: gaan kijken op de vloer in plaats van in de vergaderzaal.' },
-        { term: '5 keer waarom', def: 'Bij elk antwoord opnieuw “waarom?” vragen tot je bij een oorzaak komt waar je iets aan kunt doen.' },
-        { term: 'Is/is-niet-analyse', def: 'Naast elkaar zetten waar, wanneer en bij wie een probleem wel en niet optreedt, om de oorzaak te vinden.' },
+        {
+          term: 'Probleemstelling',
+          def: 'Eén of twee zinnen over wat er misgaat: wat, waar, wanneer, hoeveel en tegen welke norm, zonder oorzaak of oplossing.',
+        },
+        {
+          term: 'Gemba',
+          def: 'Japans voor “de plek waar het gebeurt”: gaan kijken op de vloer in plaats van in de vergaderzaal.',
+        },
+        {
+          term: '5 keer waarom',
+          def: 'Bij elk antwoord opnieuw “waarom?” vragen tot je bij een oorzaak komt waar je iets aan kunt doen.',
+        },
+        {
+          term: 'Is/is-niet-analyse',
+          def: 'Naast elkaar zetten waar, wanneer en bij wie een probleem wel en niet optreedt, om de oorzaak te vinden.',
+        },
       ],
     },
     {
@@ -259,29 +691,116 @@ export default {
       pre: [
         {
           q: 'Bij een stansbedrijf is de OEE 58%. Je hebt twee weken voor een diagnose en nog geen data. Wat is de slimste start?',
-          options: ['Eerst de stopdata van het hele afgelopen jaar verzamelen en dan kijken wat opvalt', 'De ploegleiders een voor een interviewen voordat je naar data kijkt', 'De oplossing uitwerken die de operations manager al in zijn hoofd heeft', 'Een paar vermoedens opschrijven en de data vragen die ze kan weerleggen'],
+          options: [
+            'Eerst de stopdata van het hele afgelopen jaar verzamelen en dan kijken wat opvalt',
+            'De ploegleiders een voor een interviewen voordat je naar data kijkt',
+            'De oplossing uitwerken die de operations manager al in zijn hoofd heeft',
+            'Een paar vermoedens opschrijven en de data vragen die ze kan weerleggen',
+          ],
           answer: 'Een paar vermoedens opschrijven en de data vragen die ze kan weerleggen',
           why: 'Gericht zoeken past in twee weken: een vermoeden geeft richting aan je datavraag. Alles verzamelen of iedereen spreken kost maanden en levert een stapel data zonder conclusie.',
         },
       ],
-      teach: [
-        'Een hypothese is een vermoeden over de oorzaak dat je met data kunt toetsen: “De meeste stilstand op lijn 3 komt door wachten op materiaal.” Je begint er vroeg mee, al na de intake, en je laat de data beslissen.\n\nZo werken veel adviesbureaus. Ethan Rasiel beschrijft het in The McKinsey Way (1999): begin met een vermoeden, want alles uitzoeken zonder richting kost maanden en levert een stapel data zonder conclusie.\n\nDe hypotheses die je nu opschrijft, toets je in de fase Analyse.',
-        'Een vragenboom (issue tree) breekt de hoofdvraag op in deelvragen. “Waarom haalt lijn 3 maar 58% OEE?” splitst in beschikbaarheid, snelheid en kwaliteit; elk daarvan splitst weer, bijvoorbeeld beschikbaarheid in storingen, omstellen en wachten.\n\nDe takken moeten MECE zijn: mutually exclusive, collectively exhaustive. Geen overlap tussen takken, en samen dekken ze alles. Barbara Minto maakte het begrip bekend in The Pyramid Principle (oorspronkelijk uit haar McKinsey-tijd; boek 1985).',
-        'Kies daarna de takken die het meeste kunnen opleveren. Vaak zit het grootste deel van het verlies in een paar takken; dat heet het Pareto-principe (de 80/20-vuistregel, een patroon dat vaak opgaat maar geen wet is).\n\nPer hypothese schrijf je een datavraag (data request): welke data, van wie, over welke periode, en wat de uitkomst zou zijn als je vermoeden niet klopt. “Stoplog lijn 3, 8 weken, van de teamleider; als wachten op materiaal onder 15% van de stilstand zit, laten we deze tak vallen.”',
-        'Werk in het tempo van de klant. Een datavraag op dag één, met een naam en een datum erbij, scheelt een week. IT heeft vaak een paar dagen nodig om een export te maken; vraag dus vroeg.\n\nLaat de boom ook aan de proceseigenaar zien: “Mis ik een tak?” Mensen van de vloer zien vaak meteen wat er ontbreekt, zoals “wachten op de kwaliteitsvrijgave”, en dan is de boom ook een beetje van hen.',
-        'Waar experts het over oneens zijn: werken met hypotheses kan leiden tot bevestigingsvooroordeel (confirmation bias): je ziet vooral wat je vermoeden steunt. Anderen zeggen dat alles open verkennen in een kort project gewoon niet past.\n\nEen werkbaar midden: schrijf bij elke hypothese vooraf op wat hem zou weerleggen, en zoek die data actief. Scherpe vraag aan jezelf na week één: “Welke hypothese heb ik al laten vallen?” Is het antwoord geen enkele, dan kijk je misschien niet eerlijk.',
+      parts: [
+        {
+          id: 'hypo',
+          title: 'Een vermoeden dat je kunt toetsen',
+          teach: [
+            'Stel: je vermoedt dat de meeste stilstand op lijn 3 komt door wachten op materiaal. Dat is een hypothese: een vermoeden over de oorzaak dat je met data kunt toetsen. Je begint er vroeg mee, al na de intake, en je laat de data beslissen.',
+            'Waarom niet eerst alles uitzoeken? Alles onderzoeken zonder richting kost maanden en levert een stapel data zonder conclusie. Zo werken veel adviesbureaus; Ethan Rasiel beschrijft het in The McKinsey Way. De hypotheses die je nu opschrijft, toets je in de fase Analyse, de A van DMAIC.',
+          ],
+          why: [
+            'Data zonder vraag zegt niets: je weet niet welke cijfers je moet halen. Een vermoeden geeft richting, en je kunt het ook ongelijk geven, dus je leert er altijd iets van.',
+            'Een project heeft weken, geen jaren. Wie meteen een richting kiest, slaat de zijpaden over, en wie ongelijk heeft merkt dat sneller.',
+          ],
+          simpler: [
+            'Denk aan iemand die zijn sleutels kwijt is. Hij zoekt niet in het hele huis maar begint bij de jas van gisteren. Een goed vermoeden bepaalt waar je eerst zoekt, en klopt het niet, dan schrap je die plek.',
+            'Denk aan een arts die niet alle tests tegelijk laat doen, maar op grond van de klachten een paar kiest. Dat is sneller en goedkoper, en valt de uitslag tegen, dan probeert hij het volgende vermoeden.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'tree',
+          title: 'Een vragenboom zonder overlap',
+          teach: [
+            'Een vragenboom (issue tree) breekt de hoofdvraag op in deelvragen. “Waarom haalt lijn 3 maar 58% OEE?” (het deel van de geplande tijd dat de machine op volle snelheid goede producten maakt) splitst in beschikbaarheid, snelheid en kwaliteit. Elk daarvan splitst weer, bijvoorbeeld beschikbaarheid in storingen, omstellen en wachten.',
+            'De takken moeten MECE zijn (mutually exclusive, collectively exhaustive): geen overlap tussen takken, en samen dekken ze alles. Storingen en machineproblemen overlappen, dus dat is een slechte splitsing. Het begrip komt van Barbara Minto, een McKinsey-adviseur.',
+          ],
+          why: [
+            'Een grote vraag kun je niet in één keer beantwoorden. Door hem in stukken te hakken krijgt elk stuk een eigen datavraag, en kun je het werk verdelen.',
+            'Overlap telt hetzelfde verlies twee keer en geeft ruzie over welke tak het is. Een gat laat een oorzaak buiten beeld, zodat je haar nooit vindt.',
+          ],
+          simpler: [
+            'Denk aan het opruimen van een volle zolder met kisten. Je zet er geen label “spullen” op, maar splitst in kleding, boeken, gereedschap. Elke kist is een kleinere klus. Zo knip je een grote vraag op in deelvragen.',
+            'Denk aan een taart die je in punten snijdt. Liggen twee punten over elkaar, dan tel je een stuk dubbel. Ontbreekt er een punt, dan blijft er taart liggen die niemand zag. Een goede boom heeft geen overlap en geen gaten.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'pick',
+          title: 'De grootste takken kiezen',
+          teach: [
+            'Kies daarna de takken die het meeste kunnen opleveren. Vaak zit het grootste deel van het verlies in een paar takken; dat heet het Pareto-principe (de 80/20-vuistregel, een patroon dat vaak opgaat maar geen wet is). Tel de twee grootste takken bij elkaar op en deel dat door het totale verlies: zo zie je hoeveel procent je met die twee dekt.',
+          ],
+          why: [
+            'Verlies is zelden gelijk verdeeld. Elk groot proces heeft een paar zwakke plekken die veel schade doen, en veel kleine oorzaken tellen samen weinig. Daarom loont het eerst de grote te pakken.',
+          ],
+          simpler: [
+            'Denk aan je energierekening: een paar posten zijn goed voor het meeste. Je bespaart het snelst door eerst naar de grootste posten te kijken, niet naar de kleine bedragen. Met de takken van een boom is het net zo.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een metaalstansbedrijf is de OEE 58%; er gaan dus 42 procentpunten verloren. Uit de eerste week stopdata blijkt ruwweg: storingen 18 punten, omstellen 12, langzaam draaien 8, afkeur 4. De operations manager is ervan overtuigd dat afkeur het grote probleem is, “want daar klagen de klanten over”.',
+            ask: 'Welke takken van je vragenboom werk je eerst uit, en hoe ga je om met zijn overtuiging over afkeur?',
+            reveal: 'Storingen en omstellen samen zijn 30 van de 42 punten, ruim 70% van het verlies. Daar begin je, met per tak een hypothese en een datavraag, bijvoorbeeld: “De meeste storingsuren zitten bij twee persen.”\n\nAfkeur laat je niet vallen: voor de klant telt die zwaar, ook al is het maar 4 OEE-punten. Benoem het: “Afkeur kost weinig capaciteit maar veel klantvertrouwen. Ik neem het mee als aparte vraag, maar het grote capaciteitsverlies zit bij storingen en omstellen.” Zo wordt zijn punt een tak, en niet het hele project.',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'request',
+          title: 'Een datavraag die werkt',
+          teach: [
+            'Per hypothese schrijf je een datavraag (data request): welke data, van wie, over welke periode, en wat de uitkomst zou zijn als je vermoeden niet klopt. “Stoplog lijn 3, 8 weken, van de teamleider; als wachten op materiaal onder 15% van de stilstand zit, laten we deze tak vallen.” Een stoplog is de lijst waarin staat wanneer en waarom een machine stilstond.',
+            'Werk in het tempo van de klant. Een datavraag op dag één, met een naam en een datum erbij, scheelt een week: IT heeft vaak een paar dagen nodig om een export te maken. Laat de boom ook aan de proceseigenaar zien: “Mis ik een tak?” Mensen van de vloer zien vaak meteen wat ontbreekt.',
+          ],
+          why: [
+            'Een vage vraag als “stuur de data” levert een berg op waar je niets mee kunt. Met een grens vooraf weet je wanneer je klaar bent en wanneer je tak moet vallen.',
+            'Wie data levert, heeft het druk met ander werk. Een duidelijke vraag met een datum komt bovenaan de stapel, en uitstel van de vraag kost vaak een week van het project.',
+          ],
+          simpler: [
+            'Denk aan een bestelling bij de bakker: een brood, volkoren, donderdag om negen uur. Dan weet hij wat hij moet doen. “Doe maar wat brood” levert een rommeltje. Een datavraag is zo’n bestelling met duidelijke wensen.',
+            'Denk aan iemand die een kaart van de wijk aan de buren laat zien met de vraag: mis ik een straat? Zij kennen de hoekjes. Zo helpen mensen van de vloer je boom compleet te maken, en ze voelen zich er deel van.',
+          ],
+          ask: ['r3', 'r5'],
+        },
+        {
+          id: 'bias',
+          title: 'Eerlijk blijven bij je vermoeden',
+          teach: [
+            'Werken met hypotheses heeft een risico: bevestigingsvooroordeel (confirmation bias). Je ziet vooral wat je vermoeden steunt. Anderen zeggen dat alles open verkennen in een kort project gewoon niet past. Een werkbaar midden: schrijf bij elke hypothese vooraf op wat hem zou weerleggen, en zoek die data actief.',
+            'Een scherpe vraag aan jezelf na week één: “Welke hypothese heb ik al laten vallen?” Is het antwoord geen enkele, dan kijk je misschien niet eerlijk.',
+          ],
+          why: [
+            'Je brein zoekt vanzelf naar bevestiging, omdat dat prettiger voelt dan ongelijk krijgen. Wat je vooraf opschrijft ligt vast, en dan kun je jezelf later niet voorliegen over wat een weerlegging was.',
+            'In een echt onderzoek gaan sommige ideeën dood. Is er na een week niets gesneuveld, dan heeft niets de kans gehad om weerlegd te worden.',
+          ],
+          simpler: [
+            'Denk aan iemand die vindt dat zijn favoriete team het beste is en alleen de overwinningen onthoudt. Wie vooraf zegt: verliezen ze drie keer, dan heb ik het mis, kijkt eerlijker. Zo schrijf je op wat je vermoeden zou weerleggen.',
+            'Denk aan een onderzoeker die na een week zegt dat al zijn ideeën goed waren. Dan heeft hij waarschijnlijk niet echt gekeken. Een eerlijke proef laat iets sneuvelen, en een lijst afgeschoten ideeën is een goed teken.',
+          ],
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een metaalstansbedrijf is de OEE 58%; er gaan dus 42 procentpunten verloren. Uit de eerste week stopdata blijkt ruwweg: storingen 18 punten, omstellen 12, langzaam draaien 8, afkeur 4. De operations manager is ervan overtuigd dat afkeur het grote probleem is, “want daar klagen de klanten over”.',
-        ask: 'Welke takken van je vragenboom werk je eerst uit, en hoe ga je om met zijn overtuiging over afkeur?',
-        reveal: 'Storingen en omstellen samen zijn 30 van de 42 punten, ruim 70% van het verlies. Daar begin je, met per tak een hypothese en een datavraag, bijvoorbeeld: “De meeste storingsuren zitten bij twee persen.”\n\nAfkeur laat je niet vallen: voor de klant telt die zwaar, ook al is het maar 4 OEE-punten. Benoem het: “Afkeur kost weinig capaciteit maar veel klantvertrouwen. Ik neem het mee als aparte vraag, maar het grote capaciteitsverlies zit bij storingen en omstellen.” Zo wordt zijn punt een tak, en niet het hele project.',
-      },
       said: 'Wat je hoort in projecten: “We hebben data genoeg, we weten alleen niet wat het zegt.” Meestal betekent dat: niemand heeft eerst een vraag gesteld.',
       recall: [
         {
           q: 'Een collega bouwt een vragenboom voor 58% OEE met drie takken: “storingen”, “machineproblemen” en “omstellen”. Wat klopt er niet?',
-          options: ['De takken staan niet op volgorde van grootte, de belangrijkste hoort bovenaan', 'Storingen en machineproblemen overlappen, en snelheid en kwaliteit ontbreken', 'Er staat bij de takken nog geen eigenaar bij de klant en geen datavraag', 'Omstellen hoort onder storingen te hangen, want beide leggen de machine stil'],
+          options: [
+            'De takken staan niet op volgorde van grootte, de belangrijkste hoort bovenaan',
+            'Storingen en machineproblemen overlappen, en snelheid en kwaliteit ontbreken',
+            'Er staat bij de takken nog geen eigenaar bij de klant en geen datavraag',
+            'Omstellen hoort onder storingen te hangen, want beide leggen de machine stil',
+          ],
           answer: 'Storingen en machineproblemen overlappen, en snelheid en kwaliteit ontbreken',
           why: 'De takken moeten MECE zijn: geen overlap en samen het hele probleem. Storingen en machineproblemen overlappen, en snelheid en kwaliteit (de andere delen van OEE) zijn niet gedekt. Volgorde en eigenaren kunnen later.',
         },
@@ -294,15 +813,48 @@ export default {
         },
         {
           q: 'Na een week data zegt een teamlid: “Mijn hypothese klopt, de stopdata steunt hem.” Vooraf is niet opgeschreven wat de hypothese zou weerleggen. Wat had je moeten doen?',
-          options: ['Bij de hypothese vooraf opschrijven welke data hem zou weerleggen, en die actief zoeken', 'De hypotheses van de klant toetsen, want hij kent het proces het beste van iedereen', 'Meer interviews houden voordat je om data vraagt, zodat je het proces echt snapt', 'De hypothese pas opschrijven als de data binnen is, zodat je niet vooringenomen begint'],
+          options: [
+            'Bij de hypothese vooraf opschrijven welke data hem zou weerleggen, en die actief zoeken',
+            'De hypotheses van de klant toetsen, want hij kent het proces het beste van iedereen',
+            'Meer interviews houden voordat je om data vraagt, zodat je het proces echt snapt',
+            'De hypothese pas opschrijven als de data binnen is, zodat je niet vooringenomen begint',
+          ],
           answer: 'Bij de hypothese vooraf opschrijven welke data hem zou weerleggen, en die actief zoeken',
           why: 'Bevestigingsvooroordeel: je ziet vooral wat je vermoeden steunt. Vooraf opschrijven wat hem zou weerleggen dwingt je tegenbewijs te zoeken. Hypotheses pas achteraf maken is verklaren, niet toetsen.',
         },
         {
           q: 'Je vermoedt dat de meeste stilstand op lijn 3 door wachten op materiaal komt. Welk verzoek aan IT levert het snelst een bruikbaar antwoord?',
-          options: ['Een export van de volledige systeemdata van het afgelopen jaar, voor de zekerheid, zodat je niets mist', 'Het verzoek om de storingsdata van lijn 3 te sturen, zodat je daarmee je diagnose kunt stellen', 'Je verwachte conclusie, zodat IT weet waar je naar zoekt en wat je daarin verwacht te vinden', 'Stoplog lijn 3, 8 weken, vrijdag nodig; onder 15% materiaalwachten laten we de tak vallen'],
+          options: [
+            'Een export van de volledige systeemdata van het afgelopen jaar, voor de zekerheid, zodat je niets mist',
+            'Het verzoek om de storingsdata van lijn 3 te sturen, zodat je daarmee je diagnose kunt stellen',
+            'Je verwachte conclusie, zodat IT weet waar je naar zoekt en wat je daarin verwacht te vinden',
+            'Stoplog lijn 3, 8 weken, vrijdag nodig; onder 15% materiaalwachten laten we de tak vallen',
+          ],
           answer: 'Stoplog lijn 3, 8 weken, vrijdag nodig; onder 15% materiaalwachten laten we de tak vallen',
           why: 'Een goede datavraag noemt welke data, over welke periode, wanneer je hem nodig hebt en wat je vermoeden zou weerleggen. De andere verzoeken zijn te breed, te vaag of sturen met je conclusie.',
+        },
+        {
+          q: 'Welke uitspraken over werken met een hypothese kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Je verzamelt data en kiest daarna een vermoeden',
+            'Je begint er al na de intake mee, nog voor de data binnen is',
+            'Een hypothese is bruikbaar zodra de klant hem heeft bevestigd',
+            'Je toetst hem met data en laat die beslissen',
+          ],
+          answers: ['Je begint er al na de intake mee, nog voor de data binnen is', 'Je toetst hem met data en laat die beslissen'],
+          why: 'Een hypothese geeft vroeg richting en wordt door data bevestigd of weerlegd. Eerst alle data verzamelen kost maanden, en de klant hoeft hem niet te bevestigen.',
+        },
+        {
+          q: 'Zet de stappen van vermoeden naar datavraag in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Schrijf je hypothese op',
+            'Bouw een vragenboom zonder overlap en gaten',
+            'Kies de takken die het meeste verlies dekken',
+            'Schrijf per tak een datavraag met naam en datum',
+          ],
+          why: 'Eerst het vermoeden, dan de boom die het opdeelt, dan kies je de takken met het meeste verlies, en pas dan vraag je er gericht data bij.',
         },
       ],
       situation: {
@@ -329,10 +881,22 @@ export default {
       },
       sayIt: 'Leg een collega in 60 seconden uit hoe je met een vragenboom en hypotheses in twee weken tot een diagnose komt.',
       terms: [
-        { term: 'Hypothese', def: 'Een vermoeden over de oorzaak dat je met data kunt bevestigen of weerleggen.' },
-        { term: 'Vragenboom', def: 'De hoofdvraag opgesplitst in deelvragen, zodat je ziet waar het verlies kan zitten.' },
-        { term: 'MECE', def: 'Mutually exclusive, collectively exhaustive: takken zonder overlap die samen alles dekken.' },
-        { term: 'Datavraag', def: 'Een verzoek om data: welke, van wie, over welke periode, wanneer, en wat je hypothese zou weerleggen.' },
+        {
+          term: 'Hypothese',
+          def: 'Een vermoeden over de oorzaak dat je met data kunt bevestigen of weerleggen.',
+        },
+        {
+          term: 'Vragenboom',
+          def: 'De hoofdvraag opgesplitst in deelvragen, zodat je ziet waar het verlies kan zitten.',
+        },
+        {
+          term: 'MECE',
+          def: 'Mutually exclusive, collectively exhaustive: takken zonder overlap die samen alles dekken.',
+        },
+        {
+          term: 'Datavraag',
+          def: 'Een verzoek om data: welke, van wie, over welke periode, wanneer, en wat je hypothese zou weerleggen.',
+        },
       ],
     },
     {

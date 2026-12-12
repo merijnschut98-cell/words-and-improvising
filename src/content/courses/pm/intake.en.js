@@ -8,49 +8,188 @@ export default {
       pre: [
         {
           q: 'A plant manager (the head of the whole factory) opens with: “We need a new planning tool.” What is that most likely?',
-          options: ['A solution they have already chosen', 'The problem the project has to act on', 'A symptom they see on the floor daily', 'The goal that has to become measurably different'],
+          options: [
+            'A solution they have already chosen',
+            'The problem the project has to act on',
+            'A symptom they see on the floor daily',
+            'The goal that has to become measurably different',
+          ],
           answer: 'A solution they have already chosen',
           why: 'A planning tool is a means: a solution already picked. The problem is the cause underneath and the goal is the measurable difference; you first look for what the tool is meant to fix.',
         },
       ],
-      teach: [
-        'Clients rarely bring a problem. They bring a solution (“we need a dashboard”, a screen full of figures) or a symptom (“orders are late”).\n\nSeparate three layers. The symptom is what they see. The problem is the cause underneath, the thing a project can actually change. The goal is what should be measurably different once it’s solved.\n\nA project aimed at the symptom fixes nothing; a project aimed at a solution they picked may fix the wrong thing.',
-        'Questions that get underneath: “How do you notice it?”, “Since when?”, “What have you already tried?”\n\nThen size it: “What does it cost you per week?” and “What happens if nothing changes for a year?” That answer is the cost of inaction, the price of doing nothing. It tells you whether a project is worth it at all.\n\nAsk about one recent case: “Walk me through last Tuesday’s late order.” A concrete case shows the real mechanism; the general picture shows their opinion.',
-        'A common opening is a target on a KPI (key performance indicator: a number management steers on), often OEE. OEE, overall equipment effectiveness, is the share of planned time a machine makes good parts at full speed.\n\n85% is often quoted as “world class”, a convention, not a measured norm; many plants measure around 60%. “From 58 to 75%” is still a wish at symptom level. Ask where the 42 missing percentage points go: breakdowns, changeovers (switching the machine to another product), slow running or scrap (rejected parts).',
-        'The people side: whoever asks often has their name tied to the solution they named. Don’t attack it. Say: “A planning tool could well be part of it. To make sure it pays off, can I first see where the delays come from?”\n\nResistance sounds like “we’ve analysed this already”. Answer: “Great, then this will go quickly. Can you show me?” If they can’t show it, you’ve learned something too.\n\nIn DMAIC this is the Define phase: you pin down the problem before you start measuring.',
-        'Experts disagree on how hard to push. Some say: never accept the client’s solution before you have seen the problem. Others say: a client who picked a tool has often half-diagnosed it already. A fair middle: treat their solution as a hypothesis, a guess you check with data in a week or two.\n\nWhen you don’t know the technical side, say so: “I don’t know your process yet, so I’ll ask naive questions.” Write their words down literally; you’ll reuse them in the goal sentence.',
+      parts: [
+        {
+          id: 'layers',
+          title: 'The ask and the real need',
+          teach: [
+            'A plant manager (the boss of the whole factory) says: “We need a new planning tool.” That sounds like a problem, but it is a solution he has already chosen. Clients rarely bring a problem. They bring a solution (“a dashboard”, a screen full of numbers) or a symptom (“orders are late”).',
+            'So pull three layers apart. The symptom is what they see: orders are late. The problem is the cause underneath, the thing a project can really change. The goal is what should be measurably different once it’s solved.\n\nA project on the symptom fixes nothing. A project on the solution he picked may fix the wrong thing.',
+          ],
+          why: [
+            'A client only sees what he meets every day. The cause often sits elsewhere in the process, out of his sight, so his first words point at the most visible part.',
+            'A symptom goes away for a while when you tinker with it, but the cause keeps making it again. Only a goal in numbers shows later whether something really changed.',
+          ],
+          simpler: [
+            'Think of someone who tells the GP: I want antibiotics. He has already chosen the solution. The doctor first asks what he feels and since when, because the pill may treat the wrong thing.',
+            'Think of a leaking ceiling. The wet patch is the symptom, the broken roof tile is the problem, and staying dry after the next shower is the goal. A bucket fixes the patch, not the roof.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'dig',
+          title: 'Digging into one real case',
+          teach: [
+            'Questions that get underneath: “How do you notice it?”, “Since when?”, “What have you already tried?”\n\nThen ask for one recent case: “Walk me through that late order of last Tuesday.” A concrete case shows the real mechanism; a general picture mostly gives their opinion.',
+          ],
+          why: [
+            'An opinion is a summary someone already made in his head, with all the details taken out. A concrete case forces him to tell step by step what happened, and the cause sits in those steps.',
+          ],
+          simpler: [
+            'Think of a mechanic who asks what is wrong with your car. “It acts strange” does not help him. “Yesterday, when pulling away, I heard a tick” does. A case gives details where an opinion only gives an impression.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a grid operator (the company that runs the local electricity network), a team lead asks for “a better dashboard for the work orders”, the jobs planned for the field crews. You ask what he would do with it.\n\n“See which jobs are stuck.” Where do they get stuck? “Waiting for permits and materials.”\n\nHow many? He checks: 140 of 600 open orders have waited more than 4 weeks, 90 of them for materials.\n\nSymptom: orders stuck. Problem: material reservations aren’t linked to the planning. Goal: no order waits more than 4 weeks for materials.\n\nThe dashboard becomes one small part, not the project.',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'cost',
+          title: 'What does doing nothing cost?',
+          teach: [
+            'Then size the problem: “What does it cost you per week?” and “What happens if nothing changes for a year?” The answer is the cost of inaction: what it costs the client if he leaves the problem alone.\n\nThat tells you whether a project is worth it. Ask the sponsor, the manager who pays for the project and decides on it.',
+          ],
+          why: [
+            'A project costs time and money. Only when you know what doing nothing costs can you set the two side by side. Without that number the problem stays a feeling that every department sizes differently.',
+          ],
+          simpler: [
+            'Think of a roof that leaks. You can leave it, but every shower costs you a wet floor. Only when you know what that floor costs per year do you see whether the roofer is worth it.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'kpi',
+          title: 'A target on a number: OEE',
+          teach: [
+            'Sometimes someone opens with a target on a KPI (key performance indicator: a number management steers by). For example OEE, overall equipment effectiveness: the share of planned time a machine makes good products at full speed.\n\n“From 58 to 75%” is still a wish. You do not know where the loss sits.',
+            'An OEE of 58% means 42 percentage points are lost, and they go to four losses: breakdowns, changeovers (rebuilding the machine for another product), running slowly and scrap (rejected products). So ask where they go. 85% is called “world class”, but that is a trade convention, not a standard; many factories sit around 60%.',
+          ],
+          why: [
+            'One number adds up four kinds of loss. A target therefore says how far away you are, not why. The why sits in the losses behind it.',
+            'Each loss has a different cause and a different fix. Breakdowns are solved differently from changeovers. Whoever does not separate them easily tackles the wrong one.',
+          ],
+          simpler: [
+            'Think of your bank account. “I want more in it” is a wish. Only when you see where your money goes do you know what to do. A KPI is such a total balance: it says how much, not why.',
+            'Think of a hole in your budget that comes from four pots: subscriptions, groceries, eating out and petrol. You only know what to cut when you look per pot. The losses of a machine work the same way.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'people',
+          title: 'Their solution, your question',
+          teach: [
+            'The people side: whoever asks often has his name tied to that solution. Do not push back. Say: “Such a planning tool may well be part of the solution. To be sure it delivers something: may I first see where the delay comes from?”',
+            'Resistance sounds like “we already analysed that”. Answer: “Good, then this will be quick. Can you show me?” If they cannot show it, you also know something.\n\nIn DMAIC, the fixed five steps of an improvement project (Define, Measure, Analyse, Improve, Control), this is the first step: Define. You pin down the problem before you measure.',
+          ],
+          why: [
+            'Someone who chose a solution has put energy, and sometimes his reputation, into it. If you push back, he defends his choice instead of thinking.',
+            'A question to see something is an invitation, not an attack. If there is an analysis, you save work. If there is none, the client notices himself, without you saying it.',
+          ],
+          simpler: [
+            'Think of a friend who has already picked out a new sofa. Tell him it is ugly and he will defend it. Ask where the old sofa falls short and he will think along.',
+            'Think of a teacher who says: show me your work. The student who made it is glad to. The one who did not notices the gap himself, without anyone saying it.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'hypo',
+          title: 'Their idea as a hypothesis',
+          teach: [
+            'Experts differ on how hard to push. Some say: never adopt the client’s solution before you have seen the problem. Others: a client who already picked a tool has often half diagnosed it.\n\nAn honest middle: treat their solution as a hypothesis, a hunch you check with data in a week or two.',
+            'If you do not know the technology yet, say so: “I do not know your process yet, so I will ask some naive questions.” Write down their words literally; you will use them in the goal sentence later.',
+          ],
+          why: [
+            'A hunch you are allowed to test does not cost the client his face. You take his idea seriously and let the data decide, so nobody has to win.',
+            'Literal words are the client’s own. A goal sentence in his language he recognises as his, and then he backs it sooner than a sentence in your jargon.',
+          ],
+          simpler: [
+            'Think of a scientist with an idea. He does not shout that it is true, he sets up an experiment. If it holds, good. If not, he learned something. The client’s plan may be such an idea.',
+            'Think of a new colleague who says: I do not know the department yet, may I ask some simple questions? Nobody minds that. The answers also give you the words the department itself uses.',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a grid operator (the company that runs the local electricity network), a team lead asks for “a better dashboard for the work orders”, the jobs planned for the field crews. You ask what he would do with it.\n\n“See which jobs are stuck.” Where do they get stuck? “Waiting for permits and materials.”\n\nHow many? He checks: 140 of 600 open orders have waited more than 4 weeks, 90 of them for materials.\n\nSymptom: orders stuck. Problem: material reservations aren’t linked to the planning. Goal: no order waits more than 4 weeks for materials.\n\nThe dashboard becomes one small part, not the project.',
-      },
       said: 'What you hear in projects: “We don’t need a study, we need someone to just build the tool.” The study they mean is the analysis of where the problem comes from.',
       recall: [
         {
           q: 'At an intake a manager says: “Our orders leave the building late.” Which of the three layers is this?',
-          options: ['The problem, because it is what goes wrong', 'The goal, because it says what has to change', 'The symptom, because it is what the customer sees', 'A solution the manager has already chosen'],
+          options: [
+            'The problem, because it is what goes wrong',
+            'The goal, because it says what has to change',
+            'The symptom, because it is what the customer sees',
+            'A solution the manager has already chosen',
+          ],
           answer: 'The symptom, because it is what the customer sees',
           why: 'Late orders are what the customer sees: the symptom. The problem is the cause underneath, for example reservations not linked to the planning; the goal is the measurable difference.',
         },
         {
           kind: 'best',
           q: 'A team lead asks for a better dashboard for the work orders. What is the best first question?',
-          options: ['“Walk me through an order from last week that got stuck.”', '“What have you already tried to fix this, and what did it cost?”', '“Which figures should go on the dashboard?”', '“When does the dashboard need to be ready?”'],
+          options: [
+            '“Walk me through an order from last week that got stuck.”',
+            '“What have you already tried to fix this, and what did it cost?”',
+            '“Which figures should go on the dashboard?”',
+            '“When does the dashboard need to be ready?”',
+          ],
           answer: '“Walk me through an order from last week that got stuck.”',
           close: '“What have you already tried to fix this, and what did it cost?”',
           why: 'A concrete recent case shows the real mechanism, not the opinion. “What have you tried” is also good and wins when you already know the mechanism but not the history; the two dashboard questions already follow his chosen solution.',
         },
         {
           q: 'The plant manager insists on a planning tool. You have no data yet on where the delay sits. What is the best reaction?',
-          options: ['Agree and park the analysis until the tool is in place', 'Explain that a tool without analysis probably fixes the wrong thing', 'Ask for a formal request with a justification before you discuss anything else', 'Acknowledge the tool as a possible part and first see where the delay sits'],
+          options: [
+            'Agree and park the analysis until the tool is in place',
+            'Explain that a tool without analysis probably fixes the wrong thing',
+            'Ask for a formal request with a justification before you discuss anything else',
+            'Acknowledge the tool as a possible part and first see where the delay sits',
+          ],
           answer: 'Acknowledge the tool as a possible part and first see where the delay sits',
           why: 'You keep his idea alive and check whether it fixes the real problem. Arguing against his solution sets his name against your analysis; agreeing may have you build the wrong thing.',
         },
         {
           q: 'A sponsor finds late orders annoying but cannot say what they cost. Why do you ask about the cost of inaction?',
-          options: ['To work out a fair day rate for the project and defend it to procurement', 'To know the size and weigh the problem against the effort', 'To establish which department causes the problem', 'To convince the sponsor that a project is needed'],
+          options: [
+            'To work out a fair day rate for the project and defend it to procurement',
+            'To know the size and weigh the problem against the effort',
+            'To establish which department causes the problem',
+            'To convince the sponsor that a project is needed',
+          ],
           answer: 'To know the size and weigh the problem against the effort',
           why: 'A problem without a size cannot be prioritised or weighed against a project. It is not about your rate, blame or persuading: it is a sum that shows whether it is worth it.',
+        },
+        {
+          q: 'A plant manager names the OEE of a line: 58%. Match each loss to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Breakdown', 'The machine stands still because of a defect'],
+            ['Changeover', 'The machine is rebuilt for another product'],
+            ['Running slowly', 'The machine runs below its full speed'],
+            ['Scrap', 'Products are rejected and do not count'],
+          ],
+          why: 'Each loss takes time or good products out of the OEE. They each have a different cause, so you separate them before you choose an approach.',
+        },
+        {
+          q: 'A manager says: “We need a new dashboard.” Which replies treat his idea as a hypothesis? Select all that apply.',
+          kind: 'all',
+          options: [
+            '“A dashboard may be part of it; may I first see where it gets stuck?”',
+            '“That is not the problem; we start with an analysis.”',
+            '“Let us check with data in a few weeks whether it helps.”',
+            '“Fine, build the dashboard and we will see later.”',
+          ],
+          answers: ['“A dashboard may be part of it; may I first see where it gets stuck?”', '“Let us check with data in a few weeks whether it helps.”'],
+          why: 'You take a hypothesis seriously and test it with data. A flat no puts the manager on the defensive, and building at once tests nothing.',
         },
       ],
       situation: {
@@ -77,11 +216,26 @@ export default {
       },
       sayIt: 'Explain to a new colleague in 60 seconds the difference between symptom, problem and goal, using a late-orders example.',
       terms: [
-        { term: 'Symptom', def: 'What the client sees and complains about, such as late orders.' },
-        { term: 'Problem', def: 'The cause underneath the symptom that a project can change.' },
-        { term: 'Goal', def: 'What should be measurably different once the problem is solved.' },
-        { term: 'Cost of inaction', def: 'What it costs the client if nothing changes, for example per week or per year; it sizes the problem.' },
-        { term: 'OEE', def: 'Overall equipment effectiveness: the share of planned time a machine makes good parts at full speed.' },
+        {
+          term: 'Symptom',
+          def: 'What the client sees and complains about, such as late orders.',
+        },
+        {
+          term: 'Problem',
+          def: 'The cause underneath the symptom that a project can change.',
+        },
+        {
+          term: 'Goal',
+          def: 'What should be measurably different once the problem is solved.',
+        },
+        {
+          term: 'Cost of inaction',
+          def: 'What it costs the client if nothing changes, for example per week or per year; it sizes the problem.',
+        },
+        {
+          term: 'OEE',
+          def: 'Overall equipment effectiveness: the share of planned time a machine makes good parts at full speed.',
+        },
       ],
     },
     {
@@ -91,49 +245,177 @@ export default {
       pre: [
         {
           q: 'You meet a production manager for an hour in a first talk about a possible project. How much of the time do you let him speak?',
-          options: ['About half, so it stays a conversation', 'About three quarters, with your summary at the end', 'About 90%, you mainly talk to close', 'About a quarter, because you must explain the structure of the talk'],
+          options: [
+            'About half, so it stays a conversation',
+            'About three quarters, with your summary at the end',
+            'About 90%, you mainly talk to close',
+            'About a quarter, because you must explain the structure of the talk',
+          ],
           answer: 'About three quarters, with your summary at the end',
           why: 'You learn by listening: aim for 70 to 80% of the talking time for the client. At half you hear too little; at 90% he gets no summary back to correct.',
         },
       ],
-      teach: [
-        'A simple structure for a 60-minute intake.\n\nOpen (5 minutes): why you’re here and what you’d like to leave with. Explore (35): their story, the problem, the people. Check (10): summarise back, ask what’s missing. Close (10): a next step with a date.\n\nSay the structure out loud at the start: “I’d like to mostly listen today and end with a concrete next step. Okay?” It puts people at ease.',
-        'Use MORE PIES as your listening checklist.\n\nMood: read the room. Open questions: questions that can’t be answered with yes or no, like “How does a normal Monday go?”. Reflecting: naming the feeling you hear, “That sounds frustrating.”\n\nEmpathy. Paraphrasing: repeating the core in your own words, “So the main issue is…”. Inquiry: dig deeper into one thing. Experience: share your own briefly, only to build trust. Silence: wait three seconds after an answer.',
-        'Why it works: people correct a wrong paraphrase much more readily than they volunteer the full story. The correction is where the real issue shows.\n\nAim for the client talking 70 to 80% of the time. If you notice you’ve talked for two minutes straight, stop and ask a question. Juniors often fill silences out of nerves; the important sentence often comes right after the pause.',
-        'Resistance in a first talk is usually quiet: short answers, “it’s all in the report”, a phone face-up on the table. Name it lightly: “I get the sense this has been looked at before. What happened last time?”\n\nOften a previous consultant left a slide deck and nothing changed. Let them tell that story; it tells you what not to repeat. Experts differ on taking notes on a laptop; a paper notebook feels less like an interrogation.',
-        'Leave with five things: the problem in their words, three names of people to talk to, which data you may see, what success means to the sponsor (the manager who pays and decides), and a date for the next step.\n\nSend an intake summary within 24 hours: one page with those five things. Anything you don’t know yet goes in as an open question, not as a guess. A sharp closing question: “What would make you say in six months that this was worth it?”',
+      parts: [
+        {
+          id: 'shape',
+          title: 'One hour, four steps',
+          teach: [
+            'A first talk of an hour has four steps. Open (5 minutes): why you’re here and what you’d like to leave with. Explore (35): their story, the problem, the people. Check (10): summarise and ask what is missing. Close (10): the next step with a date.',
+            'Say that shape at the start: “Today I mainly want to listen and end with a concrete next step. Is that okay?” It calms things. The client knows what is coming and that you are not there to sell.',
+          ],
+          why: [
+            'A talk without a shape fills up with the client’s first worry. A fixed split gives his story room and leaves time at the end for an agreement.',
+            'People get tense from unknown behaviour. If you say up front what will happen, the client does not have to guess and can focus on his story.',
+          ],
+          simpler: [
+            'Think of a dinner with a reservation. First order, then eat, then pay. Without an order you are still reading the menu late in the evening. A fixed shape makes the story and the agreement both fit.',
+            'Think of a guide who says at the entrance: first through the hall, then upstairs, and soon we are outside again. Nobody has to guess. Everyone can enjoy the tour.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'morepies',
+          title: 'Listening with MORE PIES',
+          teach: [
+            'MORE PIES is a listening checklist: a memory aid of eight letters. Mood: read the atmosphere. Open questions: questions you cannot answer with yes or no, like “What does an ordinary Monday look like?”. Reflecting: naming the feeling you hear, “That sounds frustrating.”',
+            'Empathy: show that you understand. Paraphrasing: repeating the core in your own words, “So the biggest problem is…”. Inquiry: dig into one thing. Experience: briefly share your own experience, only to build trust. Silence: wait three beats after an answer.',
+          ],
+          why: [
+            'Listening goes wrong by itself when you are also thinking about your next question. A list of separate moves gives you something to watch, so your attention stays with the client.',
+            'After an answer the client often fills a silence himself with something he first did not want to say. So you are not waiting for nothing: you give him room to say the most important thing.',
+          ],
+          simpler: [
+            'Think of a pilot with a checklist. He knows the plane, but the list makes sure he forgets nothing when it is busy. MORE PIES is such a list for listening: eight things to watch, so you do not get lost in your own head.',
+            'Think of a room where nobody says anything. After a few beats someone starts talking anyway, and that is often the honest part. If you wait a moment, you give the client that room. If you keep talking, you miss it.',
+          ],
+          ask: ['r2', 'r5'],
+        },
+        {
+          id: 'talk',
+          title: 'Summarising and leaving the silence',
+          teach: [
+            'People correct a wrong summary far more easily than they tell the whole story unprompted. So after a stretch of story, say the core back in your own words. If it is wrong, the client says what is right, and the real point sits in that correction. Giving it back is called paraphrasing.',
+            'Aim for 70 to 80% of the talking time for the client. If you notice you have talked for two minutes straight, stop and ask a question. Juniors often fill silences out of nerves; the most important sentence often comes just after the silence.',
+          ],
+          why: [
+            'A summary gives the client something concrete to react to. That is less work than starting from zero, and a mistake jumps out at him because he knows his own story.',
+            'Silences feel awkward, so a beginner talks them away. But the client keeps thinking in that silence and often says the sentence that matters afterwards. If you keep talking, that thinking stops.',
+          ],
+          simpler: [
+            'Think of drawing a map for someone who knows the way. He sees at once what is wrong and says: no, the bridge is there. That is easier than asking him to draw a map from memory himself. A summary works like that.',
+            'Think of a child who has just done something. If you stay quiet a moment, it often tells you why by itself. If you question at once, you get a short answer. A client is no different: the silence lets him go on.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a dairy plant you meet the production manager for an hour. Minutes 0 to 5: you state the aim.\n\n5 to 40: she describes a filling line with 6 changeovers a day (switching the line to another product) of 50 minutes each. You paraphrase: “So five hours a day go to changeovers, and that is what blocks the extra volume?”\n\nShe corrects you: “No, the cleaning is the bigger issue.” That correction is gold.\n\n40 to 50: you summarise. 50 to 60: you agree to visit the line Thursday and talk to two shift leads. The summary goes out that evening.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'resist',
+          title: 'Spotting silent resistance',
+          teach: [
+            'Resistance in a first talk is usually silent: short answers, “it is all in the report”, a phone lying face up on the table. Name it lightly: “I get the impression this has been looked at before. How did that go?”',
+            'Often a previous consultant left a nice slide deck and nothing changed. Let them tell that story; then you know what not to repeat. Experts differ on notes on a laptop; a paper notebook feels less like an interrogation.',
+          ],
+          why: [
+            'Someone who was asked before and then saw nothing change expects it to go that way again. His short answers protect him from another disappointment.',
+            'A client who can get his story about the last project off his chest feels heard. After that he no longer has to defend himself, and you can work on what is needed now.',
+          ],
+          simpler: [
+            'Think of someone who has filled in a survey three times and saw nothing happen. The fourth time he gives short answers. That is not unwillingness but expectation: nothing is going to change anyway. Name that lightly.',
+            'Think of a neighbour who once had a contractor who left the job half done. Ask how that went, and he has an hour to tell. After that he listens to your plan with more trust.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'leave',
+          title: 'What you leave with',
+          teach: [
+            'Leave with five things: the problem in their words, three names of people to talk to, which data you may see, what success is for the sponsor (the manager who pays and decides), and a date for the next step.',
+            'Send an intake summary within 24 hours: one A4 with those five things. What you do not know yet goes in as an open question, not as an assumption. A sharp closing question: “When will you say in half a year: this was worth it?”',
+          ],
+          why: [
+            'Without names, data and a date you have nothing to continue with after the talk. Each of the five is an entry ticket to the next step, so if you miss one, that step stalls.',
+            'A short write-up right after the talk lets the client correct it while it is fresh. An open question honestly says what you do not know, and an assumption hides that.',
+          ],
+          simpler: [
+            'Think of someone after a house move who needs his keys, address, customer number and appointment. If one is missing he gets stuck. The five things are like that: each gives you access to a next step.',
+            'Think of a short message after a meeting: this is what we decided, this is what we do not know yet. Everyone can say at once what is wrong, and nobody later thinks a guess was a fact.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a dairy plant you meet the production manager for an hour. Minutes 0 to 5: you state the aim.\n\n5 to 40: she describes a filling line with 6 changeovers a day (switching the line to another product) of 50 minutes each. You paraphrase: “So five hours a day go to changeovers, and that is what blocks the extra volume?”\n\nShe corrects you: “No, the cleaning is the bigger issue.” That correction is gold.\n\n40 to 50: you summarise. 50 to 60: you agree to visit the line Thursday and talk to two shift leads. The summary goes out that evening.',
-      },
       said: 'What you hear in projects: “We’ve had consultants here before. Nice slides, nothing changed.”',
       recall: [
         {
           q: 'The production manager says changeovers are the problem. You say: “So changeovers are holding back the extra volume?” He answers: “No, cleaning is the bigger problem.” What does your summary give you?',
-          options: ['Proof that you listened well, so he trusts you', 'A correction that shows where your picture differs from his', 'A confirmation that your hypothesis holds, so you can move on', 'Time to update your notes during the conversation'],
+          options: [
+            'Proof that you listened well, so he trusts you',
+            'A correction that shows where your picture differs from his',
+            'A confirmation that your hypothesis holds, so you can move on',
+            'Time to update your notes during the conversation',
+          ],
           answer: 'A correction that shows where your picture differs from his',
           why: 'People correct a wrong summary far more easily than they volunteer the whole story; the real point sits in that correction. Trust and hypotheses come afterwards.',
         },
         {
           q: 'You are fifteen minutes into the talk. The asset manager gives short answers, his phone lies on the table and he says: “it is all in the report”. What do you do?',
-          options: ['Go through the report page by page together', 'Switch to yes/no questions to get the facts fast', 'Wrap up the talk and book a new moment', 'Name it lightly and ask how it went last time'],
+          options: [
+            'Go through the report page by page together',
+            'Switch to yes/no questions to get the facts fast',
+            'Wrap up the talk and book a new moment',
+            'Name it lightly and ask how it went last time',
+          ],
           answer: 'Name it lightly and ask how it went last time',
           why: 'Quiet resistance often comes from an earlier project that led nowhere. Naming it lets him tell that story; going through the report or closed questions strengthens the interrogation feel.',
         },
         {
           kind: 'best',
           q: 'A client gives a short answer and goes quiet. The silence has lasted a few seconds. What is the best reaction according to MORE PIES?',
-          options: ['Wait three beats; often the most important sentence comes next', 'Fill the silence with a short experience of your own', 'Ask a new open question at once to keep the pace', 'Paraphrase his answer so he knows you understood'],
+          options: [
+            'Wait three beats; often the most important sentence comes next',
+            'Fill the silence with a short experience of your own',
+            'Ask a new open question at once to keep the pace',
+            'Paraphrase his answer so he knows you understood',
+          ],
           answer: 'Wait three beats; often the most important sentence comes next',
           close: 'Paraphrase his answer so he knows you understood',
           why: 'Silence: people fill the quiet, often with the most important thing. Paraphrasing is also strong and wins when the answer was long or complicated and you want to check you have it; here waiting invites more.',
         },
         {
           q: 'The hour is up. You have heard the problem in his words. What must you have at this point to move on?',
-          options: ['A signed proposal and a first payment term', 'A summary of the solutions the client already named', 'Names of people to talk to and a date for the next step', 'Agreement on the budget and the end date of the project'],
+          options: [
+            'A signed proposal and a first payment term',
+            'A summary of the solutions the client already named',
+            'Names of people to talk to and a date for the next step',
+            'Agreement on the budget and the end date of the project',
+          ],
           answer: 'Names of people to talk to and a date for the next step',
           why: 'A first talk is for understanding and access: the problem in their words, three names, data, what success is and a date for the next step. Proposal, budget and end date come later.',
+        },
+        {
+          q: 'Put the four steps of a one-hour first talk in the right order.',
+          kind: 'order',
+          items: [
+            'Open: say why you are there and what you want to leave with',
+            'Explore: hear the story, the problem and the people',
+            'Check: summarise and ask what is missing',
+            'Close: agree the next step with a date',
+          ],
+          why: 'First you say what you came to do, then you listen the longest, then you check you got it right, and only then you agree how it goes on.',
+        },
+        {
+          q: 'A client talks about slow deliveries. Which replies of yours are paraphrasing or reflecting? Select all that apply.',
+          kind: 'all',
+          options: [
+            '“My previous client had the same trouble.”',
+            '“So if I understand correctly, the line mostly waits for material?”',
+            '“Do you have a report on that?”',
+            '“That sounds quite frustrating for your team.”',
+          ],
+          answers: ['“So if I understand correctly, the line mostly waits for material?”', '“That sounds quite frustrating for your team.”'],
+          why: 'Paraphrasing gives the core back and reflecting names the feeling. Sharing your own experience is another step, and asking for a report pulls him out of his story.',
         },
       ],
       situation: {
@@ -160,11 +442,26 @@ export default {
       },
       sayIt: 'Explain to a colleague in 60 seconds how you run a first client conversation, from opening to what you leave with.',
       terms: [
-        { term: 'MORE PIES', def: 'Listening checklist: Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence.' },
-        { term: 'Open questions', def: 'Questions that can’t be answered with yes or no, so the other person tells the story.' },
-        { term: 'Reflecting', def: 'Naming the feeling you hear (“that sounds frustrating”) so the person feels heard and goes on.' },
-        { term: 'Paraphrasing', def: 'Repeating the core of what someone said in your words so they can confirm or correct it.' },
-        { term: 'Intake summary', def: 'One page sent within 24 hours: problem, people, data, success, next step, open questions.' },
+        {
+          term: 'MORE PIES',
+          def: 'Listening checklist: Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence.',
+        },
+        {
+          term: 'Open questions',
+          def: 'Questions that can’t be answered with yes or no, so the other person tells the story.',
+        },
+        {
+          term: 'Reflecting',
+          def: 'Naming the feeling you hear (“that sounds frustrating”) so the person feels heard and goes on.',
+        },
+        {
+          term: 'Paraphrasing',
+          def: 'Repeating the core of what someone said in your words so they can confirm or correct it.',
+        },
+        {
+          term: 'Intake summary',
+          def: 'One page sent within 24 hours: problem, people, data, success, next step, open questions.',
+        },
       ],
     },
     {
@@ -174,29 +471,119 @@ export default {
       pre: [
         {
           q: 'You write the problem statement for the project on line 2. Which sentence do you use?',
-          options: ['Line 2 often misses the daily plan because the night shift operators are poorly trained', 'Line 2 lacks a planning system that makes the daily plan feasible, so we install one before the summer peak', 'In May line 2 missed the daily plan on 8 of 20 working days; last year it was 2 of 20', 'Line 2 is performing badly this year and management thinks the daily plan really has to improve'],
+          options: [
+            'Line 2 often misses the daily plan because the night shift operators are poorly trained',
+            'Line 2 lacks a planning system that makes the daily plan feasible, so we install one before the summer peak',
+            'In May line 2 missed the daily plan on 8 of 20 working days; last year it was 2 of 20',
+            'Line 2 is performing badly this year and management thinks the daily plan really has to improve',
+          ],
           answer: 'In May line 2 missed the daily plan on 8 of 20 working days; last year it was 2 of 20',
           why: 'Only the third says what, where, when and how much, with a comparison. The others hold a cause (training), a solution (system) or a judgement without a number.',
         },
       ],
-      teach: [
-        'A problem statement is one or two sentences that describe what goes wrong: what, where, when, how much, and compared with which standard. It holds no cause, no solution and no culprit.\n\n“In May line 2 missed the daily plan on 8 of 20 working days; last year it was 2.” Anyone can check that. “The planners aren’t doing it right” is a judgement, and it closes the investigation before it starts.',
-        'Why so strict? As soon as a cause sits in the sentence, everyone sets out to prove that cause. Put a solution in it, and the project becomes “bring in the tool” instead of “hit the plan”.\n\nIn Lean (the improvement approach that comes from Toyota’s production system) the problem statement sits at the top of the A3 report. John Shook describes this in Managing to Learn (Lean Enterprise Institute, 2008): first a clear problem, only then causes.',
-        'Go and look first. Gemba is Japanese for “the place where it happens”: the line, the warehouse, the fitter’s van. What you see and count there makes the problem statement sharp.\n\nThen you look for causes, for example with the 5 Whys: at each answer you ask “why?” again until you reach something you can act on. Taiichi Ohno, the architect of the Toyota Production System, made the method known in his 1978 book; five is a rule of thumb, not a law.',
-        'An is/is-not analysis makes the problem smaller. You set side by side where the problem does and doesn’t occur: which line does, which doesn’t; which shift does, which doesn’t; since when it does, and before that not.\n\nThe method comes from Kepner and Tregoe (The Rational Manager, 1965). The differences are your clues: if it only happens on the night shift, you look for what is different at night.\n\nGemba, 5 Whys and is/is-not are a first look in Define; the real cause work you do in the Analyse phase.',
-        'Where experts disagree: critics say the 5 Whys too easily produce a single chain of causes, while several causes often act at once. So use it as a conversation technique as well, not as proof, and check each step with data.\n\nA common mistake is a problem statement that quietly contains a solution: “there is no dashboard”. A sharp question: “If we did everything right tomorrow, which number would be different?”',
+      parts: [
+        {
+          id: 'statement',
+          title: 'What, where, when, how much',
+          teach: [
+            'Compare two sentences about the same factory. “The planners are not doing well.” And: “Line 2 missed the daily plan on 8 of 20 working days in May; last year it was 2.” The first is a judgement. The second anyone can check.',
+            'The second is a problem statement: one or two sentences saying what goes wrong. It holds: what, where, when, how much, and compared with which standard. A standard is the level where it should be. If a factory is 15% late and the standard is 5%, it sits 10 percentage points above the standard.',
+          ],
+          why: [
+            'A judgement cannot be checked, so the discussion about who is right starts there. With counting and a standard everyone sees the same figure, so the talk is about what to do.',
+            'A standard gives the number its meaning. Without one nobody knows whether 15% is a lot or a little. The gap to the standard shows how big the problem really is.',
+          ],
+          simpler: [
+            'Think of two messages about a train. “The railways are doing badly.” Or: “My train was late on eight of twenty days this year.” The first is a feeling, the second is a fact you can check.',
+            'Think of your weight on the scale. “I am too heavy” says nothing. Only with “five kilos above what my doctor says” do you know how big it is. The standard gives the number its meaning.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'strict',
+          title: 'No cause, solution or culprit',
+          teach: [
+            'Why so strict? As soon as a cause sits in the sentence, everyone sets out to prove that cause and nobody looks at others. Put a solution in and the project becomes “introduce the tool” instead of “make the plan”.',
+            'Lean is the improvement approach that comes from Toyota’s production system. There the problem statement sits at the top of the A3 report: one sheet holding the problem, the causes and the plan. First the problem clear, only then the causes.',
+          ],
+          why: [
+            'A sentence that already names a cause steers the investigation. People then look for proof of what is written and miss what is not. A solution in the sentence turns the project into a build job.',
+            'A sheet forces you to keep the problem short and put it before the solution. Whoever cannot say what goes wrong cannot say either whether it is better later.',
+          ],
+          simpler: [
+            'Think of a doctor who writes in the file: stomach ache from too much coffee. The outcome is already invented, and the next doctor only looks at coffee. If he writes only: stomach ache since Monday, everything stays open.',
+            'Think of a shopping note with at the top what must be on the table today. First the goal, then the menu. The Toyota sheet helps like that: first know what goes wrong, only then think about why.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'gemba',
+          title: 'Look first, then look for causes',
+          teach: [
+            'Before you write a problem statement, you go and look. Gemba is Japanese for “the place where it happens”: the line, the warehouse, the technician’s van. What you see and count there makes the problem statement sharp.',
+            'Then you look for causes, for example with 5 Whys: at every answer you ask “why?” again until you reach something you can act on. Five is a rule of thumb, not a law. It gives one chain of possible causes, while often several play at once. So use it as a conversation technique and check every step with data.',
+          ],
+          why: [
+            'On the floor you see what a report leaves out: detours, waiting times, agreements nobody wrote down. Counted facts from the place itself are stronger than what you have by hearsay.',
+            'Each answer to “why?” leads one step earlier in the process. But processes often have more than one cause, so one chain is a guess you must test with data.',
+          ],
+          simpler: [
+            'Think of a plumber who does not guess over the phone but comes to look. He sees the rust and the drip you never thought of. Gemba is that looking: viewing the place where it happens, instead of talking about it.',
+            'Think of a child who keeps asking: why? Why does it rain? Because there are clouds. Why? You get far, but each answer is a guess until you check it. A row of why questions is a search, not proof.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'isisnot',
+          title: 'Is/is-not: making the problem smaller',
+          teach: [
+            'An is/is-not analysis makes the problem smaller. You set side by side where the problem does and doesn’t occur: which line yes, which no; which shift yes, which no; since when yes, before it no.',
+            'The differences are your clues: if it only happens on the night shift, you look for what is different at night. You do not have to know why yet. The method comes from Kepner and Tregoe, two management advisers from the 1960s.',
+          ],
+          why: [
+            'A problem that happens everywhere points nowhere. A problem that happens only in one place or moment has something special there. The difference between yes and no is therefore a trail.',
+            'Comparing needs no experiment, only data that often already exists. So in a few hours you know where to look, instead of starting at a random place after weeks.',
+          ],
+          simpler: [
+            'Think of a cold that only half the office has. Whoever sees that it is only the people by the window looks at the air conditioning there. Look for what the sick share and the others do not.',
+            'Think of a detective who looks only at what sets the suspect apart from the rest, not at everything. Data works like that: first see where it happens and where not, only then search for the reason.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a grid operator the team lead of work preparation says: “The contractors deliver poor work, we need to check them more strictly.” You count in the system: of the 220 connections completed in the first quarter, 33 needed a second visit. For contractor A that was 6 of 110, for contractor B 27 of 110. At B the repeat visits sit mostly with connections that have a second meter.',
+            ask: 'Write the problem statement and say what the is/is-not analysis tells you.',
+            reveal: 'Problem statement: “In Q1, 15% of completed connections (33 of 220) needed a second visit, against a standard of 5%.” Not a word about poor work or stricter checks.\n\nIs/is-not: it happens at contractor B (25%) and hardly at A (5%), and mostly with connections that have a second meter. So the question becomes: what does B do differently on those connections? Perhaps a different work instruction or a different meter type. Go along with B on two of those jobs before anyone talks about checks.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'traps',
+          title: 'Spotting hidden solutions',
+          teach: [
+            'A common mistake is a problem statement that quietly contains a solution: “there is no dashboard”. That says what is missing, not what goes wrong. Sharp question: “If we did everything right tomorrow, which number would be different?”',
+            'Gemba, 5 Whys and is/is-not are a first look in Define. Define is the first of the five steps of DMAIC. The real cause work you do in the Analyse phase.',
+          ],
+          why: [
+            'Whoever writes a solution as a lack (“there is no dashboard”) turns the problem around and skips the question of what goes wrong. The number that changes forces you back to the real effect.',
+            'In Define you want to know quickly what the problem is, not prove why. Proof takes weeks of data and belongs to Analyse. That keeps Define short and lets the project start quickly.',
+          ],
+          simpler: [
+            'Think of someone who says: I need a new bike. That is a solution. The real problem is that he gets to work late. The question which number changes shows it: arrival time, not cycling.',
+            'Think of a first look at a floor plan before a house move. You see where the big work is, but you do not lift boxes yet. That comes later. Define is the floor plan, Analyse the real hauling.',
+          ],
+          ask: ['r4', 'r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a grid operator the team lead of work preparation says: “The contractors deliver poor work, we need to check them more strictly.” You count in the system: of the 220 connections completed in the first quarter, 33 needed a second visit. For contractor A that was 6 of 110, for contractor B 27 of 110. At B the repeat visits sit mostly with connections that have a second meter.',
-        ask: 'Write the problem statement and say what the is/is-not analysis tells you.',
-        reveal: 'Problem statement: “In Q1, 15% of completed connections (33 of 220) needed a second visit, against a standard of 5%.” Not a word about poor work or stricter checks.\n\nIs/is-not: it happens at contractor B (25%) and hardly at A (5%), and mostly with connections that have a second meter. So the question becomes: what does B do differently on those connections? Perhaps a different work instruction or a different meter type. Go along with B on two of those jobs before anyone talks about checks.',
-      },
       said: 'What you hear in projects: “The problem is simply that we don’t have a good system.” That isn’t a problem; it’s a solution in disguise.',
       recall: [
         {
           q: 'A team lead writes in the proposal: “In May line 2 missed the daily plan on 8 of 20 working days, because of the poorly trained night shift.” What do you do with that sentence?',
-          options: ['Nothing: it says what, where, when and how much, so it is done', 'Delete the cause and add the standard', 'Add the standard and keep the cause as context', 'Keep the cause if data confirms it'],
+          options: [
+            'Nothing: it says what, where, when and how much, so it is done',
+            'Delete the cause and add the standard',
+            'Add the standard and keep the cause as context',
+            'Keep the cause if data confirms it',
+          ],
           answer: 'Delete the cause and add the standard',
           why: 'A cause does not belong in the problem statement, even if it looks true: everyone sets out to prove that cause and the investigation is closed before it starts. With the standard added the sentence can be checked.',
         },
@@ -210,16 +597,54 @@ export default {
         {
           kind: 'best',
           q: 'On line 4 scrap occurs only in the night shift and only since May. What is the best first step to make the problem smaller?',
-          options: ['Start 5 Whys at the scrap itself', 'An issue tree with scrap, speed and breakdowns as branches', 'A gemba walk in the night shift to see for yourself what is different', 'An is/is-not analysis of the scrap data per line, shift and week'],
+          options: [
+            'Start 5 Whys at the scrap itself',
+            'An issue tree with scrap, speed and breakdowns as branches',
+            'A gemba walk in the night shift to see for yourself what is different',
+            'An is/is-not analysis of the scrap data per line, shift and week',
+          ],
           answer: 'An is/is-not analysis of the scrap data per line, shift and week',
           close: 'A gemba walk in the night shift to see for yourself what is different',
           why: 'An is/is-not analysis sets side by side where it does and does not happen, using data that already exists; the difference is your clue. A night-shift gemba walk is also good and wins when no data per shift exists; 5 Whys already seeks a cause before the problem is small.',
         },
         {
           q: 'A shift lead runs 5 Whys on a scrap problem and ends at “the operator did not follow the instruction”. He wants to put that in the problem statement. What do you say?',
-          options: ['Five is too few; keep asking until you reach management and record that', 'Fine: the operator is the cause the team can act on, so record it', 'One chain of possible causes: check the steps with data and keep it out of the problem statement', 'The method comes from the car industry and so does not really fit a scrap problem in your own factory'],
+          options: [
+            'Five is too few; keep asking until you reach management and record that',
+            'Fine: the operator is the cause the team can act on, so record it',
+            'One chain of possible causes: check the steps with data and keep it out of the problem statement',
+            'The method comes from the car industry and so does not really fit a scrap problem in your own factory',
+          ],
           answer: 'One chain of possible causes: check the steps with data and keep it out of the problem statement',
           why: 'The critique of 5 Whys is that it often gives one cause chain while several are at play. Use it as a conversation technique, not as proof, and keep a cause out of the problem statement.',
+        },
+        {
+          q: 'Which of these sentences quietly contain a cause or solution instead of only the problem? Select all that apply.',
+          kind: 'all',
+          options: [
+            '“There is no dashboard for the planners.”',
+            '“Line 2 missed the daily plan on 8 of 20 working days in May.”',
+            '“Scrap is high because of the night shift.”',
+            '“We must check the contractors more strictly.”',
+            '“In the first quarter 15% of the connections needed a second visit.”',
+          ],
+          answers: [
+            '“There is no dashboard for the planners.”',
+            '“Scrap is high because of the night shift.”',
+            '“We must check the contractors more strictly.”',
+          ],
+          why: 'A missing dashboard and stricter checks are solutions, and “because of the night shift” is a cause. The two sentences with counts and a time only describe what goes wrong.',
+        },
+        {
+          q: 'Match each tool to what you do with it.',
+          kind: 'match',
+          pairs: [
+            ['Gemba', 'Looking at the place where it happens'],
+            ['5 Whys', 'Asking “why?” again at every answer'],
+            ['Is/is-not', 'Setting side by side where it does and does not occur'],
+            ['Problem statement', 'What, where, when and how much, with no cause'],
+          ],
+          why: 'Gemba gives the facts, the problem statement fixes them, is/is-not makes the problem smaller and 5 Whys looks for the chain of possible causes.',
         },
       ],
       situation: {
@@ -246,10 +671,22 @@ export default {
       },
       sayIt: 'Explain to a colleague in 60 seconds what does and doesn’t belong in a problem statement, with an example from a plant.',
       terms: [
-        { term: 'Problem statement', def: 'One or two sentences on what goes wrong: what, where, when, how much and against which standard, with no cause or solution.' },
-        { term: 'Gemba', def: 'Japanese for “the place where it happens”: going to look on the floor instead of in the meeting room.' },
-        { term: '5 Whys', def: 'Asking “why?” again at each answer until you reach a cause you can act on.' },
-        { term: 'Is/is-not analysis', def: 'Setting side by side where, when and with whom a problem does and doesn’t occur, to find the cause.' },
+        {
+          term: 'Problem statement',
+          def: 'One or two sentences on what goes wrong: what, where, when, how much and against which standard, with no cause or solution.',
+        },
+        {
+          term: 'Gemba',
+          def: 'Japanese for “the place where it happens”: going to look on the floor instead of in the meeting room.',
+        },
+        {
+          term: '5 Whys',
+          def: 'Asking “why?” again at each answer until you reach a cause you can act on.',
+        },
+        {
+          term: 'Is/is-not analysis',
+          def: 'Setting side by side where, when and with whom a problem does and doesn’t occur, to find the cause.',
+        },
       ],
     },
     {
@@ -259,29 +696,116 @@ export default {
       pre: [
         {
           q: 'At a metal stamping company the OEE is 58%. You have two weeks for a diagnosis and no data yet. What is the smartest start?',
-          options: ['First collect the stop data of the entire past year and then see what stands out', 'Interview the shift leads one by one before you look at data', 'Work out the solution the operations manager already has in mind', 'Write down a few suspicions and ask for data that could disprove them'],
+          options: [
+            'First collect the stop data of the entire past year and then see what stands out',
+            'Interview the shift leads one by one before you look at data',
+            'Work out the solution the operations manager already has in mind',
+            'Write down a few suspicions and ask for data that could disprove them',
+          ],
           answer: 'Write down a few suspicions and ask for data that could disprove them',
           why: 'Searching with a direction fits two weeks: a suspicion steers your data request. Collecting everything or talking to everyone takes months and gives a pile of data without a conclusion.',
         },
       ],
-      teach: [
-        'A hypothesis is a suspicion about the cause that you can test with data: “Most downtime on line 3 comes from waiting for material.” You start with it early, right after the intake, and you let the data decide.\n\nMany consulting firms work this way. Ethan Rasiel describes it in The McKinsey Way (1999): start with a suspicion, because finding out everything without direction takes months and gives a pile of data with no conclusion.\n\nThe hypotheses you write down now, you test in the Analyse phase.',
-        'An issue tree breaks the main question into sub-questions. “Why does line 3 reach only 58% OEE?” splits into availability, speed and quality; each of those splits again, for example availability into breakdowns, changeovers and waiting.\n\nThe branches must be MECE: mutually exclusive, collectively exhaustive. No overlap between branches, and together they cover everything. Barbara Minto made the idea known in The Pyramid Principle (from her McKinsey years; book 1985).',
-        'Then choose the branches that can yield the most. Often most of the loss sits in a few branches; that is called the Pareto principle (the 80/20 rule of thumb, a pattern that often holds but is no law).\n\nFor each hypothesis you write a data request: which data, from whom, over which period, and what result would mean your suspicion is wrong. “Stop log line 3, 8 weeks, from the team lead; if waiting for material is under 15% of downtime, we drop this branch.”',
-        'Work at the client’s pace. A data request on day one, with a name and a date, saves a week. IT often needs a few days to make an export, so ask early.\n\nShow the tree to the process owner too: “Am I missing a branch?” People from the floor often see right away what is missing, such as “waiting for quality release”, and then the tree is a little bit theirs as well.',
-        'Where experts disagree: working with hypotheses can lead to confirmation bias: you mostly see what supports your suspicion. Others say that exploring everything openly simply doesn’t fit a short project.\n\nA workable middle: for each hypothesis, write down beforehand what would disprove it, and actively look for that data. A sharp question to ask yourself after week one: “Which hypothesis have I already dropped?” If the answer is none, you may not be looking honestly.',
+      parts: [
+        {
+          id: 'hypo',
+          title: 'A hunch you can test',
+          teach: [
+            'Say you suspect most downtime on line 3 comes from waiting for material. That is a hypothesis: a hunch about the cause that you can test with data. You start early, right after the intake, and let the data decide.',
+            'Why not investigate everything first? Investigating everything without direction takes months and produces a pile of data without a conclusion. Many consultancies work this way; Ethan Rasiel describes it in The McKinsey Way. The hypotheses you write now, you test in the Analyse phase, the A of DMAIC.',
+          ],
+          why: [
+            'Data without a question says nothing: you do not know which figures to fetch. A hunch gives direction, and you can also prove it wrong, so you always learn from it.',
+            'A project has weeks, not years. Whoever picks a direction at once skips the side paths, and whoever is wrong finds out sooner.',
+          ],
+          simpler: [
+            'Think of someone who lost his keys. He does not search the whole house but starts at yesterday’s coat. A good hunch decides where you look first, and if it is wrong, you cross that spot off.',
+            'Think of a doctor who does not order all tests at once but picks a few based on the complaints. That is faster and cheaper, and if the result disappoints, he tries the next hunch.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'tree',
+          title: 'An issue tree without overlap',
+          teach: [
+            'An issue tree breaks the main question into sub-questions. “Why does line 3 reach only 58% OEE?” (the share of planned time the machine makes good products at full speed) splits into availability, speed and quality. Each splits again, for example availability into breakdowns, changeovers and waiting.',
+            'The branches must be MECE (mutually exclusive, collectively exhaustive): no overlap between branches, and together they cover everything. Breakdowns and machine problems overlap, so that is a bad split. The term comes from Barbara Minto, a McKinsey adviser.',
+          ],
+          why: [
+            'You cannot answer a big question in one go. If you chop it into pieces, each piece gets its own data question, and you can divide the work.',
+            'Overlap counts the same loss twice and causes a fight over which branch it is. A gap leaves a cause out of sight, so you never find it.',
+          ],
+          simpler: [
+            'Think of clearing a full attic with boxes. You do not label one box “stuff” but split into clothes, books, tools. Each box is a smaller job. That is how you cut a big question into sub-questions.',
+            'Think of a cake cut into slices. If two slices overlap, you count a piece twice. If a slice is missing, cake is left that nobody saw. A good tree has no overlap and no gaps.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'pick',
+          title: 'Choosing the biggest branches',
+          teach: [
+            'Then choose the branches that can yield the most. Often most of the loss sits in a few branches; that is called the Pareto principle (the 80/20 rule of thumb, a pattern that often holds but is no law). Add up the two biggest branches and divide by the total loss: that shows what percentage those two cover.',
+          ],
+          why: [
+            'Loss is rarely spread evenly. Every big process has a few weak spots that do a lot of damage, and many small causes add up to little. So it pays to take the big ones first.',
+          ],
+          simpler: [
+            'Think of your energy bill: a few items account for most of it. You save fastest by looking at the biggest items first, not at the small amounts. With the branches of a tree it works the same.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a metal stamping company the OEE is 58%, so 42 percentage points are lost. The first week of stop data shows roughly: breakdowns 18 points, changeovers 12, running slow 8, scrap 4. The operations manager is convinced that scrap is the big problem, “because that’s what customers complain about”.',
+            ask: 'Which branches of your issue tree do you work out first, and how do you handle his conviction about scrap?',
+            reveal: 'Breakdowns and changeovers together are 30 of the 42 points, over 70% of the loss. That is where you start, with a hypothesis and a data request per branch, for example: “Most breakdown hours sit with two presses.”\n\nYou don’t drop scrap: for the customer it weighs heavily, even if it is only 4 OEE points. Name it: “Scrap costs little capacity but a lot of customer trust. I’ll take it as a separate question, but the big capacity loss is in breakdowns and changeovers.” So his point becomes a branch, not the whole project.',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'request',
+          title: 'A data request that works',
+          teach: [
+            'For each hypothesis you write a data request: which data, from whom, over which period, and what the outcome would be if your hunch is wrong. “Stop log line 3, 8 weeks, from the team leader; if waiting for material is under 15% of the downtime, we drop this branch.” A stop log is the list that says when and why a machine stood still.',
+            'Work at the client’s pace. A data request on day one, with a name and a date, saves a week: IT often needs a few days to make an export. Also show the tree to the process owner: “Am I missing a branch?” People from the floor often see at once what is missing.',
+          ],
+          why: [
+            'A vague request like “send the data” gives you a mountain you cannot use. With a limit set in advance you know when you are done and when your branch must be dropped.',
+            'Whoever supplies data is busy with other work. A clear request with a date goes to the top of the pile, and delaying the request often costs a week of the project.',
+          ],
+          simpler: [
+            'Think of an order at the bakery: one loaf, wholemeal, Thursday at nine. Then he knows what to do. “Just some bread” gives a mess. A data request is such an order with clear wishes.',
+            'Think of someone who shows a map of the neighbourhood to the neighbours with the question: am I missing a street? They know the corners. That is how people from the floor help complete your tree, and they feel part of it.',
+          ],
+          ask: ['r3', 'r5'],
+        },
+        {
+          id: 'bias',
+          title: 'Staying honest about your hunch',
+          teach: [
+            'Working with hypotheses has a risk: confirmation bias. You mostly see what supports your hunch. Others say that exploring everything openly simply does not fit a short project. A workable middle: for each hypothesis, write down in advance what would disprove it, and actively look for that data.',
+            'A sharp question for yourself after week one: “Which hypothesis have I already dropped?” If the answer is none, perhaps you are not looking honestly.',
+          ],
+          why: [
+            'Your brain looks for confirmation by itself, because that feels nicer than being proved wrong. What you write down in advance is fixed, so later you cannot lie to yourself about what counted as disproof.',
+            'In real research some ideas die. If nothing has fallen after a week, nothing had the chance to be disproved.',
+          ],
+          simpler: [
+            'Think of someone who is sure his favourite team is the best and only remembers the wins. Whoever says in advance: if they lose three times, I am wrong, looks more honestly. That is how you write down what would disprove your hunch.',
+            'Think of a researcher who says after a week that all his ideas were right. Then he probably did not really look. An honest test lets something fall, and a list of shot-down ideas is a good sign.',
+          ],
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a metal stamping company the OEE is 58%, so 42 percentage points are lost. The first week of stop data shows roughly: breakdowns 18 points, changeovers 12, running slow 8, scrap 4. The operations manager is convinced that scrap is the big problem, “because that’s what customers complain about”.',
-        ask: 'Which branches of your issue tree do you work out first, and how do you handle his conviction about scrap?',
-        reveal: 'Breakdowns and changeovers together are 30 of the 42 points, over 70% of the loss. That is where you start, with a hypothesis and a data request per branch, for example: “Most breakdown hours sit with two presses.”\n\nYou don’t drop scrap: for the customer it weighs heavily, even if it is only 4 OEE points. Name it: “Scrap costs little capacity but a lot of customer trust. I’ll take it as a separate question, but the big capacity loss is in breakdowns and changeovers.” So his point becomes a branch, not the whole project.',
-      },
       said: 'What you hear in projects: “We have plenty of data, we just don’t know what it says.” Usually that means: nobody asked a question first.',
       recall: [
         {
           q: 'A colleague builds an issue tree for 58% OEE with three branches: “breakdowns”, “machine problems” and “changeovers”. What is wrong?',
-          options: ['The branches are not in order of size, the biggest belongs at the top', 'Breakdowns and machine problems overlap, and speed and quality are missing', 'There is no client owner yet on the branches and no data request', 'Changeovers should hang under breakdowns, since both stop the machine'],
+          options: [
+            'The branches are not in order of size, the biggest belongs at the top',
+            'Breakdowns and machine problems overlap, and speed and quality are missing',
+            'There is no client owner yet on the branches and no data request',
+            'Changeovers should hang under breakdowns, since both stop the machine',
+          ],
           answer: 'Breakdowns and machine problems overlap, and speed and quality are missing',
           why: 'The branches must be MECE: no overlap and together the whole problem. Breakdowns and machine problems overlap, and speed and quality (the other parts of OEE) are not covered. Order and owners can come later.',
         },
@@ -294,15 +818,48 @@ export default {
         },
         {
           q: 'After a week of data a team member says: “My hypothesis holds, the stop data supports it.” Nobody wrote down beforehand what would disprove it. What should have been done?',
-          options: ['Write down beforehand which data would disprove the hypothesis, and look for it', 'Test the client’s hypotheses, because he knows the process better than anyone', 'Hold more interviews before you ask for data, so you really understand the process', 'Write the hypothesis down once the data is in, so you do not start biased'],
+          options: [
+            'Write down beforehand which data would disprove the hypothesis, and look for it',
+            'Test the client’s hypotheses, because he knows the process better than anyone',
+            'Hold more interviews before you ask for data, so you really understand the process',
+            'Write the hypothesis down once the data is in, so you do not start biased',
+          ],
           answer: 'Write down beforehand which data would disprove the hypothesis, and look for it',
           why: 'Confirmation bias: you mostly see what supports your suspicion. Writing down beforehand what would disprove it forces you to seek counter-evidence. Making hypotheses afterwards is explaining, not testing.',
         },
         {
           q: 'You suspect most downtime on line 3 comes from waiting for material. Which request to IT gets a usable answer fastest?',
-          options: ['An export of the full system data of the past year, to be safe, so you miss nothing', 'A request to send over the line 3 breakdown data, so that you can make a diagnosis from it in time', 'Your expected conclusion, so IT knows what you are after and what you expect to find in it', 'Stop log line 3, 8 weeks, needed Friday; below 15% waiting for material we drop the branch'],
+          options: [
+            'An export of the full system data of the past year, to be safe, so you miss nothing',
+            'A request to send over the line 3 breakdown data, so that you can make a diagnosis from it in time',
+            'Your expected conclusion, so IT knows what you are after and what you expect to find in it',
+            'Stop log line 3, 8 weeks, needed Friday; below 15% waiting for material we drop the branch',
+          ],
           answer: 'Stop log line 3, 8 weeks, needed Friday; below 15% waiting for material we drop the branch',
           why: 'A good data request says which data, over which period, by when and what would disprove your suspicion. The others are too broad, too vague or steer with your conclusion.',
+        },
+        {
+          q: 'Which statements about working with a hypothesis are true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'You collect data and pick a hunch afterwards',
+            'You start with it right after the intake, before the data is in',
+            'A hypothesis is usable once the client has confirmed it',
+            'You test it with data and let the data decide',
+          ],
+          answers: ['You start with it right after the intake, before the data is in', 'You test it with data and let the data decide'],
+          why: 'A hypothesis gives direction early and data confirms or disproves it. Collecting all data first takes months, and the client does not have to confirm it.',
+        },
+        {
+          q: 'Put the steps from hunch to data request in the right order.',
+          kind: 'order',
+          items: [
+            'Write down your hypothesis',
+            'Build an issue tree without overlap and gaps',
+            'Choose the branches that cover the most loss',
+            'Write a data request per branch with a name and a date',
+          ],
+          why: 'First the hunch, then the tree that divides it, then you pick the branches with the most loss, and only then you ask for data aimed at them.',
         },
       ],
       situation: {
@@ -329,10 +886,22 @@ export default {
       },
       sayIt: 'Explain to a colleague in 60 seconds how you reach a diagnosis in two weeks with an issue tree and hypotheses.',
       terms: [
-        { term: 'Hypothesis', def: 'A suspicion about the cause that you can confirm or disprove with data.' },
-        { term: 'Issue tree', def: 'The main question split into sub-questions, so you see where the loss can sit.' },
-        { term: 'MECE', def: 'Mutually exclusive, collectively exhaustive: branches without overlap that together cover everything.' },
-        { term: 'Data request', def: 'A request for data: which, from whom, over which period, by when, and what would disprove your hypothesis.' },
+        {
+          term: 'Hypothesis',
+          def: 'A suspicion about the cause that you can confirm or disprove with data.',
+        },
+        {
+          term: 'Issue tree',
+          def: 'The main question split into sub-questions, so you see where the loss can sit.',
+        },
+        {
+          term: 'MECE',
+          def: 'Mutually exclusive, collectively exhaustive: branches without overlap that together cover everything.',
+        },
+        {
+          term: 'Data request',
+          def: 'A request for data: which, from whom, over which period, by when, and what would disprove your hypothesis.',
+        },
       ],
     },
     {
