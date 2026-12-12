@@ -1876,6 +1876,30 @@
       "giveaway",
       "base",
       "shift"
+    ],
+    "eng.process.mass": [
+      "balance",
+      "yield",
+      "volume",
+      "close"
+    ],
+    "eng.process.energy": [
+      "sensible",
+      "latent",
+      "power",
+      "evap"
+    ],
+    "eng.process.blending": [
+      "mix",
+      "recycle",
+      "purge",
+      "rework"
+    ],
+    "eng.process.pinch": [
+      "sankey",
+      "target",
+      "rules",
+      "batch"
     ]
   }
 }

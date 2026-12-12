@@ -1497,25 +1497,83 @@ export default {
           why: 'The 120 kg of dry matter (12% of 1,000 kg) passes through untouched; 120 kg is 60% of 200 kg.',
         },
       ],
-      teach: [
-        'Mass is conserved: what goes in comes out or stays inside. In formula: in = out + accumulation, where accumulation is what builds up inside, such as a tank that slowly fills. In a continuous plant at steady state nothing accumulates, so in = out.\n\nA mass balance is the first tool of a process engineer: draw a box around a step, list every stream in and out in kilograms, and check that the numbers close, meaning they add up.',
-        'Balance each substance too. A component balance does the same sum for one component: water, sugar, salt or dry matter (everything that is not water). Each balances on its own, as long as nothing reacts.\n\nThe trick in most problems is the tie component: the one that passes through untouched. Think of the dry matter in an evaporator, which boils water off to concentrate juice or milk. It fixes the size of the other streams.',
-        'Yield is useful output divided by input: kg of good product per kg of raw material. A balance that doesn’t close is a finding.\n\nIf 2% of the mass is missing, look for a leak, a meter error, product going to drain, or material left in tanks and pipes. Losses hide in rinse water, filter cake (the solids caught on a filter), start-up product and lab samples.',
-        'Ask for balances in mass, not volume. Volumes change with temperature and mixing: 1 litre of water plus 1 litre of ethanol gives about 1.92 litres, not 2. Mass always adds up.\n\nAnd check that the stock in tanks at the start and end of the period is counted. Otherwise a tank that filled up during the week looks like a loss, and one that emptied looks like a gain.',
-        'In practice a weekly balance often closes only within about 1 to 2% (a rule of thumb), because every meter has its own error. Experts argue about the threshold: some sites write off 2% as “unexplained loss”; good ones ask each meter’s error and only call a gap real when it is bigger than those errors together.\n\nA classic failure: a yield that looks great because the input meter reads low. A sharp question: “Which meter do we trust most, and when was it last checked?”',
+      parts: [
+        {
+          id: 'balance',
+          title: 'A balance around a box',
+          teach: [
+            'Mass is conserved: what goes in comes out or stays inside. In formula: in = out + accumulation, where accumulation is what builds up inside, such as a tank that slowly fills. In a continuous plant at steady state nothing accumulates, so in = out.\n\nA mass balance is the first tool of a process engineer: draw a box around a step, list every stream in and out in kilograms, and check that the numbers close, meaning they add up.',
+            'Balance each substance too. A component balance does the same sum for one component: water, sugar, salt or dry matter (everything that is not water). Each balances on its own, as long as nothing reacts.\n\nThe trick in most problems is the tie component: the one that passes through untouched. Think of the dry matter in an evaporator, which boils water off to concentrate juice or milk. It fixes the size of the other streams.',
+          ],
+          why: [
+            'Without a reaction, mass cannot vanish or appear, it can only move. What goes in must therefore come out or stay inside. If the sum does not close, a stream is missing or there is a measuring error.',
+            'Each substance keeps its own mass as long as nothing reacts. Water can leave while the sugar stays, so the sugar is a fixed yardstick. If you follow the sugar, you follow the whole stream.',
+          ],
+          simpler: [
+            'Think of a piggy bank. What goes in either comes out again later or stays inside. If you count the coins and the sum does not add up, some money went somewhere you did not look.',
+            'Think of boiling apple juice down to syrup. The water leaves as vapour, but the sugar stays in the pan. If you want to know how much syrup is left, you follow the sugar.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'yield',
+          title: 'Yield',
+          teach: [
+            'Yield is useful output divided by input: kg of good product per kg of raw material. A balance that doesn’t close is a finding.\n\nIf 2% of the mass is missing, look for a leak, a meter error, product going to drain, or material left in tanks and pipes. Losses hide in rinse water, filter cake (the solids caught on a filter), start-up product and lab samples.',
+          ],
+          why: [
+            'Missing mass has not vanished, it went somewhere you did not look: a drain, a filter, the wall of a pipe. So you look for the gaps at the streams you do not measure.',
+          ],
+          simpler: [
+            'Think of a bag of oranges that you squeeze. You get juice, and the rest is peel and pulp. The juice compared with the bag is your yield. If something is missing, you look in the waste.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'volume',
+          title: 'Mass, not volume',
+          teach: [
+            'Ask for balances in mass, not volume. Volumes change with temperature and mixing: 1 litre of water plus 1 litre of ethanol gives about 1.92 litres, not 2. Mass always adds up.\n\nAnd check that the stock in tanks at the start and end of the period is counted. Otherwise a tank that filled up during the week looks like a loss, and one that emptied looks like a gain.',
+          ],
+          why: [
+            'When liquids mix, molecules slip between each other, and heat makes a liquid expand. The volume changes, the mass does not. That is why mass adds up and volume does not.',
+          ],
+          simpler: [
+            'Think of a jar of marbles that you pour sand into. The sand sinks between the marbles, so the jar looks no fuller. The weight still adds up: weigh the jar and everything counts. Volume lies, mass does not.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'close',
+          title: 'Does the balance close?',
+          teach: [
+            'In practice a weekly balance often closes only within about 1 to 2% (a rule of thumb), because every meter has its own error. Experts argue about the threshold: some sites write off 2% as “unexplained loss”; good ones ask each meter’s error and only call a gap real when it is bigger than those errors together.\n\nA classic failure: a yield that looks great because the input meter reads low. A sharp question: “Which meter do we trust most, and when was it last checked?”',
+          ],
+          why: [
+            'Every meter has its own error, and in a balance those errors add up. So it never closes completely. A gap smaller than the errors together therefore proves nothing yet.',
+          ],
+          simpler: [
+            'Think of your watch and a colleague’s watch. Both run a little wrong, one fast and one slow. The difference between them can therefore look larger than either error. Only when it is larger than their errors together is something really wrong.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A syrup step dissolves 1,000 kg of sugar in 500 kg of water per batch: 1,500 kg in. Out: 1,440 kg of syrup on the load cells (weighing sensors under the vessel) and 30 kg of filter cake: 1,470 kg.\n\nMissing: 30 kg, 2% of the input. Yield of syrup on input: 1,440 / 1,500 = 96%.\n\nWhere do the 30 kg go? The batch is heated to 85 °C in an open vessel, so some water evaporates.\n\nA sugar balance settles it: if all 1,000 kg of sugar is in the syrup and the cake, the missing mass is water, and the syrup is slightly stronger than the recipe. If sugar is missing too, look for spills or product left in the lines.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A syrup step dissolves 1,000 kg of sugar in 500 kg of water per batch: 1,500 kg in. Out: 1,440 kg of syrup on the load cells (weighing sensors under the vessel) and 30 kg of filter cake: 1,470 kg.\n\nMissing: 30 kg, 2% of the input. Yield of syrup on input: 1,440 / 1,500 = 96%.\n\nWhere do the 30 kg go? The batch is heated to 85 °C in an open vessel, so some water evaporates.\n\nA sugar balance settles it: if all 1,000 kg of sugar is in the syrup and the cake, the missing mass is water, and the syrup is slightly stronger than the recipe. If sugar is missing too, look for spills or product left in the lines.',
-      },
       said: 'What engineers say: “The balance doesn’t close by 2%. Before we call it a loss, let’s do it on dry matter.”',
       recall: [
         {
-          q: 'A dryer takes in 500 kg per hour of wet powder containing 20% water. The dried powder leaves with 4% water, and all solids leave with the powder. How many kg of dried powder leave per hour?',
-          number: 416.7,
-          tolerance: 1,
-          unit: 'kg/h',
-          why: 'Solids are the tie component: 80% of 500 = 400 kg/h. They are 96% of the dried powder: 400 / 0.96 = 416.7 kg/h.',
+          q: 'A dryer takes in wet powder and gives off dried powder. All solids leave with the powder. Which quantity do you follow to work out the flow of dried powder?',
+          why: 'The solids do not change in the dryer, so their mass going in equals their mass coming out. The water and the volume do change.',
+          options: [
+            'The volume of the powder: it stays the same while it dries',
+            'The water in the powder: it is the same going in and out',
+            'The solids in the powder: they pass through the dryer unchanged',
+            'The temperature of the powder: it sets how much water leaves',
+          ],
+          answer: 'The solids in the powder: they pass through the dryer unchanged',
         },
         {
           q: 'One batch uses 2,000 kg of raw material and gives 1,700 kg of good product. What is the yield, in percent?',
@@ -1545,6 +1603,37 @@ export default {
           ],
           answer: 'Mass is conserved; volume changes with temperature and mixing',
           why: 'Only mass is guaranteed to add up; volumes can shrink or grow, as water plus ethanol shows.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You make a mass balance for one step. Put the steps in a sensible order.',
+          kind: 'order',
+          items: [
+            'Draw a box around the step',
+            'List every stream in and out in kilograms',
+            'Check whether in equals out plus accumulation',
+            'Look for the missing mass if it does not close',
+          ],
+          why: 'You start with the box, because it decides which streams count. Only when all streams are listed can you see whether it closes and, if not, where to look.',
+        },
+        {
+          q: 'A mass balance does not close. Where can the missing mass be? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The price paid for the raw material',
+            'Water that evaporated from an open vessel',
+            'Filter cake and rinse water',
+            'A meter that reads too low',
+            'A tank that filled up during the week and was not counted',
+          ],
+          answers: [
+            'Water that evaporated from an open vessel',
+            'Filter cake and rinse water',
+            'A meter that reads too low',
+            'A tank that filled up during the week and was not counted',
+          ],
+          why: 'Mass goes missing where you do not look: vapour, waste, a faulty meter or stock you forgot. The price of the raw material says nothing about kilograms.',
         },
       ],
       situation: {
@@ -1598,34 +1687,94 @@ export default {
           why: 'Heating takes about 4.2 kJ per kg per °C × 80 °C = 336 kJ; evaporating takes about 2,260 kJ, almost seven times more.',
         },
       ],
-      teach: [
-        'Energy is conserved too. What goes in as steam, gas, electricity or hot product comes out somewhere: as heat in the product, losses to the surroundings, or warm cooling water.\n\nEnergy is counted in kilojoules (kJ); 1 kWh, the unit on an electricity bill, is 3,600 kJ. An energy balance tells you how much heating or cooling a step needs, and where the energy leaks away.',
-        'Sensible heat is heat you can feel: it changes the temperature. Q = m × cp × ΔT: mass × specific heat × temperature change. Specific heat is the energy to warm 1 kg by 1 °C: about 4.2 kJ for water, 3.5 to 4 for most watery foods, about 2 for oils.\n\nHeating 1,000 kg of water by 50 °C takes 1,000 × 4.2 × 50 = 210,000 kJ. Divided by 3,600, that is about 58 kWh.',
-        'Latent heat changes the phase, from liquid to vapour, at constant temperature. Evaporating 1 kg of water at 100 °C takes about 2,260 kJ, almost seven times what it took to heat it from 20 to 100 °C.\n\nThat is why evaporators and dryers eat energy, and why removing water mechanically first is far cheaper than boiling it off: pressing, centrifuges, or membranes, fine filters that let water through and hold the rest back.',
-        'Power is energy per time: 1 kW is 1 kJ per second. To heat 2 kg per second by 10 °C you need 2 × 4.2 × 10 = 84 kW.\n\nTurning energy into power tells you whether a heater, boiler or chiller (cooling machine) is big enough. The classic saving is heat recovery: using a hot outgoing stream to preheat the cold incoming one. In a pasteuriser this happens in the regeneration section, where hot and cold milk pass each other.',
-        'Experts argue about evaporators. A simple one needs about 1.1 kg of steam per kg of water removed. Multi-stage ones reuse the vapour to heat the next stage: three stages need about 0.4 kg. Mechanical vapour recompression (MVR) compresses the vapour electrically so it heats again: typically 10 to 30 kWh per tonne of water. Gas versus power prices decide whether that pays.\n\nTypical failure: deposits on hot surfaces slowly raise steam use. A sharp question: “How many kg of water does one kg of steam remove here?”',
+      parts: [
+        {
+          id: 'sensible',
+          title: 'Sensible heat',
+          teach: [
+            'Energy is conserved too. What goes in as steam, gas, electricity or hot product comes out somewhere: as heat in the product, losses to the surroundings, or warm cooling water.\n\nEnergy is counted in kilojoules (kJ); 1 kWh, the unit on an electricity bill, is 3,600 kJ. An energy balance tells you how much heating or cooling a step needs, and where the energy leaks away.',
+            'Sensible heat is heat you can feel: it changes the temperature. Q = m × cp × ΔT: mass × specific heat × temperature change. Specific heat is the energy to warm 1 kg by 1 °C: about 4.2 kJ for water, 3.5 to 4 for most watery foods, about 2 for oils.\n\nHeating 1,000 kg of water by 50 °C takes 1,000 × 4.2 × 50 = 210,000 kJ. Divided by 3,600, that is about 58 kWh.',
+          ],
+          why: [
+            'Energy does not vanish, it changes form and place. What comes in as steam or electricity ends up as heat in the product, as loss to the surroundings or in the cooling water. So you can trace where it leaks.',
+            'Heat makes particles move faster, and that is temperature. More mass means more particles to speed up, and a larger rise needs more push per particle. So energy scales with both.',
+          ],
+          simpler: [
+            'Think of an electric kettle. The electricity that goes in does not vanish. The water gets hot, the outside gets warm and some steam comes out. Everything that goes in comes out somewhere.',
+            'Think of a pan of water on the stove. More water takes more gas to heat, and nearly boiling takes more than making it lukewarm. The more water and the bigger the rise, the more energy.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'latent',
+          title: 'Latent heat',
+          teach: [
+            'Latent heat changes the phase, from liquid to vapour, at constant temperature. Evaporating 1 kg of water at 100 °C takes about 2,260 kJ, almost seven times what it took to heat it from 20 to 100 °C.\n\nThat is why evaporators and dryers eat energy, and why removing water mechanically first is far cheaper than boiling it off: pressing, centrifuges, or membranes, fine filters that let water through and hold the rest back.',
+          ],
+          why: [
+            'When evaporating, the energy does not go into faster particles but into breaking the bonds between the molecules in the liquid. That is why the temperature stays the same while a lot of energy is needed.',
+          ],
+          simpler: [
+            'Think of ice cubes in a glass of water. As long as ice is melting, the glass stays cold, however much heat it draws from the room. That heat does not raise the temperature, it goes into the melting itself.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'power',
+          title: 'Power and heat recovery',
+          teach: [
+            'Power is energy per time: 1 kW is 1 kJ per second. To heat 2 kg per second by 10 °C you need 2 × 4.2 × 10 = 84 kW.\n\nTurning energy into power tells you whether a heater, boiler or chiller (cooling machine) is big enough. The classic saving is heat recovery: using a hot outgoing stream to preheat the cold incoming one. In a pasteuriser this happens in the regeneration section, where hot and cold milk pass each other.',
+          ],
+          why: [
+            'Power is energy per second, so you divide the energy by the time in which it must be delivered. A hot outgoing stream already holds that heat, so an exchanger does not need to make it again.',
+          ],
+          simpler: [
+            'Think of a ventilation unit that lets the warm air from the house flow past the cold air from outside. The fresh air is already warm before the heating comes in. So the heating has less to deliver.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A pasteuriser heats 10,000 kg per hour of milk (cp 3.9 kJ per kg per °C) from 4 to 72 °C. Without heat recovery that takes 10,000 × 3.9 × 68 / 3,600 = about 737 kW, all from hot water or steam.\n\nIn practice, the regeneration section uses the hot pasteurised milk to warm the cold incoming milk, say from 4 to 65 °C, and cools the outgoing milk at the same time. The heater then only covers 65 to 72 °C: about 76 kW. Heat recovery cuts the heating need by about 90%.',
+          },
+          ask: ['r1', 'r3', 'c1'],
+        },
+        {
+          id: 'evap',
+          title: 'Making evaporators leaner',
+          teach: [
+            'Experts argue about evaporators. A simple one needs about 1.1 kg of steam per kg of water removed. Multi-stage ones reuse the vapour to heat the next stage: three stages need about 0.4 kg. Mechanical vapour recompression (MVR) compresses the vapour electrically so it heats again: typically 10 to 30 kWh per tonne of water. Gas versus power prices decide whether that pays.\n\nTypical failure: deposits on hot surfaces slowly raise steam use. A sharp question: “How many kg of water does one kg of steam remove here?”',
+          ],
+          why: [
+            'Each stage of a multi-stage evaporator uses the vapour of the previous one as its heat source, so the same energy evaporates water more than once. Deposits on the wall insulate, so the steam has to work harder.',
+          ],
+          simpler: [
+            'Think of an oven that is switched off but still warm. You put in another dish that uses up the leftover heat. That way you use the same heat again. A multi-stage evaporator does that with vapour.',
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A pasteuriser heats 10,000 kg per hour of milk (cp 3.9 kJ per kg per °C) from 4 to 72 °C. Without heat recovery: 10,000 × 3.9 × 68 = 2,652,000 kJ per hour; divided by 3,600 that is about 737 kW, all from hot water or steam.\n\nIn practice, the regeneration section uses the hot pasteurised milk to warm the cold incoming milk, say from 4 to 65 °C, and cools the outgoing milk at the same time. The heater then only covers 65 to 72 °C: 10,000 × 3.9 × 7 / 3,600 = about 76 kW. Heat recovery cuts the heating need by about 90%.',
-      },
       said: 'What engineers say: “Don’t look at the heater first. Look at the regen section. If it fouls up with deposits, the heater has to do the work.”',
       recall: [
         {
-          q: 'You heat 500 kg of water from 15 °C to 75 °C. Use cp = 4.2 kJ per kg per °C and ignore losses. How much energy does that take, in kWh? (1 kWh = 3,600 kJ.)',
-          number: 35,
-          tolerance: 0.5,
-          unit: 'kWh',
-          hint: 'First the energy in kJ: mass × specific heat × temperature rise. Then convert kJ to kWh.',
-          why: '500 kg × 4.2 kJ per kg per °C × 60 °C = 126,000 kJ; 126,000 / 3,600 = 35 kWh.',
+          q: 'You heat 500 kg of water by 60 °C. Ignore losses. What happens to the energy needed if you heat 1,000 kg of water by the same 60 °C?',
+          why: 'Q = m × cp × ΔT: with the same cp and the same rise, the energy is proportional to the mass. Twice the water takes twice the energy.',
+          options: [
+            'It stays the same, because the temperature rise is the same',
+            'It halves, because the heat is shared over more water',
+            'It rises a little, because a larger volume warms up more slowly',
+            'It doubles, because the energy scales with the mass',
+          ],
+          answer: 'It doubles, because the energy scales with the mass',
         },
         {
-          q: 'A continuous heater warms 3 kg per second of product with cp 4.0 kJ per kg per °C by 20 °C. Ignore losses. What heater power is needed, in kW?',
-          number: 240,
-          tolerance: 2,
-          unit: 'kW',
-          hint: 'Power in kW is kJ per second: mass flow per second × specific heat × temperature rise.',
-          why: '3 kg/s × 4.0 kJ per kg per °C × 20 °C = 240 kJ per second = 240 kW.',
+          q: 'A continuous heater warms a product stream. The flow rises by half, and the product still has to warm up by the same number of degrees. What happens to the power needed?',
+          why: 'Power is energy per second. Every second, one and a half times as much mass has to warm up by the same number of degrees, so the energy per second rises in the same proportion.',
+          options: [
+            'It rises by half too, because the power follows the mass flow',
+            'It stays the same, because the temperature rise is the same',
+            'It drops, because the product stays in the heater for a shorter time',
+            'It rises with the square of the flow, as with a pump',
+          ],
+          answer: 'It rises by half too, because the power follows the mass flow',
         },
         {
           q: 'Why do dryers and evaporators use so much energy?',
@@ -1648,6 +1797,41 @@ export default {
           ],
           answer: 'Let the hot outgoing product preheat the cold incoming product',
           why: 'Heat recovery can cover about 90% of the heating duty, as in the regeneration section of a pasteuriser.',
+        },
+        {
+          q: 'A plant wants to cut the steam use of an evaporator. How does a multi-stage evaporator save steam?',
+          options: [
+            'It cools the incoming juice, so there is less water to boil',
+            'It presses most of the water out before the first stage',
+            'Each stage uses the vapour of the stage before it as its heat source',
+            'It runs the stages at a higher steam pressure, so each kg of steam does more',
+          ],
+          answer: 'Each stage uses the vapour of the stage before it as its heat source',
+          why: 'The vapour from one stage is hot enough to heat the next. So the same energy evaporates water more than once.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each situation with the kind of heat.',
+          kind: 'match',
+          pairs: [
+            ['Heating milk from 4 to 72 °C', 'Sensible heat: the temperature goes up'],
+            ['Boiling water off in an evaporator', 'Latent heat: the water changes phase'],
+            ['Cooling a product in a chiller', 'Sensible heat: the temperature goes down'],
+            ['Steam condensing on a hot surface', 'Latent heat: the steam gives up energy at constant temperature'],
+          ],
+          why: 'If the temperature changes, it is sensible heat. If only the phase changes, it is latent heat, and the temperature stays the same.',
+        },
+        {
+          q: 'You want to know whether a heater is big enough. Put the steps in a sensible order.',
+          kind: 'order',
+          items: [
+            'Find how much product flows through per second',
+            'Find how many degrees the product must warm up',
+            'Multiply by the specific heat: that is the power in kW',
+            'Look for a hot outgoing stream that can take over part of the job',
+          ],
+          why: 'Power is energy per second, so you start with the flow per second and the temperature rise. Then you know what the heater must deliver and whether recovery can take over part of it.',
         },
       ],
       situation: {
@@ -1701,28 +1885,85 @@ export default {
           why: 'Two unknowns, the amounts of cream and skim, need two equations: one for total mass and one for fat.',
         },
       ],
-      teach: [
-        'Blending two streams to a target is a balance with two unknowns: how much of A and how much of B. You need two equations: the total mass balance and a component balance for the substance you aim at.\n\nDairies do this all day. Standardisation is setting milk or cream to an exact fat content. The separator splits milk into cream, often set to 35 to 40% fat, and skim milk with about 0.04 to 0.07% fat (Tetra Pak, Dairy Processing Handbook).',
-        'The Pearson square is the shortcut. Write the target in the middle, the two stream contents on the left. Parts of A = target − content of B; parts of B = content of A − target.\n\nThe handbook’s example: 40% cream and 0.05% skim to make 3% milk. Cream: 3 − 0.05 = 2.95 parts; skim: 40 − 3 = 37 parts. So 2.95 kg of cream with 37 kg of skim gives 39.95 kg of 3% milk.',
-        'Recycle sends material from later in the process back to an earlier point: off-spec product reworked into the next batch, mother liquor back to a crystalliser, condensate back to the boiler.\n\nWith recycle, the unit sees more than the fresh feed: unit feed = fresh feed + recycle. Draw two boxes: one around the whole plant, where the recycle cancels out, and one around the unit, where it counts.',
-        'A recycle loop collects what it cannot remove. Salt in reused cleaning water or an impurity in a solvent builds up every round. A purge, a small stream bled off continuously, keeps it in check.\n\nAt steady state the purge removes exactly what comes in: purge flow × purge concentration = impurity in. A smaller purge saves material but lets the concentration rise.',
-        'Overall yield can hide rework. First-pass yield counts only what is right the first time. A line that makes 900 good kg out of 1,000, reworks 80 kg successfully and loses 20 has a first-pass yield of 90% but an overall yield of 98%.\n\nRework takes capacity, often on the bottleneck. A sharp question: “How much of what goes through this unit is rework?”',
+      parts: [
+        {
+          id: 'mix',
+          title: 'Blending to a target',
+          teach: [
+            'Blending two streams to a target is a balance with two unknowns: how much of A and how much of B. You need two equations: the total mass balance and a component balance for the substance you aim at.\n\nDairies do this all day. Standardisation is setting milk or cream to an exact fat content. The separator splits milk into cream, often set to 35 to 40% fat, and skim milk with about 0.04 to 0.07% fat (Tetra Pak, Dairy Processing Handbook).',
+            'The Pearson square is the shortcut. Write the target in the middle, the two stream contents on the left. Parts of A = target − content of B; parts of B = content of A − target.\n\nThe handbook’s example: 40% cream and 0.05% skim to make 3% milk. Cream: 3 − 0.05 = 2.95 parts; skim: 40 − 3 = 37 parts. So 2.95 kg of cream with 37 kg of skim gives 39.95 kg of 3% milk.',
+          ],
+          why: [
+            'Two unknowns need two equations. The mass balance gives the total, and the component balance gives how much of the target substance is in it. Together they fix the ratio.',
+            'The content of the blend lies between that of the two streams, and closer to the stream you take more of. The Pearson square reads that off: the distance to one content is the share of the other.',
+          ],
+          simpler: [
+            'Think of making lemonade from syrup and water. You want a certain strength and a certain amount. Those are two demands, and with them you work out how much syrup and how much water you need.',
+            'Think of a tea blender who mixes kinds of tea to a certain taste. If the wanted taste is close to one kind, a lot of it goes in and little of the other. The Pearson square works out that ratio.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A dairy has 10,000 kg of whole milk at 4.2% fat and wants milk at 3.5% fat. It takes off cream at 40% fat. The fat balance gives: 191.8 kg of cream comes off and 9,808.2 kg of milk at 3.5% is left.\n\nFat in: 420 kg. Fat out: 76.7 kg in the cream and 343.3 kg in the milk.',
+            ask: 'Is the fat in the cream lost, and what happens to the fat content of the milk if the plant takes off more cream than 191.8 kg?',
+            reveal: 'No, the fat is not lost: 76.7 + 343.3 = 420 kg, so the balance closes. The fat is just in the cream.\n\nIf the plant takes off more cream, less fat stays in the milk and it drops below 3.5%. If it takes off too little, it gives fat away, because the milk stays above the spec. That is why dairies control the cream stream so precisely; the cream itself leaves as cream or butter.',
+          },
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'recycle',
+          title: 'Recycle',
+          teach: [
+            'Recycle sends material from later in the process back to an earlier point: off-spec product reworked into the next batch, mother liquor back to a crystalliser, condensate back to the boiler.\n\nWith recycle, the unit sees more than the fresh feed: unit feed = fresh feed + recycle. Draw two boxes: one around the whole plant, where the recycle cancels out, and one around the unit, where it counts.',
+          ],
+          why: [
+            'What comes back from a later point runs through the unit again. The unit therefore gets fresh feed plus recycle, while around the whole plant only the fresh feed comes in.',
+          ],
+          simpler: [
+            'Think of a fountain that pumps its own water around. The water that falls from the top goes back to the pump. The pump therefore gets more water than comes in fresh, because the water from the loop comes on top.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'purge',
+          title: 'The purge',
+          teach: [
+            'A recycle loop collects what it cannot remove. Salt in reused cleaning water or an impurity in a solvent builds up every round. A purge, a small stream bled off continuously, keeps it in check.\n\nAt steady state the purge removes exactly what comes in: purge flow × purge concentration = impurity in. A smaller purge saves material but lets the concentration rise.',
+          ],
+          why: [
+            'A substance that cannot leave the loop builds up with every round. The concentration rises until the purge removes as much as comes in. With a smaller purge, that balance sits higher.',
+          ],
+          simpler: [
+            'Think of an aquarium. Dirt and waste build up in the water, and replacing part of it clears them. A purge is the same: you keep bleeding a little off, so the dirt does not keep rising.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'rework',
+          title: 'Rework hides loss',
+          teach: [
+            'Overall yield can hide rework. First-pass yield counts only what is right the first time. A line that makes 1,500 good kg out of 2,000, reworks 400 kg successfully and loses 100 has a first-pass yield of 75% but an overall yield of 95%.\n\nRework takes capacity, often on the bottleneck. A sharp question: “How much of what goes through this unit is rework?”',
+          ],
+          why: [
+            'Reworked material runs through the plant again and takes up capacity. The final result then looks good while the loss hides in the rework. Only first-pass yield shows that.',
+          ],
+          simpler: [
+            'Think of an exam with a resit. The pass rate after the resit looks nicer than that of the regular exam. If you only look at the final result, you do not see how many students had to try again.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A dairy has 10,000 kg of whole milk at 4.2% fat and wants milk at 3.5% fat. It separates off cream at 40% fat. Call the cream C kg.\n\nTotal balance: milk out = 10,000 − C.\nFat balance: fat in = 10,000 × 0.042 = 420 kg; fat out = 0.40 × C + 0.035 × (10,000 − C).',
-        ask: 'Solve the fat balance for C. How much cream comes off, and how much 3.5% milk is left?',
-        reveal: '420 = 0.40C + 350 − 0.035C, so 70 = 0.365C and C = 191.8 kg of cream. The milk left is 10,000 − 191.8 = 9,808.2 kg at 3.5% fat.\n\nCheck: 0.40 × 191.8 + 0.035 × 9,808.2 = 76.7 + 343.3 = 420 kg of fat. The cream is not waste: it is sold as cream or butter, which is why dairies standardise so precisely.',
-      },
       said: 'What engineers say: “Our milk averages 3.56% against a 3.5% spec. That’s 0.06 percentage points of fat given away on every litre.”',
       recall: [
         {
-          q: 'You blend cream with 30% fat and skim milk with 0% fat to make a product with 10% fat. How many kg of cream go into every 100 kg of product?',
-          number: 33.3,
-          tolerance: 0.5,
-          unit: 'kg',
-          hint: 'Fat balance: the cream share times 30% must give 10% fat in the whole.',
-          why: 'Cream share × 30 = 10, so the share is 1/3: 100 / 3 = 33.3 kg of cream and 66.7 kg of skim.',
+          q: 'A blended milk measures 3.8% fat, the target is 3.5%. You blend cream (much fat) with skim milk (almost no fat). What do you change in the blend?',
+          why: 'The fat content of the blend lies between that of the two streams. More of the lean stream pulls the content down, more cream pushes it up.',
+          options: [
+            'Add a little more skim milk, which has almost no fat',
+            'Add a little more cream, which has much fat',
+            'Stir the blend for longer so the fat spreads out',
+            'Warm the blend so the extra fat melts off and leaves',
+          ],
+          answer: 'Add a little more skim milk, which has almost no fat',
         },
         {
           q: 'A unit gets 5,000 kg per hour of fresh feed. 8% of everything it produces is off-spec and goes straight back into its feed. What is true for the flow through the unit at steady state?',
@@ -1751,6 +1992,36 @@ export default {
           options: ['90%', '98%', '92%', '80%'],
           answer: '90%',
           why: 'First-pass yield counts only what is right first time: 900 / 1,000 = 90%. Overall yield would be 980 / 1,000 = 98%.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You want to know how much cream and skim milk a blend needs. Put the steps in a sensible order.',
+          kind: 'order',
+          items: [
+            'Choose the fat content you aim at',
+            'Write down the total mass balance',
+            'Write down the fat balance',
+            'Solve for how much of each stream you need',
+          ],
+          why: 'First the target, then the two equations that together fix the two unknowns. Only then can you work out the amounts.',
+        },
+        {
+          q: 'A loop reuses water and bleeds a purge from it. Which statements are true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A bigger purge saves more material',
+            'Without a purge the dirt in the loop rises round after round',
+            'At steady state the purge removes as much as comes in',
+            'A smaller purge lets the dirt level in the loop rise',
+            'The purge makes the water cleaner by cooling it down',
+          ],
+          answers: [
+            'Without a purge the dirt in the loop rises round after round',
+            'At steady state the purge removes as much as comes in',
+            'A smaller purge lets the dirt level in the loop rise',
+          ],
+          why: 'The purge is the way out for what the loop cannot remove. A bigger purge costs material, a smaller one lets the dirt climb higher.',
         },
       ],
       situation: {
@@ -1804,28 +2075,85 @@ export default {
           why: 'A hot stream that needs cooling and a cold stream that needs heating, at the same time, are a match for heat recovery.',
         },
       ],
-      teach: [
-        'At plant level, engineers track specific energy consumption: energy per tonne of product, in kWh per tonne or GJ per tonne. It makes weeks, products and sites comparable, as long as you know the product mix.\n\nA Sankey diagram shows where energy goes: arrows whose width matches each flow, from gas and electricity in to product, losses, flue gas and warm water out. It shows at a glance which loss is worth chasing.',
-        'Pinch analysis, developed by Bodo Linnhoff and colleagues from the late 1970s, lists the hot streams that need cooling and the cold streams that need heating, and works out the most heat recoverable between them.\n\nIt depends on the minimum temperature difference you allow in any exchanger, ΔTmin: the smallest approach, in the words of Pumps, flow and heat. A smaller one recovers more heat but needs more area. 10 K is a common start (plate exchangers often go lower); the right value is an economic choice.',
-        'The simplest case: one hot and one cold stream of equal flow and specific heat in a counterflow exchanger. The temperature gap is then the same all along, so the cold stream can be heated to the hot inlet temperature minus ΔTmin.\n\nThe heat exchanger itself, its area and fouling, is in the module Pumps, flow and heat. Here it is about which streams to match.',
-        'Pinch analysis gives simple rules: no heat across the pinch (the point where hot and cold curves come closest), no steam heating below it and no cooling water above it. Breaking a rule always costs extra energy on both sides.\n\nA heat pump can lift waste heat to a useful temperature with electricity. More food and dairy plants are looking at heat pumps as they move away from gas; whether it pays depends on the gas and power prices.',
-        'Published pinch studies often report energy savings in the range of 10 to 35%, but results vary widely by plant. In batch plants the catch is time: the hot stream and the cold stream are often not there at the same moment, so you need heat storage, such as a hot water tank.\n\nA sharp question: “Which hot streams go to the drain or the cooling tower, and which cold streams do we heat with steam at the same time?”',
+      parts: [
+        {
+          id: 'sankey',
+          title: 'Energy per tonne',
+          teach: [
+            'At plant level, engineers track specific energy consumption: energy per tonne of product, in kWh per tonne or GJ per tonne. It makes weeks, products and sites comparable, as long as you know the product mix.\n\nA Sankey diagram shows where energy goes: arrows whose width matches each flow, from gas and electricity in to product, losses, flue gas and warm water out. It shows at a glance which loss is worth chasing.',
+          ],
+          why: [
+            'Energy per tonne of product takes the size of production out of the number, so you can compare periods and plants fairly. A Sankey diagram shows the size of each stream as the width of an arrow.',
+          ],
+          simpler: [
+            'Think of your energy bill. It does not just say how much you pay, you also want to know where it goes: heating, lighting or cooking. A Sankey diagram draws that with wide and narrow arrows.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'target',
+          title: 'Pinch and ΔTmin',
+          teach: [
+            'Pinch analysis, developed by Bodo Linnhoff and colleagues from the late 1970s, lists the hot streams that need cooling and the cold streams that need heating, and works out the most heat recoverable between them.\n\nIt depends on the minimum temperature difference you allow in any exchanger, ΔTmin: the smallest gap between the hot and the cold stream. A smaller one recovers more heat but needs more area. 10 K is a common start (plate exchangers often go lower); the right value is an economic choice.',
+            'The simplest case: one hot and one cold stream of equal flow and specific heat in a counterflow exchanger. The temperature gap is then the same all along, so the cold stream can be heated to the hot inlet temperature minus ΔTmin.\n\nHere the point is which streams you match, not the design of the exchanger itself.',
+          ],
+          why: [
+            'Heat flows only from hot to cold, and the smaller the temperature difference, the slower. A smaller minimum difference therefore needs more area to pass on the same heat.',
+            'With equal flow and specific heat, the cold stream rises exactly as much as the hot one drops. The gap therefore stays the same all along, and the cold stream gets to ΔTmin below the hot inlet.',
+          ],
+          simpler: [
+            'Think of carpooling: people who go the same way ride together. Pinch analysis works out in the same way which hot streams can give heat to which cold streams. The smaller the gap you allow, the more you share, but the exchanger gets bigger.',
+            'Think of a warm pipe next to a cold pipe, with the water flowing in opposite directions. The gap is the same everywhere. So the cold water can get almost as warm as the warm water started, apart from that gap.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'rules',
+          title: 'The pinch rules',
+          teach: [
+            'Pinch analysis gives simple rules: no heat across the pinch (the point where hot and cold curves come closest), no steam heating below it and no cooling water above it. Breaking a rule always costs extra energy on both sides.\n\nA heat pump can lift waste heat to a useful temperature with electricity. More food and dairy plants are looking at heat pumps as they move away from gas; whether it pays depends on the gas and power prices.',
+          ],
+          why: [
+            'Above the pinch there is too little heat, below it too much. If you let heat pass from above to below, extra heating is needed above and extra cooling below: you pay on both sides.',
+          ],
+          simpler: [
+            'Think of a house where the heating is on while a window is open. The heat leaves straight away, so you burn extra for nothing. Breaking a pinch rule is the same: you pay for energy that you waste.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'batch',
+          title: 'Batch plants and time',
+          teach: [
+            'Published pinch studies often report energy savings in the range of 10 to 35%, but results vary widely by plant. In batch plants the catch is time: the hot stream and the cold stream are often not there at the same moment, so you need heat storage, such as a hot water tank.\n\nA sharp question: “Which hot streams go to the drain or the cooling tower, and which cold streams do we heat with steam at the same time?”',
+          ],
+          why: [
+            'Heat can only pass from a stream that is there now to a stream that needs something now. If they occur at different moments, the heat must be stored somewhere in between, for example in an insulated tank.',
+          ],
+          simpler: [
+            'Think of a thermos flask. The tea you pour in the morning is still warm in the afternoon. That way you keep heat for a moment when someone needs it. A hot water tank does that in a batch plant.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A cheese plant sends 10,000 kg per hour of waste water at 60 °C to the drain. At the same time it heats 10,000 kg per hour of process water from 10 to 55 °C with steam: 525 kW. Both streams are water.\n\nA counterflow plate heat exchanger between them, with ΔTmin = 10 K, brings the process water to 50 °C and lets the waste water leave at 20 °C. That recovers 466.7 kW, about 89% of the steam. The steam only has to deliver 58.3 kW.',
+            ask: 'The plant considers lowering ΔTmin to 2 K to win that last 58.3 kW as well. What do you weigh up?',
+            reveal: 'A smaller ΔTmin recovers more, but the exchanger then needs much more area, because the temperature gap at the ends almost disappears. For about 11% of the steam, the exchanger can become a lot more expensive.\n\nThe choice is economic: set the extra cost of the exchanger against the steam saved per year. The optimum often lies at a larger gap than the technical minimum.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A cheese plant sends 10,000 kg per hour of waste water at 60 °C to the drain. At the same time it heats 10,000 kg per hour of process water from 10 °C to 55 °C with steam: 10,000 × 4.2 × 45 / 3,600 = 525 kW. Both streams are water, cp 4.2 kJ per kg per °C.\n\nA counterflow plate heat exchanger between them, with ΔTmin = 10 K. Equal flows and cp mean the gap is the same all along: the process water can reach 60 − 10 = 50 °C, and the waste water leaves at 10 + 10 = 20 °C.',
-        ask: 'How many kW does the exchanger recover, and what share of the 525 kW of steam does it save?',
-        reveal: 'Recovered: 10,000 × 4.2 × (50 − 10) / 3,600 = 466.7 kW. The steam only has to lift the water from 50 to 55 °C: 58.3 kW.\n\nSaving: 466.7 / 525 = about 89% of the steam for this stream. In a batch plant check the timing first: if the waste water comes in the afternoon and the process water is needed in the morning, you need a buffer tank for hot water.',
-      },
       said: 'What engineers say: “We’re cooling one stream with tower water and heating the next one with steam, side by side. That’s money crossing the pinch.”',
       recall: [
         {
-          q: 'A plant used 1,800 MWh of energy last month and made 4,500 tonnes of product. What is its specific energy consumption, in kWh per tonne?',
-          number: 400,
-          tolerance: 2,
-          unit: 'kWh/t',
-          hint: 'Convert MWh to kWh first, then divide by the tonnes of product.',
-          why: '1,800 MWh = 1,800,000 kWh; 1,800,000 / 4,500 = 400 kWh per tonne.',
+          q: 'Two plants make the same product. Plant A used 20% less energy last month than plant B. What must you know before saying A is more efficient?',
+          why: 'A plant that makes less uses less energy anyway. Only the energy per tonne of product, at the same product mix, says something about efficiency.',
+          options: [
+            'How many tonnes each plant made: compare the energy per tonne of product',
+            'Whether both plants have a Sankey diagram',
+            'How much steam each plant used on its own',
+            'How warm the cooling water of each plant is',
+          ],
+          answer: 'How many tonnes each plant made: compare the energy per tonne of product',
         },
         {
           q: 'A hot stream enters a counterflow exchanger at 70 °C and a cold stream with the same flow and specific heat at 15 °C. ΔTmin is 10 K. What can you say about the temperature the cold stream leaves at?',
@@ -1859,6 +2187,35 @@ export default {
           ],
           answer: 'Hot and cold streams often do not occur at the same time',
           why: 'Heat can only pass between streams that flow at the same moment, unless you store it, for example in a hot water tank.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['Sankey diagram', 'Arrows as wide as each energy stream'],
+            ['Specific energy consumption', 'Energy per tonne of product'],
+            ['ΔTmin', 'The smallest temperature gap in an exchanger'],
+            ['Pinch', 'The point where the hot and cold curves come closest'],
+          ],
+          why: 'A Sankey diagram shows where the energy goes. Specific consumption makes plants comparable, ΔTmin limits the exchanger and the pinch is the bottleneck of the network.',
+        },
+        {
+          q: 'You design a heat exchanger network with pinch analysis. Which actions follow the pinch rules? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Heating a stream below the pinch with steam',
+            'Cooling a stream above the pinch with cooling water',
+            'Passing heat from a hot stream above the pinch to a cold stream also above the pinch',
+            'Passing heat from a hot stream above the pinch to a cold stream below it',
+            'Heating a stream above the pinch with steam',
+          ],
+          answers: [
+            'Passing heat from a hot stream above the pinch to a cold stream also above the pinch',
+            'Heating a stream above the pinch with steam',
+          ],
+          why: 'Above the pinch you are short of heat, so steam belongs there. Steam below it, cooling water above it and heat across the pinch cost extra energy on both sides.',
         },
       ],
       situation: {

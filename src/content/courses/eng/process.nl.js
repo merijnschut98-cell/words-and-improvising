@@ -1497,25 +1497,83 @@ export default {
           why: 'De 120 kg droge stof (12% van 1.000 kg) gaat er onveranderd doorheen; 120 kg is 60% van 200 kg.',
         },
       ],
-      teach: [
-        'Massa blijft behouden: wat erin gaat, komt eruit of blijft erin zitten. Als formule: in = uit + ophoping, waarbij ophoping is wat zich binnen opstapelt, zoals een tank die langzaam volloopt. In een continue installatie in stationaire toestand hoopt niks op, dus in = uit.\n\nEen massabalans is het eerste gereedschap van een procesengineer: teken een kader om een stap, zet elke stroom erin en eruit in kilo’s op een rij, en kijk of het sluit, dus of het optelt.',
-        'Maak de balans ook per stof. Een componentbalans doet dezelfde som voor één component: water, suiker, zout of droge stof (dry matter, alles wat geen water is). Elk klopt apart, zolang er niks reageert.\n\nDe truc bij de meeste vraagstukken is de tie component: de stof die er onveranderd doorheen gaat. Engineers gebruiken daar meestal de Engelse term voor. Denk aan de droge stof in een indamper (evaporator), die water wegkookt om sap of melk in te dikken. Die legt de grootte van de andere stromen vast.',
-        'Opbrengst is nuttige output gedeeld door input: kg goed product per kg grondstof. Een balans die niet sluit is een bevinding.\n\nMist er 2% van de massa, zoek dan een lek, een meetfout, product dat naar het riool gaat, of materiaal dat in tanks en leidingen blijft staan. Verliezen verstoppen zich in spoelwater, filterkoek (filter cake, de vaste stof die op een filter achterblijft), opstartproduct en labmonsters.',
-        'Vraag om balansen in massa, niet in volume. Volumes veranderen met temperatuur en menging: 1 liter water plus 1 liter ethanol geeft ongeveer 1,92 liter, geen 2. Massa telt altijd op.\n\nEn check of de voorraad in de tanks aan het begin en eind van de periode is meegenomen. Anders lijkt een tank die in de loop van de week volliep een verlies, en een tank die leegliep een winst.',
-        'In de praktijk sluit een weekbalans vaak maar op zo’n 1 à 2% (een vuistregel), omdat elke meter zijn eigen fout heeft. Experts verschillen over de grens: sommige locaties boeken 2% af als “onverklaard verlies”; goede vragen per meter de meetfout op en noemen een gat pas echt als het groter is dan die fouten samen.\n\nKlassieke valkuil: een opbrengst die er prachtig uitziet omdat de meter op de input te laag meet. Scherpe vraag: “Welke meter vertrouwen we het meest, en wanneer is die gecontroleerd?”',
+      parts: [
+        {
+          id: 'balance',
+          title: 'Een balans om een kader',
+          teach: [
+            'Massa blijft behouden: wat erin gaat, komt eruit of blijft erin zitten. Als formule: in = uit + ophoping, waarbij ophoping is wat zich binnen opstapelt, zoals een tank die langzaam volloopt. In een continue installatie in stationaire toestand hoopt niks op, dus in = uit.\n\nEen massabalans is het eerste gereedschap van een procesengineer: teken een kader om een stap, zet elke stroom erin en eruit in kilo’s op een rij, en kijk of het sluit, dus of het optelt.',
+            'Maak de balans ook per stof. Een componentbalans doet dezelfde som voor één component: water, suiker, zout of droge stof (dry matter, alles wat geen water is). Elk klopt apart, zolang er niks reageert.\n\nDe truc bij de meeste vraagstukken is de tie component: de stof die er onveranderd doorheen gaat. Engineers gebruiken daar meestal de Engelse term voor. Denk aan de droge stof in een indamper (evaporator), die water wegkookt om sap of melk in te dikken. Die legt de grootte van de andere stromen vast.',
+          ],
+          why: [
+            'Massa kan zonder reactie niet verdwijnen of ontstaan, alleen verplaatsen. Wat erin gaat, moet er dus uit of binnen blijven liggen. Klopt de som niet, dan mist er een stroom of zit er een meetfout in.',
+            'Elke stof houdt zijn eigen massa zolang er niets reageert. Water kan eruit terwijl de suiker blijft, dus de suiker is een vaste maat. Als je de suiker volgt, volg je de hele stroom.',
+          ],
+          simpler: [
+            'Denk aan een spaarpot. Wat erin gaat, haal je er later weer uit of het blijft erin zitten. Als je de munten telt en de som klopt niet, dan is er geld naartoe gegaan waar je niet keek.',
+            'Denk aan het inkoken van appelsap tot stroop. Het water verdwijnt als damp, maar de suiker blijft in de pan. Wil je weten hoeveel stroop er overblijft, dan volg je de suiker.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'yield',
+          title: 'Opbrengst',
+          teach: [
+            'Opbrengst is nuttige output gedeeld door input: kg goed product per kg grondstof. Een balans die niet sluit is een bevinding.\n\nMist er 2% van de massa, zoek dan een lek, een meetfout, product dat naar het riool gaat, of materiaal dat in tanks en leidingen blijft staan. Verliezen verstoppen zich in spoelwater, filterkoek (filter cake, de vaste stof die op een filter achterblijft), opstartproduct en labmonsters.',
+          ],
+          why: [
+            'Massa die mist is niet verdwenen, maar heen gegaan waar je niet keek: een afvoer, een filter, de wand van een leiding. Daarom zoek je de gaten bij de stromen die je niet meet.',
+          ],
+          simpler: [
+            'Denk aan een zak sinaasappels die je uitperst. Je krijgt sap, en de rest is schil en pulp. Het sap in verhouding tot de zak is je opbrengst. Mist er iets, dan kijk je in het afval.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'volume',
+          title: 'Massa, niet volume',
+          teach: [
+            'Vraag om balansen in massa, niet in volume. Volumes veranderen met temperatuur en menging: 1 liter water plus 1 liter ethanol geeft ongeveer 1,92 liter, geen 2. Massa telt altijd op.\n\nEn check of de voorraad in de tanks aan het begin en eind van de periode is meegenomen. Anders lijkt een tank die in de loop van de week volliep een verlies, en een tank die leegliep een winst.',
+          ],
+          why: [
+            'Bij het mengen schuiven moleculen in elkaar, en door warmte zet een vloeistof uit. Het volume verandert dus, de massa niet. Daarom telt massa altijd op en volume niet.',
+          ],
+          simpler: [
+            'Denk aan een pot knikkers waar je zand bij schept. Het zand zakt tussen de knikkers, dus de pot lijkt niet voller. Het gewicht klopt wel: weeg je de pot, dan telt alles op. Volume liegt, massa niet.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'close',
+          title: 'Sluit de balans?',
+          teach: [
+            'In de praktijk sluit een weekbalans vaak maar op zo’n 1 à 2% (een vuistregel), omdat elke meter zijn eigen fout heeft. Experts verschillen over de grens: sommige locaties boeken 2% af als “onverklaard verlies”; goede vragen per meter de meetfout op en noemen een gat pas echt als het groter is dan die fouten samen.\n\nKlassieke valkuil: een opbrengst die er prachtig uitziet omdat de meter op de input te laag meet. Scherpe vraag: “Welke meter vertrouwen we het meest, en wanneer is die gecontroleerd?”',
+          ],
+          why: [
+            'Elke meter heeft een eigen meetfout, en die fouten tellen in een balans bij elkaar op. Daarom sluit hij nooit helemaal. Een gat kleiner dan de meetfouten samen bewijst dus nog niets.',
+          ],
+          simpler: [
+            'Denk aan je horloge en dat van een collega. Beide lopen een beetje fout, de ene voor en de andere achter. Het verschil tussen de horloges kan dus groter lijken dan elke fout. Pas als het groter is dan hun fouten samen, is er echt iets mis.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een siroopstap lost per batch 1.000 kg suiker op in 500 kg water: 1.500 kg erin. Eruit: 1.440 kg siroop op de weegcellen (load cells, weegsensoren onder het vat) en 30 kg filterkoek: 1.470 kg.\n\nEr mist 30 kg, 2% van de input. Opbrengst aan siroop: 1.440 / 1.500 = 96%.\n\nWaar blijft die 30 kg? De batch wordt in een open vat naar 85 °C verwarmd, dus er verdampt water.\n\nEen suikerbalans geeft uitsluitsel: zit alle 1.000 kg suiker in de siroop en de koek, dan is wat mist water, en is de siroop iets sterker dan het recept. Mist er ook suiker, zoek dan naar morsen of product dat in de leidingen blijft staan.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een siroopstap lost per batch 1.000 kg suiker op in 500 kg water: 1.500 kg erin. Eruit: 1.440 kg siroop op de weegcellen (load cells, weegsensoren onder het vat) en 30 kg filterkoek: 1.470 kg.\n\nEr mist 30 kg, 2% van de input. Opbrengst aan siroop: 1.440 / 1.500 = 96%.\n\nWaar blijft die 30 kg? De batch wordt in een open vat naar 85 °C verwarmd, dus er verdampt water.\n\nEen suikerbalans geeft uitsluitsel: zit alle 1.000 kg suiker in de siroop en de koek, dan is wat mist water, en is de siroop iets sterker dan het recept. Mist er ook suiker, zoek dan naar morsen of product dat in de leidingen blijft staan.',
-      },
       said: 'Wat engineers zeggen: “De balans sluit op 2% na. Voordat we het een verlies noemen, maken we hem eerst op droge stof.”',
       recall: [
         {
-          q: 'Een droger krijgt 500 kg per uur nat poeder binnen met 20% water. Het gedroogde poeder gaat eruit met 4% water, en alle vaste stof gaat mee met het poeder. Hoeveel kg gedroogd poeder komt er per uur uit?',
-          number: 416.7,
-          tolerance: 1,
-          unit: 'kg/h',
-          why: 'De vaste stof is de tie component: 80% van 500 = 400 kg/h. Dat is 96% van het droge poeder: 400 / 0,96 = 416,7 kg/h.',
+          q: 'Een droger krijgt nat poeder binnen en geeft gedroogd poeder af. Alle vaste stof gaat met het poeder mee. Welke grootheid volg je om de stroom gedroogd poeder uit te rekenen?',
+          why: 'De vaste stof verandert niet in de droger, dus haar massa erin is gelijk aan haar massa eruit. Het water en het volume veranderen wel.',
+          options: [
+            'Het volume van het poeder: dat blijft gelijk tijdens het drogen',
+            'Het water in het poeder: dat is erin en eruit hetzelfde',
+            'De vaste stof in het poeder: die gaat onveranderd door de droger',
+            'De temperatuur van het poeder: die bepaalt hoeveel water eruit gaat',
+          ],
+          answer: 'De vaste stof in het poeder: die gaat onveranderd door de droger',
         },
         {
           q: 'Eén batch gebruikt 2.000 kg grondstof en levert 1.700 kg goed product. Wat is de opbrengst, in procent?',
@@ -1545,6 +1603,37 @@ export default {
           ],
           answer: 'Massa blijft behouden; volume verandert met temperatuur en menging',
           why: 'Alleen massa telt gegarandeerd op; volumes kunnen krimpen of uitzetten, zoals water plus ethanol laat zien.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je maakt een massabalans voor één stap. Zet de stappen in een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Teken een kader om de stap',
+            'Zet elke stroom erin en eruit in kilo’s op een rij',
+            'Kijk of erin gelijk is aan eruit plus ophoping',
+            'Zoek de ontbrekende massa als het niet sluit',
+          ],
+          why: 'Je begint met het kader, want dat bepaalt welke stromen meetellen. Pas als alle stromen op een rij staan, kun je zien of het sluit en zo niet, waar je moet zoeken.',
+        },
+        {
+          q: 'Een massabalans sluit niet. Waar kan de ontbrekende massa zitten? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De prijs die voor de grondstof is betaald',
+            'Water dat uit een open vat is verdampt',
+            'Filterkoek en spoelwater',
+            'Een meter die te laag meet',
+            'Een tank die in de week volliep en niet is meegeteld',
+          ],
+          answers: [
+            'Water dat uit een open vat is verdampt',
+            'Filterkoek en spoelwater',
+            'Een meter die te laag meet',
+            'Een tank die in de week volliep en niet is meegeteld',
+          ],
+          why: 'Massa mist waar je niet kijkt: damp, afval, een foute meter of voorraad die je vergat. De prijs van de grondstof zegt niets over kilo’s.',
         },
       ],
       situation: {
@@ -1598,34 +1687,94 @@ export default {
           why: 'Verwarmen kost ongeveer 4,2 kJ per kg per °C × 80 °C = 336 kJ; verdampen ongeveer 2.260 kJ, bijna zeven keer zoveel.',
         },
       ],
-      teach: [
-        'Ook energie blijft behouden. Wat erin gaat als stoom, gas, elektriciteit of warm product, komt ergens weer uit: als warmte in het product, verlies naar de omgeving, of warm koelwater.\n\nEnergie tel je in kilojoule (kJ); 1 kWh, de eenheid op je stroomrekening, is 3.600 kJ. Een energiebalans (energy balance) vertelt hoeveel verwarming of koeling een stap nodig heeft, en waar de energie weglekt.',
-        'Voelbare warmte is warmte die je voelt: ze verandert de temperatuur. Q = m × cp × ΔT: massa × soortelijke warmte × temperatuurverschil. Soortelijke warmte is de energie om 1 kg 1 °C op te warmen: zo’n 4,2 kJ voor water, 3,5 tot 4 voor de meeste waterige levensmiddelen, ongeveer 2 voor oliën.\n\n1.000 kg water 50 °C opwarmen kost 1.000 × 4,2 × 50 = 210.000 kJ. Gedeeld door 3.600 is dat ongeveer 58 kWh.',
-        'Latente warmte verandert de fase, van vloeistof naar damp, bij gelijke temperatuur. 1 kg water van 100 °C verdampen kost ongeveer 2.260 kJ, bijna zeven keer zoveel als het opwarmen van 20 naar 100 °C.\n\nDaarom vreten indampers en drogers energie, en daarom is water eerst mechanisch eruit halen veel goedkoper dan het wegkoken: persen, centrifuges, of membranen, fijne filters die water doorlaten en de rest tegenhouden.',
-        'Vermogen (power) is energie per tijd: 1 kW is 1 kJ per seconde. Om 2 kg per seconde 10 °C op te warmen heb je 2 × 4,2 × 10 = 84 kW nodig.\n\nZo zie je of een verwarmer, ketel of koelmachine (chiller) groot genoeg is. De klassieke besparing is warmteterugwinning: een warme uitgaande stroom gebruiken om de koude ingaande voor te warmen. In een pasteur gebeurt dat in de regeneratiesectie, waar warme en koude melk langs elkaar stromen.',
-        'Over indampers discussiëren experts graag. Een eenvoudige heeft zo’n 1,1 kg stoom nodig per kg weggekookt water. Meertraps indampers verwarmen de volgende trap met de damp: met drie trappen is het zo’n 0,4 kg. Mechanische damprecompressie (MVR) perst de damp elektrisch samen zodat hij opnieuw verwarmt: meestal 10 tot 30 kWh stroom per ton water. Gas- tegen stroomprijs bepaalt of dat loont.\n\nTypische valkuil: aanslag op hete oppervlakken laat het stoomverbruik langzaam stijgen. Scherpe vraag: “Hoeveel kg water haalt één kg stoom hier weg?”',
+      parts: [
+        {
+          id: 'sensible',
+          title: 'Voelbare warmte',
+          teach: [
+            'Ook energie blijft behouden. Wat erin gaat als stoom, gas, elektriciteit of warm product, komt ergens weer uit: als warmte in het product, verlies naar de omgeving, of warm koelwater.\n\nEnergie tel je in kilojoule (kJ); 1 kWh, de eenheid op je stroomrekening, is 3.600 kJ. Een energiebalans (energy balance) vertelt hoeveel verwarming of koeling een stap nodig heeft, en waar de energie weglekt.',
+            'Voelbare warmte is warmte die je voelt: ze verandert de temperatuur. Q = m × cp × ΔT: massa × soortelijke warmte × temperatuurverschil. Soortelijke warmte is de energie om 1 kg 1 °C op te warmen: zo’n 4,2 kJ voor water, 3,5 tot 4 voor de meeste waterige levensmiddelen, ongeveer 2 voor oliën.\n\n1.000 kg water 50 °C opwarmen kost 1.000 × 4,2 × 50 = 210.000 kJ. Gedeeld door 3.600 is dat ongeveer 58 kWh.',
+          ],
+          why: [
+            'Energie verdwijnt niet maar verandert van vorm en plaats. Wat als stoom of stroom binnenkomt, eindigt als warmte in het product, als verlies naar buiten of in het koelwater. Zo vind je waar het lekt.',
+            'Warmte laat deeltjes sneller bewegen, en dat is temperatuur. Meer massa betekent meer deeltjes die sneller moeten, en een grotere stijging vraagt meer duw per deeltje. Daarom schaalt de energie met massa en stijging.',
+          ],
+          simpler: [
+            'Denk aan een waterkoker. De stroom die erin gaat, verdwijnt niet. Het water wordt warm, de buitenkant wordt warm en er komt wat stoom uit. Alles wat erin gaat, komt ergens weer uit.',
+            'Denk aan een pan water op het fornuis. Meer water kost meer gas om warm te krijgen, en bijna koken kost meer dan lauw maken. Hoe meer water en hoe hoger de stijging, hoe meer energie.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'latent',
+          title: 'Latente warmte',
+          teach: [
+            'Latente warmte verandert de fase, van vloeistof naar damp, bij gelijke temperatuur. 1 kg water van 100 °C verdampen kost ongeveer 2.260 kJ, bijna zeven keer zoveel als het opwarmen van 20 naar 100 °C.\n\nDaarom vreten indampers en drogers energie, en daarom is water eerst mechanisch eruit halen veel goedkoper dan het wegkoken: persen, centrifuges, of membranen, fijne filters die water doorlaten en de rest tegenhouden.',
+          ],
+          why: [
+            'Bij verdampen gaat de energie niet naar snellere deeltjes maar naar het losmaken van de bindingen tussen de moleculen in de vloeistof. Daarom blijft de temperatuur gelijk terwijl er veel energie nodig is.',
+          ],
+          simpler: [
+            'Denk aan ijsblokjes in een glas water. Zolang er ijs smelt, blijft het glas koud, hoeveel warmte het ook uit de kamer trekt. Die warmte gaat niet naar een hogere temperatuur, maar naar het smelten zelf.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'power',
+          title: 'Vermogen en terugwinning',
+          teach: [
+            'Vermogen (power) is energie per tijd: 1 kW is 1 kJ per seconde. Om 2 kg per seconde 10 °C op te warmen heb je 2 × 4,2 × 10 = 84 kW nodig.\n\nZo zie je of een verwarmer, ketel of koelmachine (chiller) groot genoeg is. De klassieke besparing is warmteterugwinning: een warme uitgaande stroom gebruiken om de koude ingaande voor te warmen. In een pasteur gebeurt dat in de regeneratiesectie, waar warme en koude melk langs elkaar stromen.',
+          ],
+          why: [
+            'Vermogen is energie per seconde, dus je deelt de energie door de tijd waarin ze geleverd moet worden. Een warme uitgaande stroom heeft die warmte al, dus een wisselaar hoeft haar niet opnieuw te maken.',
+          ],
+          simpler: [
+            'Denk aan een ventilatiesysteem dat de warme lucht uit het huis langs de koude lucht van buiten laat stromen. De verse lucht is al warm voordat de verwarming erbij komt. Zo hoeft de verwarming minder te leveren.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een pasteur verwarmt 10.000 kg melk per uur (cp 3,9 kJ per kg per °C) van 4 naar 72 °C. Zonder terugwinning kost dat 10.000 × 3,9 × 68 / 3.600 = ongeveer 737 kW, helemaal uit heet water of stoom.\n\nIn de praktijk gebruikt de regeneratiesectie de hete gepasteuriseerde melk om de koude melk voor te warmen, zeg van 4 naar 65 °C, en koelt tegelijk de uitgaande melk af. De verwarmer hoeft dan alleen nog van 65 naar 72 °C: ongeveer 76 kW. Warmteterugwinning scheelt zo’n 90% van de verwarming.',
+          },
+          ask: ['r1', 'r3', 'c1'],
+        },
+        {
+          id: 'evap',
+          title: 'Indampers zuiniger maken',
+          teach: [
+            'Over indampers discussiëren experts graag. Een eenvoudige heeft zo’n 1,1 kg stoom nodig per kg weggekookt water. Meertraps indampers verwarmen de volgende trap met de damp: met drie trappen is het zo’n 0,4 kg. Mechanische damprecompressie (MVR) perst de damp elektrisch samen zodat hij opnieuw verwarmt: meestal 10 tot 30 kWh stroom per ton water. Gas- tegen stroomprijs bepaalt of dat loont.\n\nTypische valkuil: aanslag op hete oppervlakken laat het stoomverbruik langzaam stijgen. Scherpe vraag: “Hoeveel kg water haalt één kg stoom hier weg?”',
+          ],
+          why: [
+            'Elke trap van een meertrapsindamper gebruikt de damp van de vorige als warmtebron, zodat dezelfde energie meer dan eenmaal water verdampt. Aanslag op de wand isoleert, dus de stoom moet harder werken.',
+          ],
+          simpler: [
+            'Denk aan een oven die uit is maar nog warm. Je zet er een ander gerecht in dat de restwarmte opmaakt. Zo gebruik je dezelfde warmte opnieuw. Een meertrapsindamper doet dat met damp.',
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een pasteur verwarmt 10.000 kg melk per uur (cp 3,9 kJ per kg per °C) van 4 naar 72 °C. Zonder terugwinning: 10.000 × 3,9 × 68 = 2.652.000 kJ per uur; gedeeld door 3.600 is dat ongeveer 737 kW, helemaal uit heet water of stoom.\n\nIn de praktijk gebruikt de regeneratiesectie de hete gepasteuriseerde melk om de koude melk voor te warmen, zeg van 4 naar 65 °C, en koelt tegelijk de uitgaande melk af. De verwarmer hoeft dan alleen nog van 65 naar 72 °C: 10.000 × 3,9 × 7 / 3.600 = ongeveer 76 kW. Warmteterugwinning scheelt zo’n 90% van de verwarming.',
-      },
       said: 'Wat engineers zeggen: “Kijk niet eerst naar de verwarmer. Kijk naar de regeneratie. Groeit die dicht met aanslag, dan moet de verwarmer het werk doen.”',
       recall: [
         {
-          q: 'Je verwarmt 500 kg water van 15 °C naar 75 °C. Reken met cp = 4,2 kJ per kg per °C en verwaarloos verliezen. Hoeveel energie kost dat, in kWh? (1 kWh = 3.600 kJ.)',
-          number: 35,
-          tolerance: 0.5,
-          unit: 'kWh',
-          hint: 'Eerst de energie in kJ: massa × soortelijke warmte × temperatuurstijging. Reken kJ daarna om naar kWh.',
-          why: '500 kg × 4,2 kJ per kg per °C × 60 °C = 126.000 kJ; 126.000 / 3.600 = 35 kWh.',
+          q: 'Je verwarmt 500 kg water met 60 °C. Verwaarloos verliezen. Wat gebeurt er met de benodigde energie als je 1.000 kg water met dezelfde 60 °C verwarmt?',
+          why: 'Q = m × cp × ΔT: bij dezelfde cp en dezelfde stijging is de energie evenredig met de massa. Dubbel zoveel water kost dubbel zoveel energie.',
+          options: [
+            'Ze blijft gelijk, want de temperatuurstijging is gelijk',
+            'Ze halveert, want de warmte wordt over meer water verdeeld',
+            'Ze stijgt een beetje, want groter water warmt trager op',
+            'Ze verdubbelt, want de energie schaalt mee met de massa',
+          ],
+          answer: 'Ze verdubbelt, want de energie schaalt mee met de massa',
         },
         {
-          q: 'Een continue verwarmer warmt 3 kg product per seconde 20 °C op. Het product heeft een cp van 4,0 kJ per kg per °C. Verwaarloos verliezen. Welk vermogen heeft de verwarmer nodig, in kW?',
-          number: 240,
-          tolerance: 2,
-          unit: 'kW',
-          hint: 'Vermogen in kW is kJ per seconde: massadebiet per seconde × soortelijke warmte × temperatuurstijging.',
-          why: '3 kg/s × 4,0 kJ per kg per °C × 20 °C = 240 kJ per seconde = 240 kW.',
+          q: 'Een continue verwarmer warmt een productstroom op. De stroom wordt anderhalf keer zo groot, en het product moet nog steeds evenveel graden opwarmen. Wat gebeurt er met het benodigde vermogen?',
+          why: 'Vermogen is energie per seconde. Per seconde moet er anderhalf keer zoveel massa evenveel graden op, dus de energie per seconde stijgt in gelijke mate.',
+          options: [
+            'Het stijgt ook anderhalf keer, want het vermogen volgt het massadebiet',
+            'Het blijft gelijk, want de temperatuurstijging is gelijk',
+            'Het daalt, want het product blijft korter in de verwarmer',
+            'Het stijgt met het kwadraat van de stroom, zoals bij een pomp',
+          ],
+          answer: 'Het stijgt ook anderhalf keer, want het vermogen volgt het massadebiet',
         },
         {
           q: 'Waarom vreten drogers en indampers zoveel energie?',
@@ -1648,6 +1797,44 @@ export default {
           ],
           answer: 'Het hete uitgaande product het koude ingaande laten voorwarmen',
           why: 'Warmteterugwinning kan zo’n 90% van de verwarming dekken, zoals in de regeneratiesectie van een pasteur.',
+        },
+        {
+          q: 'Een fabriek wil het stoomverbruik van een indamper omlaag brengen. Hoe bespaart een meertrapsindamper stoom?',
+          options: [
+            'Hij koelt het binnenkomende sap, zodat er minder water te koken is',
+            'Hij perst het meeste water eruit vóór de eerste trap',
+            'Elke trap gebruikt de damp van de vorige trap als warmtebron',
+            'Hij draait de trappen op hogere stoomdruk, zodat elk kg stoom meer doet',
+          ],
+          answer: 'Elke trap gebruikt de damp van de vorige trap als warmtebron',
+          why: 'De damp uit de ene trap is warm genoeg om de volgende te verwarmen. Zo verdampt dezelfde energie meer dan één keer water.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke situatie aan het soort warmte.',
+          kind: 'match',
+          pairs: [
+            ['Melk van 4 naar 72 °C verwarmen', 'Voelbare warmte: de temperatuur stijgt'],
+            ['Water wegkoken in een indamper', 'Latente warmte: het water verandert van fase'],
+            ['Een product in een koelmachine afkoelen', 'Voelbare warmte: de temperatuur daalt'],
+            [
+              'Stoom die condenseert op een heet oppervlak',
+              'Latente warmte: de stoom geeft energie af bij gelijke temperatuur',
+            ],
+          ],
+          why: 'Verandert de temperatuur, dan is het voelbare warmte. Verandert alleen de fase, dan is het latente warmte, en dan blijft de temperatuur gelijk.',
+        },
+        {
+          q: 'Je wilt weten of een verwarmer groot genoeg is. Zet de stappen in een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Bepaal hoeveel product er per seconde doorheen gaat',
+            'Bepaal hoeveel graden het product moet opwarmen',
+            'Vermenigvuldig met de soortelijke warmte: dat is het vermogen in kW',
+            'Zoek een warme uitgaande stroom die een deel kan overnemen',
+          ],
+          why: 'Vermogen is energie per seconde, dus je begint bij de stroom per seconde en de temperatuurstijging. Daarna weet je wat de verwarmer moet leveren en of terugwinning een deel kan overnemen.',
         },
       ],
       situation: {
@@ -1701,28 +1888,85 @@ export default {
           why: 'Twee onbekenden, de hoeveelheid room en ondermelk, vragen twee vergelijkingen: één voor de totale massa en één voor het vet.',
         },
       ],
-      teach: [
-        'Twee stromen mengen tot een streefwaarde is een balans met twee onbekenden: hoeveel van A en hoeveel van B. Je hebt twee vergelijkingen nodig: de totale massabalans en een componentbalans voor de stof waarop je mikt.\n\nZuivelfabrieken doen dit de hele dag. Standaardiseren is melk of room op een exact vetgehalte brengen. De separator (centrifuge) splitst melk in room, vaak ingesteld op 35 tot 40% vet, en ondermelk met ongeveer 0,04 tot 0,07% vet (Tetra Pak, Dairy Processing Handbook).',
-        'Het mengkruis (Pearson square) is de snelle route. Zet de streefwaarde in het midden, de gehaltes van de twee stromen links. Delen A = streefwaarde − gehalte B; delen B = gehalte A − streefwaarde.\n\nHet voorbeeld uit het handboek: room van 40% en ondermelk van 0,05% tot melk van 3%. Room: 3 − 0,05 = 2,95 delen; ondermelk: 40 − 3 = 37 delen. Dus 2,95 kg room met 37 kg ondermelk geeft 39,95 kg melk van 3%.',
-        'Terugvoer (recycle) stuurt materiaal van verderop in het proces terug naar een eerder punt: product buiten spec dat in de volgende batch wordt verwerkt (rework), moederloog terug naar een kristallisator, condensaat terug naar de ketel.\n\nMet terugvoer krijgt de unit meer dan de verse voeding: voeding unit = verse voeding + terugvoer. Teken twee kaders: één om de hele fabriek, waar de terugvoer tegen elkaar wegvalt, en één om de unit, waar hij meetelt.',
-        'Een terugvoerlus verzamelt wat ze niet kan verwijderen. Zout in hergebruikt reinigingswater of een verontreiniging in een oplosmiddel hoopt zich elke ronde op. Een spuistroom (purge), een kleine stroom die continu wordt afgetapt, houdt dat in toom.\n\nIn stationaire toestand voert de spuistroom precies af wat er binnenkomt: spuidebiet × concentratie in de spui = verontreiniging erin. Een kleinere spuistroom spaart materiaal maar laat de concentratie stijgen.',
-        'De totale opbrengst kan herbewerking verbergen. First time right (first-pass yield) telt alleen wat in één keer goed is. Een lijn die van 1.000 kg er 900 in één keer goed maakt, 80 kg met succes herbewerkt en 20 kg verliest, haalt 90% first time right maar 98% totale opbrengst.\n\nHerbewerken kost capaciteit, vaak op de bottleneck. Scherpe vraag: “Hoeveel van wat door deze unit gaat is herbewerking?”',
+      parts: [
+        {
+          id: 'mix',
+          title: 'Mengen tot een streefwaarde',
+          teach: [
+            'Twee stromen mengen tot een streefwaarde is een balans met twee onbekenden: hoeveel van A en hoeveel van B. Je hebt twee vergelijkingen nodig: de totale massabalans en een componentbalans voor de stof waarop je mikt.\n\nZuivelfabrieken doen dit de hele dag. Standaardiseren is melk of room op een exact vetgehalte brengen. De separator (centrifuge) splitst melk in room, vaak ingesteld op 35 tot 40% vet, en ondermelk met ongeveer 0,04 tot 0,07% vet (Tetra Pak, Dairy Processing Handbook).',
+            'Het mengkruis (Pearson square) is de snelle route. Zet de streefwaarde in het midden, de gehaltes van de twee stromen links. Delen A = streefwaarde − gehalte B; delen B = gehalte A − streefwaarde.\n\nHet voorbeeld uit het handboek: room van 40% en ondermelk van 0,05% tot melk van 3%. Room: 3 − 0,05 = 2,95 delen; ondermelk: 40 − 3 = 37 delen. Dus 2,95 kg room met 37 kg ondermelk geeft 39,95 kg melk van 3%.',
+          ],
+          why: [
+            'Twee onbekenden vragen om twee vergelijkingen. De massabalans geeft het totaal, en de componentbalans geeft hoeveel van de gezochte stof erin zit. Samen leggen ze de verhouding vast.',
+            'Het gehalte van het mengsel ligt tussen dat van de twee stromen, en dichter bij de stroom waarvan je meer neemt. Het mengkruis leest dat af: de afstand tot het ene gehalte is het aandeel van het andere.',
+          ],
+          simpler: [
+            'Denk aan limonade maken van siroop en water. Je wilt een bepaalde sterkte en een bepaalde hoeveelheid. Dat zijn twee eisen, en daarmee reken je uit hoeveel siroop en hoeveel water je nodig hebt.',
+            'Denk aan een theemenger die soorten thee mengt tot een bepaalde smaak. Ligt de gewenste smaak dicht bij de ene soort, dan gaat daar veel van in en weinig van de andere. Het mengkruis rekent die verhouding uit.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een zuivelfabriek heeft 10.000 kg volle melk met 4,2% vet en wil melk met 3,5% vet. Ze scheidt room af met 40% vet. De vetbalans geeft: er komt 191,8 kg room af en er blijft 9.808,2 kg melk van 3,5% over.\n\nVet erin: 420 kg. Vet eruit: 76,7 kg in de room en 343,3 kg in de melk.',
+            ask: 'Is het vet in de room verloren, en wat gebeurt er met het vetgehalte van de melk als de fabriek meer room afschept dan 191,8 kg?',
+            reveal: 'Nee, het vet is niet verloren: 76,7 + 343,3 = 420 kg, dus de balans sluit. Het vet zit alleen in de room.\n\nSchept de fabriek meer room af, dan blijft er minder vet in de melk en zakt die onder de 3,5%. Schept ze te weinig af, dan geeft ze vet weg, want de melk blijft boven de spec. Daarom regelen zuivelfabrieken de roomstroom zo precies; de room zelf gaat als room of boter de deur uit.',
+          },
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'recycle',
+          title: 'Terugvoer',
+          teach: [
+            'Terugvoer (recycle) stuurt materiaal van verderop in het proces terug naar een eerder punt: product buiten spec dat in de volgende batch wordt verwerkt (rework), moederloog terug naar een kristallisator, condensaat terug naar de ketel.\n\nMet terugvoer krijgt de unit meer dan de verse voeding: voeding unit = verse voeding + terugvoer. Teken twee kaders: één om de hele fabriek, waar de terugvoer tegen elkaar wegvalt, en één om de unit, waar hij meetelt.',
+          ],
+          why: [
+            'Wat van een later punt terugkomt, loopt opnieuw door de unit. De unit krijgt dus verse voeding plus terugvoer, terwijl om de hele fabriek heen alleen de verse voeding binnenkomt.',
+          ],
+          simpler: [
+            'Denk aan een fontein die haar eigen water rondpompt. Het water dat van boven valt, gaat terug naar de pomp. De pomp krijgt dus meer water dan er vers bijkomt, want het water van de lus komt erbovenop.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'purge',
+          title: 'De spuistroom',
+          teach: [
+            'Een terugvoerlus verzamelt wat ze niet kan verwijderen. Zout in hergebruikt reinigingswater of een verontreiniging in een oplosmiddel hoopt zich elke ronde op. Een spuistroom (purge), een kleine stroom die continu wordt afgetapt, houdt dat in toom.\n\nIn stationaire toestand voert de spuistroom precies af wat er binnenkomt: spuidebiet × concentratie in de spui = verontreiniging erin. Een kleinere spuistroom spaart materiaal maar laat de concentratie stijgen.',
+          ],
+          why: [
+            'Een stof die de lus niet kan verlaten, stapelt zich op bij iedere ronde. De concentratie stijgt tot de spuistroom net zoveel afvoert als er bijkomt. Bij een kleinere spuistroom ligt dat evenwicht hoger.',
+          ],
+          simpler: [
+            'Denk aan een aquarium. Vuil en afval hopen zich op in het water, en een deel vervangen ruimt ze op. Een spuistroom is hetzelfde: je tapt telkens wat af, zodat het vuil niet blijft oplopen.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'rework',
+          title: 'Herbewerking verbergt verlies',
+          teach: [
+            'De totale opbrengst kan herbewerking verbergen. First time right (first-pass yield) telt alleen wat in één keer goed is. Een lijn die van 2.000 kg er 1.500 in één keer goed maakt, 400 kg met succes herbewerkt en 100 kg verliest, haalt 75% first time right maar 95% totale opbrengst.\n\nHerbewerken kost capaciteit, vaak op de bottleneck. Scherpe vraag: “Hoeveel van wat door deze unit gaat is herbewerking?”',
+          ],
+          why: [
+            'Herbewerkt materiaal loopt opnieuw door de installatie en bezet capaciteit. Het eindresultaat ziet er dan goed uit, terwijl het verlies in de herbewerking verstopt zit. Alleen first time right laat dat zien.',
+          ],
+          simpler: [
+            'Denk aan een toets met een herkansing. Het slagingspercentage na de herkansing ziet er mooier uit dan dat van de gewone toets. Kijk je alleen naar het eindresultaat, dan zie je niet hoeveel leerlingen opnieuw moesten.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een zuivelfabriek heeft 10.000 kg volle melk met 4,2% vet en wil melk met 3,5% vet. Ze scheidt room af met 40% vet. Noem de room C kg.\n\nTotale balans: melk eruit = 10.000 − C.\nVetbalans: vet erin = 10.000 × 0,042 = 420 kg; vet eruit = 0,40 × C + 0,035 × (10.000 − C).',
-        ask: 'Los de vetbalans op naar C. Hoeveel room gaat eraf, en hoeveel melk van 3,5% blijft over?',
-        reveal: '420 = 0,40C + 350 − 0,035C, dus 70 = 0,365C en C = 191,8 kg room. Er blijft 10.000 − 191,8 = 9.808,2 kg melk van 3,5% vet over.\n\nControle: 0,40 × 191,8 + 0,035 × 9.808,2 = 76,7 + 343,3 = 420 kg vet. De room is geen afval: die gaat als room of boter de deur uit, en daarom standaardiseren zuivelfabrieken zo precies.',
-      },
       said: 'Wat engineers zeggen: “Onze melk zit gemiddeld op 3,56% bij een spec van 3,5%. Dat is 0,06 procentpunt vet weggegeven op elke liter.”',
       recall: [
         {
-          q: 'Je mengt room met 30% vet en ondermelk met 0% vet tot een product met 10% vet. Hoeveel kg room gaat er in elke 100 kg product?',
-          number: 33.3,
-          tolerance: 0.5,
-          unit: 'kg',
-          hint: 'Vetbalans: het aandeel room keer 30% moet 10% vet in het geheel geven.',
-          why: 'Aandeel room × 30 = 10, dus het aandeel is 1/3: 100 / 3 = 33,3 kg room en 66,7 kg ondermelk.',
+          q: 'Een gemengde melk meet 3,8% vet, het doel is 3,5%. Je mengt room (veel vet) met ondermelk (bijna geen vet). Wat pas je aan in het mengsel?',
+          why: 'Het vetgehalte van het mengsel ligt tussen dat van de twee stromen. Meer van de magere stroom trekt het gehalte omlaag, meer room trekt het omhoog.',
+          options: [
+            'Iets meer ondermelk erbij, want die bevat bijna geen vet',
+            'Iets meer room erbij, want die bevat veel vet',
+            'Het mengsel langer roeren zodat het vet zich verdeelt',
+            'Het mengsel opwarmen zodat het overtollige vet smelt en eraf gaat',
+          ],
+          answer: 'Iets meer ondermelk erbij, want die bevat bijna geen vet',
         },
         {
           q: 'Een unit krijgt 5.000 kg per uur verse voeding. 8% van alles wat ze produceert is buiten spec en gaat direct terug in haar voeding. Wat klopt er in stationaire toestand voor de stroom door de unit?',
@@ -1751,6 +1995,36 @@ export default {
           options: ['90%', '98%', '92%', '80%'],
           answer: '90%',
           why: 'First time right telt alleen wat in één keer goed is: 900 / 1.000 = 90%. De totale opbrengst zou 980 / 1.000 = 98% zijn.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je wilt weten hoeveel room en ondermelk er in een mengsel moeten. Zet de stappen in een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Kies het vetgehalte waar je op mikt',
+            'Schrijf de totale massabalans op',
+            'Schrijf de vetbalans op',
+            'Los op hoeveel van elke stroom je nodig hebt',
+          ],
+          why: 'Eerst het doel, dan de twee vergelijkingen die samen de twee onbekenden vastleggen. Pas daarna kun je de hoeveelheden uitrekenen.',
+        },
+        {
+          q: 'Een lus hergebruikt water en tapt er een spuistroom van af. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een grotere spuistroom spaart meer materiaal',
+            'Zonder spuistroom stijgt het vuil in de lus bij iedere ronde',
+            'In stationaire toestand voert de spuistroom net zoveel af als er binnenkomt',
+            'Een kleinere spuistroom laat het vuilniveau in de lus stijgen',
+            'De spuistroom maakt het water schoner door het af te koelen',
+          ],
+          answers: [
+            'Zonder spuistroom stijgt het vuil in de lus bij iedere ronde',
+            'In stationaire toestand voert de spuistroom net zoveel af als er binnenkomt',
+            'Een kleinere spuistroom laat het vuilniveau in de lus stijgen',
+          ],
+          why: 'De spuistroom is de enige uitgang voor wat de lus niet kan verwijderen. Een grotere spuistroom kost materiaal, een kleinere laat het vuil hoger oplopen.',
         },
       ],
       situation: {
@@ -1804,28 +2078,85 @@ export default {
           why: 'Een hete stroom die gekoeld moet worden en een koude stroom die verwarmd moet worden, op hetzelfde moment, zijn een match voor warmteterugwinning.',
         },
       ],
-      teach: [
-        'Op fabrieksniveau volgen engineers het specifiek energieverbruik: energie per ton product, in kWh per ton of GJ per ton. Zo kun je weken, producten en locaties vergelijken, als je de productmix kent.\n\nEen Sankey-diagram laat zien waar de energie heen gaat: pijlen zo breed als elke stroom, van gas en elektriciteit erin naar product, verliezen, rookgas en warm water eruit. Je ziet in één oogopslag welk verlies de moeite waard is.',
-        'Pinch-analyse, vanaf eind jaren zeventig ontwikkeld door Bodo Linnhoff en collega’s, zet de hete stromen die gekoeld en de koude stromen die verwarmd moeten worden op een rij, en berekent hoeveel warmte je er maximaal tussen terugwint.\n\nDat hangt af van het minimaal temperatuurverschil dat je in elke wisselaar toestaat, ΔTmin: de kleinste naderingstemperatuur uit Pompen, stroming en warmte. Een kleiner verschil wint meer terug maar vraagt meer oppervlak. 10 K is een gebruikelijke start (platenwisselaars gaan vaak lager); de juiste waarde is een economische keuze.',
-        'Het simpelste geval: één hete en één koude stroom met hetzelfde debiet en dezelfde soortelijke warmte in een tegenstroomwisselaar (counterflow). Het temperatuurverschil is dan overal gelijk, dus de koude stroom kan worden opgewarmd tot de inlaattemperatuur van de hete stroom min ΔTmin.\n\nDe warmtewisselaar zelf, zijn oppervlak en vervuiling, staat in de module Pompen, stroming en warmte. Hier gaat het om welke stromen je aan elkaar koppelt.',
-        'Pinch-analyse geeft simpele regels: geen warmte over de pinch heen (het punt waar de hete en koude curve elkaar het dichtst naderen), geen stoomverwarming eronder en geen koelwater erboven. Een regel breken kost altijd extra energie aan beide kanten.\n\nEen warmtepomp tilt restwarmte met elektriciteit naar een bruikbare temperatuur. Steeds meer voedings- en zuivelfabrieken kijken naar warmtepompen nu ze van het gas af gaan; of dat loont, hangt af van de gas- en stroomprijs.',
-        'Gepubliceerde pinch-studies melden vaak energiebesparingen tussen 10 en 35%, maar de uitkomst verschilt sterk per fabriek. In batchfabrieken zit de adder in de tijd: de hete en de koude stroom zijn er vaak niet op hetzelfde moment, dus je hebt warmteopslag nodig, zoals een heetwatertank.\n\nScherpe vraag: “Welke hete stromen gaan naar het riool of de koeltoren, en welke koude stromen verwarmen we tegelijk met stoom?”',
+      parts: [
+        {
+          id: 'sankey',
+          title: 'Energie per ton',
+          teach: [
+            'Op fabrieksniveau volgen engineers het specifiek energieverbruik: energie per ton product, in kWh per ton of GJ per ton. Zo kun je weken, producten en locaties vergelijken, als je de productmix kent.\n\nEen Sankey-diagram laat zien waar de energie heen gaat: pijlen zo breed als elke stroom, van gas en elektriciteit erin naar product, verliezen, rookgas en warm water eruit. Je ziet in één oogopslag welk verlies de moeite waard is.',
+          ],
+          why: [
+            'Energie per ton product haalt de omvang van de productie uit het getal, zodat je periodes en fabrieken eerlijk kunt vergelijken. Een Sankey-diagram toont de grootte van elke stroom als de breedte van een pijl.',
+          ],
+          simpler: [
+            'Denk aan je energierekening. Ze zegt niet alleen hoeveel je kwijt bent, je wilt ook weten waar het heen gaat: verwarming, verlichting of koken. Een Sankey-diagram tekent dat met brede en smalle pijlen.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'target',
+          title: 'Pinch en ΔTmin',
+          teach: [
+            'Pinch-analyse, vanaf eind jaren zeventig ontwikkeld door Bodo Linnhoff en collega’s, zet de hete stromen die gekoeld en de koude stromen die verwarmd moeten worden op een rij, en berekent hoeveel warmte je er maximaal tussen terugwint.\n\nDat hangt af van het minimaal temperatuurverschil dat je in elke wisselaar toestaat, ΔTmin: het kleinste verschil tussen de hete en de koude stroom. Een kleiner verschil wint meer terug maar vraagt meer oppervlak. 10 K is een gebruikelijke start (platenwisselaars gaan vaak lager); de juiste waarde is een economische keuze.',
+            'Het simpelste geval: één hete en één koude stroom met hetzelfde debiet en dezelfde soortelijke warmte in een tegenstroomwisselaar (counterflow). Het temperatuurverschil is dan overal gelijk, dus de koude stroom kan worden opgewarmd tot de inlaattemperatuur van de hete stroom min ΔTmin.\n\nHier gaat het erom welke stromen je aan elkaar koppelt, niet om het ontwerp van de wisselaar zelf.',
+          ],
+          why: [
+            'Warmte stroomt alleen van warm naar koud, en hoe kleiner het temperatuurverschil, hoe trager. Een kleiner minimaal verschil vraagt dus meer oppervlak om dezelfde warmte over te dragen.',
+            'Bij gelijk debiet en gelijke soortelijke warmte stijgt de koude stroom precies zoveel als de hete daalt. Het verschil blijft daardoor overal gelijk, en de koude stroom komt tot ΔTmin onder de hete inlaat.',
+          ],
+          simpler: [
+            'Denk aan carpoolen: wie dezelfde kant op moet, rijdt samen. Pinch-analyse zoekt zo uit welke hete stromen warmte aan welke koude stromen kunnen geven. Hoe kleiner het verschil dat je toestaat, hoe meer je deelt, maar de wisselaar wordt groter.',
+            'Denk aan een warme leiding naast een koude leiding, met het water in tegengestelde richting. Overal is het verschil even groot. Daardoor kan het koude water bijna zo warm worden als het warme water begon, op dat verschil na.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'rules',
+          title: 'De pinchregels',
+          teach: [
+            'Pinch-analyse geeft simpele regels: geen warmte over de pinch heen (het punt waar de hete en koude curve elkaar het dichtst naderen), geen stoomverwarming eronder en geen koelwater erboven. Een regel breken kost altijd extra energie aan beide kanten.\n\nEen warmtepomp tilt restwarmte met elektriciteit naar een bruikbare temperatuur. Steeds meer voedings- en zuivelfabrieken kijken naar warmtepompen nu ze van het gas af gaan; of dat loont, hangt af van de gas- en stroomprijs.',
+          ],
+          why: [
+            'Boven de pinch is er te weinig warmte, eronder te veel. Laat je warmte van boven naar beneden gaan, dan moet boven extra worden bijgestookt en onder extra worden gekoeld: je betaalt aan beide kanten.',
+          ],
+          simpler: [
+            'Denk aan een huis waar de verwarming aanstaat terwijl een raam openstaat. De warmte gaat meteen weer weg, dus je stookt extra voor niets. Een pinchregel breken is net zo: je betaalt voor energie die je verspilt.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'batch',
+          title: 'Batchfabrieken en tijd',
+          teach: [
+            'Gepubliceerde pinch-studies melden vaak energiebesparingen tussen 10 en 35%, maar de uitkomst verschilt sterk per fabriek. In batchfabrieken zit de adder in de tijd: de hete en de koude stroom zijn er vaak niet op hetzelfde moment, dus je hebt warmteopslag nodig, zoals een heetwatertank.\n\nScherpe vraag: “Welke hete stromen gaan naar het riool of de koeltoren, en welke koude stromen verwarmen we tegelijk met stoom?”',
+          ],
+          why: [
+            'Warmte kan alleen overgaan van een stroom die er nu is naar een stroom die nu iets vraagt. Zijn ze er op andere momenten, dan moet de warmte ertussen ergens liggen, bijvoorbeeld in een geïsoleerde tank.',
+          ],
+          simpler: [
+            'Denk aan een thermoskan. De thee die je ’s ochtends inschenkt, is ’s middags nog warm. Zo bewaar je warmte voor een moment waarop iemand haar nodig heeft. Een heetwatertank doet dat in een batchfabriek.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een kaasfabriek loost 10.000 kg afvalwater per uur van 60 °C in het riool. Tegelijk verwarmt ze 10.000 kg proceswater per uur van 10 naar 55 °C met stoom: 525 kW. Beide stromen zijn water.\n\nEen tegenstroom-platenwisselaar met ΔTmin = 10 K tussen de twee brengt het proceswater op 50 °C en laat het afvalwater vertrekken op 20 °C. Dat wint 466,7 kW terug, ongeveer 89% van de stoom. De stoom hoeft nog maar 58,3 kW te leveren.',
+            ask: 'De fabriek overweegt ΔTmin te verlagen naar 2 K om ook die laatste 58,3 kW te winnen. Wat weeg je af?',
+            reveal: 'Een kleiner ΔTmin wint meer terug, maar de wisselaar heeft dan veel meer oppervlak nodig, omdat het temperatuurverschil aan de uiteinden bijna verdwijnt. Voor ongeveer 11% van de stoom kan de wisselaar dus fors duurder worden.\n\nDe keuze is economisch: zet de extra kosten van de wisselaar naast de stoom die je per jaar bespaart. Het optimum ligt vaak bij een groter verschil dan het technisch minimum.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een kaasfabriek loost 10.000 kg afvalwater per uur van 60 °C in het riool. Tegelijk verwarmt ze 10.000 kg proceswater per uur van 10 °C naar 55 °C met stoom: 10.000 × 4,2 × 45 / 3.600 = 525 kW. Beide stromen zijn water, cp 4,2 kJ per kg per °C.\n\nEr komt een tegenstroom-platenwisselaar tussen, met ΔTmin = 10 K. Gelijke debieten en cp betekenen dat het verschil overal gelijk is: het proceswater kan 60 − 10 = 50 °C halen, en het afvalwater vertrekt op 10 + 10 = 20 °C.',
-        ask: 'Hoeveel kW wint de wisselaar terug, en welk deel van de 525 kW stoom bespaart hij?',
-        reveal: 'Teruggewonnen: 10.000 × 4,2 × (50 − 10) / 3.600 = 466,7 kW. De stoom hoeft het water alleen nog van 50 naar 55 °C te brengen: 58,3 kW.\n\nBesparing: 466,7 / 525 = ongeveer 89% van de stoom voor deze stroom. Check in een batchfabriek eerst de timing: komt het afvalwater ’s middags en is het proceswater ’s ochtends nodig, dan heb je een buffertank voor heet water nodig.',
-      },
       said: 'Wat engineers zeggen: “We koelen de ene stroom met koeltorenwater en verwarmen de volgende met stoom, pal naast elkaar. Dat is geld dat over de pinch gaat.”',
       recall: [
         {
-          q: 'Een fabriek gebruikte vorige maand 1.800 MWh energie en maakte 4.500 ton product. Wat is het specifiek energieverbruik, in kWh per ton?',
-          number: 400,
-          tolerance: 2,
-          unit: 'kWh/t',
-          hint: 'Reken eerst MWh om naar kWh, en deel dan door de tonnen product.',
-          why: '1.800 MWh = 1.800.000 kWh; 1.800.000 / 4.500 = 400 kWh per ton.',
+          q: 'Twee fabrieken maken hetzelfde product. Fabriek A gebruikte vorige maand 20% minder energie dan fabriek B. Wat moet je weten voordat je zegt dat A zuiniger is?',
+          why: 'Een fabriek die minder maakt, gebruikt vanzelf minder energie. Pas de energie per ton product, bij dezelfde productmix, zegt iets over zuinigheid.',
+          options: [
+            'Hoeveel ton elke fabriek maakte: vergelijk de energie per ton product',
+            'Of beide fabrieken een Sankey-diagram hebben',
+            'Hoeveel stoom elke fabriek apart gebruikte',
+            'Hoe warm het koelwater van elke fabriek is',
+          ],
+          answer: 'Hoeveel ton elke fabriek maakte: vergelijk de energie per ton product',
         },
         {
           q: 'Een hete stroom komt een tegenstroomwisselaar binnen op 70 °C en een koude stroom met hetzelfde debiet en dezelfde soortelijke warmte op 15 °C. ΔTmin is 10 K. Wat kun je zeggen over de temperatuur waarmee de koude stroom vertrekt?',
@@ -1859,6 +2190,35 @@ export default {
           ],
           answer: 'Hete en koude stromen zijn er vaak niet op hetzelfde moment',
           why: 'Warmte kan alleen overgaan tussen stromen die op hetzelfde moment lopen, tenzij je haar opslaat, bijvoorbeeld in een heetwatertank.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Sankey-diagram', 'Pijlen zo breed als elke energiestroom'],
+            ['Specifiek energieverbruik', 'Energie per ton product'],
+            ['ΔTmin', 'Het kleinste temperatuurverschil in een wisselaar'],
+            ['Pinch', 'Het punt waar de hete en koude curve elkaar het dichtst naderen'],
+          ],
+          why: 'Een Sankey-diagram toont waar de energie heen gaat. Het specifiek verbruik maakt fabrieken vergelijkbaar, ΔTmin begrenst de wisselaar en de pinch is het knelpunt van het netwerk.',
+        },
+        {
+          q: 'Je ontwerpt een warmtewisselaarnetwerk met pinch-analyse. Welke acties volgen de pinchregels? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een stroom onder de pinch verwarmen met stoom',
+            'Een stroom boven de pinch koelen met koelwater',
+            'Warmte van een hete stroom boven de pinch naar een koude stroom ook boven de pinch',
+            'Warmte van een hete stroom boven de pinch naar een koude stroom eronder',
+            'Een stroom boven de pinch verwarmen met stoom',
+          ],
+          answers: [
+            'Warmte van een hete stroom boven de pinch naar een koude stroom ook boven de pinch',
+            'Een stroom boven de pinch verwarmen met stoom',
+          ],
+          why: 'Boven de pinch heb je warmte tekort, dus stoom is daar op zijn plaats. Stoom eronder, koelwater erboven en warmte over de pinch heen kosten extra energie aan beide kanten.',
         },
       ],
       situation: {
