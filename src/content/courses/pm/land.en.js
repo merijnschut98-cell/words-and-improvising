@@ -9,47 +9,154 @@ export default {
       pre: [
         {
           q: 'A training has been given to the whole shift. What is the best sign that it worked?',
-          options: ['The smileys that participants put on the form afterwards', 'The score on the written test straight after the session', 'How people do the task on the job a week later', 'The number of people who attended the session'],
+          options: [
+            'The smileys that participants put on the form afterwards',
+            'The score on the written test straight after the session',
+            'How people do the task on the job a week later',
+            'The number of people who attended the session',
+          ],
           answer: 'How people do the task on the job a week later',
           why: 'What people do on the job counts. Satisfaction, a test straight after the session and attendance say little about it.',
         },
       ],
-      teach: [
-        'Write the new way down as a short work instruction: one page per task, steps in order, photos of the real equipment, and for each step the key point, the detail that makes it go right or wrong, plus why it matters.\n\nWrite it with the people who do the work and test it: let someone who wasn’t involved follow it while you watch. Where they hesitate, the instruction is unclear.',
-        'This comes from TWI, Training Within Industry, a US wartime programme started in 1940 that issued over 1.6 million certificates by 1945. Its Job Instruction method has four steps: prepare the learner, show and explain, let them try while you correct, then follow up.\n\nIts motto still holds: if the worker hasn’t learned, the instructor hasn’t taught. Toyota adopted it in the 1950s.',
-        'Classroom versus on the job. A classroom is good for the why and the big picture, in 30 to 60 minutes. Skills are learned through on-the-job training: show it, do it together, let them do it while you watch, check later.\n\nShift leads or experienced operators make the best trainers, if you train them first. Train just before people need it; a session six weeks before go-live is mostly forgotten by then. In DMAIC, training sits on the border of Improve and Control, just before go-live.',
-        'Plan short sessions in the week before go-live and support on the floor in the first two weeks after. Cover every shift, including nights and weekends, which projects often forget.\n\nCheck it stuck: a week later, watch people do it without help, not to judge them, but to see whether the instruction or the training needs fixing. When many people make the same mistake, the instruction is wrong, not the people.',
-        'Trainers often measure the wrong thing. The Kirkpatrick levels (Donald Kirkpatrick, 1959) rank four checks: did they like it, did they learn it, do they do it on the job, did results improve. Most projects stop at the first: a smiley form.\n\nExperts argue whether a classroom is needed at all. The popular 70-20-10 rule (70% learned on the job, 20% from others, 10% in courses) is a practitioner model with weak evidence. If you don’t know the task well, let the expert train and check the result yourself.',
+      parts: [
+        {
+          id: 'write',
+          title: 'A work instruction on one A4',
+          teach: [
+            'A grid operator brings in a new rule: fitters photograph every joint (the connection between two cable pieces) before the trench is closed. Without guidance one fitter does it and another does not. So you write the new way down as a work instruction: one A4 page per task, steps in order, and photos of the real equipment.',
+            'Every step gets a key point: the detail that makes it go right or wrong, with why it matters. For the joint: "photograph it before you close the trench, because afterwards you can no longer."\n\nWrite the instruction with the people who do the work and test it. Let someone who was not there follow it while you watch. Where they hesitate, the instruction is unclear.',
+          ],
+          why: [
+            'People fill a gap in an instruction with their own habit. That is why two fitters do the same job differently, until one fixed way is on paper.',
+            'The writer knows the work so well that they no longer see their own gaps. A newcomer reads exactly what is there and so trips over what is missing.',
+          ],
+          simpler: [
+            'Think of a recipe. Someone who has cooked a dish for years writes "a bit of salt". A beginner needs the amounts and the order. A work instruction is that kind of recipe for a task on the shop floor.',
+            'Think of directions for a friend. You know the way so well that you forget to mention a turn. Only when your friend actually drives the route do you find out where they stop and have to call.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'twi',
+          title: 'Learning a skill by doing',
+          teach: [
+            'The method comes from TWI, Training Within Industry, an American programme from 1940 that had to produce experienced workers fast during the war. Its Job Instruction method teaches a task in four steps: prepare the learner, show and explain, let them try while you correct, and check later how it goes.\n\nIts motto: if the worker has not learned, the instructor has not taught. Toyota adopted the method in the 1950s.',
+            'A classroom is good for the why and the big picture, in a session of 30 to 60 minutes. A skill you learn with on-the-job training: show it, do it together, let them do it while you watch, check later.\n\nThe best trainers are shift leaders or experienced operators, once you have trained them first.',
+          ],
+          why: [
+            'A skill lives in your hands, not only in your head. That is why it only works when the learner does it themselves and gets feedback while they are at it.',
+            'Explanation builds understanding, practice builds the movement. An experienced colleague sees on the real machine what goes wrong and can correct it straight away.',
+          ],
+          simpler: [
+            'Think of learning to ride a bike. You do not learn it by hearing an explanation. Someone rides ahead, you ride with a hand on your saddle, and then they let go while they keep watching. Only then do you ride alone.',
+            'Think of cooking. In a cooking class you hear why meat needs to rest. You really learn it next to someone standing in your kitchen who says: turn it now.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'timing',
+          title: 'When, and for whom',
+          teach: [
+            'A plastics plant goes live on Monday with a new changeover checklist (changeover: setting a machine up for the next product). A session weeks earlier is mostly forgotten by then. So train just before people need it: short sessions in the week before go-live and coaching on the floor in the first two weeks after.',
+            'Make sure every shift gets its turn, nights and weekends too. A project often forgets them. If the day shift gets a session and the night shift gets slides by email, half the plant works with the checklist on Monday and the other half the old way.',
+          ],
+          why: [
+            'What you do not use fades. The longer between training and use, the less is left, and after go-live someone is needed straight away who can correct.',
+            'A project plans training in the hours the project team is there. Night and weekend shifts are not there and drop out of sight unless someone deliberately includes them.',
+          ],
+          simpler: [
+            'Think of the theory exam for your driving licence, taken weeks before your first drive. By the time you get in the car you remember almost nothing. A lesson just before the drive, with someone next to you, sticks.',
+            'Think of a wedding where only the guests of one side got an invitation. The rest know nothing. Whoever sends the invitations easily forgets the people they never see themselves.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'check',
+          title: 'Check that it sticks',
+          teach: [
+            'A week after the training you look at how people do the task without help. Not to judge them, but to see whether the instruction or the training needs to be better. If eight of twelve operators skip the same step, it is the instruction or the training, not the people.',
+            'Trainers often measure the wrong thing. The Kirkpatrick levels (Donald Kirkpatrick, 1959) line up four checks: reaction (did they like it?), learning (did they learn it?), behaviour (do they do it at work?) and results (is the work better?). Most projects stop at the first: a form with smileys.',
+          ],
+          why: [
+            'A mistake many people share has a shared cause: the instruction or the training they all got. Carelessness rarely strikes eight of twelve people at once.',
+            'A good feeling straight after the session says little about what someone does later. Only looking at the work itself shows whether something really changed.',
+          ],
+          simpler: [
+            'Think of a crossing where someone takes the wrong turn every week. You do not ask who drives badly, you look at the signs. If many people do the same wrong thing, something is explained badly.',
+            'Think of a restaurant that only checks whether guests smile on the way out. That says nothing about whether they come back. Whether it was really good, you see in who books again a month later.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A grid operator brings in the joint photo. With the team leader you write a one-page instruction: six steps, photos of the app screens, and the key point "photograph the joint before the trench is closed again". A fitter who was not there tests it; he gets stuck at step 4, which you rewrite.\n\nTraining: 30 minutes in the morning meeting on the why, then the team leader goes along on each fitter’s first job.\n\nA week later you check 20 reports: 15 complete, 5 without a joint photo. All 5 come from crews that start at 6:00, before the team leader is in. Next week a team leader starts earlier.',
+          },
+          ask: ['r1', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A grid operator introduces a new way for technicians to report as-built data (where the cable and its joints, the connections between cable lengths, actually ended up) with an app. You write a one-page instruction with the team leader: six steps, photos of the app screens, and the key point “photograph the joint before the trench is filled in again, because you can’t afterwards”. A technician who wasn’t involved tests it; he gets stuck on step 4, which you rewrite.\n\nTraining: 30 minutes in the morning meeting on why, then the team leader goes along on the first job of each technician.\n\nA week later you check 20 reports: 15 complete, 5 without the joint photo. All 5 are from crews who start at 6:00, before the team leader arrives. Next week, a team leader starts early.',
-      },
       said: 'What you hear in projects: “We trained everyone in March. By June they were doing it the old way again.”',
       recall: [
         {
           q: 'A shift lead must teach operators a new changeover. How do they learn this skill best?',
-          options: ['In a classroom, an hour of slides with a short quiz at the end', 'From a clear instruction that is emailed to the shift', 'With an e-learning that they can follow at their own pace', 'On the job: show, do together, let them do it, check'],
+          options: [
+            'In a classroom, an hour of slides with a short quiz at the end',
+            'From a clear instruction that is emailed to the shift',
+            'With an e-learning that they can follow at their own pace',
+            'On the job: show, do together, let them do it, check',
+          ],
           answer: 'On the job: show, do together, let them do it, check',
           why: 'A skill needs practice on the real equipment, with feedback. The classroom is good for the why, not for the doing.',
         },
         {
           q: 'A week after the training you watch the changeover: eight of the twelve operators skip the same step. What does that point to most?',
-          options: ['That they did not pay attention during the session', 'That the instruction or the training must improve', 'That they are quietly resisting the training itself', 'That the training must be repeated for more people'],
+          options: [
+            'That they did not pay attention during the session',
+            'That the instruction or the training must improve',
+            'That they are quietly resisting the training itself',
+            'That the training must be repeated for more people',
+          ],
           answer: 'That the instruction or the training must improve',
           why: 'A mistake that many people share points to the system: the instruction or the training. Inattention or resistance does not explain a pattern of eight in twelve.',
         },
         {
           q: 'The new changeover checklist goes live in six weeks. When do you train the operators?',
-          options: ['In the week before go-live, with coaching on the floor afterwards', 'Right now, in one big session, so there is plenty of time to practise', 'After go-live, once the real problems come up', 'In a short quarterly session for the whole department'],
+          options: [
+            'In the week before go-live, with coaching on the floor afterwards',
+            'Right now, in one big session, so there is plenty of time to practise',
+            'After go-live, once the real problems come up',
+            'In a short quarterly session for the whole department',
+          ],
           answer: 'In the week before go-live, with coaching on the floor afterwards',
           why: 'Training just before use sticks; a session six weeks earlier is mostly forgotten. Training only after go-live lets people make the mistakes first.',
         },
         {
           q: 'You and the team leader have written a one-page work instruction. How do you test that it works?',
-          options: ['Let someone who was not involved follow it while you watch', 'The writer reads it through critically again the next morning', 'The process owner signs it off before it goes up on the floor', 'Ask a few operators whether they find the instruction clear'],
+          options: [
+            'Let someone who was not involved follow it while you watch',
+            'The writer reads it through critically again the next morning',
+            'The process owner signs it off before it goes up on the floor',
+            'Ask a few operators whether they find the instruction clear',
+          ],
           answer: 'Let someone who was not involved follow it while you watch',
           why: 'Where a newcomer hesitates, the instruction is unclear. Asking for an opinion or a signature does not show that; the writer does not see his own gaps.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You teach a new operator a task with the four steps of Job Instruction. Put the steps in the right order.',
+          kind: 'order',
+          items: ['Prepare the learner', 'Show and explain', 'Let the learner try while you correct', 'Check later how it goes'],
+          why: 'You start with preparing and showing, the learner then practises under your correction, and only last do you look back to see whether it sticks.',
+        },
+        {
+          q: 'After a training you want to know whether it worked. Match each question to the Kirkpatrick level it checks.',
+          kind: 'match',
+          pairs: [
+            ['Did the participants like the session?', 'Reaction'],
+            ['Can they explain afterwards how it works?', 'Learning'],
+            ['Do they do it at work a week later?', 'Behaviour'],
+            ['Are there fewer faults in the end product?', 'Results'],
+          ],
+          why: 'Reaction is the smiley, learning is what they know, behaviour is what they do at work and results is what the work yields as a result.',
         },
       ],
       situation: {
@@ -86,27 +193,97 @@ export default {
     {
       id: 'pm.land.standardwork',
       gist: 'Standardized work records the current best way, with takt time, work sequence and standard work in process, so you can recognise an improvement.',
-      pictures: [{ id: 'pm.land.standardwork.elements', after: 0, alt: 'Outline of standardised work with its three elements: takt time, work sequence and standard work-in-process.' }],
       title: 'Standardised work: the base under every improvement',
       pre: [
         {
           q: 'An operator says standardised work only exists to check that he works fast enough. What is it for in Lean, first of all?',
-          options: ['A fixed base against which you recognise deviations and improvements', 'Proof to the customer and the auditor that the process is under control', 'A norm for the pace at which operators must keep working during the shift', 'A reference for new employees on how a task should be done correctly'],
+          options: [
+            'A fixed base against which you recognise deviations and improvements',
+            'Proof to the customer and the auditor that the process is under control',
+            'A norm for the pace at which operators must keep working during the shift',
+            'A reference for new employees on how a task should be done correctly',
+          ],
           answer: 'A fixed base against which you recognise deviations and improvements',
           why: 'Without a recorded current best way you cannot see what deviates or whether a change is really better. The reference for newcomers is the work instruction, a different sheet.',
         },
       ],
-      teach: [
-        'Standardised work is, in Lean, the recorded current best way to do a task: who does what, in which order, in how much time. It is not a thick procedure but a sheet at the workstation.\n\nThe Lean Enterprise Institute names three elements: the takt time, the work sequence and the standard work-in-process. If one is missing, you have a work instruction, but not yet standardised work.',
-        'The takt time is the pace the customer asks for: available time divided by demand, such as 27,000 seconds / 600 boxes = 45 seconds per box. The arithmetic is in Capacity and flow; here takt is the beat the standard is built on.\n\nThe cycle time is how long an operator really takes for one round. Time ten rounds in a row on the floor and record the lowest time that keeps coming back. A round with a problem goes on the problem list, not into the standard.',
-        'The work sequence is the fixed order of the steps, including the walking. A fixed order means less forgetting, less searching and equal quality between shifts.\n\nThe standard work-in-process is the smallest number of pieces that must sit in the process to keep work flowing: one in each machine, plus the pieces that must first cool, dry or set. Much more, and the stock hides problems; less, and someone stands waiting.',
-        'Standardised work is not the same as the TWI work instruction. The work instruction teaches a new employee how to do a task, with key points. Standardised work shows the leader at a glance whether the work runs to plan.\n\n“Where there is no standard, there can be no kaizen” is often attributed to Taiichi Ohno, father of the Toyota Production System, though no source in his own writing is known. Kaizen is improving step by step. Without a standard you do not know your starting point.',
-        'What often goes wrong: a consultant writes the standardised work at a desk, and after a week the operators are back to their own ways. Write it with the people who do the work and measure it on the floor.\n\nExperts argue about how tight to be. Some want every hand movement recorded; others only the steps that decide quality and safety. A sharp question for the team leader: “Where can you see here that someone deviates from the standard?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'What standardised work is',
+          teach: [
+            'On a soup packing line one shift picks up the tub first and then the film, another shift does the opposite, and a third walks off halfway to fetch film. Standardised work captures the current best way to do a task: who does what, in which order, in how much time. It is not a thick procedure, but one sheet at the workplace.',
+            'Standardised work has three elements: the takt time (the pace the customer asks for), the work sequence (the fixed order of the steps) and the standard work-in-process (the smallest number of pieces that must be in the process). If one is missing, you have a work instruction but not yet standardised work.',
+          ],
+          why: [
+            'Without a fixed way, every shift solves the task its own way. Writing it down makes one way the yardstick, so you can see differences and improvements.',
+            'A task needs a pace, an order and work on the way to run. Remove one and the sheet no longer tells you whether the work runs as planned.',
+          ],
+          simpler: [
+            'Think of an orchestra. Every musician plays the same piece at the same tempo and in the same order. Only then do you hear at once when someone drifts out of time.',
+            'Think of the building plan of a house. Without the contractor’s pace, the order of the jobs and the materials on site, it is a nice picture and not a plan.',
+          ],
+          pictures: [
+            {
+              id: 'pm.land.standardwork.elements',
+              alt: 'Tree of standardised work with the three elements: takt time, work sequence and standard work-in-process.',
+            },
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'base',
+          title: 'Standard first, then improve',
+          teach: [
+            'Standardised work is not the same as a work instruction. The work instruction teaches a new employee how a task is done, with key points. Standardised work lets the supervisor see at a glance whether the work runs as planned.\n\nWrite it with the people who do the work and measure it on the floor: what a consultant writes behind a desk, nobody uses after a week.',
+            'Three shifts that each work their own way cannot tell whether a change is an improvement. That is why Lean people say: where there is no standard, there can be no kaizen, which is improving step by step. The saying is often credited to Taiichi Ohno, the man behind the Toyota production system, although no source in his own work is known.',
+          ],
+          why: [
+            'A work instruction is written for someone learning a task. Standardised work is written for whoever steers the work: it puts plan and practice side by side.',
+            'An improvement is a difference from how it was. Without a fixed starting point you cannot see that difference, and every improvement stays a feeling.',
+          ],
+          simpler: [
+            'Think of a textbook and a timetable. The textbook teaches a pupil the subject. The timetable lets the head teacher see at a glance whether all lessons run as planned.',
+            'Think of losing weight without scales. Without a first weigh-in you cannot say after a month whether the diet works. The standard is that first weigh-in for your work.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'tempo',
+          title: 'Pace and sequence',
+          teach: [
+            'Takt time is the pace the customer asks for: the available time divided by the demand. If that is 27,000 seconds per shift and 600 tubs, the takt is 45 seconds per tub.\n\nThe cycle time is how long an operator really takes for one round. Measure ten rounds in a row on the floor and note the lowest time that keeps coming back. A round with a problem belongs on the problem list, not in the standard.',
+            'If the cycle time is longer than the takt, the station does not meet the customer’s demand. Then change the work or the sequence, not the operator.\n\nThe work sequence is the fixed order of the steps, walking included. That means less forgetting, less searching and equal quality between shifts.',
+          ],
+          why: [
+            'Customer demand sets how much time you have per piece: takt is that demand converted into seconds. A round with a breakdown shows what can go wrong, not what the task normally costs.',
+            'If a station takes longer per piece than the customer asks, it falls further behind, however hard anyone works. A fixed order removes the variation of other mistakes and walking routes.',
+          ],
+          simpler: [
+            'Think of a baker who must have a set number of loaves ready before the morning rush. From that follows how much time there is per loaf. What they really manage, they measure on a normal morning, not on the day the oven broke down.',
+            'Think of a pilot’s checklist. The steps are always in the same order, whoever flies. So nobody forgets anything and every crew does it the same way.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'wip',
+          title: 'The work in process',
+          teach: [
+            'The standard work-in-process is the smallest number of pieces that must be in the process to keep working smoothly. That is one in each machine, plus the pieces that first have to cool, dry or cure. If there is much more, the stock hides problems. If there is less, someone waits.',
+          ],
+          why: [
+            'Pieces that have to cool must lie somewhere, and their number follows from the cooling time divided by the takt. Extra pieces on top absorb breakdowns, but they also keep them out of sight.',
+          ],
+          simpler: [
+            'Think of a buffet where the dishes are always filled just enough. With many dishes too many, you do not notice the food running out quickly. With too few, the guests wait.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a food factory you guide the soup packing line towards standardised work. The takt is 27,000 seconds per shift / 600 tubs = 45 seconds per tub.\n\nStep 1: with the team leader you measure ten rounds in a row at station 3, walking included. Nine rounds take 42 to 45 seconds, most of them 42; one takes 58 because the film roll was empty. You note 42 seconds, the lowest time that keeps coming back, and put the film roll on the problem list.\nStep 2: the work sequence. Halfway the operator walks off to fetch film; the film rack moves within reach and the order is fixed: pick up tub, check weight, lay film, seal, slide onto the cooling track.\nStep 3: the standard work-in-process. A sealed tub of hot soup has to cool for 90 seconds before station 4 labels it: 90 / 45 = 2 tubs on the cooling track, plus 1 in the sealer, so 3. More only hides problems.\nStep 4: one sheet per station with sequence, time and work in process. The team leader checks it every hour.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a food plant you take the soup packing line to standardised work. Takt comes from the capacity study: 27,000 seconds per shift / 600 trays = 45 seconds per tray.\n\nStep 1: with the team leader you time station 3 ten rounds in a row, walking included. Nine rounds take 42 to 45 seconds, most of them 42; one takes 58, because the film roll ran out. You record 42 seconds, the lowest time that keeps coming back, and put the film roll on the problem list.\nStep 2: the work sequence. Halfway through, the operator walks off to fetch film; the film rack moves within reach and the order is fixed: take tray, check weight, place film, seal, push onto the cooling track.\nStep 3: the standard work-in-process. A sealed tray of hot soup must cool for 90 seconds before station 4 can label it: 90 / 45 = 2 trays on the cooling track, plus 1 in the sealer, so 3. More only hides problems.\nStep 4: one sheet per station with sequence, time and work-in-process. The team leader checks it every hour.',
-      },
       said: 'What you hear in projects: “Standardised work? Then we become robots. Everyone has his own way, and it works fine.”',
       recall: [
         {
@@ -119,21 +296,71 @@ export default {
         },
         {
           q: 'A sheet at the station gives the steps in order, but no pace or stock rule yet. Which three elements belong together in standardised work, according to the Lean Enterprise Institute?',
-          options: ['Takt time, work sequence and standard work-in-process', 'Cycle time, work instruction and standard work-in-process', 'Takt time, work sequence and key points per step', 'Cycle time, work sequence and a skills matrix'],
+          options: [
+            'Takt time, work sequence and standard work-in-process',
+            'Cycle time, work instruction and standard work-in-process',
+            'Takt time, work sequence and key points per step',
+            'Cycle time, work sequence and a skills matrix',
+          ],
           answer: 'Takt time, work sequence and standard work-in-process',
           why: 'The customer’s pace, the sequence and the minimum work-in-process together make the standard. Key points belong to the work instruction; cycle time is what you measure, not an element.',
         },
         {
           q: 'The team leader asks whether the sheet with key points you wrote for new employees is the same as standardised work. What do you answer?',
-          options: ['Yes, both record the steps of the task, the difference is the layout', 'No, standardised work covers the whole line and the instruction a single station', 'No, standardised work is for new employees and the instruction for experienced ones', 'No, the instruction teaches the task and standardised work shows whether it runs as planned'],
+          options: [
+            'Yes, both record the steps of the task, the difference is the layout',
+            'No, standardised work covers the whole line and the instruction a single station',
+            'No, standardised work is for new employees and the instruction for experienced ones',
+            'No, the instruction teaches the task and standardised work shows whether it runs as planned',
+          ],
           answer: 'No, the instruction teaches the task and standardised work shows whether it runs as planned',
           why: 'The work instruction teaches a new employee the task, with key points. Standardised work is the norm against which the leader compares the running work at a glance.',
         },
         {
           q: 'A manager wants to improve the changeover time, but the three shifts each work their own way. Why do Lean people say you first need a standard?',
-          options: ['Because the customer otherwise gets no proof that the process is controlled', 'Because otherwise you cannot see whether a change is really an improvement', 'Because otherwise you do not know which operator works fastest or slowest', 'Because a standard stops operators from changing anything themselves'],
+          options: [
+            'Because the customer otherwise gets no proof that the process is controlled',
+            'Because otherwise you cannot see whether a change is really an improvement',
+            'Because otherwise you do not know which operator works fastest or slowest',
+            'Because a standard stops operators from changing anything themselves',
+          ],
           answer: 'Because otherwise you cannot see whether a change is really an improvement',
           why: 'An improvement is better than something; without a recorded starting point you cannot compare. The standard is the starting point for kaizen, not a brake on it and not a ranking of people.',
+        },
+        {
+          q: 'An operator steadily does one round at their station in about 50 seconds. The takt is 45 seconds. What does that tell you?',
+          options: [
+            'They work too slowly and must learn to work faster',
+            'The takt must go up to 50 seconds, because that is what they manage',
+            'The station does not meet demand, so the work or the sequence must change',
+            'Nothing is wrong, because the cycle time is simply what they do',
+          ],
+          answer: 'The station does not meet demand, so the work or the sequence must change',
+          why: 'The takt comes from the customer and is fixed. If the cycle time is longer, that is down to how the work is set up, not to the operator’s pace.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You are building standardised work for a station. Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['The pace the customer asks for', 'Takt time'],
+            ['How long an operator really takes for one round', 'Cycle time'],
+            ['The fixed order of the steps, walking included', 'Work sequence'],
+            ['The smallest number of pieces that must be in the process', 'Standard work-in-process'],
+          ],
+          why: 'Takt comes from the customer, cycle time you measure on the floor, the work sequence fixes the steps and the work-in-process counts the pieces on the way.',
+        },
+        {
+          q: 'You make standardised work for one station on a packing line. Put the steps in the right order.',
+          kind: 'order',
+          items: [
+            'Measure ten rounds on the floor and note the lowest time that keeps coming back',
+            'Fix the work sequence, walking included',
+            'Determine the standard work-in-process',
+            'Put sequence, time and work in process on one sheet at the station',
+          ],
+          why: 'First you measure what the work really costs, then you fix the order and count the pieces on the way, and only then do you put it all on the sheet at the station.',
         },
       ],
       situation: {
@@ -146,10 +373,7 @@ export default {
           'Makes clear the standard can improve',
         ],
         pushback: {
-          lines: [
-            '“Timing ten rounds with a stopwatch? My people will feel watched.”',
-            '“And then management uses those times to push us harder.”',
-          ],
+          lines: ['“Timing ten rounds with a stopwatch? My people will feel watched.”', '“And then management uses those times to push us harder.”'],
           model: '“Understandable. We time the steps, not the people, and the operators can hold the stopwatch themselves if they like. The times don’t go into any appraisal; they show where the work gets stuck. If you see them used against you anyway, tell me and I’ll stop.”',
           rubric: [
             'Takes the fear of being watched seriously',
@@ -170,34 +394,112 @@ export default {
     {
       id: 'pm.land.skills',
       gist: 'A skills matrix on the shop floor shows daily who can work where and who must learn what; aim for three or more per station.',
-      pictures: [{ id: 'pm.land.skills.iluo', after: 1, alt: 'The four ILUO levels in order: in training, works alone, meets the standard time and solves problems, can teach others.' }],
       title: 'The skills matrix and cross-training',
       pre: [
         {
           q: 'In a cell a skills matrix hangs with last year’s date, although two people have left since. What does that most likely say?',
-          options: ['That the skills are stable and one update a year is enough', 'That the team leader does use the matrix, but forgot the date', 'That the team leader does not plan staffing and training with the matrix', 'That HR keeps a more current version that the team leader works with'],
+          options: [
+            'That the skills are stable and one update a year is enough',
+            'That the team leader does use the matrix, but forgot the date',
+            'That the team leader does not plan staffing and training with the matrix',
+            'That HR keeps a more current version that the team leader works with',
+          ],
           answer: 'That the team leader does not plan staffing and training with the matrix',
           why: 'A matrix that is used daily changes often, certainly after people leave. An old date almost always means a wall decoration; a version in HR that nobody on the floor sees steers nothing.',
         },
       ],
-      teach: [
-        'A skills matrix is a table with the employees in the rows and the tasks or stations in the columns. Each cell shows how well someone masters that task.\n\nIn Lean it hangs on the shop floor, by the team board, and the team leader uses it every day: who do I put where today, and who needs to learn what? A matrix in an HR system that nobody on the floor sees steers nothing.',
-        'Many plants use ILUO, a scale from Japanese industry. The letters fill up, as it were: I, in training, only under supervision. L, does it alone to the standard. U, also meets the standard time and solves normal problems. O, can teach it to others.\n\nNote: companies define the letters differently. Agree per plant what each letter means, and rate on what you see, not on hours of training attended.',
-        'Cross-training means people can run several stations. It covers sickness, holidays and changing demand, and makes rotation possible, which spreads heavy work more fairly.\n\nA widely used rule of thumb, the rule of three: at least three people per station who can do it alone, so at L or higher. With two you are exposed as soon as one is sick and one on holiday. It is a rule of thumb, not a norm; critical stations sometimes need more.',
-        'From gaps to a plan. Count per station how many people are at L or higher, and put the shortfalls in a training timetable: who, which station, which trainer, which week. TWI already used this timetable in the 1940s.\n\nTrain with Job Instruction and let only someone at O train. Plan realistically: bringing a new task to L often takes weeks of practice, not an afternoon.',
-        'What often goes wrong: the matrix becomes an appraisal tool, people feel judged and fill it in kindly. Or out of habit the team leader always puts the best operator on the hardest station, so nobody else learns it.\n\nExperts differ on rewards: some tie pay to the number of stations, others say that leads to paper qualifications. A sharp question for the team leader: “Who can run this station if Fatima is sick tomorrow?”',
+      parts: [
+        {
+          id: 'matrix',
+          title: 'The matrix on the floor',
+          teach: [
+            'It is Monday morning and two operators are sick. The team leader looks at the board next to the cell: a table with the employees in the rows and the tasks in the columns. This skills matrix shows in each cell how well someone masters that task.',
+            'In Lean it hangs on the shop floor, by the team board, and the team leader uses it every day: who do I put where today, and who needs to learn what? A matrix in an HR system that nobody on the floor sees steers nothing.',
+          ],
+          why: [
+            'Who can do what only becomes visible when it is laid out per person and per task. In a table a station with just one expert stands out at once.',
+            'A table only steers if the people who plan see it daily. In a system that only HR opens, it drifts away from the shop floor.',
+          ],
+          simpler: [
+            'Think of a football team with a list of who can play which position. If two players are injured, you see at a glance who can step in.',
+            'Think of a weather forecast that lies in a drawer. It may be right, but nobody checks it before leaving the house. A board on the floor is the forecast at the front door.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'iluo',
+          title: 'Four levels: ILUO',
+          teach: [
+            'Many plants use ILUO, a scale from Japanese industry with four letters. I: in training, only under supervision. L: does it alone to the standard. U: also meets the standard time and solves normal problems. O: can teach it to others.',
+            'Companies define the letters differently. Agree per plant what each letter means, and rate on what you see, not on hours of training attended.\n\nOnly someone at O teaches a task to another person. Being good at it yourself does not mean you can pass it on.',
+          ],
+          why: [
+            'Mastering a task has layers: first you cannot do it without help, then you can alone, then also at pace and with problems, and only then do you know enough to pass it on.',
+            'A letter means nothing without an agreement on what it covers. And what someone can do you only see in the work itself: hours in a course measure attendance, not ability.',
+          ],
+          simpler: [
+            'Think of driving lessons. First you drive with an instructor beside you. Then you drive alone, later also in traffic and when something breaks. Only at the very end can you teach someone else to drive.',
+            'Think of a swimming diploma. It does not say how many hours you spent in the pool, but what you can do. An instructor watches whether you really do it.',
+          ],
+          pictures: [
+            {
+              id: 'pm.land.skills.iluo',
+              alt: 'The four ILUO levels in order: in training, works alone, meets the standard time and solves problems, can teach others.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'three',
+          title: 'More than one expert',
+          teach: [
+            'Cross-training means people can run several stations. It covers sickness, holidays and changing demand, and makes rotation possible, which spreads heavy work more fairly.',
+            'A widely used rule of thumb is the rule of three: at least three people per station who can do it alone, so at L or higher. With two you are exposed as soon as one is sick and one on holiday. It is a rule of thumb, not a norm; critical stations sometimes need more.',
+          ],
+          why: [
+            'If only one person can do a task, the work hangs on that person. Every extra expert makes the work less dependent on who is in that day.',
+            'On an ordinary day someone is always sick or on holiday. With three experts one can drop out and one can be away; with two you have no reserve left.',
+          ],
+          simpler: [
+            'Think of a house with one key. If it is lost, you cannot get in. Spare keys make you less dependent on that one key.',
+            'Think of a fire station. Enough people must always be on duty, even when a few are sick. A more dangerous building needs a bigger reserve.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'plan',
+          title: 'From gaps to a plan',
+          teach: [
+            'Count per station how many people are at L or higher, and put the shortfalls in a training timetable: who, which station, which trainer, which week.\n\nTrain with Job Instruction (show, do together, let them do it, check) and let only someone at O train. Plan realistically: bringing a new task to L often takes weeks of practice, not an afternoon.',
+            'What often goes wrong: the matrix becomes an appraisal tool, people feel judged and fill it in kindly. Or the team leader keeps putting the best operator, the only one at O, on the hardest station, so nobody else learns it. A sharp question: “Who can run this station if Fatima is sick tomorrow?”',
+          ],
+          why: [
+            'A gap in the matrix only closes when someone practises, and practising takes time on the real machine. A timetable makes sure that time is actually given.',
+            'Whoever is best at the hardest station gets put there again and again, because that is safest in the short term. So nobody else gets the chance to learn it and the dependency grows.',
+          ],
+          simpler: [
+            'Think of a sports team that wants a reserve goalkeeper. Writing it down does not do it. Someone must train on goal every week under a coach’s eye, and the schedule must plan that in.',
+            'Think of a cook who cooks all the difficult dishes because they do it best. Nobody else learns them, and when they are sick the kitchen closes.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a plastics plant a cell runs with five stations and eight operators. The matrix, just updated with the team leader, shows how many people per station are at L or higher: station 1: four, station 2: two, station 3: two, station 4: one, station 5: none. One operator, Kees, is at O for stations 2, 3 and 4. Station 5 is the new leak tester; the process engineer runs it now.',
+            ask: 'How many qualifications are you short under the rule of three, where do you start, and what does your training timetable look like?',
+            reveal: 'Needed: 5 × 3 = 15. Present, counting at most three per station: 3 + 2 + 2 + 1 + 0 = 8. Short: 7.\n\nStart with the biggest risk: station 5, where no operator can do it, and station 4, which hangs on one person. The process engineer, the only one at O there, first teaches three operators station 5 with Job Instruction; Kees trains two on station 4 and then one each on stations 2 and 3.\n\nTimetable: two qualifications a month, because each learner needs weeks of practice. After four months every station is at three, and the team leader checks the matrix weekly at the team board.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a plastics plant a cell runs with five stations and eight operators. The matrix, just updated with the team leader, shows how many people per station are at L or higher: station 1: four, station 2: two, station 3: two, station 4: one, station 5: none. One operator, Kees, is at O for stations 2, 3 and 4. Station 5 is the new leak tester; the process engineer runs it now.',
-        ask: 'How many qualifications are you short under the rule of three, where do you start, and what does your training timetable look like?',
-        reveal: 'Needed: 5 × 3 = 15. Present, counting at most three per station: 3 + 2 + 2 + 1 + 0 = 8. Short: 7.\n\nStart with the biggest risk: station 5, where no operator can do it, and station 4, which hangs on one person. The process engineer, the only one at O there, first teaches three operators station 5 with Job Instruction; Kees trains two on station 4 and then one each on stations 2 and 3.\n\nTimetable: two qualifications a month, because each learner needs weeks of practice. After four months every station is at three, and the team leader checks the matrix weekly at the team board.',
-      },
       said: 'What you hear in projects: “Only Kees can run station 4. When Kees is on holiday, we just don’t schedule that order.”',
       recall: [
         {
           q: 'Station 4 has one operator at O and two at L. You want to train a fourth operator with Job Instruction. Who gives the training?',
-          options: ['An operator at U, who meets the standard time and solves the ordinary problems', 'An operator at L, who is close to the learner and knows how it feels', 'The team leader, because he is responsible for staffing the cell', 'The operator at O, because that level can teach the task to others'],
+          options: [
+            'An operator at U, who meets the standard time and solves the ordinary problems',
+            'An operator at L, who is close to the learner and knows how it feels',
+            'The team leader, because he is responsible for staffing the cell',
+            'The operator at O, because that level can teach the task to others',
+          ],
           answer: 'The operator at O, because that level can teach the task to others',
           why: 'Only someone at O trains with Job Instruction. U meets the standard time but is not yet a trainer; the team leader does not have to master the task himself.',
         },
@@ -211,15 +513,55 @@ export default {
         },
         {
           q: 'Head office wants to keep your cell’s skills matrix only digitally in the HR system from now on. What is your best argument for keeping it on the floor too?',
-          options: ['The team leader uses it daily to plan staffing and training', 'Operators then see who has the highest score and pull themselves up by it', 'The customer’s auditor prefers to check the matrix on paper', 'HR then no longer has to manage and update the matrix itself'],
+          options: [
+            'The team leader uses it daily to plan staffing and training',
+            'Operators then see who has the highest score and pull themselves up by it',
+            'The customer’s auditor prefers to check the matrix on paper',
+            'HR then no longer has to manage and update the matrix itself',
+          ],
           answer: 'The team leader uses it daily to plan staffing and training',
           why: 'A matrix is a steering tool for today and next week. A league table for operators is exactly how it becomes an appraisal tool, and you do not want that.',
         },
         {
           q: 'At every changeover the team leader puts Kees, the only one at O, on the hardest station 4. Quality there is good. What is the risk in the long run?',
-          options: ['That the other operators feel passed over and leave the shift', 'That Kees is left with too little time to train because of the hard work', 'That nobody else learns the station and the cell depends on Kees', 'That quality at station 4 drops because Kees works too much overtime'],
+          options: [
+            'That the other operators feel passed over and leave the shift',
+            'That Kees is left with too little time to train because of the hard work',
+            'That nobody else learns the station and the cell depends on Kees',
+            'That quality at station 4 drops because Kees works too much overtime',
+          ],
           answer: 'That nobody else learns the station and the cell depends on Kees',
           why: 'Short-term certainty builds a dependency that stops the cell on sickness or departure. Hurt colleagues and overtime are possible side effects, but not the structural risk the lesson names.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You explain the ILUO scale to an operator. Match each description to the letter.',
+          kind: 'match',
+          pairs: [
+            ['Works only under supervision', 'I'],
+            ['Does it alone to the standard', 'L'],
+            ['Also meets the standard time and solves normal problems', 'U'],
+            ['Can teach it to others', 'O'],
+          ],
+          why: 'I is still in training, L can do it alone, U also meets time and problems and only O can have others learn it.',
+        },
+        {
+          q: 'At station 4 only one operator can do the work alone: Kees, the only one at O. He is on holiday and you want this never to happen again. Select all the right measures.',
+          kind: 'all',
+          options: [
+            'Kees has two other operators trained with Job Instruction',
+            'The team leader puts Kees on station 4 daily from now on',
+            'The training timetable names who, which station and which week',
+            'The matrix goes back to being kept in the HR system, away from the floor',
+            'The team leader checks the matrix weekly at the team board',
+          ],
+          answers: [
+            'Kees has two other operators trained with Job Instruction',
+            'The training timetable names who, which station and which week',
+            'The team leader checks the matrix weekly at the team board',
+          ],
+          why: 'Kees trains others to a timetable and the team leader keeps the matrix fresh. Putting Kees on the station daily keeps the dependency in place, and a matrix in HR shows nobody on the floor anything.',
         },
       ],
       situation: {
@@ -247,7 +589,10 @@ export default {
       sayIt: 'Explain to a production manager in 60 seconds why a skills matrix on the floor delivers more than an overview for the audit.',
       terms: [
         { term: 'Skills matrix', def: 'A table of employees and tasks that shows per cell how well someone masters a task.' },
-        { term: 'ILUO', def: 'A four-step skill scale: in training, works alone, also on time and with problems, can train others. Companies define the letters differently.' },
+        {
+          term: 'ILUO',
+          def: 'A four-step skill scale: in training, works alone, also on time and with problems, can train others. Companies define the letters differently.',
+        },
         { term: 'Cross-training', def: 'Employees being able to do several stations or tasks on their own.' },
         { term: 'Rule of three', def: 'A rule of thumb: at least three people per station who can do it alone.' },
         { term: 'Training timetable', def: 'A plan of who learns which station from which trainer, and in which week.' },
@@ -260,49 +605,144 @@ export default {
       pre: [
         {
           q: 'An operator has found a faster way to set up a mould and already does it that way in his own shift. What is the best reaction?',
-          options: ['The shift lead asks him to go back to the sheet until management decides', 'Test it with a measurement, adapt the sheet if it works and train the shifts', 'Leave it, because shifts may keep their own best way of working', 'Send the proposal to engineering for a study of a few months'],
+          options: [
+            'The shift lead asks him to go back to the sheet until management decides',
+            'Test it with a measurement, adapt the sheet if it works and train the shifts',
+            'Leave it, because shifts may keep their own best way of working',
+            'Send the proposal to engineering for a study of a few months',
+          ],
           answer: 'Test it with a measurement, adapt the sheet if it works and train the shifts',
           why: 'A standard is the current best way. A better way should become the new standard for everyone after a test; a small improvement stays close to the floor, not in a long study.',
         },
       ],
-      teach: [
-        'Masaaki Imai, who made kaizen known in the West, splits a manager’s work into two jobs. Maintenance: making sure the current standard is followed. Improvement: raising the standard.\n\nFor improvement you use PDCA: Plan, Do, Check, Act, the improvement cycle of planning, trying, checking and locking in. For maintenance you use SDCA: Standardize, Do, Check, Act. First record the standard, then do it, check whether the work follows the standard, and correct if it does not.',
-        'The two belong together. After every PDCA improvement comes SDCA, or the gain slips away. And whoever takes SDCA seriously keeps seeing where the standard pinches: input for the next PDCA.\n\nKaizen in Lean is improving step by step by the people who do the work. So a standard is today’s best known method, not a law. Tomorrow someone may find a better one.',
-        'Agree how a standard changes. A common route: the operator proposes something, the team leader tests it for a few days on one shift and measures, the process owner approves, the sheet is updated, all shifts are trained with Job Instruction, and the old version leaves the floor.\n\nProjects often forget that last step. Version control, with a version number and date on every sheet, prevents three versions hanging side by side.',
-        'Big changes, like a new machine or a different sequence that affects quality, go through engineering or quality. Small improvements you keep close to the floor, because an approval round of weeks kills any proposal.\n\nTrack how many proposals come in and how fast they get tested. If none come, the standard is not perfect; nobody feels ownership.',
-        'Experts argue about who writes the standard. In the Toyota tradition, as Jeffrey Liker describes it, team members and team leaders write their own standards; in many Western plants the engineer does. The first gives ownership, the second sometimes more technical care.\n\nWhat often goes wrong: a standard unchanged for a year in a plant that has changed. Sharp question: “When was this sheet last updated, and by whom?”',
+      parts: [
+        {
+          id: 'two',
+          title: 'Maintaining and improving',
+          teach: [
+            'A project used PDCA to bring a press brake’s changeover time from 40 to 30 minutes. Three months later it is back at 38 minutes, because shifts fall back on their own way. Masaaki Imai, who made kaizen known in the West, therefore splits a manager’s work into two tasks: maintenance (making sure the current standard is followed) and improvement (raising the standard).',
+            'For improvement you use PDCA: Plan, Do, Check, Act, the improvement cycle of planning, trying, checking and fixing. For maintenance you use SDCA: Standardize, Do, Check, Act. First fix the standard, then do, check whether the work follows the standard, and correct if it does not.\n\nThe two belong together. After every PDCA improvement comes SDCA, or the gain slips away.',
+          ],
+          why: [
+            'A new way that is not fixed is only an agreement in people’s heads. Under pressure everyone reaches for what they know, and the gain slips away.',
+            'SDCA holds on to what PDCA has won. Whoever does SDCA seriously also sees where the standard pinches, and that is the input for the next PDCA.',
+          ],
+          simpler: [
+            'Think of a garden you have just laid out. Without upkeep the weeds come back. An improvement without maintenance is like a garden you only tidy once.',
+            'Think of a mountain climber. Every step up is fixed with a piton, otherwise they slide back on the next step. PDCA is the step up, SDCA the piton.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'living',
+          title: 'A standard is not a law',
+          teach: [
+            'Kaizen in Lean is improving step by step by the people who do the work. A standard is therefore the best known method of today, not a law. Tomorrow someone may find a better one, and then that becomes the new standard.',
+            'Experts argue about who writes the standard. In the Toyota tradition, as Jeffrey Liker describes it, team members and team leaders write their own standards; in many Western plants the engineer does. The first gives ownership, the second sometimes more technical care.\n\nA sharp question: “When was this sheet last changed, and by whom?”',
+          ],
+          why: [
+            'A standard is the best way you know now. Because people keep learning something in daily work, that best way moves on, and the sheet has to move with it.',
+            'Whoever writes the sheet themselves feels they own it and changes it when it is wrong. An engineer knows more of the technology, but does not stand at the machine every day.',
+          ],
+          simpler: [
+            'Think of the street map of your town. It is the best map of today. If a new road is built, you redraw the map, otherwise you get stuck.',
+            'Think of the rules of a board game. If the players made them up themselves, they stick to them better and change them when something does not work. Rules from outside feel like someone else’s rules.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'route',
+          title: 'How a standard changes',
+          teach: [
+            'Agree how a standard changes. A common route: the operator proposes something, the team leader tests it for a few days on one shift and measures, the process owner approves, the sheet is updated, all shifts are trained with Job Instruction, and the old version leaves the floor.\n\nProjects often forget that last step. Version control, with a version number and date on every sheet, prevents three versions hanging side by side.',
+            'Big changes, such as a new machine or a different order that affects quality, go through engineering or quality. Small improvements you keep close to the floor, because a weeks-long approval round kills every proposal.\n\nTrack how many proposals come in and how fast they are tested. If none come, the standard is not perfect, but nobody feels they own it.',
+          ],
+          why: [
+            'A change that has not been tested can affect quality. A change that has not been trained leaves two ways side by side, and then it goes wrong at the changeover.',
+            'A long approval round teaches people that proposals achieve nothing, so they stop or do it in secret. Big changes can affect quality or safety, so they need a second pair of eyes.',
+          ],
+          simpler: [
+            'Think of a new house rule in a family. First you try it for a week, then everyone has a say, then the new rule goes on the fridge and the old list comes down. Otherwise two rules apply at once.',
+            'Think of a suggestion box where nothing ever happens. After a while everyone stops writing notes. An empty box does not mean all is well, but that nobody believes it makes a difference.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a metalworking company, operator Yusuf on the day shift has devised a clamping order that makes the changeover of the press brake 4 minutes shorter. His shift has done it that way for three weeks. The evening shift has not: it works to the sheet at the machine. Last week the evening shift got scrap because a colleague did half the old and half the new way. The team leader wants “everyone back to the sheet”.',
+            ask: 'What would you propose, step by step?',
+            reveal: 'Not back to the old sheet, but record the improvement properly. PDCA: the team leader tests Yusuf’s order for a week on both shifts and measures the changeover time and the scrap. If it works, then SDCA: the sheet is updated with a new version number, Yusuf and the team leader train each shift with Job Instruction, the old sheet goes.\n\nThen the team leader checks for a few weeks that everyone follows the new order. And you agree with the process owner how the next proposal runs, so it does not again stay on one shift for three weeks.',
+          },
+          ask: ['r2', 'r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a metalworking company, operator Yusuf on the day shift has worked out a clamping sequence that cuts the changeover of the press brake by 4 minutes. His shift has done it that way for three weeks. The evening shift has not: they follow the sheet at the machine. Last week the evening shift made scrap because a colleague did half the old and half the new way. The team leader wants “everyone back on the sheet”.',
-        ask: 'What would you propose, step by step?',
-        reveal: 'Not back to the old sheet, but lock in the improvement properly. PDCA: the team leader tests Yusuf’s sequence for a week on both shifts and measures changeover time and scrap. If it works, SDCA: the sheet is updated with a new version number, Yusuf and the team leader train every shift with Job Instruction, the old sheet goes.\n\nThen the team leader checks for a few weeks whether everyone follows the new sequence. And you agree with the process owner how the next proposal will run, so it doesn’t sit on one shift for three weeks again.',
-      },
       said: 'What you hear in projects: “The standard is the standard. You don’t just go changing it.”',
       recall: [
         {
           q: 'A project brought the changeover time from 40 to 30 minutes with PDCA. Three months later it is back at 38, because shifts fall back on their own way. Which step was skipped after the improvement?',
-          options: ['PDCA once more, now with a sharper target for the changeover time', 'A new baseline and a new project plan for the line', 'SDCA: record the new standard and check that it is followed', 'An improvement team with its own coordinator for the coming months'],
+          options: [
+            'PDCA once more, now with a sharper target for the changeover time',
+            'A new baseline and a new project plan for the line',
+            'SDCA: record the new standard and check that it is followed',
+            'An improvement team with its own coordinator for the coming months',
+          ],
           answer: 'SDCA: record the new standard and check that it is followed',
           why: 'After PDCA comes SDCA: record, do and check, otherwise the gain slips away. Another PDCA improves further, but does not hold the first gain.',
         },
         {
           q: 'An operator proposes a faster clamping order. The team leader refuses with “the standard is the standard”. Which Lean thought is he missing?',
-          options: ['That a standard is a law and changing it is a matter for engineering or quality', 'That the standard is the best known method of today and may change after a test', 'That shifts may adapt the standard at their own discretion and pace', 'That a standard is meant for new employees in their first month on the floor'],
+          options: [
+            'That a standard is a law and changing it is a matter for engineering or quality',
+            'That the standard is the best known method of today and may change after a test',
+            'That shifts may adapt the standard at their own discretion and pace',
+            'That a standard is meant for new employees in their first month on the floor',
+          ],
           answer: 'That the standard is the best known method of today and may change after a test',
           why: 'A standard records the current best way, precisely so you can see when something is better. The first option is what the team leader thinks; free adaptation per shift is the opposite extreme.',
         },
         {
           q: 'At a metal company a better clamping order was approved after a week-long trial and the sheet was changed. Which step do projects most often forget afterwards?',
-          options: ['Thank the operator who had the idea in the weekly meeting', 'Have engineering review the new sheet before it is used', 'Report the result of the trial to the process owner', 'Train the shifts and take the old version off the floor'],
+          options: [
+            'Thank the operator who had the idea in the weekly meeting',
+            'Have engineering review the new sheet before it is used',
+            'Report the result of the trial to the process owner',
+            'Train the shifts and take the old version off the floor',
+          ],
           answer: 'Train the shifts and take the old version off the floor',
           why: 'Without training and without removing the old sheet, two ways will hang side by side. Thanking, checking and reporting are good, but the floor falls apart without the fourth.',
         },
         {
           q: 'On a line with thirty operators no improvement proposals have come in for half a year, while the standard is three years old. What is the most likely explanation?',
-          options: ['Nobody feels ownership of the standard, or proposals sit too long', 'The standard has become so good that there is nothing left to improve', 'The operators are satisfied with their work and have no complaints', 'The ideas are so small that nobody bothers to write them down'],
+          options: [
+            'Nobody feels ownership of the standard, or proposals sit too long',
+            'The standard has become so good that there is nothing left to improve',
+            'The operators are satisfied with their work and have no complaints',
+            'The ideas are so small that nobody bothers to write them down',
+          ],
           answer: 'Nobody feels ownership of the standard, or proposals sit too long',
           why: 'Every process can be better; silence usually points to a system that discourages proposals. “So good there is nothing to improve” is the comfortable explanation, not the likely one.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You explain to a team leader the terms around a standard. Match each description to the term.',
+          kind: 'match',
+          pairs: [
+            ['First fix it, then do, check that the standard is followed, and correct', 'SDCA'],
+            ['Plan an improvement, try it, check it and fix it', 'PDCA'],
+            ['Improving step by step by the people who do the work', 'Kaizen'],
+            ['The best way we know now, not a law', 'Best known method'],
+          ],
+          why: 'SDCA keeps the standard upright and PDCA improves it. Kaizen is the improving itself, and the best known method is what the standard is today.',
+        },
+        {
+          q: 'An operator has devised a better order. Put the steps of the change route in the right order.',
+          kind: 'order',
+          items: [
+            'The operator proposes the new order',
+            'The team leader tests it for a few days on one shift and measures',
+            'The process owner approves and the sheet gets a new version number',
+            'All shifts are trained and the old version leaves the floor',
+          ],
+          why: 'First a proposal, then a test with measurement, then approval and a new sheet, and only afterwards training of all shifts and removing the old sheet.',
         },
       ],
       situation: {

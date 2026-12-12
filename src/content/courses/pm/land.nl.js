@@ -9,47 +9,154 @@ export default {
       pre: [
         {
           q: 'Een training is gegeven aan de hele ploeg. Waaraan zie je het best dat hij gewerkt heeft?',
-          options: ['Aan de smileys die deelnemers na afloop op het formulier zetten', 'Aan de score op de schriftelijke toets direct na de sessie', 'Aan hoe mensen een week later de taak op de werkplek doen', 'Aan het aantal mensen dat de sessie heeft bijgewoond'],
+          options: [
+            'Aan de smileys die deelnemers na afloop op het formulier zetten',
+            'Aan de score op de schriftelijke toets direct na de sessie',
+            'Aan hoe mensen een week later de taak op de werkplek doen',
+            'Aan het aantal mensen dat de sessie heeft bijgewoond',
+          ],
           answer: 'Aan hoe mensen een week later de taak op de werkplek doen',
           why: 'Wat mensen op de werkplek doen telt. Tevredenheid, een toets direct na afloop en opkomst zeggen daar weinig over.',
         },
       ],
-      teach: [
-        'Schrijf de nieuwe manier op als korte werkinstructie: één A4 per taak, stappen op volgorde, foto’s van de echte apparatuur, en per stap het kernpunt, het detail waardoor het goed of fout gaat, plus waarom dat ertoe doet.\n\nSchrijf hem met de mensen die het werk doen en test hem: laat iemand die er niet bij was hem volgen terwijl jij kijkt. Waar hij aarzelt, is de instructie onduidelijk.',
-        'Dit komt uit TWI, Training Within Industry, een Amerikaans oorlogsprogramma uit 1940 dat tot 1945 meer dan 1,6 miljoen certificaten uitreikte. De methode Job Instruction heeft vier stappen: de leerling voorbereiden, voordoen en uitleggen, zelf laten proberen terwijl jij corrigeert, en later nagaan hoe het gaat.\n\nHet motto geldt nog steeds: heeft de medewerker het niet geleerd, dan heeft de instructeur het niet aangeleerd. Toyota nam het in de jaren 50 over.',
-        'Klaslokaal tegenover de werkplek. Een klaslokaal is goed voor het waarom en het grote plaatje, in 30 tot 60 minuten. Vaardigheden leer je met training op de werkplek: voordoen, samen doen, zelf laten doen terwijl jij kijkt, later checken.\n\nPloegleiders of ervaren operators zijn de beste trainers, als je hen eerst traint. Train vlak voordat mensen het nodig hebben; een sessie zes weken voor de livegang is dan grotendeels vergeten. In DMAIC valt de training op de grens van Improve en Control, vlak voor de livegang.',
-        'Plan korte sessies in de week voor de livegang en begeleiding op de vloer in de eerste twee weken erna. Zorg dat elke ploeg aan bod komt, ook nacht en weekend, die projecten vaak vergeten.\n\nCheck of het blijft hangen: kijk een week later hoe mensen het zonder hulp doen, niet om ze te beoordelen, maar om te zien of de instructie of de training beter moet. Maken veel mensen dezelfde fout, dan is de instructie fout, niet de mensen.',
-        'Trainers meten vaak het verkeerde. De Kirkpatrick-niveaus (Donald Kirkpatrick, 1959) zetten vier checks op een rij: vonden ze het leuk, hebben ze het geleerd, doen ze het op de werkplek, zijn de resultaten beter. De meeste projecten stoppen bij de eerste: een formulier met smileys.\n\nExperts twisten of een klaslokaal wel nodig is. De populaire 70-20-10-regel (70% leer je in het werk, 20% van anderen, 10% in cursussen) is een praktijkmodel met zwak bewijs. Ken je de taak niet goed, laat de expert trainen en check jij het resultaat.',
+      parts: [
+        {
+          id: 'write',
+          title: 'Een werkinstructie op één A4',
+          teach: [
+            'Een netbeheerder voert een nieuwe regel in: monteurs fotograferen elke mof (de verbinding tussen twee kabelstukken) voordat de sleuf dichtgaat. Zonder uitleg doet de ene monteur het wel en de andere niet. Daarom schrijf je de nieuwe manier op als werkinstructie (work instruction): één A4 per taak, met de stappen in volgorde en foto’s van de echte apparatuur.',
+            'Bij elke stap hoort een kernpunt (key point): het detail waardoor het goed of fout gaat, met erbij waarom dat ertoe doet. Bij de mof: “fotografeer vóór je de sleuf dichtgooit, want daarna kan het niet meer.”\n\nSchrijf de instructie met de mensen die het werk doen en test hem. Laat iemand die er niet bij was hem volgen terwijl jij kijkt. Waar die persoon aarzelt, is de instructie onduidelijk.',
+          ],
+          why: [
+            'Mensen vullen een gat in een instructie op met hun eigen gewoonte. Daarom doen twee monteurs hetzelfde werk verschillend, tot er één vaste manier op papier staat.',
+            'De schrijver kent het werk zo goed dat hij zijn eigen gaten niet meer ziet. Een nieuwkomer leest precies wat er staat en struikelt dus op wat ontbreekt.',
+          ],
+          simpler: [
+            'Denk aan een recept. Wie een gerecht al jaren maakt, schrijft “een beetje zout”. Een beginner heeft meer aan de hoeveelheden en de volgorde. Een werkinstructie is zo’n recept voor een taak op de werkvloer.',
+            'Denk aan een routebeschrijving voor een vriend. Jij kent de weg zo goed dat je een afslag vergeet te noemen. Pas als je vriend de route echt rijdt, merk je waar hij stopt en je moet bellen.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'twi',
+          title: 'Voordoen, samen doen, zelf doen',
+          teach: [
+            'De methode komt uit TWI, Training Within Industry, een Amerikaans programma uit 1940 dat tijdens de oorlog snel ervaren werkers moest opleveren. De methode Job Instruction leert een taak in vier stappen: bereid de leerling voor, doe voor en leg uit, laat hem zelf proberen terwijl jij corrigeert, en ga later na hoe het gaat.\n\nHet motto: heeft de medewerker het niet geleerd, dan heeft de instructeur het niet aangeleerd. Toyota nam de methode in de jaren 50 over.',
+            'Een klaslokaal is goed voor het waarom en het grote plaatje, in een sessie van 30 tot 60 minuten. Een vaardigheid leer je met training op de werkplek: voordoen, samen doen, zelf laten doen terwijl jij kijkt, later checken.\n\nDe beste trainers zijn ploegleiders of ervaren operators, als je hen eerst traint.',
+          ],
+          why: [
+            'Een vaardigheid zit in je handen, niet alleen in je hoofd. Daarom werkt het pas als de leerling het zelf doet en feedback krijgt terwijl hij bezig is.',
+            'Uitleg bereikt het begrip, oefening bouwt de handeling. Een ervaren collega ziet op de echte machine meteen wat er misgaat en kan direct bijsturen.',
+          ],
+          simpler: [
+            'Denk aan leren fietsen. Je leert het niet door een uitleg te horen. Iemand fietst voor, jij fietst mee met een hand op je zadel, en dan laat hij los terwijl hij blijft kijken. Pas daarna rij je alleen.',
+            'Denk aan koken. In een kookles hoor je waarom vlees even moet rusten. Het echt leren doe je naast iemand die in jouw keuken staat en zegt: nu omdraaien.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'timing',
+          title: 'Wanneer en voor wie',
+          teach: [
+            'Een kunststoffabriek gaat maandag live met een nieuwe omstelchecklist (changeover: een machine omstellen naar het volgende product). Een sessie weken eerder is dan grotendeels vergeten. Train daarom vlak voordat mensen het nodig hebben: korte sessies in de week voor de livegang en begeleiding op de vloer in de eerste twee weken erna.',
+            'Zorg dat elke ploeg aan bod komt, ook de nacht en het weekend. Die vergeet een project vaak. Krijgt de dagploeg een sessie en de nachtploeg slides per mail, dan werkt de ene helft maandag met de checklist en de andere helft op de oude manier.',
+          ],
+          why: [
+            'Wat je niet gebruikt, vervaagt. Hoe langer tussen training en toepassing, hoe minder er over is, en na de livegang is er meteen iemand nodig die kan bijsturen.',
+            'Een project plant trainingen in de uren dat de projectploeg er is. Nacht- en weekendploegen zijn dan niet aanwezig en vallen buiten beeld, tenzij iemand ze bewust meeneemt.',
+          ],
+          simpler: [
+            'Denk aan het theorie-examen voor je rijbewijs, als je dat weken voor je eerste rit doet. Als je in de auto stapt, weet je bijna niets meer. Een les vlak voor de rit, met iemand naast je, blijft hangen.',
+            'Denk aan een bruiloft waar alleen de gasten van de ene kant een kaart kregen. De rest weet van niets. Wie de uitnodigingen verstuurt, vergeet gemakkelijk de mensen die hij zelf nooit ziet.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'check',
+          title: 'Check of het blijft hangen',
+          teach: [
+            'Een week na de training kijk je hoe mensen de taak zonder hulp doen. Niet om ze te beoordelen, maar om te zien of de instructie of de training beter moet. Slaan acht van de twaalf operators dezelfde stap over, dan ligt het aan de instructie of de training, niet aan de mensen.',
+            'Trainers meten vaak het verkeerde. De Kirkpatrick-niveaus (Donald Kirkpatrick, 1959) zetten vier checks op een rij: reactie (vonden ze het leuk?), leren (hebben ze het geleerd?), gedrag (doen ze het op de werkplek?) en resultaat (is het werk beter?). De meeste projecten stoppen bij de eerste: een formulier met smileys.',
+          ],
+          why: [
+            'Een fout die veel mensen delen heeft een gedeelde oorzaak: de instructie of de training die ze allemaal kregen. Onoplettendheid komt zelden bij acht van twaalf mensen tegelijk voor.',
+            'Een tevreden gevoel direct na de sessie zegt weinig over wat iemand later doet. Alleen kijken naar het werk zelf laat zien of er echt iets veranderd is.',
+          ],
+          simpler: [
+            'Denk aan een kruispunt waar elke week iemand fout rijdt. Je vraagt niet wie er slecht kan autorijden, je kijkt naar de borden. Doen veel mensen hetzelfde fout, dan is er iets slecht uitgelegd.',
+            'Denk aan een restaurant dat alleen kijkt of gasten glimlachen bij het weggaan. Dat zegt niets over of ze terugkomen. Of het echt goed was, zie je pas aan wie een maand later weer reserveert.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een netbeheerder voert de moffoto in. Je schrijft met de teamleider een instructie van één A4: zes stappen, foto’s van de schermen van de app, en het kernpunt “fotografeer de mof voordat de sleuf weer dichtgaat”. Een monteur die er niet bij was test hem; hij loopt vast bij stap 4, die je herschrijft.\n\nTraining: 30 minuten in het ochtendoverleg over het waarom, daarna gaat de teamleider mee met de eerste klus van elke monteur.\n\nEen week later check je 20 meldingen: 15 compleet, 5 zonder moffoto. Alle 5 komen van ploegen die om 6:00 beginnen, voordat de teamleider er is. Volgende week begint er een teamleider vroeger.',
+          },
+          ask: ['r1', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een netbeheerder voert een nieuwe manier in waarop monteurs revisiegegevens (as-built data: waar kabel en moffen, de verbindingen tussen kabelstukken, echt liggen) met een app doorgeven. Je schrijft met de teamleider een instructie van één A4: zes stappen, foto’s van de schermen, en het kernpunt “fotografeer de mof voordat de sleuf weer dichtgaat, want daarna kan het niet meer”. Een monteur die er niet bij was test hem; hij loopt vast bij stap 4, die je herschrijft.\n\nTraining: 30 minuten in het ochtendoverleg over het waarom, daarna gaat de teamleider mee met de eerste klus van elke monteur.\n\nEen week later check je 20 meldingen: 15 compleet, 5 zonder moffoto. Alle 5 komen van ploegen die om 6:00 beginnen, voordat de teamleider er is. Volgende week begint er een teamleider vroeger.',
-      },
       said: 'Wat je hoort in projecten: “We hebben in maart iedereen getraind. In juni deden ze het weer op de oude manier.”',
       recall: [
         {
           q: 'Een ploegleider moet operators een nieuwe omstelling leren. Hoe leren ze deze vaardigheid het best?',
-          options: ['In het klaslokaal, een uur met slides en een korte quiz aan het eind', 'Uit een duidelijke instructie die per mail naar de ploeg gaat', 'Met een e-learning die ze in hun eigen tempo kunnen volgen', 'Op de werkplek: voordoen, samen doen, zelf laten doen, checken'],
+          options: [
+            'In het klaslokaal, een uur met slides en een korte quiz aan het eind',
+            'Uit een duidelijke instructie die per mail naar de ploeg gaat',
+            'Met een e-learning die ze in hun eigen tempo kunnen volgen',
+            'Op de werkplek: voordoen, samen doen, zelf laten doen, checken',
+          ],
           answer: 'Op de werkplek: voordoen, samen doen, zelf laten doen, checken',
           why: 'Een vaardigheid vraagt oefening op de echte apparatuur, met feedback. Het klaslokaal is goed voor het waarom, niet voor het kunnen.',
         },
         {
           q: 'Een week na de training kijk je bij de omstelling: acht van de twaalf operators slaan dezelfde stap over. Waar wijst dat het meest op?',
-          options: ['Dat ze tijdens de sessie niet goed hebben opgelet', 'Dat de instructie of de training beter moet', 'Dat ze de training stilletjes tegenwerken', 'Dat de training voor nog meer mensen herhaald moet worden'],
+          options: [
+            'Dat ze tijdens de sessie niet goed hebben opgelet',
+            'Dat de instructie of de training beter moet',
+            'Dat ze de training stilletjes tegenwerken',
+            'Dat de training voor nog meer mensen herhaald moet worden',
+          ],
           answer: 'Dat de instructie of de training beter moet',
           why: 'Een fout die veel mensen delen wijst naar het systeem: de instructie of de training. Onoplettendheid of verzet verklaart geen patroon van acht van twaalf.',
         },
         {
           q: 'De nieuwe omstelchecklist gaat over zes weken live. Wanneer geef je de training aan de operators?',
-          options: ['In de week voor de livegang, met begeleiding op de vloer erna', 'Nu al, in één grote sessie, zodat er ruim tijd is om te oefenen', 'Pas na de livegang, als de echte problemen boven komen', 'In een korte sessie per kwartaal voor de hele afdeling'],
+          options: [
+            'In de week voor de livegang, met begeleiding op de vloer erna',
+            'Nu al, in één grote sessie, zodat er ruim tijd is om te oefenen',
+            'Pas na de livegang, als de echte problemen boven komen',
+            'In een korte sessie per kwartaal voor de hele afdeling',
+          ],
           answer: 'In de week voor de livegang, met begeleiding op de vloer erna',
           why: 'Training vlak voor gebruik blijft hangen; een sessie zes weken eerder is grotendeels vergeten. Pas na de livegang trainen laat mensen eerst de fout maken.',
         },
         {
           q: 'Je hebt met de teamleider een werkinstructie van één A4 geschreven. Hoe test je of hij werkt?',
-          options: ['Iemand die er niet bij was laat hem volgen terwijl jij meekijkt', 'De schrijver leest hem de volgende ochtend nog eens kritisch door', 'De proceseigenaar tekent hem af voordat hij op de vloer komt te hangen', 'Een paar operators vragen of ze de instructie duidelijk vinden'],
+          options: [
+            'Iemand die er niet bij was laat hem volgen terwijl jij meekijkt',
+            'De schrijver leest hem de volgende ochtend nog eens kritisch door',
+            'De proceseigenaar tekent hem af voordat hij op de vloer komt te hangen',
+            'Een paar operators vragen of ze de instructie duidelijk vinden',
+          ],
           answer: 'Iemand die er niet bij was laat hem volgen terwijl jij meekijkt',
           why: 'Waar een nieuwkomer aarzelt, is de instructie onduidelijk. Een mening vragen of een handtekening zegt dat niet; de schrijver ziet zijn eigen gaten niet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je leert een nieuwe operator een taak met de vier stappen van Job Instruction. Zet de stappen in de juiste volgorde.',
+          kind: 'order',
+          items: ['Bereid de leerling voor', 'Doe voor en leg uit', 'Laat de leerling het zelf proberen terwijl jij corrigeert', 'Ga later na hoe het gaat'],
+          why: 'Je begint met voorbereiden en voordoen, de leerling oefent daarna zelf onder jouw correctie, en pas als laatste kijk je terug of het blijft hangen.',
+        },
+        {
+          q: 'Na een training wil je weten of die gewerkt heeft. Koppel elke vraag aan het niveau van Kirkpatrick dat ze checkt.',
+          kind: 'match',
+          pairs: [
+            ['Vonden de deelnemers de sessie goed?', 'Reactie'],
+            ['Kunnen ze na afloop uitleggen hoe het moet?', 'Leren'],
+            ['Doen ze het een week later op de werkplek?', 'Gedrag'],
+            ['Zijn er minder fouten in het eindproduct?', 'Resultaat'],
+          ],
+          why: 'Reactie is de smiley, leren is wat ze weten, gedrag is wat ze op de werkplek doen en resultaat is wat het werk daardoor oplevert.',
         },
       ],
       situation: {
@@ -78,7 +185,10 @@ export default {
       terms: [
         { term: 'Werkinstructie', def: 'Eén A4 per taak: stappen, foto’s, kernpunten en waarom ze ertoe doen.' },
         { term: 'Kernpunt', def: 'Het detail in een stap waardoor het goed of fout gaat.' },
-        { term: 'TWI', def: 'Training Within Industry: een Amerikaans oorlogsprogramma uit de jaren 40; de methode Job Instruction leert een taak in vier stappen.' },
+        {
+          term: 'TWI',
+          def: 'Training Within Industry: een Amerikaans oorlogsprogramma uit de jaren 40; de methode Job Instruction leert een taak in vier stappen.',
+        },
         { term: 'Training op de werkplek', def: 'Voordoen, samen doen, zelf laten doen, checken: leren in het echte werk.' },
         { term: 'Kirkpatrick-niveaus', def: 'Vier manieren om een training te checken: reactie, leren, gedrag op de werkplek, resultaat.' },
       ],
@@ -86,27 +196,97 @@ export default {
     {
       id: 'pm.land.standardwork',
       gist: 'Standaardwerk legt de huidige beste manier vast, met takttijd, werkvolgorde en standaard onderhanden werk, zodat je een verbetering kunt herkennen.',
-      pictures: [{ id: 'pm.land.standardwork.elements', after: 0, alt: 'Boomoverzicht van standaardwerk met de drie elementen: takttijd, werkvolgorde en standaard onderhanden werk.' }],
       title: 'Standaardwerk: de basis onder elke verbetering',
       pre: [
         {
           q: 'Een operator zegt dat standaardwerk alleen dient om te controleren of hij snel genoeg werkt. Waar dient het in Lean in de eerste plaats voor?',
-          options: ['Een vaste basis waartegen je afwijkingen en verbeteringen herkent', 'Een bewijs voor de klant en de auditor dat het proces beheerst wordt', 'Een norm voor het tempo waarop operators tijdens de dienst moeten blijven werken', 'Een naslagwerk voor nieuwe medewerkers over hoe een taak hoort'],
+          options: [
+            'Een vaste basis waartegen je afwijkingen en verbeteringen herkent',
+            'Een bewijs voor de klant en de auditor dat het proces beheerst wordt',
+            'Een norm voor het tempo waarop operators tijdens de dienst moeten blijven werken',
+            'Een naslagwerk voor nieuwe medewerkers over hoe een taak hoort',
+          ],
           answer: 'Een vaste basis waartegen je afwijkingen en verbeteringen herkent',
           why: 'Zonder een vastgelegde huidige beste manier zie je niet wat afwijkt en of een verandering echt beter is. Het naslagwerk voor nieuwkomers is de werkinstructie, een ander blad.',
         },
       ],
-      teach: [
-        'Standaardwerk (standardized work) is in Lean de vastgelegde huidige beste manier om een taak te doen: wie doet wat, in welke volgorde, in hoeveel tijd. Het is geen dikke procedure, maar een blad bij de werkplek.\n\nHet Lean Enterprise Institute noemt drie elementen: de takttijd, de werkvolgorde en het standaard onderhanden werk. Ontbreekt er één, dan heb je een werkinstructie, maar nog geen standaardwerk.',
-        'De takttijd (takt time) is het tempo dat de klant vraagt: beschikbare tijd gedeeld door de vraag, zoals 27.000 seconden / 600 dozen = 45 seconden per doos. Het rekenwerk staat in Capaciteit en flow; hier is de takt de maat waarop de standaard rust.\n\nDe cyclustijd (cycle time) is hoe lang een operator echt over zijn rondje doet. Meet tien rondjes achter elkaar op de vloer en noteer de laagste tijd die steeds terugkomt. Een rondje met een probleem hoort op de probleemlijst, niet in de standaard.',
-        'De werkvolgorde (work sequence) is de vaste volgorde van de stappen, inclusief het lopen. Vaste volgorde betekent minder vergeten, minder zoeken en gelijke kwaliteit tussen ploegen.\n\nHet standaard onderhanden werk (standard work-in-process) is het kleinste aantal stuks dat in het proces moet liggen om soepel door te werken: één in elke machine, plus de stuks die eerst moeten afkoelen, drogen of uitharden. Ligt er veel meer, dan verbergt de voorraad problemen; ligt er minder, dan staat iemand te wachten.',
-        'Standaardwerk is niet hetzelfde als de werkinstructie uit TWI. De werkinstructie leert een nieuwe medewerker hoe een taak moet, met kernpunten. Standaardwerk laat de leidinggevende in één oogopslag zien of het werk volgens plan loopt.\n\n“Waar geen standaard is, kan geen kaizen zijn” wordt vaak toegeschreven aan Taiichi Ohno, de vader van het Toyota-productiesysteem, al is er geen bron in zijn eigen werk bekend. Kaizen is stap voor stap verbeteren. Zonder standaard weet je niet waar je van uit gaat.',
-        'Wat vaak misgaat: een consultant schrijft het standaardwerk achter een bureau, en de operators doen het na een week weer op hun eigen manier. Schrijf het met de mensen die het werk doen en meet het op de vloer.\n\nExperts twisten over hoe strak je moet zijn. Sommigen willen elke handgreep vastleggen; anderen alleen de stappen die kwaliteit en veiligheid bepalen. Een scherpe vraag aan de teamleider: “Waar zie jij hier dat iemand afwijkt van de standaard?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat standaardwerk is',
+          teach: [
+            'Op een inpaklijn voor soep pakt de ene ploeg eerst het bakje en dan de folie, de andere ploeg andersom, en een derde loopt halverwege weg om folie te halen. Standaardwerk (standardized work) legt de huidige beste manier vast om een taak te doen: wie doet wat, in welke volgorde, in hoeveel tijd. Het is geen dikke procedure, maar één blad bij de werkplek.',
+            'Standaardwerk heeft drie elementen: de takttijd (het tempo dat de klant vraagt), de werkvolgorde (de vaste volgorde van de stappen) en het standaard onderhanden werk (het kleinste aantal stuks dat in het proces moet liggen). Ontbreekt er één, dan heb je een werkinstructie, maar nog geen standaardwerk.',
+          ],
+          why: [
+            'Zonder vaste manier lost elke ploeg de taak op zijn eigen wijze op. Vastleggen maakt één manier tot de maatstaf, zodat je verschillen en verbeteringen kunt zien.',
+            'Een taak heeft een tempo, een volgorde en werk onderweg nodig om te lopen. Haal er één weg en het blad zegt niet meer of het werk loopt zoals gepland.',
+          ],
+          simpler: [
+            'Denk aan een orkest. Elke muzikant speelt hetzelfde stuk in hetzelfde tempo en dezelfde volgorde. Alleen dan hoor je meteen wanneer iemand uit de maat raakt.',
+            'Denk aan het bouwplan van een huis. Zonder het tempo van de aannemer, de volgorde van de klussen en de materialen die klaarstaan, is het een mooi plaatje en geen plan.',
+          ],
+          pictures: [
+            {
+              id: 'pm.land.standardwork.elements',
+              alt: 'Boomoverzicht van standaardwerk met de drie elementen: takttijd, werkvolgorde en standaard onderhanden werk.',
+            },
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'base',
+          title: 'Eerst een standaard, dan verbeteren',
+          teach: [
+            'Standaardwerk is niet hetzelfde als een werkinstructie. De werkinstructie leert een nieuwe medewerker hoe een taak moet, met kernpunten. Standaardwerk laat de leidinggevende in één oogopslag zien of het werk volgens plan loopt.\n\nSchrijf het met de mensen die het werk doen en meet het op de vloer: wat een consultant achter een bureau schrijft, gebruikt na een week niemand meer.',
+            'Drie ploegen die elk op hun eigen manier werken, kunnen niet zien of een verandering een verbetering is. Daarom zeggen Lean-mensen: waar geen standaard is, kan geen kaizen zijn, dat is stap voor stap verbeteren. De uitspraak wordt vaak toegeschreven aan Taiichi Ohno, de bedenker van het Toyota-productiesysteem, al is er geen bron in zijn eigen werk bekend.',
+          ],
+          why: [
+            'Een werkinstructie is geschreven voor wie een taak leert. Standaardwerk is geschreven voor wie het werk stuurt: het zet plan en praktijk naast elkaar.',
+            'Een verbetering is een verschil met hoe het was. Zonder vastgelegd uitgangspunt kun je dat verschil niet zien, en blijft elke verbetering een gevoel.',
+          ],
+          simpler: [
+            'Denk aan een lesboek en een rooster. Het lesboek leert een leerling het vak. Het rooster laat de schoolleider in één blik zien of alle lessen lopen zoals gepland.',
+            'Denk aan afvallen zonder weegschaal. Zonder eerste weging kun je na een maand niet zeggen of het dieet werkt. De standaard is die eerste weging voor je werk.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'tempo',
+          title: 'Tempo en volgorde',
+          teach: [
+            'De takttijd (takt time) is het tempo dat de klant vraagt: de beschikbare tijd gedeeld door de gevraagde aantallen. Zijn dat 27.000 seconden per dienst en 600 bakjes, dan is de takt 45 seconden per bakje.\n\nDe cyclustijd (cycle time) is hoe lang een operator echt over één rondje doet. Meet tien rondjes achter elkaar op de vloer en noteer de laagste tijd die steeds terugkomt. Een rondje met een probleem hoort op de probleemlijst, niet in de standaard.',
+            'Is de cyclustijd langer dan de takt, dan haalt het station de vraag van de klant niet. Pas dan het werk of de volgorde aan, niet de operator.\n\nDe werkvolgorde (work sequence) is de vaste volgorde van de stappen, het lopen inbegrepen. Dat geeft minder vergeten, minder zoeken en gelijke kwaliteit tussen ploegen.',
+          ],
+          why: [
+            'De klantvraag bepaalt hoeveel tijd je per stuk hebt: de takt is die vraag omgerekend naar seconden. Een rondje met storing laat zien wat mis kan gaan, niet wat de taak normaal kost.',
+            'Doet een station er per stuk langer over dan de klant vraagt, dan loopt het steeds verder achter, hoe hard iemand ook werkt. Een vaste volgorde haalt de variatie weg van andere fouten en looproutes.',
+          ],
+          simpler: [
+            'Denk aan een bakker die voor de ochtendspits een vast aantal broden klaar moet hebben. Daaruit volgt hoeveel tijd hij per brood heeft. Wat hij echt haalt, meet hij op een gewone ochtend, niet op de dag dat de oven stuk was.',
+            'Denk aan de checklist van een piloot. De stappen staan altijd in dezelfde volgorde, wie er ook vliegt. Daardoor vergeet niemand iets en doet elke crew het hetzelfde.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'wip',
+          title: 'Het onderhanden werk',
+          teach: [
+            'Het standaard onderhanden werk (standard work-in-process) is het kleinste aantal stuks dat in het proces moet liggen om soepel door te werken. Dat is één in elke machine, plus de stuks die eerst moeten afkoelen, drogen of uitharden. Ligt er veel meer, dan verbergt de voorraad problemen. Ligt er minder, dan staat iemand te wachten.',
+          ],
+          why: [
+            'Stuks die moeten afkoelen, moeten ergens liggen, en hun aantal volgt uit de koeltijd gedeeld door de takt. Extra stuks erbovenop dempen storingen, maar houden ze ook uit het zicht.',
+          ],
+          simpler: [
+            'Denk aan een buffet waarvan de schalen steeds net genoeg gevuld zijn. Staan er veel schalen te veel, dan merk je niet dat het eten snel op raakt. Staat er te weinig, dan wachten de gasten.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een levensmiddelenfabriek begeleid je de inpaklijn voor soep naar standaardwerk. De takt is 27.000 seconden per dienst / 600 bakjes = 45 seconden per bakje.\n\nStap 1: je meet met de teamleider tien rondjes achter elkaar op station 3, het lopen inbegrepen. Negen rondjes duren 42 tot 45 seconden, de meeste 42; één duurt 58, omdat de folierol op was. Je noteert 42 seconden, de laagste tijd die steeds terugkomt, en zet de folierol op de probleemlijst.\nStap 2: de werkvolgorde. Halverwege loopt de operator weg om folie te halen; het folierek komt binnen handbereik en de volgorde ligt vast: bakje pakken, gewicht checken, folie leggen, sealen, op de koelbaan schuiven.\nStap 3: het standaard onderhanden werk. Een geseald bakje hete soep moet 90 seconden afkoelen voordat station 4 het etiketteert: 90 / 45 = 2 bakjes op de koelbaan, plus 1 in de sealer, dus 3. Meer verbergt alleen problemen.\nStap 4: per station één blad met volgorde, tijd en onderhanden werk. De teamleider checkt het elk uur.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een levensmiddelenfabriek begeleid je de inpaklijn voor soep naar standaardwerk. De takt komt uit de capaciteitsstudie: 27.000 seconden per dienst / 600 bakjes = 45 seconden per bakje.\n\nStap 1: je meet met de teamleider tien rondjes achter elkaar op station 3, het lopen inbegrepen. Negen rondjes duren 42 tot 45 seconden, de meeste 42; één duurt 58, omdat de folierol op was. Je noteert 42 seconden, de laagste tijd die steeds terugkomt, en zet de folierol op de probleemlijst.\nStap 2: de werkvolgorde. Halverwege loopt de operator weg om folie te halen; het folierek komt binnen handbereik en de volgorde ligt vast: bakje pakken, gewicht checken, folie leggen, sealen, op de koelbaan schuiven.\nStap 3: het standaard onderhanden werk. Een geseald bakje hete soep moet 90 seconden afkoelen voordat station 4 het etiketteert: 90 / 45 = 2 bakjes op de koelbaan, plus 1 in de sealer, dus 3. Meer verbergt alleen problemen.\nStap 4: per station één blad met volgorde, tijd en onderhanden werk. De teamleider checkt het elk uur.',
-      },
       said: 'Wat je hoort in projecten: “Standaardwerk? Dan worden we robots. Iedereen heeft zijn eigen manier, en die werkt prima.”',
       recall: [
         {
@@ -119,21 +299,71 @@ export default {
         },
         {
           q: 'Een blad bij het station geeft de stappen in volgorde, maar nog geen tempo of voorraadregel. Welke drie elementen horen volgens het Lean Enterprise Institute samen bij standaardwerk?',
-          options: ['Takttijd, werkvolgorde en standaard onderhanden werk', 'Cyclustijd, werkinstructie en standaard onderhanden werk', 'Takttijd, werkvolgorde en kernpunten per stap', 'Cyclustijd, werkvolgorde en een vaardigheidsmatrix'],
+          options: [
+            'Takttijd, werkvolgorde en standaard onderhanden werk',
+            'Cyclustijd, werkinstructie en standaard onderhanden werk',
+            'Takttijd, werkvolgorde en kernpunten per stap',
+            'Cyclustijd, werkvolgorde en een vaardigheidsmatrix',
+          ],
           answer: 'Takttijd, werkvolgorde en standaard onderhanden werk',
           why: 'Het tempo van de klant, de volgorde en het minimale onderhanden werk samen maken de standaard. Kernpunten horen bij de werkinstructie, de cyclustijd is wat je meet en geen element.',
         },
         {
           q: 'De teamleider vraagt of het blad met kernpunten dat je voor nieuwe medewerkers schreef hetzelfde is als standaardwerk. Wat antwoord je?',
-          options: ['Ja, beide leggen de stappen van de taak vast, het verschil zit in de opmaak', 'Nee, standaardwerk gaat over de hele lijn en de instructie over één station', 'Nee, standaardwerk is voor nieuwe medewerkers en de instructie voor ervaren', 'Nee, de instructie leert de taak en standaardwerk laat zien of het loopt zoals gepland'],
+          options: [
+            'Ja, beide leggen de stappen van de taak vast, het verschil zit in de opmaak',
+            'Nee, standaardwerk gaat over de hele lijn en de instructie over één station',
+            'Nee, standaardwerk is voor nieuwe medewerkers en de instructie voor ervaren',
+            'Nee, de instructie leert de taak en standaardwerk laat zien of het loopt zoals gepland',
+          ],
           answer: 'Nee, de instructie leert de taak en standaardwerk laat zien of het loopt zoals gepland',
           why: 'De werkinstructie leert een nieuwe medewerker de taak, met kernpunten. Standaardwerk is de norm waartegen de leidinggevende het lopende werk in één oogopslag vergelijkt.',
         },
         {
           q: 'Een manager wil de omsteltijd verbeteren, maar de drie ploegen werken elk op hun eigen manier. Waarom zeggen Lean-mensen dat je eerst een standaard nodig hebt?',
-          options: ['Omdat de klant anders geen bewijs krijgt dat het proces beheerst is', 'Omdat je anders niet kunt zien of een verandering echt een verbetering is', 'Omdat je anders niet weet welke operator het snelst of langzaamst werkt', 'Omdat een standaard operators ervan weerhoudt zelf nog iets te veranderen'],
+          options: [
+            'Omdat de klant anders geen bewijs krijgt dat het proces beheerst is',
+            'Omdat je anders niet kunt zien of een verandering echt een verbetering is',
+            'Omdat je anders niet weet welke operator het snelst of langzaamst werkt',
+            'Omdat een standaard operators ervan weerhoudt zelf nog iets te veranderen',
+          ],
           answer: 'Omdat je anders niet kunt zien of een verandering echt een verbetering is',
           why: 'Een verbetering is beter dan iets; zonder vastgelegd uitgangspunt kun je niet vergelijken. De standaard is juist het vertrekpunt voor kaizen, geen rem erop en geen ranglijst van mensen.',
+        },
+        {
+          q: 'Een operator doet op zijn station steeds een rondje in zo’n 50 seconden. De takt is 45 seconden. Wat zegt dat?',
+          options: [
+            'Hij werkt te langzaam en moet sneller leren werken',
+            'De takt moet omhoog naar 50 seconden, want dat haalt hij',
+            'Het station haalt de vraag niet, dus het werk of de volgorde moet anders',
+            'Er is niets aan de hand, want de cyclustijd is gewoon wat hij doet',
+          ],
+          answer: 'Het station haalt de vraag niet, dus het werk of de volgorde moet anders',
+          why: 'De takt komt van de klant en staat vast. Is de cyclustijd langer, dan ligt dat aan de inrichting van het werk, niet aan het tempo van de operator.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je bouwt standaardwerk voor een station. Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Het tempo dat de klant vraagt', 'Takttijd'],
+            ['Hoe lang een operator echt over één rondje doet', 'Cyclustijd'],
+            ['De vaste volgorde van de stappen, het lopen inbegrepen', 'Werkvolgorde'],
+            ['Het kleinste aantal stuks dat in het proces moet liggen', 'Standaard onderhanden werk'],
+          ],
+          why: 'De takt komt van de klant, de cyclustijd meet je op de vloer, de werkvolgorde legt de stappen vast en het onderhanden werk telt de stuks onderweg.',
+        },
+        {
+          q: 'Je maakt standaardwerk voor één station op een inpaklijn. Zet de stappen in de juiste volgorde.',
+          kind: 'order',
+          items: [
+            'Meet tien rondjes op de vloer en noteer de laagste tijd die steeds terugkomt',
+            'Leg de werkvolgorde vast, het lopen inbegrepen',
+            'Bepaal het standaard onderhanden werk',
+            'Zet volgorde, tijd en onderhanden werk op één blad bij het station',
+          ],
+          why: 'Eerst meet je wat het werk echt kost, dan leg je de volgorde vast en tel je de stuks onderweg, en pas dan zet je alles op het blad bij het station.',
         },
       ],
       situation: {
@@ -170,34 +400,112 @@ export default {
     {
       id: 'pm.land.skills',
       gist: 'Een vaardigheidsmatrix op de werkvloer laat dagelijks zien wie waar kan werken en wie wat moet leren; mik op minstens drie mensen per station.',
-      pictures: [{ id: 'pm.land.skills.iluo', after: 1, alt: 'De vier ILUO-niveaus in volgorde: in opleiding, zelfstandig, ook de standaardtijd en problemen, en anderen kunnen leren.' }],
       title: 'De vaardigheidsmatrix en multi-inzetbaarheid',
       pre: [
         {
           q: 'In een cel hangt een vaardigheidsmatrix met de datum van vorig jaar, terwijl er sindsdien twee mensen zijn vertrokken. Wat zegt dat het waarschijnlijkst?',
-          options: ['Dat de vaardigheden stabiel zijn en één update per jaar genoeg is', 'Dat de teamleider de matrix wel gebruikt, maar de datum vergeten is', 'Dat de teamleider bezetting en training niet met de matrix plant', 'Dat HR een actuelere versie bijhoudt waar de teamleider mee werkt'],
+          options: [
+            'Dat de vaardigheden stabiel zijn en één update per jaar genoeg is',
+            'Dat de teamleider de matrix wel gebruikt, maar de datum vergeten is',
+            'Dat de teamleider bezetting en training niet met de matrix plant',
+            'Dat HR een actuelere versie bijhoudt waar de teamleider mee werkt',
+          ],
           answer: 'Dat de teamleider bezetting en training niet met de matrix plant',
           why: 'Een matrix die dagelijks gebruikt wordt, verandert vaak, zeker na vertrek van mensen. Een oude datum betekent bijna altijd een muurversiering; een versie in HR die niemand op de vloer ziet, stuurt niets.',
         },
       ],
-      teach: [
-        'Een vaardigheidsmatrix (skills matrix) is een tabel met de medewerkers in de rijen en de taken of stations in de kolommen. In elk vakje staat hoe goed iemand die taak beheerst.\n\nIn Lean hangt hij op de werkvloer, bij het teambord, en de teamleider gebruikt hem elke dag: wie zet ik vandaag waar, en wie moet wat leren? Een matrix in een HR-systeem die niemand op de vloer ziet, stuurt niks.',
-        'Veel fabrieken gebruiken ILUO, een schaal die uit de Japanse industrie komt. De letters vullen zich als het ware: I, in opleiding, alleen onder begeleiding. L, doet het zelfstandig volgens de standaard. U, haalt ook de standaardtijd en lost gewone problemen op. O, kan het anderen leren.\n\nLet op: bedrijven definiëren de letters verschillend. Spreek per fabriek af wat elke letter betekent, en beoordeel op wat je ziet, niet op gevolgde uren.',
-        'Multi-inzetbaarheid (cross-training) betekent dat mensen meerdere stations kunnen draaien. Dat vangt ziekte, vakantie en wisselende vraag op, en maakt rouleren mogelijk, wat zwaar werk eerlijker verdeelt.\n\nEen veelgebruikte vuistregel, de regel van drie (rule of three): per station minstens drie mensen die het zelfstandig kunnen, dus op L of hoger. Met twee ben je bij één zieke en één vakantie meteen kwetsbaar. Het is een vuistregel, geen norm; kritieke stations willen soms meer.',
-        'Van gaten naar een plan. Tel per station hoeveel mensen op L of hoger zitten, en zet de tekorten in een trainingsrooster (training timetable): wie, welk station, door welke trainer, in welke week. TWI kende dit rooster al in de jaren 40.\n\nTrain met Job Instruction en laat alleen iemand op O trainen. Plan realistisch: een nieuwe taak tot L brengen kost vaak weken oefening, niet een middag.',
-        'Wat vaak misgaat: de matrix wordt een beoordelingsinstrument, mensen voelen zich afgerekend en vullen het gunstig in. Of de teamleider zet uit gewoonte steeds de beste operator op het lastigste station, zodat niemand anders het leert.\n\nExperts verschillen over belonen: sommigen koppelen loon aan het aantal stations, anderen vinden dat dat tot schijnkwalificaties leidt. Een scherpe vraag aan de teamleider: “Wie kan dit station draaien als Fatima morgen ziek is?”',
+      parts: [
+        {
+          id: 'matrix',
+          title: 'De matrix op de vloer',
+          teach: [
+            'Het is maandagochtend en twee operators zijn ziek. De teamleider kijkt naar het bord naast de cel: een tabel met de medewerkers in de rijen en de taken in de kolommen. Zo’n vaardigheidsmatrix (skills matrix) laat in elk vakje zien hoe goed iemand die taak beheerst.',
+            'In Lean hangt hij op de werkvloer, bij het teambord, en de teamleider gebruikt hem elke dag: wie zet ik vandaag waar, en wie moet wat leren? Een matrix in een HR-systeem die niemand op de vloer ziet, stuurt niks.',
+          ],
+          why: [
+            'Wie wat kan, zie je pas als het per persoon en per taak naast elkaar staat. In een tabel valt een station met maar één kenner meteen op.',
+            'Een tabel stuurt alleen als de mensen die plannen hem dagelijks zien. In een systeem dat alleen HR opent, loopt hij uit de pas met de werkvloer.',
+          ],
+          simpler: [
+            'Denk aan een voetbalteam met een lijst van wie op welke positie kan spelen. Zijn er twee spelers geblesseerd, dan zie je in één blik wie er kan invallen.',
+            'Denk aan een weerbericht dat in een la ligt. Het klopt misschien, maar niemand kijkt ernaar voordat hij de deur uitgaat. Een bord op de vloer is het weerbericht bij de voordeur.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'iluo',
+          title: 'Vier niveaus: ILUO',
+          teach: [
+            'Veel fabrieken gebruiken ILUO, een schaal uit de Japanse industrie met vier letters. I: in opleiding, alleen onder begeleiding. L: doet het zelfstandig volgens de standaard. U: haalt ook de standaardtijd en lost gewone problemen op. O: kan het anderen leren.',
+            'Bedrijven definiëren de letters verschillend. Spreek per fabriek af wat elke letter betekent en beoordeel op wat je ziet, niet op gevolgde uren.\n\nAlleen iemand op O leert een taak aan een ander. Wie het zelf goed kan, kan het daarom nog niet overdragen.',
+          ],
+          why: [
+            'Een taak beheersen heeft lagen: eerst kun je het nog niet zonder hulp, dan zelf, dan ook in tempo en bij problemen, en pas dan weet je genoeg om het door te geven.',
+            'Een letter zegt niets zonder afspraak wat hij inhoudt. En wat iemand kan, zie je alleen in het werk zelf: uren in een cursus meten aanwezigheid, geen kunnen.',
+          ],
+          simpler: [
+            'Denk aan de rijopleiding. Eerst rijd je met een instructeur naast je. Dan rij je zelf, daarna ook in de drukte en bij pech. Pas helemaal aan het eind kun je zelf een ander leren rijden.',
+            'Denk aan een zwemdiploma. Het zegt niet hoeveel uur je in het bad lag, maar wat je kunt. Een instructeur kijkt of je het echt doet.',
+          ],
+          pictures: [
+            {
+              id: 'pm.land.skills.iluo',
+              alt: 'De vier ILUO-niveaus in volgorde: in opleiding, zelfstandig, ook de standaardtijd en problemen, en anderen kunnen leren.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'three',
+          title: 'Meer dan één kenner',
+          teach: [
+            'Multi-inzetbaarheid (cross-training) betekent dat mensen meerdere stations kunnen draaien. Dat vangt ziekte, vakantie en wisselende vraag op, en maakt rouleren mogelijk, wat zwaar werk eerlijker verdeelt.',
+            'Een veelgebruikte vuistregel is de regel van drie (rule of three): per station minstens drie mensen die het zelfstandig kunnen, dus op L of hoger. Met twee ben je bij één zieke en één vakantie meteen kwetsbaar. Het is een vuistregel, geen norm; kritieke stations willen soms meer.',
+          ],
+          why: [
+            'Kan maar één persoon een taak, dan hangt het werk aan die persoon. Elke extra kenner maakt het werk minder afhankelijk van wie er die dag is.',
+            'Op een gewone dag is er altijd wel iemand ziek of op vakantie. Met drie kenners kan er één wegvallen en nog één met vakantie zijn; met twee heb je dan geen reserve meer.',
+          ],
+          simpler: [
+            'Denk aan een huis met één sleutel. Is die kwijt, dan kom je er niet meer in. Reservesleutels maken je minder afhankelijk van die ene sleutel.',
+            'Denk aan een brandweerwacht. Er moeten altijd genoeg mensen dienst hebben, ook als er een paar ziek zijn. Een gevaarlijker gebouw vraagt een grotere reserve.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'plan',
+          title: 'Van gaten naar een plan',
+          teach: [
+            'Tel per station hoeveel mensen op L of hoger zitten, en zet de tekorten in een trainingsrooster (training timetable): wie, welk station, door welke trainer, in welke week.\n\nTrain met Job Instruction (voordoen, samen doen, laten doen, checken) en laat alleen iemand op O trainen. Plan realistisch: een nieuwe taak tot L brengen kost vaak weken oefening, niet een middag.',
+            'Wat vaak misgaat: de matrix wordt een beoordelingsinstrument, mensen voelen zich afgerekend en vullen hem gunstig in. Of de teamleider zet steeds de beste operator, de enige op O, op het lastigste station, zodat niemand anders het leert. Een scherpe vraag: “Wie kan dit station draaien als Fatima morgen ziek is?”',
+          ],
+          why: [
+            'Een gat in de matrix verdwijnt pas als iemand oefent, en oefenen kost tijd op de echte machine. Een rooster dwingt af dat die tijd er ook komt.',
+            'Wie het lastigste station het best kan, wordt er steeds weer neergezet, want dat is op korte termijn het veiligst. Zo krijgt niemand anders de kans het te leren en groeit de afhankelijkheid.',
+          ],
+          simpler: [
+            'Denk aan een sportteam dat een reservekeeper wil. Dat lukt niet door het op te schrijven. Iemand moet wekelijks op het doel trainen onder de ogen van een trainer, en het schema moet dat inplannen.',
+            'Denk aan een kok die alle moeilijke gerechten kookt omdat hij ze het best kan. Niemand anders leert ze, en als hij ziek is, gaat de keuken dicht.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een kunststoffabriek draait een cel met vijf stations en acht operators. De matrix, net bijgewerkt met de teamleider, laat zien hoeveel mensen per station op L of hoger zitten: station 1: vier, station 2: twee, station 3: twee, station 4: één, station 5: nul. Eén operator, Kees, zit op O voor stations 2, 3 en 4. Station 5 is de nieuwe lekdichtheidstester; die draait nu de procesengineer.',
+            ask: 'Hoeveel kwalificaties kom je tekort volgens de regel van drie, waar begin je, en hoe ziet je trainingsrooster eruit?',
+            reveal: 'Nodig: 5 × 3 = 15. Aanwezig, met een maximum van drie per station: 3 + 2 + 2 + 1 + 0 = 8. Tekort: 7.\n\nBegin bij het grootste risico: station 5, daar kan geen operator het, en station 4, dat hangt aan één persoon. De procesengineer, de enige op O daar, leert eerst drie operators station 5 met Job Instruction; Kees traint er twee op station 4 en daarna één op station 2 en één op station 3.\n\nRooster: twee kwalificaties per maand, want elke leerling heeft weken oefening nodig. Na vier maanden zit elk station op drie, en de teamleider checkt de matrix elke week bij het teambord.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een kunststoffabriek draait een cel met vijf stations en acht operators. De matrix, net bijgewerkt met de teamleider, laat zien hoeveel mensen per station op L of hoger zitten: station 1: vier, station 2: twee, station 3: twee, station 4: één, station 5: nul. Eén operator, Kees, zit op O voor stations 2, 3 en 4. Station 5 is de nieuwe lekdichtheidstester; die draait nu de procesengineer.',
-        ask: 'Hoeveel kwalificaties kom je tekort volgens de regel van drie, waar begin je, en hoe ziet je trainingsrooster eruit?',
-        reveal: 'Nodig: 5 × 3 = 15. Aanwezig, met een maximum van drie per station: 3 + 2 + 2 + 1 + 0 = 8. Tekort: 7.\n\nBegin bij het grootste risico: station 5, daar kan geen operator het, en station 4, dat hangt aan één persoon. De procesengineer, de enige op O daar, leert eerst drie operators station 5 met Job Instruction; Kees traint er twee op station 4 en daarna één op station 2 en één op station 3.\n\nRooster: twee kwalificaties per maand, want elke leerling heeft weken oefening nodig. Na vier maanden zit elk station op drie, en de teamleider checkt de matrix elke week bij het teambord.',
-      },
       said: 'Wat je hoort in projecten: “Alleen Kees kan station 4 draaien. Als Kees op vakantie is, plannen we die order gewoon niet.”',
       recall: [
         {
           q: 'Station 4 heeft één operator op O en twee op L. Je wilt een vierde operator opleiden met Job Instruction. Wie laat je de training geven?',
-          options: ['Een operator op U, die haalt de standaardtijd en lost de gewone problemen op', 'Een operator op L, die zit dicht bij de leerling en weet hoe het voelt', 'De teamleider, want hij is verantwoordelijk voor de bezetting van de cel', 'De operator op O, want dat niveau kan de taak aan anderen leren'],
+          options: [
+            'Een operator op U, die haalt de standaardtijd en lost de gewone problemen op',
+            'Een operator op L, die zit dicht bij de leerling en weet hoe het voelt',
+            'De teamleider, want hij is verantwoordelijk voor de bezetting van de cel',
+            'De operator op O, want dat niveau kan de taak aan anderen leren',
+          ],
           answer: 'De operator op O, want dat niveau kan de taak aan anderen leren',
           why: 'Alleen iemand op O traint met Job Instruction. U haalt de standaardtijd maar is nog geen trainer; de teamleider hoeft de taak zelf niet te beheersen.',
         },
@@ -211,15 +519,55 @@ export default {
         },
         {
           q: 'Het hoofdkantoor wil de vaardigheidsmatrix van je cel voortaan alleen digitaal in het HR-systeem bijhouden. Wat is je beste argument om hem ook op de vloer te houden?',
-          options: ['De teamleider gebruikt hem dagelijks om bezetting en training te plannen', 'Operators zien dan wie de hoogste score heeft en trekken zich daaraan op', 'De auditor van de klant controleert de matrix liever op papier', 'HR hoeft de matrix dan niet meer zelf te beheren en bij te werken'],
+          options: [
+            'De teamleider gebruikt hem dagelijks om bezetting en training te plannen',
+            'Operators zien dan wie de hoogste score heeft en trekken zich daaraan op',
+            'De auditor van de klant controleert de matrix liever op papier',
+            'HR hoeft de matrix dan niet meer zelf te beheren en bij te werken',
+          ],
           answer: 'De teamleider gebruikt hem dagelijks om bezetting en training te plannen',
           why: 'Een matrix is een stuurmiddel voor vandaag en volgende week. Een ranglijst voor operators is precies hoe hij een beoordelingsinstrument wordt en dat wil je niet.',
         },
         {
           q: 'Bij elke omstelling zet de teamleider Kees, de enige op O, op het lastigste station 4. De kwaliteit daar is goed. Wat is op termijn het risico?',
-          options: ['Dat de andere operators zich achtergesteld voelen en de ploeg verlaten', 'Dat Kees door het lastige werk te weinig tijd houdt om te trainen', 'Dat niemand anders het station leert en de cel van Kees afhangt', 'Dat de kwaliteit op station 4 daalt doordat Kees te veel overwerkt'],
+          options: [
+            'Dat de andere operators zich achtergesteld voelen en de ploeg verlaten',
+            'Dat Kees door het lastige werk te weinig tijd houdt om te trainen',
+            'Dat niemand anders het station leert en de cel van Kees afhangt',
+            'Dat de kwaliteit op station 4 daalt doordat Kees te veel overwerkt',
+          ],
           answer: 'Dat niemand anders het station leert en de cel van Kees afhangt',
           why: 'Kortetermijnzekerheid bouwt een afhankelijkheid op die bij ziekte of vertrek de cel stillegt. Gekrenkte collega’s en overwerk zijn mogelijke bijeffecten, maar niet het structurele risico van de lijst.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt een operator uit hoe de ILUO-schaal werkt. Koppel elke omschrijving aan de letter.',
+          kind: 'match',
+          pairs: [
+            ['Werkt alleen onder begeleiding', 'I'],
+            ['Doet het zelfstandig volgens de standaard', 'L'],
+            ['Haalt ook de standaardtijd en lost gewone problemen op', 'U'],
+            ['Kan het anderen leren', 'O'],
+          ],
+          why: 'I is nog in opleiding, L kan het alleen, U haalt ook tijd en problemen en alleen O kan het door anderen laten leren.',
+        },
+        {
+          q: 'Op station 4 kan nog maar één operator het werk alleen, Kees, de enige op O. Hij zit op vakantie en je wilt dat dit niet meer kan gebeuren. Kies alle juiste maatregelen.',
+          kind: 'all',
+          options: [
+            'Kees laat twee andere operators trainen met Job Instruction',
+            'De teamleider zet Kees voortaan dagelijks op station 4',
+            'Het trainingsrooster noemt wie, welk station en welke week',
+            'De matrix wordt weer in het HR-systeem bewaard, weg van de vloer',
+            'De teamleider checkt de matrix wekelijks bij het teambord',
+          ],
+          answers: [
+            'Kees laat twee andere operators trainen met Job Instruction',
+            'Het trainingsrooster noemt wie, welk station en welke week',
+            'De teamleider checkt de matrix wekelijks bij het teambord',
+          ],
+          why: 'Kees traint anderen volgens een rooster en de teamleider houdt de matrix vers. Kees dagelijks op het station zetten houdt de afhankelijkheid in stand, en de matrix in HR laat niemand op de vloer iets zien.',
         },
       ],
       situation: {
@@ -247,7 +595,10 @@ export default {
       sayIt: 'Leg een productiemanager in 60 seconden uit waarom een vaardigheidsmatrix op de vloer meer oplevert dan een overzicht voor de audit.',
       terms: [
         { term: 'Vaardigheidsmatrix', def: 'Een tabel van medewerkers en taken die per vakje laat zien hoe goed iemand een taak beheerst.' },
-        { term: 'ILUO', def: 'Een vierstappenschaal voor vaardigheid: in opleiding, zelfstandig, ook op tijd en met problemen, kan anderen trainen. Bedrijven definiëren de letters verschillend.' },
+        {
+          term: 'ILUO',
+          def: 'Een vierstappenschaal voor vaardigheid: in opleiding, zelfstandig, ook op tijd en met problemen, kan anderen trainen. Bedrijven definiëren de letters verschillend.',
+        },
         { term: 'Multi-inzetbaarheid', def: 'Dat medewerkers meerdere stations of taken zelfstandig kunnen doen.' },
         { term: 'Regel van drie', def: 'Een vuistregel: per station minstens drie mensen die het zelfstandig kunnen.' },
         { term: 'Trainingsrooster', def: 'Een plan wie welk station van welke trainer leert, en in welke week.' },
@@ -260,49 +611,144 @@ export default {
       pre: [
         {
           q: 'Een operator heeft een snellere manier gevonden om een mal in te stellen en doet het in zijn eigen ploeg al zo. Wat is de beste reactie?',
-          options: ['De ploegleider vraagt hem terug te gaan naar het blad tot het management beslist', 'Testen met een meting, bij succes het blad aanpassen en de ploegen trainen', 'Het zo laten, want ploegen mogen hun eigen beste manier van werken houden', 'Het voorstel naar engineering sturen voor een studie van enkele maanden'],
+          options: [
+            'De ploegleider vraagt hem terug te gaan naar het blad tot het management beslist',
+            'Testen met een meting, bij succes het blad aanpassen en de ploegen trainen',
+            'Het zo laten, want ploegen mogen hun eigen beste manier van werken houden',
+            'Het voorstel naar engineering sturen voor een studie van enkele maanden',
+          ],
           answer: 'Testen met een meting, bij succes het blad aanpassen en de ploegen trainen',
           why: 'Een standaard is de huidige beste manier. Een betere manier hoort na een test de nieuwe standaard voor iedereen te worden; een kleine verbetering houd je dicht bij de vloer, niet in een lange studie.',
         },
       ],
-      teach: [
-        'Masaaki Imai, die kaizen in het Westen bekend maakte, verdeelt het werk van managers in twee taken. Onderhoud: zorgen dat de huidige standaard gevolgd wordt. Verbeteren: de standaard omhoog brengen.\n\nVoor verbeteren gebruik je PDCA: Plan, Do, Check, Act, de verbetercyclus van plannen, proberen, checken en vastleggen. Voor onderhoud gebruik je SDCA: Standardize, Do, Check, Act. Eerst de standaard vastleggen, dan doen, checken of het werk de standaard volgt, en bijsturen als dat niet zo is.',
-        'De twee horen bij elkaar. Na elke verbetering met PDCA volgt SDCA, anders zakt de winst weg. En wie SDCA serieus doet, ziet steeds waar de standaard knelt: input voor de volgende PDCA.\n\nKaizen is in Lean het stap voor stap verbeteren door de mensen die het werk doen. Een standaard is dus de beste bekende methode (best known method) van vandaag, geen wet. Morgen kan iemand een betere vinden.',
-        'Spreek af hoe een standaard verandert. Een gangbare route: de operator stelt iets voor, de teamleider test het een paar dagen in één ploeg en meet, de proceseigenaar keurt goed, het blad wordt aangepast, alle ploegen worden getraind met Job Instruction, en de oude versie gaat van de vloer.\n\nDat laatste vergeten projecten vaak. Versiebeheer (version control), met een versienummer en datum op elk blad, voorkomt dat er drie versies naast elkaar hangen.',
-        'Grote veranderingen, zoals een nieuwe machine of een andere volgorde die kwaliteit raakt, gaan langs engineering of kwaliteit. Kleine verbeteringen houd je juist dicht bij de vloer, want een wekenlange goedkeuringsronde doodt elk voorstel.\n\nHoud bij hoeveel voorstellen er komen en hoe snel ze getest worden. Komen er geen, dan is de standaard niet perfect, maar voelt niemand zich eigenaar.',
-        'Experts twisten over wie de standaard schrijft. In de Toyota-traditie, zoals Jeffrey Liker die beschrijft, schrijven teamleden en teamleiders hun eigen standaarden; in veel westerse fabrieken doet de engineer dat. Het eerste geeft eigenaarschap, het tweede soms meer technische zorgvuldigheid.\n\nWat vaak misgaat: een standaard die een jaar niet veranderd is in een fabriek die wel veranderd is. Scherpe vraag: “Wanneer is dit blad voor het laatst aangepast, en door wie?”',
+      parts: [
+        {
+          id: 'two',
+          title: 'Onderhouden en verbeteren',
+          teach: [
+            'Een project bracht met PDCA de omsteltijd van een kantbank van 40 naar 30 minuten. Drie maanden later is die weer 38 minuten, omdat ploegen terugvallen op hun eigen manier. Masaaki Imai, die kaizen in het Westen bekend maakte, verdeelt het werk van managers daarom in twee taken: onderhoud (zorgen dat de huidige standaard gevolgd wordt) en verbeteren (de standaard omhoog brengen).',
+            'Voor verbeteren gebruik je PDCA: Plan, Do, Check, Act, de verbetercyclus van plannen, proberen, checken en vastleggen. Voor onderhoud gebruik je SDCA: Standardize, Do, Check, Act. Eerst de standaard vastleggen, dan doen, checken of het werk de standaard volgt, en bijsturen als dat niet zo is.\n\nDe twee horen bij elkaar. Na elke verbetering met PDCA volgt SDCA, anders zakt de winst weg.',
+          ],
+          why: [
+            'Een nieuwe manier die niet is vastgelegd, is alleen nog een afspraak in hoofden. Onder druk grijpt iedereen terug naar wat hij kent, en dan zakt de winst weg.',
+            'SDCA houdt vast wat PDCA heeft gewonnen. Wie SDCA serieus doet, ziet bovendien waar de standaard knelt, en dat is de input voor de volgende PDCA.',
+          ],
+          simpler: [
+            'Denk aan een tuin die je net hebt aangelegd. Zonder onderhoud groeit het onkruid terug. Een verbetering zonder onderhoud is als een tuin die je maar één keer opruimt.',
+            'Denk aan een bergbeklimmer. Elke stap omhoog zet hij vast met een haak, anders glijdt hij bij de volgende stap terug. PDCA is de stap omhoog, SDCA de haak.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'living',
+          title: 'Een standaard is geen wet',
+          teach: [
+            'Kaizen is in Lean het stap voor stap verbeteren door de mensen die het werk doen. Een standaard is dus de beste bekende methode (best known method) van vandaag, geen wet. Morgen kan iemand een betere vinden, en dan wordt die de nieuwe standaard.',
+            'Experts twisten over wie de standaard schrijft. In de Toyota-traditie, zoals Jeffrey Liker die beschrijft, schrijven teamleden en teamleiders hun eigen standaarden; in veel westerse fabrieken doet de engineer dat. Het eerste geeft eigenaarschap, het tweede soms meer technische zorgvuldigheid.\n\nScherpe vraag: “Wanneer is dit blad voor het laatst aangepast, en door wie?”',
+          ],
+          why: [
+            'Een standaard is de beste manier die je nu kent. Omdat mensen in het dagelijks werk steeds iets leren, schuift die beste manier op, en moet het blad meebewegen.',
+            'Wie het blad zelf schrijft, voelt zich er eigenaar van en past het aan als het niet klopt. Een engineer weet meer van de techniek, maar staat niet dagelijks aan de machine.',
+          ],
+          simpler: [
+            'Denk aan het stratenplan van je stad. Het is de beste kaart van nu. Komt er een nieuwe weg bij, dan teken je de kaart opnieuw, anders loop je vast.',
+            'Denk aan de spelregels van een gezelschapsspel. Hebben de spelers ze zelf opgesteld, dan houden ze zich er beter aan en passen ze ze aan als iets niet werkt. Regels van buiten voelen als regels van een ander.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'route',
+          title: 'Hoe een standaard verandert',
+          teach: [
+            'Spreek af hoe een standaard verandert. Een gangbare route: de operator stelt iets voor, de teamleider test het een paar dagen in één ploeg en meet, de proceseigenaar keurt goed, het blad wordt aangepast, alle ploegen worden getraind met Job Instruction, en de oude versie gaat van de vloer.\n\nDat laatste vergeten projecten vaak. Versiebeheer (version control), met een versienummer en datum op elk blad, voorkomt dat er drie versies naast elkaar hangen.',
+            'Grote veranderingen, zoals een nieuwe machine of een andere volgorde die kwaliteit raakt, gaan langs engineering of kwaliteit. Kleine verbeteringen houd je juist dicht bij de vloer, want een wekenlange goedkeuringsronde doodt elk voorstel.\n\nHoud bij hoeveel voorstellen er komen en hoe snel ze getest worden. Komen er geen, dan is de standaard niet perfect, maar voelt niemand zich eigenaar.',
+          ],
+          why: [
+            'Een verandering die niet is getest, kan de kwaliteit raken. Een verandering die niet is getraind, laat twee manieren naast elkaar bestaan, en dan gaat het mis bij de overgang.',
+            'Een lange goedkeuringsronde leert mensen dat voorstellen toch niets opleveren, dus ze stoppen of doen het stiekem. Grote wijzigingen kunnen kwaliteit of veiligheid raken, dus daar is een tweede paar ogen nodig.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe huisregel in een gezin. Eerst probeer je hem een weekje, dan praat iedereen mee, dan hangt de nieuwe regel op de koelkast en gaat de oude lijst weg. Anders gelden er twee regels tegelijk.',
+            'Denk aan een ideeënbus waar nooit iets mee gebeurt. Na een tijd stopt iedereen met briefjes schrijven. Een lege bus betekent niet dat alles goed gaat, maar dat niemand nog gelooft dat het uitmaakt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een metaalbedrijf heeft operator Yusuf in de dagploeg een klemvolgorde bedacht die het omstellen (changeover) van de kantbank 4 minuten korter maakt. Zijn ploeg doet het al drie weken zo. De avondploeg niet: die werkt volgens het blad aan de machine. Vorige week ontstond er in de avond afkeur omdat een collega half de oude en half de nieuwe manier deed. De teamleider wil “gewoon weer iedereen volgens het blad”.',
+            ask: 'Wat zou jij voorstellen, stap voor stap?',
+            reveal: 'Niet terug naar het oude blad, maar de verbetering netjes vastleggen. PDCA: de teamleider test Yusufs volgorde een week in beide ploegen en meet de omsteltijd en de afkeur. Werkt het, dan SDCA: het blad wordt aangepast met een nieuw versienummer, Yusuf traint met de teamleider elke ploeg met Job Instruction, het oude blad gaat weg.\n\nDaarna checkt de teamleider een paar weken of iedereen de nieuwe volgorde volgt. En je spreekt met de proceseigenaar af hoe een volgend voorstel loopt, zodat het niet weer drie weken in één ploeg blijft hangen.',
+          },
+          ask: ['r2', 'r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een metaalbedrijf heeft operator Yusuf in de dagploeg een klemvolgorde bedacht die het omstellen (changeover) van de kantbank 4 minuten korter maakt. Zijn ploeg doet het al drie weken zo. De avondploeg niet: die werkt volgens het blad aan de machine. Vorige week ontstond er in de avond afkeur omdat een collega half de oude en half de nieuwe manier deed. De teamleider wil “gewoon weer iedereen volgens het blad”.',
-        ask: 'Wat zou jij voorstellen, stap voor stap?',
-        reveal: 'Niet terug naar het oude blad, maar de verbetering netjes vastleggen. PDCA: de teamleider test Yusufs volgorde een week in beide ploegen en meet de omsteltijd en de afkeur. Werkt het, dan SDCA: het blad wordt aangepast met een nieuw versienummer, Yusuf traint met de teamleider elke ploeg met Job Instruction, het oude blad gaat weg.\n\nDaarna checkt de teamleider een paar weken of iedereen de nieuwe volgorde volgt. En je spreekt met de proceseigenaar af hoe een volgend voorstel loopt, zodat het niet weer drie weken in één ploeg blijft hangen.',
-      },
       said: 'Wat je hoort in projecten: “De standaard is de standaard. Daar ga je niet zomaar aan zitten.”',
       recall: [
         {
           q: 'Een project bracht met PDCA de omsteltijd van 40 naar 30 minuten. Drie maanden later is die weer 38 minuten, omdat ploegen terugvallen op hun eigen manier. Welke stap is na de verbetering overgeslagen?',
-          options: ['PDCA nog een keer, nu met een scherper doel voor de omsteltijd', 'Een nieuwe nulmeting en een nieuw projectplan voor de lijn', 'SDCA: de nieuwe standaard vastleggen en checken of hij gevolgd wordt', 'Een verbeterteam met een eigen coördinator voor de komende maanden'],
+          options: [
+            'PDCA nog een keer, nu met een scherper doel voor de omsteltijd',
+            'Een nieuwe nulmeting en een nieuw projectplan voor de lijn',
+            'SDCA: de nieuwe standaard vastleggen en checken of hij gevolgd wordt',
+            'Een verbeterteam met een eigen coördinator voor de komende maanden',
+          ],
           answer: 'SDCA: de nieuwe standaard vastleggen en checken of hij gevolgd wordt',
           why: 'Na PDCA volgt SDCA: vastleggen, doen en checken, anders zakt de winst weg. Nog een PDCA verbetert verder, maar houdt de eerste winst niet vast.',
         },
         {
           q: 'Een operator stelt een snellere klemvolgorde voor. De teamleider weigert met “de standaard is de standaard”. Welke gedachte uit Lean mist hij?',
-          options: ['Dat een standaard een wet is en wijzigen een zaak van engineering of kwaliteit is', 'Dat de standaard de beste bekende methode van nu is en na een test mag veranderen', 'Dat ploegen de standaard naar eigen inzicht en tempo mogen aanpassen', 'Dat een standaard bedoeld is voor nieuwe medewerkers in hun eerste maand op de vloer'],
+          options: [
+            'Dat een standaard een wet is en wijzigen een zaak van engineering of kwaliteit is',
+            'Dat de standaard de beste bekende methode van nu is en na een test mag veranderen',
+            'Dat ploegen de standaard naar eigen inzicht en tempo mogen aanpassen',
+            'Dat een standaard bedoeld is voor nieuwe medewerkers in hun eerste maand op de vloer',
+          ],
           answer: 'Dat de standaard de beste bekende methode van nu is en na een test mag veranderen',
           why: 'Een standaard legt de huidige beste manier vast, juist zodat je kunt zien wanneer iets beter is. De eerste optie is wat de teamleider denkt; vrij aanpassen per ploeg is het andere uiterste.',
         },
         {
           q: 'Bij een metaalbedrijf is een betere klemvolgorde na een weekproef goedgekeurd en het blad aangepast. Welke stap vergeten projecten daarna het vaakst?',
-          options: ['De operator van het idee bedanken in het weekoverleg', 'Het nieuwe blad door engineering laten beoordelen voor gebruik', 'Het resultaat van de proef melden aan de proceseigenaar', 'De ploegen trainen en de oude versie van de vloer halen'],
+          options: [
+            'De operator van het idee bedanken in het weekoverleg',
+            'Het nieuwe blad door engineering laten beoordelen voor gebruik',
+            'Het resultaat van de proef melden aan de proceseigenaar',
+            'De ploegen trainen en de oude versie van de vloer halen',
+          ],
           answer: 'De ploegen trainen en de oude versie van de vloer halen',
           why: 'Zonder training en zonder het oude blad weg te halen hangen er straks twee manieren naast elkaar. Bedanken, narekenen en melden zijn goed, maar het werk op de vloer valt om zonder de vierde.',
         },
         {
           q: 'Op een lijn met dertig operators komen al een halfjaar geen verbetervoorstellen meer binnen, terwijl de standaard drie jaar oud is. Wat is de meest waarschijnlijke verklaring?',
-          options: ['Niemand voelt zich eigenaar van de standaard, of voorstellen blijven te lang liggen', 'De standaard is na drie jaar gebruik inmiddels zo goed dat er niets meer te verbeteren valt', 'De operators zijn tevreden met hun werk en hebben geen klachten', 'De voorstellen zijn zo klein dat niemand ze nog opschrijft'],
+          options: [
+            'Niemand voelt zich eigenaar van de standaard, of voorstellen blijven te lang liggen',
+            'De standaard is na drie jaar gebruik inmiddels zo goed dat er niets meer te verbeteren valt',
+            'De operators zijn tevreden met hun werk en hebben geen klachten',
+            'De voorstellen zijn zo klein dat niemand ze nog opschrijft',
+          ],
           answer: 'Niemand voelt zich eigenaar van de standaard, of voorstellen blijven te lang liggen',
           why: 'Elk proces kan beter; stilte wijst meestal op een systeem dat voorstellen ontmoedigt. “Zo goed dat er niets te verbeteren valt” is de comfortabele verklaring, niet de waarschijnlijke.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt een teamleider het verschil uit tussen de begrippen rond een standaard. Koppel elke omschrijving aan het begrip.',
+          kind: 'match',
+          pairs: [
+            ['Eerst vastleggen, dan doen, checken of de standaard gevolgd wordt, en bijsturen', 'SDCA'],
+            ['Een verbetering plannen, proberen, checken en vastleggen', 'PDCA'],
+            ['Stap voor stap verbeteren door de mensen die het werk doen', 'Kaizen'],
+            ['De beste manier die we nu kennen, geen wet', 'Beste bekende methode'],
+          ],
+          why: 'SDCA houdt de standaard overeind en PDCA verbetert hem. Kaizen is het verbeteren zelf, en de beste bekende methode is wat de standaard vandaag is.',
+        },
+        {
+          q: 'Een operator heeft een betere volgorde bedacht. Zet de stappen van de wijzigingsroute in de juiste volgorde.',
+          kind: 'order',
+          items: [
+            'De operator stelt de nieuwe volgorde voor',
+            'De teamleider test hem een paar dagen in één ploeg en meet',
+            'De proceseigenaar keurt goed en het blad krijgt een nieuw versienummer',
+            'Alle ploegen worden getraind en de oude versie gaat van de vloer',
+          ],
+          why: 'Eerst een voorstel, dan een test met meting, dan goedkeuring en een nieuw blad, en pas daarna training van alle ploegen en het weghalen van het oude blad.',
         },
       ],
       situation: {

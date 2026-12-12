@@ -1441,6 +1441,29 @@
       "msa",
       "finding",
       "trail"
+    ],
+    "pm.land.training": [
+      "write",
+      "twi",
+      "timing",
+      "check"
+    ],
+    "pm.land.standardwork": [
+      "what",
+      "base",
+      "tempo",
+      "wip"
+    ],
+    "pm.land.skills": [
+      "matrix",
+      "iluo",
+      "three",
+      "plan"
+    ],
+    "pm.land.sdca": [
+      "two",
+      "living",
+      "route"
     ]
   }
 }
