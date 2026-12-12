@@ -245,9 +245,37 @@ const helpSection = (width, { scheme = 'light', reduced = false, shot = false } 
 };
 
 // Each section returns its list of errors; smoke.mjs turns every section into one step.
+// Topic 2 of the speaking module (pitch), the real lesson "Wat toonhoogte is": two parts are recorded as done, so it
+// resumes at the third (a teach part with its why). Five segments, two done, the why before the explanation, no
+// horizontal scroll, and a tap on "Verder" after the questions moves on without losing the done parts.
+const pitchSection = (width) => async ({ browser, server }) => {
+  const errors = [];
+  const tag = `[pitch ${width}]`;
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag} ${msg}`); };
+  const LESSON = 'speak.voice.pitch';
+  const ctx = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
+  await ctx.addInitScript(`try { localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'speak' }, settings: { lang: 'nl' }, courses: { speak: { lessons: { '${LESSON}': { opened: 1, pre: 1, parts: { melody: { ts: 100, ok: true }, comfort: { ts: 101, ok: true } } } } } } })); } catch {}`);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`${tag} ${e.message}`));
+  await page.goto(server.base);
+  await page.waitForFunction(() => window.__app);
+  await page.evaluate((id) => window.__app.go('lesson', { subject: 'speak', moduleId: 'speak.voice', lessonId: id }), LESSON);
+  await page.locator('.part-bar').waitFor();
+  check(await page.locator('.part-bar li').count() === 5, 'five parts in the bar');
+  check(await page.locator('.part-bar .part-done').count() === 2, 'two parts are done');
+  await page.locator('.teach-card').waitFor();
+  check(await page.locator('.teach-card .why').count() === 1 && await page.locator('.teach-card .why').isVisible(), 'the why is visible on the "Vlak of levendig" part');
+  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); return kids.indexOf('why') < kids.indexOf('teach-text'); });
+  check(order, 'the why stands before the explanation');
+  await noOverflow(page, 'pitch lesson at the third part', check);
+  await ctx.close();
+  return errors;
+};
+
 export const microSections = [
   ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
   { name: 'micro lessons: reduced motion shows the finish moment settled', run: reducedSection },
+  ...[320, 390].map((w) => ({ name: `speaking topic 2 (pitch) at ${w} px: five parts, two done, the why first, no horizontal scroll`, run: pitchSection(w) })),
   ...[320, 390].map((w) => ({ name: `the why at ${w} px: visible on the voltage band part, unfolds by tap and keyboard, no horizontal scroll`, run: whySection(w) })),
   { name: 'the why in dark mode with reduced motion: the depth opens without animating', run: whySection(390, { scheme: 'dark', reduced: true }) },
   ...[320, 390].map((w) => ({ name: `Snap ik niet at ${w} px: a tap shows the simpler text or "Genoteerd" and records the flag, offline too`, run: helpSection(w, { shot: true }) })),

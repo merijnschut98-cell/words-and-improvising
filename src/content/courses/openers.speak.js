@@ -18,4 +18,18 @@ export default {
       en: 'At Expert you weigh when silence works and when it does not. You take account of who is listening and how, and of what you can sustain on a heavy day. The answer is a choice, not a rule.',
     },
   },
+  'speak.voice/pitch': {
+    2: {
+      nl: 'Op Werkkennis laat je je stem bewegen op het woord dat telt. Je hoort hoe dezelfde zin met een andere klemtoon iets anders zegt. Daarna oefen je het met je eigen opname erbij.',
+      en: 'At Working knowledge you let your voice move on the word that matters. You hear how the same sentence says something else with a different stress. Then you practise it with your own recording beside you.',
+    },
+    3: {
+      nl: 'Op Gevorderd kijk je naar hoe je zinnen eindigen. Een dalend einde klinkt als een besluit en een stijgend einde als een vraag. Je oefent zinnen die af klinken, zonder harder te worden.',
+      en: 'At Advanced you look at how your sentences end. A falling end sounds like a decision and a rising end like a question. You practise sentences that sound finished, without getting louder.',
+    },
+    4: {
+      nl: 'Op Expert kies je je melodie bewust, ook als je zenuwachtig bent. Je past haar aan de boodschap en aan de taal aan. Het antwoord is een keuze, geen regel.',
+      en: 'At Expert you choose your melody on purpose, even when you are nervous. You fit it to the message and to the language. The answer is a choice, not a rule.',
+    },
+  },
 };

@@ -809,6 +809,34 @@
       "risk",
       "regulation",
       "start"
+    ],
+    "speak.voice.pitch": [
+      "melody",
+      "comfort",
+      "flat",
+      "siren",
+      "listen"
+    ],
+    "speak.voice.stress": [
+      "meaning",
+      "how",
+      "twice",
+      "bold",
+      "compare"
+    ],
+    "speak.voice.endings": [
+      "fall",
+      "rise",
+      "five",
+      "standup",
+      "request"
+    ],
+    "speak.voice.melody": [
+      "nerves",
+      "weight",
+      "dutch",
+      "two",
+      "profile"
     ]
   }
 }

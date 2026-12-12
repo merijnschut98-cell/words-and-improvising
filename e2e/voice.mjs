@@ -181,6 +181,57 @@ for (const width of [320, 360, 390]) {
   await ctx.close();
 }
 
+// 4. Topic 2 (pitch): the hold exercise "Je comfortabele toonhoogte" in a real browser. Zero requests, a numbers-only
+// log entry of kind hold, the mic released, and the part finishes. The module screen lists two written topics.
+{
+  const PITCH = 'speak.voice.pitch';
+  const ctx = await fakeMic.newContext({ viewport: { width: 360, height: 760 }, serviceWorkers: 'block', permissions: ['microphone'] });
+  await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({
+    onboarded: true, ui: { subject: 'speak' }, settings: { lang: 'nl' },
+    courses: { speak: { lessons: { '${PITCH}': { opened: 1, pre: 1, parts: { melody: { ts: 1, ok: true } } } } } } })); } catch {}`);
+  await ctx.addInitScript(() => {
+    window.__liveTracks = 0;
+    const gum = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getUserMedia = async (c) => {
+      const st = await gum(c);
+      for (const t of st.getTracks()) { window.__liveTracks++; const stop = t.stop.bind(t); t.stop = () => { if (t.readyState !== 'ended') window.__liveTracks--; stop(); }; }
+      return st;
+    };
+  });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`[pitch] ${e.message}`));
+  await page.goto(server.base);
+  await page.waitForFunction(() => window.__app);
+  await page.evaluate(() => window.__app.go('module', { subject: 'speak', moduleId: 'speak.voice' }));
+  await page.locator('.screen').first().waitFor();
+  const topicTitles = await page.evaluate(() => [...document.querySelectorAll('.topic-title')].map((e) => e.textContent.trim()));
+  check(topicTitles.some((t) => /Toonhoogte en melodie/.test(t)), `module screen lists the pitch topic: ${JSON.stringify(topicTitles)}`);
+  check(await page.locator('.topics-coming li').count() === 2, 'two topics are still coming');
+  await page.evaluate((id) => window.__app.go('lesson', { subject: 'speak', moduleId: 'speak.voice', lessonId: id }), PITCH);
+  await page.locator('.screen.lesson').waitFor();
+  await toVoiceStep(page);
+  await noOverflow(page, 'pitch hold step');
+  const requests = [];
+  await page.route('**/*', (route) => { requests.push(route.request().url()); route.continue(); });
+  await page.getByRole('button', { name: 'Opnemen' }).click();
+  await page.locator('.voice-timer').waitFor();
+  await page.waitForTimeout(4500);
+  await page.getByRole('button', { name: 'Stop' }).click();
+  await page.locator('.take-strip, .voice-part .notice').first().waitFor({ timeout: 10000 });
+  check(await page.evaluate(() => window.__liveTracks) === 0, 'pitch: the microphone is released after the take');
+  const log = await page.evaluate(() => window.__app.state.voiceLog);
+  check(log.length === 1 && log[0].kind === 'hold' && log[0].partId === 'comfort' && log[0].lessonId === PITCH, `pitch: one hold take logged ${JSON.stringify(log.map((l) => [l.kind, l.partId]))}`);
+  if (log.length) check(Object.values(log[0].stats).every((v) => v === null || typeof v === 'number'), 'pitch: numbers only in the voice log');
+  if (!(await page.locator('.voice-checks').count())) await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
+  const yes = page.locator('.voice-checks button.check-true');
+  for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
+  check(await page.locator('.screen.lesson .btn-primary', { hasText: 'Verder' }).isEnabled(), 'pitch: the hold part can be finished');
+  await page.unroute('**/*');
+  const outside = requests.filter((u) => !u.startsWith('blob:'));
+  check(outside.length === 0, `pitch: network requests during the voice part: ${outside.join(', ')}`);
+  await ctx.close();
+}
+
 await fakeMic.close();
 server.stop();
 if (errors.length) { console.log('FAIL\n' + errors.join('\n')); process.exit(1); }
