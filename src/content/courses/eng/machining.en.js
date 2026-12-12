@@ -1820,25 +1820,84 @@ export default {
           why: 'A machine repeats exactly what it was told. One wrong number in a setup repeats on every part until someone checks.',
         },
       ],
-      teach: [
-        'CNC (computer numerical control) means a computer drives the machine’s motors, following a program. The spindle is the spinning shaft that holds the part (on a lathe) or the tool (on a mill), driven by a motor of typically 10 to 40 kW.\n\nOn a lathe, X sets the diameter and Z runs along the spindle. On a mill, X and Y move the table and Z moves the spindle up and down; a fourth and fifth axis rotate the part or the spindle head.',
-        'The program is G-code: a list of short commands. G00 is a rapid move (fast, not cutting), G01 a straight cut, G02 and G03 arcs. M03 starts the spindle, M08 the coolant (the cooling liquid), M06 changes the tool. F sets the feed (how fast the tool advances), S the spindle speed, T the tool.\n\nMost programs are written in CAM software (computer-aided manufacturing), which turns the 3D model of the part into G-code. They go to the control, the computer on the machine (Fanuc, Siemens, Heidenhain).',
-        'Zero points. Machine zero is a fixed home position. The work offset (G54) tells the machine where the part sits on the table. A tool offset stores each tool’s length and radius, because every tool sticks out a different amount.\n\nThe setter measures and types in these numbers, together called the offsets. Most crashes (the tool hitting the part or the clamps) and scrapped first parts come from wrong offsets, not from wrong programs.',
-        'Before the first cut, a careful setter runs a new program in single block (one line per button press), with rapid moves slowed down and a hand on the stop button.\n\nThen first-off inspection: after every setup, program change or tool change, measure the first part fully before the batch runs. Many shops also check the last part. It costs 10 to 20 minutes and can save a batch of 200 wrong parts.',
-        'What engineers argue about: edits at the machine. If a setter fixes a program on the control and the fix never goes back into the CAM file, the old error returns at the next repeat order.\n\nGood questions: is this program proven, meaning it has run before without problems? Where is the master version? How many crashes last year, and what did they cost? A spindle crash can cost €5,000 to €30,000 in repairs plus days to weeks of downtime (machine standing still).',
+      parts: [
+        {
+          id: 'cnc',
+          title: 'Machine, axes and G-code',
+          teach: [
+            'CNC (computer numerical control) means a computer drives the machine’s motors, following a program. The spindle is the spinning shaft that holds the part (on a lathe) or the tool (on a mill), driven by a motor of typically 10 to 40 kW.\n\nOn a lathe, X sets the diameter and Z runs along the spindle. On a mill, X and Y move the table and Z moves the spindle up and down; a fourth and fifth axis rotate the part or the spindle head.',
+            'The program is G-code: a list of short commands. G00 is a rapid move (fast, not cutting), G01 a straight cut, G02 and G03 arcs. M03 starts the spindle, M08 the coolant (the cooling liquid), M06 changes the tool. F sets the feed (how fast the tool advances), S the spindle speed, T the tool.\n\nMost programs are written in CAM software (computer-aided manufacturing), which turns the 3D model of the part into G-code. They go to the control, the computer on the machine (Fanuc, Siemens, Heidenhain).',
+          ],
+          why: [
+            'The control reads the program line by line and turns each line into movement of the motors. The axes have fixed directions, so a code such as X or Z means the same on every machine.',
+            'CAM software works out where the cutting edge has to go and writes it out as lines of G-code. The control does not have to think anything up, it only carries out the list.',
+          ],
+          simpler: [
+            'Think of a player piano. The paper roll with holes decides which key is struck when. The machine only does what the roll prescribes. G-code is the roll for the machine in the same way.',
+            'Think of a choreographer who writes down the dance steps, which the dancers then carry out. The CAM software writes down the path, the control is the dancer who carries it out.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'zero',
+          title: 'Zero points and offsets',
+          teach: [
+            'Zero points. Machine zero is a fixed home position. The work offset (G54) tells the machine where the part sits on the table. A tool offset stores each tool’s length and radius, because every tool sticks out a different amount.\n\nThe setter measures and types in these numbers, together called the offsets. Most crashes (the tool hitting the part or the clamps) and scrapped first parts come from wrong offsets, not from wrong programs.',
+          ],
+          why: [
+            'The machine only knows where its own axis is, not where the part lies or how long the tool is. Those two numbers are measured by hand and typed in, so that is where the errors creep in.',
+          ],
+          simpler: [
+            'Think of a navigation app. It knows where the satellite sees you, but it does not know that you stand at the wrong house number if you typed the address wrongly. The machine trusts the typed offsets in the same way.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'first',
+          title: 'The first-piece check',
+          teach: [
+            'Before the first cut, a careful setter runs a new program in single block (one line per button press), with rapid moves slowed down and a hand on the stop button.\n\nThen first-off inspection: after every setup, program change or tool change, measure the first part fully before the batch runs. Many shops also check the last part. It costs 10 to 20 minutes and can save a batch of 200 wrong parts.',
+          ],
+          why: [
+            'An error in setup, tooling or program repeats on every part of the series. If you measure the first part straight away, at most that one part is lost instead of the whole series.',
+          ],
+          simpler: [
+            'Think of a cook who tastes a spoon of soup before the whole pan is served. If there is too much salt in it, they notice straight away and the whole pan is not spoiled.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'master',
+          title: 'The master version',
+          teach: [
+            'What engineers argue about: edits at the machine. If a setter fixes a program on the control and the fix never goes back into the CAM file, the old error returns at the next repeat order.\n\nGood questions: is this program proven, meaning it has run before without problems? Where is the master version? How many crashes last year, and what did they cost? A spindle crash can cost €5,000 to €30,000 in repairs plus days to weeks of downtime (machine standing still).',
+          ],
+          why: [
+            'A fix made only on the control is not in the CAM file. At the next order the program is generated again from CAM, and then the old error comes back.',
+          ],
+          simpler: [
+            'Think of a user manual in which you correct a mistake by hand, while the factory has the same booklet printed again. The correction is gone as soon as the new print run arrives.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'flange',
+          title: 'A wrong drill length',
+          example: {
+            kind: 'worked',
+            text: 'A setter starts a job of 200 flanges. He sets G54 by touching the jaw of the vice (a clamp with two jaws) with a probe, a measuring pin held in the spindle.\n\nFor tool 5, a drill, he types a length of 112.43 mm instead of 121.43. The machine thinks the drill is 9 mm shorter than it is, so it drills 9 mm deeper.\n\nThe first-off check finds the hole 9 mm too deep: one part scrapped, €35. Without the check, 200 × €35 = €7,000 of scrap, and if the hole should stop just above a thin floor, possibly a broken drill and a damaged fixture (the holder made for this part).',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A setter starts a job of 200 flanges. He sets G54 by touching the jaw of the vice (a clamp with two jaws) with a probe, a measuring pin held in the spindle.\n\nFor tool 5, a drill, he types a length of 112.43 mm instead of 121.43. The machine thinks the drill is 9 mm shorter than it is, so it drills 9 mm deeper.\n\nThe first-off check finds the hole 9 mm too deep: one part scrapped, €35. Without the check, 200 × €35 = €7,000 of scrap, and if the hole should stop just above a thin floor, possibly a broken drill and a damaged fixture (the holder made for this part).',
-      },
       said: 'What engineers say: “First-off is good, release the batch. But double-check the tool length on T5 next time, that’s the second typo this month.”',
       recall: [
         {
-          q: 'A batch is 150 parts; each scrapped part costs €28. Without a check, a wrong offset would scrap the whole batch. A first-off check catches it on part 1, which is lost. How much scrap cost does the check avoid, in €?',
-          number: 4172,
-          tolerance: 1,
-          unit: '€',
-          why: 'Only the first part is lost: 149 × €28 = €4,172 saved.',
+          q: 'Why do you measure the first piece in full before the series runs?',
+          options: ['Because the customer wants to assess the first piece', 'Because a new program often contains errors in the control', 'Because an error repeats on every part, so you lose at most one part', 'To warm up the machine before the series'],
+          answer: 'Because an error repeats on every part, so you lose at most one part',
+          why: 'A wrong setting or offset carries through to every part. If you find it at part 1, the damage is one part instead of the whole series.',
         },
         {
           q: 'What does G54 tell the machine?',
@@ -1857,6 +1916,37 @@ export default {
           options: ['A wrong work or tool offset', 'A bug in the CAM software', 'Wrong material', 'A worn spindle bearing (the bearing the spindle turns in)'],
           answer: 'A wrong work or tool offset',
           why: 'Offsets are measured and typed in by hand at every setup; proven programs are usually right.',
+        },
+        {
+          q: 'A setter corrects a program on the control, but does not change the CAM file. What probably happens at the next repeat order?',
+          options: ['The old error comes back, because the program comes from CAM again', 'Nothing, the control remembers the fix and the next order is fine', 'The control gives an alarm because the versions are not the same', 'The spindle runs faster because the program gets shorter'],
+          answer: 'The old error comes back, because the program comes from CAM again',
+          why: 'The fix was only in the machine. If the program is loaded again from the CAM file, it is gone.',
+        },
+        {
+          q: 'A setter types the length of a new tool a few millimetres too short in an offset. What does the machine do?',
+          options: ['It reports an error straight away', 'It corrects that itself on the first cut', 'It stops before the part', 'It thinks the tool is shorter and goes too deep'],
+          answer: 'It thinks the tool is shorter and goes too deep',
+          why: 'The machine trusts the typed length. If it is too short, the tool goes down too far.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each code or letter to its meaning.',
+          kind: 'match',
+          pairs: [
+            ['G00', 'Rapid move, travelling without cutting'],
+            ['G01', 'Straight cut at feed'],
+            ['M06', 'Change the tool'],
+            ['S', 'Spindle speed'],
+          ],
+          why: 'G00 travels without cutting, G01 cuts straight, M06 changes the tool and S sets the speed.',
+        },
+        {
+          q: 'Put in the right order what a careful setter does after a changeover.',
+          kind: 'order',
+          items: ['Measure and enter the zero point and tool offsets', 'Run the program in single block with slow rapids', 'Measure the first part in full', 'Start the series'],
+          why: 'First get the offsets right, then dry-run the program safely, then check the first part and only then the series.',
         },
       ],
       situation: {
@@ -1893,24 +1983,81 @@ export default {
           why: 'G01 stays active until another motion code replaces it. A line with only coordinates repeats the last motion.',
         },
       ],
-      teach: [
-        'A program is a list of lines; each line is called a block. The control reads them from top to bottom, one block at a time. A block starts with a line number (N10, N20) and holds a few words: a letter plus a number.\n\nG-words say how to move, X, Y and Z say where to. F is the feed (in mm/min on a mill), S the spindle speed in rpm, T the tool number.',
-        'Most codes are modal: they stay active until another code of the same group replaces them. Write G01 once, and every following line with only coordinates is also a straight cut at the same F. That keeps programs short, but you must read upwards to know what a line does.\n\nG90 switches on absolute programming: X20 means 20 mm from the zero point (G54). G91 switches on incremental programming: X20 means 20 mm further from where the tool is now. Mixing them up is a classic crash.',
-        'The motion codes: G00 a rapid move, as fast as the machine can go and never in the material; G01 a straight cut at feed F; G02 an arc clockwise and G03 anticlockwise, with R the radius.\n\nAn M-code is a machine switch: M03 spindle on clockwise, M05 spindle stop, M06 tool change, M08 coolant on, M09 coolant off, M30 end of program. Every control has extras, but these basics follow ISO 6983 and are the same almost everywhere.',
-        'How a setter reads a new program: first the top (which work offset, which tools, which speeds), then the first moves of each tool, asking every time: where is the tool now, and where will it go?\n\nThe dangerous lines are rapid moves near the part. A G00 to Z2, 2 mm above the part, is fine; a G00 to Z-3 goes into the material at full speed. That is why the setter watches the distance-to-go (the distance left in the current move) on the screen during the first run.',
+      parts: [
+        {
+          id: 'words',
+          title: 'Words and blocks',
+          teach: [
+            'A program is a list of lines; each line is called a block. The control reads them from top to bottom, one block at a time. A block starts with a line number (N10, N20) and holds a few words: a letter plus a number.\n\nG-words say how to move, X, Y and Z say where to. F is the feed (in mm/min on a mill), S the spindle speed in rpm, T the tool number.',
+          ],
+          why: [
+            'The control reads each line from top to bottom. Each word is a letter that says what it is and a number that gives the value, so F640 says that the feed is 640.',
+          ],
+          simpler: [
+            'Think of an order at the coffee bar: ‘cappuccino, large, oat milk’. Each word has a fixed place: what, which size, which milk. A word in a block is likewise a letter that says what it is, followed by a number.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'modal',
+          title: 'Modal codes and absolute',
+          teach: [
+            'Most codes are modal: they stay active until another code of the same group replaces them. Write G01 once, and every following line with only coordinates is also a straight cut at the same F. That keeps programs short, but you must read upwards to know what a line does.\n\nG90 switches on absolute programming: X20 means 20 mm from the zero point (G54). G91 switches on incremental programming: X20 means 20 mm further from where the tool is now. Mixing them up is a classic crash.',
+          ],
+          why: [
+            'A modal code stays set until another from the same group replaces it. With G91 a coordinate counts from where the tool is now, with G90 from the zero point.',
+          ],
+          simpler: [
+            'Think of a radio that is tuned to a station. It keeps playing that station until you choose another, even if you do not touch it for a while. A modal code works exactly like that.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'codes',
+          title: 'Motion and M-codes',
+          teach: [
+            'The motion codes: G00 a rapid move, as fast as the machine can go and never in the material; G01 a straight cut at feed F; G02 an arc clockwise and G03 anticlockwise, with R the radius.\n\nAn M-code is a machine switch: M03 spindle on clockwise, M05 spindle stop, M06 tool change, M08 coolant on, M09 coolant off, M30 end of program. Every control has extras, but these basics follow ISO 6983 and are the same almost everywhere.',
+          ],
+          why: [
+            'G-codes determine how the tool moves, M-codes switch parts of the machine on or off. A rapid moves as fast as the machine can, so it must never end in the material.',
+          ],
+          simpler: [
+            'Think of a boat: the rudder and the engine decide how you sail, the switches for lamps and pump turn something on or off. G-codes are the steering, M-codes the switches.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'read',
+          title: 'Reading a program',
+          teach: [
+            'How a setter reads a new program: first the top (which work offset, which tools, which speeds), then the first moves of each tool, asking every time: where is the tool now, and where will it go?\n\nThe dangerous lines are rapid moves near the part. A G00 to Z2, 2 mm above the part, is fine; a G00 to Z-3 goes into the material at full speed. That is why the setter watches the distance-to-go (the distance left in the current move) on the screen during the first run.',
+          ],
+          why: [
+            'The tool does not guard itself. A rapid into the material therefore goes on at full speed, unless the setter sees on the first run that the distance-to-go is wrong and presses stop.',
+          ],
+          simpler: [
+            'Think of a traveller reading the route to a hotel on a map. At every turn they ask where they are now and where they are going. A setter reads a program in the same way.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'slot',
+          title: 'A slot in a steel plate',
+          example: {
+            kind: 'worked',
+            text: 'A slot in a steel plate, 3 mm deep, with a 10 mm end mill (tool 3). The program:\n\nN10 G90 G54\nN20 T3 M06\nN30 S3200 M03\nN40 G00 G43 H3 Z25 M08\nN50 X0 Y-10\nN60 G01 Z-3 F150\nN70 Y40 F640\nN80 G02 X20 Y60 R20\nN90 G00 Z25 M09\nN100 M30\n\nN10: absolute, from zero point G54. N20: tool 3 in. N30: 3,200 rpm, clockwise. N40: rapid to 25 mm above the part with the tool length switched on (the next level explains G43), coolant on. N50: rapid above the start. N60: feed down to 3 mm deep at 150 mm/min. N70: still G01, a straight cut of 50 mm (Y-10 to Y40) at 640 mm/min, assumed as 0.05 mm per tooth × 4 teeth × 3,200 rpm. N80: a quarter circle of radius 20 mm, clockwise. N90: up, coolant off. N100: end.\n\nOne thing to fix: N60 feeds 28 mm, from Z25 to Z-3, at 150 mm/min: 11 seconds, mostly through air. A G00 to Z2 first leaves 5 mm at feed: 2 seconds. On 2,000 parts that saves 9 × 2,000 = 18,000 seconds, 5 hours.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A slot in a steel plate, 3 mm deep, with a 10 mm end mill (tool 3). The program:\n\nN10 G90 G54\nN20 T3 M06\nN30 S3200 M03\nN40 G00 G43 H3 Z25 M08\nN50 X0 Y-10\nN60 G01 Z-3 F150\nN70 Y40 F640\nN80 G02 X20 Y60 R20\nN90 G00 Z25 M09\nN100 M30\n\nN10: absolute, from zero point G54. N20: tool 3 in. N30: 3,200 rpm, clockwise. N40: rapid to 25 mm above the part with the tool length switched on (the next level explains G43), coolant on. N50: rapid above the start. N60: feed down to 3 mm deep at 150 mm/min. N70: still G01, a straight cut of 50 mm (Y-10 to Y40) at 640 mm/min, assumed as 0.05 mm per tooth × 4 teeth × 3,200 rpm. N80: a quarter circle of radius 20 mm, clockwise. N90: up, coolant off. N100: end.\n\nOne thing to fix: N60 feeds 28 mm, from Z25 to Z-3, at 150 mm/min: 11 seconds, mostly through air. A G00 to Z2 first leaves 5 mm at feed: 2 seconds. On 2,000 parts that saves 9 × 2,000 = 18,000 seconds, 5 hours.',
-      },
       said: 'What engineers say: “N60 feeds down all the way from twenty-five. Rapid to two first, you’re cutting air for nine seconds a part.”',
       recall: [
         {
-          q: 'A line says G01 Y40 F640. The tool starts at Y-10. How many seconds does this straight cut take?',
-          number: 4.7,
-          tolerance: 0.2,
-          unit: 's',
-          why: '50 mm / 640 mm/min = 0.078 minutes = 4.7 seconds.',
+          q: 'What does F640 say in the block G01 Y40 F640?',
+          options: ['The speed at which the spindle turns', 'The depth of the cut in the part', 'The feed: how fast the tool advances along the path', 'The number of the tool in the magazine'],
+          answer: 'The feed: how fast the tool advances along the path',
+          why: 'F is the feed, in mm/min on a milling machine. The speed has the letter S and the tool the letter T.',
         },
         {
           q: 'What does it mean that G01 is modal?',
@@ -1929,6 +2076,37 @@ export default {
           options: ['M08', 'G00 Z-3', 'S3200 M03', 'M30'],
           answer: 'G00 Z-3',
           why: 'G00 is a rapid move: if it ends inside the material, the tool goes in at full speed.',
+        },
+        {
+          q: 'Which code makes a block with only a Z value after a G00 cut at feed again?',
+          options: ['M03', 'G01', 'M30', 'G90'],
+          answer: 'G01',
+          why: 'G01 is the straight cut at feed and replaces the modal rapid G00. M-codes only switch parts and G90 is about the kind of coordinates.',
+        },
+        {
+          q: 'A program goes with G00 to Z-3 while the part lies at Z0. What is the result?',
+          options: ['The tool goes into the material at full speed', 'The machine cuts at feed down to the wanted depth', 'Nothing, because a rapid does not cut into material', 'The control gives an alarm and stops before the cut'],
+          answer: 'The tool goes into the material at full speed',
+          why: 'G00 moves as fast as the machine can and has no feed. If it ends in the material, the tool crashes into it at full speed.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each code to what it does.',
+          kind: 'match',
+          pairs: [
+            ['G90', 'Coordinates from the zero point'],
+            ['G91', 'Coordinates from the current position'],
+            ['M05', 'Spindle stop'],
+            ['M30', 'End of the program'],
+          ],
+          why: 'G90 and G91 differ in where a coordinate counts from, M05 stops the spindle and M30 closes the program.',
+        },
+        {
+          q: 'Put in the right order how a setter reads a new program.',
+          kind: 'order',
+          items: ['The header: zero point, tools and speeds', 'The first movements of each tool', 'The rapids close to the part', 'The distance-to-go on the first run'],
+          why: 'You start with the header, then look at how each tool begins, watch the dangerous rapids and monitor the distance-to-go on the first run.',
         },
       ],
       situation: {
@@ -1964,26 +2142,83 @@ export default {
           why: 'The program describes the part; the tables describe the tool. The control combines them.',
         },
       ],
-      teach: [
-        'The program describes the part, not the tool. The control adds the tool from tables, the offsets. Three matter. The work offset (G54 to G59) says where the part zero sits. Tool length compensation (G43 with an H number) adds how far each tool sticks out of the spindle. Cutter radius compensation (G41 left of the contour, G42 right, with a D number) shifts the path sideways by the tool radius.\n\nG49 and G40 switch them off again.',
-        'Why this split: the programmer writes the contour of the part once. If a new 10 mm end mill measures 9.98 mm, the setter enters radius 4.99 and the same program still makes the right size.\n\nOn top of each measured value sits a wear offset: a small correction the operator enters when sizes drift. A bore measures 0.01 mm small on diameter? He changes the radius wear by 0.005 mm, half the error, because a radius counts twice in a diameter.',
-        'A crash is the tool or spindle hitting the part, the fixture or the machine. Typical causes: a wrong number typed in (121.43 becomes 112.43), the wrong H number (tool 5 with the length of tool 3), the wrong work offset active (G55 while the part sits on G54), a tool in the wrong pocket of the magazine, or an incremental move where absolute was meant.\n\nThe common thread: a table that does not match reality. The program itself is usually fine.',
-        'What the process engineer decides: which numbers are typed by hand, and which are measured. A presetter, a measuring stand next to the machine, sends tool lengths to the control electronically; a touch probe in the spindle sets G54 itself; a tool setter in the machine checks the length after every tool change.\n\nEach automatic step removes a chance to mistype. The question for the engineer: which crashes did we have, and which step would have stopped each one?',
+      parts: [
+        {
+          id: 'three',
+          title: 'The three corrections',
+          teach: [
+            'The program describes the part, not the tool. The control adds the tool from tables, the offsets. Three matter. The work offset (G54 to G59) says where the part zero sits. Tool length compensation (G43 with an H number) adds how far each tool sticks out of the spindle. Cutter radius compensation (G41 left of the contour, G42 right, with a D number) shifts the path sideways by the tool radius.\n\nG49 and G40 switch them off again.',
+          ],
+          why: [
+            'The program knows only the shape of the part. Where it lies and how long and wide the tool is, is in tables that the control adds in while running.',
+          ],
+          simpler: [
+            'Think of a route planner for a lorry. The map is the same for everyone; how high and how wide the lorry is, is in a separate list. If you change that list, the map stays the same.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'split',
+          title: 'Why split them?',
+          teach: [
+            'Why this split: the programmer writes the contour of the part once. If a new 10 mm end mill measures 9.98 mm, the setter enters radius 4.99 and the same program still makes the right size.\n\nOn top of each measured value sits a wear offset: a small correction the operator enters when sizes drift. A bore measures 0.01 mm small on diameter? He changes the radius wear by 0.005 mm, half the error, because a radius counts twice in a diameter.',
+          ],
+          why: [
+            'The programmer describes the contour of the part, the setter the deviation of this particular tool. So for a cutter that deviates only a number has to change, not the whole program.',
+          ],
+          simpler: [
+            'Think of a glasses frame that is the same for everybody, while the optician adjusts only the strength of the lenses for each person. So the design stays the same and only the number that belongs to you changes.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'crash',
+          title: 'Where crashes come from',
+          teach: [
+            'A crash is the tool or spindle hitting the part, the fixture or the machine. Typical causes: a wrong number typed in (121.43 becomes 112.43), the wrong H number (tool 5 with the length of tool 3), the wrong work offset active (G55 while the part sits on G54), a tool in the wrong pocket of the magazine, or an incremental move where absolute was meant.\n\nThe common thread: a table that does not match reality. The program itself is usually fine.',
+          ],
+          why: [
+            'The machine carries out the table without thinking for itself. If a wrong length, a wrong H number or a wrong zero point is in it, the spindle moves exactly to the wrong place, even though the program is right.',
+          ],
+          simpler: [
+            'Think of kitchen scales that are not set to zero. Everything you weigh comes out wrong, even though the recipe is right. The error is in the zero setting, not in what you do.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'auto',
+          title: 'Automating the measuring',
+          teach: [
+            'What the process engineer decides: which numbers are typed by hand, and which are measured. A presetter, a measuring stand next to the machine, sends tool lengths to the control electronically; a touch probe in the spindle sets G54 itself; a tool setter in the machine checks the length after every tool change.\n\nEach automatic step removes a chance to mistype. The question for the engineer: which crashes did we have, and which step would have stopped each one?',
+          ],
+          why: [
+            'Every number that someone retypes is a chance of a typing error. If a device measures the value and sends it straight to the control, that chance disappears.',
+          ],
+          simpler: [
+            'Think of a supermarket where the till reads the price from a barcode instead of the cashier typing it in. The scanner makes no typing errors and always reads what is there.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'cell',
+          title: 'A cell with crashes',
+          example: {
+            kind: 'faded',
+            text: 'A cell had 6 crashes last year. Causes from the reports: 3 wrong tool lengths typed in, 2 wrong H numbers, 1 wrong work offset. Each crash cost on average €12,000 in repairs and lost machine hours (the shop’s own figure, stated as an assumption).\n\nProposal: a presetter that sends tool data to the control electronically, an assumed €25,000 including the link. It removes typed lengths and H-number mix-ups. It does nothing for the work offset.',
+            ask: 'Which crashes would it have prevented, what does that save a year, and how long is the payback?',
+            reveal: '3 + 2 = 5 of the 6 crashes: 5 × €12,000 = €60,000 a year. Payback: €25,000 / €60,000 = 0.42 years, about 5 months.\n\nThe sixth crash, the wrong work offset, needs another fix: setting the part zero with a touch probe, or a check at the start of the program that stops when the wrong offset is active. Also ask whether last year was typical: six crashes in one cell is a lot.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A cell had 6 crashes last year. Causes from the reports: 3 wrong tool lengths typed in, 2 wrong H numbers, 1 wrong work offset. Each crash cost on average €12,000 in repairs and lost machine hours (the shop’s own figure, stated as an assumption).\n\nProposal: a presetter that sends tool data to the control electronically, an assumed €25,000 including the link. It removes typed lengths and H-number mix-ups. It does nothing for the work offset.',
-        ask: 'Which crashes would it have prevented, what does that save a year, and how long is the payback?',
-        reveal: '3 + 2 = 5 of the 6 crashes: 5 × €12,000 = €60,000 a year. Payback: €25,000 / €60,000 = 0.42 years, about 5 months.\n\nThe sixth crash, the wrong work offset, needs another fix: setting the part zero with a touch probe, or a check at the start of the program that stops when the wrong offset is active. Also ask whether last year was typical: six crashes in one cell is a lot.',
-      },
       said: 'What engineers say: “The program was fine. It called H3 on tool 5, so it thought the drill was forty millimetres shorter. Link the presetter and nobody types lengths any more.”',
       recall: [
         {
-          q: 'A bore measures 0.016 mm too small on diameter. By how much do you change the radius wear offset, in mm (size only)?',
-          number: 0.008,
-          tolerance: 0.0005,
-          unit: 'mm',
-          why: 'A radius counts twice in a diameter: 0.016 / 2 = 0.008 mm.',
+          q: 'A bore measures too small on the diameter. Why do you adjust the radius offset by half of that error?',
+          options: ['A radius counts twice in a diameter', 'The measuring machine doubles the diameter', 'The control divides a correction by two', 'The tool wears evenly on two sides'],
+          answer: 'A radius counts twice in a diameter',
+          why: 'The diameter is two radii, so the error in the diameter is twice the error in the radius. Half of it in the radius offset restores the size.',
         },
         {
           q: 'What does G43 H5 do?',
@@ -2002,6 +2237,38 @@ export default {
           options: ['It makes the spindle faster', 'The same program makes the right size when a tool’s real radius differs from its nominal size', 'It prevents chatter', 'The customer requires it'],
           answer: 'The same program makes the right size when a tool’s real radius differs from its nominal size',
           why: 'The setter enters the real radius; the control shifts the path. No new program needed.',
+        },
+        {
+          q: 'Why does a presetter that sends tool lengths electronically help against crashes?',
+          options: ['It makes the cutting edge sharper', 'It makes the machine run faster', 'No length is retyped by hand any more', 'It picks the right tool from the magazine'],
+          answer: 'No length is retyped by hand any more',
+          why: 'A typed number is a chance of a typing error. A device that measures the length and sends it on removes that chance.',
+        },
+        {
+          q: 'A cell keeps crashing because of the wrong workpiece zero, while the lengths already arrive electronically. Which step fits best?',
+          options: ['Plan more setup hours', 'Have the zero point measured by a probe in the spindle', 'Buy a heavier spindle', 'Adjust the wear offsets more often'],
+          answer: 'Have the zero point measured by a probe in the spindle',
+          why: 'The probe touches the part and sets G54 itself, so nothing is retyped. The other steps do not touch the cause.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each code to its offset.',
+          kind: 'match',
+          pairs: [
+            ['G54', 'Workpiece zero'],
+            ['G43', 'Length offset on'],
+            ['G41', 'Radius offset left of the contour'],
+            ['G40', 'Radius offset off'],
+          ],
+          why: 'G54 gives the zero of the part, G43 adds the length, G41 shifts the path sideways and G40 switches that offset off again.',
+        },
+        {
+          q: 'Which of these errors can cause a crash when turning or milling? Choose all that apply.',
+          kind: 'all',
+          options: ['A wrongly typed tool length', 'A wrong H number', 'A program with short line numbers', 'A tool with a sharp cutting edge', 'The wrong zero point active'],
+          answers: ['A wrongly typed tool length', 'A wrong H number', 'The wrong zero point active'],
+          why: 'A wrong number in the table and a wrong zero point make the tool end up in the wrong place. Coating and chip thickness do not cause a crash.',
         },
       ],
       situation: {
@@ -2036,26 +2303,83 @@ export default {
           why: 'An hour on the machine costs the machine rate plus the setter, and the machine makes nothing else in that hour.',
         },
       ],
-      teach: [
-        'CAM software (computer-aided manufacturing) turns the 3D model into a toolpath: the route of the tool, with feeds and speeds, chosen by the programmer feature by feature. A pocket gets an adaptive roughing path, a hole a drilling cycle, a face a finishing pass.\n\nThen a post-processor translates that toolpath into the G-code dialect of one specific machine and control. Same part, two machines: two posts, two programs. A bad post is a hidden crash risk in every program it writes.',
-        'Simulation runs the posted G-code on a digital copy of the machine, with the fixture, the holders and the raw part. It shows collisions, cuts into clamps and material left behind, before the real machine sees the program.\n\nIt is only as good as its models: a fixture drawn 10 mm too low gives a clean simulation and a real crash. Ask whether the simulation runs the real G-code after the post, or only the CAM path.',
-        'Prove-out is the first real run of a new program: single block (the machine stops after every line), rapid moves slowed down, sometimes cutting air first. Then first-off approval: the first part fully measured, and the program released as proven. Edits made at the machine must go back into CAM, or the next repeat order starts with the old error.\n\nGood shops track how many hours prove-out takes per new program, and why. That shows whether the bottleneck is the programming or the trust in it.',
-        'What a manager weighs. Programming time grows with complexity and with the number of new parts; for small batches it can exceed the machine time. Levers: templates for recurring features, a validated post per machine, full-machine simulation, and a tool library in CAM that matches the real tool rack.\n\nCredible questions: how many hours of prove-out per new program? How many programs are edited at the machine and never fed back? Which machine has a post nobody trusts?',
+      parts: [
+        {
+          id: 'post',
+          title: 'CAM and the post processor',
+          teach: [
+            'CAM software (computer-aided manufacturing) turns the 3D model into a toolpath: the route of the tool, with feeds and speeds, chosen by the programmer feature by feature. A pocket gets an adaptive roughing path, a hole a drilling cycle, a face a finishing pass.\n\nThen a post-processor translates that toolpath into the G-code dialect of one specific machine and control. Same part, two machines: two posts, two programs. A bad post is a hidden crash risk in every program it writes.',
+          ],
+          why: [
+            'Every control speaks its own dialect of G-code. The CAM path itself is neutral and only the post converts it into the lines that exactly this machine understands.',
+          ],
+          simpler: [
+            'Think of a translator. The same text goes to every country, but each country gets it in its own language. A bad translator makes the same mistake in every translation.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'sim',
+          title: 'Simulation',
+          teach: [
+            'Simulation runs the posted G-code on a digital copy of the machine, with the fixture, the holders and the raw part. It shows collisions, cuts into clamps and material left behind, before the real machine sees the program.\n\nIt is only as good as its models: a fixture drawn 10 mm too low gives a clean simulation and a real crash. Ask whether the simulation runs the real G-code after the post, or only the CAM path.',
+          ],
+          why: [
+            'A simulation checks the program against a digital model, not against the real machine. If the model differs from reality, the simulation shows safe while the machine collides.',
+          ],
+          simpler: [
+            'Think of a flight simulator. Pilots practise in a replica cockpit. If the replica does not match the real aircraft, you learn habits that go wrong in the air.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'trial',
+          title: 'Trial running and release',
+          teach: [
+            'Prove-out is the first real run of a new program: single block (the machine stops after every line), rapid moves slowed down, sometimes cutting air first. Then first-off approval: the first part fully measured, and the program released as proven. Edits made at the machine must go back into CAM, or the next repeat order starts with the old error.\n\nGood shops track how many hours prove-out takes per new program, and why. That shows whether the bottleneck is the programming or the trust in it.',
+          ],
+          why: [
+            'With a new program nobody is sure that the simulation is right. Running line by line with slow rapids gives time to stop before the tool hits the material.',
+          ],
+          simpler: [
+            'Think of a theatre rehearsal before the premiere. The cast practises scene by scene, calmly, so that mistakes do not happen in front of a full house. Trial running is the rehearsal of the program in the same way.',
+          ],
+          ask: ['r0', 'r3', 'c0'],
+        },
+        {
+          id: 'manage',
+          title: 'What the manager weighs',
+          teach: [
+            'What a manager weighs. Programming time grows with complexity and with the number of new parts; for small batches it can exceed the machine time. Levers: templates for recurring features, a validated post per machine, full-machine simulation, and a tool library in CAM that matches the real tool rack.\n\nCredible questions: how many hours of prove-out per new program? How many programs are edited at the machine and never fed back? Which machine has a post nobody trusts?',
+          ],
+          why: [
+            'Programming time and trial-running time are costs per new part, and with small series they weigh heavily. Templates and a validated post reuse what already works, so those hours do not come back with every new part.',
+          ],
+          simpler: [
+            'Think of a restaurant that makes basic sauces in advance. Every new dish uses them again, so the cook does not have to think them up and try them out each time.',
+          ],
+          ask: ['r4', 'c1'],
+        },
+        {
+          id: 'toolshop',
+          title: 'A job shop',
+          example: {
+            kind: 'faded',
+            text: 'A job shop writes about 150 new programs a year. Today: CAM 4 hours per program (programmer at €70 an hour) and prove-out 2.5 hours on the machine (machine and setter together at €110 an hour). These are the shop’s own figures, stated as assumptions.\n\nProposal: full-machine simulation software at an assumed €20,000 a year including support. The shop expects prove-out to drop to 1 hour, while CAM time rises by 0.25 hours to run the simulation.',
+            ask: 'What does it save a year, net of the extra programming time, and is it worth the €20,000?',
+            reveal: 'Machine: 1.5 hours × 150 × €110 = €24,750 saved. Programmer: 0.25 × 150 × €70 = €2,625 extra. Net €22,125 a year against €20,000: only €2,125 ahead on hours alone.\n\nSo the case rests on two other things: the crashes it prevents, and the 225 machine hours it frees (1.5 × 150), which only count if there is work for them. Ask for last year’s crash cost before deciding.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A job shop writes about 150 new programs a year. Today: CAM 4 hours per program (programmer at €70 an hour) and prove-out 2.5 hours on the machine (machine and setter together at €110 an hour). These are the shop’s own figures, stated as assumptions.\n\nProposal: full-machine simulation software at an assumed €20,000 a year including support. The shop expects prove-out to drop to 1 hour, while CAM time rises by 0.25 hours to run the simulation.',
-        ask: 'What does it save a year, net of the extra programming time, and is it worth the €20,000?',
-        reveal: 'Machine: 1.5 hours × 150 × €110 = €24,750 saved. Programmer: 0.25 × 150 × €70 = €2,625 extra. Net €22,125 a year against €20,000: only €2,125 ahead on hours alone.\n\nSo the case rests on two other things: the crashes it prevents, and the 225 machine hours it frees (1.5 × 150), which only count if there is work for them. Ask for last year’s crash cost before deciding.',
-      },
       said: 'What engineers say: “The post was fine, the fixture model wasn’t. Simulation said clean, and we hit the clamp on the second operation.”',
       recall: [
         {
-          q: 'Prove-out drops from 3 hours to 1 hour per program, for 80 new programs a year, with machine and setter at €100 an hour. What does that save a year, in €?',
-          number: 16000,
-          tolerance: 1,
-          unit: '€',
-          why: '2 hours × 80 programs × €100 = €16,000.',
+          q: 'Why does a setter run a new program line by line with slow rapids first?',
+          options: ['To run the tool in gently on the machine', 'To replace the simulation of the path', 'Because the control will not start a new program otherwise', 'To stop an error before the tool touches the material'],
+          answer: 'To stop an error before the tool touches the material',
+          why: 'A new program has never really run before. With slow steps the setter has time to press stop if a movement is wrong.',
         },
         {
           q: 'What does a post-processor do?',
@@ -2074,6 +2398,37 @@ export default {
           options: ['Nothing, the control remembers', 'The CAM program is posted again and the old error returns', 'The post-processor corrects it', 'The simulation catches it automatically'],
           answer: 'The CAM program is posted again and the old error returns',
           why: 'The master is in CAM; an edit only at the machine is lost at the next post.',
+        },
+        {
+          q: 'A company keeps track of how many hours of trial running each new program takes. What does that show?',
+          options: ['Whether programming is the bottleneck, or the trust in the programs', 'How fast the machine can run after the programming', 'Which operator does the trial running fastest', 'How long the tools last in the machine'],
+          answer: 'Whether programming is the bottleneck, or the trust in the programs',
+          why: 'Many trial-run hours point to programs nobody trusts, or to a process that finds errors only at the machine. That is where the improvement lies.',
+        },
+        {
+          q: 'A job shop mostly makes small series, with many new parts. Which measure lowers the cost per program the most?',
+          options: ['Make the operators run the program faster', 'Let the spindle turn faster while milling', 'Templates for recurring shapes and a trusted post', 'Switch off the simulation for small programs'],
+          answer: 'Templates for recurring shapes and a trusted post',
+          why: 'With small series programming and trial running weigh the most. Reusing what already works often cuts those hours, unlike a faster spindle.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of a new program in the right order.',
+          kind: 'order',
+          items: ['Create the path in CAM', 'Post to the machine’s G-code', 'Simulate on the digital model', 'Trial run on the machine'],
+          why: 'First the path, then the post for this machine, then the simulation of that real G-code and last the trial on the machine.',
+        },
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Tool path', 'The route of the tool from CAM'],
+            ['Post processor', 'Translator to a machine’s G-code'],
+            ['Simulation', 'Check against a digital model'],
+            ['Trial running', 'The first real run, line by line'],
+          ],
+          why: 'The path comes from CAM, the post translates it, the simulation tests it digitally and the trial run tests it for real.',
         },
       ],
       situation: {

@@ -1807,6 +1807,34 @@
       "causes",
       "manager",
       "pump"
+    ],
+    "eng.machining.cnc": [
+      "cnc",
+      "zero",
+      "first",
+      "master",
+      "flange"
+    ],
+    "eng.machining.gcode": [
+      "words",
+      "modal",
+      "codes",
+      "read",
+      "slot"
+    ],
+    "eng.machining.offsets": [
+      "three",
+      "split",
+      "crash",
+      "auto",
+      "cell"
+    ],
+    "eng.machining.cam": [
+      "post",
+      "sim",
+      "trial",
+      "manage",
+      "toolshop"
     ]
   }
 }

@@ -38,6 +38,7 @@
     "eng.gridplanning.investment#r0": "2033 minus 8 years = 2025 start-year sum, now: how the latest start year follows (count back from the ready date with the lead time)",
     "eng.gridplanning.execution#r0": "8 x 3 x 45 = 1,080 jobs sum, now: what sets how many jobs a preparation team finishes per year (people, jobs per week and working weeks, less rework)",
     "eng.machining.cutting#r0": "1,194 rpm sum (150 x 1,000 / (pi x 40)), now: what happens to the spindle speed when the diameter gets smaller at the same cutting speed (it goes up)",
-    "eng.machining.cutting#r1": "30 s cut-time sum (100 mm / (0.2 mm/rev x 1,000 rpm)), now: what a higher feed does to the time of a pass at the same spindle speed (it gets shorter)"
+    "eng.machining.cutting#r1": "30 s cut-time sum (100 mm / (0.2 mm/rev x 1,000 rpm)), now: what a higher feed does to the time of a pass at the same spindle speed (it gets shorter)",
+    "eng.machining.cnc#r0": "4,172 euro scrap sum (149 x 28), now: why the first piece is measured in full before the series runs (an error repeats on every part, so one scrapped piece is the most you lose)"
   }
 }

@@ -1820,25 +1820,84 @@ export default {
           why: 'Een machine doet precies wat je zegt. Eén fout getal in een omstelling herhaalt zich op elk stuk tot iemand het controleert.',
         },
       ],
-      teach: [
-        'CNC (computer numerical control) betekent dat een computer de motoren van de machine aanstuurt, volgens een programma. De spil is de draaiende as die het werkstuk (draaibank) of het gereedschap (freesmachine) vasthoudt, aangedreven door een motor van meestal 10 tot 40 kW.\n\nOp een draaibank bepaalt X de diameter en loopt Z langs de spil. Op een freesmachine bewegen X en Y de tafel en beweegt Z de spil op en neer; een vierde en vijfde as draaien het werkstuk of de spilkop.',
-        'Het programma is G-code: een lijst korte commando’s. G00 is een ijlgang (snel verplaatsen, niet snijden), G01 een rechte snede, G02 en G03 cirkelbogen. M03 start de spil, M08 de koeling (de koelvloeistof), M06 wisselt het gereedschap. F is de voeding (hoe snel het gereedschap opschuift), S het toerental van de spil, T het gereedschap.\n\nDe meeste programma’s maak je in CAM-software (computer-aided manufacturing), die het 3D-model van het onderdeel omzet in G-code. Dat gaat naar de besturing, de computer op de machine (Fanuc, Siemens, Heidenhain).',
-        'Nulpunten. Het machinenulpunt is een vaste thuispositie. Het werkstuknulpunt (G54) vertelt de machine waar het werkstuk op de tafel ligt. Een gereedschapscorrectie bewaart de lengte en radius van een gereedschap, want elk gereedschap steekt anders uit.\n\nDe insteller meet die getallen en typt ze in; samen heten ze de offsets. De meeste crashes (gereedschap raakt werkstuk of klemmen) en afgekeurde eerste stukken komen door verkeerde offsets, niet door verkeerde programma’s.',
-        'Vóór de eerste snede laat een zorgvuldige insteller een nieuw programma in enkelregel lopen (één regel per druk op de knop), met de ijlgang langzamer gezet en een hand op de stopknop.\n\nDan de eerste-stukcontrole: na elke omstelling, programmawijziging of gereedschapswissel meet je het eerste stuk volledig voordat de serie draait. Veel bedrijven controleren ook het laatste stuk. Het kost 10 tot 20 minuten en kan een serie van 200 foute stukken voorkomen.',
-        'Waar engineers over steggelen: wijzigingen aan de machine. Als een insteller een programma op de besturing repareert en die fix komt nooit terug in het CAM-bestand, keert de oude fout terug bij de volgende herhaalorder.\n\nGoede vragen: is dit programma beproefd, dus al eerder zonder problemen gedraaid? Waar staat de masterversie? Hoeveel crashes vorig jaar, en wat kostten ze? Een spilcrash kan €5.000 tot €30.000 aan reparatie kosten, plus dagen tot weken stilstand.',
+      parts: [
+        {
+          id: 'cnc',
+          title: 'Machine, assen en G-code',
+          teach: [
+            'CNC (computer numerical control) betekent dat een computer de motoren van de machine aanstuurt, volgens een programma. De spil is de draaiende as die het werkstuk (draaibank) of het gereedschap (freesmachine) vasthoudt, aangedreven door een motor van meestal 10 tot 40 kW.\n\nOp een draaibank bepaalt X de diameter en loopt Z langs de spil. Op een freesmachine bewegen X en Y de tafel en beweegt Z de spil op en neer; een vierde en vijfde as draaien het werkstuk of de spilkop.',
+            'Het programma is G-code: een lijst korte commando’s. G00 is een ijlgang (snel verplaatsen, niet snijden), G01 een rechte snede, G02 en G03 cirkelbogen. M03 start de spil, M08 de koeling (de koelvloeistof), M06 wisselt het gereedschap. F is de voeding (hoe snel het gereedschap opschuift), S het toerental van de spil, T het gereedschap.\n\nDe meeste programma’s maak je in CAM-software (computer-aided manufacturing), die het 3D-model van het onderdeel omzet in G-code. Dat gaat naar de besturing, de computer op de machine (Fanuc, Siemens, Heidenhain).',
+          ],
+          why: [
+            'De besturing leest het programma regel voor regel en zet elke regel om in beweging van de motoren. De assen hebben vaste richtingen, dus een code als X of Z betekent op elke machine hetzelfde.',
+            'CAM-software rekent uit waar de snijkant moet lopen en schrijft dat uit als regels G-code. De besturing hoeft zelf niets te bedenken, hij voert alleen de lijst uit.',
+          ],
+          simpler: [
+            'Denk aan een pianola. De papieren rol met gaatjes bepaalt welke toets wanneer wordt aangeslagen. De machine doet alleen wat de rol voorschrijft. Zo is de G-code de rol voor de machine.',
+            'Denk aan een choreograaf die de danspassen opschrijft, waarna de dansers ze uitvoeren. De CAM-software schrijft het pad op, de besturing is de danser die het uitvoert.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'zero',
+          title: 'Nulpunten en offsets',
+          teach: [
+            'Nulpunten. Het machinenulpunt is een vaste thuispositie. Het werkstuknulpunt (G54) vertelt de machine waar het werkstuk op de tafel ligt. Een gereedschapscorrectie bewaart de lengte en radius van een gereedschap, want elk gereedschap steekt anders uit.\n\nDe insteller meet die getallen en typt ze in; samen heten ze de offsets. De meeste crashes (gereedschap raakt werkstuk of klemmen) en afgekeurde eerste stukken komen door verkeerde offsets, niet door verkeerde programma’s.',
+          ],
+          why: [
+            'De machine weet alleen waar haar eigen as staat, niet waar het werkstuk ligt of hoe lang het gereedschap is. Die twee getallen worden met de hand gemeten en ingetypt, dus daar sluipen de fouten in.',
+          ],
+          simpler: [
+            'Denk aan een navigatie-app. Hij weet waar de satelliet je ziet, maar niet dat je voor het verkeerde huisnummer staat als jij het adres verkeerd intypt. Zo vertrouwt de machine op de ingetypte offsets.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'first',
+          title: 'De eerste-stukcontrole',
+          teach: [
+            'Vóór de eerste snede laat een zorgvuldige insteller een nieuw programma in enkelregel lopen (één regel per druk op de knop), met de ijlgang langzamer gezet en een hand op de stopknop.\n\nDan de eerste-stukcontrole: na elke omstelling, programmawijziging of gereedschapswissel meet je het eerste stuk volledig voordat de serie draait. Veel bedrijven controleren ook het laatste stuk. Het kost 10 tot 20 minuten en kan een serie van 200 foute stukken voorkomen.',
+          ],
+          why: [
+            'Een fout in instelling, gereedschap of programma herhaalt zich op elk stuk van de serie. Meet je het eerste stuk meteen, dan gaat hooguit dat ene stuk verloren in plaats van de hele serie.',
+          ],
+          simpler: [
+            'Denk aan een kok die een lepel soep proeft voordat de hele pan wordt opgediend. Zit er te veel zout in, dan merkt hij dat meteen en is niet de hele pan verpest.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'master',
+          title: 'De masterversie',
+          teach: [
+            'Waar engineers over steggelen: wijzigingen aan de machine. Als een insteller een programma op de besturing repareert en die fix komt nooit terug in het CAM-bestand, keert de oude fout terug bij de volgende herhaalorder.\n\nGoede vragen: is dit programma beproefd, dus al eerder zonder problemen gedraaid? Waar staat de masterversie? Hoeveel crashes vorig jaar, en wat kostten ze? Een spilcrash kan €5.000 tot €30.000 aan reparatie kosten, plus dagen tot weken stilstand.',
+          ],
+          why: [
+            'Een fix die alleen op de besturing is gemaakt, staat niet in het CAM-bestand. Bij de volgende order wordt het programma opnieuw uit CAM gegenereerd, en dan komt de oude fout terug.',
+          ],
+          simpler: [
+            'Denk aan een gebruiksaanwijzing waarin je een fout met de hand verbetert, terwijl de fabriek hetzelfde boekje opnieuw laat drukken. De verbetering is weg zodra de nieuwe oplage komt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'flange',
+          title: 'Een verkeerde boorlengte',
+          example: {
+            kind: 'worked',
+            text: 'Een insteller begint aan een order van 200 flenzen. Hij zet G54 door de bek van de bankschroef (een klem met twee bekken) af te tasten met een taster, een meetpen in de spil.\n\nVoor gereedschap 5, een boor, typt hij een lengte van 112,43 mm in plaats van 121,43. De machine denkt dat de boor 9 mm korter is dan hij is, dus hij boort 9 mm dieper.\n\nDe eerste-stukcontrole vindt een gat dat 9 mm te diep is: één stuk afgekeurd, €35. Zonder die controle: 200 × €35 = €7.000 afkeur, en als het gat net boven een dunne bodem moet stoppen, misschien een gebroken boor en een beschadigde mal (de houder die voor dit werkstuk gemaakt is).',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een insteller begint aan een order van 200 flenzen. Hij zet G54 door de bek van de bankschroef (een klem met twee bekken) af te tasten met een taster, een meetpen in de spil.\n\nVoor gereedschap 5, een boor, typt hij een lengte van 112,43 mm in plaats van 121,43. De machine denkt dat de boor 9 mm korter is dan hij is, dus hij boort 9 mm dieper.\n\nDe eerste-stukcontrole vindt een gat dat 9 mm te diep is: één stuk afgekeurd, €35. Zonder die controle: 200 × €35 = €7.000 afkeur, en als het gat net boven een dunne bodem moet stoppen, misschien een gebroken boor en een beschadigde mal (de houder die voor dit werkstuk gemaakt is).',
-      },
       said: 'Wat engineers zeggen: “Eerste stuk is goed, serie mag draaien. Maar check de lengte van T5 de volgende keer even dubbel, dat is de tweede tikfout deze maand.”',
       recall: [
         {
-          q: 'Een serie is 150 stuks; elk afgekeurd stuk kost €28. Zonder controle zou een verkeerde offset de hele serie afkeuren. De eerste-stukcontrole vangt hem op stuk 1, dat verloren gaat. Hoeveel afkeurkosten voorkomt de controle, in €?',
-          number: 4172,
-          tolerance: 1,
-          unit: '€',
-          why: 'Alleen het eerste stuk gaat verloren: 149 × €28 = €4.172 bespaard.',
+          q: 'Waarom meet je het eerste stuk volledig voordat de serie draait?',
+          options: ['Omdat de klant het eerste stuk wil beoordelen', 'Omdat een nieuw programma vaak fouten in de besturing bevat', 'Omdat een fout zich op elk stuk herhaalt en je zo hooguit één stuk verliest', 'Om de machine op te warmen voor de serie'],
+          answer: 'Omdat een fout zich op elk stuk herhaalt en je zo hooguit één stuk verliest',
+          why: 'Een verkeerde instelling of correctie werkt op elk stuk door. Vind je haar bij stuk 1, dan is de schade een stuk in plaats van de hele serie.',
         },
         {
           q: 'Wat vertelt G54 aan de machine?',
@@ -1857,6 +1916,37 @@ export default {
           options: ['Een verkeerd werkstuknulpunt of gereedschapscorrectie', 'Een bug in de CAM-software', 'Verkeerd materiaal', 'Een versleten spillager (het lager waarin de spil draait)'],
           answer: 'Een verkeerd werkstuknulpunt of gereedschapscorrectie',
           why: 'Offsets worden bij elke omstelling met de hand gemeten en ingetypt; beproefde programma’s kloppen meestal.',
+        },
+        {
+          q: 'Een insteller verbetert een programma op de besturing, maar past het CAM-bestand niet aan. Wat gebeurt er waarschijnlijk bij de volgende herhaalorder?',
+          options: ['De oude fout komt terug, omdat het programma opnieuw uit CAM komt', 'Niets, de besturing onthoudt de fix en de volgende order is goed', 'De besturing geeft een alarm omdat de versies niet gelijk zijn', 'De spil loopt sneller doordat het programma korter wordt'],
+          answer: 'De oude fout komt terug, omdat het programma opnieuw uit CAM komt',
+          why: 'De fix stond alleen in de machine. Wordt het programma opnieuw uit het CAM-bestand geladen, dan is hij weg.',
+        },
+        {
+          q: 'Een insteller typt de lengte van een nieuw gereedschap bij een offset een paar millimeter te kort. Wat doet de machine?',
+          options: ['Ze meldt direct een fout in het gereedschap', 'Ze corrigeert dat zelf bij de eerste snede', 'Ze stopt voor het werkstuk', 'Ze denkt dat het gereedschap korter is en gaat te diep'],
+          answer: 'Ze denkt dat het gereedschap korter is en gaat te diep',
+          why: 'De machine vertrouwt op de ingetypte lengte. Is die te kort, dan gaat het gereedschap te ver omlaag.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke code of letter aan zijn betekenis.',
+          kind: 'match',
+          pairs: [
+            ['G00', 'Ijlgang, snel verplaatsen zonder te snijden'],
+            ['G01', 'Rechte snede op voeding'],
+            ['M06', 'Gereedschap wisselen'],
+            ['S', 'Toerental van de spil'],
+          ],
+          why: 'G00 verplaatst zonder te snijden, G01 snijdt rechtdoor, M06 wisselt het gereedschap en S zet het toerental.',
+        },
+        {
+          q: 'Zet in de goede volgorde wat een zorgvuldige insteller na een omstelling doet.',
+          kind: 'order',
+          items: ['Nulpunt en gereedschapscorrecties meten en invoeren', 'Het programma in enkelregel draaien met trage ijlgang', 'Het eerste stuk volledig meten', 'De serie starten'],
+          why: 'Eerst de offsets goed zetten, dan het programma veilig proefdraaien, dan het eerste stuk controleren en pas daarna de serie.',
         },
       ],
       situation: {
@@ -1893,24 +1983,81 @@ export default {
           why: 'G01 blijft actief tot een andere bewegingscode hem vervangt. Een regel met alleen coördinaten herhaalt de laatste beweging.',
         },
       ],
-      teach: [
-        'Een programma is een lijst regels; elke regel heet een programmaregel (block). De besturing leest ze van boven naar beneden, één regel tegelijk. Een regel begint met een regelnummer (N10, N20) en bevat een paar woorden: een letter plus een getal.\n\nG-woorden zeggen hoe er bewogen wordt, X, Y en Z waarheen. F is de voeding (op een freesmachine in mm/min), S het toerental in omw/min, T het gereedschapsnummer.',
-        'De meeste codes zijn modaal: ze blijven actief tot een andere code uit dezelfde groep ze vervangt. Schrijf één keer G01, en elke volgende regel met alleen coördinaten is ook een rechte snede met dezelfde F. Dat houdt programma’s kort, maar je moet terug omhoog lezen om te weten wat een regel doet.\n\nG90 zet absoluut programmeren aan: X20 betekent 20 mm vanaf het nulpunt (G54). G91 zet incrementeel programmeren aan: X20 betekent 20 mm verder dan waar het gereedschap nu is. Die twee verwarren is een klassieke crash.',
-        'De bewegingscodes: G00 een ijlgang, zo snel als de machine kan en nooit in het materiaal; G01 een rechte snede op voeding F; G02 een cirkelboog met de klok mee en G03 tegen de klok in, met R de straal.\n\nEen M-functie is een schakelaar van de machine: M03 spil aan met de klok mee, M05 spil stop, M06 gereedschapswissel, M08 koeling aan, M09 koeling uit, M30 einde programma. Elke besturing heeft extra’s, maar deze basis volgt ISO 6983 en is bijna overal gelijk.',
-        'Zo leest een insteller een nieuw programma: eerst de kop (welk nulpunt, welke gereedschappen, welke toerentallen), dan de eerste bewegingen van elk gereedschap, met steeds de vraag: waar staat het gereedschap nu, en waar gaat het heen?\n\nDe gevaarlijke regels zijn ijlgangen vlak bij het werkstuk. Een G00 naar Z2, 2 mm boven het werkstuk, is prima; een G00 naar Z-3 gaat op volle snelheid het materiaal in. Daarom kijkt de insteller bij de eerste run naar de restweg (distance-to-go): hoe ver de huidige beweging nog moet.',
+      parts: [
+        {
+          id: 'words',
+          title: 'Woorden en regels',
+          teach: [
+            'Een programma is een lijst regels; elke regel heet een programmaregel (block). De besturing leest ze van boven naar beneden, één regel tegelijk. Een regel begint met een regelnummer (N10, N20) en bevat een paar woorden: een letter plus een getal.\n\nG-woorden zeggen hoe er bewogen wordt, X, Y en Z waarheen. F is de voeding (op een freesmachine in mm/min), S het toerental in omw/min, T het gereedschapsnummer.',
+          ],
+          why: [
+            'De besturing leest elke regel van boven naar beneden. Elk woord bestaat uit een letter die zegt wat het is en een getal dat de waarde geeft, dus F640 zegt dat de voeding 640 is.',
+          ],
+          simpler: [
+            'Denk aan een bestelling bij de koffiebar: ‘cappuccino, groot, havermelk’. Elk woord heeft een vaste plek: wat, welke maat, welke melk. Een woord in een regel is ook zo: een letter die zegt wat het is, met een getal erachter.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'modal',
+          title: 'Modale codes en absoluut',
+          teach: [
+            'De meeste codes zijn modaal: ze blijven actief tot een andere code uit dezelfde groep ze vervangt. Schrijf één keer G01, en elke volgende regel met alleen coördinaten is ook een rechte snede met dezelfde F. Dat houdt programma’s kort, maar je moet terug omhoog lezen om te weten wat een regel doet.\n\nG90 zet absoluut programmeren aan: X20 betekent 20 mm vanaf het nulpunt (G54). G91 zet incrementeel programmeren aan: X20 betekent 20 mm verder dan waar het gereedschap nu is. Die twee verwarren is een klassieke crash.',
+          ],
+          why: [
+            'Een modale code blijft staan tot een andere uit dezelfde groep hem vervangt. Bij G91 telt een coördinaat vanaf de plek waar het gereedschap nu staat, bij G90 vanaf het nulpunt.',
+          ],
+          simpler: [
+            'Denk aan een radio die op een zender staat. Hij blijft die zender spelen tot je een andere kiest, ook al raak je hem een tijd niet aan. Een modale code werkt precies zo.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'codes',
+          title: 'De bewegings- en M-codes',
+          teach: [
+            'De bewegingscodes: G00 een ijlgang, zo snel als de machine kan en nooit in het materiaal; G01 een rechte snede op voeding F; G02 een cirkelboog met de klok mee en G03 tegen de klok in, met R de straal.\n\nEen M-functie is een schakelaar van de machine: M03 spil aan met de klok mee, M05 spil stop, M06 gereedschapswissel, M08 koeling aan, M09 koeling uit, M30 einde programma. Elke besturing heeft extra’s, maar deze basis volgt ISO 6983 en is bijna overal gelijk.',
+          ],
+          why: [
+            'G-codes bepalen hoe het gereedschap beweegt, M-codes schakelen onderdelen van de machine aan of uit. Een ijlgang rijdt zo snel als de machine kan, dus hij hoort nooit in het materiaal te eindigen.',
+          ],
+          simpler: [
+            'Denk aan een boot: het roer en de motor bepalen hoe je vaart, de schakelaars voor lampen en pomp zetten iets aan of uit. G-codes zijn het sturen, M-codes de schakelaars.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'read',
+          title: 'Een programma lezen',
+          teach: [
+            'Zo leest een insteller een nieuw programma: eerst de kop (welk nulpunt, welke gereedschappen, welke toerentallen), dan de eerste bewegingen van elk gereedschap, met steeds de vraag: waar staat het gereedschap nu, en waar gaat het heen?\n\nDe gevaarlijke regels zijn ijlgangen vlak bij het werkstuk. Een G00 naar Z2, 2 mm boven het werkstuk, is prima; een G00 naar Z-3 gaat op volle snelheid het materiaal in. Daarom kijkt de insteller bij de eerste run naar de restweg (distance-to-go): hoe ver de huidige beweging nog moet.',
+          ],
+          why: [
+            'Het gereedschap bewaakt zichzelf niet. Een ijlgang het materiaal in gaat daarom op volle snelheid door, tenzij de insteller bij de eerste run ziet dat de restweg niet klopt en op stop drukt.',
+          ],
+          simpler: [
+            'Denk aan een reiziger die op een kaart de route naar een hotel leest. Hij vraagt zich bij elke afslag af waar hij nu is en waar hij heen gaat. Zo leest een insteller een programma.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'slot',
+          title: 'Een sleuf in een stalen plaat',
+          example: {
+            kind: 'worked',
+            text: 'Een sleuf in een stalen plaat, 3 mm diep, met een vingerfrees van 10 mm (gereedschap 3). Het programma:\n\nN10 G90 G54\nN20 T3 M06\nN30 S3200 M03\nN40 G00 G43 H3 Z25 M08\nN50 X0 Y-10\nN60 G01 Z-3 F150\nN70 Y40 F640\nN80 G02 X20 Y60 R20\nN90 G00 Z25 M09\nN100 M30\n\nN10: absoluut, vanaf nulpunt G54. N20: gereedschap 3 erin. N30: 3.200 omw/min, met de klok mee. N40: in ijlgang naar 25 mm boven het werkstuk, met de gereedschapslengte aan (het volgende niveau legt G43 uit), koeling aan. N50: ijlgang boven het startpunt. N60: op voeding naar 3 mm diep, 150 mm/min. N70: nog steeds G01, een rechte snede van 50 mm (Y-10 naar Y40) op 640 mm/min, aangenomen als 0,05 mm per tand × 4 tanden × 3.200 omw/min. N80: een kwart cirkel met straal 20 mm, met de klok mee. N90: omhoog, koeling uit. N100: einde.\n\nEén verbeterpunt: N60 gaat 28 mm op voeding, van Z25 naar Z-3, op 150 mm/min: 11 seconden, grotendeels door de lucht. Eerst een G00 naar Z2 laat 5 mm op voeding over: 2 seconden. Op 2.000 stuks scheelt dat 9 × 2.000 = 18.000 seconden, 5 uur.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een sleuf in een stalen plaat, 3 mm diep, met een vingerfrees van 10 mm (gereedschap 3). Het programma:\n\nN10 G90 G54\nN20 T3 M06\nN30 S3200 M03\nN40 G00 G43 H3 Z25 M08\nN50 X0 Y-10\nN60 G01 Z-3 F150\nN70 Y40 F640\nN80 G02 X20 Y60 R20\nN90 G00 Z25 M09\nN100 M30\n\nN10: absoluut, vanaf nulpunt G54. N20: gereedschap 3 erin. N30: 3.200 omw/min, met de klok mee. N40: in ijlgang naar 25 mm boven het werkstuk, met de gereedschapslengte aan (het volgende niveau legt G43 uit), koeling aan. N50: ijlgang boven het startpunt. N60: op voeding naar 3 mm diep, 150 mm/min. N70: nog steeds G01, een rechte snede van 50 mm (Y-10 naar Y40) op 640 mm/min, aangenomen als 0,05 mm per tand × 4 tanden × 3.200 omw/min. N80: een kwart cirkel met straal 20 mm, met de klok mee. N90: omhoog, koeling uit. N100: einde.\n\nEén verbeterpunt: N60 gaat 28 mm op voeding, van Z25 naar Z-3, op 150 mm/min: 11 seconden, grotendeels door de lucht. Eerst een G00 naar Z2 laat 5 mm op voeding over: 2 seconden. Op 2.000 stuks scheelt dat 9 × 2.000 = 18.000 seconden, 5 uur.',
-      },
       said: 'Wat engineers zeggen: “N60 voedt helemaal vanaf vijfentwintig naar beneden. Eerst in ijlgang naar twee, nu snijd je negen seconden per stuk lucht.”',
       recall: [
         {
-          q: 'Een regel zegt G01 Y40 F640. Het gereedschap begint op Y-10. Hoeveel seconden duurt deze rechte snede?',
-          number: 4.7,
-          tolerance: 0.2,
-          unit: 's',
-          why: '50 mm / 640 mm/min = 0,078 minuut = 4,7 seconden.',
+          q: 'Wat zegt F640 in de regel G01 Y40 F640?',
+          options: ['Het toerental waarmee de spil ronddraait', 'De diepte van de snede in het werkstuk', 'De voeding: hoe snel het gereedschap langs het pad opschuift', 'Het nummer van het gereedschap in het magazijn'],
+          answer: 'De voeding: hoe snel het gereedschap langs het pad opschuift',
+          why: 'F is de voeding, in mm/min op een freesmachine. Het toerental heeft de letter S en het gereedschap de letter T.',
         },
         {
           q: 'Wat betekent het dat G01 modaal is?',
@@ -1929,6 +2076,37 @@ export default {
           options: ['M08', 'G00 Z-3', 'S3200 M03', 'M30'],
           answer: 'G00 Z-3',
           why: 'G00 is een ijlgang: eindigt hij in het materiaal, dan gaat het gereedschap er op volle snelheid in.',
+        },
+        {
+          q: 'Welke code zet een regel met alleen een Z-waarde na een G00 weer op snijden op voeding?',
+          options: ['M03', 'G01', 'M30', 'G90'],
+          answer: 'G01',
+          why: 'G01 is de rechte snede op voeding en vervangt de modale ijlgang G00. M-codes schakelen alleen onderdelen en G90 gaat over het soort coördinaten.',
+        },
+        {
+          q: 'Een programma gaat met G00 naar Z-3 terwijl het werkstuk op Z0 ligt. Wat is het gevolg?',
+          options: ['Het gereedschap gaat op volle snelheid het materiaal in', 'De machine snijdt op voeding tot de gewenste diepte', 'Niets, want een ijlgang snijdt niet in materiaal', 'De besturing geeft een alarm en stopt voor de snede'],
+          answer: 'Het gereedschap gaat op volle snelheid het materiaal in',
+          why: 'G00 rijdt zo snel als de machine kan en kent geen voeding. Eindigt hij in het materiaal, dan botst het gereedschap er op volle snelheid in.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke code aan wat hij doet.',
+          kind: 'match',
+          pairs: [
+            ['G90', 'Coördinaten vanaf het nulpunt'],
+            ['G91', 'Coördinaten vanaf de huidige plek'],
+            ['M05', 'Spil stop'],
+            ['M30', 'Einde van het programma'],
+          ],
+          why: 'G90 en G91 verschillen in waar een coördinaat vandaan telt, M05 stopt de spil en M30 sluit het programma af.',
+        },
+        {
+          q: 'Zet in de goede volgorde hoe een insteller een nieuw programma leest.',
+          kind: 'order',
+          items: ['De kop: nulpunt, gereedschappen en toerentallen', 'De eerste bewegingen van elk gereedschap', 'De ijlgangen vlak bij het werkstuk', 'De restweg bij de eerste run'],
+          why: 'Je begint met de kop, kijkt dan per gereedschap hoe het begint, let op de gevaarlijke ijlgangen en bewaakt bij de eerste run de restweg.',
         },
       ],
       situation: {
@@ -1964,26 +2142,83 @@ export default {
           why: 'Het programma beschrijft het werkstuk; de tabellen beschrijven het gereedschap. De besturing combineert ze.',
         },
       ],
-      teach: [
-        'Het programma beschrijft het werkstuk, niet het gereedschap. De besturing voegt het gereedschap toe uit tabellen, de offsets. Drie tellen. Het werkstuknulpunt (G54 tot G59) zegt waar het nulpunt van het werkstuk ligt. De lengtecorrectie (G43 met een H-nummer) telt op hoe ver elk gereedschap uit de spil steekt. De radiuscorrectie (G41 links van de contour, G42 rechts, met een D-nummer) verschuift de baan zijwaarts met de straal van het gereedschap.\n\nG49 en G40 zetten ze weer uit.',
-        'Waarom die splitsing: de programmeur schrijft de contour van het werkstuk één keer. Meet een nieuwe vingerfrees van 10 mm 9,98 mm, dan voert de insteller straal 4,99 in en maakt hetzelfde programma nog steeds de goede maat.\n\nBovenop elke gemeten waarde zit een slijtagecorrectie: een kleine correctie die de operator invoert als maten verlopen. Meet een boring 0,01 mm te klein op de diameter? Dan past hij de radius aan met 0,005 mm, de helft van de fout, want een straal telt twee keer in een diameter.',
-        'Een crash is gereedschap of spil die het werkstuk, de mal of de machine raakt. Typische oorzaken: een fout ingetypt getal (121,43 wordt 112,43), het verkeerde H-nummer (gereedschap 5 met de lengte van gereedschap 3), het verkeerde nulpunt actief (G55 terwijl het werkstuk op G54 ligt), een gereedschap in de verkeerde plek van het magazijn, of een incrementele beweging waar absoluut bedoeld was.\n\nDe rode draad: een tabel die niet klopt met de werkelijkheid. Het programma zelf is meestal goed.',
-        'Wat de procesengineer beslist: welke getallen met de hand ingetypt worden, en welke gemeten. Een voorinstelapparaat (presetter), een meetopstelling naast de machine, stuurt gereedschapslengtes elektronisch naar de besturing; een taster in de spil zet G54 zelf; een gereedschapsmeter (tool setter) in de machine controleert de lengte na elke wissel.\n\nElke automatische stap haalt een kans op een tikfout weg. De vraag voor de engineer: welke crashes hadden we, en welke stap had elk ervan tegengehouden?',
+      parts: [
+        {
+          id: 'three',
+          title: 'De drie correcties',
+          teach: [
+            'Het programma beschrijft het werkstuk, niet het gereedschap. De besturing voegt het gereedschap toe uit tabellen, de offsets. Drie tellen. Het werkstuknulpunt (G54 tot G59) zegt waar het nulpunt van het werkstuk ligt. De lengtecorrectie (G43 met een H-nummer) telt op hoe ver elk gereedschap uit de spil steekt. De radiuscorrectie (G41 links van de contour, G42 rechts, met een D-nummer) verschuift de baan zijwaarts met de straal van het gereedschap.\n\nG49 en G40 zetten ze weer uit.',
+          ],
+          why: [
+            'Het programma kent alleen de vorm van het werkstuk. Waar dat ligt en hoe lang en breed het gereedschap is, staat in tabellen die de besturing er bij het lopen bij optelt.',
+          ],
+          simpler: [
+            'Denk aan een routeplanner voor een vrachtwagen. De kaart is voor iedereen gelijk; hoe hoog en hoe breed de wagen is, staat in een aparte lijst. Pas je die lijst aan, dan blijft de kaart dezelfde.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'split',
+          title: 'Waarom splitsen?',
+          teach: [
+            'Waarom die splitsing: de programmeur schrijft de contour van het werkstuk één keer. Meet een nieuwe vingerfrees van 10 mm 9,98 mm, dan voert de insteller straal 4,99 in en maakt hetzelfde programma nog steeds de goede maat.\n\nBovenop elke gemeten waarde zit een slijtagecorrectie: een kleine correctie die de operator invoert als maten verlopen. Meet een boring 0,01 mm te klein op de diameter? Dan past hij de radius aan met 0,005 mm, de helft van de fout, want een straal telt twee keer in een diameter.',
+          ],
+          why: [
+            'De programmeur beschrijft de contour van het werkstuk, de insteller de afwijking van dit ene gereedschap. Zo hoeft bij een afwijkende frees alleen een getal te veranderen en niet het hele programma.',
+          ],
+          simpler: [
+            'Denk aan een brilmontuur dat voor iedereen hetzelfde is, terwijl de opticien per persoon alleen de sterkte van de glazen aanpast. Zo blijft het ontwerp gelijk en verandert alleen het getal dat bij jou hoort.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'crash',
+          title: 'Waar crashes vandaan komen',
+          teach: [
+            'Een crash is gereedschap of spil die het werkstuk, de mal of de machine raakt. Typische oorzaken: een fout ingetypt getal (121,43 wordt 112,43), het verkeerde H-nummer (gereedschap 5 met de lengte van gereedschap 3), het verkeerde nulpunt actief (G55 terwijl het werkstuk op G54 ligt), een gereedschap in de verkeerde plek van het magazijn, of een incrementele beweging waar absoluut bedoeld was.\n\nDe rode draad: een tabel die niet klopt met de werkelijkheid. Het programma zelf is meestal goed.',
+          ],
+          why: [
+            'De machine voert de tabel uit zonder zelf na te denken. Staat er een verkeerde lengte, een verkeerd H-nummer of een verkeerd nulpunt, dan beweegt de spil precies naar de verkeerde plek, ook al klopt het programma.',
+          ],
+          simpler: [
+            'Denk aan een keukenweegschaal die niet op nul staat. Alles wat je weegt, komt verkeerd uit, terwijl het recept klopt. De fout zit in de nulstand, niet in wat je doet.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'auto',
+          title: 'Metingen automatiseren',
+          teach: [
+            'Wat de procesengineer beslist: welke getallen met de hand ingetypt worden, en welke gemeten. Een voorinstelapparaat (presetter), een meetopstelling naast de machine, stuurt gereedschapslengtes elektronisch naar de besturing; een taster in de spil zet G54 zelf; een gereedschapsmeter (tool setter) in de machine controleert de lengte na elke wissel.\n\nElke automatische stap haalt een kans op een tikfout weg. De vraag voor de engineer: welke crashes hadden we, en welke stap had elk ervan tegengehouden?',
+          ],
+          why: [
+            'Elk getal dat iemand overtikt, is een kans op een tikfout. Meet een apparaat de waarde en stuurt het die rechtstreeks naar de besturing, dan valt die kans weg.',
+          ],
+          simpler: [
+            'Denk aan een supermarkt waar de kassa de prijs uit een barcode leest in plaats van dat de kassier hem intypt. De scanner maakt geen tikfouten en leest altijd wat er staat.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'cell',
+          title: 'Een cel met crashes',
+          example: {
+            kind: 'faded',
+            text: 'Een cel had vorig jaar 6 crashes. Oorzaken volgens de rapporten: 3 keer een fout ingetypte gereedschapslengte, 2 keer een verkeerd H-nummer, 1 keer een verkeerd werkstuknulpunt. Elke crash kostte gemiddeld €12.000 aan reparatie en verloren machine-uren (het eigen cijfer van het bedrijf, als aanname).\n\nVoorstel: een voorinstelapparaat dat gereedschapsdata elektronisch naar de besturing stuurt, aangenomen €25.000 inclusief de koppeling. Het haalt ingetypte lengtes en verwisselde H-nummers weg. Voor het werkstuknulpunt doet het niets.',
+            ask: 'Welke crashes had het voorkomen, wat bespaart dat per jaar, en wat is de terugverdientijd?',
+            reveal: '3 + 2 = 5 van de 6 crashes: 5 × €12.000 = €60.000 per jaar. Terugverdientijd: €25.000 / €60.000 = 0,42 jaar, zo’n 5 maanden.\n\nDe zesde crash, het verkeerde nulpunt, vraagt een andere oplossing: het nulpunt zetten met een taster, of een controle aan het begin van het programma die stopt als het verkeerde nulpunt actief is. Vraag ook of vorig jaar normaal was: zes crashes in één cel is veel.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een cel had vorig jaar 6 crashes. Oorzaken volgens de rapporten: 3 keer een fout ingetypte gereedschapslengte, 2 keer een verkeerd H-nummer, 1 keer een verkeerd werkstuknulpunt. Elke crash kostte gemiddeld €12.000 aan reparatie en verloren machine-uren (het eigen cijfer van het bedrijf, als aanname).\n\nVoorstel: een voorinstelapparaat dat gereedschapsdata elektronisch naar de besturing stuurt, aangenomen €25.000 inclusief de koppeling. Het haalt ingetypte lengtes en verwisselde H-nummers weg. Voor het werkstuknulpunt doet het niets.',
-        ask: 'Welke crashes had het voorkomen, wat bespaart dat per jaar, en wat is de terugverdientijd?',
-        reveal: '3 + 2 = 5 van de 6 crashes: 5 × €12.000 = €60.000 per jaar. Terugverdientijd: €25.000 / €60.000 = 0,42 jaar, zo’n 5 maanden.\n\nDe zesde crash, het verkeerde nulpunt, vraagt een andere oplossing: het nulpunt zetten met een taster, of een controle aan het begin van het programma die stopt als het verkeerde nulpunt actief is. Vraag ook of vorig jaar normaal was: zes crashes in één cel is veel.',
-      },
       said: 'Wat engineers zeggen: “Het programma klopte. Hij riep H3 aan op gereedschap 5, dus hij dacht dat de boor veertig millimeter korter was. Koppel die presetter en niemand typt nog lengtes in.”',
       recall: [
         {
-          q: 'Een boring meet 0,016 mm te klein op de diameter. Met hoeveel pas je de slijtagecorrectie op de radius aan, in mm (alleen de grootte)?',
-          number: 0.008,
-          tolerance: 0.0005,
-          unit: 'mm',
-          why: 'Een straal telt twee keer in een diameter: 0,016 / 2 = 0,008 mm.',
+          q: 'Een boring meet te klein op de diameter. Waarom pas je de radiuscorrectie met de helft van die fout aan?',
+          options: ['Een straal telt twee keer mee in een diameter', 'De meetmachine rekent bij de diameter dubbel', 'De besturing deelt een correctie door twee', 'Het gereedschap slijt aan twee kanten gelijk'],
+          answer: 'Een straal telt twee keer mee in een diameter',
+          why: 'De diameter is twee stralen, dus de fout in de diameter is dubbel zo groot als de fout in de radius. De helft in de radiuscorrectie herstelt de maat.',
         },
         {
           q: 'Wat doet G43 H5?',
@@ -2002,6 +2237,38 @@ export default {
           options: ['De spil gaat er sneller door', 'Hetzelfde programma maakt de goede maat als de echte straal van een gereedschap afwijkt van de nominale maat', 'Het voorkomt chatter', 'De klant eist het'],
           answer: 'Hetzelfde programma maakt de goede maat als de echte straal van een gereedschap afwijkt van de nominale maat',
           why: 'De insteller voert de echte straal in; de besturing verschuift de baan. Geen nieuw programma nodig.',
+        },
+        {
+          q: 'Waarom helpt een voorinstelapparaat dat gereedschapslengtes elektronisch naar de besturing doorstuurt tegen crashes?',
+          options: ['Het maakt de snijkant scherper', 'Het laat de machine sneller draaien', 'Er wordt geen lengte meer met de hand overgetikt', 'Het kiest het goede gereedschap uit het magazijn'],
+          answer: 'Er wordt geen lengte meer met de hand overgetikt',
+          why: 'Een ingetypt getal is een kans op een tikfout. Een apparaat dat de lengte meet en doorstuurt, haalt die kans weg.',
+        },
+        {
+          q: 'Een cel houdt crashes door het verkeerde werkstuknulpunt, terwijl de lengtes al elektronisch binnenkomen. Welke stap past het best?',
+          options: ['Meer tijd plannen voor het meten van het gereedschap', 'Het nulpunt met een taster in de spil laten meten', 'Een zwaardere spil kopen voor de machine', 'De slijtagecorrecties vaker aanpassen in de tabel'],
+          answer: 'Het nulpunt met een taster in de spil laten meten',
+          why: 'De taster raakt het werkstuk aan en zet G54 zelf, dus er wordt niets overgetikt. De andere stappen raken de oorzaak niet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke code aan zijn correctie.',
+          kind: 'match',
+          pairs: [
+            ['G54', 'Werkstuknulpunt'],
+            ['G43', 'Lengtecorrectie aan'],
+            ['G41', 'Radiuscorrectie links van de contour'],
+            ['G40', 'Radiuscorrectie uit'],
+          ],
+          why: 'G54 geeft het nulpunt van het werkstuk, G43 telt de lengte op, G41 verschuift de baan zijwaarts en G40 zet die correctie weer uit.',
+        },
+        {
+          q: 'Welke van deze fouten kunnen bij het draaien of frezen een crash veroorzaken? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een verkeerd ingetypte gereedschapslengte', 'Een verkeerd H-nummer', 'Een programma met korte regelnummers', 'Een gereedschap met een scherpe snijkant', 'Het verkeerde nulpunt actief'],
+          answers: ['Een verkeerd ingetypte gereedschapslengte', 'Een verkeerd H-nummer', 'Het verkeerde nulpunt actief'],
+          why: 'Een verkeerd getal of nummer in de tabel en een verkeerd nulpunt laten het gereedschap op de verkeerde plek eindigen. Coating en spaandikte veroorzaken geen crash.',
         },
       ],
       situation: {
@@ -2036,26 +2303,83 @@ export default {
           why: 'Een uur op de machine kost het machinetarief plus de insteller, en de machine maakt in dat uur niets anders.',
         },
       ],
-      teach: [
-        'CAM-software (computer-aided manufacturing) maakt van het 3D-model een gereedschapsbaan: de route van het gereedschap, met voedingen en toerentallen, per vormelement gekozen door de programmeur. Een kamer krijgt een adaptieve voorbewerkingsbaan, een gat een boorcyclus, een vlak een nabewerkingssnede.\n\nDaarna vertaalt een postprocessor die baan naar het G-code-dialect van één specifieke machine en besturing. Zelfde onderdeel, twee machines: twee posts, twee programma’s. Een slechte post is een verborgen crashrisico in elk programma dat hij maakt.',
-        'Een simulatie draait de geposte G-code op een digitale kopie van de machine, met de mal, de houders en het ruwe werkstuk. Je ziet botsingen, sneden in de klemmen en achtergebleven materiaal, voordat de echte machine het programma ziet.\n\nHij is zo goed als zijn modellen: een mal die 10 mm te laag getekend is, geeft een schone simulatie en een echte crash. Vraag of de simulatie de echte G-code na de post draait, of alleen de CAM-baan.',
-        'Proefdraaien is de eerste echte run van een nieuw programma: regel voor regel (single block: de machine stopt na elke regel), ijlgangen langzamer, soms eerst in de lucht. Dan de vrijgave na de eerste-stukcontrole: het eerste stuk volledig gemeten, en het programma vrijgegeven als beproefd. Wijzigingen aan de machine moeten terug in CAM, anders begint de volgende herhaalorder met de oude fout.\n\nGoede bedrijven houden bij hoeveel uur proefdraaien een nieuw programma kost, en waarom. Dat laat zien of het programmeren de bottleneck is, of het vertrouwen erin.',
-        'Wat een manager afweegt. Programmeertijd groeit met de complexiteit en het aantal nieuwe onderdelen; bij kleine series kan hij groter zijn dan de machinetijd. Hefbomen: sjablonen voor terugkerende vormen, een gevalideerde post per machine, simulatie van de complete machine, en een gereedschapsbibliotheek in CAM die klopt met het echte gereedschapsrek.\n\nGeloofwaardige vragen: hoeveel uur per nieuw programma op de machine? Hoeveel programma’s worden aan de machine gewijzigd en nooit teruggezet? Welke machine heeft een post die niemand vertrouwt?',
+      parts: [
+        {
+          id: 'post',
+          title: 'CAM en de postprocessor',
+          teach: [
+            'CAM-software (computer-aided manufacturing) maakt van het 3D-model een gereedschapsbaan: de route van het gereedschap, met voedingen en toerentallen, per vormelement gekozen door de programmeur. Een kamer krijgt een adaptieve voorbewerkingsbaan, een gat een boorcyclus, een vlak een nabewerkingssnede.\n\nDaarna vertaalt een postprocessor die baan naar het G-code-dialect van één specifieke machine en besturing. Zelfde onderdeel, twee machines: twee posts, twee programma’s. Een slechte post is een verborgen crashrisico in elk programma dat hij maakt.',
+          ],
+          why: [
+            'Elke besturing spreekt een eigen dialect van G-code. De CAM-baan zelf is neutraal en wordt pas door de post omgezet in de regels die precies deze machine begrijpt.',
+          ],
+          simpler: [
+            'Denk aan een vertaler. Dezelfde tekst gaat naar elk land, maar elk land krijgt hem in zijn eigen taal. Een slechte vertaler maakt in elke vertaling dezelfde fout.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'sim',
+          title: 'Simulatie',
+          teach: [
+            'Een simulatie draait de geposte G-code op een digitale kopie van de machine, met de mal, de houders en het ruwe werkstuk. Je ziet botsingen, sneden in de klemmen en achtergebleven materiaal, voordat de echte machine het programma ziet.\n\nHij is zo goed als zijn modellen: een mal die 10 mm te laag getekend is, geeft een schone simulatie en een echte crash. Vraag of de simulatie de echte G-code na de post draait, of alleen de CAM-baan.',
+          ],
+          why: [
+            'Een simulatie controleert het programma tegen een digitaal model, niet tegen de echte machine. Verschilt het model van de werkelijkheid, dan toont de simulatie veilig terwijl de machine botst.',
+          ],
+          simpler: [
+            'Denk aan een vluchtsimulator. Piloten oefenen op een nagebootste cockpit. Klopt de nabootsing niet met het echte vliegtuig, dan leer je gewoontes die in de lucht verkeerd uitpakken.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'trial',
+          title: 'Proefdraaien en vrijgeven',
+          teach: [
+            'Proefdraaien is de eerste echte run van een nieuw programma: regel voor regel (single block: de machine stopt na elke regel), ijlgangen langzamer, soms eerst in de lucht. Dan de vrijgave na de eerste-stukcontrole: het eerste stuk volledig gemeten, en het programma vrijgegeven als beproefd. Wijzigingen aan de machine moeten terug in CAM, anders begint de volgende herhaalorder met de oude fout.\n\nGoede bedrijven houden bij hoeveel uur proefdraaien een nieuw programma kost, en waarom. Dat laat zien of het programmeren de bottleneck is, of het vertrouwen erin.',
+          ],
+          why: [
+            'Bij een nieuw programma weet niemand zeker of de simulatie klopt. Regel voor regel lopen en trage ijlgangen geven tijd om te stoppen voordat het gereedschap in het materiaal slaat.',
+          ],
+          simpler: [
+            'Denk aan een toneelrepetitie voor de première. Scène voor scène oefent de cast rustig, zodat fouten niet voor een volle zaal gebeuren. Zo is proefdraaien de repetitie van het programma.',
+          ],
+          ask: ['r0', 'r3', 'c0'],
+        },
+        {
+          id: 'manage',
+          title: 'Wat de manager weegt',
+          teach: [
+            'Wat een manager afweegt. Programmeertijd groeit met de complexiteit en het aantal nieuwe onderdelen; bij kleine series kan hij groter zijn dan de machinetijd. Hefbomen: sjablonen voor terugkerende vormen, een gevalideerde post per machine, simulatie van de complete machine, en een gereedschapsbibliotheek in CAM die klopt met het echte gereedschapsrek.\n\nGeloofwaardige vragen: hoeveel uur per nieuw programma op de machine? Hoeveel programma’s worden aan de machine gewijzigd en nooit teruggezet? Welke machine heeft een post die niemand vertrouwt?',
+          ],
+          why: [
+            'Programmeertijd en proefdraaitijd zijn kosten per nieuw onderdeel, en bij kleine series wegen ze zwaar. Sjablonen en een gevalideerde post hergebruiken wat al werkt, zodat die uren niet bij elk nieuw onderdeel terugkomen.',
+          ],
+          simpler: [
+            'Denk aan een restaurant dat vaste basissauzen vooraf maakt. Elk nieuw gerecht gebruikt ze weer, dus de kok hoeft ze niet telkens opnieuw te bedenken en uit te proberen.',
+          ],
+          ask: ['r4', 'c1'],
+        },
+        {
+          id: 'toolshop',
+          title: 'Een loonbedrijf',
+          example: {
+            kind: 'faded',
+            text: 'Een loonbedrijf schrijft zo’n 150 nieuwe programma’s per jaar. Nu: CAM 4 uur per programma (programmeur à €70 per uur) en proefdraaien 2,5 uur op de machine (machine en insteller samen à €110 per uur). Dit zijn de eigen cijfers van het bedrijf, als aanname.\n\nVoorstel: simulatiesoftware voor de complete machine, aangenomen €20.000 per jaar inclusief ondersteuning. Het bedrijf verwacht dat proefdraaien naar 1 uur gaat, terwijl de CAM-tijd 0,25 uur stijgt om de simulatie te draaien.',
+            ask: 'Wat bespaart het per jaar, na aftrek van de extra programmeertijd, en is het de €20.000 waard?',
+            reveal: 'Machine: 1,5 uur × 150 × €110 = €24.750 bespaard. Programmeur: 0,25 × 150 × €70 = €2.625 extra. Netto €22.125 per jaar tegen €20.000: op uren alleen maar €2.125 in de plus.\n\nDe case rust dus op twee andere dingen: de crashes die het voorkomt, en de 225 machine-uren die vrijkomen (1,5 × 150), die alleen tellen als er werk voor is. Vraag naar de crashkosten van vorig jaar voordat je beslist.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een loonbedrijf schrijft zo’n 150 nieuwe programma’s per jaar. Nu: CAM 4 uur per programma (programmeur à €70 per uur) en proefdraaien 2,5 uur op de machine (machine en insteller samen à €110 per uur). Dit zijn de eigen cijfers van het bedrijf, als aanname.\n\nVoorstel: simulatiesoftware voor de complete machine, aangenomen €20.000 per jaar inclusief ondersteuning. Het bedrijf verwacht dat proefdraaien naar 1 uur gaat, terwijl de CAM-tijd 0,25 uur stijgt om de simulatie te draaien.',
-        ask: 'Wat bespaart het per jaar, na aftrek van de extra programmeertijd, en is het de €20.000 waard?',
-        reveal: 'Machine: 1,5 uur × 150 × €110 = €24.750 bespaard. Programmeur: 0,25 × 150 × €70 = €2.625 extra. Netto €22.125 per jaar tegen €20.000: op uren alleen maar €2.125 in de plus.\n\nDe case rust dus op twee andere dingen: de crashes die het voorkomt, en de 225 machine-uren die vrijkomen (1,5 × 150), die alleen tellen als er werk voor is. Vraag naar de crashkosten van vorig jaar voordat je beslist.',
-      },
       said: 'Wat engineers zeggen: “De post was goed, het malmodel niet. De simulatie zei schoon, en we raakten de klem in de tweede bewerking.”',
       recall: [
         {
-          q: 'Proefdraaien gaat van 3 uur naar 1 uur per programma, voor 80 nieuwe programma’s per jaar, met machine en insteller à €100 per uur. Wat bespaart dat per jaar, in €?',
-          number: 16000,
-          tolerance: 1,
-          unit: '€',
-          why: '2 uur × 80 programma’s × €100 = €16.000.',
+          q: 'Waarom laat een insteller een nieuw programma eerst regel voor regel lopen met trage ijlgangen?',
+          options: ['Om het gereedschap rustig in te lopen op de machine', 'Om de simulatie van de baan te vervangen', 'Omdat de besturing een nieuw programma anders niet start', 'Om een fout te stoppen voordat het gereedschap het materiaal raakt'],
+          answer: 'Om een fout te stoppen voordat het gereedschap het materiaal raakt',
+          why: 'Een nieuw programma is nog nooit echt gelopen. Met trage stappen heeft de insteller tijd om op stop te drukken als een beweging niet klopt.',
         },
         {
           q: 'Wat doet een postprocessor?',
@@ -2074,6 +2398,37 @@ export default {
           options: ['Niets, de besturing onthoudt het', 'Het CAM-programma wordt opnieuw gepost en de oude fout komt terug', 'De postprocessor corrigeert het', 'De simulatie vangt het automatisch af'],
           answer: 'Het CAM-programma wordt opnieuw gepost en de oude fout komt terug',
           why: 'De master staat in CAM; een wijziging alleen aan de machine gaat verloren bij de volgende post.',
+        },
+        {
+          q: 'Een bedrijf houdt bij hoeveel uur proefdraaien elk nieuw programma kost. Wat laat dat zien?',
+          options: ['Of programmeren de bottleneck is, of het vertrouwen in de programma’s', 'Hoe snel de machine kan draaien na het programmeren', 'Welke operator het proefdraaien het snelst doet', 'Hoe lang de gereedschappen in de machine meegaan'],
+          answer: 'Of programmeren de bottleneck is, of het vertrouwen in de programma’s',
+          why: 'Veel proefdraaiuren wijzen op programma’s waarop niemand vertrouwt, of op een proces dat fouten pas aan de machine vindt. Daar zit dus de verbetering.',
+        },
+        {
+          q: 'Een loonbedrijf maakt vooral kleine series, met veel nieuwe onderdelen. Welke maatregel verlaagt de kosten per programma het meest?',
+          options: ['De operators sneller laten lopen met het programma', 'De spil sneller laten draaien tijdens het frezen', 'Sjablonen voor terugkerende vormen en een vertrouwde post', 'De simulatie uitzetten bij kleine programma’s'],
+          answer: 'Sjablonen voor terugkerende vormen en een vertrouwde post',
+          why: 'Bij kleine series wegen programmeren en proefdraaien het zwaarst. Hergebruik van wat al werkt halveert vaak die uren, anders dan een snellere spil.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van een nieuw programma in de goede volgorde.',
+          kind: 'order',
+          items: ['De baan maken in CAM', 'Posten naar de G-code van de machine', 'Simuleren op het digitale model', 'Proefdraaien op de machine'],
+          why: 'Eerst de baan, dan de post voor deze machine, dan de simulatie van die echte G-code en als laatste de proef aan de machine.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Gereedschapsbaan', 'De route van het gereedschap uit CAM'],
+            ['Postprocessor', 'Vertaler naar de G-code van een machine'],
+            ['Simulatie', 'Controle tegen een digitaal model'],
+            ['Proefdraaien', 'De eerste echte run, regel voor regel'],
+          ],
+          why: 'De baan komt uit CAM, de post vertaalt hem, de simulatie test hem digitaal en het proefdraaien test hem echt.',
         },
       ],
       situation: {
