@@ -29,7 +29,7 @@ export default {
             'Whoever solves at once often solves the wrong thing. Each question depends on the one before: you cannot measure what you have not agreed on, and you cannot improve what you have not understood.',
           ],
           simpler: [
-            'Think of a doctor who does not hand you a pill straight away. First he asks what is wrong, then he measures, then he looks for the cause, then he treats it and afterwards checks that it helped. The five phases of the route run exactly like that.',
+            'Think of a doctor who does not hand you a pill straight away. First they ask what is wrong, then they measure, then they look for the cause, then they treat it and afterwards check that it helped. The five phases of the route run exactly like that.',
           ],
           ask: ['r4'],
         },
@@ -43,7 +43,7 @@ export default {
             'Phases build on each other. If a phase leaves its product behind, the next one has to guess what the last one decided, and it guesses differently from the rest.',
           ],
           simpler: [
-            'Think of a relay race. Each runner hands over a baton, and the next one can only start once he holds it. A phase product is that baton: what one phase leaves behind is what the next needs to be able to run.',
+            'Think of a relay race. Each runner hands over a baton, and the next one can only start once they hold it. A phase product is that baton: what one phase leaves behind is what the next needs to be able to run.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -60,7 +60,7 @@ export default {
           ],
           simpler: [
             'Think of a builder who draws a beautiful plan for a house when you actually wanted a shed. The plan can be perfect and still useless. First agree on what is to be built, only then draw.',
-            'Think of a job at home. You may not start on the kitchen if nobody says it is allowed and who pays. The sponsor is that person: he gives the order and the money, and with that go-ahead you may begin.',
+            'Think of a job at home. You may not start on the kitchen if nobody says it is allowed and who pays. The sponsor is that person: they give the order and the money, and with that go-ahead you may begin.',
           ],
           ask: ['r1', 'r3'],
         },
@@ -88,7 +88,7 @@ export default {
             'A move or rollout improves nothing that already runs, so there is no cause to look for. The five questions remain, but the answer shifts: what must not go wrong, and what depends on what?',
           ],
           simpler: [
-            'Think of moving to another house. You do not look for a fault in your old life, you make a list of what has to come along and what is fragile. A delivery project works like that: you look for risks and dependencies, not causes.',
+            'Think of moving to another house. There is no fault in the old house to hunt for; you make a list of what has to come along and what is fragile. A delivery project works like that: you look for risks and dependencies, not causes.',
           ],
           example: {
             kind: 'worked',
@@ -155,13 +155,13 @@ export default {
         {
           q: 'A project moves on to the next phase. Who decides, at the moment between two phases, whether the project continues?',
           options: [
-            'The project leader, because he knows the progress best',
+            'The project leader, because they know the progress best',
             'The steering group, at a fixed decision point',
             'The team, by voting when the phase seems done',
-            'The client, as soon as he has assessed the phase',
+            'The client, as soon as they have assessed the phase',
           ],
           answer: 'The steering group, at a fixed decision point',
-          why: 'The decision belongs to the governance layer: the steering group takes it at the end of each phase. The project leader knows the progress, but does not guard his own hand-over.',
+          why: 'The decision belongs to the governance layer: the steering group takes it at the end of each phase. The project leader knows the progress, but does not guard their own hand-over.',
         },
       ],
       practice: [
@@ -267,7 +267,7 @@ export default {
             'Measuring needs a fixed point. If everyone takes their own planning as the yardstick, every deviation can be disputed and every conversation becomes an argument about versions.',
           ],
           simpler: [
-            'Think of a new family doctor who takes over your file. He asks who treats you, what was agreed, what is behind and what you yourself think is wrong. He asks that last one in the consulting room, not the waiting room.',
+            'Think of a new family doctor who takes over your file. They ask who treats you, what was agreed, what is behind and what you yourself think is wrong. They ask that last one in the consulting room, not the waiting room.',
             'Think of a train timetable. The railway has fixed it, and that is how you measure whether a train is late. A driver may say it will be faster later, but the yardstick stays the timetable. The plan of record is that timetable for your project.',
           ],
           ask: ['r1'],
@@ -279,7 +279,7 @@ export default {
             'Read the documents in a fixed order: the project order, the plan, the last three status reports (the project leader’s regular updates), the decision list and the risk list. The order shows what was intended, the reports show what happened.\n\nThe difference between the two is your job. If every report says “green” while the actions pile up, the report measures something other than reality.',
           ],
           why: [
-            'A report tells you what the writer wants you to know. Only when laid next to the order do you see what is missing, such as a backlog that never changes the colour.',
+            'A report tells you what the writer wants you to know. Only when laid next to the order do you see what is missing, such as actions piling up while the colour stays green.',
           ],
           simpler: [
             'Think of a shopping list and the receipt. The list shows what you meant to buy, the receipt what you really bought. The difference between the two tells the story. That is how you lay the order next to the status reports.',
@@ -310,16 +310,16 @@ export default {
             'A missing phase product is a hole under everything that comes after. Whoever fills the holes in route order builds on what already stands instead of tearing it down.',
           ],
           simpler: [
-            'Think of a house with a crooked foundation. You do not build a new floor before the foundation is repaired, and you do not demolish the house either. You look for what is missing and fill it in, starting at the bottom.',
+            'Think of a house whose foundation was never finished. You do not add a new floor before it is complete, and you do not demolish the house either. You look for what is missing and fill it in, starting at the bottom.',
           ],
           example: {
             kind: 'worked',
-            text: 'At a manufacturer you take over a project that prepares the move of a production line.\n\nDay 1: talk with the sponsor. He decides and confirms the budget. Day 2: you read the order, the plan and three status reports; all three say “green”. Day 3: four conversations of 20 minutes with team members. Two independently say that the machine supplier has not yet confirmed a date. Day 4: status check: 14 open actions, 9 older than four weeks (64%). The plan has no baseline schedule and the line’s current throughput is recorded nowhere: two phase products are missing. Day 5: you give the sponsor three findings and one proposal: first the supplier’s date, then a baseline of the line and a baseline schedule.',
+            text: 'At a manufacturer you take over a project that prepares the move of a production line.\n\nDay 1: talk with the sponsor, who decides and confirms the budget. Day 2: you read the order, the plan and three status reports; all three say “green”. Day 3: four conversations of 20 minutes with team members. Two independently say that the machine supplier has not yet confirmed a date. Day 4: status check: 14 open actions, 9 older than four weeks (64%). The plan has no baseline schedule and the line’s current throughput is recorded nowhere: two phase products are missing. Day 5: you give the sponsor three findings and one proposal: first the supplier’s date, then a baseline of the line and a baseline schedule.',
           },
           ask: ['r3'],
         },
       ],
-      said: 'What you hear in projects: “The previous project lead had it all under control. He said everything was on schedule.”',
+      said: 'What you hear in projects: “The previous project lead had it all under control. They said everything was on schedule.”',
       recall: [
         {
           kind: 'best',
@@ -362,7 +362,7 @@ export default {
             'Have the team write a mandate itself and treat it as established',
           ],
           answer: 'First have the sponsor establish the mandate',
-          why: 'Without a mandate nobody knows what the plan is checked against, and the sponsor has to stand behind it. A verbal confirmation or a mandate written by the team does not carry his signature.',
+          why: 'Without a mandate nobody knows what the plan is checked against, and the sponsor has to stand behind it. A verbal confirmation or a mandate written by the team does not carry their signature.',
         },
         {
           kind: 'all',
@@ -488,7 +488,7 @@ export default {
           id: 'minimum',
           title: 'The four things that stay',
           teach: [
-            'Some things you never drop, however small the project. That is the minimum governance: a named decision-maker, a written goal, a fixed rhythm of meetings and a closing. Together they cost a few hours. Everything above that is a choice you justify per project, not a tick box.',
+            'Some things you never drop, however small the project. That is the minimum governance: a named decision-maker, a written goal, a fixed rhythm of meetings and a closing. Together they cost a few hours. Everything above that is a choice you justify per project, not a tick box. A client may also have a PMO (project management office), the department that supports and checks projects. It may ask for more, and then you weigh the extra against the size of the project.',
           ],
           why: [
             'Without a decision-maker nobody can settle anything, without a goal you do not know what done means, without a rhythm the project drops out of sight and without a closing nobody knows it is finished. Each fills a gap.',
@@ -551,7 +551,7 @@ export default {
         {
           q: 'You are asked to lead a ten-week improvement project. The team leader is keen, but nobody can say who gave the mandate and who holds the budget. What do you do first?',
           options: [
-            'Appoint the team leader as sponsor because he wants the project most',
+            'Appoint the team leader as sponsor because they want the project most',
             'Start with Define and look for the sponsor once there is something to show',
             'Write the plan in advance and have the sponsor sign it when it is ready',
             'Find a sponsor who gives the mandate; if that fails, you do not continue',
@@ -658,7 +658,7 @@ export default {
             'The PMO often also guards the tolerances: how far a project may deviate in time or money before it has to go back to whoever decides. These are sometimes tighter than what you would choose. Do not only ask what the tolerances are, but also who sets them and what happens if you exceed them.',
           ],
           why: [
-            'A client with many projects wants to compare and steer them in the same way. That is why he prescribes the decision points and forms himself, and your route has to fit in.',
+            'A client with many projects wants to compare and steer them in the same way. That is why it prescribes the decision points and forms itself, and your route has to fit in.',
             'Every deviation costs the client money or schedule. A tolerance decides who may weigh it up: up to the limit you decide, above it someone with more budget and overview.',
           ],
           simpler: [
@@ -689,11 +689,11 @@ export default {
             'That comes with the no-go decision. After the first phase it may turn out that the problem is smaller than thought, or that the solution costs more than it yields. Then the honest answer is: do not start. Make that easy for the sponsor by showing the figures. Pushing on because the first phase was already paid for is a fallacy: that money is spent anyway.',
           ],
           why: [
-            'Whoever fixes price and plan before he knows the problem fixes what he does not yet know. A short first phase buys insight first, and only then do you fix the rest.',
+            'Whoever fixes price and plan before they know the problem fixes what they do not yet know. A short first phase buys insight first, and only then do you fix the rest.',
             'Spent money does not come back, whatever you decide. Only costs and benefits from now on count, so the figures are the only reason to go on or to stop.',
           ],
           simpler: [
-            'Think of a builder who does a small survey before quoting a fixed price for a renovation. He only knows what is in the walls once he has looked. Such a short first phase makes an honest quote possible.',
+            'Think of a builder who does a small survey before quoting a fixed price for a renovation. They only know what is in the walls once they have looked. Such a short first phase makes an honest quote possible.',
             'Think of a restaurant where the starter disappoints. You do not have to order three more courses to get your money back. The starter is paid for; choose what you now think is sensible.',
           ],
           ask: ['r2', 'r3', 'c0'],
@@ -882,11 +882,11 @@ export default {
           id: 'predagile',
           title: 'Predictive and agile',
           teach: [
-            'Predictive: plan first, then carry out and manage deviations. You design a new order process, build it and introduce it; it takes about six months. Waterfall (phases in a fixed order), PRINCE2 (a method with phases, themes and roles) and stage-gate (a decision gate after each phase) belong here.',
+            'Predictive: plan first, then carry out and manage deviations. You design a new order process, build it and introduce it; it takes about six months. Waterfall (phases in a fixed order), PRINCE2 (a method with stages, themes and roles) and stage-gate (a decision gate after each phase) belong here.',
             'Agile: short rounds that each deliver something that works. In rounds of two weeks you test a new weekly cut-off time with one team, see what happens and adjust. Scrum (working in sprints, short rounds), Kanban (work on a board, with a limit on what runs at once) and SAFe (agile for many teams together) belong here.',
           ],
           why: [
-            'Whoever knows up front what he needs wins by thinking it all through: a change afterwards costs more than an error on paper. That is why you plan everything first and then manage the deviations.',
+            'Whoever knows up front what they need wins by thinking it all through: a change afterwards costs more than an error on paper. That is why you plan everything first and then manage the deviations.',
             'If you do not yet know exactly what works, a short round teaches more than a long plan. Each round delivers something to react to, so you correct after two weeks instead of after six months.',
           ],
           simpler: [
@@ -914,7 +914,7 @@ export default {
           title: 'Improving with DMAIC',
           teach: [
             'Improving with DMAIC: a project structure for any improvement, not only for Six Sigma. You set the goal, measure for four weeks where the orders wait, find that approval is the biggest delay, improve that step and set up a weekly measurement that holds it. That is five phases: Define, Measure, Analyse, Improve, Control. Each phase delivers something the next one needs.',
-            'Six Sigma adds statistics. Lean uses the same phases without those statistics, for example with a kaizen event in the Improve phase. Related are 8D (eight steps for one quality problem, often a customer complaint) and DMADV (when you design something new). A hybrid approach combines families, such as DMAIC with short rounds in the Improve phase.',
+            'Six Sigma adds statistics. Lean projects often use the same phases without those statistics, for example with a kaizen event in the Improve phase. Related are 8D (eight steps for one quality problem, often a customer complaint) and DMADV (when you design something new). A hybrid approach combines families, such as DMAIC with short rounds in the Improve phase.',
           ],
           why: [
             'An improvement often fails because nobody first established what was wrong. The fixed order forces you to measure the problem before you solve it, and to secure the result before the attention disappears.',
@@ -936,16 +936,16 @@ export default {
           id: 'framework',
           title: 'Framework, method and certificate',
           teach: [
-            'The PMBOK Guide of PMI and the ICB of IPMA are not a method but a body of knowledge: they describe what a project manager must know and be able to do. PMI and IPMA are organisations of project managers. PRINCE2 is a method, with themes, phases and roles.',
-            'A certificate proves that someone passed an exam, not how a project works. Ask further: which parts do you really use? PeopleCert, the owner of PRINCE2, also writes that the latest PRINCE2 is combined with Agile, Lean and ITIL (a management method for IT services).',
+            'The PMBOK Guide of PMI and the ICB of IPMA are not a method but a body of knowledge: they describe what a project manager must know and be able to do. PMI and IPMA are organisations of project managers. PRINCE2 is a method, with stages, themes and roles.',
+            'A certificate proves that someone passed an exam, not how a project works. Ask further: which parts do you really use? PeopleCert, the owner of PRINCE2, also writes that the latest PRINCE2 works together with Agile, Lean and ITIL (a management method for IT services).',
           ],
           why: [
             'A body of knowledge describes what you must know, a method prescribes what you do and in what order. Those are different kinds of documents, even if they often sit side by side on the same shelf.',
-            'An exam tests whether you know what is in the book, not whether you apply it under pressure. How someone works shows only in what he really uses, so you ask further.',
+            'An exam tests whether you know what is in the book, not whether you apply it under pressure. How someone works shows only in what they really use, so you ask further.',
           ],
           simpler: [
             'Think of a cookbook and a dictionary of the kitchen. The dictionary explains what a roux is and what a cook must know. The cookbook says what you do at which moment. A body of knowledge is the dictionary, a method the cookbook.',
-            'Think of passing the driving test. It proves that someone passed, not that he drives well in rush hour. A certificate says the same: someone knows the material. How he works, you hear by asking what he really uses.',
+            'Think of passing the driving test. It proves that someone passed, not that they drive well in rush hour. A certificate says the same: someone knows the material. How they work, you hear by asking what they really use.',
           ],
           ask: ['r0', 'r1'],
         },
@@ -992,7 +992,7 @@ export default {
             'DMAIC is a body of knowledge that describes what a project manager must know',
           ],
           answer: 'DMAIC is a project structure for an improvement; statistics are an extra, not a requirement',
-          why: 'DMAIC holds an improvement project together in five phases. Six Sigma adds statistics, but Lean uses the same phases without them; it is not an agile way of working or a body of knowledge either.',
+          why: 'DMAIC holds an improvement project together in five phases. Six Sigma adds statistics, but Lean projects often use the same phases without them; it is not an agile way of working or a body of knowledge either.',
         },
         {
           q: 'Of the 100 work orders a week, 30 are late. After an improvement it is 12 of 100. By how many percentage points does the share of late work orders fall?',
@@ -1118,7 +1118,7 @@ export default {
             'A number without a fixed definition, source and period is a guess: one week counts it differently from the next. Only when everyone measures the same does a difference mean something.',
           ],
           simpler: [
-            'Think of a runner who says he wants to get faster. Without a target time and date he never knows whether it worked. With a goal he can check on a fixed day whether he made it.',
+            'Think of a runner who says they want to get faster. Without a target time and date they never know whether it worked. With a goal they can check on a fixed day whether they made it.',
             'Think of two people comparing their height, one with shoes and one without, on another day. Their difference says nothing. Measuring only works if you measure the same way every time: the same instrument, the same moment.',
           ],
           ask: ['r0'],
@@ -1341,7 +1341,7 @@ export default {
             'The phases of DMAIC are questions, not a way of working. How you build or test the solution can be done in several ways, and that choice depends on what you know.',
           ],
           simpler: [
-            'Think of a family doctor who asks questions before he chooses a treatment: since when, where, how bad. Five questions about the project do the same: they show what you know and what is still unclear, and then you choose the approach.',
+            'Think of a family doctor who asks questions before they choose a treatment: since when, where, how bad. Five questions about the project do the same: they show what you know and what is still unclear, and then you choose the approach.',
             'Think of a fixed route to a holiday destination. You pass the same places, but whether you drive, fly or take the train depends on the weather and the luggage. DMAIC is the route, the method the means of transport on the last stretch.',
           ],
           ask: ['r3'],
@@ -1359,7 +1359,7 @@ export default {
           ],
           simpler: [
             'Think of choosing a route. If you know the road, you follow the map. If you do not, you drive a bit and look again. Whoever knows a lot plans in advance; whoever knows little tries and adjusts.',
-            'Think of a neighbourhood action. One resident with a small job tackles it himself, and a group of volunteers who can only come on Saturday agrees on a fixed hour. The set-up fits who is there and how big the job is.',
+            'Think of a neighbourhood action. One resident with a small job tackles it alone, and a group of volunteers who can only come on Saturday agrees on a fixed hour. The set-up fits who is there and how big the job is.',
           ],
           pictures: [
             {
@@ -1390,7 +1390,7 @@ export default {
             'The exception: the client has already chosen the method, an imposed method. Do not fight it. Ask what is fixed, such as gates and templates, and what is free, namely how the team works within the frame.',
           ],
           why: [
-            'A client has reasons for his method: reporting, audit, comparability. You gain nothing by fighting that, but there is usually room within the frame, and whoever finds it keeps trust and still moves.',
+            'A client has reasons for its method: reporting, audit, comparability. You gain nothing by fighting that, but there is usually room within the frame, and whoever finds it keeps trust and still moves.',
           ],
           simpler: [
             'Think of a house in a neighbourhood with rules on the colour of the front. You do not fight over the colour, you ask what the rules are, and within them you lay out the garden as you like.',
@@ -1571,7 +1571,7 @@ export default {
           ],
           simpler: [
             'Think of two people talking about the same dish, one in Dutch and the other in French. They seem to disagree, but they mean the same. A method is often another language for the same things.',
-            'Think of a guest in a foreign country who learns the local words for bread and bus. He gets help faster than someone who keeps speaking his own language. Likewise, you use the client’s terms while you know what is behind them.',
+            'Think of a guest in a foreign country who learns the local words for bread and bus. They get help faster than someone who keeps speaking their own language. Likewise, you use the client’s terms while you know what is behind them.',
           ],
           ask: ['r4'],
         },
@@ -1610,13 +1610,13 @@ export default {
           id: 'pmo',
           title: 'The PMO reads you too',
           teach: [
-            'A PMO that asks for certificates shows how you are assessed: also on language and compliance, not only on results. That is no insult, it is information. Show your craft in their words and show results alongside.\n\nWhoever sees certificates as proof of behaviour is mistaken; whoever ignores them misses how the organisation reads you.',
+            'A PMO (project management office, the client department that supports and checks projects) that asks for certificates shows how you are assessed: also on language and compliance, not only on results. That is no insult, it is information. Show your craft in their words and show results alongside.\n\nWhoever sees certificates as proof of behaviour is mistaken; whoever ignores them misses how the organisation reads you.',
           ],
           why: [
             'An organisation that has to assess many people cannot look over everyone’s shoulder. It therefore relies on what is visible and checkable: language, papers and compliance. That says something about its way of working, not about your quality.',
           ],
           simpler: [
-            'Think of a job application where the employer asks for your diplomas. That does not mean he distrusts you: that is how he reads you. You show your diplomas in his terms and then you show what you can do.',
+            'Think of a job application where the employer asks for your diplomas. That does not mean they distrust you: that is how they read you. You show your diplomas in their terms and then you show what you can do.',
           ],
           ask: ['r2'],
         },
@@ -1641,7 +1641,7 @@ export default {
             kind: 'faded',
             text: 'A factory asks for a “PRINCE2 project” to improve the shift handover on four lines. The operators have to see and think along with the new handover every two weeks. The PMO demands an end stage report and a highlight report (a short status message) per phase.',
             ask: 'How do you comply with the client’s method and keep the short rounds?',
-            reveal: 'Make each phase a series of two-week rounds: the phase keeps the PMO’s gate, the rounds are the work packages inside it. The highlight report is the summary of the last round with what the operators saw and said. The end stage report shows which decisions the rounds fed. Use their terms, present the operators as a user group and ask the PMO whether they accept a one-page template for the rounds. That way the method is followed and the feedback kept.',
+            reveal: 'Make each phase a series of two-week rounds: the phase keeps the PMO’s gate, the rounds are the work packages inside it (small pieces of work with a result of their own). The highlight report is the summary of the last round with what the operators saw and said. The end stage report shows which decisions the rounds fed. Use their terms, present the operators as a user group and ask the PMO whether they accept a one-page template for the rounds. That way the method is followed and the feedback kept.',
           },
           ask: ['r6'],
         },
@@ -1850,7 +1850,7 @@ export default {
           ],
           simpler: [
             'Think of a delivery service. The company may change its name or be taken over, but you still ask what is brought, who accepts it and who opens it. Whoever knows those questions can place any new courier at once.',
-            'Think of a building site. Each phase brings different work: groundwork, walls, roof. The builder picks the right tool for each job and does not visit a different shop for each phase. That is how you choose tools by kind of work.',
+            'Think of a building site. Groundwork, walls and roof are different phases, but the same spirit level and hammer come back in each of them. The builder picks a tool by the kind of work, not by the phase.',
           ],
           ask: ['r3'],
         },
@@ -1940,13 +1940,13 @@ export default {
             'Which two things get better because of it',
             'Which tool has the most functions',
             'Who has to put something in it weekly',
-            'Whether the tool has a trial period',
+            'Whether a colleague has worked with the tool before',
           ],
           answers: [
             'Which two things get better because of it',
             'Who has to put something in it weekly',
           ],
-          why: 'A tool pays off when it delivers something and somebody maintains it. The brand, the number of functions and a trial period say nothing about that.',
+          why: 'A tool pays off when it delivers something and somebody maintains it. The brand, the number of functions and a colleague’s earlier experience say nothing about that.',
         },
       ],
       situation: {
@@ -2003,7 +2003,7 @@ export default {
         {
           q: 'In the first hour you set up a task board for a team of five with 24 tasks. What do you base the columns on?',
           options: [
-            'The team members, one column per person so that everyone sees his own work',
+            'The team members, one column per person so that everyone sees their own work',
             'The months of the project, from start to handover',
             'The priority of the tasks, from high to low',
             'The work, such as prepare, execute and waiting for client',
@@ -2017,7 +2017,7 @@ export default {
           id: 'buckets',
           title: 'Buckets follow the work',
           teach: [
-            'Say your team of five has 24 tasks and you make a column per colleague. If someone is away for two weeks, his work sits in a column nobody looks at. Better is a board in the style of Planner with cards in buckets, the columns. A card is one piece of work. A bucket follows the work, not the people: Prepare, Execute, Waiting for client.\n\nA bucket such as Waiting for client shows where the project is stuck.',
+            'Say your team of five has 24 tasks and you make a column per colleague. If someone is away for two weeks, their work sits in a column nobody looks at. Better is a board in the style of Planner with cards in buckets, the columns. A card is one piece of work. A bucket follows the work, not the people: Prepare, Execute, Waiting for client.\n\nA bucket such as Waiting for client shows where the project is stuck.',
           ],
           why: [
             'Work flows through phases and people change. A column per phase shows where work piles up. A column per person only shows who is there, and hides what stays behind when that person drops out.',
@@ -2037,7 +2037,7 @@ export default {
             'Every missing thing leaves a gap. Without an owner everyone thinks someone else does it, without a date there is no signal when it is late, and without a done criterion the team argues about what done means.',
           ],
           simpler: [
-            'Think of a ticket at the bakery with a number, a pick-up time and what is in it. Without a number nobody knows whose it is, without a time you do not know when it must be ready, and without contents there is a debate. A card is that ticket.',
+            'Think of an order slip at the bakery with a name, a pick-up time and exactly what was ordered. Without a name nobody knows whose it is, without a time nobody knows when it is due, and without the exact order you argue about whether it is complete. A card is that slip.',
           ],
           ask: ['r1', 'r4'],
         },
@@ -2067,7 +2067,7 @@ export default {
             'Someone who is pointed out in public starts defending and hides problems. A question about what holds it up lets the other think along instead of making excuses.',
           ],
           simpler: [
-            'Think of a shop inspector who only walks to the shelves that are empty. He does not need to count everything. The filter on overdue shows you only the empty shelves.',
+            'Think of a shop inspector who only walks to the shelves that are empty. They do not need to count everything. The filter on overdue shows you only the empty shelves.',
             'Think of a neighbour who asks if you need help because your grass is long, against a neighbour who asks why you do not mow it. With the first you keep talking, with the second you start defending yourself.',
           ],
           ask: ['r5'],
@@ -2085,14 +2085,14 @@ export default {
       said: 'What you hear in projects: “I did do that, I just did not put it on the board.”',
       recall: [
         {
-          q: 'A team member is away for two weeks. On the board nine cards sit in his bucket. What does that say about the set-up?',
+          q: 'A team member is away for two weeks. On the board nine cards sit in their bucket. What does that say about the set-up?',
           options: [
             'The board is well set up, because everyone sees whose card it is',
             'There are too many labels, so nobody filters on the bucket or the label any more',
             'The cards lack a date, so there is no alert about the absence',
-            'The buckets follow people instead of work, so his work becomes a black hole',
+            'The buckets follow people instead of work, so their work becomes a black hole',
           ],
-          answer: 'The buckets follow people instead of work, so his work becomes a black hole',
+          answer: 'The buckets follow people instead of work, so their work becomes a black hole',
           why: 'Buckets per person hide overload and turn an absent colleague into a black hole; the owner is already on the card. Labels and dates are a different matter.',
         },
         {
@@ -2241,7 +2241,7 @@ export default {
             'The client is responsible for its data, not you. That is why it decides what is allowed, and a rule you find out late forces you to move halfway through your work.',
           ],
           simpler: [
-            'Think of a house guest who brings his own washing machine to a rented house. Whether that is allowed is up to the landlord, not the guest. You ask beforehand, before you plug the machine in.',
+            'Think of a house guest who brings their own washing machine to a rented house. Whether that is allowed is up to the landlord, not the guest. You ask beforehand, before you plug the machine in.',
           ],
           ask: ['r2'],
         },
@@ -2323,7 +2323,7 @@ export default {
             'Make the schedule leading and update the board by hand once a month',
           ],
           answer: 'One place per date or decision; the rest refers to it',
-          why: 'One place per fact prevents two versions drifting apart; the other system shows or exports it. Everything in one tool does not enforce it, and entering twice is precisely double entry. Updating the board by hand keeps two places, so they drift apart again. Updating the board by hand keeps two places, so they drift apart again.',
+          why: 'One place per fact prevents two versions drifting apart; the other system shows or exports it. Everything in one tool does not enforce it, and entering twice is precisely double entry. Updating the board by hand keeps two places, so they drift apart again.',
         },
         {
           q: 'In a week you start at a grid operator and want to prepare your tool. Which question do you ask their IT or security first?',
@@ -2371,9 +2371,9 @@ export default {
         {
           kind: 'all',
           q: 'You are choosing a tool for a new project. Which three things do you check? Select all that apply.',
-          options: ['Which tool you like best yourself', 'How big and how long the project is', 'The client’s rules on external tools', 'Which tool has the trendiest name', 'What the client already uses'],
+          options: ['Which tool you like best yourself', 'How big and how long the project is', 'The client’s rules on external tools', 'Which tool has the most functions', 'What the client already uses'],
           answers: ['How big and how long the project is', 'The client’s rules on external tools', 'What the client already uses'],
-          why: 'The choice follows the project and the client: size and duration, their rules and what they already use. Your own taste or a trendy name decides nothing.',
+          why: 'The choice follows the project and the client: size and duration, their rules and what they already use. Your own taste or the number of functions decides nothing.',
         },
       ],
       situation: {
@@ -2390,7 +2390,7 @@ export default {
             '“Their Jira is messy. Our own board is much clearer for the steering group.”',
             '“If we put everything in their tool, we depend on their administrator.”',
           ],
-          model: '“Then we make the view for the steering group neat, so that it is right in their Jira. And the dependence on their administrator exists anyway if we have a board of our own: it is about their data. Better to get to know him now than to defend a deviating number in three months.”',
+          model: '“Then we make the view for the steering group neat, so that it is right in their Jira. And the dependence on their administrator exists anyway if we have a board of our own: it is about their data. Better to get to know them now than to defend a deviating number in three months.”',
           rubric: [
             'Takes the wish for overview seriously',
             'Points out that the dependence exists anyway',
@@ -2462,7 +2462,7 @@ export default {
             'Where data sits decides which rules apply and who is in charge. The client bears the consequences of a leak, so it sets the rules, and no feature of the tool can replace that.',
           ],
           simpler: [
-            'Think of taking somebody else’s bunch of keys to work. The keys are fine, but they belong in a place the owner knows and approves. Where client data sits, the client should know about it.',
+            'Think of a neighbour who gives you a house key to water the plants. You may not leave a copy in your office drawer without asking, because the owner decides where the key sits. Client data works the same way: the client decides where it sits.',
           ],
           ask: ['r5'],
         },
@@ -2523,7 +2523,7 @@ export default {
           ask: ['r4'],
         },
       ],
-      said: 'What you hear in projects: “Everybody has his own sheet, I just work with that.”',
+      said: 'What you hear in projects: “Everybody has their own sheet, I just work with that.”',
       recall: [
         {
           q: 'Four team leads each retype their figures into the monthly report for 3 hours a month. How many hours a year is that together?',
@@ -2592,16 +2592,16 @@ export default {
           kind: 'all',
           q: 'Which two things point to tool sprawl at a client? Select all that apply.',
           options: [
-            'One board in which the team works',
+            'One team replaces its old tool by a new one and closes the old one',
             'After a year four boards and nobody knows which is the plan',
             'Teams bring their own tool',
-            'One fixed administrator for the tool',
+            'The client has one standard tool that is old and slow',
           ],
           answers: [
             'After a year four boards and nobody knows which is the plan',
             'Teams bring their own tool',
           ],
-          why: 'Sprawl arises when teams bring their own tool and more boards appear than anyone can oversee. One board and a fixed administrator are the opposite.',
+          why: 'Sprawl arises when teams bring their own tool and more boards appear than anyone can oversee. Replacing a tool or having one old standard tool does not add places to keep up to date.',
         },
       ],
       situation: {
@@ -2696,7 +2696,7 @@ export default {
           ],
           why: [
             'An organisation needs one answer to what a fact is, otherwise each department picks its own truth. The system of record is that answer, appointed in advance.',
-            'A controller looks at what he can check and keep. Anyone can change a board without a trace, so it does not count as official proof.',
+            'A controller looks at what can be checked and kept. A board is a working tool that anyone on the team can change, without the checks official figures need, so it does not count as proof.',
           ],
           simpler: [
             'Think of a birth certificate. At home you say you were born on a certain day, but at the town hall only what is in the register counts. The register decides when there is doubt.',
@@ -2730,7 +2730,7 @@ export default {
             'A supplier writes to sell and so leaves out what disappoints. Such a source says what is possible, not what works daily at that client.',
           ],
           simpler: [
-            'Think of bicycles in the Netherlands: most people have one, but you do not know whether your neighbour does. You ask him instead of assuming.',
+            'Think of bicycles in the Netherlands: most people have one, but you do not know whether your neighbour does. You ask them instead of assuming.',
             'Think of a car dealer’s brochure. It tells you why its cars are good and stays silent about what disappoints. You use it as a pointer and ask an owner how the car really drives.',
           ],
           ask: ['r3'],
@@ -2815,10 +2815,10 @@ export default {
         },
       ],
       situation: {
-        scene: 'You start at a large grid operator. You ask the IT employee for “access to all systems”. He answers: “Which ones? We have dozens.”',
+        scene: 'You start at a large grid operator. You ask the IT employee for “access to all systems”. The IT employee answers: “Which ones? We have dozens.”',
         ask: 'What do you answer?',
         model: '“I need a few, by job. Read access to the ERP to see booked hours, to the portfolio system where my project sits, and membership of the team’s task board. Which project numbers do I work with? That means I do not need the rest.”',
-        rubric: ['Asks per job instead of everything', 'Names the families he really needs', 'Asks about the project numbers'],
+        rubric: ['Asks per job instead of everything', 'Names the families they really need', 'Asks about the project numbers'],
         pushback: {
           lines: [
             '“For read access to the ERP you have to fill in a form and your manager has to sign.”',
@@ -2884,7 +2884,7 @@ export default {
             'Each of the four gives a different part of the picture: the board says how far the work is, the ERP what it costs and the calendar when something may change. Together they show whether the project adds up.',
           ],
           simpler: [
-            'Think of a visitor in a hospital: you report at the desk, look at the board in the hall, ask the nurse how it is going and follow visiting hours. You do not change anything, but you must know where to look.',
+            'Think of visiting someone in a hospital: you report at the desk, read the board in the hall, ask the nurse how it is going and keep to visiting hours. You are a guest, so you first look and ask, and you fit in with their rules.',
           ],
           ask: ['r4'],
         },
@@ -2926,7 +2926,7 @@ export default {
             'Hours and progress come from two sources and should run level. If one runs far ahead of the other, the work costs more than planned or something has not been counted.',
           ],
           simpler: [
-            'Think of a fuel gauge and a route map. If three quarters of the fuel is gone and only half the route is driven, something is off: you are driving heavier than you thought, or the gauge runs ahead.',
+            'Think of a taxi ride. The meter already shows most of the fare, yet you have covered less than half the route. Either the driver took a detour, or the meter runs too fast. Booked hours are the meter, finished work is the distance.',
           ],
           ask: ['r2'],
         },
@@ -3041,7 +3041,7 @@ export default {
         scene: 'You are a guest at a grid operator. A product owner of the team says: “You may not change anything in our Jira. If you want something, you ask me.”',
         ask: 'What do you say?',
         model: '“Fine, that is clear. I only read along and filter on my epic. If I miss an item or see a blockage, I email you instead of changing it myself. May I go through what is blocked with you for five minutes every Friday? Then you need not guess what I need.”',
-        rubric: ['Accepts the guest’s boundary', 'Says how he still gets his information', 'Proposes a small fixed conversation'],
+        rubric: ['Accepts the guest’s boundary', 'Says how they still get their information', 'Proposes a small fixed conversation'],
         pushback: {
           lines: [
             '“Next you start about our way of working and make it complicated.”',
@@ -3085,7 +3085,7 @@ export default {
           options: [
             'Find out which system each figure comes from and how it is counted there',
             'Adopt the PMO report and adjust your board to it to avoid discussion',
-            'Ask the sponsor which of the two figures he believes',
+            'Ask the sponsor which of the two figures they believe',
             'Wait a week until the report has refreshed again and then compare once more',
           ],
           answer: 'Find out which system each figure comes from and how it is counted there',
@@ -3103,7 +3103,7 @@ export default {
             'If a fact sits in two places, it is updated at two moments and they drift apart. A fixed home gives one source, and every other system points to it.',
           ],
           simpler: [
-            'Think of the passport. Your address officially sits in the population register, not on every card you carry. The rest shows it or points to it. If you move, you change one place.',
+            'Think of your home address. It officially sits in the population register, not on every card in your wallet; those cards show it or point to it. If you move, you change one place.',
           ],
           ask: ['r5'],
         },
@@ -3111,7 +3111,7 @@ export default {
           id: 'double',
           title: 'Preventing double entry',
           teach: [
-            'Prevent double entry: typing the same figure twice. It costs hours and gives differences. Establish which system is the source, who feeds it and what the cut-off is: the date on which the figures for reporting are fixed.\n\nAlways update the PMO tool before that moment, not after, otherwise your project is wrong for a month.',
+            'Prevent double entry: typing the same figure twice. It costs hours and gives differences. Establish which system is the source, who feeds it and what the cut-off is: the date on which the figures for reporting are fixed. The PMO is the project management office, the client department that tracks all projects.\n\nAlways update the PMO tool before that moment, not after, otherwise your project is wrong for a month.',
             'Is the PMO tool mandatory? Sometimes budget release or reporting depends on it, and then you comply, with the minimum of fields. Ask whether you can get an export of the template that you can fill from your board.\n\nThat way your working tool stays for the team and you meet the requirement without the team working in two systems.',
           ],
           why: [
@@ -3236,18 +3236,18 @@ export default {
           kind: 'all',
           q: 'Your board says green and the PMO report red. Which three causes are common? Select all that apply.',
           options: [
-            'The board has too few cards',
+            'Someone ticked a task as done on the board by mistake',
             'The report has not been refreshed',
             'The report counts done differently from you',
             'Hours were booked on another code',
-            'The PMO made the report wrong on purpose',
+            'The report was built by someone who does not know the project',
           ],
           answers: [
             'The report has not been refreshed',
             'The report counts done differently from you',
             'Hours were booked on another code',
           ],
-          why: 'The common explanations are the refresh time, the definition of done and another booking code. Intent or too few cards come up only later.',
+          why: 'The common explanations are the refresh time, the definition of done and another booking code. A ticking error or who built the report come up only later.',
         },
       ],
       situation: {
@@ -3265,7 +3265,7 @@ export default {
             '“Making an export costs me time I do not have.”',
           ],
           model: '“I adapt, that is not the question. I only want to know exactly when you count a task as done, so my figure measures the same thing. I make the export myself; I only need your field names. That saves you the retyping every week.”',
-          rubric: ['Adapts without fighting', 'Takes the work of the export on himself', 'Asks only for the field names'],
+          rubric: ['Adapts without fighting', 'Takes the work of the export on', 'Asks only for the field names'],
         },
       },
       sayIt: 'Explain in 60 seconds what lives in your working tool and what in the system of record, and how you find out a difference between two reports.',
@@ -3320,7 +3320,7 @@ export default {
             'Whoever owns a piece of data may decide what it means. If that is not said in advance, a dispute is settled by whoever shouts loudest and not by whoever is responsible.',
           ],
           simpler: [
-            'Think of a club treasury with a treasurer. Whoever wants to know what membership fee means asks him, not the members who each have their own idea. He has the last word.',
+            'Think of a club treasury with a treasurer. Whoever wants to know what membership fee means asks the treasurer, not the members who each have their own idea. The treasurer has the last word.',
           ],
           ask: ['r0'],
         },
@@ -3348,7 +3348,7 @@ export default {
             'A vendor decides about its products, not the client and not you. If a product is retired, everyone who depends on it must move at a moment they did not choose.',
           ],
           simpler: [
-            'Think of a rented house. The landlord can sell the home, and then you must leave. Whoever knows what he needs in a house and which other homes fit moves calmly.',
+            'Think of a rented house. The landlord can sell the home, and then you must leave. Whoever knows what they need in a house and which other homes fit moves calmly.',
           ],
           ask: ['r1'],
         },
@@ -3464,7 +3464,7 @@ export default {
         scene: 'You are at a grid operator. The IT owner announces that the portfolio system will be replaced halfway through your project. The PMO says: “You will not notice a thing, we will take care of it.”',
         ask: 'What do you say?',
         model: '“Good that you are taking care of it. May I know three things so I can prepare my project for it? Will my project code be carried over, when is the cut-off around the switch, and can I see a test report beforehand? Then I put it in my list as a risk and need not disturb you later.”',
-        rubric: ['Appreciates that the PMO is handling it', 'Asks three concrete questions', 'Puts it as a risk in his own list'],
+        rubric: ['Appreciates that the PMO is handling it', 'Asks three concrete questions', 'Puts it as a risk in their own list'],
         pushback: {
           lines: [
             '“You are exaggerating. At the last switch nobody noticed anything.”',

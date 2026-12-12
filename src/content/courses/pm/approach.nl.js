@@ -88,7 +88,7 @@ export default {
             'Een verhuizing of uitrol verbetert niets wat al draait, dus er valt geen oorzaak te zoeken. De vijf vragen blijven, maar het antwoord verschuift: wat mag niet misgaan, en wat hangt waaraan?',
           ],
           simpler: [
-            'Denk aan een verhuizing naar een ander huis. Je zoekt geen fout in je oude leven, je maakt een lijst van wat mee moet en wat breekbaar is. Zo werkt een opleverproject: je zoekt risico’s en afhankelijkheden, geen oorzaken.',
+            'Denk aan een verhuizing naar een ander huis. Er is geen fout in het oude huis om op te sporen; je maakt een lijst van wat mee moet en wat breekbaar is. Zo werkt een opleverproject: je zoekt risico’s en afhankelijkheden, geen oorzaken.',
           ],
           example: {
             kind: 'worked',
@@ -283,7 +283,7 @@ export default {
             'Lees de documenten in vaste volgorde: de projectopdracht, het plan, de laatste drie statusrapporten (de periodieke meldingen van de projectleider), de besluitenlijst en de risicolijst. De opdracht laat zien wat bedoeld was, de rapporten wat er gebeurde.\n\nHet verschil tussen die twee is je werk. Staat in elk rapport “groen” terwijl de acties zich opstapelen, dan meet het rapport iets anders dan de werkelijkheid.',
           ],
           why: [
-            'Een rapport vertelt wat de schrijver wil dat je weet. Alleen naast de opdracht gelegd zie je wat erin ontbreekt, zoals een achterstand die nooit in de kleur wordt meegenomen.',
+            'Een rapport vertelt wat de schrijver wil dat je weet. Alleen naast de opdracht gelegd zie je wat erin ontbreekt, zoals acties die zich opstapelen terwijl de kleur groen blijft.',
           ],
           simpler: [
             'Denk aan een boodschappenlijst en de kassabon. De lijst laat zien wat je wilde kopen, de bon wat je echt kocht. Het verschil tussen die twee vertelt het verhaal. Zo leg je de opdracht naast de statusrapporten.',
@@ -314,7 +314,7 @@ export default {
             'Een ontbrekend faseproduct is een gat onder alles wat erna komt. Wie de gaten in routevolgorde dicht, bouwt voort op wat al staat in plaats van het weg te halen.',
           ],
           simpler: [
-            'Denk aan een huis met een scheve fundering. Je bouwt geen nieuwe verdieping voordat de fundering is hersteld, en je breekt het huis ook niet af. Je zoekt wat ontbreekt en vult dat aan, onderaan beginnend.',
+            'Denk aan een huis waarvan de fundering nooit af is gemaakt. Je bouwt geen nieuwe verdieping voordat die klaar is, en je breekt het huis ook niet af. Je zoekt wat ontbreekt en vult dat aan, onderaan beginnend.',
           ],
           example: {
             kind: 'worked',
@@ -492,7 +492,7 @@ export default {
           id: 'minimum',
           title: 'De vier dingen die blijven',
           teach: [
-            'Sommige dingen laat je nooit vallen, hoe klein het project ook is. Dat is de minimale governance (minimum governance): een benoemde beslisser, een opgeschreven doel, een vast ritme van overleg en een afsluiting. Samen kosten ze een paar uur. Alles daarboven is een keuze die je per project onderbouwt, niet een vinkje.',
+            'Sommige dingen laat je nooit vallen, hoe klein het project ook is. Dat is de minimale governance (minimum governance): een benoemde beslisser, een opgeschreven doel, een vast ritme van overleg en een afsluiting. Samen kosten ze een paar uur. Alles daarboven is een keuze die je per project onderbouwt, niet een vinkje. Een klant kan ook een PMO (project management office) hebben, de afdeling die projecten ondersteunt en controleert. Die kan om meer vragen, en dan weeg je het extra af tegen de omvang van het project.',
           ],
           why: [
             'Zonder beslisser kan niemand iets vastleggen, zonder doel weet je niet wat klaar is, zonder ritme verdwijnt het project uit beeld en zonder afsluiting weet niemand dat het af is. Elk vult een gat dat anders vanzelf ontstaat.',
@@ -918,7 +918,7 @@ export default {
           title: 'Verbeteren met DMAIC',
           teach: [
             'Verbeteren met DMAIC: een projectstructuur voor elke verbetering, niet alleen voor Six Sigma. Je legt het doel vast, meet vier weken waar de orders wachten, vindt dat de goedkeuring de grootste vertraging is, verbetert die stap en zet een wekelijkse meting neer die het vasthoudt. Dat zijn vijf fasen: Define, Measure, Analyse, Improve, Control. Elke fase levert iets op dat de volgende nodig heeft.',
-            'Six Sigma voegt er statistiek aan toe. Lean gebruikt dezelfde fasen zonder die statistiek, bijvoorbeeld met een kaizenevent in de fase Verbeteren. Verwant zijn 8D (acht stappen voor één kwaliteitsprobleem, vaak een klantklacht) en DMADV (als je iets nieuws ontwerpt). Een hybride aanpak combineert families, zoals DMAIC met korte rondes in de fase Verbeteren.',
+            'Six Sigma voegt er statistiek aan toe. Lean-projecten gebruiken vaak dezelfde fasen zonder die statistiek, bijvoorbeeld met een kaizenevent in de fase Verbeteren. Verwant zijn 8D (acht stappen voor één kwaliteitsprobleem, vaak een klantklacht) en DMADV (als je iets nieuws ontwerpt). Een hybride aanpak combineert families, zoals DMAIC met korte rondes in de fase Verbeteren.',
           ],
           why: [
             'Een verbetering faalt vaak omdat niemand eerst vaststelde wat er mis was. De vaste volgorde dwingt je het probleem te meten voordat je het oplost, en het resultaat te borgen voordat de aandacht verdwijnt.',
@@ -941,7 +941,7 @@ export default {
           title: 'Raamwerk, methode en certificaat',
           teach: [
             'De PMBOK Guide van PMI en de ICB van IPMA zijn geen methode maar een kennisraamwerk (body of knowledge): ze beschrijven wat een projectmanager moet weten en kunnen. PMI en IPMA zijn organisaties van projectmanagers. PRINCE2 is wel een methode, met thema’s, fasen en rollen.',
-            'Een certificaat (certificate) bewijst dat iemand een examen haalde, niet hoe een project werkt. Vraag door: welke onderdelen gebruiken jullie echt? Ook de nieuwste PRINCE2 wordt gecombineerd met Agile, Lean en ITIL (een beheermethode voor IT-diensten), schrijft PeopleCert, de beheerder van PRINCE2.',
+            'Een certificaat (certificate) bewijst dat iemand een examen haalde, niet hoe een project werkt. Vraag door: welke onderdelen gebruiken jullie echt? Ook de nieuwste PRINCE2 sluit aan op Agile, Lean en ITIL (een beheermethode voor IT-diensten), schrijft PeopleCert, de beheerder van PRINCE2.',
           ],
           why: [
             'Een kennisraamwerk beschrijft wat je moet weten, een methode schrijft voor wat je doet en in welke volgorde. Dat zijn verschillende soorten documenten, ook al staan ze vaak naast elkaar op dezelfde plank.',
@@ -996,7 +996,7 @@ export default {
             'DMAIC is een kennisraamwerk dat beschrijft wat een projectleider moet weten',
           ],
           answer: 'DMAIC is een projectstructuur voor een verbetering; statistiek is een extra en geen eis',
-          why: 'DMAIC houdt een verbeterproject bij elkaar in vijf fasen. Six Sigma voegt statistiek toe, maar Lean gebruikt dezelfde fasen zonder; het is ook geen agile werkwijze of kennisraamwerk.',
+          why: 'DMAIC houdt een verbeterproject bij elkaar in vijf fasen. Six Sigma voegt statistiek toe, maar Lean-projecten gebruiken vaak dezelfde fasen zonder; het is ook geen agile werkwijze of kennisraamwerk.',
         },
         {
           q: 'Van de 100 werkorders per week komen er 30 te laat. Na een verbetering zijn dat er 12 van de 100. Met hoeveel procentpunt daalt het aandeel te late werkorders?',
@@ -1605,7 +1605,7 @@ export default {
           id: 'pmo',
           title: 'Het PMO leest ook jou',
           teach: [
-            'Een PMO dat om certificaten vraagt, laat zien hoe je wordt beoordeeld: ook op taal en naleving, niet alleen op resultaat. Dat is geen belediging, het is informatie. Toon je vakmanschap in hun woorden en laat daarnaast resultaten zien.\n\nWie certificaten ziet als bewijs van gedrag, vergist zich; wie ze negeert, mist hoe de organisatie je leest.',
+            'Een PMO (project management office, de afdeling van de klant die projecten ondersteunt en controleert) dat om certificaten vraagt, laat zien hoe je wordt beoordeeld: ook op taal en naleving, niet alleen op resultaat. Dat is geen belediging, het is informatie. Toon je vakmanschap in hun woorden en laat daarnaast resultaten zien.\n\nWie certificaten ziet als bewijs van gedrag, vergist zich; wie ze negeert, mist hoe de organisatie je leest.',
           ],
           why: [
             'Een organisatie die veel mensen moet beoordelen, kan niet bij iedereen meekijken. Ze vertrouwt daarom op wat zichtbaar en controleerbaar is: taal, papieren en naleving. Dat zegt iets over haar werkwijze, niet over jouw kwaliteit.',
@@ -1636,7 +1636,7 @@ export default {
             kind: 'faded',
             text: 'Een fabriek vraagt een “PRINCE2-project” voor het verbeteren van de ploegenoverdracht op vier lijnen. De operators moeten om de twee weken zien en meedenken over de nieuwe overdracht. Het PMO verlangt een eindfaserapport en een highlight report (een korte statusmelding) per fase.',
             ask: 'Hoe voldoe je aan de methode van de klant en houd je de korte rondes?',
-            reveal: 'Maak van elke fase een reeks rondes van twee weken: de fase houdt de gate van het PMO, de rondes zijn de werkpakketten erbinnen. Het highlight report is de samenvatting van de laatste ronde met wat de operators zagen en zeiden. Het eindfaserapport laat zien welke besluiten de rondes hebben gevoed. Gebruik hun termen, stel de operators voor als gebruikersgroep en vraag het PMO of ze een sjabloon van een pagina voor de rondes accepteren. Zo is de methode gevolgd en de feedback behouden.',
+            reveal: 'Maak van elke fase een reeks rondes van twee weken: de fase houdt de gate van het PMO, de rondes zijn de werkpakketten erbinnen (kleine stukken werk met een eigen resultaat). Het highlight report is de samenvatting van de laatste ronde met wat de operators zagen en zeiden. Het eindfaserapport laat zien welke besluiten de rondes hebben gevoed. Gebruik hun termen, stel de operators voor als gebruikersgroep en vraag het PMO of ze een sjabloon van een pagina voor de rondes accepteren. Zo is de methode gevolgd en de feedback behouden.',
           },
           ask: ['r6'],
         },
@@ -1845,7 +1845,7 @@ export default {
           ],
           simpler: [
             'Denk aan een bezorgdienst. Het bedrijf kan van naam veranderen of worden overgenomen, maar je vraagt nog steeds wat er wordt gebracht, wie het aanneemt en wie het opent. Wie die vragen kent, plaatst elke nieuwe bezorger meteen.',
-            'Denk aan een bouwplaats. Elke fase brengt ander werk: grondwerk, muren, dak. De bouwvakker pakt voor elk werk het passende gereedschap en gaat niet voor elke fase naar een andere winkel. Zo kies je tools per soort werk.',
+            'Denk aan een bouwplaats. Grondwerk, muren en dak zijn verschillende fasen, maar dezelfde waterpas en hamer komen in elke fase terug. De bouwvakker kiest gereedschap op soort werk, niet op fase.',
           ],
           ask: ['r3'],
         },
@@ -1935,10 +1935,10 @@ export default {
             'Welke twee dingen er beter door gaan',
             'Welke tool de meeste functies heeft',
             'Wie er wekelijks iets in moet zetten',
-            'Of de tool een proefperiode kent',
+            'Of een collega al eens met de tool heeft gewerkt',
           ],
           answers: ['Welke twee dingen er beter door gaan', 'Wie er wekelijks iets in moet zetten'],
-          why: 'Een tool loont als hij iets oplevert en iemand hem bijhoudt. Het merk, het aantal functies en een proefperiode zeggen daar niets over.',
+          why: 'Een tool loont als hij iets oplevert en iemand hem bijhoudt. Het merk, het aantal functies en eerdere ervaring van een collega zeggen daar niets over.',
         },
       ],
       situation: {
@@ -2029,7 +2029,7 @@ export default {
             'Elk ontbrekend ding laat een gat. Zonder eigenaar denkt iedereen dat een ander het doet, zonder datum komt er geen signaal als het laat is, en zonder klaar-criterium ruziet het team over wat klaar betekent.',
           ],
           simpler: [
-            'Denk aan een bonnetje bij de bakker met een nummer, een afhaaltijd en wat erin zit. Zonder nummer weet niemand van wie het is, zonder tijd weet je niet wanneer het klaar moet zijn, en zonder inhoud ontstaat discussie. Een kaart is dat bonnetje.',
+            'Denk aan een bestelbonnetje bij de bakker met een naam, een afhaaltijd en precies wat er besteld is. Zonder naam weet niemand van wie het is, zonder tijd weet niemand wanneer het klaar moet zijn, en zonder de exacte bestelling ontstaat discussie of het compleet is. Een kaart is dat bonnetje.',
           ],
           ask: ['r1', 'r4'],
         },
@@ -2310,7 +2310,7 @@ export default {
             'De planning leidend maken en het bord eens per maand met de hand bijwerken',
           ],
           answer: 'Eén plek per datum of besluit; de rest verwijst ernaar',
-          why: 'Eén plek per feit voorkomt dat twee versies uit elkaar lopen; het andere systeem toont of exporteert. Alles in één tool dwingt het niet af en twee keer invoeren is juist dubbele invoer. Het bord met de hand bijwerken houdt twee plekken in stand, dus ze lopen weer uit elkaar. Het bord met de hand bijwerken houdt twee plekken in stand, dus ze lopen weer uit elkaar.',
+          why: 'Eén plek per feit voorkomt dat twee versies uit elkaar lopen; het andere systeem toont of exporteert. Alles in één tool dwingt het niet af en twee keer invoeren is juist dubbele invoer. Het bord met de hand bijwerken houdt twee plekken in stand, dus ze lopen weer uit elkaar.',
         },
         {
           q: 'Je start over een week bij een netbeheerder en wilt je tool voorbereiden. Welke vraag stel je als eerste aan hun IT of beveiliging?',
@@ -2362,7 +2362,7 @@ export default {
             'Welke tool je zelf het mooist vindt',
             'Hoe groot en hoe lang het project is',
             'De regels van de klant over externe tools',
-            'Welke tool de hipste naam heeft',
+            'Welke tool de meeste functies heeft',
             'Wat de klant al gebruikt',
           ],
           answers: [
@@ -2370,7 +2370,7 @@ export default {
             'De regels van de klant over externe tools',
             'Wat de klant al gebruikt',
           ],
-          why: 'De keuze volgt het project en de klant: omvang en duur, hun regels en wat zij al gebruiken. Je eigen smaak of een hippe naam beslist niets.',
+          why: 'De keuze volgt het project en de klant: omvang en duur, hun regels en wat zij al gebruiken. Je eigen smaak of het aantal functies beslist niets.',
         },
       ],
       situation: {
@@ -2459,7 +2459,7 @@ export default {
             'Waar gegevens staan, bepaalt welke regels gelden en wie erover gaat. De klant draagt de gevolgen van een lek, dus hij stelt de regels op, en geen eigenschap van de tool kan dat vervangen.',
           ],
           simpler: [
-            'Denk aan het meenemen van het sleutelbos van een ander naar je werk. De sleutels zijn prima, maar ze horen op een plek die de eigenaar kent en goedkeurt. Waar klantdata staat, hoort de klant dat te weten.',
+            'Denk aan een buur die je een huissleutel geeft om de planten water te geven. Je mag geen kopie in je bureaula leggen zonder het te vragen, want de eigenaar bepaalt waar de sleutel ligt. Bij klantdata is het hetzelfde: de klant bepaalt waar die staat.',
           ],
           ask: ['r5'],
         },
@@ -2589,16 +2589,16 @@ export default {
           kind: 'all',
           q: 'Welke twee dingen wijzen op toolwildgroei bij een klant? Kies alle juiste antwoorden.',
           options: [
-            'Eén bord waarin het hele team werkt',
+            'Een team vervangt zijn oude tool door een nieuwe en sluit de oude af',
             'Na een jaar vier borden en niemand weet welk het plan is',
             'Teams brengen hun eigen tool mee',
-            'Eén vaste beheerder voor de tool',
+            'De klant heeft één standaardtool die oud en traag is',
           ],
           answers: [
             'Na een jaar vier borden en niemand weet welk het plan is',
             'Teams brengen hun eigen tool mee',
           ],
-          why: 'Wildgroei ontstaat als elk team zijn eigen tool meebrengt en er meer borden komen dan iemand overziet. Eén bord en een vaste beheerder zijn het tegenovergestelde.',
+          why: 'Wildgroei ontstaat als elk team zijn eigen tool meebrengt en er meer borden komen dan iemand overziet. Een tool vervangen of één oude standaardtool hebben voegt geen plekken toe om bij te houden.',
         },
       ],
       situation: {
@@ -2693,7 +2693,7 @@ export default {
           ],
           why: [
             'Een organisatie moet één antwoord hebben op de vraag wat een feit is, anders kiest elke afdeling haar eigen waarheid. Het systeem van vastlegging is dat antwoord, vooraf aangewezen.',
-            'Een controller kijkt naar wat hij kan controleren en bewaren. Een bord kan iedereen zonder spoor aanpassen, dus telt het niet als officieel bewijs.',
+            'Een controller kijkt naar wat gecontroleerd en bewaard kan worden. Een bord is een werktool die iedereen in het team kan aanpassen, zonder de controles die officiële cijfers nodig hebben, dus het telt niet als bewijs.',
           ],
           simpler: [
             'Denk aan een geboorteakte. Je vertelt thuis dat je op een bepaalde dag bent geboren, maar bij de gemeente telt alleen wat in het register staat. Het register beslist als er twijfel is.',
@@ -2889,7 +2889,7 @@ export default {
             'Elk van de vier geeft een ander deel van het beeld: het bord zegt hoe ver het werk is, het ERP wat het kost en de kalender wanneer er iets mag veranderen. Samen laten ze zien of het project klopt.',
           ],
           simpler: [
-            'Denk aan een bezoeker in een ziekenhuis: je meldt je bij de balie, kijkt op het bord in de gang, vraagt de verpleging hoe het gaat en volgt de bezoektijden. Je hoeft niets te veranderen, maar je moet weten waar je kijkt.',
+            'Denk aan een bezoek in een ziekenhuis: je meldt je bij de balie, leest het bord in de gang, vraagt de verpleging hoe het gaat en houdt je aan de bezoektijden. Je bent gast: je kijkt en vraagt eerst en past je aan hun regels aan.',
           ],
           ask: ['r4'],
         },
@@ -2931,7 +2931,7 @@ export default {
             'Uren en voortgang komen uit twee bronnen en horen gelijk op te lopen. Loopt het ene ver voor op het andere, dan kost het werk meer dan gepland of is er iets niet meegeteld.',
           ],
           simpler: [
-            'Denk aan een benzinemeter en een routekaart. Is driekwart van de benzine op en pas de helft van de route gereden, dan klopt er iets: je rijdt zwaarder dan gedacht, of de meter loopt voor.',
+            'Denk aan een taxirit. De taximeter staat al op het grootste deel van het bedrag, terwijl je nog geen halve route hebt gereden. Of de chauffeur nam een omweg, of de meter loopt voor. Geboekte uren zijn de meter, afgerond werk is de afgelegde afstand.',
           ],
           ask: ['r2'],
         },
@@ -3112,7 +3112,7 @@ export default {
             'Staat een feit op twee plekken, dan wordt het op twee momenten bijgewerkt en lopen ze uiteen. Een vaste thuisplek geeft één bron, en elk ander systeem verwijst ernaar.',
           ],
           simpler: [
-            'Denk aan het paspoort. Je adres staat officieel in het bevolkingsregister, niet op elke pas die je bij je hebt. De rest toont of verwijst ernaar. Verhuis je, dan pas je één plek aan.',
+            'Denk aan je woonadres. Dat staat officieel in het bevolkingsregister, niet op elke pas in je portemonnee; die tonen het of verwijzen ernaar. Verhuis je, dan pas je één plek aan.',
           ],
           ask: ['r5'],
         },
@@ -3120,7 +3120,7 @@ export default {
           id: 'double',
           title: 'Dubbele invoer voorkomen',
           teach: [
-            'Voorkom dubbele invoer (double entry): hetzelfde getal twee keer typen. Het kost uren en geeft verschillen. Stel vast welk systeem de bron is, wie het voedt en wat het afsluitmoment (cut-off) is: de datum waarop de cijfers voor de rapportage vastliggen.\n\nWerk de PMO-tool altijd bij vóór dat moment, niet erna, anders staat je project een maand verkeerd.',
+            'Voorkom dubbele invoer (double entry): hetzelfde getal twee keer typen. Het kost uren en geeft verschillen. Stel vast welk systeem de bron is, wie het voedt en wat het afsluitmoment (cut-off) is: de datum waarop de cijfers voor de rapportage vastliggen. Het PMO is het project management office, de afdeling van de klant die alle projecten volgt.\n\nWerk de PMO-tool altijd bij vóór dat moment, niet erna, anders staat je project een maand verkeerd.',
             'Is de PMO-tool verplicht? Soms hangt budgetvrijgave of rapportage eraan, en dan voldoe je, met het minimum aan velden. Vraag of je een export kunt krijgen van het sjabloon dat je uit je bord kunt vullen.\n\nZo blijft je werktool voor het team en voldoe je aan de eis zonder dat het team in twee systemen werkt.',
           ],
           why: [
@@ -3245,14 +3245,14 @@ export default {
           kind: 'all',
           q: 'Je bord zegt groen en het PMO-rapport rood. Welke drie oorzaken zijn gewoon? Kies alle juiste antwoorden.',
           options: [
-            'Het bord bevat te weinig kaarten',
+            'Iemand heeft op het bord per ongeluk een taak afgevinkt',
             'Het rapport is niet ververst',
             'Het rapport telt klaar anders dan jij',
             'Uren zijn op een andere code geboekt',
-            'Het PMO heeft het rapport met opzet verkeerd gemaakt',
+            'Het rapport is gebouwd door iemand die het project niet kent',
           ],
           answers: ['Het rapport is niet ververst', 'Het rapport telt klaar anders dan jij', 'Uren zijn op een andere code geboekt'],
-          why: 'De gewone verklaringen zijn het verversmoment, de definitie van klaar en een andere boekingscode. Opzet of te weinig kaarten komen pas later aan bod.',
+          why: 'De gewone verklaringen zijn het verversmoment, de definitie van klaar en een andere boekingscode. Een vinkfout of wie het rapport bouwde komen pas later aan bod.',
         },
       ],
       situation: {
