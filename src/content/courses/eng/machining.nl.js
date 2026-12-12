@@ -2454,10 +2454,6 @@ export default {
       id: 'eng.machining.toolbasics',
       gist: 'Snijgereedschap moet hard blijven als het heet is: hardmetaal snijdt zo’n drie tot vier keer sneller dan HSS maar is bros.',
       figure: 'eng.machining.insert',
-      pictures: [
-        { id: 'eng.machining.toolbasics.code', after: 3, alt: 'De ISO-code CNMG 120408 letter voor letter: C de vorm, N geen vrijloophoek, M de tolerantieklasse, G een klemgat, 12 de lengte, 04 de dikte, 08 de hoekradius.' },
-        { id: 'eng.machining.toolbasics.groups', after: 4, alt: 'De zes materiaalgroepen met hun kleur: P blauw staal, M geel roestvast staal, K rood gietijzer, N groen aluminium, S bruin superlegeringen, H grijs gehard staal.' },
-      ],
       title: 'Snijgereedschap: materialen, wisselplaten en houders',
       pre: [
         {
@@ -2467,25 +2463,89 @@ export default {
           why: 'In constructiestaal draait een HSS-boor zo’n 20 tot 30 m/min, een massief hardmetalen boor zo’n 80 tot 120 m/min.',
         },
       ],
-      teach: [
-        'Snijgereedschap is een harde, scherpe kant die een spaan van een zachter werkstuk afschilt. Die snijkant wordt erg heet, dus het gereedschapsmateriaal moet hard blijven als het heet is.\n\nHSS (snelstaal, high-speed steel) is taai gereedschapsstaal: goedkoop, makkelijk scherp te slijpen, gebruikt voor kleine boren, tappen en speciaal gereedschap. Hardmetaal is piepkleine korrels wolfraamcarbide, gebonden met kobalt: veel harder, en het blijft hard als het heet is, dus het snijdt zo’n drie tot vier keer sneller. Maar het is bros.',
-        'Het meeste hardmetalen gereedschap heeft een coating: een laagje van een paar duizendste millimeter dat tegen hitte en slijtage kan. Je ziet het als kleur: goud, grijsviolet, zwart.\n\nDunne lagen (PVD, zo’n 1 tot 7 µm) houden de snijkant scherp en passen bij frezen, waar de snede steeds begint en stopt. Dikkere lagen (CVD, zo’n 5 tot 20 µm) kunnen tegen hitte en passen bij doorlopend draaien van staal.',
-        'Klein gereedschap is vaak helemaal van hardmetaal: massieve boren en vingerfrezen, die nageslepen worden als ze bot zijn. Voor draaien en grotere frezen gebruiken bedrijven wisselplaten: kleine hardmetalen plaatjes met meerdere snijkanten.\n\nDe wisselplaat zit in een gereedschapshouder: het stalen lichaam dat de plaat vastklemt en in de revolver van een draaibank of de spil van een freesmachine past. Snijkant versleten? Draai de plaat naar de volgende kant. Niet naslijpen, en de maat blijft gelijk.',
-        'Op de doos staat een ISO-code (ISO 1832), bijvoorbeeld CNMG 120408. Lees hem van links naar rechts. C: de vorm, een ruit met hoeken van 80°. N: geen vrijloophoek onder de snijkant (0°), dus beide kanten bruikbaar. M: de tolerantieklasse. G: een gat om te klemmen en spaanbrekers aan beide kanten. 12: de snijkantlengte in hele millimeters; bij deze ruit een ingeschreven cirkel van 12,7 mm (de grootste cirkel die erin past). 04: de dikte, 4,76 mm. 08: de hoekradius, de afronding van de punt, 0,8 mm.',
-        'De tweede regel op de doos is de soort (grade): het hardmetaal en de coating, gekozen voor een materiaalgroep (ISO 513). P, blauw: staal. M, geel: roestvast staal. K, rood: gietijzer. N, groen: aluminium en andere non-ferrometalen. S, bruin: hittebestendige legeringen en titaan. H, grijs: gehard staal.\n\nEen P-soort in rvs werkt wel, maar slecht. Goede vraag bij de machine: welke materiaalgroep is deze order, en klopt de soort op de doos?',
+      parts: [
+        {
+          id: 'material',
+          title: 'HSS, hardmetaal en coating',
+          teach: [
+            'Snijgereedschap is een harde, scherpe kant die een spaan van een zachter werkstuk afschilt. Die snijkant wordt erg heet, dus het gereedschapsmateriaal moet hard blijven als het heet is.\n\nHSS (snelstaal, high-speed steel) is taai gereedschapsstaal: goedkoop, makkelijk scherp te slijpen, gebruikt voor kleine boren, tappen en speciaal gereedschap. Hardmetaal is piepkleine korrels wolfraamcarbide, gebonden met kobalt: veel harder, en het blijft hard als het heet is, dus het snijdt zo’n drie tot vier keer sneller. Maar het is bros.',
+            'Het meeste hardmetalen gereedschap heeft een coating: een laagje van een paar duizendste millimeter dat tegen hitte en slijtage kan. Je ziet het als kleur: goud, grijsviolet, zwart.\n\nDunne lagen (PVD, zo’n 1 tot 7 µm) houden de snijkant scherp en passen bij frezen, waar de snede steeds begint en stopt. Dikkere lagen (CVD, zo’n 5 tot 20 µm) kunnen tegen hitte en passen bij doorlopend draaien van staal.',
+          ],
+          why: [
+            'Een snijkant wordt heet, en de meeste staalsoorten worden dan zacht. Hardmetaal blijft hard bij hitte en snijdt daardoor veel sneller, maar de harde korrels breken sneller dan taai staal.',
+            'Een coating is een harde, hittebestendige huid om de snijkant. Ze houdt de warmte en het schuren van de spaan tegen, zodat de kern van de plaat niet zo snel slijt.',
+          ],
+          simpler: [
+            'Denk aan een glazen schaal en een koekenpan. Glas is hard en houdt hitte uit, maar valt het op de grond, dan breekt het. Staal is taai en buigt. Hardmetaal gedraagt zich als het glas.',
+            'Denk aan een regenjas. Een dun laagje houdt het water tegen, zonder dat de jas zelf verandert. Een coating beschermt de snijkant tegen hitte en schuren op dezelfde manier.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'insert',
+          title: 'De wisselplaat',
+          teach: [
+            'Klein gereedschap is vaak helemaal van hardmetaal: massieve boren en vingerfrezen, die nageslepen worden als ze bot zijn. Voor draaien en grotere frezen gebruiken bedrijven wisselplaten: kleine hardmetalen plaatjes met meerdere snijkanten.\n\nDe wisselplaat zit in een gereedschapshouder: het stalen lichaam dat de plaat vastklemt en in de revolver van een draaibank of de spil van een freesmachine past. Snijkant versleten? Draai de plaat naar de volgende kant. Niet naslijpen, en de maat blijft gelijk.',
+          ],
+          why: [
+            'Een wisselplaat heeft meerdere snijkanten op een plaatje. Is een kant bot, dan draai je het plaatje naar een nieuwe kant. Die zit op dezelfde plek in de houder, dus de maat blijft gelijk.',
+          ],
+          simpler: [
+            'Denk aan een gum met scherpe hoeken. Is een hoek vies, dan draai je hem naar een schone hoek en ga je door. Je hoeft er niets bij te schuren en hij blijft even groot.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'code',
+          title: 'De ISO-code lezen',
+          teach: [
+            'Op de doos staat een ISO-code (ISO 1832), bijvoorbeeld CNMG 120408. Lees hem van links naar rechts. C: de vorm, een ruit met hoeken van 80°. N: geen vrijloophoek onder de snijkant (0°), dus beide kanten bruikbaar. M: de tolerantieklasse. G: een gat om te klemmen en spaanbrekers aan beide kanten. 12: de snijkantlengte in hele millimeters; bij deze ruit een ingeschreven cirkel van 12,7 mm (de grootste cirkel die erin past). 04: de dikte, 4,76 mm. 08: de hoekradius, de afronding van de punt, 0,8 mm.',
+          ],
+          why: [
+            'De code is een rij vaste plaatsen. Elke letter of elk cijfer zegt op zijn plek iets anders over de plaat, zoals vorm, dikte en punt, zodat je de plaat kunt kiezen zonder hem te meten.',
+          ],
+          simpler: [
+            'Denk aan een kenteken. Elke letter en elk cijfer staat op een vaste plek en zegt iets, zoals het type voertuig of de serie. Lees je de rij van links naar rechts, dan weet je wat je hebt.',
+          ],
+          pictures: [
+            { id: 'eng.machining.toolbasics.code', alt: 'De ISO-code CNMG 120408 letter voor letter: C de vorm, N geen vrijloophoek, M de tolerantieklasse, G een klemgat, 12 de lengte, 04 de dikte, 08 de hoekradius.' },
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'group',
+          title: 'De materiaalgroepen',
+          teach: [
+            'De tweede regel op de doos is de soort (grade): het hardmetaal en de coating, gekozen voor een materiaalgroep (ISO 513). P, blauw: staal. M, geel: roestvast staal. K, rood: gietijzer. N, groen: aluminium en andere non-ferrometalen. S, bruin: hittebestendige legeringen en titaan. H, grijs: gehard staal.\n\nEen P-soort in rvs werkt wel, maar slecht. Goede vraag bij de machine: welke materiaalgroep is deze order, en klopt de soort op de doos?',
+          ],
+          why: [
+            'De soort bepaalt hoe hard en hoe taai het hardmetaal is en welke coating erop zit. Een soort die voor staal is gekozen, slijt in roestvast staal snel, omdat dat materiaal anders met de snijkant omgaat.',
+          ],
+          simpler: [
+            'Denk aan afvalbakken met kleuren. Elke kleur is voor een ander soort afval, en gooi je glas in de bak voor papier, dan gaat het mis. Zo hoort elke kleur op de doos bij een andere groep materiaal.',
+          ],
+          pictures: [
+            { id: 'eng.machining.toolbasics.groups', alt: 'De zes materiaalgroepen met hun kleur: P blauw staal, M geel roestvast staal, K rood gietijzer, N groen aluminium, S bruin superlegeringen, H grijs gehard staal.' },
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'shaft',
+          title: 'Een stalen as voordraaien',
+          example: {
+            kind: 'worked',
+            text: 'Een insteller zoekt een wisselplaat om een stalen as voor te draaien. De doos op de plank zegt CNMG 120408 met een P-soort. Lees het: ruit van 80°, beide kanten bruikbaar, maat 12,7 mm, 4,76 mm dik, hoekradius 0,8 mm, voor staal. De goede plaat.\n\nDeze vorm heeft twee bruikbare hoeken van 80° per kant, en twee kanten: 4 snijkanten. Neem €14 per plaat aan (de prijs bij dit bedrijf): €3,50 per snijkant. Elke kant doet 70 stuks: €3,50 / 70 = €0,05 aan wisselplaat per stuk.\n\nEen HSS-beitel is goedkoper in aanschaf, maar op zo’n kwart van de snijsnelheid duurt elke snede zo’n vier keer zo lang. Bij €90 per uur machinetijd kost dat veel meer dan vijf cent per stuk.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een insteller zoekt een wisselplaat om een stalen as voor te draaien. De doos op de plank zegt CNMG 120408 met een P-soort. Lees het: ruit van 80°, beide kanten bruikbaar, maat 12,7 mm, 4,76 mm dik, hoekradius 0,8 mm, voor staal. De goede plaat.\n\nDeze vorm heeft twee bruikbare hoeken van 80° per kant, en twee kanten: 4 snijkanten. Neem €14 per plaat aan (de prijs bij dit bedrijf): €3,50 per snijkant. Elke kant doet 70 stuks: €3,50 / 70 = €0,05 aan wisselplaat per stuk.\n\nEen HSS-beitel is goedkoper in aanschaf, maar op zo’n kwart van de snijsnelheid duurt elke snede zo’n vier keer zo lang. Bij €90 per uur machinetijd kost dat veel meer dan vijf cent per stuk.',
-      },
       said: 'Wat engineers zeggen: “Dat is een M-soort, die is voor rvs. Pak de blauwe doos, de P-soort, voor deze as.”',
       recall: [
         {
-          q: 'Een wisselplaat kost €18 en heeft 6 snijkanten; elke kant doet 50 stuks. Wat zijn de wisselplaatkosten per stuk, in €?',
-          number: 0.06,
-          tolerance: 0.005,
-          unit: '€',
-          why: '€18 / 6 = €3 per snijkant; €3 / 50 = €0,06 per stuk.',
+          q: 'Waarom draait een insteller een versleten wisselplaat naar de volgende kant in plaats van hem na te slijpen?',
+          options: ['Slijpen is verboden door de machinebouwer van de draaibank', 'Elke kant is een verse snijkant op dezelfde plek, dus de maat blijft gelijk', 'Het is goedkoper dan een nieuwe plaat kopen voor de machine', 'De klant wil een nieuwe snijkant op het eerste stuk'],
+          answer: 'Elke kant is een verse snijkant op dezelfde plek, dus de maat blijft gelijk',
+          why: 'Door te draaien komt een onbruikbare snijkant op dezelfde plaats in de houder terecht, dus de maat verandert niet en de insteller hoeft niets te corrigeren.',
         },
         {
           q: 'Wat vertellen de laatste twee cijfers, 08, in de code CNMG 120408?',
@@ -2504,6 +2564,32 @@ export default {
           options: ['Het snijdt sneller dan hardmetaal', 'Het is taai en goedkoop, en breekt minder snel', 'Het slijt nooit', 'Het heeft geen koeling nodig'],
           answer: 'Het is taai en goedkoop, en breekt minder snel',
           why: 'Hardmetaal is bros; een dunne hardmetalen tap of boor knapt sneller als er iets misgaat.',
+        },
+        {
+          q: 'Een insteller moet roestvast staal draaien en vindt in de kast alleen dozen met een P-soort. Wat doet hij?',
+          options: ['Hij gebruikt de P-soort, de plaat is toch hardmetaal', 'Hij zet de snijsnelheid hoger voor het roestvast staal', 'Hij neemt een HSS-plaat van de beitel', 'Hij zoekt een doos met een soort voor roestvast staal'],
+          answer: 'Hij zoekt een doos met een soort voor roestvast staal',
+          why: 'Een P-soort werkt wel in rvs maar slijt snel. De soort moet bij de materiaalgroep passen, dus zoek je een plaat voor rvs.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk materiaal aan zijn eigenschap.',
+          kind: 'match',
+          pairs: [
+            ['HSS', 'Taai en goedkoop, voor kleine boren en tappen'],
+            ['Hardmetaal', 'Blijft hard bij hitte, maar is bros'],
+            ['Coating', 'Beschermt de snijkant tegen hitte en slijtage'],
+            ['Gereedschapshouder', 'Stalen lichaam dat de plaat vastklemt'],
+          ],
+          why: 'HSS is taai, hardmetaal hard en bros, de coating beschermt en de houder klemt de wisselplaat vast.',
+        },
+        {
+          q: 'Wat zegt de ISO-code CNMG 120408 over de plaat? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De vorm van de plaat', 'De dikte van de plaat', 'De leverancier en de kleur van de doos', 'De prijs van de plaat', 'De hoekradius van de punt'],
+          answers: ['De vorm van de plaat', 'De dikte van de plaat', 'De hoekradius van de punt'],
+          why: 'De code geeft vorm, dikte en hoekradius. Prijs en toerental staan er niet in.',
         },
       ],
       situation: {
@@ -2540,25 +2626,84 @@ export default {
           why: 'Snijgereedschap is vaak maar zo’n 3% van de kostprijs; machinetijd is typisch tien keer zoveel of meer.',
         },
       ],
-      teach: [
-        'Gereedschap slijt op verschillende manieren. Vrijloopslijtage: de snijkant zelf slijt weg, te zien als een dof randje langs de kant. Kolkslijtage: er ontstaat een kuiltje bovenop, waar de hete spaan overheen schuurt.\n\nUitbrokkelen: er springen stukjes uit de snijkant. Opbouwsnede: materiaal van het werkstuk last zich vast op de snijkant, vaak bij aluminium en zacht staal. Elk type wijst naar een andere oorzaak: snelheid, warmte, trilling of plakken.',
-        'Slijtage groeit eerst langzaam, dan snel. Je ziet het aan maatverloop, een slechter oppervlak, bramen (scherpe randjes aan de kanten) en een stijgende spilbelasting: de motor moet harder werken, de besturing toont dat als percentage.\n\nVaak hoor je het eerst: de snede klinkt harder of gaat piepen. Daarna breekt het gereedschap, en dat kan het stuk afkeuren en de machine beschadigen.',
-        'De standtijd zet je in snijminuten of in stuks per snijkant, bijvoorbeeld 15 minuten of 120 stuks. De besturing telt mee. Op de grens roept hij een zustergereedschap op, een identiek reservegereedschap in het magazijn (de gereedschapsopslag van de machine), of stopt hij voor een wissel.\n\nTe laat betekent afkeur; te vroeg verspilt snijkanten, maar die zijn goedkoop. Een wisselplaat van €12 met 4 snijkanten is €3 per kant.',
-        'Koelsmeermiddel koelt, smeert en spoelt spanen weg. De meeste bedrijven gebruiken emulsie: olie gemengd met water, meestal 5 tot 8% olie. Dat meet je met een refractometer, een klein handmeetapparaatje dat het olieaandeel uit een druppel afleest.\n\nTe mager: roest, korte standtijd, bacteriën; na een weekend stilstand kan de tank naar rotte eieren stinken. Te vet: schuim en huidproblemen. Hogedrukkoeling, zo’n 70 bar (70 keer de gewone luchtdruk), door het gereedschap gepompt, breekt de spanen in diepe gaten.',
-        'Gereedschapsbeheer bepaalt hoeveel tijd de machine echt kan verspanen. Voorinstellen betekent dat je lengte en radius van elk gereedschap op een apart apparaat meet voordat het de machine in gaat, zodat de machine niet stilstaat terwijl de insteller meet. Klaarzetten betekent alle gereedschap voor de volgende order vooraf verzamelen.\n\nOperators en engineers steggelen over standtijd oprekken. Goede vraag: hoe is de standtijdgrens bepaald, en hoe vaak breekt een gereedschap vóór die grens?',
+      parts: [
+        {
+          id: 'wear',
+          title: 'Soorten slijtage en signalen',
+          teach: [
+            'Gereedschap slijt op verschillende manieren. Vrijloopslijtage: de snijkant zelf slijt weg, te zien als een dof randje langs de kant. Kolkslijtage: er ontstaat een kuiltje bovenop, waar de hete spaan overheen schuurt.\n\nUitbrokkelen: er springen stukjes uit de snijkant. Opbouwsnede: materiaal van het werkstuk last zich vast op de snijkant, vaak bij aluminium en zacht staal. Elk type wijst naar een andere oorzaak: snelheid, warmte, trilling of plakken.',
+            'Slijtage groeit eerst langzaam, dan snel. Je ziet het aan maatverloop, een slechter oppervlak, bramen (scherpe randjes aan de kanten) en een stijgende spilbelasting: de motor moet harder werken, de besturing toont dat als percentage.\n\nVaak hoor je het eerst: de snede klinkt harder of gaat piepen. Daarna breekt het gereedschap, en dat kan het stuk afkeuren en de machine beschadigen.',
+          ],
+          why: [
+            'Elke slijtagevorm ontstaat door iets anders: schuren geeft een dof randje, de hete spaan een kuiltje, trilling uitbrokkelen en plakkend materiaal een opbouwsnede. De vorm wijst dus naar de oorzaak.',
+            'Een botte snijkant moet harder duwen om te snijden. Daardoor stijgt de belasting, schuift de maat op en wordt het oppervlak ruwer, wat je merkt voordat het gereedschap breekt.',
+          ],
+          simpler: [
+            'Denk aan de zolen van een paar schoenen. De rand slijt dof, het midden krijgt een kuiltje en soms springt er een stukje af. Waar je loopt en hoe, bepaalt hoe de zool slijt.',
+            'Denk aan een stuk zeep. Het wordt langzaam kleiner en dan lijkt het plotseling op. Een gereedschap slijt ook langzaam en dan snel, dus je let op signalen voordat het gedaan is.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'life',
+          title: 'De standtijd instellen',
+          teach: [
+            'De standtijd zet je in snijminuten of in stuks per snijkant, bijvoorbeeld 15 minuten of 120 stuks. De besturing telt mee. Op de grens roept hij een zustergereedschap op, een identiek reservegereedschap in het magazijn (de gereedschapsopslag van de machine), of stopt hij voor een wissel.\n\nTe laat betekent afkeur; te vroeg verspilt snijkanten, maar die zijn goedkoop. Een wisselplaat van €12 met 4 snijkanten is €3 per kant.',
+          ],
+          why: [
+            'De besturing telt snijminuten of stuks mee en grijpt in op de grens, voordat de slijtage de maat of het gereedschap kapotmaakt. Een goedkope snijkant wisselen kost minder dan een afgekeurd stuk.',
+          ],
+          simpler: [
+            'Denk aan een zaklamp met batterijen. Je vervangt ze op tijd, niet pas als het licht uitvalt in het donker. Een goedkope batterij wisselen is makkelijker dan op een donker pad te staan.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'coolant',
+          title: 'Koelsmeermiddel',
+          teach: [
+            'Koelsmeermiddel koelt, smeert en spoelt spanen weg. De meeste bedrijven gebruiken emulsie: olie gemengd met water, meestal 5 tot 8% olie. Dat meet je met een refractometer, een klein handmeetapparaatje dat het olieaandeel uit een druppel afleest.\n\nTe mager: roest, korte standtijd, bacteriën; na een weekend stilstand kan de tank naar rotte eieren stinken. Te vet: schuim en huidproblemen. Hogedrukkoeling, zo’n 70 bar (70 keer de gewone luchtdruk), door het gereedschap gepompt, breekt de spanen in diepe gaten.',
+          ],
+          why: [
+            'Koelsmeermiddel koelt en smeert de snijkant en spoelt spanen weg, maar alleen als de emulsie de goede sterkte heeft. Te weinig olie smeert en beschermt tegen roest niet genoeg, te veel geeft schuim.',
+          ],
+          simpler: [
+            'Denk aan een tuinslang waarmee je een terras schoonspuit. Het water spoelt vuil weg en koelt de stenen. Is er te weinig kracht, dan blijft het vuil liggen. Zo werkt koelvloeistof bij de spanen.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'mgmt',
+          title: 'Gereedschapsbeheer',
+          teach: [
+            'Gereedschapsbeheer bepaalt hoeveel tijd de machine echt kan verspanen. Voorinstellen betekent dat je lengte en radius van elk gereedschap op een apart apparaat meet voordat het de machine in gaat, zodat de machine niet stilstaat terwijl de insteller meet. Klaarzetten betekent alle gereedschap voor de volgende order vooraf verzamelen.\n\nOperators en engineers steggelen over standtijd oprekken. Goede vraag: hoe is de standtijdgrens bepaald, en hoe vaak breekt een gereedschap vóór die grens?',
+          ],
+          why: [
+            'Tijd waarin de machine meet of wacht op gereedschap is tijd waarin hij niet verspaant. Alles wat buiten de machine kan, zoals voorinstellen en klaarzetten, houdt de spil draaiend.',
+          ],
+          simpler: [
+            'Denk aan een operatiekamer. De instrumenten liggen al klaar op het plateau voordat de operatie begint, zodat de chirurg niet hoeft te wachten. Zo houden voorinstellen en klaarzetten de machine bezig.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'insertlife',
+          title: 'Wisselplaten oprekken',
+          example: {
+            kind: 'worked',
+            text: 'Een wisselplaat kost €12 en heeft 4 snijkanten: €3 per snijkant. Elke kant doet 80 stuks: €0,0375 aan wisselplaat per stuk. Oprekken naar 100 stuks bespaart €0,0075 per stuk, €7,50 per 1.000 stuks.\n\nMaar een opgerekte snijkant breekt zo’n keer per 1.000 stuks. Elke breuk keurt een stuk van €45 af en zet de machine 30 minuten stil à €90 per uur: nog eens €45. Je bespaart €7,50 en riskeert €90. Wisselen op 80 is goedkoper.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een wisselplaat kost €12 en heeft 4 snijkanten: €3 per snijkant. Elke kant doet 80 stuks: €0,0375 aan wisselplaat per stuk. Oprekken naar 100 stuks bespaart €0,0075 per stuk, €7,50 per 1.000 stuks.\n\nMaar een opgerekte snijkant breekt zo’n keer per 1.000 stuks. Elke breuk keurt een stuk van €45 af en zet de machine 30 minuten stil à €90 per uur: nog eens €45. Je bespaart €7,50 en riskeert €90. Wisselen op 80 is goedkoper.',
-      },
       said: 'Wat engineers zeggen: “Stop met die wisselplaten oprekken. We besparen zeven vijftig aan hardmetaal per duizend stuks en verliezen negentig euro elke keer dat er eentje knapt.”',
       recall: [
         {
-          q: 'Een wisselplaat kost €16 en heeft 4 snijkanten; elke kant gaat 50 stuks mee. Wat zijn de wisselplaatkosten per stuk, in €?',
-          number: 0.08,
-          tolerance: 0.005,
-          unit: '€',
-          why: '€16 / 4 = €4 per snijkant; €4 / 50 = €0,08 per stuk.',
+          q: 'Wat doet de besturing als een gereedschap zijn ingestelde standtijd bereikt?',
+          options: ['Hij gaat gewoon door tot het gereedschap breekt', 'Hij roept het zustergereedschap op of stopt voor een wissel', 'Hij telt de snijminuten opnieuw vanaf nul zonder wissel', 'Hij verlaagt de spilbelasting van het gereedschap'],
+          answer: 'Hij roept het zustergereedschap op of stopt voor een wissel',
+          why: 'De besturing telt snijminuten of stuks mee. Op de grens grijpt hij in, zodat er geen afkeur of breuk van komt.',
         },
         {
           q: 'Welke signalen wijzen op versleten gereedschap?',
@@ -2577,6 +2722,31 @@ export default {
           options: ['Een beter oppervlak', 'Meer schuim', 'Niets, de concentratie maakt niet uit', 'Roest en een kortere standtijd'],
           answer: 'Roest en een kortere standtijd',
           why: 'Een te magere emulsie smeert en beschermt te weinig.',
+        },
+        {
+          q: 'Een operator wil de standtijd van een goedkope wisselplaat oprekken om hardmetaal te besparen. Wat weeg je tegen elkaar af?',
+          options: ['De prijs van de koelvloeistof tegen de prijs van de plaat', 'De kleur van de coating tegen de kleur van de spanen', 'De besparing op de plaat tegen de kans op breuk, afkeur en stilstand', 'De snelheid van de operator tegen het toerental'],
+          answer: 'De besparing op de plaat tegen de kans op breuk, afkeur en stilstand',
+          why: 'Een opgerekte snijkant breekt vaker. Een breuk kost afkeur en machinetijd, en dat is meestal veel meer dan de plaat die je bespaart.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke slijtagevorm aan hoe hij eruitziet.',
+          kind: 'match',
+          pairs: [
+            ['Vrijloopslijtage', 'Een dof randje langs de kant'],
+            ['Kolkslijtage', 'Een kuiltje bovenop'],
+            ['Uitbrokkelen', 'Stukjes springen uit de snijkant'],
+            ['Opbouwsnede', 'Werkstukmateriaal last zich vast'],
+          ],
+          why: 'Schuren geeft het dove randje, de hete spaan het kuiltje, trilling laat stukjes springen en plakken geeft de opbouwsnede.',
+        },
+        {
+          q: 'Zet de stappen van gereedschapsbeheer voor de volgende order in de goede volgorde.',
+          kind: 'order',
+          items: ['Het gereedschap voor de order verzamelen', 'Lengte en radius meten op het voorinstelapparaat', 'Het gereedschap met zijn maten in het magazijn laden', 'De order starten'],
+          why: 'Verzamelen en meten gebeuren buiten de machine, dan laad je alles, en pas dan start de order zodat de spil niet hoeft te wachten.',
         },
       ],
       situation: {
@@ -2603,10 +2773,6 @@ export default {
       id: 'eng.machining.toollife',
       gist: 'De Taylorvergelijking toont hoe de standtijd met de snelheid daalt: bij n = 0,25 laat 25 % meer snelheid minder dan de helft over.',
       figure: 'eng.machining.insert',
-      pictures: [
-        { id: 'eng.machining.toollife.speed', after: 1, alt: 'Wat een andere snelheid met de standtijd doet: 25 % sneller geeft 0,41 keer de standtijd, 20 % langzamer geeft ruim het dubbele.' },
-        { id: 'eng.machining.toollife.management', after: 3, alt: 'Gereedschapsbeheer in drie stappen: een teller per gereedschap, een zustergereedschap dat het overneemt en gereedschapsbewaking die de machine stopt bij een breuk.' },
-      ],
       title: 'Standtijd: Taylor, slijtagegrenzen en gereedschapsbeheer',
       pre: [
         {
@@ -2616,26 +2782,88 @@ export default {
           why: 'Met een gangbare Taylor-exponent van 0,25: standtijd × 0,8⁴ = 0,41, dus zo’n 59 % korter.',
         },
       ],
-      teach: [
-        'In 1907 publiceerde F.W. Taylor hoe de standtijd afhangt van de snijsnelheid. De Taylorvergelijking: V × Tⁿ = C. V is de snijsnelheid in m/min, T de standtijd in snijminuten, n en C zijn constanten voor één gereedschap en werkstukmateriaal.\n\nDe Taylor-exponent n is klein: leerboeken geven zo’n 0,1 tot 0,2 voor HSS en zo’n 0,2 tot 0,5 voor hardmetaal. Hoe kleiner n, hoe harder de standtijd op de snelheid reageert.',
-        'Omgeschreven: T2 = T1 × (V1 / V2) tot de macht 1/n. Bij n = 0,25 is die macht 4. Zet de snelheid 25 % hoger, van 200 naar 250 m/min: T2 = T1 × 0,8⁴ = 0,41 × T1. Meer dan de helft van de standtijd weg voor 25 % meer snelheid.\n\nAndersom werkt het ook: 20 % langzamer en de standtijd verdubbelt ruim. Daarom zien operators die hem “een tikje terugdraaien” hun gereedschap veel langer meegaan, terwijl de cyclustijd ongemerkt oploopt.',
-        'Wanneer is een gereedschap op? Laboratoriumtests gebruiken een slijtagecriterium: meestal een vrijloopslijtage (VB) van gemiddeld 0,3 mm, of 0,6 mm op het slechtste punt (ISO 3685, de standaard standtijdtest). Op de vloer is het echte criterium het werkstuk: maat, oppervlak of bramen die buiten de specificatie gaan.\n\nDus de engineer zet de standtijd per bewerking op basis van data: het aantal stuks per snijkant waarbij de kwaliteit begint te zakken, min een veiligheidsmarge.',
-        'Gereedschapsbeheer maakt daar routine van: een teller per gereedschap in de besturing, een zustergereedschap (een identiek reservegereedschap in het magazijn) dat het overneemt als de teller op is, en gereedschapsbewaking die de spilbelasting volgt en de machine stopt als een gereedschap breekt.\n\nOnbemande ploegen draaien erop. Vraag: hoe is elke standtijdgrens bepaald, hoe vaak faalt een gereedschap vóór zijn grens, en is er een zustergereedschap voor elk gereedschap dat ’s nachts op raakt?',
+      parts: [
+        {
+          id: 'taylor',
+          title: 'De Taylorvergelijking',
+          teach: [
+            'In 1907 publiceerde F.W. Taylor hoe de standtijd afhangt van de snijsnelheid. De Taylorvergelijking: V × Tⁿ = C. V is de snijsnelheid in m/min, T de standtijd in snijminuten, n en C zijn constanten voor één gereedschap en werkstukmateriaal.\n\nDe Taylor-exponent n is klein: leerboeken geven zo’n 0,1 tot 0,2 voor HSS en zo’n 0,2 tot 0,5 voor hardmetaal. Hoe kleiner n, hoe harder de standtijd op de snelheid reageert.',
+          ],
+          why: [
+            'De standtijd gaat met een macht van de snelheid, niet in een rechte lijn. Is de exponent klein, dan is die macht groot, dus een kleine stap in snelheid geeft een grote verandering in standtijd.',
+          ],
+          simpler: [
+            'Denk aan een kampvuur. Blaas je een klein beetje harder, dan brandt het hout veel sneller op. De hitte neemt snel toe, dus de brandtijd daalt sterk. Zo reageert een snijkant op snelheid.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'speed',
+          title: 'Sneller of langzamer',
+          teach: [
+            'Omgeschreven: T2 = T1 × (V1 / V2) tot de macht 1/n. Bij n = 0,25 is die macht 4. Zet de snelheid 25 % hoger, van 200 naar 250 m/min: T2 = T1 × 0,8⁴ = 0,41 × T1. Meer dan de helft van de standtijd weg voor 25 % meer snelheid.\n\nAndersom werkt het ook: 20 % langzamer en de standtijd verdubbelt ruim. Daarom zien operators die hem “een tikje terugdraaien” hun gereedschap veel langer meegaan, terwijl de cyclustijd ongemerkt oploopt.',
+          ],
+          why: [
+            'Een hogere snelheid maakt de snijkant heter en de hitte versnelt de slijtage meer dan evenredig. Omgekeerd levert een tikje langzamer veel standtijd op, tegen een kleine stijging van de cyclustijd.',
+          ],
+          simpler: [
+            'Denk aan een hardloper. Een tikje langzamer en hij houdt het veel langer vol. Rent hij op topsnelheid, dan is zijn adem snel op. De snijkant gedraagt zich net zo.',
+          ],
+          pictures: [
+            { id: 'eng.machining.toollife.speed', alt: 'Wat een andere snelheid met de standtijd doet: 25 % sneller geeft 0,41 keer de standtijd, 20 % langzamer geeft ruim het dubbele.' },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'end',
+          title: 'Wanneer is het gereedschap op?',
+          teach: [
+            'Wanneer is een gereedschap op? Laboratoriumtests gebruiken een slijtagecriterium: meestal een vrijloopslijtage (VB) van gemiddeld 0,3 mm, of 0,6 mm op het slechtste punt (ISO 3685, de standaard standtijdtest). Op de vloer is het echte criterium het werkstuk: maat, oppervlak of bramen die buiten de specificatie gaan.\n\nDus de engineer zet de standtijd per bewerking op basis van data: het aantal stuks per snijkant waarbij de kwaliteit begint te zakken, min een veiligheidsmarge.',
+          ],
+          why: [
+            'In een test is gereedschap op als de slijtage een afgesproken waarde haalt. In de productie is het op als het werkstuk buiten de specificatie valt, dus de grens komt uit data van het echte werk.',
+          ],
+          simpler: [
+            'Denk aan een tandenborstel. Je vervangt hem als de haren omgebogen zijn en niet meer goed schoonmaken, niet pas als hij kapot is. Het resultaat bepaalt wanneer hij op is.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'mgmt',
+          title: 'Gereedschapsbeheer',
+          teach: [
+            'Gereedschapsbeheer maakt daar routine van: een teller per gereedschap in de besturing, een zustergereedschap (een identiek reservegereedschap in het magazijn) dat het overneemt als de teller op is, en gereedschapsbewaking die de spilbelasting volgt en de machine stopt als een gereedschap breekt.\n\nOnbemande ploegen draaien erop. Vraag: hoe is elke standtijdgrens bepaald, hoe vaak faalt een gereedschap vóór zijn grens, en is er een zustergereedschap voor elk gereedschap dat ’s nachts op raakt?',
+          ],
+          why: [
+            'Een teller, een zustergereedschap en bewaking nemen de beslissing uit de handen van de operator. Daardoor draait een machine ook door als niemand kijkt, en stopt hij als een gereedschap breekt.',
+          ],
+          simpler: [
+            'Denk aan een voetbalteam met een bank. De trainer wisselt een vermoeide speler op tijd, en een wisselspeler neemt meteen over, zodat het spel niet stilvalt.',
+          ],
+          pictures: [
+            { id: 'eng.machining.toollife.management', alt: 'Gereedschapsbeheer in drie stappen: een teller per gereedschap, een zustergereedschap dat het overneemt en gereedschapsbewaking die de machine stopt bij een breuk.' },
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'turning',
+          title: 'Een draaibewerking',
+          example: {
+            kind: 'faded',
+            text: 'Een draaibewerking loopt op een snijsnelheid van 200 m/min (de snelheid van het materiaal langs de snijkant) met een hardmetalen wisselplaat. De standtijd is 15 snijminuten per snijkant. Elk stuk vraagt 0,5 minuut snijden: 30 stuks per snijkant. Neem n = 0,25 aan, uit de gegevens van de leverancier.\n\nDe planner wil kortere cycli en stelt 220 m/min voor, 10 % sneller.',
+            ask: 'Welke standtijd, en hoeveel stuks per snijkant, verwacht je bij 220 m/min?',
+            reveal: 'T2 = 15 × (200 / 220)⁴ = 15 × 0,683 = 10,2 minuten. De snijtijd per stuk zakt naar 0,5 × 200 / 220 = 0,45 minuut. Stuks per snijkant: 10,2 / 0,45 = 22,5, dus zo’n 22 in plaats van 30.\n\n10 % meer snelheid kost dus een kwart van de stuks per snijkant. Of dat loont, hangt af van de kosten van een snijkant en de wisseltijd tegenover de machinetijd: dat rekent het volgende niveau uit.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een draaibewerking loopt op een snijsnelheid van 200 m/min (de snelheid van het materiaal langs de snijkant) met een hardmetalen wisselplaat. De standtijd is 15 snijminuten per snijkant. Elk stuk vraagt 0,5 minuut snijden: 30 stuks per snijkant. Neem n = 0,25 aan, uit de gegevens van de leverancier.\n\nDe planner wil kortere cycli en stelt 220 m/min voor, 10 % sneller.',
-        ask: 'Welke standtijd, en hoeveel stuks per snijkant, verwacht je bij 220 m/min?',
-        reveal: 'T2 = 15 × (200 / 220)⁴ = 15 × 0,683 = 10,2 minuten. De snijtijd per stuk zakt naar 0,5 × 200 / 220 = 0,45 minuut. Stuks per snijkant: 10,2 / 0,45 = 22,5, dus zo’n 22 in plaats van 30.\n\n10 % meer snelheid kost dus een kwart van de stuks per snijkant. Of dat loont, hangt af van de kosten van een snijkant en de wisseltijd tegenover de machinetijd: dat rekent het volgende niveau uit.',
-      },
       said: 'Wat engineers zeggen: “Je bent van tweehonderd naar tweeëntwintig gegaan en snapt niet waarom de snijkanten een derde korter meegaan? Dat is Taylor, niet de leverancier.”',
       recall: [
         {
-          q: 'De standtijd is 15 minuten bij 200 m/min, met n = 0,25. Wat is de standtijd bij 160 m/min, in minuten?',
-          number: 36.6,
-          tolerance: 0.5,
-          unit: 'min',
-          why: '15 × (200 / 160)⁴ = 15 × 1,25⁴ = 15 × 2,44 = 36,6 minuten.',
+          q: 'Een operator draait de snelheid een tikje terug. Wat gebeurt er met standtijd en cyclustijd?',
+          options: ['De standtijd stijgt licht, de cyclustijd stijgt sterk', 'De standtijd en de cyclustijd veranderen nauwelijks', 'De standtijd stijgt sterk, de cyclustijd loopt maar licht op', 'De standtijd daalt, de cyclustijd daalt ook'],
+          answer: 'De standtijd stijgt sterk, de cyclustijd loopt maar licht op',
+          why: 'De standtijd reageert sterk op snelheid, de tijd per stuk maar evenredig. Een tikje langzamer wint dus veel standtijd tegen een beetje cyclustijd.',
         },
         {
           q: 'Wat betekent een kleine Taylor-exponent n?',
@@ -2654,6 +2882,32 @@ export default {
           options: ['Een grotere koeltank', 'Een zustergereedschap in het magazijn dat het overneemt als de teller op is', 'Een lager toerental voor alle gereedschappen', 'Een langer programma'],
           answer: 'Een zustergereedschap in het magazijn dat het overneemt als de teller op is',
           why: 'De besturing schakelt zelf over op het reservegereedschap; er hoeft niemand bij te zijn.',
+        },
+        {
+          q: 'De planner wil kortere cycli en verhoogt de snelheid iets. Wat is het gevolg voor de wissels?',
+          options: ['Er hoeven minder snijkanten gewisseld te worden', 'De wissels blijven gelijk, want de snelheid doet er niet toe', 'De snijkanten gaan langer mee, want ze snijden sneller', 'Je wisselt vaker per stuk, en of dat loont hangt af van de wisselkosten'],
+          answer: 'Je wisselt vaker per stuk, en of dat loont hangt af van de wisselkosten',
+          why: 'De standtijd daalt sneller dan de snijtijd. Je wisselt dus vaker, en de winst in machinetijd moet tegen wissel- en gereedschapskosten opwegen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Wat gebeurt er bij een hogere snijsnelheid? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De snijtijd per stuk wordt korter', 'De standtijd wordt langer', 'De standtijd wordt sterk korter', 'De Taylor-exponent n verandert', 'De snijkant blijft even koel'],
+          answers: ['De snijtijd per stuk wordt korter', 'De standtijd wordt sterk korter'],
+          why: 'Sneller snijden geeft minder snijtijd, maar de snijkant wordt heter en de standtijd daalt hard. De exponent is een vaste eigenschap van gereedschap en materiaal.',
+        },
+        {
+          q: 'Koppel elk onderdeel van gereedschapsbeheer aan zijn taak.',
+          kind: 'match',
+          pairs: [
+            ['Teller', 'Houdt de snijminuten of stuks van een gereedschap bij'],
+            ['Zustergereedschap', 'Neemt over als de teller op is'],
+            ['Gereedschapsbewaking', 'Stopt de machine bij een breuk'],
+            ['Slijtagecriterium', 'De grens waarbij een gereedschap op is'],
+          ],
+          why: 'De teller telt, het zustergereedschap neemt over, de bewaking stopt de machine bij breuk en het criterium zegt wanneer het gereedschap op is.',
         },
       ],
       situation: {
@@ -2678,10 +2932,6 @@ export default {
       id: 'eng.machining.toolcost',
       gist: 'Snijkosten per stuk zijn machinetijd, gereedschapswissels en gereedschapskosten; sneller snijden verkleint alleen de machinetijd, dus het totaal heeft een minimum.',
       figure: 'eng.machining.insert',
-      pictures: [
-        { id: 'eng.machining.toolcost.pieces', after: 0, alt: 'De drie delen van de kosten per stuk: machinetijd wordt kleiner bij sneller snijden, wissels en gereedschap worden groter.' },
-        { id: 'eng.machining.toolcost.levers', after: 2, alt: 'Twee hefbomen op de economische standtijd: een kortere wisseltijd geeft sneller snijden, duur gereedschap geeft rustiger lopen.' },
-      ],
       title: 'Gereedschapskosten per stuk: de economische snijsnelheid',
       pre: [
         {
@@ -2691,26 +2941,77 @@ export default {
           why: 'Machinetijd is het grote deel van de kostprijs, en het gereedschap bepaalt hoe snel en hoe lang de machine kan verspanen.',
         },
       ],
-      teach: [
-        'De kosten per stuk uit het verspanen hebben drie delen. Machinetijd: snijtijd × het machine-uurtarief (de kostprijsmodule legt uit waar dat tarief vandaan komt). Wissels: de tijd om een snijkant te wisselen, verdeeld over de stuks per snijkant. Gereedschap: de prijs van een snijkant, op dezelfde manier verdeeld.\n\nSneller snijden maakt het eerste deel kleiner en de andere twee groter, omdat de standtijd snel daalt (Taylor). Daartussen ligt het laagste totaal: de economische snijsnelheid.',
-        'De uitkomst uit het leerboek geeft de economische standtijd: T = (1/n − 1) × (wisseltijd + kosten per snijkant / machinekosten per minuut). Bij n = 0,25 is de eerste factor 3.\n\nVoorbeeld: een snijkant wisselen duurt 1 minuut, een snijkant kost €3, de machine kost €90 per uur, dus €1,50 per minuut. €3 / €1,50 = 2 minuten. T = 3 × (1 + 2) = 9 minuten. Zet de snelheid zo dat een snijkant zo’n 9 snijminuten meegaat.',
-        'Daar volgen twee hefbomen uit. Een kortere wisseltijd, met een zustergereedschap of een snelwisselhouder, maakt de economische standtijd korter, dus je mag sneller snijden. Duur gereedschap, zoals een massieve hardmetalen vingerfrees van €60, maakt hem langer, dus die laat je rustiger lopen.\n\nDe kostencurve is vlak rond het minimum: een beetje ernaast kost meestal weinig. Ver ernaast, traag uit gewoonte of snel uit hoop, kost echt geld.',
-        'Het grotere geld zit vaak in gereedschapsstandaardisatie: minder verschillende wisselplaten en houders, hetzelfde gereedschap voor dezelfde vorm op elke machine. Dat betekent minder artikelen op voorraad, grotere inkoopvolumes, minder gereedschapswissels tussen orders, en beproefde snijgegevens die elke insteller kent.\n\nGeloofwaardige vragen: hoeveel soorten wisselplaten hebben we op voorraad, en hoeveel hebben we nodig? Wie bepaalt de snijgegevens, en waarmee? Kopen we gereedschap per stuk of betalen we per verspaand onderdeel?',
+      parts: [
+        {
+          id: 'pieces',
+          title: 'De drie kostendelen',
+          teach: [
+            'De kosten per stuk uit het verspanen hebben drie delen. Machinetijd: snijtijd × het machine-uurtarief (de kostprijsmodule legt uit waar dat tarief vandaan komt). Wissels: de tijd om een snijkant te wisselen, verdeeld over de stuks per snijkant. Gereedschap: de prijs van een snijkant, op dezelfde manier verdeeld.\n\nSneller snijden maakt het eerste deel kleiner en de andere twee groter, omdat de standtijd snel daalt (Taylor). Daartussen ligt het laagste totaal: de economische snijsnelheid.',
+          ],
+          why: [
+            'Sneller snijden verkleint alleen de machinetijd. Door de hogere hitte gaat de snijkant eerder op, dus wissels en gereedschap worden groter. Daardoor ligt het laagste totaal ergens in het midden.',
+          ],
+          simpler: [
+            'Denk aan een leerling die voor een toets leert. Sneller lezen scheelt tijd, maar er blijft minder hangen en dan moet je vaker teruglezen. De beste manier zit ergens in het midden.',
+          ],
+          pictures: [
+            { id: 'eng.machining.toolcost.pieces', alt: 'De drie delen van de kosten per stuk: machinetijd wordt kleiner bij sneller snijden, wissels en gereedschap worden groter.' },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'levers',
+          title: 'Twee hefbomen',
+          teach: [
+            'De uitkomst uit het leerboek geeft de economische standtijd: T = (1/n − 1) × (wisseltijd + kosten per snijkant / machinekosten per minuut). Bij n = 0,25 is de eerste factor 3.\n\nVoorbeeld: een snijkant wisselen duurt 1 minuut, een snijkant kost €3, de machine kost €90 per uur, dus €1,50 per minuut. €3 / €1,50 = 2 minuten. T = 3 × (1 + 2) = 9 minuten. Zet de snelheid zo dat een snijkant zo’n 9 snijminuten meegaat.',
+            'Daar volgen twee hefbomen uit. Een kortere wisseltijd, met een zustergereedschap of een snelwisselhouder, maakt de economische standtijd korter, dus je mag sneller snijden. Duur gereedschap, zoals een massieve hardmetalen vingerfrees van €60, maakt hem langer, dus die laat je rustiger lopen.\n\nDe kostencurve is vlak rond het minimum: een beetje ernaast kost meestal weinig. Ver ernaast, traag uit gewoonte of snel uit hoop, kost echt geld.',
+          ],
+          why: [
+            'De standtijd moet de hele kosten van een wissel terugverdienen: de tijd die de machine stilstaat plus de prijs van de snijkant. Wordt wisselen goedkoper, dan loont een kortere standtijd en dus snelheid.',
+            'Een duur gereedschap maakt elke snijkant zwaarder om weg te gooien. Zo loont het om hem rustig te laten lopen, zodat hij langer meegaat. De kostencurve is rond het minimum vlak, dus kleine afwijkingen kosten weinig.',
+          ],
+          simpler: [
+            'Denk aan een lamp. Gaat het wisselen van een lamp snel, dan vervang je hem liever vroeg. Kost het veel moeite, dan laat je hem zo lang mogelijk branden.',
+            'Denk aan een dure vaas en een goedkope mok. De vaas zet je op een veilige plek en je behandelt hem voorzichtig; de mok gooi je in de gootsteen. Zo loopt dure gereedschap rustiger.',
+          ],
+          pictures: [
+            { id: 'eng.machining.toolcost.levers', alt: 'Twee hefbomen op de economische standtijd: een kortere wisseltijd geeft sneller snijden, duur gereedschap geeft rustiger lopen.' },
+          ],
+          ask: ['r1', 'r2', 'c1'],
+        },
+        {
+          id: 'std',
+          title: 'Standaardisatie',
+          teach: [
+            'Het grotere geld zit vaak in gereedschapsstandaardisatie: minder verschillende wisselplaten en houders, hetzelfde gereedschap voor dezelfde vorm op elke machine. Dat betekent minder artikelen op voorraad, grotere inkoopvolumes, minder gereedschapswissels tussen orders, en beproefde snijgegevens die elke insteller kent.\n\nGeloofwaardige vragen: hoeveel soorten wisselplaten hebben we op voorraad, en hoeveel hebben we nodig? Wie bepaalt de snijgegevens, en waarmee? Kopen we gereedschap per stuk of betalen we per verspaand onderdeel?',
+          ],
+          why: [
+            'Met minder verschillende artikelen koop je meer van elk in en zit er minder voorraad. Iedereen kent dan dezelfde gereedschappen en snijgegevens, dus er worden minder wissels en fouten gemaakt bij een nieuwe order.',
+          ],
+          simpler: [
+            'Denk aan een keuken met één soort bestek. Je koopt makkelijk bij, de la is overzichtelijk en niemand hoeft te zoeken welk lepeltje waarbij hoort.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'sister',
+          title: 'Een zustergereedschap',
+          example: {
+            kind: 'faded',
+            text: 'De wisselplaat uit de standtijdles: Taylor-exponent n = 0,25, en 200 m/min geeft 15 minuten standtijd, dus C = 200 × 15 tot de macht 0,25 = 394. Een snijkant wisselen kost de operator 2 minuten; een snijkant kost €4; de machine kost €90 per uur, €1,50 per minuut. Dit zijn de cijfers van het bedrijf, als aanname.\n\nEerste stap: de kosten van een snijkant in machineminuten: €4 / €1,50 = 2,67 minuten. Tel de wisseltijd erbij: 2 + 2,67 = 4,67 minuten.',
+            ask: 'Wat is de economische standtijd, en bij ongeveer welke snijsnelheid haal je die? (V = C gedeeld door de vierdemachtswortel van T.)',
+            reveal: 'T = 3 × 4,67 = 14 minuten. Snelheid: 394 / 1,93 = 204 m/min, dus de huidige 200 m/min klopt ongeveer.\n\nMet een zustergereedschap zakt de stop voor een wissel naar 0,3 minuut: T = 3 × (0,3 + 2,67) = 8,9 minuten, V = 394 / 1,73 = 228 m/min. Sneller wordt pas goedkoper als wisselen goedkoop is.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'De wisselplaat uit de standtijdles: Taylor-exponent n = 0,25, en 200 m/min geeft 15 minuten standtijd, dus C = 200 × 15 tot de macht 0,25 = 394. Een snijkant wisselen kost de operator 2 minuten; een snijkant kost €4; de machine kost €90 per uur, €1,50 per minuut. Dit zijn de cijfers van het bedrijf, als aanname.\n\nEerste stap: de kosten van een snijkant in machineminuten: €4 / €1,50 = 2,67 minuten. Tel de wisseltijd erbij: 2 + 2,67 = 4,67 minuten.',
-        ask: 'Wat is de economische standtijd, en bij ongeveer welke snijsnelheid haal je die? (V = C gedeeld door de vierdemachtswortel van T.)',
-        reveal: 'T = 3 × 4,67 = 14 minuten. Snelheid: 394 / 1,93 = 204 m/min, dus de huidige 200 m/min klopt ongeveer.\n\nMet een zustergereedschap zakt de stop voor een wissel naar 0,3 minuut: T = 3 × (0,3 + 2,67) = 8,9 minuten, V = 394 / 1,73 = 228 m/min. Sneller wordt pas goedkoper als wisselen goedkoop is.',
-      },
       said: 'Wat engineers zeggen: “Jaag niet op de goedkoopste wisselplaat, jaag op het goedkoopste stuk. Kost een wissel twee minuten, draai dan rustiger; maak de wissel sneller en je kunt harder.”',
       recall: [
         {
-          q: 'Taylor-exponent n = 0,25, wisseltijd 0,5 minuut, kosten per snijkant €3, machine €1,50 per minuut. Wat is de economische standtijd, in minuten?',
-          number: 7.5,
-          tolerance: 0.1,
-          unit: 'min',
-          why: '3 × (0,5 + €3 / €1,50) = 3 × 2,5 = 7,5 minuten.',
+          q: 'Waarom heeft de totale kostprijs per stuk een minimum bij een bepaalde snijsnelheid?',
+          options: ['Omdat de machine boven die snelheid niet verder kan', 'Omdat het werkstuk dan te heet wordt', 'Omdat sneller snijden de machinetijd verkleint, maar wissels en gereedschap groter maakt', 'Omdat de koelvloeistof dan op is'],
+          answer: 'Omdat sneller snijden de machinetijd verkleint, maar wissels en gereedschap groter maakt',
+          why: 'Eén deel daalt met de snelheid, de andere twee stijgen. De som heeft daardoor een laagste punt, de economische snijsnelheid.',
         },
         {
           q: 'Waarom maakt een kortere wisseltijd een hogere economische snijsnelheid mogelijk?',
@@ -2729,6 +3030,32 @@ export default {
           options: ['Hogere snijsnelheden op elke order', 'Minder artikelen, grotere volumes, minder wissels tussen orders en beproefde snijgegevens', 'Een langere standtijd per snijkant', 'Voorinstellen is niet meer nodig'],
           answer: 'Minder artikelen, grotere volumes, minder wissels tussen orders en beproefde snijgegevens',
           why: 'De winst zit in voorraad, inkoop, omstellen en kennis, niet in de snede zelf.',
+        },
+        {
+          q: 'Een operator voert een zustergereedschap in, zodat een wissel nauwelijks tijd kost. Wat gebeurt er met de economische snijsnelheid?',
+          options: ['Die wordt hoger, want een kortere standtijd is nu goedkoper', 'Die wordt lager, want wisselen is nu duurder', 'Die blijft gelijk, want de snijsnelheid hangt niet van wisselen af', 'Die verdwijnt, want de standtijd doet er niet meer toe'],
+          answer: 'Die wordt hoger, want een kortere standtijd is nu goedkoper',
+          why: 'Goedkoper wisselen maakt een kortere standtijd loonbaar. Je kunt dus sneller snijden en toch het laagste totaal houden.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk kostendeel aan hoe het met de snijsnelheid verandert.',
+          kind: 'match',
+          pairs: [
+            ['Machinetijd per stuk', 'Wordt kleiner bij sneller snijden'],
+            ['Wisselkosten per stuk', 'Worden groter, want er wordt vaker gewisseld'],
+            ['Gereedschapskosten per stuk', 'Worden groter, want snijkanten gaan sneller op'],
+            ['Het totaal', 'Heeft een laagste punt ertussenin'],
+          ],
+          why: 'Alleen de machinetijd daalt met de snelheid, wissels en gereedschap stijgen en het totaal heeft daardoor een minimum.',
+        },
+        {
+          q: 'Welke maatregelen of omstandigheden maken sneller snijden loonbaarder? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een snelwisselhouder', 'Duurder gereedschap', 'Een zustergereedschap', 'Traag draaien uit gewoonte', 'Een langere wisseltijd'],
+          answers: ['Een snelwisselhouder', 'Een zustergereedschap'],
+          why: 'Een snelwisselhouder en een zustergereedschap verkorten de wisseltijd, waardoor een kortere standtijd loont. Duur gereedschap en lange wissels pleiten juist voor rustiger lopen.',
         },
       ],
       situation: {

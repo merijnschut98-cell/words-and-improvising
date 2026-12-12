@@ -1835,6 +1835,33 @@
       "trial",
       "manage",
       "toolshop"
+    ],
+    "eng.machining.toolbasics": [
+      "material",
+      "insert",
+      "code",
+      "group",
+      "shaft"
+    ],
+    "eng.machining.tools": [
+      "wear",
+      "life",
+      "coolant",
+      "mgmt",
+      "insertlife"
+    ],
+    "eng.machining.toollife": [
+      "taylor",
+      "speed",
+      "end",
+      "mgmt",
+      "turning"
+    ],
+    "eng.machining.toolcost": [
+      "pieces",
+      "levers",
+      "std",
+      "sister"
     ]
   }
 }

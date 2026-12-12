@@ -2454,10 +2454,6 @@ export default {
       id: 'eng.machining.toolbasics',
       gist: 'A cutting tool must stay hard when hot: carbide cuts about three to four times faster than HSS but is brittle.',
       figure: 'eng.machining.insert',
-      pictures: [
-        { id: 'eng.machining.toolbasics.code', after: 3, alt: 'The ISO code CNMG 120408 read letter by letter: shape, clearance angle, tolerance class, clamping hole, length, thickness and nose radius.' },
-        { id: 'eng.machining.toolbasics.groups', after: 4, alt: 'The six material groups with their colour: P blue steel, M yellow stainless steel, K red cast iron, N green aluminium, S brown superalloys, H grey hardened steel.' },
-      ],
       title: 'Cutting tools: materials, inserts and holders',
       pre: [
         {
@@ -2467,25 +2463,89 @@ export default {
           why: 'In mild steel an HSS drill runs at about 20 to 30 m/min, a solid carbide drill at about 80 to 120 m/min.',
         },
       ],
-      teach: [
-        'A cutting tool is a hard, sharp edge that peels a chip off a softer workpiece. The edge gets very hot, so the tool material must stay hard when hot.\n\nHSS (high-speed steel) is a tough tool steel: cheap, easy to grind sharp, used for small drills, taps and special tools. Cemented carbide is tiny grains of tungsten carbide bound with cobalt: much harder, and it stays hard when hot, so it cuts about three to four times faster. But it is brittle.',
-        'Most carbide tools carry a coating: a layer of a few thousandths of a millimetre that resists heat and wear. You see it as a colour: gold, grey-violet, black.\n\nThin coatings (PVD, about 1 to 7 µm) keep the edge sharp and suit milling, where the cut keeps starting and stopping. Thicker ones (CVD, about 5 to 20 µm) resist heat and suit continuous turning of steel.',
-        'Small tools are often made entirely of carbide: solid carbide drills and end mills, reground when dull. For turning and larger milling cutters, shops use inserts: small carbide plates with several cutting edges.\n\nThe insert sits in a tool holder: the steel body that clamps the insert and fits into the turret of a lathe or the spindle of a mill. Edge worn? Turn the insert to the next edge. No regrinding, and the size stays the same.',
-        'The box carries an ISO insert code (ISO 1832), for example CNMG 120408. Read it left to right. C: the shape, a diamond with 80° corners. N: no clearance angle under the edge (0°), so both faces can be used. M: the tolerance class. G: a hole for clamping and chip breakers on both faces. 12: the edge length in whole millimetres; here a 12.7 mm inscribed circle (the largest circle that fits inside). 04: the thickness, 4.76 mm. 08: the nose radius, the rounding of the tip, 0.8 mm.',
-        'The second line on the box is the grade: the carbide and coating, chosen for a material group (ISO 513). P, blue: steel. M, yellow: stainless steel. K, red: cast iron. N, green: aluminium and other non-ferrous metals. S, brown: heat-resistant alloys and titanium. H, grey: hardened steel.\n\nA P grade in stainless steel works, but badly. A good question at the machine: which material group is this job, and does the grade on the box match?',
+      parts: [
+        {
+          id: 'material',
+          title: 'HSS, carbide and coating',
+          teach: [
+            'A cutting tool is a hard, sharp edge that peels a chip off a softer workpiece. The edge gets very hot, so the tool material must stay hard when hot.\n\nHSS (high-speed steel) is a tough tool steel: cheap, easy to grind sharp, used for small drills, taps and special tools. Cemented carbide is tiny grains of tungsten carbide bound with cobalt: much harder, and it stays hard when hot, so it cuts about three to four times faster. But it is brittle.',
+            'Most carbide tools carry a coating: a layer of a few thousandths of a millimetre that resists heat and wear. You see it as a colour: gold, grey-violet, black.\n\nThin coatings (PVD, about 1 to 7 µm) keep the edge sharp and suit milling, where the cut keeps starting and stopping. Thicker ones (CVD, about 5 to 20 µm) resist heat and suit continuous turning of steel.',
+          ],
+          why: [
+            'A cutting edge gets hot, and most steels then go soft. Carbide stays hard in heat and therefore cuts much faster, but the hard grains crack more easily than tough steel.',
+            'A coating is a hard, heat-resistant skin around the cutting edge. It holds off the heat and the rubbing of the chip, so the core of the insert does not wear as fast.',
+          ],
+          simpler: [
+            'Think of a glass dish and a frying pan. Glass is hard and withstands heat, but if it falls on the floor, it breaks. Steel is tough and bends. Carbide behaves like the glass.',
+            'Think of a raincoat. A thin layer holds off the water, without the coat itself changing. A coating protects the cutting edge against heat and rubbing in the same way.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'insert',
+          title: 'The insert',
+          teach: [
+            'Small tools are often made entirely of carbide: solid carbide drills and end mills, reground when dull. For turning and larger milling cutters, shops use inserts: small carbide plates with several cutting edges.\n\nThe insert sits in a tool holder: the steel body that clamps the insert and fits into the turret of a lathe or the spindle of a mill. Edge worn? Turn the insert to the next edge. No regrinding, and the size stays the same.',
+          ],
+          why: [
+            'An insert has multiple cutting edges on one small plate. If an edge is dull, you turn the plate to a fresh edge. That one sits in the same place in the holder, so the size stays the same.',
+          ],
+          simpler: [
+            'Think of an eraser with sharp corners. If a corner is dirty, you turn it to a clean corner and go on. You do not have to sand anything off and it stays the same size.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'code',
+          title: 'Reading the ISO code',
+          teach: [
+            'The box carries an ISO insert code (ISO 1832), for example CNMG 120408. Read it left to right. C: the shape, a diamond with 80° corners. N: no clearance angle under the edge (0°), so both faces can be used. M: the tolerance class. G: a hole for clamping and chip breakers on both faces. 12: the edge length in whole millimetres; here a 12.7 mm inscribed circle (the largest circle that fits inside). 04: the thickness, 4.76 mm. 08: the nose radius, the rounding of the tip, 0.8 mm.',
+          ],
+          why: [
+            'The code is a row of fixed positions. Each letter or digit says something different about the insert in its place, such as shape, thickness and tip, so you can choose the insert without measuring it.',
+          ],
+          simpler: [
+            'Think of a number plate. Each letter and digit stands in a fixed place and tells you something, such as the type of vehicle or the series. If you read the row from left to right, you know what you have.',
+          ],
+          pictures: [
+            { id: 'eng.machining.toolbasics.code', alt: 'The ISO code CNMG 120408 read letter by letter: shape, clearance angle, tolerance class, clamping hole, length, thickness and nose radius.' },
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'group',
+          title: 'The material groups',
+          teach: [
+            'The second line on the box is the grade: the carbide and coating, chosen for a material group (ISO 513). P, blue: steel. M, yellow: stainless steel. K, red: cast iron. N, green: aluminium and other non-ferrous metals. S, brown: heat-resistant alloys and titanium. H, grey: hardened steel.\n\nA P grade in stainless steel works, but badly. A good question at the machine: which material group is this job, and does the grade on the box match?',
+          ],
+          why: [
+            'The grade determines how hard and how tough the carbide is and which coating it has. A grade chosen for steel wears quickly in stainless steel, because that material treats the cutting edge differently.',
+          ],
+          simpler: [
+            'Think of waste bins with colours. Every colour is for another kind of waste, and if you throw glass in the paper bin, it goes wrong. Each colour on the box belongs to another group of material in the same way.',
+          ],
+          pictures: [
+            { id: 'eng.machining.toolbasics.groups', alt: 'The six material groups with their colour: P blue steel, M yellow stainless steel, K red cast iron, N green aluminium, S brown superalloys, H grey hardened steel.' },
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'shaft',
+          title: 'Rough-turning a steel shaft',
+          example: {
+            kind: 'worked',
+            text: 'A setter needs an insert for roughing a steel shaft. The box on the shelf says CNMG 120408 with a P grade. Read it: 80° diamond, usable on both faces, 12.7 mm size, 4.76 mm thick, 0.8 mm nose radius, for steel. The right insert.\n\nThis shape has two usable 80° corners per face, and two faces: 4 edges. Assume €14 per insert (this shop’s price): €3.50 per edge. Each edge lasts 70 parts: €3.50 / 70 = €0.05 of insert per part.\n\nAn HSS tool would be cheaper to buy, but at about a quarter of the cutting speed each pass takes about four times as long. At €90 an hour of machine time, that costs far more than five cents a part.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A setter needs an insert for roughing a steel shaft. The box on the shelf says CNMG 120408 with a P grade. Read it: 80° diamond, usable on both faces, 12.7 mm size, 4.76 mm thick, 0.8 mm nose radius, for steel. The right insert.\n\nThis shape has two usable 80° corners per face, and two faces: 4 edges. Assume €14 per insert (this shop’s price): €3.50 per edge. Each edge lasts 70 parts: €3.50 / 70 = €0.05 of insert per part.\n\nAn HSS tool would be cheaper to buy, but at about a quarter of the cutting speed each pass takes about four times as long. At €90 an hour of machine time, that costs far more than five cents a part.',
-      },
       said: 'What engineers say: “That’s an M grade, that’s for stainless. Grab the blue box, the P grade, for this shaft.”',
       recall: [
         {
-          q: 'An insert costs €18 and has 6 cutting edges; each edge lasts 50 parts. What is the insert cost per part, in €?',
-          number: 0.06,
-          tolerance: 0.005,
-          unit: '€',
-          why: '€18 / 6 = €3 per edge; €3 / 50 = €0.06 per part.',
+          q: 'Why does a setter turn a worn insert to the next edge instead of regrinding it?',
+          options: ['Grinding is forbidden by the builder of the lathe', 'Each edge is a fresh cutting edge in the same place, so the size stays the same', 'It is cheaper than buying a new insert for the machine', 'The customer wants a new cutting edge on the first part'],
+          answer: 'Each edge is a fresh cutting edge in the same place, so the size stays the same',
+          why: 'By turning, a fresh cutting edge ends up in the same place in the holder, so the size does not change and the setter does not have to correct anything.',
         },
         {
           q: 'In the code CNMG 120408, what do the last two digits, 08, tell you?',
@@ -2504,6 +2564,32 @@ export default {
           options: ['They cut faster than carbide', 'They are tough and cheap, and less likely to snap', 'They never wear', 'They need no coolant'],
           answer: 'They are tough and cheap, and less likely to snap',
           why: 'Carbide is brittle; a thin carbide tap or drill snaps more easily when something goes wrong.',
+        },
+        {
+          q: 'A setter has to turn stainless steel and finds only boxes with a P grade in the cupboard. What does the setter do?',
+          options: ['He uses the P grade, the insert is carbide anyway', 'He sets the cutting speed higher for the stainless steel', 'He takes an HSS insert for the tool', 'He looks for a box with a grade for stainless steel'],
+          answer: 'He looks for a box with a grade for stainless steel',
+          why: 'A P grade does work in stainless steel but wears fast. The grade has to match the material group, so you look for an insert for stainless steel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each material to its property.',
+          kind: 'match',
+          pairs: [
+            ['HSS', 'Tough and cheap, for small drills and taps'],
+            ['Carbide', 'Stays hard in heat, but is brittle'],
+            ['Coating', 'Protects the cutting edge against heat and wear'],
+            ['Tool holder', 'Steel body that clamps the insert'],
+          ],
+          why: 'HSS is tough, carbide is hard and brittle, the coating protects and the holder clamps the insert.',
+        },
+        {
+          q: 'What does the ISO code CNMG 120408 say about the insert? Choose all that apply.',
+          kind: 'all',
+          options: ['The shape of the insert', 'The thickness of the insert', 'The price of the insert', 'The speed at which it runs', 'The corner radius of the tip'],
+          answers: ['The shape of the insert', 'The thickness of the insert', 'The corner radius of the tip'],
+          why: 'The code gives shape, thickness and corner radius. Price and speed are not in it.',
         },
       ],
       situation: {
@@ -2540,25 +2626,84 @@ export default {
           why: 'Cutting tools are often only around 3% of the part cost; machine time is typically ten times that or more.',
         },
       ],
-      teach: [
-        'Tools wear in different ways. Flank wear: the cutting edge itself rubs away, seen as a dull band along the edge. Crater wear: a hollow forms on top, where the hot chip slides over.\n\nChipping: small pieces break out of the edge. Built-up edge: workpiece material welds onto the edge, common in aluminium and soft steel. Each type points to a different cause: speed, heat, vibration or stickiness.',
-        'Wear grows slowly, then fast. A worn tool shows as sizes drifting, a worse surface, burrs (sharp ridges on the edges) and rising spindle load, meaning the motor works harder; the control shows it as a percentage.\n\nYou often hear it first: the cut sounds harsher or starts to squeal. Then the tool breaks, which can scrap the part and damage the machine.',
-        'Tool life is set in minutes of cutting or in parts per edge, for example 15 minutes or 120 parts. The control counts it. At the limit it calls a sister tool, an identical spare in the magazine (the machine’s tool store), or stops for a change.\n\nToo late means scrap; too early wastes edges, but edges are cheap. An insert with 4 edges costing €12 is €3 per edge.',
-        'Coolant cools, lubricates and flushes chips away. Most shops use emulsion: oil mixed into water, usually 5 to 8% oil. It is checked with a refractometer, a small hand-held meter that reads the oil share from a drop.\n\nToo lean: rust, poor tool life, bacteria; after a weekend standstill the tank can stink of rotten eggs. Too rich: foam and skin problems. High-pressure coolant, around 70 bar (70 times normal air pressure), pumped through the tool, breaks up chips in deep holes.',
-        'Tool management drives uptime, the time a machine can actually cut. Presetting means measuring each tool’s length and radius on a separate device before it goes into the machine, so the machine doesn’t stand still while the setter measures. Kitting means collecting all tools for the next job in advance.\n\nOperators and engineers argue about stretching tool life. A good question: how was the tool-life limit set, and how often does a tool break before reaching it?',
+      parts: [
+        {
+          id: 'wear',
+          title: 'Wear types and signs',
+          teach: [
+            'Tools wear in different ways. Flank wear: the cutting edge itself rubs away, seen as a dull band along the edge. Crater wear: a hollow forms on top, where the hot chip slides over.\n\nChipping: small pieces break out of the edge. Built-up edge: workpiece material welds onto the edge, common in aluminium and soft steel. Each type points to a different cause: speed, heat, vibration or stickiness.',
+            'Wear grows slowly, then fast. A worn tool shows as sizes drifting, a worse surface, burrs (sharp ridges on the edges) and rising spindle load, meaning the motor works harder; the control shows it as a percentage.\n\nYou often hear it first: the cut sounds harsher or starts to squeal. Then the tool breaks, which can scrap the part and damage the machine.',
+          ],
+          why: [
+            'Each form of wear comes from something different: rubbing gives a dull land, the hot chip a crater, vibration chipping and sticking material a built-up edge. So the shape points to the cause.',
+            'A dull cutting edge has to push harder to cut. So the load rises, the size drifts and the surface gets rougher, which you notice before the tool breaks.',
+          ],
+          simpler: [
+            'Think of the soles of a pair of shoes. The edge wears dull, the middle gets a dip and sometimes a piece chips off. Where and how you walk decides how the sole wears.',
+            'Think of a bar of soap. It slowly gets smaller and then seems to be gone suddenly. A tool also wears slowly and then quickly, so you watch for signals before it is finished.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'life',
+          title: 'Setting the tool life',
+          teach: [
+            'Tool life is set in minutes of cutting or in parts per edge, for example 15 minutes or 120 parts. The control counts it. At the limit it calls a sister tool, an identical spare in the magazine (the machine’s tool store), or stops for a change.\n\nToo late means scrap; too early wastes edges, but edges are cheap. An insert with 4 edges costing €12 is €3 per edge.',
+          ],
+          why: [
+            'The control counts cutting minutes or parts and steps in at the limit, before wear ruins the size or the tool. Changing a cheap cutting edge costs less than a rejected part.',
+          ],
+          simpler: [
+            'Think of a torch with batteries. You replace them in good time, not only when the light goes out in the dark. Replacing a cheap battery is easier than standing on a dark path.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'coolant',
+          title: 'Coolant',
+          teach: [
+            'Coolant cools, lubricates and flushes chips away. Most shops use emulsion: oil mixed into water, usually 5 to 8% oil. It is checked with a refractometer, a small hand-held meter that reads the oil share from a drop.\n\nToo lean: rust, poor tool life, bacteria; after a weekend standstill the tank can stink of rotten eggs. Too rich: foam and skin problems. High-pressure coolant, around 70 bar (70 times normal air pressure), pumped through the tool, breaks up chips in deep holes.',
+          ],
+          why: [
+            'Coolant cools and lubricates the cutting edge and washes chips away, but only if the emulsion has the right strength. Too little oil lubricates and protects against rust too little, too much gives foam.',
+          ],
+          simpler: [
+            'Think of a garden hose that you use to clean a patio. The water washes the dirt away and cools the stones. If there is too little force, the dirt stays. Coolant works like that for the chips.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'mgmt',
+          title: 'Tool management',
+          teach: [
+            'Tool management drives uptime, the time a machine can actually cut. Presetting means measuring each tool’s length and radius on a separate device before it goes into the machine, so the machine doesn’t stand still while the setter measures. Kitting means collecting all tools for the next job in advance.\n\nOperators and engineers argue about stretching tool life. A good question: how was the tool-life limit set, and how often does a tool break before reaching it?',
+          ],
+          why: [
+            'Time in which the machine measures or waits for tools is time in which it does not cut. Everything that can be done outside the machine, such as presetting and kitting, keeps the spindle running.',
+          ],
+          simpler: [
+            'Think of an operating theatre. The instruments are already laid out on the tray before the operation starts, so the surgeon does not have to wait. Presetting and kitting keep the machine busy in the same way.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'insertlife',
+          title: 'Stretching inserts',
+          example: {
+            kind: 'worked',
+            text: 'An insert costs €12 and has 4 edges: €3 per edge. Each edge does 80 parts: €0.0375 of insert per part. Stretching it to 100 parts saves €0.0075 per part, €7.50 per 1,000 parts.\n\nBut a stretched edge breaks about once every 1,000 parts. Each break scraps a part worth €45 and stops the machine 30 minutes at €90 an hour: another €45. Saving €7.50 risks €90. Changing at 80 is cheaper.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An insert costs €12 and has 4 edges: €3 per edge. Each edge does 80 parts: €0.0375 of insert per part. Stretching it to 100 parts saves €0.0075 per part, €7.50 per 1,000 parts.\n\nBut a stretched edge breaks about once every 1,000 parts. Each break scraps a part worth €45 and stops the machine 30 minutes at €90 an hour: another €45. Saving €7.50 risks €90. Changing at 80 is cheaper.',
-      },
       said: 'What engineers say: “Stop stretching the inserts. We save seven fifty on carbide per thousand parts and lose ninety euros every time one snaps.”',
       recall: [
         {
-          q: 'An insert costs €16 and has 4 cutting edges; each edge lasts 50 parts. What is the insert cost per part, in €?',
-          number: 0.08,
-          tolerance: 0.005,
-          unit: '€',
-          why: '€16 / 4 = €4 per edge; €4 / 50 = €0.08 per part.',
+          q: 'What does the control do when a tool reaches its set tool life?',
+          options: ['It simply carries on until the tool breaks', 'It calls the sister tool or stops for a change', 'It restarts the cutting minutes from zero without a change', 'It lowers the spindle load of the tool'],
+          answer: 'It calls the sister tool or stops for a change',
+          why: 'The control counts cutting minutes or parts. At the limit it steps in, so there is no scrap or breakage.',
         },
         {
           q: 'Which signs point to a worn tool?',
@@ -2577,6 +2722,31 @@ export default {
           options: ['Better surface finish', 'More foam', 'Nothing, concentration doesn’t matter', 'Rust and shorter tool life'],
           answer: 'Rust and shorter tool life',
           why: 'Too lean an emulsion lubricates and protects too little.',
+        },
+        {
+          q: 'An operator wants to stretch the tool life of a cheap insert to save carbide. What do you weigh against each other?',
+          options: ['The price of the coolant against the price of the insert', 'The colour of the coating against the colour of the chips', 'The saving on the insert against the chance of breakage, scrap and downtime', 'The speed of the operator against the spindle speed'],
+          answer: 'The saving on the insert against the chance of breakage, scrap and downtime',
+          why: 'A stretched cutting edge breaks more often. A breakage costs scrap and machine time, and that is usually far more than the insert you save.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each wear form to how it looks.',
+          kind: 'match',
+          pairs: [
+            ['Flank wear', 'A dull land along the side'],
+            ['Crater wear', 'A dip on top'],
+            ['Chipping', 'Pieces break out of the edge'],
+            ['Built-up edge', 'Workpiece material welds on'],
+          ],
+          why: 'Rubbing gives the dull land, the hot chip the dip, vibration makes pieces break out and sticking gives the built-up edge.',
+        },
+        {
+          q: 'Put the steps of tool management for the next order in the right order.',
+          kind: 'order',
+          items: ['Collect the tools for the order', 'Measure length and radius on the presetter', 'Load the tools with their sizes into the magazine', 'Start the order'],
+          why: 'Collecting and measuring happen outside the machine, then you load everything, and only then does the order start, so the spindle does not have to wait.',
         },
       ],
       situation: {
@@ -2603,10 +2773,6 @@ export default {
       id: 'eng.machining.toollife',
       gist: 'The Taylor equation shows how fast tool life falls with speed: at n = 0.25, 25% more speed leaves less than half the life.',
       figure: 'eng.machining.insert',
-      pictures: [
-        { id: 'eng.machining.toollife.speed', after: 1, alt: 'What a change of speed does to tool life: 25 % faster gives 0.41 times the tool life, 20 % slower gives more than double.' },
-        { id: 'eng.machining.toollife.management', after: 3, alt: 'Tool management in three steps: a counter per tool, a sister tool that takes over and tool monitoring that stops the machine at a break.' },
-      ],
       title: 'Tool life: Taylor, wear limits and tool management',
       pre: [
         {
@@ -2616,26 +2782,88 @@ export default {
           why: 'With a typical Taylor exponent of 0.25: tool life × 0.8⁴ = 0.41, so about 59 % shorter.',
         },
       ],
-      teach: [
-        'In 1907 F.W. Taylor published how tool life depends on cutting speed. The Taylor equation: V × Tⁿ = C. V is the cutting speed in m/min, T the tool life in minutes of cutting, n and C are constants for one tool and work material.\n\nThe Taylor exponent n is small: textbooks give about 0.1 to 0.2 for HSS and about 0.2 to 0.5 for carbide. The smaller n, the harder tool life reacts to speed.',
-        'Rewritten: T2 = T1 × (V1 / V2) to the power 1/n. With n = 0.25 that power is 4. Raise the speed 25 %, from 200 to 250 m/min: T2 = T1 × 0.8⁴ = 0.41 × T1. More than half the tool life gone for 25 % more speed.\n\nIt works the other way too: slow down 20 % and tool life more than doubles. That is why operators who “turn it down a bit” see tools last much longer, while the cycle time creeps up.',
-        'When is a tool worn out? Laboratory tests use a wear criterion: usually a flank wear band (VB) of 0.3 mm on average, or 0.6 mm at the worst spot (ISO 3685, the standard tool-life test). On the floor the real criterion is the part: size, surface or burrs going out of spec.\n\nSo the engineer sets tool life per operation from data: the parts per edge at which quality starts to slip, minus a safety margin.',
-        'Tool management turns that into routine: a counter per tool in the control, a sister tool (an identical spare in the magazine) that takes over when the counter runs out, and tool monitoring that watches the spindle load and stops the machine when a tool breaks.\n\nUnmanned shifts depend on it. Ask: how was each tool-life limit set, how often does a tool fail before its limit, and is there a sister tool for every tool that runs out during the night?',
+      parts: [
+        {
+          id: 'taylor',
+          title: 'The Taylor equation',
+          teach: [
+            'In 1907 F.W. Taylor published how tool life depends on cutting speed. The Taylor equation: V × Tⁿ = C. V is the cutting speed in m/min, T the tool life in minutes of cutting, n and C are constants for one tool and work material.\n\nThe Taylor exponent n is small: textbooks give about 0.1 to 0.2 for HSS and about 0.2 to 0.5 for carbide. The smaller n, the harder tool life reacts to speed.',
+          ],
+          why: [
+            'The tool life goes with a power of the speed, not along a straight line. If the exponent is small, that power is large, so a small step in speed gives a big change in tool life.',
+          ],
+          simpler: [
+            'Think of a campfire. If you blow a little harder, the wood burns up much faster. The heat rises quickly, so the burning time drops sharply. A cutting edge reacts to speed in the same way.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'speed',
+          title: 'Faster or slower',
+          teach: [
+            'Rewritten: T2 = T1 × (V1 / V2) to the power 1/n. With n = 0.25 that power is 4. Raise the speed 25 %, from 200 to 250 m/min: T2 = T1 × 0.8⁴ = 0.41 × T1. More than half the tool life gone for 25 % more speed.\n\nIt works the other way too: slow down 20 % and tool life more than doubles. That is why operators who “turn it down a bit” see tools last much longer, while the cycle time creeps up.',
+          ],
+          why: [
+            'A higher speed makes the cutting edge hotter and the heat speeds up the wear more than in proportion. Conversely a little slower gives a lot of tool life, for a small rise in cycle time.',
+          ],
+          simpler: [
+            'Think of a runner. A little slower and they last much longer. If they run at top speed, they are soon out of breath. The cutting edge behaves in the same way.',
+          ],
+          pictures: [
+            { id: 'eng.machining.toollife.speed', alt: 'What a change of speed does to tool life: 25 % faster gives 0.41 times the tool life, 20 % slower gives more than double.' },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'end',
+          title: 'When is the tool finished?',
+          teach: [
+            'When is a tool worn out? Laboratory tests use a wear criterion: usually a flank wear band (VB) of 0.3 mm on average, or 0.6 mm at the worst spot (ISO 3685, the standard tool-life test). On the floor the real criterion is the part: size, surface or burrs going out of spec.\n\nSo the engineer sets tool life per operation from data: the parts per edge at which quality starts to slip, minus a safety margin.',
+          ],
+          why: [
+            'In a test a tool is finished when the wear reaches an agreed value. In production it is finished when the part goes outside the specification, so the limit comes from data of the real job.',
+          ],
+          simpler: [
+            'Think of a toothbrush. You replace it when the bristles are bent and no longer clean well, not only when it is broken. The result decides when it is finished.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'mgmt',
+          title: 'Tool management',
+          teach: [
+            'Tool management turns that into routine: a counter per tool in the control, a sister tool (an identical spare in the magazine) that takes over when the counter runs out, and tool monitoring that watches the spindle load and stops the machine when a tool breaks.\n\nUnmanned shifts depend on it. Ask: how was each tool-life limit set, how often does a tool fail before its limit, and is there a sister tool for every tool that runs out during the night?',
+          ],
+          why: [
+            'A counter, a sister tool and monitoring take the decision out of the operator’s hands. So a machine keeps running even if nobody is watching, and stops if a tool breaks.',
+          ],
+          simpler: [
+            'Think of a football team with a bench. The coach swaps a tired player in good time, and a substitute takes over straight away, so the game does not stop.',
+          ],
+          pictures: [
+            { id: 'eng.machining.toollife.management', alt: 'Tool management in three steps: a counter per tool, a sister tool that takes over and tool monitoring that stops the machine at a break.' },
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'turning',
+          title: 'A turning operation',
+          example: {
+            kind: 'faded',
+            text: 'A turning operation runs at a cutting speed of 200 m/min (the speed of the material past the edge) with a carbide insert. Tool life is 15 minutes of cutting per edge. Each part needs 0.5 minutes of cutting: 30 parts per edge. Assume n = 0.25 from the supplier’s data.\n\nThe planner wants shorter cycles and proposes 220 m/min, 10 % faster.',
+            ask: 'What tool life, and how many parts per edge, do you expect at 220 m/min?',
+            reveal: 'T2 = 15 × (200 / 220)⁴ = 15 × 0.683 = 10.2 minutes. Cutting time per part drops to 0.5 × 200 / 220 = 0.45 minutes. Parts per edge: 10.2 / 0.45 = 22.5, so about 22 instead of 30.\n\nSo 10 % more speed costs a quarter of the parts per edge. Whether that pays depends on edge cost and change time against machine time: the next level works that out.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A turning operation runs at a cutting speed of 200 m/min (the speed of the material past the edge) with a carbide insert. Tool life is 15 minutes of cutting per edge. Each part needs 0.5 minutes of cutting: 30 parts per edge. Assume n = 0.25 from the supplier’s data.\n\nThe planner wants shorter cycles and proposes 220 m/min, 10 % faster.',
-        ask: 'What tool life, and how many parts per edge, do you expect at 220 m/min?',
-        reveal: 'T2 = 15 × (200 / 220)⁴ = 15 × 0.683 = 10.2 minutes. Cutting time per part drops to 0.5 × 200 / 220 = 0.45 minutes. Parts per edge: 10.2 / 0.45 = 22.5, so about 22 instead of 30.\n\nSo 10 % more speed costs a quarter of the parts per edge. Whether that pays depends on edge cost and change time against machine time: the next level works that out.',
-      },
       said: 'What engineers say: “You went from two hundred to two-twenty and wonder why the edges last a third shorter? That’s Taylor, not the supplier.”',
       recall: [
         {
-          q: 'Tool life is 15 minutes at 200 m/min, with n = 0.25. What is the tool life at 160 m/min, in minutes?',
-          number: 36.6,
-          tolerance: 0.5,
-          unit: 'min',
-          why: '15 × (200 / 160)⁴ = 15 × 1.25⁴ = 15 × 2.44 = 36.6 minutes.',
+          q: 'An operator turns the speed back a little. What happens to tool life and cycle time?',
+          options: ['Tool life rises slightly, cycle time rises sharply', 'Tool life and cycle time hardly change', 'Tool life rises sharply, cycle time rises only slightly', 'Tool life drops, cycle time drops too'],
+          answer: 'Tool life rises sharply, cycle time rises only slightly',
+          why: 'Tool life reacts strongly to speed, the time per part only in proportion. A little slower therefore gains a lot of tool life for a bit of cycle time.',
         },
         {
           q: 'What does a small Taylor exponent n mean?',
@@ -2654,6 +2882,32 @@ export default {
           options: ['A bigger coolant tank', 'A sister tool in the magazine that takes over when the counter runs out', 'A lower spindle speed for all tools', 'A longer program'],
           answer: 'A sister tool in the magazine that takes over when the counter runs out',
           why: 'The control switches to the spare by itself; nobody has to be there.',
+        },
+        {
+          q: 'The planner wants shorter cycles and raises the speed a little. What is the effect on tool changes?',
+          options: ['Fewer cutting edges have to be changed', 'The changes stay the same, because speed does not matter', 'The cutting edges last longer, because they cut faster', 'You change more often per part, and whether that pays depends on the change costs'],
+          answer: 'You change more often per part, and whether that pays depends on the change costs',
+          why: 'Tool life drops faster than cutting time. So you change more often, and the gain in machine time has to outweigh change and tool costs.',
+        },
+      ],
+      practice: [
+        {
+          q: 'What happens at a higher cutting speed? Choose all that apply.',
+          kind: 'all',
+          options: ['The cutting time per part becomes shorter', 'The tool life becomes longer', 'The tool life becomes much shorter', 'The Taylor exponent n changes', 'The cutting edge stays just as cool'],
+          answers: ['The cutting time per part becomes shorter', 'The tool life becomes much shorter'],
+          why: 'Faster cutting gives less cutting time, but the cutting edge gets hotter and the tool life drops fast. The exponent is a fixed property of tool and material.',
+        },
+        {
+          q: 'Match each part of tool management to its job.',
+          kind: 'match',
+          pairs: [
+            ['Counter', 'Keeps track of the cutting minutes or parts of a tool'],
+            ['Sister tool', 'Takes over when the counter runs out'],
+            ['Tool monitoring', 'Stops the machine at a breakage'],
+            ['Wear criterion', 'The limit at which a tool is finished'],
+          ],
+          why: 'The counter counts, the sister tool takes over, the monitoring stops the machine at a breakage and the criterion says when the tool is finished.',
         },
       ],
       situation: {
@@ -2678,10 +2932,6 @@ export default {
       id: 'eng.machining.toolcost',
       gist: 'Cutting cost per part is machine time, tool changes and tool cost; faster cutting shrinks only machine time, so the total has a minimum.',
       figure: 'eng.machining.insert',
-      pictures: [
-        { id: 'eng.machining.toolcost.pieces', after: 0, alt: 'The three pieces of the cost per part: machine time shrinks with faster cutting, tool changes and tool cost grow.' },
-        { id: 'eng.machining.toolcost.levers', after: 2, alt: 'Two levers on the economic tool life: a shorter change time lets you cut faster, an expensive tool means running slower and gentler.' },
-      ],
       title: 'Tool cost per part: the economic cutting speed',
       pre: [
         {
@@ -2691,26 +2941,77 @@ export default {
           why: 'Machine time is the large share of part cost, and the tool decides how fast and how long the machine can cut.',
         },
       ],
-      teach: [
-        'The cost per part from cutting has three pieces. Machine time: cutting time × the machine hour rate (cost engineering explains where that rate comes from). Tool changes: the time to change an edge, shared over the parts per edge. Tool cost: the price of an edge, shared the same way.\n\nFaster cutting shrinks the first piece and grows the other two, because tool life falls fast (Taylor). In between lies the lowest total: the economic cutting speed.',
-        'The textbook result gives the economic tool life: T = (1/n − 1) × (change time + edge cost / machine cost per minute). With n = 0.25 the first factor is 3.\n\nExample: changing an edge takes 1 minute, an edge costs €3, the machine costs €90 an hour, so €1.50 a minute. €3 / €1.50 = 2 minutes. T = 3 × (1 + 2) = 9 minutes. Set the speed so that an edge lasts about 9 minutes of cutting.',
-        'Two levers follow. A shorter change time, with a sister tool or a quick-change holder, makes the economic tool life shorter, so you may cut faster. An expensive tool, such as a €60 solid carbide end mill, makes it longer, so you run it slower and gentler.\n\nThe cost curve is flat near its bottom: a little off the optimum usually costs little. Far off, slow out of habit or fast out of hope, costs real money.',
-        'The bigger money is often in tool standardisation: fewer different inserts and holders, the same tool for the same feature on every machine. That means fewer items in stock, bigger purchase volumes, fewer tool changes between jobs, and proven cutting data that every setter knows.\n\nCredible questions: how many insert types do we stock, and how many do we need? Who sets the cutting data, and from what? Do we buy tools per piece or pay per part machined?',
+      parts: [
+        {
+          id: 'pieces',
+          title: 'The three cost parts',
+          teach: [
+            'The cost per part from cutting has three pieces. Machine time: cutting time × the machine hour rate (cost engineering explains where that rate comes from). Tool changes: the time to change an edge, shared over the parts per edge. Tool cost: the price of an edge, shared the same way.\n\nFaster cutting shrinks the first piece and grows the other two, because tool life falls fast (Taylor). In between lies the lowest total: the economic cutting speed.',
+          ],
+          why: [
+            'Faster cutting reduces only the machine time. Because of the higher heat the cutting edge is used up sooner, so changes and tooling get bigger. So the lowest total lies somewhere in the middle.',
+          ],
+          simpler: [
+            'Think of a pupil studying for a test. Reading faster saves time, but less sticks and then you have to reread more often. The best way is somewhere in the middle.',
+          ],
+          pictures: [
+            { id: 'eng.machining.toolcost.pieces', alt: 'The three pieces of the cost per part: machine time shrinks with faster cutting, tool changes and tool cost grow.' },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'levers',
+          title: 'Two levers',
+          teach: [
+            'The textbook result gives the economic tool life: T = (1/n − 1) × (change time + edge cost / machine cost per minute). With n = 0.25 the first factor is 3.\n\nExample: changing an edge takes 1 minute, an edge costs €3, the machine costs €90 an hour, so €1.50 a minute. €3 / €1.50 = 2 minutes. T = 3 × (1 + 2) = 9 minutes. Set the speed so that an edge lasts about 9 minutes of cutting.',
+            'Two levers follow. A shorter change time, with a sister tool or a quick-change holder, makes the economic tool life shorter, so you may cut faster. An expensive tool, such as a €60 solid carbide end mill, makes it longer, so you run it slower and gentler.\n\nThe cost curve is flat near its bottom: a little off the optimum usually costs little. Far off, slow out of habit or fast out of hope, costs real money.',
+          ],
+          why: [
+            'The tool life has to earn back the whole cost of a change: the time the machine stands still plus the price of the cutting edge. If changing gets cheaper, a shorter tool life and so more speed pays off.',
+            'An expensive tool makes each cutting edge more costly to throw away. So it pays to let it run calmly, so that it lasts longer. The cost curve is flat around the minimum, so small deviations cost little.',
+          ],
+          simpler: [
+            'Think of a light bulb. If changing a bulb is quick, you prefer to replace it early. If it takes a lot of effort, you let it burn as long as possible.',
+            'Think of an expensive vase and a cheap mug. You put the vase in a safe place and handle it carefully; you throw the mug in the sink. Expensive tooling runs more calmly in the same way.',
+          ],
+          pictures: [
+            { id: 'eng.machining.toolcost.levers', alt: 'Two levers on the economic tool life: a shorter change time lets you cut faster, an expensive tool means running slower and gentler.' },
+          ],
+          ask: ['r1', 'r2', 'c1'],
+        },
+        {
+          id: 'std',
+          title: 'Standardisation',
+          teach: [
+            'The bigger money is often in tool standardisation: fewer different inserts and holders, the same tool for the same feature on every machine. That means fewer items in stock, bigger purchase volumes, fewer tool changes between jobs, and proven cutting data that every setter knows.\n\nCredible questions: how many insert types do we stock, and how many do we need? Who sets the cutting data, and from what? Do we buy tools per piece or pay per part machined?',
+          ],
+          why: [
+            'With fewer different items you buy more of each and hold less stock. Everyone then knows the same tools and cutting data, so fewer changes and errors are made at a new order.',
+          ],
+          simpler: [
+            'Think of a kitchen with a single kind of cutlery. It is easy to buy more, the drawer is tidy and nobody has to look for which small spoon goes with which.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'sister',
+          title: 'A sister tool',
+          example: {
+            kind: 'faded',
+            text: 'The insert from the tool-life lesson: Taylor exponent n = 0.25, and 200 m/min gives 15 minutes of tool life, so C = 200 × 15 to the power 0.25 = 394. Changing an edge takes the operator 2 minutes; an edge costs €4; the machine costs €90 an hour, €1.50 a minute. These are the shop’s figures, stated as assumptions.\n\nFirst step: edge cost in machine minutes: €4 / €1.50 = 2.67 minutes. Add the change time: 2 + 2.67 = 4.67 minutes.',
+            ask: 'What is the economic tool life, and roughly which cutting speed gives it? (V = C divided by the fourth root of T.)',
+            reveal: 'T = 3 × 4.67 = 14 minutes. Speed: 394 / 1.93 = 204 m/min, so today’s 200 m/min is about right.\n\nWith a sister tool, the stop for a change drops to 0.3 minutes: T = 3 × (0.3 + 2.67) = 8.9 minutes, V = 394 / 1.73 = 228 m/min. Faster only becomes cheaper once changing is cheap.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The insert from the tool-life lesson: Taylor exponent n = 0.25, and 200 m/min gives 15 minutes of tool life, so C = 200 × 15 to the power 0.25 = 394. Changing an edge takes the operator 2 minutes; an edge costs €4; the machine costs €90 an hour, €1.50 a minute. These are the shop’s figures, stated as assumptions.\n\nFirst step: edge cost in machine minutes: €4 / €1.50 = 2.67 minutes. Add the change time: 2 + 2.67 = 4.67 minutes.',
-        ask: 'What is the economic tool life, and roughly which cutting speed gives it? (V = C divided by the fourth root of T.)',
-        reveal: 'T = 3 × 4.67 = 14 minutes. Speed: 394 / 1.93 = 204 m/min, so today’s 200 m/min is about right.\n\nWith a sister tool, the stop for a change drops to 0.3 minutes: T = 3 × (0.3 + 2.67) = 8.9 minutes, V = 394 / 1.73 = 228 m/min. Faster only becomes cheaper once changing is cheap.',
-      },
       said: 'What engineers say: “Don’t chase the cheapest insert, chase the cheapest part. If a change takes two minutes, run slower; fix the change and you can run faster.”',
       recall: [
         {
-          q: 'Taylor exponent n = 0.25, change time 0.5 minutes, edge cost €3, machine €1.50 a minute. What is the economic tool life, in minutes?',
-          number: 7.5,
-          tolerance: 0.1,
-          unit: 'min',
-          why: '3 × (0.5 + €3 / €1.50) = 3 × 2.5 = 7.5 minutes.',
+          q: 'Why does the total cost per part have a minimum at a certain cutting speed?',
+          options: ['Because the machine cannot go beyond that speed in practice', 'Because the part then gets too hot to measure', 'Because faster cutting reduces the machine time, but raises changes and tooling', 'Because the coolant is then used up in the tank'],
+          answer: 'Because faster cutting reduces the machine time, but raises changes and tooling',
+          why: 'One part falls with speed, the other two rise. The sum therefore has a lowest point, the economic cutting speed.',
         },
         {
           q: 'Why does a shorter change time allow a higher economic cutting speed?',
@@ -2729,6 +3030,32 @@ export default {
           options: ['Higher cutting speeds on every job', 'Fewer items, bigger volumes, fewer changes between jobs and proven cutting data', 'Longer tool life per edge', 'No more need for presetting'],
           answer: 'Fewer items, bigger volumes, fewer changes between jobs and proven cutting data',
           why: 'The gain is in stock, purchasing, setups and knowledge, not in the cut itself.',
+        },
+        {
+          q: 'An operator introduces a sister tool, so that a change hardly costs any time. What happens to the economic cutting speed?',
+          options: ['It gets higher, because a shorter tool life is now cheaper', 'It gets lower, because changing is now dearer', 'It stays the same, because the change costs do not count', 'It disappears, because tool life no longer matters'],
+          answer: 'It gets higher, because a shorter tool life is now cheaper',
+          why: 'Cheaper changing makes a shorter tool life pay off. So you can cut faster and still keep the lowest total.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each cost part to how it changes with the cutting speed.',
+          kind: 'match',
+          pairs: [
+            ['Machine time per part', 'Gets smaller with faster cutting'],
+            ['Change cost per part', 'Gets bigger, because changes happen more often'],
+            ['Tool cost per part', 'Gets bigger, because cutting edges are used up faster'],
+            ['The total', 'Has a lowest point in between'],
+          ],
+          why: 'Only the machine time falls with speed, changes and tooling rise and the total therefore has a minimum.',
+        },
+        {
+          q: 'Which measures or conditions make faster cutting more worthwhile? Choose all that apply.',
+          kind: 'all',
+          options: ['A quick-change holder', 'More expensive tooling', 'A sister tool', 'Running slowly out of habit', 'A longer change time'],
+          answers: ['A quick-change holder', 'A sister tool'],
+          why: 'A quick-change holder and a sister tool shorten the change time, so a shorter tool life pays. Expensive tooling and long changes argue for running more calmly.',
         },
       ],
       situation: {
