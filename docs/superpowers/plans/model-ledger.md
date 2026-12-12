@@ -530,3 +530,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Help ladder design ('Snap ik niet' andon + AI ask) | opus | 30 | - | - | done; doc + 9 mockups, 8 decisions for Merijn |
 | 2026-12-12 | Build why lead line (B) + power topic whys | sonnet | 35 | 8 min | 199k | done; checkWhy, ratchet 112 lessons |
 | 2026-12-12 | Review why build | opus | 22 | - | - | ready; content fixes (jargon, repeats, whyMore trimmed), ratchet cap test, e2e widened |
+| 2026-12-12 | Build AI ask backend (edge function, migration; not deployed) | sonnet | 30 | 6 min | 217k | built; opus security review running |
+| 2026-12-12 | Build 'Snap ik niet' andon + simpler texts (voltage) | sonnet | 43 | 7 min | 198k | done |
+| 2026-12-12 | Review 'Snap ik niet' andon (storage, sync) | opus | 33 | - | - | approved after fixes: taps lost on ids with underscores, cap tie order, two simpler texts corrected |
