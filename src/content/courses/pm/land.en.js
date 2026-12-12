@@ -137,7 +137,7 @@ export default {
             'Ask a few operators whether they find the instruction clear',
           ],
           answer: 'Let someone who was not involved follow it while you watch',
-          why: 'Where a newcomer hesitates, the instruction is unclear. Asking for an opinion or a signature does not show that; the writer does not see his own gaps.',
+          why: 'Where a newcomer hesitates, the instruction is unclear. Asking for an opinion or a signature does not show that; the writer does not see their own gaps.',
         },
       ],
       practice: [
@@ -196,7 +196,7 @@ export default {
       title: 'Standardised work: the base under every improvement',
       pre: [
         {
-          q: 'An operator says standardised work only exists to check that he works fast enough. What is it for in Lean, first of all?',
+          q: 'An operator says standardised work only exists to check that they work fast enough. What is it for in Lean, first of all?',
           options: [
             'A fixed base against which you recognise deviations and improvements',
             'Proof to the customer and the auditor that the process is under control',
@@ -284,7 +284,7 @@ export default {
           ask: ['r0', 'c1'],
         },
       ],
-      said: 'What you hear in projects: “Standardised work? Then we become robots. Everyone has his own way, and it works fine.”',
+      said: 'What you hear in projects: “Standardised work? Then we become robots. Everyone has their own way, and it works fine.”',
       recall: [
         {
           q: 'After injection moulding, each part must cool for 135 seconds before the next step can handle it. Takt is 45 seconds, and one part is always in the mould. How many parts make up the standard work-in-process for this step, cooling rack and mould together?',
@@ -497,11 +497,11 @@ export default {
           options: [
             'An operator at U, who meets the standard time and solves the ordinary problems',
             'An operator at L, who is close to the learner and knows how it feels',
-            'The team leader, because he is responsible for staffing the cell',
+            'The team leader, because they are responsible for staffing the cell',
             'The operator at O, because that level can teach the task to others',
           ],
           answer: 'The operator at O, because that level can teach the task to others',
-          why: 'Only someone at O trains with Job Instruction. U meets the standard time but is not yet a trainer; the team leader does not have to master the task himself.',
+          why: 'Only someone at O trains with Job Instruction. U meets the standard time but is not yet a trainer; the team leader does not have to master the task themselves.',
         },
         {
           q: 'A line has 7 stations. Under the rule of three you want three people at L or higher per station. There are now 13 such qualifications, and no station has more than three. How many more qualifications must you train?',
@@ -567,7 +567,7 @@ export default {
       situation: {
         scene: 'At a metalworking company the production manager wants you to “quickly make a skills matrix” for a customer audit next month. He wants a neat overview in Excel. The team leaders know nothing about it yet.',
         ask: 'What do you propose?',
-        model: '“I can make an overview for the audit, but then we have a document. What I’d like: each team leader fills in the matrix with his people at the team board, on what they see, not on courses. Then you see where you’re exposed, for example stations with only one person. We make a training timetable for that. The auditor then sees a matrix that is really used.”',
+        model: '“I can make an overview for the audit, but then we have a document. What I’d like: each team leader fills in the matrix with their people at the team board, on what they see, not on courses. Then you see where you’re exposed, for example stations with only one person. We make a training timetable for that. The auditor then sees a matrix that is really used.”',
         rubric: [
           'Makes the difference between an audit document and a steering tool clear',
           'Lets the team leaders fill in the matrix with their people on what they see',
@@ -578,7 +578,7 @@ export default {
             '“The audit is in four weeks. I don’t have time for a whole exercise with team leaders.”',
             '“And when people see they’re on I, I’ll have trouble with the works council.”',
           ],
-          model: '“Four weeks is enough: filling it in takes each team leader an hour with his shift. On the works council, the elected employee body: fair point. Let’s bring it as a plan to train people more broadly, not as an appraisal, and inform the council beforehand. An I means ‘getting training’, not ‘doing badly’.”',
+          model: '“Four weeks is enough: filling it in takes each team leader an hour with their shift. On the works council, the elected employee body: fair point. Let’s bring it as a plan to train people more broadly, not as an appraisal, and inform the council beforehand. An I means ‘getting training’, not ‘doing badly’.”',
           rubric: [
             'Shows it fits in the time',
             'Takes the works council concern seriously and proposes informing it beforehand',
@@ -604,9 +604,9 @@ export default {
       title: 'Keeping the standard alive',
       pre: [
         {
-          q: 'An operator has found a faster way to set up a mould and already does it that way in his own shift. What is the best reaction?',
+          q: 'An operator has found a faster way to set up a mould and already does it that way in their own shift. What is the best reaction?',
           options: [
-            'The shift lead asks him to go back to the sheet until management decides',
+            'The shift lead asks them to go back to the sheet until management decides',
             'Test it with a measurement, adapt the sheet if it works and train the shifts',
             'Leave it, because shifts may keep their own best way of working',
             'Send the proposal to engineering for a study of a few months',
@@ -688,7 +688,7 @@ export default {
           why: 'After PDCA comes SDCA: record, do and check, otherwise the gain slips away. Another PDCA improves further, but does not hold the first gain.',
         },
         {
-          q: 'An operator proposes a faster clamping order. The team leader refuses with “the standard is the standard”. Which Lean thought is he missing?',
+          q: 'An operator proposes a faster clamping order. The team leader refuses with “the standard is the standard”. Which Lean thought are they missing?',
           options: [
             'That a standard is a law and changing it is a matter for engineering or quality',
             'That the standard is the best known method of today and may change after a test',
@@ -780,54 +780,187 @@ export default {
     {
       id: 'pm.land.change',
       gist: 'People adopt the new way when it is easier than the old one, their direct boss asks about it and the old way is gone.',
-      pictures: [{ id: 'pm.land.change.adkar', after: 1, alt: 'The five ADKAR steps of one person, each with what that person says: Awareness, Desire, Knowledge, Ability, Reinforcement.' }],
       title: 'What really drives adoption',
       pre: [
         {
           q: 'What best predicts whether operators keep using a new way of working after the project?',
-          options: ['How clear and polished the slides of the training session were', 'How many emails and posters announced the change beforehand', 'Whether the director announced the change himself on the floor', 'Whether their direct supervisor keeps asking about it'],
+          options: [
+            'How clear and polished the slides of the training session were',
+            'How many emails and posters announced the change beforehand',
+            'Whether the director announced the change in person on the floor',
+            'Whether their direct supervisor keeps asking about it',
+          ],
           answer: 'Whether their direct supervisor keeps asking about it',
           why: 'People do what their direct boss pays attention to day after day. Slides, emails and a good kick-off help the start, but do not sustain the use.',
         },
       ],
-      teach: [
-        'Change management is the work of getting people to actually work the new way. Two models you’ll hear.\n\nKotter’s eight steps (John Kotter, Leading Change, 1996) are for the organisation: create urgency, form a group that drives it, make the picture clear, communicate it, remove obstacles, get quick wins, early visible successes, keep going, and anchor it in how things work.',
-        'ADKAR, from the firm Prosci (Jeff Hiatt), is for one person: Awareness (I know it changes), Desire (I want to), Knowledge (I know how), Ability (I can do it in practice), Reinforcement (it keeps being rewarded).\n\nUse it as a diagnosis, not a slide. Not aware: they need to hear it from their boss. No desire: find out what they lose. No knowledge: explain. No ability: practice on the job. No reinforcement: someone has to ask about it every week.',
-        'Adoption means people actually using the new way, also when nobody is watching. What drives it in practice: the new way is easier than the old one for the person doing it; their direct boss asks about it; they helped shape it; and the old way is gone, so there’s no fallback.\n\nIf the new process takes the operator longer than the old one, no campaign will save it. In DMAIC adoption starts in Improve, and the handover to the line closes Control.',
-        'The people side: say the reason in their terms. Not “to improve OEE”, the score for how much of its planned time a line makes good product, but “so you’re not called in on Saturday because the line is behind”.\n\nWhen you don’t know why people aren’t adopting, ask five of them: “What makes this hard to use?” You’ll usually hear one practical thing you can fix this week.',
-        'Watch the weeks after go-live, the day the new way officially starts. That’s when the old way tempts and problems show up.\n\nExperts argue about the famous claim that 70% of change programmes fail: a 2011 review by Mark Hughes found no solid evidence behind the number. Kotter’s model is also criticised as too top-down. Ask the sharp question: “What does the operator lose if he works the new way?”',
+      parts: [
+        {
+          id: 'adopt',
+          title: 'What drives adoption',
+          teach: [
+            'A new terminal stands next to the line. After six weeks only 40% of the operators log their stops on it, although everyone had the training. Change management is the work of getting people to really work the new way. Adoption means people actually using the new way, also when nobody is watching.',
+            'Four things drive adoption in practice. The new way is easier than the old one for the person doing the work. Their direct boss asks about it. They helped shape it. And the old way is gone, so there is no fallback.\n\nIf the new process costs the operator more time than the old one, no campaign will save it.',
+          ],
+          why: [
+            'Under time pressure people take the route that costs least. Training makes a change known, but says nothing about how easy the work is afterwards.',
+            'On a busy shift you reach for what is fastest and what your boss expects. An old way that is still within reach then beats a new one that takes effort.',
+          ],
+          simpler: [
+            'Think of separating waste at home. Everyone knows how it works. Still the whole family throws everything in one bin as soon as the new bins stand far away and nobody sees.',
+            'Think of a new cycle route past the station. As long as the old, shorter road stays open, people in a hurry take that. Only when the old road is closed does everyone use the new one.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'models',
+          title: 'Two views of change',
+          teach: [
+            'Two models you will keep meeting. Kotter’s eight steps (John Kotter, Leading Change, 1996) are for the organisation: create urgency, form a group to pull it, make the picture clear, communicate it, remove obstacles, win quick visible successes (quick wins), keep going, and anchor it in how things work. ADKAR, from the firm Prosci (Jeff Hiatt), looks at one person instead: what they go through to really work differently.',
+          ],
+          why: [
+            'An organisation changes through groups, rules and leadership. A person changes through insight, will and practice. That is why you need one model for the whole and one for the individual employee.',
+          ],
+          simpler: [
+            'Think of a city and a resident. The council has a plan for the whole city: roads, money, rules. A resident has to decide for themselves to live by it. You need both, but they are different plans.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'adkar',
+          title: 'ADKAR: where is someone stuck?',
+          teach: [
+            'ADKAR describes what one person goes through: Awareness (I know it changes), Desire (I want to), Knowledge (I know how), Ability (I can do it in practice) and Reinforcement (it keeps being rewarded). An operator who knows the new process and wants it, but cannot yet do it fast enough on a busy shift, is stuck at Ability.',
+            'Use ADKAR as a diagnosis, not as a slide. Not aware: they have to hear it from their boss. No desire: find out what they lose. No knowledge: explain. No ability: practice on the job. No reinforcement: someone has to ask about it every week.',
+          ],
+          why: [
+            'According to the model a person moves in a fixed order from knowing to wanting, being able and keeping it up. Skipping a step does not work: whoever does not want it gains nothing from practice.',
+            'Each step has its own cause and so its own fix. Practice helps someone who wants to but cannot, and does not help someone who does not want to.',
+          ],
+          simpler: [
+            'Think of someone starting to exercise. First they must know they need to move, then feel like it, then know how, then really be able, and afterwards keep it up. They can get stuck on any step.',
+            'Think of a doctor who first asks where it hurts before any medicine. The same complaint, “I do not use it”, has different causes and so different treatments.',
+          ],
+          pictures: [
+            {
+              id: 'pm.land.change.adkar',
+              alt: 'The five ADKAR steps of one person, each with what that person says: Awareness, Desire, Knowledge, Ability, Reinforcement.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'people',
+          title: 'Talk to the operators',
+          teach: [
+            'The people side: give the reason in their terms. Not “to improve OEE”, the figure for how much of its planned time a line makes good product, but “so you do not get called in on Saturday because the line is behind”.\n\nIf you do not know why people do not go along, ask five of them: “What makes this hard to use?” Usually you hear one practical thing you can fix this week.',
+            'Watch the weeks after go-live, the day the new way officially starts. Then the old way tempts and the problems come up.\n\nExperts argue about the claim that 70% of change programmes fail: a 2011 review by Mark Hughes found no solid evidence for it. A sharp question: “What does the operator lose when they work the new way?”',
+          ],
+          why: [
+            'People weigh a change against their own day. The obstacle is usually practical and only visible to whoever does the work, so that is where you get it.',
+            'Around go-live the new way is still unfamiliar and the old one still familiar. People drift back to it under pressure, and the faults in the new design come up too.',
+          ],
+          simpler: [
+            'Think of a new parking rule in your neighbourhood. “For liveability” tells residents little, “no more cars at your door at night” does. If you want to know what goes wrong, ask a few residents.',
+            'Think of moving into a new house. For the first weeks you still look for the old light switch and drive to your old street by mistake. Then you also find the wardrobe does not fit.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a packaging company, operators must log every stop longer than 2 minutes on a new terminal, a touchscreen PC next to the line. After six weeks only 40% of the stops are logged. You walk the floor and ask eight operators.\n\nEveryone knows about it (Awareness) and knows how (Knowledge). But three say: “Nothing is ever done with it anyway.” And two say the terminal is at the end of the line, 30 metres from where the stops happen.\n\nTwo fixes: the shift leader opens every shift start with yesterday’s top three stops and what happens with them (Desire and Reinforcement), and maintenance moves the terminal to the middle of the line (Ability). Four weeks later: 85% logged.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a packaging plant, operators were to log every stop longer than 2 minutes on a new terminal, a touchscreen PC next to the line. After six weeks, only 40% of stops are logged. You walk the floor and ask eight operators.\n\nAll know about it (awareness fine) and know how (knowledge fine). But three say: “Nobody ever does anything with it.” And two say the terminal is at the end of the line, 30 metres from where stops happen.\n\nTwo fixes: the shift lead opens each shift start with the top three stops from yesterday and what happens with them (desire, reinforcement), and maintenance moves the terminal to the middle of the line (ability). Four weeks later: 85% logged.',
-      },
       said: 'What you hear in projects: “They all got the training. They just don’t want to change.”',
       recall: [
         {
           q: 'Operators know the new process and want it too, but on a busy shift they cannot do it fast enough yet, so they fall back on the old way. Where are they stuck in ADKAR?',
-          options: ['Awareness: they do not yet know the change is coming', 'Desire: they do not really want to use the new way', 'Ability: they cannot yet do it reliably in practice', 'Knowledge: they do not know how the new process works'],
+          options: [
+            'Awareness: they do not yet know the change is coming',
+            'Desire: they do not really want to use the new way',
+            'Ability: they cannot yet do it reliably in practice',
+            'Knowledge: they do not know how the new process works',
+          ],
           answer: 'Ability: they cannot yet do it reliably in practice',
           why: 'They know it and want it, but cannot yet do it reliably in practice: they need practice and support on the job. Awareness, Desire and Knowledge are already ruled out in the question.',
         },
         {
           q: 'You want operators to really use a new terminal beside the line. What drives adoption most?',
-          options: ['A campaign with posters about the benefits on the notice boards of the plant', 'That the new way is easier than the old one for the people doing the work', 'Extra training for the operators on how the terminal works', 'A clear message from head office about the reasons for the change'],
+          options: [
+            'A campaign with posters about the benefits on the notice boards of the plant',
+            'That the new way is easier than the old one for the people doing the work',
+            'Extra training for the operators on how the terminal works',
+            'A clear message from head office about the reasons for the change',
+          ],
           answer: 'That the new way is easier than the old one for the people doing the work',
           why: 'If the new way costs the operator more effort, no campaign saves it. A good message about the why helps, but counts for less than the ease of the work itself.',
         },
         {
           q: 'At go-live of a new planning board the old Excel list stays reachable. From the point of view of adoption, why do you argue for removing it?',
-          options: ['To make clear that those who do not cooperate will be called to account', 'Because Kotter’s eight steps prescribe this at that moment', 'Because keeping two lists up to date costs the planners double the work', 'So that people under pressure cannot fall back on the old way'],
+          options: [
+            'To make clear that those who do not cooperate will be called to account',
+            'Because Kotter’s eight steps prescribe this at that moment',
+            'Because keeping two lists up to date costs the planners double the work',
+            'So that people under pressure cannot fall back on the old way',
+          ],
           answer: 'So that people under pressure cannot fall back on the old way',
           why: 'Under pressure people reach for what they know, if it is still there. Saving the planners work is a by-product, not a reason for adoption.',
         },
         {
           kind: 'best',
           q: 'After four weeks only 40% of the operators use the new planning board and you do not know why. What is the best first step?',
-          options: ['Ask five operators what makes the board hard to use', 'Ask the team leaders why their people do not use the board', 'Send the operators a reminder email about the training', 'Report the low adoption to the sponsor and ask for pressure from above'],
+          options: [
+            'Ask five operators what makes the board hard to use',
+            'Ask the team leaders why their people do not use the board',
+            'Send the operators a reminder email about the training',
+            'Report the low adoption to the sponsor and ask for pressure from above',
+          ],
           answer: 'Ask five operators what makes the board hard to use',
           close: 'Ask the team leaders why their people do not use the board',
           why: 'The reason is often practical and quick to fix, but only the operators themselves can tell you. The team leaders (runner-up) win when you cannot reach the operators, for example a night shift you are not on; their picture is second-hand.',
+        },
+        {
+          q: 'A colleague says: “Kotter and ADKAR are the same, they are both step-by-step plans.” What is the difference?',
+          options: [
+            'Kotter has eight steps for the organisation, ADKAR five steps one person goes through',
+            'Kotter is meant for the shop floor and ADKAR for management',
+            'ADKAR has eight steps for the organisation and Kotter five for one person',
+            'Kotter is about resistance and ADKAR about communication',
+          ],
+          answer: 'Kotter has eight steps for the organisation, ADKAR five steps one person goes through',
+          why: 'Kotter looks at the organisation as a whole, ADKAR at what one person goes through. The other options swap the numbers or the audience.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Operators do not use a new process. Match each ADKAR diagnosis to what you do.',
+          kind: 'match',
+          pairs: [
+            ['They are not aware of the change', 'Let their direct boss tell them'],
+            ['They do not feel like it', 'Find out what they lose'],
+            ['They do not know how it works', 'Explain it'],
+            ['They cannot yet do it in practice', 'Practise at the workplace'],
+          ],
+          why: 'Each ADKAR step has its own fix: hearing it from the boss, understanding the loss, explanation and practice at the workplace.',
+        },
+        {
+          q: 'A new terminal is only half used. Which actions help adoption? Select all the right answers.',
+          kind: 'all',
+          options: [
+            'Move the terminal closer to the line',
+            'At shift start the shift leader shows what happens with the entries',
+            'Hang posters with an explanation of the terminal',
+            'Remove the paper form as soon as the terminal is live',
+            'Send a reminder email explaining the training',
+            'Ask a few operators what makes it hard',
+          ],
+          answers: [
+            'Move the terminal closer to the line',
+            'At shift start the shift leader shows what happens with the entries',
+            'Remove the paper form as soon as the terminal is live',
+            'Ask a few operators what makes it hard',
+          ],
+          why: 'Making it easier, showing that something happens with it, removing the fallback and collecting the cause from the operators themselves help. Posters and a reminder email do not change the effort.',
         },
       ],
       situation: {
@@ -864,52 +997,157 @@ export default {
     {
       id: 'pm.land.resistance',
       gist: 'Resistance is open, passive or hidden; open criticism tells you what is wrong, and a real loss you name.',
-      pictures: [{ id: 'pm.land.resistance.forms', after: 0, alt: 'Outline of resistance in three forms, open, passive and hidden, each with an example from practice.' }],
       title: 'Working with resistance',
       pre: [
         {
           q: 'Which form of resistance is easiest for a consultant to work with?',
-          options: ['Passive resistance: yes in the meeting and then nothing', 'Hidden resistance: quietly keeping the old spreadsheet going', 'Quiet agreement: nodding in the meeting and asking no questions', 'Open resistance: objections said out loud with arguments'],
+          options: [
+            'Passive resistance: yes in the meeting and then nothing',
+            'Hidden resistance: quietly keeping the old spreadsheet going',
+            'Quiet agreement: nodding in the meeting and asking no questions',
+            'Open resistance: objections said out loud with arguments',
+          ],
           answer: 'Open resistance: objections said out loud with arguments',
           why: 'Open resistance tells you what is wrong. Passive and hidden resistance you must find first, and quiet agreement hides problems until go-live.',
         },
       ],
-      teach: [
-        'Resistance is people slowing or blocking a change. It takes three forms.\n\nOpen resistance: arguments, anger, “this won’t work”. Passive resistance: yes in the meeting, nothing after; “too busy”; people missing sessions. Hidden resistance: “we tried that in 2019”, the old spreadsheet kept alive, data that never arrives.\n\nOpen resistance is a gift: it tells you what to work on. The other two are harder, because you have to find them first.',
-        'Resistance tells you something real. Usually one of these: a loss, something they give up (status, skill, control, overtime pay); extra work for them; an earlier project that failed and they paid for it; or a flaw in your design they can see and you can’t.\n\nAsk before you judge: “What would have to be true for this to work for you?”',
-        'Work with it, not against it. Invite the sharpest critic into the design: their objections make it better, and a converted critic convinces others more than you ever will.\n\nThis is old news. In 1948 Coch and French showed at a pyjama factory in Virginia that workers who helped design a new method got their output back faster, and quit less, than workers who were simply told.',
-        'Be honest when a loss is real: “Yes, you’ll lose the Saturday overtime. Here’s why we still think it’s right.”\n\nDon’t label people as “resisters” in conversations with management; it sticks and closes the door. When you don’t know what’s behind it, have a coffee with the person, one-on-one, away from the meeting. Ask about their experience with earlier changes; often you hear the real story there.',
-        'You’ll hear about the change curve: shock, denial, frustration, then acceptance. Management writers adapted it from Elisabeth Kübler-Ross’s 1969 stages for dying patients; she did not write about organisations. It reminds you that a dip in mood is normal, but there is little evidence that people pass through fixed stages.\n\nExperts also argue about the word itself: with Ronald Heifetz, many say people don’t resist change, they resist loss. A common failure is treating all resistance as a bad attitude.',
+      parts: [
+        {
+          id: 'forms',
+          title: 'Open, passive or hidden',
+          teach: [
+            'A new planning board is introduced. One setter says out loud it is nonsense. A second says yes in the meeting and then does nothing. A third quietly keeps the old spreadsheet going. Resistance is people slowing or blocking a change, and these are the three forms you meet.',
+            'Open resistance: arguments, anger, “this won’t work”. Passive resistance: yes in the meeting, nothing after; “too busy”; people missing sessions. Hidden resistance: “we tried that in 2019”, the old spreadsheet kept alive, data that never arrives.\n\nOpen resistance is a gift: it tells you what to work on. The other two are harder, because you have to find them first.',
+          ],
+          why: [
+            'People resist in the way that feels safe to them. Whoever can speak freely says it out loud; whoever does not dare or see the point shows it in their behaviour.',
+            'With open resistance the objection is on the table and you can talk about it. With the other forms it sits below the surface and you must first track it down before you can solve it.',
+          ],
+          simpler: [
+            'Think of a child who does not want to go to bed. One child shouts that it will not go, a second says a polite yes and stays standing in the hallway, a third sneaks under the covers with a torch. The same wish, three ways.',
+            'Think of a leaking tap. A dripping tap you hear and fix. A leak behind the wall you only see when the stain appears. An open objection is the sound of the drip.',
+          ],
+          pictures: [
+            {
+              id: 'pm.land.resistance.forms',
+              alt: 'Tree of resistance in three forms, open, passive and hidden, each with an example from practice.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'meaning',
+          title: 'What resistance tells you',
+          teach: [
+            'Resistance tells you something real. Usually one of these: a loss, something they give up (status, skill, control, overtime pay); extra work for them; an earlier project that failed and they paid for it; or a flaw in your design they can see and you can’t.\n\nAsk before you judge: “What would have to be true for this to work for you?”',
+            'Work with it, not against it. Invite the sharpest critic into the design: their objections make it better, and a converted critic convinces others more than you ever will.\n\nThis is old news. In 1948 Coch and French showed at a pyjama factory in Virginia that workers who helped design a new method got their output back faster, and quit less, than workers who were simply told.',
+          ],
+          why: [
+            'An objection rarely comes from nowhere. Usually someone is protecting something they may lose, or has seen that something does not work. Then asking why is handier than persuading.',
+            'Whoever works with the thing daily sees flaws in a design that you do not. And whoever helps build the solution feels it as theirs and defends it to colleagues.',
+          ],
+          simpler: [
+            'Think of a neighbour who complains about the new bus stop. Usually it is not about the stop itself but about the parking spot they lose. Once you know that, you have something to work with.',
+            'Think of a critical customer you let look over your new website first. They find the mistakes before the launch and later tell their colleagues they helped make it.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'honest',
+          title: 'Honest about loss',
+          teach: [
+            'Be honest when a loss is real: “Yes, you’ll lose the Saturday overtime. Here’s why we still think it’s right.” Don’t label people as “resisters” in conversations with management; it sticks and closes the door.\n\nWhen you don’t know what’s behind it, have a coffee with the person, one-on-one, away from the meeting. Ask about their experience with earlier changes; often you hear the real story there.',
+            'You’ll hear about the change curve: shock, denial, frustration, then acceptance. Management writers adapted it from Elisabeth Kübler-Ross’s 1969 stages for dying patients; she did not write about organisations. There is little evidence that people pass through fixed stages. With Ronald Heifetz, many say people don’t resist change, they resist loss. A common failure is treating all resistance as a bad attitude.',
+          ],
+          why: [
+            'Whoever talks away a real loss loses trust, because the other person knows what they are losing. A label like troublemaker also changes how everyone reads that person, including their valid points.',
+            'People only notice that something is changing when they risk losing something. The objection is then about that loss, not about the change itself.',
+          ],
+          simpler: [
+            'Think of a doctor who brings bad news. If they pretend it is not so bad, you notice and stop trusting them. If they say honestly what it is and what can be done, you keep listening.',
+            'Think of someone watching their regular café close. They are not against new cafés, they miss their own corner and the conversations there. The pain is in what they lose, not in the new.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a metal works, the most senior setter, Henk, who sets up the presses for each new order, keeps saying the new planning board “is for office people”. In meetings he crosses his arms; his colleagues follow him.\n\nYou ask him for coffee and ask what worries him. He says that in the old way he decided the order on the floor, and now a planner does it from the office. Also: the planner doesn’t know that the big press needs 40 minutes to warm up after a weekend.\n\nYou invite Henk to define the rules for the board with the planner. The warm-up rule goes in. Two weeks later Henk explains the board to the night shift himself.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a metal works, the most senior setter, Henk, who sets up the presses for each new order, keeps saying the new planning board “is for office people”. In meetings he crosses his arms; his colleagues follow him.\n\nYou ask him for coffee and ask what worries him. He says that in the old way he decided the order on the floor, and now a planner does it from the office. Also: the planner doesn’t know that the big press needs 40 minutes to warm up after a weekend.\n\nYou invite Henk to define the rules for the board with the planner. The warm-up rule goes in. Two weeks later Henk explains the board to the night shift himself.',
-      },
       said: 'What you hear in projects: “We tried exactly this in 2019. It didn’t work then either.”',
       recall: [
         {
           q: 'Everyone says yes to the new planning board. A month later the board is empty, three people said “too busy” and two sessions were missed. Which form of resistance is this?',
-          options: ['Open resistance: objections are said out loud with arguments', 'Hidden resistance: the old way is quietly kept alive', 'Passive resistance: yes in the meeting and then nothing', 'No resistance: people are simply busy with their own work'],
+          options: [
+            'Open resistance: objections are said out loud with arguments',
+            'Hidden resistance: the old way is quietly kept alive',
+            'Passive resistance: yes in the meeting and then nothing',
+            'No resistance: people are simply busy with their own work',
+          ],
           answer: 'Passive resistance: yes in the meeting and then nothing',
           why: 'Agreeing in the room and then not acting is the typical passive form. “Too busy” and missed sessions go with it; “simply busy” is exactly how passive resistance presents itself.',
         },
         {
           q: 'Henk, the most experienced setter, says out loud that the planning board is nonsense. Your team proposes keeping him out of the design. Why do you bring him in instead?',
-          options: ['So that he feels heard and has no reason to object in meetings', 'His objections improve the design and he persuades others better', 'To show the team that management takes experienced setters seriously', 'Because his seniority means the design needs his approval'],
+          options: [
+            'So that he feels heard and has no reason to object in meetings',
+            'His objections improve the design and he persuades others better',
+            'To show the team that management takes experienced setters seriously',
+            'Because his seniority means the design needs his approval',
+          ],
           answer: 'His objections improve the design and he persuades others better',
           why: 'Critics often see real flaws, and a convinced critic has credibility you lack. Making him feel heard is a side effect, not the aim; a label like “troublemaker” sticks and closes the door.',
         },
         {
           q: 'Henk really loses his Saturday overtime pay because of the planning board. He asks in the meeting whether that is true. What do you say?',
-          options: ['That this is not settled yet and you first want to look at it with the planner', 'That the decision is the planner’s and he should take it up with him', 'That through more orders in the long run he will earn just as much', 'That it is true, that it is a real loss for him and why it is still right'],
+          options: [
+            'That this is not settled yet and you first want to look at it with the planner',
+            'That the decision is the planner’s and he should take it up with him',
+            'That through more orders in the long run he will earn just as much',
+            'That it is true, that it is a real loss for him and why it is still right',
+          ],
           answer: 'That it is true, that it is a real loss for him and why it is still right',
           why: 'Denying or passing on a real loss destroys trust; naming it and explaining why you still think it is right keeps it intact. A promise about earning more later is a claim you cannot keep.',
         },
         {
           q: 'Henk folds his arms and says the board is for office people. Which question best brings out what his resistance is about?',
-          options: ['“What would have to be right for this to work for you?”', '“Why do you have trouble with this when the rest agree?”', '“Do you understand the reason for the change, or shall I explain it again?”', '“What has the planner told you about how the board should work?”'],
+          options: [
+            '“What would have to be right for this to work for you?”',
+            '“Why do you have trouble with this when the rest agree?”',
+            '“Do you understand the reason for the change, or shall I explain it again?”',
+            '“What has the planner told you about how the board should work?”',
+          ],
           answer: '“What would have to be right for this to work for you?”',
           why: 'That question invites conditions and concerns instead of defence. The other questions put him in a corner or assume he does not get it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You hear three reactions to a new planning board. Match each reaction to the form of resistance.',
+          kind: 'match',
+          pairs: [
+            ['“This will never work,” a setter says out loud in the meeting', 'Open resistance'],
+            ['Everyone nods in the meeting, but nobody fills in the board', 'Passive resistance'],
+            ['A planner quietly keeps the old spreadsheet going', 'Hidden resistance'],
+          ],
+          why: 'Objecting out loud is open, agreeing without acting is passive and keeping the old way alive without saying so is hidden.',
+        },
+        {
+          q: 'A setter really loses their Saturday overtime pay because of the new planning board and is angry. Select all the good reactions.',
+          kind: 'all',
+          options: [
+            'Say it is true and why you still think it is right',
+            'Describe them to management as a troublemaker',
+            'Offer a coffee, one-on-one, and ask about earlier changes',
+            'Promise they will earn the same in the long run',
+            'Involve them in designing the board rules',
+          ],
+          answers: [
+            'Say it is true and why you still think it is right',
+            'Offer a coffee, one-on-one, and ask about earlier changes',
+            'Involve them in designing the board rules',
+          ],
+          why: 'Being honest, listening and letting them help design keeps trust intact. A label sticks and a promise about later cannot be kept.',
         },
       ],
       situation: {
@@ -950,51 +1188,149 @@ export default {
       pre: [
         {
           q: 'A grid operator changes how jobs are released. Whom do planners most want to hear from about what that means for their own work?',
-          options: ['From the director, in a town hall for the whole company', 'From the project consultant who made the new design', 'From their direct team leader, in their own team meeting', 'From the head of planning, in an e-mail to the planners'],
+          options: [
+            'From the director, in a town hall for the whole company',
+            'From the project consultant who made the new design',
+            'From their direct team leader, in their own team meeting',
+            'From the head of planning, in an e-mail to the planners',
+          ],
           answer: 'From their direct team leader, in their own team meeting',
           why: 'Senior management explains the why; the direct boss is trusted on “what does it mean for me”. A town hall is good for the why, not for the what-for-me.',
         },
       ],
-      teach: [
-        'A stakeholder is anyone affected by the change or able to influence it. Map who hears what, when. Groups: directly affected (they work differently), indirectly affected (their input or output changes), and managers.\n\nPer group, answer five questions: what changes for me, when, why, what is expected of me, and where can I ask questions. That one-page table is your communication plan.',
-        'Sequence matters. Managers hear it before their teams, so they can answer questions instead of being surprised. Passing it down level by level like this is called a cascade. Never let people hear it first in the corridor or from another site.\n\nIf a rumour is already out, communicate the same day, even if not everything is decided: “Here’s what we know, here’s what we don’t yet, and when we will.”',
-        'The middle manager, the shift lead or team leader between senior management and the floor, is the key channel. The plant manager can explain why; the shift lead is the one people ask “what does this mean for my Monday?”\n\nEquip middle managers first: their own questions answered, three talking points, key messages they can say in their own words, and a short list of likely questions with answers.',
-        'Repeat. One message in one meeting is not communication. A town hall, one big meeting for all staff, is good for the why, but people need to hear it several times, in several ways: the board, the shift start, a one-on-one. Kotter (1995) estimated from experience that leaders under-communicate their vision by a factor of ten.\n\nCheck if it landed: ask a few people what they understood. When you don’t know an answer, say so and say when you’ll know.',
-        'Prosci, the consulting firm behind ADKAR, reports the same split in its own surveys of change practitioners: employees want the business reasons from senior leaders, and what it means for their own job from their direct supervisor.\n\nA common failure is the cascade that stops halfway: the managers were briefed, but half never told their teams. A week later, ask each manager the sharp question: “Which of your people have you told, and what did they ask?”',
+      parts: [
+        {
+          id: 'plan',
+          title: 'A plan on one A4',
+          teach: [
+            'A grid operator changes how jobs are released. Who needs to hear what, and when? A stakeholder is anyone affected by the change or able to influence it. Groups: directly affected (they work differently), indirectly affected (their input or output changes), and managers.\n\nPer group, answer five questions: what changes for me, when, why, what is expected of me, and where can I ask questions. That one-page table is your communication plan.',
+            'Sequence matters. Managers hear it before their teams, so they can answer questions instead of being surprised. Passing it down level by level like this is called a cascade. Never let people hear it first in the corridor or from another site.\n\nIf a rumour is already out, communicate the same day, even if not everything is decided: “Here’s what we know, here’s what we don’t yet, and when we will.”',
+          ],
+          why: [
+            'Each group notices the change differently, so the same email answers nobody’s own question. A table per group forces you to say what it means for that group.',
+            'People fill silence themselves, and a rumour often sounds worse than the truth. An honest message about what is and is not settled is faster than the rumour.',
+          ],
+          simpler: [
+            'Think of a school introducing a new timetable. Teachers, pupils and parents each have different questions. One letter to everyone with the same text answers the question that matters to nobody.',
+            'Think of a street where a fire engine stands outside without explanation. The stories go round within the hour. A neighbour who says straight away what is going on and what is still unclear keeps the story to themselves.',
+          ],
+          ask: ['r0', 'r1', 'c1'],
+        },
+        {
+          id: 'bosses',
+          title: 'Who tells what',
+          teach: [
+            'The middle manager, the shift lead or team leader between senior management and the floor, is the key channel. The plant manager can explain why. The shift lead is the one people ask “what does this mean for my Monday?”',
+            'Equip middle managers first: their own questions answered, three talking points they can say in their own words, and a short list of likely questions with answers.\n\nProsci, the consulting firm behind the change model ADKAR, reports the same split in its own surveys: employees want the business reasons from senior leaders, and what it means for their own job from their direct supervisor.',
+          ],
+          why: [
+            'People trust the person they see every day and who knows their work. The top is too far away to know what a change means for your Monday.',
+            'A manager can only explain what they understand and support themselves. Without their own answers and a few key sentences they fall back on “I don’t know either”.',
+          ],
+          simpler: [
+            'Think of a hospital introducing a new shift rota. The director explains why. But what it means for your night shift next week, you hear from your head of department.',
+            'Think of an understudy in a play. They must be able to play the part in their own words, with the key lines ready. Without a script and rehearsal they stand searching.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'repeat',
+          title: 'Repeat and check',
+          teach: [
+            'Repeat. One message in one meeting is not communication. A town hall, one big meeting for all staff, is good for the why, but people need to hear it several times, in several ways: the board, the shift start, a one-on-one. Kotter (1995) estimated from experience that leaders under-communicate their vision by a factor of ten.',
+            'Check if it landed: ask a few people what they understood. When you don’t know an answer, say so and say when you’ll know.\n\nA common failure: the cascade that stops halfway. The managers were briefed, but half never told their teams. A week later, ask each manager the sharp question: “Which of your people have you told, and what did they ask?”',
+          ],
+          why: [
+            'A message falls among many other signals in a busy working week. Only through repetition, in different places, does it stick.',
+            'A sent message says nothing about what arrived in someone’s head. Only asking what someone understood shows where it went wrong, even if the cascade stalled halfway.',
+          ],
+          simpler: [
+            'Think of an advert you see once. The next day you no longer know what was sold. Only when it passes by on TV, on the radio and in the street do you remember it.',
+            'Think of a teacher who asks after the explanation: “who can say in their own words what I just said?” It is not what was explained that counts, but what reached the pupil.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A grid operator, the regional power network company, changes how planned jobs get released: from next month, no job enters the week plan without a passed readiness check (people, parts and permits confirmed).\n\nThree groups are affected: five planning team leaders, their planners, and the team leaders of the field crews, whose crews will see fewer but more reliable jobs. The head of planning wants to send one e-mail to all of them on Friday and be done with it.',
+            ask: 'Plan the cascade week by week, and say how you check that the message landed.',
+            reveal: 'Week 1: the head of planning tells the five team leaders first, with a one-page FAQ, a list of frequently asked questions with answers, and their own questions answered. Week 2: each team leader tells their planners in their own team meeting, using three talking points. Same week, a short message to the field team leaders, because their crews will notice.\n\nWeeks 3 and 4: the check is on the board at every planning meeting. In week 4 you ask six planners what they understood. Two think the check is optional; you put that right in the next meeting.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A grid operator, the regional power network company, changes how planned jobs get released: from next month, no job enters the week plan without a passed readiness check (people, parts and permits confirmed).\n\nThree groups are affected: five planning team leaders, their planners, and the team leaders of the field crews, whose crews will see fewer but more reliable jobs. The head of planning wants to send one e-mail to all of them on Friday and be done with it.',
-        ask: 'Plan the cascade week by week, and say how you check that the message landed.',
-        reveal: 'Week 1: the head of planning tells the five team leaders first, with a one-page FAQ, a list of frequently asked questions with answers, and their own questions answered. Week 2: each team leader tells their planners in their own team meeting, using three talking points. Same week, a short message to the field team leaders, because their crews will feel the change.\n\nWeeks 3 and 4: the check is on the board at every planning meeting. In week 4 you ask six planners what they understood. Two think the check is optional; you fix that in the next meeting.',
-      },
       said: 'What you hear in projects: “Nobody told us anything. We heard it from the guys in Zwolle.”',
       recall: [
         {
           kind: 'best',
           q: 'The director wants to announce the decision on the new release process to the whole company at once. The head of planning wants to inform the team leaders first. What is the best order?',
-          options: ['Everyone at once, so nobody hears it second-hand', 'First the managers, so they can answer their team’s questions', 'First the people most affected, because it is their work', 'First a few trusted planners, so they spread the news informally'],
+          options: [
+            'Everyone at once, so nobody hears it second-hand',
+            'First the managers, so they can answer their team’s questions',
+            'First the people most affected, because it is their work',
+            'First a few trusted planners, so they spread the news informally',
+          ],
           answer: 'First the managers, so they can answer their team’s questions',
           close: 'Everyone at once, so nobody hears it second-hand',
           why: 'Managers hear it before their teams, so they can answer questions instead of being surprised. Everyone at once wins if the news leaks within hours anyway; then you brief the managers an hour earlier the same morning.',
         },
         {
           q: 'On Friday you hear that planners in Zwolle are already saying the weekly planning will be abolished. The decision is not complete yet. What do you do?',
-          options: ['Report the same day what is settled, what is not and when it will be', 'Wait until the decision is final and then announce it in one message', 'Firmly deny the rumour until the steering group has decided', 'Leave the rumour alone; without attention it will die down by itself'],
+          options: [
+            'Report the same day what is settled, what is not and when it will be',
+            'Wait until the decision is final and then announce it in one message',
+            'Firmly deny the rumour until the steering group has decided',
+            'Leave the rumour alone; without attention it will die down by itself',
+          ],
           answer: 'Report the same day what is settled, what is not and when it will be',
           why: 'Silence lets the rumour set the story; partial honesty beats it. Firmly denying is risky if the decision later turns out differently.',
         },
         {
           q: 'Six team leaders must tell their planners about the new release rule on Monday. How do you best equip them?',
-          options: ['Send the full project plan with a request to read it carefully before Monday', 'Invite them to the next steering group meeting so they hear the background themselves', 'Answer their own questions and give three key messages and expected questions', 'Let them decide for themselves what to say; they know their planners better'],
+          options: [
+            'Send the full project plan with a request to read it carefully before Monday',
+            'Invite them to the next steering group meeting so they hear the background themselves',
+            'Answer their own questions and give three key messages and expected questions',
+            'Let them decide for themselves what to say; they know their planners better',
+          ],
           answer: 'Answer their own questions and give three key messages and expected questions',
           why: 'They can only explain what they understand and support themselves. A thick plan or a steering group visit gives background, but no words for Monday.',
         },
         {
           q: 'Three weeks after the cascade you want to know whether the message reached the planners. How do you check?',
-          options: ['Count how many planners opened or forwarded the email with the message', 'Ask the team leaders whether they passed the message on', 'Assume the message landed as long as no questions come in', 'Ask a few planners what they remembered and understood of it'],
+          options: [
+            'Count how many planners opened or forwarded the email with the message',
+            'Ask the team leaders whether they passed the message on',
+            'Assume the message landed as long as no questions come in',
+            'Ask a few planners what they remembered and understood of it',
+          ],
           answer: 'Ask a few planners what they remembered and understood of it',
           why: 'What people understood counts, not what you sent. Asking the team leaders shows whether the cascade continues, but not whether the message was understood.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You set up the cascade for the new release rule. Put the steps in the right order.',
+          kind: 'order',
+          items: [
+            'The head of planning tells the team leaders, with an FAQ',
+            'Each team leader tells their planners in their own team meeting',
+            'The check is on the board at every planning meeting',
+            'You ask a few planners what they understood',
+          ],
+          why: 'First the managers, so they can answer questions, then their teams, then the check in the work, and last you ask what arrived.',
+        },
+        {
+          q: 'You make the one-page communication plan for a group. Which questions do you answer per group? Select all the right answers.',
+          kind: 'all',
+          options: [
+            'What changes for me?',
+            'How much does the project cost?',
+            'When does it happen?',
+            'Why is it happening?',
+            'Which manager came up with the project?',
+            'Where can I go with questions?',
+          ],
+          answers: ['What changes for me?', 'When does it happen?', 'Why is it happening?', 'Where can I go with questions?'],
+          why: 'Per group it is about what changes for them, when, why and where they can go with questions. The project cost and who thought of it do not help them further.',
         },
       ],
       situation: {
@@ -1024,7 +1360,7 @@ export default {
         { term: 'Stakeholder', def: 'Anyone affected by the change or able to influence it.' },
         { term: 'Communication plan', def: 'Per group: what changes, when, why, what is expected, where to ask.' },
         { term: 'Cascade', def: 'Passing a message down level by level: managers first, then their teams.' },
-        { term: 'Talking points', def: 'Three or four key messages a manager can use in his own words.' },
+        { term: 'Talking points', def: 'Three or four key messages a manager can use in their own words.' },
         { term: 'Middle manager', def: 'The shift lead or team leader between senior management and the floor.' },
         { term: 'Town hall', def: 'One big meeting for all staff, good for explaining the why.' },
       ],
@@ -1032,56 +1368,157 @@ export default {
     {
       id: 'pm.land.handover',
       gist: 'Hand over to one process owner in the line who can steer weekly, step by step and with resources; ownership is proven by doing.',
-      pictures: [{ id: 'pm.land.handover.steps', after: 2, alt: 'The handover in three steps: the owner watches, runs it with you beside them, then runs it alone.' }],
       title: 'Handing over to the line',
       pre: [
         {
           q: 'When is a handover to the line organisation really done?',
-          options: ['When the final presentation to the steering group and the plant manager has been given', 'When the documentation and the KPI sheet have been sent to the owner', 'When the sponsor has signed the final report and the last invoice is paid', 'When the owner ran it alone for a few cycles and solved a problem himself'],
-          answer: 'When the owner ran it alone for a few cycles and solved a problem himself',
+          options: [
+            'When the final presentation to the steering group and the plant manager has been given',
+            'When the documentation and the KPI sheet have been sent to the owner',
+            'When the sponsor has signed the final report and the last invoice is paid',
+            'When the owner ran it alone for a few cycles and solved a problem on their own',
+          ],
+          answer: 'When the owner ran it alone for a few cycles and solved a problem on their own',
           why: 'Ownership is proved by doing, not by documents, presentations or signatures.',
         },
       ],
-      teach: [
-        'The line organisation, the regular departments and managers who run the work every day, owns the result after you leave. Name one process owner for each new process: the one person responsible for how it runs and for its KPI, a key performance indicator, the number that shows whether it works.\n\nThe owner should have daily contact with the work, like a planning manager, not a staff role that only reports on it.',
-        'What the owner must be able to do alone: read the KPI and know what’s normal, run the review meeting, train new people, solve the common problems, and know whom to call for the rare ones.\n\nWrite these down as a handover checklist and tick them off together, one by one, as the owner shows each skill in real work, not in a presentation.',
-        'Hand over in steps. First the owner watches you run it. Then the owner runs it while you sit beside them. Then they run it alone and you only hear about it. Each step takes a few cycles, for example three weekly meetings.\n\nPut the KPIs in the reports and meetings the line already uses, not in a separate project dashboard that dies when you leave.',
-        'The people side: owners often accept a handover reluctantly, as one more thing on their plate. Ask: “What would you need to be able to run this without me?”\n\nTake the answer seriously: time, an analyst, access to data. If the owner can’t get those, the handover isn’t realistic yet, and the sponsor needs to know.',
-        'IT projects call the weeks right after go-live hypercare: extra support on call, often two to six weeks, before normal support takes over. Improvement projects need the same, with a clear end date.\n\nA common failure: the handover is a final presentation and a folder of documents, and three months later nobody opens the folder. Ask the sharp question: “Has the owner solved a problem with it without me?”',
+      parts: [
+        {
+          id: 'owner',
+          title: 'One owner in the line',
+          teach: [
+            'After you leave, the line organisation (the regular departments and managers who run the work every day) owns the result. So name one process owner for each new process: the one person responsible for how it runs and for its KPI, a key performance indicator, the number that shows whether it works.\n\nThe owner should have daily contact with the work, like a planning manager, not a staff role that only reports on it.',
+            'What the owner must be able to do alone: read the KPI and know what’s normal, run the review meeting, train new people, solve the common problems, and know whom to call for the rare ones.\n\nWrite these down as a handover checklist and tick them off together, one by one, as the owner shows each skill in real work, not in a presentation.',
+          ],
+          why: [
+            'Steering requires that you see every week what happens and can step in. Only someone close to the work can do that; a reporter or a group with no owner lacks that grip.',
+            'If someone shows it in real work, you know they can do it. A presentation only shows that they know what they should do.',
+          ],
+          simpler: [
+            'Think of a football club. The coach decides the line-up every day. A journalist writing about the club decides nothing. An owner must be the coach, not the journalist.',
+            'Think of a plumber you hire. You do not ask for their diploma, you let them fix the tap and see whether it leaks. That shows what they can really do.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'steps',
+          title: 'Handing over in three steps',
+          teach: [
+            'Hand over in steps. First the owner watches you run it. Then the owner runs it while you sit beside them. Then they run it alone and you only hear about it. Each step takes a few cycles, for example three weekly meetings.',
+            'Put the KPIs in the reports and meetings the line already uses, not in a separate project dashboard that dies when you leave.',
+          ],
+          why: [
+            'Skill and confidence grow by watching first, then doing with support, then alone. Each step keeps a safety net until the next one stands.',
+            'A dashboard built for the project is needed by nobody in the line, so nobody keeps it up. What the meeting already uses keeps running by itself.',
+          ],
+          simpler: [
+            'Think of a new cashier. First they watch a colleague check out customers, then they do it themselves with that colleague beside them, then they stand at the till alone.',
+            'Think of a chore chart hung in the spare room. Nobody goes there. Hang it in the kitchen, where everyone passes, and it gets used.',
+          ],
+          pictures: [
+            {
+              id: 'pm.land.handover.steps',
+              alt: 'The handover in three steps: the owner watches, the owner does it with you beside them, the owner does it alone.',
+            },
+          ],
+          ask: ['r2', 'r1', 'c1'],
+        },
+        {
+          id: 'support',
+          title: 'What the owner needs',
+          teach: [
+            'The people side: owners often accept a handover reluctantly, as one more thing on their plate. Ask: “What would you need to be able to run this without me?”\n\nTake the answer seriously: time, an analyst, access to data. If the owner can’t get those, the handover isn’t realistic yet, and the sponsor needs to know.',
+            'IT projects call the weeks right after go-live hypercare: extra support on call, often two to six weeks, before normal support takes over. Improvement projects need the same, with a clear end date.\n\nA common failure: the handover is a final presentation and a folder of documents, and three months later nobody opens the folder. Ask the sharp question: “Has the owner solved a problem with it without me?”',
+          ],
+          why: [
+            'An owner without time or means cannot steer the work, however much they want to. The sponsor decides about time and money, so only they can close the gap.',
+            'In the first weeks after the start most goes wrong and people are still unsure. Extra help with an end date absorbs that without the project hanging around forever.',
+          ],
+          simpler: [
+            'Think of a parent who is given the school library with no hours to be there. However much they want to, the books stay on the shelf. Only when the school frees up time does the library open.',
+            'Think of the first weeks in a new house. The builder still comes by after completion for small defects, and after a while that stops. That is how help after the start should be: temporary and with an end.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a cable manufacturer you hand over the new weekly planning meeting to the planning manager, Sanne. The KPI is on-time delivery, the share of orders delivered on the promised date; 92% is normal. You have nine weeks left. She will also have to explain the capacity model, the sheet of available machine and staff hours, to new planners, and deal with rush orders.',
+            ask: 'What goes on the handover checklist, how do you split the nine weeks, and what would tell you the handover is done?',
+            reveal: 'Checklist: she can read the KPI and knows 92% is normal; she chairs the meeting; she can explain the capacity model to a new planner; she knows what to do when a rush order comes in.\n\nWeeks 1 to 3: you chair, she watches. Weeks 4 to 6: she chairs, you sit beside her and debrief for 10 minutes after. Weeks 7 to 9: she runs it alone.\n\nThe proof: in week 8 a key machine breaks down and she re-plans the week without calling you. The KPI goes into the monthly operations report. Handover done.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a cable manufacturer you hand over the new weekly planning meeting to the planning manager, Sanne. The KPI is on-time delivery, the share of orders delivered on the promised date; 92% is normal. You have nine weeks left. She will also have to explain the capacity model, the sheet of available machine and staff hours, to new planners, and deal with rush orders.',
-        ask: 'What goes on the handover checklist, how do you split the nine weeks, and what would tell you the handover is done?',
-        reveal: 'Checklist: she can read the KPI and knows 92% is normal; she chairs the meeting; she can explain the capacity model to a new planner; she knows what to do when a rush order comes in.\n\nWeeks 1 to 3: you chair, she watches. Weeks 4 to 6: she chairs, you sit beside her and debrief for 10 minutes after. Weeks 7 to 9: she runs it alone.\n\nThe proof: in week 8 a key machine breaks down and she re-plans the week without calling you. The KPI moves into the monthly operations report. Handover done.',
-      },
       said: 'What you hear in projects: “So now that’s mine too? Next to everything else?”',
       recall: [
         {
           q: 'At a cable maker you hand over the weekly planning meeting. Four candidates could own the new process and its KPI. Whom do you choose?',
-          options: ['The plant manager, who is the owner of the plant and its KPIs', 'The planning manager, who has daily contact with the work', 'A staff analyst, who reports on the process and the KPI', 'The project team jointly, so the owner is not one person'],
+          options: [
+            'The plant manager, who is the owner of the plant and its KPIs',
+            'The planning manager, who has daily contact with the work',
+            'A staff analyst, who reports on the process and the KPI',
+            'The project team jointly, so the owner is not one person',
+          ],
           answer: 'The planning manager, who has daily contact with the work',
           why: 'The owner must be close enough to the work to steer it every week. A staff analyst reports on it but does not steer; a group has no owner.',
         },
         {
           q: 'You built a nice project dashboard for on-time delivery and leave in two months. Where should the KPIs live after the handover?',
-          options: ['In a separate project dashboard that the owner takes over from you', 'In the final report and its appendices, so they can be found later', 'In your own reports, so you can compare at the follow-up', 'In the reports and meetings the line already uses'],
+          options: [
+            'In a separate project dashboard that the owner takes over from you',
+            'In the final report and its appendices, so they can be found later',
+            'In your own reports, so you can compare at the follow-up',
+            'In the reports and meetings the line already uses',
+          ],
           answer: 'In the reports and meetings the line already uses',
           why: 'A separate dashboard dies when you leave; what the line already uses stays in use. Handing over the dashboard seems kind, but it remains a side thing next to the working meeting.',
         },
         {
           q: 'You hand the weekly planning meeting over to Sanne, the planning manager, over nine weeks. Which approach fits a step-by-step handover?',
-          options: ['First she watches you, then she does it with you beside her, then on her own', 'She runs the meeting herself from week 1, with your phone number at hand in case she needs help', 'You run it until the last week and then give her a clear manual', 'You alternate weekly, as long as it takes to make her confident'],
+          options: [
+            'First she watches you, then she does it with you beside her, then on her own',
+            'She runs the meeting herself from week 1, with your phone number at hand in case she needs help',
+            'You run it until the last week and then give her a clear manual',
+            'You alternate weekly, as long as it takes to make her confident',
+          ],
           answer: 'First she watches you, then she does it with you beside her, then on her own',
           why: 'Handing over step by step builds skill and confidence: watching, doing with you beside her, alone. An open end without a date never finishes the handover.',
         },
         {
           kind: 'best',
-          q: 'The planning manager says he has no time to run the new meeting. You have six weeks left. What is the best approach?',
-          options: ['Keep running the meeting for him a while longer until the busy season is over', 'Look for another owner yourself, someone in the department with more time', 'Ask what he needs to run it and go to the sponsor if he cannot get it', 'First simplify the process until it takes him little time, then hand over'],
-          answer: 'Ask what he needs to run it and go to the sponsor if he cannot get it',
-          close: 'First simplify the process until it takes him little time, then hand over',
+          q: 'The planning manager says they have no time to run the new meeting. You have six weeks left. What is the best approach?',
+          options: [
+            'Keep running the meeting for them a while longer until the busy season is over',
+            'Look for another owner yourself, someone in the department with more time',
+            'Ask what they need to run it and go to the sponsor if they cannot get it',
+            'First simplify the process until it takes them little time, then hand over',
+          ],
+          answer: 'Ask what they need to run it and go to the sponsor if they cannot get it',
+          close: 'First simplify the process until it takes them little time, then hand over',
           why: 'A handover without the means to run it fails; the sponsor must decide about time, an analyst or data. Simplifying (runner-up) wins when you both find real needless steps in it; the time shortage remains a question even then.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You write the handover checklist for the process owner. Which items belong on it? Select all the right answers.',
+          kind: 'all',
+          options: [
+            'Reading the KPI and knowing what is normal',
+            'Giving the final presentation to the steering group',
+            'Running the review meeting',
+            'Putting a folder of documents together',
+            'Knowing whom to call for the rare problems',
+          ],
+          answers: ['Reading the KPI and knowing what is normal', 'Running the review meeting', 'Knowing whom to call for the rare problems'],
+          why: 'The checklist is what the owner must be able to do without you: read the KPI, run the meeting and know whom to call. A presentation and an archive are your work, not theirs.',
+        },
+        {
+          q: 'You hand the planning meeting over to the owner. Put the steps in the right order.',
+          kind: 'order',
+          items: [
+            'The owner watches you run the meeting',
+            'The owner runs the meeting while you sit beside them',
+            'The owner runs it alone and you only hear about it',
+          ],
+          why: 'First watching, then doing with you beside them, then alone: each step builds skill and confidence before the support falls away.',
         },
       ],
       situation: {
@@ -1099,11 +1536,7 @@ export default {
             '“And when you’re gone and it falls apart, they’ll blame me, not you.”',
           ],
           model: '“Thank you, and that’s exactly the risk: it works because I chair it. In four weeks I’m gone. Let’s switch now: you chair from next week, and I sit next to you for three weeks. If something goes wrong, it happens while I’m still here to help fix it.”',
-          rubric: [
-            'Acknowledges his workload and his fear of blame',
-            'Holds to handing over before he leaves',
-            'Proposes a concrete, supported transition',
-          ],
+          rubric: ['Acknowledges his workload and his fear of blame', 'Holds to handing over before he leaves', 'Proposes a concrete, supported transition'],
         },
       },
       sayIt: 'Explain to a client manager in 60 seconds how you hand over a new process so it keeps running after you leave.',

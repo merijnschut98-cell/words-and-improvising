@@ -786,54 +786,187 @@ export default {
     {
       id: 'pm.land.change',
       gist: 'Mensen gaan de nieuwe manier gebruiken als die makkelijker is dan de oude, hun directe baas ernaar vraagt en de oude manier weg is.',
-      pictures: [{ id: 'pm.land.change.adkar', after: 1, alt: 'De vijf ADKAR-stappen van één persoon, elk met wat die persoon zegt: Awareness, Desire, Knowledge, Ability, Reinforcement.' }],
       title: 'Wat adoptie echt drijft',
       pre: [
         {
           q: 'Wat voorspelt het best of operators een nieuwe werkwijze na het project blijven gebruiken?',
-          options: ['Hoe helder en verzorgd de slides van de trainingssessie waren', 'Hoeveel mails en posters de verandering vooraf aankondigden', 'Of de directeur de verandering zelf op de vloer heeft aangekondigd', 'Of hun directe leidinggevende er steeds naar blijft vragen'],
+          options: [
+            'Hoe helder en verzorgd de slides van de trainingssessie waren',
+            'Hoeveel mails en posters de verandering vooraf aankondigden',
+            'Of de directeur de verandering zelf op de vloer heeft aangekondigd',
+            'Of hun directe leidinggevende er steeds naar blijft vragen',
+          ],
           answer: 'Of hun directe leidinggevende er steeds naar blijft vragen',
           why: 'Mensen doen waar hun directe baas dag in dag uit aandacht aan besteedt. Slides, mails en een mooie kick-off helpen het begin, maar houden het gebruik niet vast.',
         },
       ],
-      teach: [
-        'Verandermanagement is het werk om mensen echt op de nieuwe manier te laten werken. Twee modellen die je gaat horen.\n\nDe acht stappen van Kotter (John Kotter, Leading Change, 1996) zijn voor de organisatie: urgentie creëren, een groep vormen die het trekt, het beeld helder maken, het communiceren, obstakels weghalen, snelle zichtbare successen boeken (quick wins), doorzetten, en het verankeren in hoe dingen werken.',
-        'ADKAR, van het bureau Prosci (Jeff Hiatt), is voor één persoon: Awareness (ik weet dat het verandert), Desire (ik wil het), Knowledge (ik weet hoe), Ability (ik kan het in de praktijk), Reinforcement (het blijft beloond worden).\n\nGebruik het als diagnose, niet als slide. Niet bewust: ze moeten het van hun baas horen. Geen zin: zoek uit wat ze kwijtraken. Geen kennis: uitleggen. Kunnen het niet: oefenen op de werkplek. Geen bekrachtiging: iemand moet er elke week naar vragen.',
-        'Adoptie betekent dat mensen de nieuwe manier echt gebruiken, ook als niemand kijkt. Wat het in de praktijk drijft: de nieuwe manier is makkelijker dan de oude voor wie het werk doet; hun directe baas vraagt ernaar; ze hebben het mee vormgegeven; en de oude manier is weg, dus er is geen terugvaloptie (fallback).\n\nKost het nieuwe proces de operator meer tijd dan het oude, dan redt geen enkele campagne het. In DMAIC begint adoptie in Improve en sluit de overdracht aan de lijn Control af.',
-        'De mensenkant: zeg de reden in hun termen. Niet “om de OEE te verbeteren”, het cijfer voor hoeveel van zijn geplande tijd een lijn goed product maakt, maar “zodat je niet op zaterdag wordt opgeroepen omdat de lijn achterloopt”.\n\nWeet je niet waarom mensen niet meegaan, vraag het vijf van hen: “Wat maakt dit lastig om te gebruiken?” Meestal hoor je één praktisch ding dat je deze week kunt oplossen.',
-        'Let op de weken na de livegang, de dag dat de nieuwe manier officieel start. Dan lokt de oude manier en komen de problemen boven.\n\nExperts twisten over de bekende claim dat 70% van de veranderprogramma’s mislukt: een overzichtsstudie van Mark Hughes uit 2011 vond er geen stevig bewijs voor. Het model van Kotter krijgt ook kritiek als te veel van bovenaf. Stel de scherpe vraag: “Wat verliest de operator als hij op de nieuwe manier werkt?”',
+      parts: [
+        {
+          id: 'adopt',
+          title: 'Wat adoptie drijft',
+          teach: [
+            'Een nieuwe terminal staat naast de lijn. Na zes weken registreert maar 40% van de operators er hun stops op, terwijl iedereen de training kreeg. Verandermanagement is het werk om mensen echt op de nieuwe manier te laten werken. Adoptie betekent dat mensen de nieuwe manier echt gebruiken, ook als niemand kijkt.',
+            'Vier dingen drijven adoptie in de praktijk. De nieuwe manier is makkelijker dan de oude voor wie het werk doet. Hun directe baas vraagt ernaar. Ze hebben het mee vormgegeven. En de oude manier is weg, dus er is geen terugvaloptie (fallback).\n\nKost het nieuwe proces de operator meer tijd dan het oude, dan redt geen enkele campagne het.',
+          ],
+          why: [
+            'Mensen kiezen onder tijdsdruk de weg die het minste kost. Training maakt een verandering bekend, maar zegt niets over hoe makkelijk het werk daarna loopt.',
+            'Op een drukke dienst grijp je naar wat het snelst gaat en wat je baas verwacht. Een oude manier die nog bereikbaar is, wint dan van een nieuwe die moeite kost.',
+          ],
+          simpler: [
+            'Denk aan afval scheiden thuis. Iedereen weet hoe het moet. Toch gooit het hele gezin alles in één bak zodra de nieuwe bakken ver weg staan en niemand het ziet.',
+            'Denk aan een nieuwe fietsroute langs het station. Zolang de oude, kortere weg open blijft, nemen mensen die als ze haast hebben. Pas als de oude weg dicht is, gebruikt iedereen de nieuwe.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'models',
+          title: 'Twee blikken op verandering',
+          teach: [
+            'Twee modellen kom je steeds tegen. De acht stappen van Kotter (John Kotter, Leading Change, 1996) zijn voor de organisatie: urgentie creëren, een groep vormen die het trekt, het beeld helder maken, het communiceren, obstakels weghalen, snelle zichtbare successen boeken (quick wins), doorzetten, en het verankeren in hoe dingen werken. ADKAR, van het bureau Prosci (Jeff Hiatt), kijkt juist naar één persoon: wat die doorloopt om echt anders te gaan werken.',
+          ],
+          why: [
+            'Een organisatie verandert door groepen, regels en leiderschap. Een persoon verandert door inzicht, wil en oefening. Daarom heb je een model voor het grote geheel en een voor de individuele medewerker nodig.',
+          ],
+          simpler: [
+            'Denk aan een stad en een bewoner. De gemeente heeft een plan voor de hele stad: wegen, geld, regels. Een bewoner moet zelf besluiten ernaar te leven. Je hebt allebei nodig, maar het zijn andere plannen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'adkar',
+          title: 'ADKAR: waar zit iemand vast?',
+          teach: [
+            'ADKAR beschrijft wat één persoon doorloopt: Awareness (ik weet dat het verandert), Desire (ik wil het), Knowledge (ik weet hoe), Ability (ik kan het in de praktijk) en Reinforcement (het blijft beloond worden). Een operator die het nieuwe proces kent en wil, maar op een drukke dienst nog niet snel genoeg kan, zit vast bij Ability.',
+            'Gebruik ADKAR als diagnose, niet als slide. Niet bewust: ze moeten het van hun baas horen. Geen zin: zoek uit wat ze kwijtraken. Geen kennis: uitleggen. Kunnen het niet: oefenen op de werkplek. Geen bekrachtiging: iemand moet er elke week naar vragen.',
+          ],
+          why: [
+            'Volgens het model gaat een persoon in vaste volgorde van weten naar willen, kunnen en volhouden. Een stap overslaan werkt niet: wie het niet wil, heeft niets aan oefenen.',
+            'Elke stap heeft een eigen oorzaak en dus een eigen oplossing. Oefenen helpt iemand die wil maar niet kan, en helpt niet bij iemand die niet wil.',
+          ],
+          simpler: [
+            'Denk aan iemand die gaat sporten. Eerst moet hij weten dat hij moet bewegen, dan er zin in krijgen, dan weten hoe, dan het echt kunnen, en daarna volhouden. Op elke stap kan hij blijven hangen.',
+            'Denk aan een dokter die eerst vraagt waar het pijn doet voordat er medicijnen komen. Dezelfde klacht, “ik gebruik het niet”, heeft verschillende oorzaken en dus verschillende behandelingen.',
+          ],
+          pictures: [
+            {
+              id: 'pm.land.change.adkar',
+              alt: 'De vijf ADKAR-stappen van één persoon, elk met wat die persoon zegt: Awareness, Desire, Knowledge, Ability, Reinforcement.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'people',
+          title: 'Praat met de operators',
+          teach: [
+            'De mensenkant: zeg de reden in hun termen. Niet “om de OEE te verbeteren”, het cijfer voor hoeveel van zijn geplande tijd een lijn goed product maakt, maar “zodat je niet op zaterdag wordt opgeroepen omdat de lijn achterloopt”.\n\nWeet je niet waarom mensen niet meegaan, vraag het vijf van hen: “Wat maakt dit lastig om te gebruiken?” Meestal hoor je één praktisch ding dat je deze week kunt oplossen.',
+            'Let op de weken na de livegang, de dag dat de nieuwe manier officieel start. Dan lokt de oude manier en komen de problemen boven.\n\nExperts twisten over de claim dat 70% van de veranderprogramma’s mislukt: een overzichtsstudie van Mark Hughes uit 2011 vond er geen stevig bewijs voor. Een scherpe vraag: “Wat verliest de operator als hij op de nieuwe manier werkt?”',
+          ],
+          why: [
+            'Mensen wegen een verandering af tegen hun eigen dag. Het obstakel is meestal praktisch en alleen zichtbaar voor wie het werk doet, dus daar haal je het.',
+            'Rond de livegang is de nieuwe manier nog onwennig en de oude nog vertrouwd. Daar kruipen mensen onder druk naartoe, en dan komen ook de fouten in het nieuwe ontwerp boven.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe parkeerregel in je buurt. “Voor de leefbaarheid” zegt bewoners weinig, “geen auto’s meer voor je deur in de nacht” wel. Wil je weten wat er mis gaat, vraag het aan een paar bewoners.',
+            'Denk aan verhuizen naar een nieuw huis. De eerste weken zoek je nog naar het oude lichtknopje en rijd je per ongeluk naar je oude straat. Dan merk je ook dat de kast niet past.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een verpakkingsbedrijf moeten operators elke stop langer dan 2 minuten op een nieuwe terminal registreren, een touchscreen-pc naast de lijn. Na zes weken is maar 40% van de stops geregistreerd. Je loopt de vloer op en vraagt het acht operators.\n\nIedereen weet ervan (Awareness) en weet hoe het moet (Knowledge). Maar drie zeggen: “Er wordt toch nooit iets mee gedaan.” En twee zeggen dat de terminal aan het eind van de lijn staat, 30 meter van waar de stops gebeuren.\n\nTwee oplossingen: de ploegleider opent elke ploegstart met de top drie stops van gisteren en wat ermee gebeurt (Desire en Reinforcement), en onderhoud verplaatst de terminal naar het midden van de lijn (Ability). Vier weken later: 85% geregistreerd.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een verpakkingsbedrijf moeten operators elke stop langer dan 2 minuten op een nieuwe terminal registreren, een touchscreen-pc naast de lijn. Na zes weken is maar 40% van de stops geregistreerd. Je loopt de vloer op en vraagt het acht operators.\n\nIedereen weet ervan (bewustzijn prima) en weet hoe het moet (kennis prima). Maar drie zeggen: “Er wordt toch nooit iets mee gedaan.” En twee zeggen dat de terminal aan het eind van de lijn staat, 30 meter van waar de stops gebeuren.\n\nTwee oplossingen: de ploegleider opent elke ploegstart met de top drie stops van gisteren en wat ermee gebeurt (zin, bekrachtiging), en onderhoud verplaatst de terminal naar het midden van de lijn (kunnen). Vier weken later: 85% geregistreerd.',
-      },
       said: 'Wat je hoort in projecten: “Ze hebben allemaal de training gehad. Ze willen gewoon niet veranderen.”',
       recall: [
         {
           q: 'Operators kennen het nieuwe proces en willen het ook, maar op een drukke dienst lukt het ze nog niet snel genoeg, dus vallen ze terug op de oude manier. Waar in ADKAR zitten ze vast?',
-          options: ['Awareness: ze weten nog niet dat de verandering eraan komt', 'Desire: ze willen de nieuwe manier eigenlijk niet gebruiken', 'Ability: ze kunnen het in de praktijk nog niet betrouwbaar', 'Knowledge: ze weten niet hoe het nieuwe proces werkt'],
+          options: [
+            'Awareness: ze weten nog niet dat de verandering eraan komt',
+            'Desire: ze willen de nieuwe manier eigenlijk niet gebruiken',
+            'Ability: ze kunnen het in de praktijk nog niet betrouwbaar',
+            'Knowledge: ze weten niet hoe het nieuwe proces werkt',
+          ],
           answer: 'Ability: ze kunnen het in de praktijk nog niet betrouwbaar',
           why: 'Ze weten het en willen het, maar kunnen het in de praktijk nog niet betrouwbaar: ze hebben oefening en steun op de werkplek nodig. Awareness, Desire en Knowledge zijn in de stem al uitgesloten.',
         },
         {
           q: 'Je wilt dat operators een nieuwe terminal naast de lijn echt gaan gebruiken. Wat drijft adoptie het meest?',
-          options: ['Een campagne met posters over de voordelen op de prikborden van de fabriek', 'Dat de nieuwe manier voor wie het werk doet makkelijker is dan de oude', 'Extra training voor de operators over hoe de terminal werkt', 'Een helder bericht van het hoofdkantoor over de redenen van de verandering'],
+          options: [
+            'Een campagne met posters over de voordelen op de prikborden van de fabriek',
+            'Dat de nieuwe manier voor wie het werk doet makkelijker is dan de oude',
+            'Extra training voor de operators over hoe de terminal werkt',
+            'Een helder bericht van het hoofdkantoor over de redenen van de verandering',
+          ],
           answer: 'Dat de nieuwe manier voor wie het werk doet makkelijker is dan de oude',
           why: 'Kost de nieuwe manier de operator meer moeite, dan redt geen campagne het. Een goed bericht over het waarom helpt, maar telt minder dan het gemak in het werk zelf.',
         },
         {
           q: 'Bij de livegang van een nieuw planbord blijft de oude Excel-lijst bereikbaar. Waarom pleit je er, vanuit adoptie gezien, voor hem weg te halen?',
-          options: ['Om duidelijk te maken dat wie niet meewerkt hierop wordt aangesproken', 'Omdat de acht stappen van Kotter dit op dat moment voorschrijven', 'Omdat het bijhouden van twee lijsten de planners dubbel werk kost', 'Zodat mensen onder druk niet op de oude manier terug kunnen vallen'],
+          options: [
+            'Om duidelijk te maken dat wie niet meewerkt hierop wordt aangesproken',
+            'Omdat de acht stappen van Kotter dit op dat moment voorschrijven',
+            'Omdat het bijhouden van twee lijsten de planners dubbel werk kost',
+            'Zodat mensen onder druk niet op de oude manier terug kunnen vallen',
+          ],
           answer: 'Zodat mensen onder druk niet op de oude manier terug kunnen vallen',
           why: 'Onder druk grijpen mensen terug naar wat ze kennen, als het er nog is. Werk besparen voor de planners is een bijvangst, geen reden voor adoptie.',
         },
         {
           kind: 'best',
           q: 'Na vier weken gebruikt maar 40% van de operators het nieuwe planbord en je weet niet waarom. Wat is de beste eerste stap?',
-          options: ['Vijf operators vragen wat het lastig maakt om het bord te gebruiken', 'De teamleiders vragen waarom hun operators het bord niet gebruiken', 'Een herinneringsmail naar de operators sturen met uitleg over de training', 'Het lage gebruik melden aan de sponsor en om nadruk van bovenaf vragen'],
+          options: [
+            'Vijf operators vragen wat het lastig maakt om het bord te gebruiken',
+            'De teamleiders vragen waarom hun operators het bord niet gebruiken',
+            'Een herinneringsmail naar de operators sturen met uitleg over de training',
+            'Het lage gebruik melden aan de sponsor en om nadruk van bovenaf vragen',
+          ],
           answer: 'Vijf operators vragen wat het lastig maakt om het bord te gebruiken',
           close: 'De teamleiders vragen waarom hun operators het bord niet gebruiken',
           why: 'De reden is vaak praktisch en snel op te lossen, maar alleen de operators zelf kunnen hem vertellen. De teamleiders (tweede keus) winnen als je operators niet kunt spreken, bijvoorbeeld in een nachtploeg waar je niet bent; hun beeld is wel second-hand.',
+        },
+        {
+          q: 'Een collega zegt: “Kotter en ADKAR zijn hetzelfde, het zijn allebei stappenplannen.” Wat is het verschil?',
+          options: [
+            'Kotter heeft acht stappen voor de organisatie, ADKAR vijf stappen die één persoon doorloopt',
+            'Kotter is bedoeld voor de werkvloer en ADKAR voor het management',
+            'ADKAR heeft acht stappen voor de organisatie en Kotter vijf voor één persoon',
+            'Kotter gaat over weerstand en ADKAR over de communicatie',
+          ],
+          answer: 'Kotter heeft acht stappen voor de organisatie, ADKAR vijf stappen die één persoon doorloopt',
+          why: 'Kotter kijkt naar de organisatie als geheel, ADKAR naar wat één persoon doorloopt. De andere opties wisselen de aantallen of de doelgroep om.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Operators gebruiken een nieuw proces niet. Koppel elke diagnose in ADKAR aan wat je dan doet.',
+          kind: 'match',
+          pairs: [
+            ['Ze zijn niet bewust van de verandering', 'Laat hun directe baas het vertellen'],
+            ['Ze hebben er geen zin in', 'Zoek uit wat ze kwijtraken'],
+            ['Ze weten niet hoe het werkt', 'Leg het uit'],
+            ['Ze kunnen het nog niet in de praktijk', 'Oefen op de werkplek'],
+          ],
+          why: 'Elke stap in ADKAR heeft een eigen oplossing: horen van de baas, het verlies begrijpen, uitleg en oefenen op de werkplek.',
+        },
+        {
+          q: 'Een nieuwe terminal wordt maar half gebruikt. Welke acties helpen adoptie? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De terminal dichter bij de lijn zetten',
+            'De ploegleider laat bij de ploegstart zien wat er met de registraties gebeurt',
+            'Posters ophangen met uitleg over de terminal',
+            'Het papieren formulier weghalen zodra de terminal live is',
+            'Een herinneringsmail met de uitleg van de training sturen',
+            'Een paar operators vragen wat het lastig maakt',
+          ],
+          answers: [
+            'De terminal dichter bij de lijn zetten',
+            'De ploegleider laat bij de ploegstart zien wat er met de registraties gebeurt',
+            'Het papieren formulier weghalen zodra de terminal live is',
+            'Een paar operators vragen wat het lastig maakt',
+          ],
+          why: 'Makkelijker maken, laten zien dat er iets mee gebeurt, de terugvaloptie weghalen en de oorzaak bij de operators zelf ophalen helpen. Posters en een herinneringsmail veranderen niets aan de moeite.',
         },
       ],
       situation: {
@@ -870,52 +1003,157 @@ export default {
     {
       id: 'pm.land.resistance',
       gist: 'Weerstand is open, passief of verborgen; open kritiek vertelt je wat er mis is, en een echt verlies benoem je.',
-      pictures: [{ id: 'pm.land.resistance.forms', after: 0, alt: 'Boomoverzicht van weerstand in drie vormen, open, passief en verborgen, elk met een voorbeeld uit de praktijk.' }],
       title: 'Werken met weerstand',
       pre: [
         {
           q: 'Welke vorm van weerstand is voor een consultant het makkelijkst om mee te werken?',
-          options: ['Passieve weerstand: ja zeggen in het overleg en dan niets doen', 'Verborgen weerstand: stiekem de oude spreadsheet blijven bijhouden', 'Stille instemming: knikken in het overleg en geen vragen stellen', 'Open weerstand: bezwaren die hardop en met argumenten worden gezegd'],
+          options: [
+            'Passieve weerstand: ja zeggen in het overleg en dan niets doen',
+            'Verborgen weerstand: stiekem de oude spreadsheet blijven bijhouden',
+            'Stille instemming: knikken in het overleg en geen vragen stellen',
+            'Open weerstand: bezwaren die hardop en met argumenten worden gezegd',
+          ],
           answer: 'Open weerstand: bezwaren die hardop en met argumenten worden gezegd',
           why: 'Open weerstand vertelt je wat er mis is. Passieve en verborgen weerstand moet je eerst vinden, en stille instemming verbergt problemen tot de livegang.',
         },
       ],
-      teach: [
-        'Weerstand is dat mensen een verandering afremmen of blokkeren. Er zijn drie vormen.\n\nOpen weerstand: argumenten, boosheid, “dit gaat niet werken”. Passieve weerstand: ja in het overleg, daarna niks; “te druk”; mensen die sessies missen. Verborgen weerstand: “dat hebben we in 2019 ook geprobeerd”, de oude spreadsheet stiekem bijhouden, data die nooit komt.\n\nOpen weerstand is een cadeau: het vertelt je waar je aan moet werken. De andere twee zijn lastiger, want die moet je eerst vinden.',
-        'Weerstand vertelt je iets echts. Meestal een van deze: een verlies, iets wat ze opgeven (status, vakmanschap, controle, overwerkgeld); extra werk voor ze; een eerder project dat mislukte en waarvoor zij de prijs betaalden; of een fout in jouw ontwerp die zij zien en jij niet.\n\nVraag voordat je oordeelt: “Wat zou er moeten kloppen om dit voor jou te laten werken?”',
-        'Werk ermee, niet ertegen. Haal de scherpste criticus bij het ontwerp: zijn bezwaren maken het beter, en een overtuigde criticus overtuigt anderen meer dan jij ooit zult doen.\n\nDat is oud nieuws. In 1948 lieten Coch en French in een pyjamafabriek in Virginia zien dat arbeiders die een nieuwe werkwijze mee ontwierpen sneller hun productie terugkregen, en minder vaak opstapten, dan arbeiders die het gewoon opgelegd kregen.',
-        'Wees eerlijk als een verlies echt is: “Ja, je raakt het zaterdagse overwerk kwijt. Dit is waarom we het toch goed vinden.”\n\nPlak in gesprekken met het management geen label “dwarsligger” op mensen; dat blijft plakken en sluit de deur. Weet je niet wat erachter zit, drink dan koffie met die persoon, één op één, weg van het overleg. Vraag naar zijn ervaring met eerdere veranderingen; daar hoor je vaak het echte verhaal.',
-        'Je hoort over de verandercurve (change curve): schok, ontkenning, frustratie, dan acceptatie. Managementschrijvers leenden die van de fases die Elisabeth Kübler-Ross in 1969 beschreef bij stervende patiënten; zij schreef niet over organisaties. Een nuttige herinnering dat een dip in de stemming normaal is, maar er is weinig bewijs dat mensen vaste fases doorlopen.\n\nExperts twisten ook over het woord zelf: velen zeggen met Ronald Heifetz dat mensen zich niet tegen verandering verzetten, maar tegen verlies. Wat vaak misgaat: alle weerstand behandelen als onwil.',
+      parts: [
+        {
+          id: 'forms',
+          title: 'Open, passief of verborgen',
+          teach: [
+            'Een nieuw planbord wordt ingevoerd. Een insteller zegt hardop dat het onzin is. Een tweede zegt ja in het overleg en doet daarna niets. Een derde houdt stiekem de oude spreadsheet bij. Weerstand is dat mensen een verandering afremmen of blokkeren, en dit zijn de drie vormen die je tegenkomt.',
+            'Open weerstand: argumenten, boosheid, “dit gaat niet werken”. Passieve weerstand: ja in het overleg, daarna niks; “te druk”; mensen die sessies missen. Verborgen weerstand: “dat hebben we in 2019 ook geprobeerd”, de oude spreadsheet stiekem bijhouden, data die nooit komt.\n\nOpen weerstand is een cadeau: het vertelt je waar je aan moet werken. De andere twee zijn lastiger, want die moet je eerst vinden.',
+          ],
+          why: [
+            'Mensen verzetten zich op de manier die voor hen veilig voelt. Wie vrij kan praten, zegt het hardop; wie dat niet durft of ziet zitten, laat het in zijn gedrag zien.',
+            'Bij open weerstand ligt het bezwaar op tafel en kun je erover praten. Bij de andere vormen zit het onder het oppervlak en moet je het eerst opsporen voordat je het kunt oplossen.',
+          ],
+          simpler: [
+            'Denk aan een kind dat niet naar bed wil. Het ene kind roept dat het niet gaat, het tweede zegt braaf ja en blijft in de gang staan, het derde sluipt met een zaklamp onder de dekens. Dezelfde wens, drie manieren.',
+            'Denk aan een lekkende kraan. Een druppelende kraan hoor je en los je op. Een lek achter de muur zie je pas als de vlek verschijnt. Een open bezwaar is het geluid van de druppel.',
+          ],
+          pictures: [
+            {
+              id: 'pm.land.resistance.forms',
+              alt: 'Boomoverzicht van weerstand in drie vormen, open, passief en verborgen, elk met een voorbeeld uit de praktijk.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'meaning',
+          title: 'Wat weerstand je vertelt',
+          teach: [
+            'Weerstand vertelt je iets echts. Meestal een van deze: een verlies, iets wat ze opgeven (status, vakmanschap, controle, overwerkgeld); extra werk voor ze; een eerder project dat mislukte en waarvoor zij de prijs betaalden; of een fout in jouw ontwerp die zij zien en jij niet.\n\nVraag voordat je oordeelt: “Wat zou er moeten kloppen om dit voor jou te laten werken?”',
+            'Werk ermee, niet ertegen. Haal de scherpste criticus bij het ontwerp: zijn bezwaren maken het beter, en een overtuigde criticus overtuigt anderen meer dan jij ooit zult doen.\n\nDat is oud nieuws. In 1948 lieten Coch en French in een pyjamafabriek in Virginia zien dat arbeiders die een nieuwe werkwijze mee ontwierpen sneller hun productie terugkregen, en minder vaak opstapten, dan arbeiders die het gewoon opgelegd kregen.',
+          ],
+          why: [
+            'Een bezwaar komt zelden uit het niets. Meestal beschermt iemand iets wat hij kwijt kan raken, of heeft hij gezien dat iets niet werkt. Dan is vragen waarom handiger dan overtuigen.',
+            'Wie dagelijks met het werk bezig is, ziet fouten in een ontwerp die jij niet ziet. En wie zelf aan de oplossing meewerkt, voelt haar als de zijne en verdedigt haar bij collega’s.',
+          ],
+          simpler: [
+            'Denk aan een buurman die klaagt over de nieuwe bushalte. Meestal gaat het niet om de halte zelf, maar om het parkeerplekje dat hij kwijtraakt. Als je dat weet, heb je iets om aan te werken.',
+            'Denk aan een kritische klant die je als eerste laat meekijken met je nieuwe website. Hij vindt de fouten vóór de lancering en vertelt zijn collega’s later dat hij hem mee heeft gemaakt.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'honest',
+          title: 'Eerlijk over verlies',
+          teach: [
+            'Wees eerlijk als een verlies echt is: “Ja, je raakt het zaterdagse overwerk kwijt. Dit is waarom we het toch goed vinden.” Plak in gesprekken met het management geen label “dwarsligger” op mensen; dat blijft plakken en sluit de deur.\n\nWeet je niet wat erachter zit, drink dan koffie met die persoon, één op één, weg van het overleg. Vraag naar zijn ervaring met eerdere veranderingen; daar hoor je vaak het echte verhaal.',
+            'Je hoort over de verandercurve (change curve): schok, ontkenning, frustratie, dan acceptatie. Managementschrijvers leenden die van de fases die Elisabeth Kübler-Ross in 1969 beschreef bij stervende patiënten; zij schreef niet over organisaties. Er is weinig bewijs dat mensen vaste fases doorlopen. Velen zeggen met Ronald Heifetz dat mensen zich niet tegen verandering verzetten, maar tegen verlies. Wat vaak misgaat: alle weerstand behandelen als onwil.',
+          ],
+          why: [
+            'Wie een echt verlies wegpraat, kost zichzelf vertrouwen, want de ander weet zelf wat hij kwijtraakt. Een label als dwarsligger verandert bovendien hoe iedereen die persoon leest, ook zijn terechte punten.',
+            'Mensen merken pas dat iets verandert als ze iets dreigen te verliezen. Het bezwaar gaat dan over dat verlies, niet over de verandering zelf.',
+          ],
+          simpler: [
+            'Denk aan een arts die slecht nieuws brengt. Doet hij alsof het meevalt, dan merk je dat en vertrouw je hem niet meer. Zegt hij eerlijk wat het is en wat eraan te doen valt, dan blijf je luisteren.',
+            'Denk aan iemand die zijn vertrouwde café ziet sluiten. Hij is niet tegen nieuwe cafés, hij mist zijn eigen hoek en de gesprekken daar. De pijn zit in wat hij kwijt is, niet in het nieuwe.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een metaalbedrijf blijft de meest ervaren insteller, Henk, die de persen voor elke nieuwe order instelt, zeggen dat het nieuwe planbord “voor kantoormensen” is. In overleggen slaat hij zijn armen over elkaar; zijn collega’s volgen hem.\n\nJe vraagt hem mee voor koffie en vraagt waar hij zich zorgen over maakt. Hij vertelt dat hij vroeger op de vloer de volgorde bepaalde, en dat nu een planner dat vanaf kantoor doet. En: de planner weet niet dat de grote pers na een weekend 40 minuten moet opwarmen.\n\nJe nodigt Henk uit om met de planner de regels voor het bord op te stellen. De opwarmregel komt erin. Twee weken later legt Henk het bord zelf uit aan de nachtploeg.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een metaalbedrijf blijft de meest ervaren insteller, Henk, die de persen voor elke nieuwe order instelt, zeggen dat het nieuwe planbord “voor kantoormensen” is. In overleggen slaat hij zijn armen over elkaar; zijn collega’s volgen hem.\n\nJe vraagt hem mee voor koffie en vraagt waar hij zich zorgen over maakt. Hij vertelt dat hij vroeger op de vloer de volgorde bepaalde, en dat nu een planner dat vanaf kantoor doet. En: de planner weet niet dat de grote pers na een weekend 40 minuten moet opwarmen.\n\nJe nodigt Henk uit om met de planner de regels voor het bord op te stellen. De opwarmregel komt erin. Twee weken later legt Henk het bord zelf uit aan de nachtploeg.',
-      },
       said: 'Wat je hoort in projecten: “Precies dit hebben we in 2019 ook geprobeerd. Toen werkte het ook niet.”',
       recall: [
         {
           q: 'Iedereen zegt ja tegen het nieuwe planbord. Een maand later is het bord leeg, drie mensen zeiden “te druk” en twee sessies zijn gemist. Welke vorm van weerstand is dit?',
-          options: ['Open weerstand: bezwaren worden hardop en met argumenten gezegd', 'Verborgen weerstand: de oude manier blijft stiekem in leven', 'Passieve weerstand: ja zeggen in het overleg en dan niets doen', 'Geen weerstand: mensen zijn gewoon druk met hun eigen werk'],
+          options: [
+            'Open weerstand: bezwaren worden hardop en met argumenten gezegd',
+            'Verborgen weerstand: de oude manier blijft stiekem in leven',
+            'Passieve weerstand: ja zeggen in het overleg en dan niets doen',
+            'Geen weerstand: mensen zijn gewoon druk met hun eigen werk',
+          ],
           answer: 'Passieve weerstand: ja zeggen in het overleg en dan niets doen',
           why: 'Instemmen in de zaal en daarna niet handelen is de typische passieve vorm. “Te druk” en gemiste sessies horen erbij; “gewoon druk” is juist hoe passieve weerstand zich voordoet.',
         },
         {
           q: 'Henk, de meest ervaren insteller, noemt het planbord hardop onzin. Je team stelt voor hem buiten het ontwerp te houden. Waarom haal je hem er juist bij?',
-          options: ['Zodat hij zich gehoord voelt en geen reden meer heeft om in overleggen te protesteren', 'Zijn bezwaren verbeteren het ontwerp en hij overtuigt anderen beter', 'Om het team te laten zien dat het management ervaren instellers serieus neemt', 'Omdat zijn ervaring betekent dat het ontwerp zijn goedkeuring nodig heeft'],
+          options: [
+            'Zodat hij zich gehoord voelt en geen reden meer heeft om in overleggen te protesteren',
+            'Zijn bezwaren verbeteren het ontwerp en hij overtuigt anderen beter',
+            'Om het team te laten zien dat het management ervaren instellers serieus neemt',
+            'Omdat zijn ervaring betekent dat het ontwerp zijn goedkeuring nodig heeft',
+          ],
           answer: 'Zijn bezwaren verbeteren het ontwerp en hij overtuigt anderen beter',
           why: 'Critici zien vaak echte fouten, en een overtuigde criticus heeft geloofwaardigheid die jij mist. Dat hij zich gehoord voelt is een bijeffect, niet het doel; een label “dwarsligger” blijft plakken en sluit de deur.',
         },
         {
           q: 'Henk raakt door het planbord echt zijn zaterdagse overwerkgeld kwijt. Hij vraagt in het overleg of dat klopt. Wat zeg je?',
-          options: ['Dat dit nog niet vaststaat en dat je het eerst rustig met de planner wilt bekijken', 'Dat het een besluit van de planner is en hij het daar moet aankaarten', 'Dat hij door meer orders op de lange termijn toch evenveel verdient', 'Dat het klopt, dat het voor hem een echt verlies is en waarom het toch goed is'],
+          options: [
+            'Dat dit nog niet vaststaat en dat je het eerst rustig met de planner wilt bekijken',
+            'Dat het een besluit van de planner is en hij het daar moet aankaarten',
+            'Dat hij door meer orders op de lange termijn toch evenveel verdient',
+            'Dat het klopt, dat het voor hem een echt verlies is en waarom het toch goed is',
+          ],
           answer: 'Dat het klopt, dat het voor hem een echt verlies is en waarom het toch goed is',
           why: 'Een echt verlies ontkennen of doorschuiven sloopt vertrouwen; het benoemen en uitleggen waarom je het toch goed vindt houdt het heel. Een belofte over later verdienen is een stelling die je niet kunt waarmaken.',
         },
         {
           q: 'Henk slaat zijn armen over elkaar en zegt dat het bord voor kantoormensen is. Welke vraag brengt het best boven waar zijn weerstand over gaat?',
-          options: ['“Wat zou er moeten kloppen om dit voor jou te laten werken?”', '“Waarom ben jij de enige die weerstand biedt terwijl de rest akkoord is?”', '“Begrijp je de reden van de verandering, of zal ik die nog eens uitleggen?”', '“Wat heeft de planner jou verteld over hoe het bord moet werken?”'],
+          options: [
+            '“Wat zou er moeten kloppen om dit voor jou te laten werken?”',
+            '“Waarom ben jij de enige die weerstand biedt terwijl de rest akkoord is?”',
+            '“Begrijp je de reden van de verandering, of zal ik die nog eens uitleggen?”',
+            '“Wat heeft de planner jou verteld over hoe het bord moet werken?”',
+          ],
           answer: '“Wat zou er moeten kloppen om dit voor jou te laten werken?”',
           why: 'Die vraag nodigt uit tot voorwaarden en zorgen in plaats van verdediging. De andere vragen zetten hem in een hoek of nemen aan dat hij het niet snapt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je hoort drie reacties op een nieuw planbord. Koppel elke reactie aan de vorm van weerstand.',
+          kind: 'match',
+          pairs: [
+            ['“Dit gaat nooit werken,” zegt een insteller hardop in het overleg', 'Open weerstand'],
+            ['Iedereen knikt in het overleg, maar niemand vult het bord in', 'Passieve weerstand'],
+            ['Een planner blijft stiekem de oude spreadsheet bijhouden', 'Verborgen weerstand'],
+          ],
+          why: 'Hardop bezwaar maken is open, instemmen zonder handelen is passief en de oude manier in leven houden zonder het te zeggen is verborgen.',
+        },
+        {
+          q: 'Een insteller raakt door het nieuwe planbord echt zijn zaterdagse overwerkgeld kwijt en is boos. Kies alle goede reacties.',
+          kind: 'all',
+          options: [
+            'Zeggen dat het klopt en waarom je het toch goed vindt',
+            'Hem in het management omschrijven als dwarsligger',
+            'Hem koffie aanbieden, één op één, en vragen naar eerdere veranderingen',
+            'Beloven dat het overwerkgeld op termijn terugkomt',
+            'Hem bij het ontwerp van de bordregels betrekken',
+          ],
+          answers: [
+            'Zeggen dat het klopt en waarom je het toch goed vindt',
+            'Hem koffie aanbieden, één op één, en vragen naar eerdere veranderingen',
+            'Hem bij het ontwerp van de bordregels betrekken',
+          ],
+          why: 'Eerlijk zijn, luisteren en hem laten meedenken houdt het vertrouwen heel. Een label blijft plakken en een belofte over later kun je niet waarmaken.',
         },
       ],
       situation: {
@@ -933,11 +1171,7 @@ export default {
             '“Als het management het wil, prima, dan vullen we het in. Verwacht niet dat we het leuk vinden.”',
           ],
           model: '“Terecht, jullie kennen klussen beter dan welke checklist ook. Het gaat mij niet om papierwerk; ik wil minder klussen die op de dag zelf vervallen. Welke vragen zijn voor jullie zinloos? Die schrappen we donderdag samen. Wat overblijft, hebben jullie zelf gekozen.”',
-          rubric: [
-            'Erkent hun ervaring en het extra werk',
-            'Maakt het doel achter de check duidelijk',
-            'Stelt voor het samen concreet te verbeteren',
-          ],
+          rubric: ['Erkent hun ervaring en het extra werk', 'Maakt het doel achter de check duidelijk', 'Stelt voor het samen concreet te verbeteren'],
         },
       },
       sayIt: 'Leg een manager bij de klant in 60 seconden uit waarom weerstand nuttige informatie is en hoe je ermee werkt.',
@@ -956,51 +1190,149 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder verandert hoe klussen worden vrijgegeven. Van wie willen planners het liefst horen wat dat voor hun eigen werk betekent?',
-          options: ['Van de directeur, in een town hall voor het hele bedrijf', 'Van de consultant die de verandering heeft ontworpen', 'Van hun directe teamleider, in het eigen teamoverleg', 'Van het hoofd planning, in een mail aan de planners'],
+          options: [
+            'Van de directeur, in een town hall voor het hele bedrijf',
+            'Van de consultant die de verandering heeft ontworpen',
+            'Van hun directe teamleider, in het eigen teamoverleg',
+            'Van het hoofd planning, in een mail aan de planners',
+          ],
           answer: 'Van hun directe teamleider, in het eigen teamoverleg',
           why: 'Het topmanagement legt het waarom uit; de directe baas wordt vertrouwd op “wat betekent het voor mij”. Een town hall is goed voor het waarom, niet voor het wat-voor-mij.',
         },
       ],
-      teach: [
-        'Een stakeholder is iedereen die door de verandering geraakt wordt of er invloed op heeft. Breng in kaart wie wat wanneer hoort. Groepen: direct geraakt (ze gaan anders werken), indirect geraakt (hun input of output verandert), en leidinggevenden.\n\nBeantwoord per groep vijf vragen: wat verandert er voor mij, wanneer, waarom, wat wordt er van mij verwacht, en waar kan ik terecht met vragen. Die tabel op één A4 is je communicatieplan.',
-        'Volgorde doet ertoe. Leidinggevenden horen het voor hun teams, zodat ze vragen kunnen beantwoorden in plaats van verrast te worden. Dat doorgeven van laag naar laag heet een cascade. Laat mensen het nooit eerst op de gang of van een andere vestiging horen.\n\nIs er al een gerucht, communiceer dan dezelfde dag, ook als nog niet alles besloten is: “Dit weten we, dit nog niet, en dan wel.”',
-        'De middenmanager, de ploegleider of teamleider tussen het topmanagement en de vloer, is het belangrijkste kanaal. De plantmanager kan het waarom uitleggen; de ploegleider is degene aan wie mensen vragen “wat betekent dit voor mijn maandag?”\n\nRust middenmanagers eerst toe: hun eigen vragen beantwoord, drie kernboodschappen, de hoofdpunten die ze in eigen woorden kunnen zeggen, en een korte lijst met te verwachten vragen en antwoorden.',
-        'Herhaal. Eén boodschap in één overleg is geen communicatie. Een town hall, één grote bijeenkomst voor al het personeel, is goed voor het waarom, maar mensen moeten het een paar keer horen, op een paar manieren: het bord, de ploegstart, een één-op-ééngesprek. Kotter (1995) schatte uit ervaring dat leiders hun visie tien keer te weinig communiceren.\n\nCheck of het geland is: vraag een paar mensen wat ze begrepen hebben. Weet je een antwoord niet, zeg dat dan en zeg wanneer je het wel weet.',
-        'Prosci, het adviesbureau achter ADKAR, meldt in zijn eigen enquêtes onder verandermanagers steeds dezelfde verdeling: medewerkers willen de zakelijke reden van het topmanagement horen, en wat het voor hun eigen werk betekent van hun directe leidinggevende.\n\nWat vaak misgaat: de cascade die halverwege stopt. De leidinggevenden zijn bijgepraat, maar de helft vertelde het nooit aan het team. Stel elke leidinggevende een week later de scherpe vraag: “Wie van je mensen heb je het verteld, en wat vroegen ze?”',
+      parts: [
+        {
+          id: 'plan',
+          title: 'Een plan op één A4',
+          teach: [
+            'Een netbeheerder verandert hoe klussen worden vrijgegeven. Wie moet dat wanneer horen? Een stakeholder is iedereen die door de verandering geraakt wordt of er invloed op heeft. Groepen: direct geraakt (ze gaan anders werken), indirect geraakt (hun input of output verandert), en leidinggevenden.\n\nBeantwoord per groep vijf vragen: wat verandert er voor mij, wanneer, waarom, wat wordt er van mij verwacht, en waar kan ik terecht met vragen. Die tabel op één A4 is je communicatieplan.',
+            'Volgorde doet ertoe. Leidinggevenden horen het voor hun teams, zodat ze vragen kunnen beantwoorden in plaats van verrast te worden. Dat doorgeven van laag naar laag heet een cascade. Laat mensen het nooit eerst op de gang of van een andere vestiging horen.\n\nIs er al een gerucht, communiceer dan dezelfde dag, ook als nog niet alles besloten is: “Dit weten we, dit nog niet, en dan wel.”',
+          ],
+          why: [
+            'Elke groep merkt de verandering op een andere manier, dus dezelfde mail beantwoordt voor niemand de eigen vraag. Een tabel per groep dwingt je te zeggen wat het voor die groep betekent.',
+            'Mensen vullen stilte zelf in, en een gerucht klinkt vaak erger dan de waarheid. Een eerlijk bericht over wat wel en niet vaststaat is sneller dan het gerucht.',
+          ],
+          simpler: [
+            'Denk aan een school die een nieuw rooster invoert. Docenten, leerlingen en ouders hebben elk andere vragen. Een brief aan iedereen met dezelfde tekst beantwoordt voor niemand de vraag die telt.',
+            'Denk aan een buurt waar een brandweerauto zonder uitleg voor de deur staat. De verhalen gaan binnen een uur rond. Een buurman die meteen zegt wat er aan de hand is en wat nog onduidelijk is, houdt het verhaal bij zich.',
+          ],
+          ask: ['r0', 'r1', 'c1'],
+        },
+        {
+          id: 'bosses',
+          title: 'Wie vertelt wat',
+          teach: [
+            'De middenmanager, de ploegleider of teamleider tussen het topmanagement en de vloer, is het belangrijkste kanaal. De plantmanager kan het waarom uitleggen. De ploegleider is degene aan wie mensen vragen “wat betekent dit voor mijn maandag?”',
+            'Rust middenmanagers eerst toe: hun eigen vragen beantwoord, drie kernboodschappen die ze in eigen woorden kunnen zeggen, en een korte lijst met te verwachten vragen en antwoorden.\n\nProsci, het adviesbureau achter het verandermodel ADKAR, meldt in zijn eigen enquêtes steeds dezelfde verdeling: medewerkers willen de zakelijke reden van het topmanagement horen, en wat het voor hun eigen werk betekent van hun directe leidinggevende.',
+          ],
+          why: [
+            'Mensen vertrouwen degene die ze elke dag zien en die hun werk kent. De top zit te ver weg om te weten wat een verandering voor jouw maandag betekent.',
+            'Een leidinggevende kan alleen uitleggen wat hij zelf begrijpt en steunt. Zonder eigen antwoorden en een paar kernzinnen valt hij terug op “dat weet ik ook niet”.',
+          ],
+          simpler: [
+            'Denk aan een ziekenhuis dat een nieuw dienstrooster invoert. De directeur legt uit waarom. Maar wat het betekent voor jouw nachtdienst volgende week, hoor je van je afdelingshoofd.',
+            'Denk aan een invaller in een toneelstuk. Hij moet de rol in eigen woorden kunnen spelen, met de belangrijkste zinnen paraat. Zonder tekst en repetitie staat hij te zoeken.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'repeat',
+          title: 'Herhalen en nagaan',
+          teach: [
+            'Herhaal. Eén boodschap in één overleg is geen communicatie. Een town hall, één grote bijeenkomst voor al het personeel, is goed voor het waarom, maar mensen moeten het een paar keer horen, op een paar manieren: het bord, de ploegstart, een één-op-ééngesprek. Kotter (1995) schatte uit ervaring dat leiders hun visie tien keer te weinig communiceren.',
+            'Check of het geland is: vraag een paar mensen wat ze begrepen hebben. Weet je een antwoord niet, zeg dat dan en zeg wanneer je het wel weet.\n\nWat vaak misgaat: de cascade die halverwege stopt. De leidinggevenden zijn bijgepraat, maar de helft vertelde het nooit aan het team. Stel elke leidinggevende een week later de scherpe vraag: “Wie van je mensen heb je het verteld, en wat vroegen ze?”',
+          ],
+          why: [
+            'Een boodschap valt in een drukke werkweek tussen veel andere signalen. Pas bij herhaling, op verschillende plekken, blijft hij hangen.',
+            'Een verstuurd bericht zegt niets over wat er in een hoofd is aangekomen. Alleen vragen wat iemand begrepen heeft laat zien waar het misging, ook als de cascade halverwege stokte.',
+          ],
+          simpler: [
+            'Denk aan een reclame die je één keer ziet. Je weet de volgende dag niet meer wat er werd verkocht. Pas als hij op tv, op de radio en op straat langskomt, onthoud je hem.',
+            'Denk aan een docent die na de uitleg vraagt: “wie kan in eigen woorden zeggen wat ik net zei?” Niet wat is uitgelegd telt, maar wat bij de leerling is aangekomen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een netbeheerder, het bedrijf achter het regionale stroomnet, verandert hoe geplande klussen worden vrijgegeven: vanaf volgende maand komt geen klus in de weekplanning zonder geslaagde gereedheidscheck (mensen, materiaal en vergunningen bevestigd).\n\nDrie groepen worden geraakt: vijf teamleiders planning, hun planners, en de teamleiders van de uitvoeringsploegen, die minder maar betrouwbaardere klussen gaan zien. Het hoofd planning wil vrijdag één mail naar iedereen sturen en klaar.',
+            ask: 'Plan de cascade week voor week, en zeg hoe je checkt of de boodschap geland is.',
+            reveal: 'Week 1: het hoofd planning vertelt het eerst de vijf teamleiders, met een FAQ van één A4, een lijst veelgestelde vragen met antwoorden, en hun eigen vragen beantwoord. Week 2: elke teamleider vertelt het zijn planners in het eigen teamoverleg, met drie kernboodschappen. Dezelfde week een kort bericht aan de teamleiders van uitvoering, omdat hun ploegen het gaan merken.\n\nWeek 3 en 4: de check staat bij elk planningsoverleg op het bord. In week 4 vraag je zes planners wat ze begrepen hebben. Twee denken dat de check optioneel is; dat zet je in het volgende overleg recht.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een netbeheerder, het bedrijf achter het regionale stroomnet, verandert hoe geplande klussen worden vrijgegeven: vanaf volgende maand komt geen klus in de weekplanning zonder geslaagde gereedheidscheck (mensen, materiaal en vergunningen bevestigd).\n\nDrie groepen worden geraakt: vijf teamleiders planning, hun planners, en de teamleiders van de uitvoeringsploegen, die minder maar betrouwbaardere klussen gaan zien. Het hoofd planning wil vrijdag één mail naar iedereen sturen en klaar.',
-        ask: 'Plan de cascade week voor week, en zeg hoe je checkt of de boodschap geland is.',
-        reveal: 'Week 1: het hoofd planning vertelt het eerst de vijf teamleiders, met een FAQ van één A4, een lijst veelgestelde vragen met antwoorden, en hun eigen vragen beantwoord. Week 2: elke teamleider vertelt het zijn planners in het eigen teamoverleg, met drie kernboodschappen. Dezelfde week een kort bericht aan de teamleiders van uitvoering, omdat hun ploegen het gaan merken.\n\nWeek 3 en 4: de check staat bij elk planningsoverleg op het bord. In week 4 vraag je zes planners wat ze begrepen hebben. Twee denken dat de check optioneel is; dat zet je in het volgende overleg recht.',
-      },
       said: 'Wat je hoort in projecten: “Niemand heeft ons iets verteld. We hoorden het van de jongens in Zwolle.”',
       recall: [
         {
           kind: 'best',
           q: 'De directeur wil het besluit over het nieuwe vrijgaveproces meteen aan het hele bedrijf melden. Het hoofd planning wil eerst de teamleiders inlichten. Wat is de beste volgorde?',
-          options: ['Iedereen tegelijk, zodat niemand het uit de tweede hand hoort', 'Eerst de leidinggevenden, zodat ze de vragen van hun team kunnen beantwoorden', 'Eerst de mensen die het meest geraakt worden, want het gaat om hun werk', 'Eerst een paar vertrouwde planners, zodat zij het nieuws informeel verspreiden'],
+          options: [
+            'Iedereen tegelijk, zodat niemand het uit de tweede hand hoort',
+            'Eerst de leidinggevenden, zodat ze de vragen van hun team kunnen beantwoorden',
+            'Eerst de mensen die het meest geraakt worden, want het gaat om hun werk',
+            'Eerst een paar vertrouwde planners, zodat zij het nieuws informeel verspreiden',
+          ],
           answer: 'Eerst de leidinggevenden, zodat ze de vragen van hun team kunnen beantwoorden',
           close: 'Iedereen tegelijk, zodat niemand het uit de tweede hand hoort',
           why: 'Leidinggevenden horen het voor hun teams, zodat ze vragen kunnen beantwoorden in plaats van verrast te worden. Iedereen tegelijk wint als het nieuws binnen uren toch uitlekt; dan stuur je de leidinggevenden een uur eerder dezelfde ochtend.',
         },
         {
           q: 'Op vrijdag hoor je dat planners in Zwolle al zeggen dat de weekplanning wordt afgeschaft. Het besluit is nog niet volledig. Wat doe je?',
-          options: ['Dezelfde dag melden wat vaststaat, wat nog niet en wanneer wel', 'Wachten tot het besluit helemaal rond is en dan in één bericht melden', 'Het gerucht stellig ontkennen tot de stuurgroep een besluit heeft genomen', 'Het gerucht met rust laten; zonder aandacht gaat het vanzelf liggen'],
+          options: [
+            'Dezelfde dag melden wat vaststaat, wat nog niet en wanneer wel',
+            'Wachten tot het besluit helemaal rond is en dan in één bericht melden',
+            'Het gerucht stellig ontkennen tot de stuurgroep een besluit heeft genomen',
+            'Het gerucht met rust laten; zonder aandacht gaat het vanzelf liggen',
+          ],
           answer: 'Dezelfde dag melden wat vaststaat, wat nog niet en wanneer wel',
           why: 'Stilte laat het gerucht het verhaal bepalen; gedeeltelijke eerlijkheid wint het daarvan. Stellig ontkennen is riskant als het besluit later anders uitvalt.',
         },
         {
           q: 'Zes teamleiders moeten maandag hun planners vertellen over de nieuwe vrijgaveregel. Hoe rust je hen het best toe?',
-          options: ['Het volledige projectplan sturen met het verzoek het voor maandag goed te lezen', 'Ze uitnodigen voor de eerstvolgende stuurgroepvergadering, zodat ze de achtergrond zelf horen', 'Hun eigen vragen beantwoorden en drie kernboodschappen plus verwachte vragen geven', 'Ze zelf laten bepalen wat ze vertellen; zij kennen hun planners beter'],
+          options: [
+            'Het volledige projectplan sturen met het verzoek het voor maandag goed te lezen',
+            'Ze uitnodigen voor de eerstvolgende stuurgroepvergadering, zodat ze de achtergrond zelf horen',
+            'Hun eigen vragen beantwoorden en drie kernboodschappen plus verwachte vragen geven',
+            'Ze zelf laten bepalen wat ze vertellen; zij kennen hun planners beter',
+          ],
           answer: 'Hun eigen vragen beantwoorden en drie kernboodschappen plus verwachte vragen geven',
           why: 'Ze kunnen alleen uitleggen wat ze zelf begrijpen en steunen. Een dik plan of een stuurgroepbezoek geeft achtergrond, maar geen woorden voor maandag.',
         },
         {
           q: 'Drie weken na de cascade wil je weten of de boodschap bij de planners is aangekomen. Hoe check je dat?',
-          options: ['Tellen hoeveel planners de mail met de boodschap hebben geopend of doorgestuurd', 'De teamleiders vragen of ze de boodschap hebben doorgegeven', 'Aannemen dat het goed zit zolang er geen klachten binnenkomen', 'Een paar planners vragen wat ze ervan hebben onthouden en begrepen'],
+          options: [
+            'Tellen hoeveel planners de mail met de boodschap hebben geopend of doorgestuurd',
+            'De teamleiders vragen of ze de boodschap hebben doorgegeven',
+            'Aannemen dat het goed zit zolang er geen klachten binnenkomen',
+            'Een paar planners vragen wat ze ervan hebben onthouden en begrepen',
+          ],
           answer: 'Een paar planners vragen wat ze ervan hebben onthouden en begrepen',
           why: 'Wat mensen begrepen hebben telt, niet wat jij verstuurd hebt. Vragen aan de teamleiders toont of de cascade doorloopt, maar niet of de boodschap begrepen is.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je zet de cascade voor de nieuwe vrijgaveregel op. Zet de stappen in de juiste volgorde.',
+          kind: 'order',
+          items: [
+            'Het hoofd planning vertelt het de teamleiders, met een FAQ',
+            'Elke teamleider vertelt het zijn planners in het eigen teamoverleg',
+            'De check staat bij elk planningsoverleg op het bord',
+            'Je vraagt een paar planners wat ze begrepen hebben',
+          ],
+          why: 'Eerst de leidinggevenden, zodat ze vragen kunnen beantwoorden, dan hun teams, dan de check in het werk, en als laatste vraag je na wat er is aangekomen.',
+        },
+        {
+          q: 'Je maakt het communicatieplan van één A4 voor een groep. Welke vragen beantwoord je per groep? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Wat verandert er voor mij?',
+            'Hoeveel kost het project?',
+            'Wanneer gebeurt het?',
+            'Waarom gebeurt het?',
+            'Welke leidinggevende heeft het project bedacht?',
+            'Waar kan ik terecht met vragen?',
+          ],
+          answers: ['Wat verandert er voor mij?', 'Wanneer gebeurt het?', 'Waarom gebeurt het?', 'Waar kan ik terecht met vragen?'],
+          why: 'Per groep gaat het om wat er voor hen verandert, wanneer, waarom en waar ze met vragen terechtkunnen. De projectkosten en de bedenker helpen hen niet verder.',
         },
       ],
       situation: {
@@ -1038,56 +1370,157 @@ export default {
     {
       id: 'pm.land.handover',
       gist: 'Draag over aan één proceseigenaar in de lijn die elke week kan sturen, stapsgewijs en met middelen; eigenaarschap bewijs je met doen.',
-      pictures: [{ id: 'pm.land.handover.steps', after: 2, alt: 'De overdracht in drie stappen: de eigenaar kijkt, de eigenaar doet het met jou ernaast, de eigenaar doet het alleen.' }],
       title: 'Overdragen aan de lijn',
       pre: [
         {
           q: 'Wanneer is een overdracht aan de lijnorganisatie echt klaar?',
-          options: ['Als de eindpresentatie aan de stuurgroep en de plantmanager is gegeven', 'Als de documentatie en het KPI-blad naar de eigenaar zijn gestuurd', 'Als de sponsor het eindrapport heeft getekend en de laatste factuur van het project is betaald', 'Als de eigenaar het enkele cycli zelfstandig draaide en zelf een probleem oploste'],
+          options: [
+            'Als de eindpresentatie aan de stuurgroep en de plantmanager is gegeven',
+            'Als de documentatie en het KPI-blad naar de eigenaar zijn gestuurd',
+            'Als de sponsor het eindrapport heeft getekend en de laatste factuur van het project is betaald',
+            'Als de eigenaar het enkele cycli zelfstandig draaide en zelf een probleem oploste',
+          ],
           answer: 'Als de eigenaar het enkele cycli zelfstandig draaide en zelf een probleem oploste',
           why: 'Eigenaarschap bewijs je met doen, niet met documenten, presentaties of handtekeningen.',
         },
       ],
-      teach: [
-        'De lijnorganisatie, de gewone afdelingen en managers die het werk elke dag draaien, is eigenaar van het resultaat als jij weg bent. Benoem één proceseigenaar per nieuw proces: de persoon die verantwoordelijk is voor hoe het loopt en voor de KPI, de kritieke prestatie-indicator, het getal dat laat zien of het werkt.\n\nDe eigenaar heeft dagelijks contact met het werk, zoals een planningsmanager, en is geen staffunctie die er alleen over rapporteert.',
-        'Wat de eigenaar alleen moet kunnen: de KPI lezen en weten wat normaal is, het reviewoverleg leiden, nieuwe mensen inwerken, de gewone problemen oplossen, en weten wie hij moet bellen voor de zeldzame.\n\nSchrijf dat op als overdrachtschecklist en vink het samen af, punt voor punt, als de eigenaar het in het echte werk laat zien, niet in een presentatie.',
-        'Draag in stappen over. Eerst kijkt de eigenaar hoe jij het doet. Dan doet de eigenaar het terwijl jij ernaast zit. Dan doet hij het alleen en hoor jij er alleen nog over. Elke stap duurt een paar cycli, bijvoorbeeld drie weekoverleggen.\n\nZet de KPI’s in de rapportages en overleggen die de lijn al gebruikt, niet in een apart projectdashboard dat sterft als jij vertrekt.',
-        'De mensenkant: eigenaren nemen een overdracht vaak met tegenzin aan, als nog een ding op hun bord. Vraag: “Wat heb je nodig om dit zonder mij te draaien?”\n\nNeem het antwoord serieus: tijd, een analist, toegang tot data. Kan de eigenaar dat niet krijgen, dan is de overdracht nog niet realistisch, en moet de sponsor dat weten.',
-        'IT-projecten noemen de weken direct na de livegang hypercare: extra ondersteuning die klaarstaat, vaak twee tot zes weken, voordat de gewone ondersteuning het overneemt. Verbeterprojecten hebben hetzelfde nodig, met een duidelijke einddatum.\n\nWat vaak misgaat: de overdracht is een eindpresentatie en een map met documenten, en drie maanden later opent niemand die map. Stel de scherpe vraag: “Heeft de eigenaar er zonder mij al een probleem mee opgelost?”',
+      parts: [
+        {
+          id: 'owner',
+          title: 'Eén eigenaar in de lijn',
+          teach: [
+            'Als jij weg bent, is de lijnorganisatie (de gewone afdelingen en managers die het werk elke dag draaien) eigenaar van het resultaat. Benoem daarom één proceseigenaar per nieuw proces: de persoon die verantwoordelijk is voor hoe het loopt en voor de KPI, de kritieke prestatie-indicator, het getal dat laat zien of het werkt.\n\nDe eigenaar heeft dagelijks contact met het werk, zoals een planningsmanager, en is geen staffunctie die er alleen over rapporteert.',
+            'Wat de eigenaar alleen moet kunnen: de KPI lezen en weten wat normaal is, het reviewoverleg leiden, nieuwe mensen inwerken, de gewone problemen oplossen, en weten wie hij moet bellen voor de zeldzame.\n\nSchrijf dat op als overdrachtschecklist en vink het samen af, punt voor punt, als de eigenaar het in het echte werk laat zien, niet in een presentatie.',
+          ],
+          why: [
+            'Sturen vraagt dat je elke week ziet wat er gebeurt en kunt ingrijpen. Dat kan alleen wie dicht bij het werk zit; een rapporteur of een groep zonder eigenaar mist die greep.',
+            'Laat iemand het in het echte werk zien, dan weet je dat hij het kan. Een presentatie toont alleen dat hij weet wat hij zou moeten doen.',
+          ],
+          simpler: [
+            'Denk aan een voetbalclub. De trainer bepaalt dagelijks de opstelling. Een journalist die over de club schrijft, bepaalt niets. Een eigenaar moet de trainer zijn, geen journalist.',
+            'Denk aan een loodgieter die je inhuurt. Je vraagt niet naar zijn diploma, je laat hem de kraan repareren en kijkt of het lekt. Zo blijkt wat hij echt kan.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'steps',
+          title: 'In drie stappen overdragen',
+          teach: [
+            'Draag in stappen over. Eerst kijkt de eigenaar hoe jij het doet. Dan doet de eigenaar het terwijl jij ernaast zit. Dan doet hij het alleen en hoor jij er alleen nog over. Elke stap duurt een paar cycli, bijvoorbeeld drie weekoverleggen.',
+            'Zet de KPI’s in de rapportages en overleggen die de lijn al gebruikt, niet in een apart projectdashboard dat sterft als jij vertrekt.',
+          ],
+          why: [
+            'Vaardigheid en vertrouwen groeien door eerst te kijken, dan met steun te doen en dan alleen. Elke stap houdt een vangnet totdat de volgende staat.',
+            'Een dashboard dat voor het project is gebouwd, heeft niemand in de lijn nodig, dus niemand houdt het bij. Wat het overleg al gebruikt, blijft vanzelf draaien.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe caissière. Eerst kijkt ze hoe een collega afrekent, dan rekent ze zelf af met die collega ernaast, dan staat ze alleen aan de kassa.',
+            'Denk aan een klusrooster dat je in de logeerkamer hangt. Niemand komt daar. Hang je het in de keuken, waar iedereen langskomt, dan wordt het gebruikt.',
+          ],
+          pictures: [
+            {
+              id: 'pm.land.handover.steps',
+              alt: 'De overdracht in drie stappen: de eigenaar kijkt, de eigenaar doet het met jou ernaast, de eigenaar doet het alleen.',
+            },
+          ],
+          ask: ['r2', 'r1', 'c1'],
+        },
+        {
+          id: 'support',
+          title: 'Wat de eigenaar nodig heeft',
+          teach: [
+            'De mensenkant: eigenaren nemen een overdracht vaak met tegenzin aan, als nog een ding op hun bord. Vraag: “Wat heb je nodig om dit zonder mij te draaien?”\n\nNeem het antwoord serieus: tijd, een analist, toegang tot data. Kan de eigenaar dat niet krijgen, dan is de overdracht nog niet realistisch, en moet de sponsor dat weten.',
+            'IT-projecten noemen de weken direct na de livegang hypercare: extra ondersteuning die klaarstaat, vaak twee tot zes weken, voordat de gewone ondersteuning het overneemt. Verbeterprojecten hebben hetzelfde nodig, met een duidelijke einddatum.\n\nWat vaak misgaat: de overdracht is een eindpresentatie en een map met documenten, en drie maanden later opent niemand die map. Scherpe vraag: “Heeft de eigenaar er zonder mij al een probleem mee opgelost?”',
+          ],
+          why: [
+            'Een eigenaar zonder tijd of middelen kan het werk niet sturen, hoe graag hij ook wil. De sponsor beslist over tijd en geld, dus alleen die kan het tekort oplossen.',
+            'In de eerste weken na de start gaat het meeste mis en zijn mensen nog onzeker. Extra hulp met een einddatum vangt dat op zonder dat het project eindeloos blijft hangen.',
+          ],
+          simpler: [
+            'Denk aan een ouder die de schoolbibliotheek krijgt zonder uren om er te zijn. Hoe graag ze ook wil, de boeken blijven staan. Pas als de school tijd vrijmaakt, gaat de bibliotheek open.',
+            'Denk aan de eerste weken in een nieuw huis. De aannemer komt na de oplevering nog langs voor kleine mankementen, en na een tijd stopt dat. Zo hoort hulp na de start te zijn: tijdelijk en met een einde.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een kabelfabrikant draag je het nieuwe wekelijkse planningsoverleg over aan de planningsmanager, Sanne. De KPI is leverbetrouwbaarheid (on-time delivery: het aandeel orders dat op de beloofde datum geleverd wordt); 92% is normaal. Je hebt nog negen weken. Ze moet ook het capaciteitsmodel, het overzicht van beschikbare machine- en mensuren, aan nieuwe planners kunnen uitleggen, en spoedorders kunnen opvangen.',
+            ask: 'Wat zet je op de overdrachtschecklist, hoe verdeel je de negen weken, en waaraan zie je dat de overdracht klaar is?',
+            reveal: 'Checklist: ze kan de KPI lezen en weet dat 92% normaal is; ze zit het overleg voor; ze kan het capaciteitsmodel uitleggen aan een nieuwe planner; ze weet wat te doen bij een spoedorder.\n\nWeek 1 tot 3: jij zit voor, zij kijkt. Week 4 tot 6: zij zit voor, jij zit ernaast en jullie bespreken het daarna 10 minuten na. Week 7 tot 9: ze doet het alleen.\n\nHet bewijs: in week 8 valt een belangrijke machine uit en plant ze de week om zonder jou te bellen. De KPI gaat naar het maandelijkse operationele rapport. Overdracht klaar.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een kabelfabrikant draag je het nieuwe wekelijkse planningsoverleg over aan de planningsmanager, Sanne. De KPI is leverbetrouwbaarheid (on-time delivery: het aandeel orders dat op de beloofde datum geleverd wordt); 92% is normaal. Je hebt nog negen weken. Ze moet ook het capaciteitsmodel, het overzicht van beschikbare machine- en mensuren, aan nieuwe planners kunnen uitleggen, en spoedorders kunnen opvangen.',
-        ask: 'Wat zet je op de overdrachtschecklist, hoe verdeel je de negen weken, en waaraan zie je dat de overdracht klaar is?',
-        reveal: 'Checklist: ze kan de KPI lezen en weet dat 92% normaal is; ze zit het overleg voor; ze kan het capaciteitsmodel uitleggen aan een nieuwe planner; ze weet wat te doen bij een spoedorder.\n\nWeek 1 tot 3: jij zit voor, zij kijkt. Week 4 tot 6: zij zit voor, jij zit ernaast en jullie bespreken het daarna 10 minuten na. Week 7 tot 9: ze doet het alleen.\n\nHet bewijs: in week 8 valt een belangrijke machine uit en plant ze de week om zonder jou te bellen. De KPI gaat naar het maandelijkse operationele rapport. Overdracht klaar.',
-      },
       said: 'Wat je hoort in projecten: “Dus dat is nu ook van mij? Naast al het andere?”',
       recall: [
         {
           q: 'Bij een kabelfabrikant draag je het wekelijkse planningsoverleg over. Vier kandidaten komen in aanmerking om eigenaar van het nieuwe proces en de KPI te worden. Wie kies je?',
-          options: ['De plantmanager, die eigenaar is van de fabriek en haar KPI’s', 'De planningsmanager, die dagelijks contact heeft met het werk', 'Een stafanalist, die over het proces en de KPI rapporteert', 'Het projectteam gezamenlijk, zodat de eigenaar niet één persoon is'],
+          options: [
+            'De plantmanager, die eigenaar is van de fabriek en haar KPI’s',
+            'De planningsmanager, die dagelijks contact heeft met het werk',
+            'Een stafanalist, die over het proces en de KPI rapporteert',
+            'Het projectteam gezamenlijk, zodat de eigenaar niet één persoon is',
+          ],
           answer: 'De planningsmanager, die dagelijks contact heeft met het werk',
           why: 'De eigenaar moet dicht genoeg bij het werk zitten om er elke week op te sturen. Een stafanalist rapporteert erover, maar stuurt niet; een groep heeft geen eigenaar.',
         },
         {
           q: 'Je hebt een mooi projectdashboard gebouwd voor de leverbetrouwbaarheid en vertrekt over twee maanden. Waar moeten de KPI’s na de overdracht staan?',
-          options: ['In een apart projectdashboard dat de eigenaar van jou overneemt', 'In het eindrapport en de bijlagen, zodat ze later te vinden zijn', 'In jouw eigen rapportages, zodat je bij de follow-up kunt vergelijken', 'In de rapportages en overleggen die de lijn al gebruikt'],
+          options: [
+            'In een apart projectdashboard dat de eigenaar van jou overneemt',
+            'In het eindrapport en de bijlagen, zodat ze later te vinden zijn',
+            'In jouw eigen rapportages, zodat je bij de follow-up kunt vergelijken',
+            'In de rapportages en overleggen die de lijn al gebruikt',
+          ],
           answer: 'In de rapportages en overleggen die de lijn al gebruikt',
           why: 'Een apart dashboard sterft als jij vertrekt; wat de lijn al gebruikt, blijft in gebruik. Het dashboard overdragen lijkt aardig, maar het blijft een bijzaak naast het werkoverleg.',
         },
         {
           q: 'Je draagt het wekelijkse planningsoverleg in negen weken over aan Sanne, de planningsmanager. Welke aanpak past bij een stapsgewijze overdracht?',
-          options: ['Eerst kijkt zij hoe jij het doet, dan doet zij het met jou ernaast, dan zelfstandig', 'Zij draait het planningsoverleg vanaf week 1 zelf, met jouw telefoonnummer bij de hand', 'Jij draait het tot de laatste week en geeft haar dan een duidelijke handleiding', 'Jullie wisselen wekelijks af, zo lang als nodig is om haar zeker te maken'],
+          options: [
+            'Eerst kijkt zij hoe jij het doet, dan doet zij het met jou ernaast, dan zelfstandig',
+            'Zij draait het planningsoverleg vanaf week 1 zelf, met jouw telefoonnummer bij de hand',
+            'Jij draait het tot de laatste week en geeft haar dan een duidelijke handleiding',
+            'Jullie wisselen wekelijks af, zo lang als nodig is om haar zeker te maken',
+          ],
           answer: 'Eerst kijkt zij hoe jij het doet, dan doet zij het met jou ernaast, dan zelfstandig',
           why: 'Stapsgewijs overdragen bouwt vaardigheid en vertrouwen op: kijken, doen met jou ernaast, alleen. Een open einde zonder datum maakt de overdracht nooit af.',
         },
         {
           kind: 'best',
           q: 'De planningsmanager zegt dat hij geen tijd heeft om het nieuwe overleg te draaien. Je hebt nog zes weken. Wat is de beste aanpak?',
-          options: ['Het overleg nog even voor hem blijven draaien tot het drukke seizoen voorbij is', 'Zelf een andere eigenaar zoeken, iemand op de afdeling met meer tijd', 'Vragen wat hij nodig heeft om het te draaien en naar de sponsor gaan als hij dat niet krijgt', 'Het proces eerst versimpelen tot het hem weinig tijd kost en dan overdragen'],
+          options: [
+            'Het overleg nog even voor hem blijven draaien tot het drukke seizoen voorbij is',
+            'Zelf een andere eigenaar zoeken, iemand op de afdeling met meer tijd',
+            'Vragen wat hij nodig heeft om het te draaien en naar de sponsor gaan als hij dat niet krijgt',
+            'Het proces eerst versimpelen tot het hem weinig tijd kost en dan overdragen',
+          ],
           answer: 'Vragen wat hij nodig heeft om het te draaien en naar de sponsor gaan als hij dat niet krijgt',
           close: 'Het proces eerst versimpelen tot het hem weinig tijd kost en dan overdragen',
           why: 'Een overdracht zonder middelen om het te draaien mislukt; de sponsor moet beslissen over tijd, een analist of data. Versimpelen (tweede keus) wint als jullie samen vaststellen dat er echt overbodige stappen in zitten; tijd tekort blijft dan nog een vraag.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je schrijft de overdrachtschecklist voor de proceseigenaar. Welke punten horen erop? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De KPI lezen en weten wat normaal is',
+            'De eindpresentatie aan de stuurgroep geven',
+            'Het reviewoverleg leiden',
+            'Een map met documenten klaarzetten',
+            'Weten wie je belt voor de zeldzame problemen',
+          ],
+          answers: ['De KPI lezen en weten wat normaal is', 'Het reviewoverleg leiden', 'Weten wie je belt voor de zeldzame problemen'],
+          why: 'De checklist is wat de eigenaar zonder jou moet kunnen: de KPI lezen, het overleg leiden en weten wie hij moet bellen. Een presentatie en een archief zijn jouw werk, niet het zijne.',
+        },
+        {
+          q: 'Je draagt het planningsoverleg over aan de eigenaar. Zet de stappen in de juiste volgorde.',
+          kind: 'order',
+          items: [
+            'De eigenaar kijkt hoe jij het overleg doet',
+            'De eigenaar doet het overleg terwijl jij ernaast zit',
+            'De eigenaar doet het alleen en jij hoort er alleen nog over',
+          ],
+          why: 'Eerst kijken, dan doen met jou ernaast en dan alleen: elke stap bouwt vaardigheid en vertrouwen op voordat de steun wegvalt.',
         },
       ],
       situation: {
