@@ -23,7 +23,7 @@ export default {
           ],
           why: [
             'A colour without an agreement is an opinion: everyone puts their own threshold in it. With a fixed definition, two reports from two people say the same thing.',
-            'The colours follow who has to act: with green nobody, with amber the team itself, with red the steering group. That is why red is a request for help and not a verdict on the team.',
+            'A status helps only if it tells the reader what to do. Defining each colour by who must act makes it an instruction: nobody, the team, the steering group. So red asks for help instead of judging the team.',
           ],
           simpler: [
             'Think of a traffic light nobody has explained. One driver stops at amber, another speeds up. Only with an agreed rule does the same colour mean the same to everyone.',
@@ -50,7 +50,7 @@ export default {
           ],
           simpler: [
             'Think of a flat tyre you ignore for a week because you hope it passes and nobody wants to be the one to say it. From outside the car looks fine, while inside the tyre gets flatter.',
-            'Think of a fuel gauge. Say you need fuel when the tank is a quarter full and you simply drive to a pump. Say it when the engine sputters and you are stuck beside the motorway, where every choice is expensive.',
+            'Think of cancelling a hotel booking. A month ahead you get your money back and can still rebook. On the day itself the room is gone, and every choice has gone with it.',
           ],
           ask: ['r1'],
         },
@@ -63,7 +63,7 @@ export default {
           ],
           why: [
             'The listener has to be able to choose quickly. First the fact and the consequence, then a proposal and a request: that way they need to work nothing out themselves and can say yes or no at once.',
-            'A problem without a proposal leaves the other person with a worry. With a proposal and a concrete request they get something to respond to, so the chance something happens is greater.',
+            'A problem alone leaves the listener to invent the answer. A proposal with a concrete request gives them something to say yes or no to, and deciding takes less effort than designing.',
           ],
           simpler: [
             'Think of a message to your doctor: I have had a fever since yesterday, I fear it is my lungs, I would like an appointment. It says what is wrong, what it means and what you want. The doctor need not ask anything back.',
@@ -87,7 +87,7 @@ export default {
             'A percentage of finished tasks says how much is done, not whether the goal will be reached. A forecast calculates through to the end, and only that shows the outcome drifting.',
           ],
           simpler: [
-            'Think of a colleague who asks you not to pass on their mistake. Say kindly that it can still be fixed now and they see it is in their interest. Say a blunt no and they close up.',
+            'Think of a friend who begs you not to tell their partner about a parking fine. Say kindly that you understand, but that paying today is cheap and the fine only grows, and they see it is in their own interest. A blunt no makes them clam up.',
             'Think of a marathon runner who says they have already run fifteen kilometres. That is progress. The coach asks: what time will you finish if you hold this pace? That is the forecast, and it says whether you reach the finish.',
           ],
           ask: ['r3'],
@@ -119,7 +119,7 @@ export default {
           options: ['“I understand, we keep it green for two more weeks and then look again.”', '“That’s not possible: reporting is my job and the colour is not up to you.”', '“I get it, nobody likes red, but right now the sponsor can still help.”', '“I’ll tell the sponsor first and let you know afterwards what I said.”'],
           answer: '“I get it, nobody likes red, but right now the sponsor can still help.”',
           close: '“That’s not possible: reporting is my job and the colour is not up to you.”',
-          why: 'You acknowledge the fear and give a reason that is also in their interest. The firm refusal is right in substance and wins only if he asks you to change the figures; waiting two weeks lets the options disappear.',
+          why: 'You acknowledge the fear and give a reason that is also in their interest. The firm refusal is right in substance and wins only if they ask you to change the figures; waiting two weeks lets the options disappear.',
         },
       ],
       practice: [
@@ -166,7 +166,7 @@ export default {
           ],
           model: '“I see why that’s uncomfortable. But if we keep it green and it lands at 180, the question becomes why we didn’t say so. With five months left we can still act. I’ll bring two options to close the gap, so the board hears a plan, not just a problem.”',
           rubric: [
-            'Acknowledges his discomfort with the board',
+            'Acknowledges their discomfort with the board',
             'Holds to reporting the honest status now',
             'Proposes concrete options to bring with the bad news',
           ],
@@ -223,8 +223,8 @@ export default {
             'A fixed sheet forces you to put the problem in one place: what is the goal, where are we, what now. What does not fit on the sheet is usually not needed for the decision either.',
           ],
           simpler: [
-            'Think of a one-page menu. The guest chooses within a few minutes. A book with every recipe only slows the choice. The steering pack is that single page.',
-            'Think of a shopping list with two columns. Left what you already have, right what you still need. You see the difference at a glance. The A3 does that for a project: left where you stand, right what has to happen.',
+            'Think of the departure board at a station. It shows only the platform, the time and the delay, not the whole timetable book. A traveller decides in seconds. The steering pack is that board for a decision.',
+            'Think of a sat-nav screen. One side shows where you are against the planned route, the other the jam ahead and the choices you have. At a glance you see the position and the decision. The A3 does that for a project.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -240,7 +240,7 @@ export default {
             'People resist most what surprises them in public. If you ask in private what holds them back, you adjust the proposal before anyone has to defend their face in the room.',
           ],
           simpler: [
-            'Think of a house move where you first warn the neighbours that a removal van is coming. They do not get a shock from a blocked street and you avoid a quarrel. Nemawashi is that warning, but for a proposal.',
+            'Think of someone planning a street party who first asks the neighbours what bothers them: the music, the hours, the parking. The objections are solved before the permit is applied for, not shouted at the party. Nemawashi is that talk, but for a proposal.',
             'Think of a birthday party where you ask the guests beforehand if there is anything they cannot eat. You do not find out at the table. The question what holds someone back does the same for a proposal.',
           ],
           example: {
@@ -258,11 +258,11 @@ export default {
           ],
           why: [
             'Whoever hears bad news in the room has to react at once without time to think, and that feels like a trap. A personal call gives them time to take it in and decide what they want.',
-            'Attention in a meeting sinks as it goes on. What is at the top gets the sharpest attention and the most time, and the status was already in the pack.',
+            'Meetings tend to run over, so whatever comes last gets squeezed. People are also sharpest early. What stands at the top gets the best attention and the most time; the status was already in the pack.',
           ],
           simpler: [
             'Think of a doctor who does not announce a bad result in a busy waiting room, but first invites you for a quiet talk. You can think instead of being shocked in front of everyone.',
-            'Think of an exam where you answer the hardest question first, while you are still sharp. The easy ones can wait. Decisions are the hardest questions of a steering group.',
+            'Think of a farmer who does the heaviest field work in the cool morning and keeps the light chores for the hot afternoon. Decisions are the heavy work of a steering group: they belong in the fresh start.',
           ],
           ask: ['r1', 'r2', 'c1'],
         },
@@ -271,9 +271,9 @@ export default {
       recall: [
         {
           q: 'The controller in the steering group will ask what an extra mechanic costs. What do you do in the week before the meeting?',
-          options: ['Talk to him on his own first, hear his question and put the amount in the proposal', 'Name the amount in the meeting, if he asks for it', 'Email him the full budget and expect no more questions in the room', 'Let the sponsor defend the proposal, so you do not have to explain anything'],
-          answer: 'Talk to him on his own first, hear his question and put the amount in the proposal',
-          why: 'Nemawashi: speak to a member briefly in advance and take his concern, here the cost, into the proposal. Answering only in the room turns the meeting into a surprise.',
+          options: ['Talk to the controller on their own first, hear their question and put the amount in the proposal', 'Name the amount in the meeting, if the controller asks for it', 'Email the controller the full budget and expect no more questions in the room', 'Let the sponsor defend the proposal, so you do not have to explain anything'],
+          answer: 'Talk to the controller on their own first, hear their question and put the amount in the proposal',
+          why: 'Nemawashi: speak to a member briefly in advance and take their concern, here the cost, into the proposal. Answering only in the room turns the meeting into a surprise.',
         },
         {
           q: 'Your steering group lasts 60 minutes and has a status update and two decisions. How do you set the agenda?',
@@ -284,10 +284,10 @@ export default {
         {
           kind: 'best',
           q: 'Your steering pack showing amber has already gone out, but today the milestone turns out to be red. The steering group is tomorrow. What is the best step today?',
-          options: ['Explain the colour in the steering group itself, where everyone can think along at once', 'Phone the sponsor in person today, before she hears it in the room for the first time', 'Ask the team for a catch-up plan today, so it can stay amber', 'Put the red as the first agenda item, so it is decided on straight away'],
-          answer: 'Phone the sponsor in person today, before she hears it in the room for the first time',
+          options: ['Explain the colour in the steering group itself, where everyone can think along at once', 'Phone the sponsor in person today, before they hear it in the room for the first time', 'Ask the team for a catch-up plan today, so it can stay amber', 'Put the red as the first agenda item, so it is decided on straight away'],
+          answer: 'Phone the sponsor in person today, before they hear it in the room for the first time',
           close: 'Put the red as the first agenda item, so it is decided on straight away',
-          why: 'The no-surprises rule: the sponsor hears bad news in advance and in person. Red as the first agenda item is good for the decision, but she would still hear it for the first time in the room; do that after the call.',
+          why: 'The no-surprises rule: the sponsor hears bad news in advance and in person. Red as the first agenda item is good for the decision, but they would still hear it for the first time in the room; do that after the call.',
         },
         {
           q: 'Your steering group lasts 90 minutes with six people at the table, the sponsor among them. How many person-hours does one meeting cost, preparation not counted?',
@@ -340,9 +340,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'You are a junior Lean consultant at a packaging company. The steering group is in a week. You want approval to extend the pilot from line 3 to lines 4 and 5. The logistics manager on the steering group was critical last time, because the pilot held up his forklifts for a week.',
+        scene: 'You are a junior Lean consultant at a packaging company. The steering group is in a week. You want approval to extend the pilot from line 3 to lines 4 and 5. The logistics manager on the steering group was critical last time, because the pilot held up the forklifts for a week.',
         ask: 'How do you prepare this steering group?',
-        model: 'I make one A3 status report with the results of line 3 and the decision I am asking for. Then I book fifteen minutes with each member in advance, starting with the logistics manager: what went wrong with the forklifts and what must be different on lines 4 and 5? I build his point into the proposal. In the steering group I put the decision at the top.',
+        model: 'I make one A3 status report with the results of line 3 and the decision I am asking for. Then I book fifteen minutes with each member in advance, starting with the logistics manager: what went wrong with the forklifts and what must be different on lines 4 and 5? I build their point into the proposal. In the steering group I put the decision at the top.',
         rubric: [
           'Sends one page with status and the decision needed in advance',
           'Talks to members beforehand, starting with the critic',
@@ -355,8 +355,8 @@ export default {
           ],
           model: '“I understand, and you don’t have to commit to anything now. I mainly want to know what went wrong for you on line 3, so the proposal for lines 4 and 5 already deals with it. Then on Tuesday we can talk about the choice, not about surprises.”',
           rubric: [
-            'Acknowledges he doesn’t have to commit in advance',
-            'Explains the talk is there to take his concern on board',
+            'Acknowledges they don’t have to commit in advance',
+            'Explains the talk is there to take their concern on board',
             'Keeps the goal: a decision in the steering group without surprises',
           ],
         },
@@ -394,7 +394,7 @@ export default {
             'A ratio of two amounts gives one number you can compare anywhere. Exactly 1 means: as planned. Below it you get less than you expected, in time or in money.',
           ],
           simpler: [
-            'Think of moving house. You should have packed six boxes by now, four are ready, and you have already spent an afternoon on it. What was planned, what is really done and what it cost are three separate things.',
+            'Think of knitting a scarf for a deadline. By now you should have knitted a certain length, a shorter piece is really finished, and you have used more wool than that piece needs. What was planned, what is really done and what it cost are three separate things.',
             'Think of a baker who is supposed to bake fifty loaves an hour. If the baker bakes forty, they are behind. If those loaves use more flour than expected, it is more expensive. Two ratios, two different questions.',
           ],
           pictures: [
@@ -417,7 +417,7 @@ export default {
             'At the end all the planned work is earned, so EV equals PV and the SPI is 1, however late it was finished. The index looks at how much work is done, not when.',
           ],
           simpler: [
-            'Think of a car with a speedometer and a fuel gauge. It can drive fast and use a lot, or slowly and sparingly. One green light does not tell which of the two is off.',
+            'Think of a cyclist’s computer. Speed says how fast you ride, heart rate says how hard it costs you. You can be fast and exhausted, or slow and relaxed. One display does not tell which of the two is off.',
             'Think of a student who always handed in late, but finally finished every assignment. In the end every assignment has a tick. That tick says nothing about the date it was handed in.',
           ],
           ask: ['r2', 'c1', 'c2'],
@@ -431,10 +431,10 @@ export default {
           ],
           why: [
             'A feeling about progress is usually too rosy, because the last stretch often costs more than it seems. A hard rule like “accepted” shows what is really done and not what looks nearly done.',
-            'Whoever estimates EV can also make the outcome look better without noticing. With an agreed rule and a second person who accepts, the SPI cannot be gamed.',
+            'Whoever estimates the EV can, without noticing, make the outcome look better. With an agreed rule and a second person who accepts, there is nothing left to estimate, so the SPI is much harder to flatter.',
           ],
           simpler: [
-            'Think of a builder who says the wall is mostly done. You can see it, but you do not know whether it is solid. If they say: the wall is inspected and approved, you know for sure.',
+            'Think of a parcel tracker. “Nearly at your door” counts for nothing: you only have the parcel when it is delivered and signed for. A work package counts as earned the same way, only when it is delivered and accepted.',
             'Think of an exam: half an answer is not a good answer. The teacher gives points only for what is finished. A work package counts only when it has been delivered and approved.',
           ],
           example: {
@@ -617,7 +617,7 @@ export default {
             'Those limits are called tolerances: the permitted deviation from the plan. Example: “cost plus or minus 10%, time plus two weeks, scope: no must-have part may drop out”. With a budget of 50,000 euros the cost limit is then 55,000.\n\nTolerances are layered: the management above the project sets the project tolerance, the steering group gives the project manager a tolerance per stage, and they give each team a smaller one per work package. In DMAIC such a phase boundary coincides with the tollgate.',
           ],
           why: [
-            'A steering group has little time and must focus on what the team cannot decide itself. Deviations within the limit the project manager can absorb, so the steering group need not see them.',
+            'Senior people have little attention to spare. A limit lets the project manager absorb deviations whose consequences stay inside what the steering group already agreed to carry. Only a deviation beyond it needs their decision.',
             'A limit makes clear in advance when something is for the steering group and when not. That way the project manager need not guess every time whether to call.',
           ],
           simpler: [
@@ -645,7 +645,7 @@ export default {
           ],
           simpler: [
             'Think of a fuel stop: the gauge still stands at half, but you work out you will not get home on it. You refuel now, not when the engine stops.',
-            'Think of a shopping basket. You pay more for every item than the label said. If that goes on, you can work out what the whole basket will cost before you reach the till.',
+            'Think of a taxi meter. It already charges more per kilometre than the quote said. If that rate carries on, you can work out the final fare long before you arrive.',
           ],
           ask: ['r0', 'c2'],
         },
@@ -679,7 +679,7 @@ export default {
           ],
           simpler: [
             'Think of a visit to the garage. If the mechanic only says it will be expensive, you are left empty-handed. If they say what is broken, what it costs, two ways to fix it and what they would choose, you can decide.',
-            'Think of a smoke alarm that was never set up: it goes off for a pancake, or stays silent for real smoke. Only when you decide beforehand how much smoke it should beep at does the alarm mean anything.',
+            'Think of a spam filter nobody has tuned: either every message lands in front of you, or important mail disappears. Only when you decide beforehand what counts as junk does the filter help.',
           ],
           example: {
             kind: 'faded',
@@ -795,7 +795,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'You are a junior Lean consultant at an automation supplier, on a project to commission a robot cell at a client. No tolerances were ever agreed. Every week the client’s director emails about small deviations, and the project manager spends half his time explaining.',
+        scene: 'You are a junior Lean consultant at an automation supplier, on a project to commission a robot cell at a client. No tolerances were ever agreed. Every week the client’s director emails about small deviations, and the project manager spends much of their time explaining.',
         ask: 'What do you propose?',
         model: 'I would propose agreeing tolerances in the next steering group: for example cost plus or minus 10%, time plus two weeks, and no must-have function dropped. Within those limits the director gets a short report every two weeks. If a limit threatens to be exceeded, we report it straight away with an exception report, with options and a recommendation.',
         rubric: [
@@ -810,9 +810,9 @@ export default {
           ],
           model: '“You won’t hear less, you’ll hear the important things sooner: as soon as a limit is at risk, not once it has been exceeded. And you set the level. If 10% is too much, we make it 5%. Then you know you’ll hear about any deviation above that straight away.”',
           rubric: [
-            'Acknowledges his distrust',
+            'Acknowledges their distrust',
             'Explains that reporting on the forecast is actually earlier',
-            'Leaves the size of the tolerance with him',
+            'Leaves the size of the tolerance with them',
           ],
         },
       },
@@ -847,7 +847,7 @@ export default {
           ],
           why: [
             'Each request on its own is small enough to say yes to, and nobody adds them up. So the work grows in small steps that nobody feels as a decision.',
-            'New people bring new wishes, and a shifting goal shows the project is changing. You working in the evening means the work grows while the plan stands still.',
+            'Each of these signs is the trace of a request that was never weighed: new people come with new wishes, the goal sentence drifts as work is added, and evening work shows the plan no longer matches the real load.',
           ],
           simpler: [
             'Think of a plate that gets one more small spoonful from the host again and again. No spoonful is a problem, but after a few rounds the plate is full and nothing else fits. Nobody decided it should get full.',
@@ -868,7 +868,7 @@ export default {
           ],
           simpler: [
             'Think of a shopping list. If it says what you need for dinner, you see at once that a tub of ice cream does not belong. Without a list you buy everything you come across. The goal sentence is that list.',
-            'Think of a restaurant where extra requests go on a slip. Small ones the waiter handles, for a big one the waiter goes to the chef. That way the kitchen knows the cost and the order does not jam.',
+            'Think of an airport check-in desk. A window seat the agent grants on the spot; for an extra heavy bag they call a supervisor, who knows the price. That way the cost is known and the queue does not jam.',
           ],
           ask: ['r1'],
         },
@@ -906,7 +906,7 @@ export default {
           ],
           simpler: [
             'Think of a hairdresser who throws in a free extra treatment. The client is happy, but those minutes come from the next client, who now has to wait. Nobody decided that, it simply slides.',
-            'Think of a family that checks every week whether the groceries still fit the weekly menu. One extra ice cream is no disaster, but one extra every week and the budget is gone. The weekly question keeps that small.',
+            'Think of a mobile data bundle. Going a little over now and then costs little, but if you never look at your usage the extra adds up every month. Checking weekly keeps it small.',
           ],
           ask: ['r4', 'c0'],
         },
@@ -923,7 +923,7 @@ export default {
         },
         {
           q: 'A department head at the client asks for a substantial extension of the project. Who takes the decision?',
-          options: ['The consultant, because he knows the schedule best', 'The department head who asks, because he knows what his department needs', 'The sponsor, who weighs time, cost and goal against each other', 'The team, because the team has to do the extra work'],
+          options: ['The consultant, because they know the schedule best', 'The department head who asks, because they know what their department needs', 'The sponsor, who weighs time, cost and goal against each other', 'The team, because the team has to do the extra work'],
           answer: 'The sponsor, who weighs time, cost and goal against each other',
           why: 'Scope has to be weighed against time, cost and goal, and that is up to the sponsor. Not you, and not whoever asks.',
         },
@@ -976,9 +976,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'You’re at a grid operator, the regional power network company. In the corridor, a regional manager asks: “Since you’re looking at planning anyway, could you also sort out our materials reservations?” He means booking cables and parts for planned jobs. “Shouldn’t be much work.”',
+        scene: 'You’re at a grid operator, the regional power network company. In the corridor, a regional manager asks: “Since you’re looking at planning anyway, could you also sort out our materials reservations?” They mean booking cables and parts for planned jobs. “Shouldn’t be much work.”',
         ask: 'What do you say?',
-        model: '“Interesting, and it probably affects planning too. I can’t judge yet how much work it is. Let me write down what you’d want from it and estimate the impact on the current plan. Then I’ll bring it to the sponsor, so she can decide whether we add it and what moves.”',
+        model: '“Interesting, and it probably affects planning too. I can’t judge yet how much work it is. Let me write down what you’d want from it and estimate the impact on the current plan. Then I’ll bring it to the sponsor, so they can decide whether we add it and what moves.”',
         rubric: [
           'Takes the request seriously instead of saying no',
           'Makes the impact visible before agreeing',
@@ -991,7 +991,7 @@ export default {
           ],
           model: '“It might well be small, and I’d like to help. I just don’t know yet what it does to the planning work. Give me two days to size it; then you and the sponsor decide together. If it’s really small, that’s a five-minute conversation.”',
           rubric: [
-            'Acknowledges his request and the wish to avoid bureaucracy',
+            'Acknowledges their request and the wish to avoid bureaucracy',
             'Holds to sizing it and a sponsor decision before saying yes',
             'Proposes a quick, concrete route to a decision',
           ],
@@ -1013,8 +1013,8 @@ export default {
       title: 'Controlling changes',
       pre: [
         {
-          q: 'The project manager may approve changes up to two days alone; above five days in total the sponsor decides. In a month he approves four changes of two days each. What do you watch?',
-          options: ['Nothing, because his authority of two days was not exceeded', 'The end date: the sponsor has to decide when that moves', 'The change log, whether the four changes were recorded', 'The total: eight days is above the sponsor’s limit'],
+          q: 'The project manager may approve changes up to two days alone; above five days in total the sponsor decides. In a month they approve four changes of two days each. What do you watch?',
+          options: ['Nothing, because their authority of two days was not exceeded', 'The end date: the sponsor has to decide when that moves', 'The change log, whether the four changes were recorded', 'The total: eight days is above the sponsor’s limit'],
           answer: 'The total: eight days is above the sponsor’s limit',
           why: 'Small changes add up. What falls within the authority separately may together need a decision from the sponsor.',
         },
@@ -1048,14 +1048,14 @@ export default {
           title: 'Who may decide what',
           teach: [
             'Not every change has to go to the steering group. Agree a mandate (delegated authority): who may decide alone up to what limit. For example: the project manager up to two days of work and no effect on the end date; the sponsor, the manager who pays for the project, up to 10% of the budget; above that the steering group.',
-            'Add up approved changes. Three times “small” can together exceed the sponsor’s limit. Three approved changes of 2, 3 and 4 days make 9 days together: well above the two days the project manager could decide alone.',
+            'Add up approved changes. Several “small” approvals can together exceed the limit of whoever approved them. Three approved changes of 2, 3 and 4 days make 9 days together: well above the two days the project manager could decide alone.',
           ],
           why: [
             'Deciding costs senior people’s time. A limit per person keeps small decisions with those who know the work and saves the sponsor’s time for what really counts.',
             'Each change alone stays within the limit, but the consequences add up. Whoever looks only piece by piece sees too late that the total is bigger than anyone was allowed to decide.',
           ],
           simpler: [
-            'Think of a family: the children spend a tenner themselves, the parents decide on a hundred euros, and for a new car the whole family sits down. That way not every sweet needs a conversation.',
+            'Think of a hotel receptionist who may give a small discount on their own, while the manager decides on a bigger one and the owner on a very large one. That way not every small favour has to go upstairs.',
             'Think of card payments: a coffee is small every time, but at the end of the month the bill is sizeable. You only see it when you add up all the small amounts.',
           ],
           ask: ['r2', 'r0'],
@@ -1094,12 +1094,12 @@ export default {
         },
         {
           q: 'A department asks for an extra line in the pilot. What do you include in the impact analysis?',
-          options: ['The extra cost and hours of the team, backed by a quotation', 'The effects on schedule, budget, quality, risks and benefits', 'The name of the requester, his motive and the date of the request', 'The list of earlier changes and the decision taken on them'],
+          options: ['The extra cost and hours of the team, backed by a quotation', 'The effects on schedule, budget, quality, risks and benefits', 'The name of the requester, their motive and the date of the request', 'The list of earlier changes and the decision taken on them'],
           answer: 'The effects on schedule, budget, quality, risks and benefits',
           why: 'A change affects more than money; the decider needs the whole picture. Requester, date and earlier changes belong in the log, not in the impact analysis.',
         },
         {
-          q: 'The sponsor wants to approve every change himself. What is the advantage of delegated authority with limits per person?',
+          q: 'The sponsor wants to approve every change personally. What is the advantage of delegated authority with limits per person?',
           options: ['Small changes are decided quickly and big ones reach the right person', 'The project stays within the agreed scope, because no more changes come in', 'The steering group also gets the small changes put to it for approval', 'The consultant gets more say over what belongs in the scope'],
           answer: 'Small changes are decided quickly and big ones reach the right person',
           why: 'The process stays light and what matters reaches whoever is responsible. Authority does not prevent changes and does not make the consultant the decider.',
@@ -1205,12 +1205,12 @@ export default {
             'The management reserve is for what nobody saw coming. It lies outside the cost baseline; using it needs a decision from the sponsor. Sources differ in the details; agree at the start which reserve sits where.\n\nWatch how fast the contingency reserve runs out. If 60% is used when half the work is done, the rest is probably too tight.',
           ],
           why: [
-            'Known risks are small and common enough to fit in the project manager’s budget, so they can absorb them themselves. That is why this reserve sits within their limit.',
+            'A known risk can be named and sized in advance, so the project manager can set money aside and release it as the risk occurs. That is why this reserve sits inside the budget they steer.',
             'The unforeseen is big and uncertain, so the decision about it belongs to someone with more money and overview than the project manager. How fast the contingency reserve is used shows early whether the budget is right.',
           ],
           simpler: [
-            'Think of a household pot for small setbacks, like a flat tyre or an extra birthday present. You know something will come and you may dip into it without asking.',
-            'Think of an emergency fund at the bank that you do not simply touch. For a leaking roof you need your parents or a loan. And if your pot for small things is empty by mid-year, you know it was set too tight.',
+            'Think of the kitchen drawer where a household keeps cash for small setbacks, a broken bulb or a forgotten birthday present. You know something will come, and you may dip into it without asking anyone.',
+            'Think of a joint savings account that needs both partners to agree. For a leaking roof you decide together. And if the kitchen drawer is empty by spring, you know it was too small.',
           ],
           pictures: [
             {
@@ -1237,9 +1237,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'You are a junior Lean consultant at a soft-drinks plant, on a project to improve a second filling line. Budget 200,000 euros, of which 30,000 is contingency reserve. The work is 50% done. 18,000 euros of contingency has been used on two late deliveries. On top of that the schedule is two weeks behind on the critical path: first install the new sensors (3 weeks), then train the operators (2 weeks). The project manager proposes hiring two extra technicians.',
+            text: 'You are a junior Lean consultant at a soft-drinks plant, on a project to improve a second filling line. Budget 200,000 euros, of which 25,000 is contingency reserve. The work is 50% done. 20,000 euros of contingency has been used on two late deliveries. On top of that the schedule is two weeks behind on the critical path: first install the new sensors (3 weeks), then train the operators (2 weeks). The project manager proposes hiring two extra technicians.',
             ask: 'How much of the contingency reserve is used, what does that tell you, and which option do you propose to win back time?',
-            reveal: '18,000 / 30,000 = 60% used at 50% of the work: the reserve is running out faster than the work progresses. Report that now in the status.\n\nFor the time: look at fast-tracking first. Training can partly start on the sensors already installed, for less money and a small risk of a repeat session. Crashing with two technicians costs money from a reserve that is already tight, and bringing them up to speed takes time too. Put both options with cost and risk to the sponsor.',
+            reveal: '20,000 / 25,000 = 80% used at 50% of the work: the reserve is running out faster than the work progresses. Report that now in the status.\n\nFor the time: look at fast-tracking first. Training can partly start on the sensors already installed, for less money and a small risk of a repeat session. Crashing with two technicians costs money from a reserve that is already tight, and bringing them up to speed takes time too. Put both options with cost and risk to the sponsor.',
           },
           ask: ['r1', 'c1'],
         },
@@ -1262,7 +1262,7 @@ export default {
         },
         {
           q: 'Two late deliveries have used up the contingency reserve. An unforeseen problem costs another 10 thousand. Who decides it comes out of the management reserve?',
-          options: ['The sponsor, because the management reserve sits outside the project manager’s budget', 'The project manager, because he manages the contingency reserve and this falls under his budget', 'The steering group, but after a new baseline plan is approved', 'The supplier, through a claim for the late deliveries'],
+          options: ['The sponsor, because the management reserve sits outside the project manager’s budget', 'The project manager, because they manage the contingency reserve and this falls under their budget', 'The steering group, but after a new baseline plan is approved', 'The supplier, through a claim for the late deliveries'],
           answer: 'The sponsor, because the management reserve sits outside the project manager’s budget',
           why: 'The management reserve is for what nobody saw coming and sits outside the cost baseline; using it needs a decision from the sponsor. The project manager manages only the contingency reserve.',
         },
@@ -1319,7 +1319,7 @@ export default {
           rubric: [
             'Acknowledges that plans may change',
             'Holds on to visible, approved replanning',
-            'Offers a form that saves his face',
+            'Offers a form that saves their face',
           ],
         },
       },
@@ -1359,7 +1359,7 @@ export default {
           ],
           simpler: [
             'Think of a house you are renovating. If halfway it is clear the neighbour is building a block in front of your view, you wonder whether the expensive conservatory still makes sense. The building plan holds, but the reason is gone.',
-            'Think of a concert ticket you have already bought. Whether you go or not, the money is gone. You only ask: is the evening still worth it to me, now it rains and I have to drive? Only what is still to come counts.',
+            'Think of a long drive. On the way you do not ask how far you have already come, only whether the stretch still ahead is worth it, now it rains and a road is closed. The kilometres behind you cannot be driven back.',
           ],
           ask: ['r0'],
         },
@@ -1367,11 +1367,11 @@ export default {
           id: 'sunk',
           title: 'Sunk costs and escalation',
           teach: [
-            'Two traps keep bad projects alive. Sunk costs are costs that have already been incurred and will not come back. Arkes and Blumer (1985) showed that people who have already invested rate the chance of success higher.',
+            'Two traps keep bad projects alive. Sunk costs are costs that have already been incurred and will not come back. Arkes and Blumer (1985) showed that people who have already paid or invested keep going longer, even when it no longer pays.',
             'Escalation of commitment is investing more and more in a chosen course because you chose it yourself (Staw, 1976). “We can’t stop now, we’re in so deep already.”',
           ],
           why: [
-            'Stopping turns the earlier spending into a loss, and that feels more painful than new spending. So a mind wants to earn the amount back instead of calculating anew.',
+            'Stopping turns money already spent into a certain loss, which hurts more than a new outlay of the same size. Carrying on keeps the hope of earning it back alive.',
             'Whoever chose a course feels their own judgement at stake. Investing more then seems wiser than admitting the choice was wrong.',
           ],
           simpler: [
@@ -1411,9 +1411,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'You are a junior Lean consultant at a building-materials wholesaler, on a project to redesign the warehouse. 150,000 euros have been spent. Finishing costs another 90,000 euros. The expected saving was 120,000 euros a year, but because the largest customer is leaving it is now 70,000 euros a year. The business case counts two years. The sponsor says: “We’ve already spent 150,000, we’re just going to finish this.”',
+            text: 'You are a junior Lean consultant at a building-materials wholesaler, on a project to redesign the warehouse. 150,000 euros have been spent. Finishing costs another 80,000 euros. The expected saving was 120,000 euros a year, but because the largest customer is leaving it is now 60,000 euros a year. The business case counts two years. The sponsor says: “We’ve already spent 150,000, we’re just going to finish this.”',
             ask: 'Is continuing still worthwhile, and how do you raise it with the sponsor?',
-            reveal: 'Only the future counts: 70,000 × 2 = 140,000 euros return against 90,000 euros cost, so continuing still yields 50,000 euros. The 150,000 doesn’t count.\n\nSo continuing is defensible, but for the right reason. Say in private: “I think finishing is right, but not because of what is already spent. With the new numbers it still yields 50,000. Shall we also check whether a smaller version yields more?”',
+            reveal: 'Only the future counts: 60,000 × 2 = 120,000 euros return against 80,000 euros cost, so continuing still yields 40,000 euros. The 150,000 doesn’t count.\n\nSo continuing is defensible, but for the right reason. Say in private: “I think finishing is right, but not because of what is already spent. With the new numbers it still yields 40,000. Shall we also check whether a smaller version yields more?”',
           },
           ask: ['r3', 'c1'],
         },
@@ -1435,7 +1435,7 @@ export default {
           why: 'Sunk costs do not change with your decision. Only what is still to come counts; stopping is not failing if you do it well and learn from it.',
         },
         {
-          q: 'You are helping a sponsor at the start of a twelve-month improvement project. He thinks kill criteria are unnecessary: “we’ll decide when the time comes.” Which argument is strongest?',
+          q: 'You are helping a sponsor at the start of a twelve-month improvement project. They think kill criteria are unnecessary: “we’ll decide when the time comes.” Which argument is strongest?',
           options: ['Kill criteria replace the business case, so it does not need updating', 'PRINCE2 requires kill criteria for projects with a fixed budget', 'With kill criteria the steering group is sure the project stays within budget', 'Escalation of commitment plays a part mid-project; in advance it does not'],
           answer: 'Escalation of commitment plays a part mid-project; in advance it does not',
           why: 'Agreeing in advance is easier than in the middle of the project, where you invest more and more because you chose the course yourself. Kill criteria do not replace the business case and do not guarantee a budget.',
@@ -1476,7 +1476,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'You are a junior Lean consultant at a grid operator. A project to introduce a new planning system has been running for a year. Head office has now decided that in eighteen months all regions will move to one different system. The sponsor, who started the project himself, wants to “just carry on”.',
+        scene: 'You are a junior Lean consultant at a grid operator. A project to introduce a new planning system has been running for a year. Head office has now decided that in eighteen months all regions will move to one different system. The sponsor, who started the project, wants to “just carry on”.',
         ask: 'What do you do?',
         model: 'First in private with the sponsor: “With head office’s decision the business case changes. Would we start this project today, knowing what we know now?” Then I update the business case with only future costs and returns. I lay out three options: continue, shrink to what stays usable in the new system, or stop and hand over the lessons. With a recommendation, and the decision with the steering group.',
         rubric: [
@@ -1493,7 +1493,7 @@ export default {
           rubric: [
             'Acknowledges what has already been achieved',
             'Explains that sunk costs don’t count',
-            'Acknowledges his knowledge and invites him to work out the options together',
+            'Acknowledges their knowledge and invites them to work out the options together',
           ],
         },
       },
@@ -1532,7 +1532,7 @@ export default {
           ],
           simpler: [
             'Think of a football team that gathers briefly before the match: who plays where, who is injured. No long explanation, only what is needed now. A stand-up is that short huddle.',
-            'Think of a company with a short daily work huddle, a weekly department meeting and an annual talk with the owner. Each level talks about what belongs there, not about everything at once.',
+            'Think of a ship. The crew hands over at every watch, the officers meet weekly, and the captain reviews the route with the owner every few weeks. Each meeting asks its own question at its own pace.',
           ],
           pictures: [
             {
@@ -1555,7 +1555,7 @@ export default {
           ],
           simpler: [
             'Think of a group of friends asking: where shall we eat? The talk lasts an hour. Ask: Italian or Thai, vote now? Then it is done in a minute. A decision item as a question works like that.',
-            'Think of a school that sends notices by mail, so the parents’ evening can be about choices and not about reading out notices. What you can read, you need not hear together.',
+            'Think of a tax adviser who asks you to send your papers beforehand. The appointment can then be about the choices, not about reading receipts aloud. What you can read, you need not hear together.',
           ],
           ask: ['r1', 'c1'],
         },
@@ -1571,7 +1571,7 @@ export default {
             'An action that is not followed up goes undone, because nobody notices. Starting with the actions shows that agreements matter.',
           ],
           simpler: [
-            'Think of a shopping list after a talk at home: who fetches what, by when. Nobody wants to reread the whole conversation. A short list gets used, a long record stays in a drawer.',
+            'Think of a note for the colleague who covers for you on holiday: only what they must do and by when. Nobody wants the whole story. A short note gets used, a long record stays in a drawer.',
             'Think of the agreement to fix the sink next week. If nobody asks the week after whether it is done, the leak stays. A short question at the start keeps the promise alive.',
           ],
           example: {
@@ -1593,7 +1593,7 @@ export default {
           ],
           simpler: [
             'Think of a neighbourhood association that meets every week. Whoever already has two clubs often cancels and then drops out altogether. Looking at whether another form fits keeps them involved.',
-            'Think of a school trip where the whole class has to wait in a single file for the teacher. It goes faster when small groups carry on themselves and only meet for what truly concerns everyone.',
+            'Think of an office where everyone must listen in on every phone call, even those between two people. Most sit idle while the hours drain away. It works better when only those concerned join the call.',
           ],
           ask: ['r2'],
         },
@@ -1614,9 +1614,9 @@ export default {
         },
         {
           q: 'The sponsor cancels the steering group for the second time. What do you do?',
-          options: ['Hold the steering group without her and send her the minutes afterwards', 'Plan a new date and trust that it will work out this time', 'Ask her line manager whether she should hand over the role of sponsor', 'Ask her whether she needs another way to take decisions'],
-          answer: 'Ask her whether she needs another way to take decisions',
-          why: 'Repeated cancelling is a signal; you raise it and keep the decisions moving. Meeting without her or going over her head destroys trust.',
+          options: ['Hold the steering group without them and send them the minutes afterwards', 'Plan a new date and trust that it will work out this time', 'Ask their line manager whether they should hand over the role of sponsor', 'Ask them whether they need another way to take decisions'],
+          answer: 'Ask them whether they need another way to take decisions',
+          why: 'Repeated cancelling is a signal; you raise it and keep the decisions moving. Meeting without them or going over their head destroys trust.',
         },
         {
           q: 'You are starting a project and want a stand-up at the board. What is such a meeting for?',
@@ -1687,8 +1687,8 @@ export default {
       pre: [
         {
           q: 'A maintenance engineer at the client misses a deadline in your project for the second time. What do you think of first?',
-          options: ['His motivation, because the first time was already a warning', 'His capacity: his day job probably takes priority', 'His skills, because he may not understand the task', 'A talk with his line manager, before you ask him anything'],
-          answer: 'His capacity: his day job probably takes priority',
+          options: ['Their motivation, because the first time was already a warning', 'Their capacity: their day job probably takes priority', 'Their skills, because they may not understand the task', 'A talk with their line manager, before you ask them anything'],
+          answer: 'Their capacity: their day job probably takes priority',
           why: 'Client staff do projects next to their job; when it gets busy, the project loses. Start from capacity, not attitude.',
         },
       ],
@@ -1698,7 +1698,7 @@ export default {
           title: 'Steering without being the boss',
           teach: [
             'Leading without authority means getting work done by people who don’t report to you. Your team reports to their line manager, the boss who sets their priorities and appraises them. You lead with what you have: clarity, help and credit.\n\nPeople work on a project when it solves their own pain, when progress is visible, and when their name is on the success. Ask early: “What would make this project worth it for you?”',
-            'A commitment that holds is small, specific and in their own words. Not “can you look at the data?” but “what can you have by Thursday?”\n\nLet them say it aloud in the team meeting and write it on the board. Then check it at the next meeting. People keep promises they made in public; the psychologist Robert Cialdini calls this commitment and consistency.',
+            'A commitment that holds is small, specific and in their own words. Not “can you look at the data?” but “what can you have by Thursday?”\n\nLet them say it aloud in the team meeting and write it on the board. Then check it at the next meeting. People tend to keep promises they made in public; the psychologist Robert Cialdini calls this commitment and consistency.',
           ],
           why: [
             'You cannot punish or reward anyone with pay, so only what the other person wants themselves works. Whoever sees what it gives them makes time for it of their own accord.',
@@ -1715,11 +1715,11 @@ export default {
           title: 'When someone does not deliver',
           teach: [
             'When someone doesn’t deliver, assume capacity before attitude. Capacity is the hours someone really has free for your project, next to the day job. Ask in a one-on-one, a private talk between the two of you: “I noticed the analysis isn’t there. What’s in the way?”',
-            'Often it’s the day job, a manager who doesn’t know, or an unclear task. Help remove it: a smaller piece, a clearer task, or a call to their manager for time.\n\nMake capacity explicit at the start: “four hours a week, Tuesday morning, agreed with your manager” beats “he’ll help where he can”. Someone at 20% on your project has one day a week, minus meetings.',
+            'Often it’s the day job, a manager who doesn’t know, or an unclear task. Help remove it: a smaller piece, a clearer task, or a call to their manager for time.\n\nMake capacity explicit at the start: “four hours a week, Tuesday morning, agreed with your manager” beats “they’ll help where they can”. Someone at 20% on your project has one day a week, minus meetings.',
           ],
           why: [
-            'The cause is usually the day job taking priority, not unwillingness. A question about the obstacle therefore brings out the real reason, whereas a why-question calls up a defence.',
-            'An agreement with hours and a moment can be checked, “where he can” cannot. Whoever fixes it at the start prevents the manager later saying they never knew about it.',
+            'Often the cause is the day job taking priority, not unwillingness. A question about the obstacle brings out the real reason, whereas a why-question calls up a defence.',
+            'An agreement with hours and a moment can be checked, “where they can” cannot. Whoever fixes it at the start prevents the manager later saying they never knew about it.',
           ],
           simpler: [
             'Think of a neighbour who promised to help you move but does not show up. If you ask “why did you leave me hanging?”, they defend themselves. If you ask “what came up?”, you hear their car broke down.',
@@ -1752,25 +1752,25 @@ export default {
       said: 'What you hear in projects: “Sorry, I just haven’t had time. The day job comes first, you know.”',
       recall: [
         {
-          q: 'A planner has not delivered the analysis. How do you open the conversation with him?',
+          q: 'A planner has not delivered the analysis. How do you open the conversation with them?',
           options: ['“I saw the analysis isn’t there yet. Why didn’t you do it?”', '“I saw the analysis isn’t there yet. What is in the way?”', '“I saw the analysis isn’t there yet. Do you still have time for this project?”', '“I saw the analysis isn’t there yet. Shall I discuss it with your line manager?”'],
           answer: '“I saw the analysis isn’t there yet. What is in the way?”',
-          why: 'It looks for the obstacle instead of someone to blame, and usually finds it. Why-questions invite defence; involving the line manager can come only after you have told him.',
+          why: 'It looks for the obstacle instead of someone to blame, and usually finds it. Why-questions invite defence; involving the line manager can come only after you have told them.',
         },
         {
           q: 'You want a team member to keep a commitment. Which approach works best?',
-          options: ['A small, specific task that he names himself, out loud in the meeting', 'An email with the agreement, with his line manager in cc', 'A large task with a generous deadline, so he has plenty of time to deliver it', 'A phone agreement that you later include in the minutes'],
-          answer: 'A small, specific task that he names himself, out loud in the meeting',
-          why: 'People keep specific promises they made themselves in public. An email from you or a big task with a distant deadline does not make the promise his.',
+          options: ['A small, specific task that they name themselves, out loud in the meeting', 'An email with the agreement, with their line manager in cc', 'A large task with a generous deadline, so they have plenty of time to deliver it', 'A phone agreement that you later include in the minutes'],
+          answer: 'A small, specific task that they name themselves, out loud in the meeting',
+          why: 'People keep specific promises they made themselves in public. An email from you or a big task with a distant deadline does not make the promise theirs.',
         },
         {
-          q: 'A team member has not got round to the project for three weeks because his day job comes first. You want to ask his line manager for four hours a week. What do you do first?',
+          q: 'A team member has not got round to the project for three weeks because their day job comes first. You want to ask their line manager for four hours a week. What do you do first?',
           options: ['Go straight to the line manager, the hours were agreed, remember', 'Send the line manager an email with the team member in cc', 'Wait for the next steering group and raise it there', 'Tell the team member that you are going to do this, and why'],
           answer: 'Tell the team member that you are going to do this, and why',
-          why: 'Going around someone destroys trust; telling him first keeps it whole. The email with cc or the steering group come afterwards.',
+          why: 'Going around someone destroys trust; telling them first keeps it whole. The email with cc or the steering group come afterwards.',
         },
         {
-          q: 'A planner has delivered the fault list. How do you make his contribution visible to the senior people?',
+          q: 'A planner has delivered the fault list. How do you make their contribution visible to the senior people?',
           options: ['In private, so nobody feels left out', 'Out loud, including in the steering group', 'In the final report, where it is recorded for good', 'With a personal thank-you once the project is over'],
           answer: 'Out loud, including in the steering group',
           why: 'Visible recognition from senior people is one of the few rewards you can give. In private or at the end of the project it loses that effect.',
@@ -1807,12 +1807,12 @@ export default {
         },
       ],
       situation: {
-        scene: 'You’re at a grid operator, the regional power network company. A senior planner on your team is clearly capable, but stays silent in meetings and delivers late. A colleague tells you he wasn’t asked whether he wanted to join the project.',
+        scene: 'You’re at a grid operator, the regional power network company. A senior planner on your team is clearly capable, but stays silent in meetings and delivers late. A colleague tells you they weren’t asked whether they wanted to join the project.',
         ask: 'What do you do?',
-        model: 'Talk to him one-on-one, without blaming. “I heard you were put on this project without being asked. How is it for you?” Then ask what would make it worth his time, and whether his workload allows it. Agree something small and specific he wants to own, and if time is the problem, raise it with his manager after telling him.',
+        model: 'Talk to them one-on-one, without blaming. “I heard you were put on this project without being asked. How is it for you?” Then ask what would make it worth their time, and whether their workload allows it. Agree something small and specific they want to own, and if time is the problem, raise it with their manager after telling them.',
         rubric: [
           'Opens a one-on-one conversation without blame',
-          'Asks what would make the project worth it for him',
+          'Asks what would make the project worth it for them',
           'Agrees a small, specific commitment and handles capacity openly',
         ],
         pushback: {
@@ -1822,9 +1822,9 @@ export default {
           ],
           model: '“That’s fair, someone should have asked you, and I’m sorry nobody did. Your experience is exactly why I need you. What would make it worth your time? If we can take something off your plate, I’ll ask your manager this week.”',
           rubric: [
-            'Acknowledges that he was not asked and has a full job',
-            'Makes clear why his part matters',
-            'Proposes a concrete change that makes it workable for him',
+            'Acknowledges that they were not asked and have a full job',
+            'Makes clear why their part matters',
+            'Proposes a concrete change that makes it workable for them',
           ],
         },
       },
@@ -1938,10 +1938,10 @@ export default {
         },
         {
           kind: 'best',
-          q: 'In the weekly meeting a client manager says, in front of his whole team, that your project delivers nothing. You have figures that contradict that. What is the best reaction?',
-          options: ['Show the figures, so the team sees the project does deliver something', 'Acknowledge his unhappiness and propose twenty minutes tomorrow to go through it', 'Say nothing back and talk to the sponsor about his remark in the break', 'Ask which points he is unhappy about and go through them in the meeting straight away'],
-          answer: 'Acknowledge his unhappiness and propose twenty minutes tomorrow to go through it',
-          close: 'Ask which points he is unhappy about and go through them in the meeting straight away',
+          q: 'In the weekly meeting a client manager says, in front of their whole team, that your project delivers nothing. You have figures that contradict that. What is the best reaction?',
+          options: ['Show the figures, so the team sees the project does deliver something', 'Acknowledge their unhappiness and propose twenty minutes tomorrow to go through it', 'Say nothing back and talk to the sponsor about their remark in the break', 'Ask which points they are unhappy about and go through them in the meeting straight away'],
+          answer: 'Acknowledge their unhappiness and propose twenty minutes tomorrow to go through it',
+          close: 'Ask which points they are unhappy about and go through them in the meeting straight away',
           why: 'You do not defend yourself in the room and you show you take it seriously. Going through it at once in the meeting is fine if the chair asks and everyone needs to hear it, but it stays in public.',
         },
       ],
@@ -1972,11 +1972,11 @@ export default {
       situation: {
         scene: 'You’re at a grid operator, the regional power network company. A team leader from execution, the field crews who carry out the jobs, says in your project meeting: “Planning sends us jobs that can’t be done, and now they want us to fill in another checklist?” The planners on your team go quiet.',
         ask: 'What do you do in the meeting and after?',
-        model: 'In the meeting: “I hear real frustration about jobs that can’t be done. That’s exactly what this check should fix, so I want to understand it.” After, talk to him alone: what happened, what does he need from planning? Then talk to the planners. Bring them together on the shared interest, fewer wasted trips, and adjust the checklist with his input.',
+        model: 'In the meeting: “I hear real frustration about jobs that can’t be done. That’s exactly what this check should fix, so I want to understand it.” After, talk to them alone: what happened, what do they need from planning? Then talk to the planners. Bring them together on the shared interest, fewer wasted trips, and adjust the checklist with their input.',
         rubric: [
           'Acknowledges the frustration in the meeting without defending',
           'Talks to each side separately to find interests',
-          'Brings them together on a shared interest and involves him in the solution',
+          'Brings them together on a shared interest and involves them in the solution',
         ],
         pushback: {
           lines: [
@@ -1985,7 +1985,7 @@ export default {
           ],
           model: '“Good that you say it out loud; better here than in the corridor. Undoable jobs are exactly what the check should stop. Bring me three from last week, and we’ll go through them with the planners on Thursday. If the check doesn’t catch them, we change the check.”',
           rubric: [
-            'Acknowledges his frustration and that he said it openly',
+            'Acknowledges their frustration and that they said it openly',
             'Restates the purpose without taking sides',
             'Proposes a concrete joint look at real cases',
           ],
@@ -2021,12 +2021,12 @@ export default {
             'Frederick Brooks showed in The Mythical Man-Month (1975) why large teams get slow. The number of communication channels between people is n × (n − 1) / 2. With 4 people that is 6, with 6 people 15, with 12 people already 66.\n\nBrooks’s law says: adding people to a late software project makes it later. Outside software it holds as a rule of thumb.',
           ],
           why: [
-            'A small team has little to coordinate and stays fast. What the workstreams need not discuss separately still has to exist between them, and those are the seams.',
+            'A small team has few pairs to coordinate, so it stays fast. But what the teams need from each other does not vanish: it moves to the places where their work meets, the seams.',
             'Each new team member has to coordinate with everyone, so the number of pairs grows faster than the number of people. That coordination takes time away from the work.',
           ],
           simpler: [
-            'Think of a house move with a boxes crew, a furniture crew and a cleaning crew. Each crew works fast in its own corner. The mess arises where the furniture crew waits for the boxes to be gone: at the handover.',
-            'Think of a group chat. With four friends it is cosy, with twelve you read hundreds of messages and everyone misses something. Each new member makes the conversation heavier than the sum of the group.',
+            'Think of a theatre production with a set crew, a lighting crew and the actors. Each works fast in its own corner. Trouble arises where the lighting crew has to wait until the set is finished: at the handover.',
+            'Think of guests at a party who each want to greet every other guest. With a few guests that is quick. As the party grows, the greetings multiply much faster than the guests, and a large part of the evening goes on greeting.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -2068,7 +2068,7 @@ export default {
             'Each meeting costs the hours of everyone present, so a big weekly meeting is an expensive item. By having only the leads meet, you keep the hours for the work itself.',
           ],
           simpler: [
-            'Think of a school where all teachers hold a three-hour plenary meeting every week. That eats up many lesson hours. If they meet briefly per subject group and only the chairs come together, time is left for teaching.',
+            'Think of a newspaper where the whole staff sits in a long conference every week. Many hours go on it. If each section meets briefly and only the section editors come together, time is left for writing.',
           ],
           example: {
             kind: 'faded',
@@ -2241,7 +2241,7 @@ export default {
           ],
           why: [
             'With a risk you can still prevent or prepare, with an issue it is too late to prevent and you have to solve. That is why each has its own list and approach.',
-            'Once the risk has happened, it needs an owner and an action instead of a probability. During introduction the most changes in practice, so that is where most problems surface.',
+            'A risk is a chance; once it has happened it is a concrete problem that needs an owner and an action. Most problems surface in Improve because that is when the solution is first put into use and meets reality.',
           ],
           simpler: [
             'Think of the weather forecast: “chance of rain tomorrow” is a risk, you take an umbrella. Once your group stands in pouring rain, it is an issue: you must find shelter now.',
@@ -2276,7 +2276,7 @@ export default {
             'If the team could not solve it in three weeks, something is missing that the team cannot give itself: a decision, money or a priority. Only the sponsor can supply that.',
           ],
           simpler: [
-            'Think of a leaking roof in a rented house. You call the landlord, call again, and after three weeks nothing has happened. A third call will not help; you must go to someone with the power to decide, the owner of the building.',
+            'Think of a new hire waiting for a laptop. The helpdesk is asked once, twice, and after three weeks nothing has come. A third request will not help: the helpdesk cannot approve the purchase. You need whoever holds the budget and can decide.',
           ],
           example: {
             kind: 'worked',
@@ -2296,8 +2296,8 @@ export default {
             'Closing visibly shows the log works and keeps it short. The question forces one priority with one name, instead of a list from which everyone picks something.',
           ],
           simpler: [
-            'Think of a library: if a quarter of the books come back late, the system does not work. And a card box of sixty cards nobody knows which still apply does not help the visitor either.',
-            'Think of a cleaning rota where you cross off a job as soon as it is done. The list stays short and you see progress. And the question “what is most urgent today?” makes the choice easy.',
+            'Think of a train timetable. If a quarter of the trains run late, you know the system is not working, without checking every train. The share past its date tells you the same about a log.',
+            'Think of an email inbox you empty every day. The few messages left stand out and you see at once what needs an answer. Closing issues visibly keeps the log that clear.',
           ],
           ask: ['r2'],
         },
@@ -2312,7 +2312,7 @@ export default {
         },
         {
           q: 'An issue about wrong readings from a filling machine needs an owner. Who becomes the owner?',
-          options: ['The project team, because the whole team is affected', 'The IT department, because it manages the systems', 'The consultant, because he is the one who keeps the log', 'One named person, such as the technical manager'],
+          options: ['The project team, because the whole team is affected', 'The IT department, because it manages the systems', 'The consultant, because they are the one who keeps the log', 'One named person, such as the technical manager'],
           answer: 'One named person, such as the technical manager',
           why: 'An issue has one owner with a name; if the whole team owns it, nobody does. Whoever keeps the log is not automatically the owner.',
         },
@@ -2369,7 +2369,7 @@ export default {
             '“If I put names next to issues, people will feel attacked. We do this as a team.”',
             '“Those old issues are just hard. The sponsor can’t do anything about them either.”',
           ],
-          model: '“A name isn’t blame; that person just makes sure it gets picked up, with help from the team. And hard issues are exactly the ones for the sponsor: if the team can’t solve them in a month, something is missing that she can arrange, such as time or a decision. Shall we take the three oldest to the next steering group?”',
+          model: '“A name isn’t blame; that person just makes sure it gets picked up, with help from the team. And hard issues are exactly the ones for the sponsor: if the team can’t solve them in a month, something is missing that they can arrange, such as time or a decision. Shall we take the three oldest to the next steering group?”',
           rubric: [
             'Acknowledges the worry that names feel like blame',
             'Explains what ownership means',
@@ -2403,7 +2403,7 @@ export default {
           id: 'note',
           title: 'Options and a recommendation',
           teach: [
-            'Bring options with a recommendation, not a problem. A recommendation is the option you advise, with your reason. Give two or three real options, the decision criteria that matter (cost, time, risk, impact on people), and the pros and cons. Add what happens if no decision is taken.',
+            'Bring the steering group options with a recommendation, not a problem. The steering group is the meeting where the sponsor, the manager who pays for the project, and a few senior managers take the big decisions. A recommendation is the option you advise, with your reason. Give two or three real options, the decision criteria that matter (cost, time, risk, impact on people), and the pros and cons. Add what happens if no decision is taken.',
             'One page. On a good page a manager decides in ten minutes; a vague question costs three meetings.',
           ],
           why: [
@@ -2411,7 +2411,7 @@ export default {
             'Limited space forces you to choose what matters. A reader who sees everything on one page does not have to ask for more explanation.',
           ],
           simpler: [
-            'Think of a waiter who asks “What do you want to eat?” versus “Fish or meat, I recommend the fish.” With the second you choose within half a minute. And if you see the kitchen closes soon, you know waiting is a choice too.',
+            'Think of a travel adviser who asks “Where do you want to go?” versus “Lisbon or Rome, I recommend Lisbon, and the offer ends Friday.” With the second you choose in a minute, and you know that waiting is a choice too.',
             'Think of a one-page menu versus a book with a hundred dishes. With the page you order in a few minutes, with the book you spend an hour and still ask the waiter all sorts of things.',
           ],
           ask: ['r0', 'c0'],
@@ -2455,12 +2455,12 @@ export default {
             'Not every decision deserves the same care. Jeff Bezos of Amazon (shareholder letter, 2015) split them into one-way doors, hard to reverse, and two-way doors, easy to undo. Take two-way doors fast, as low in the organisation as possible.\n\nWhat goes wrong: the decision taken twice, agreed in the steering group and then reopened in the corridor. Experts differ on consensus; many choose “disagree and commit”, an expression from Intel that Bezos made known: discuss openly, then everyone carries the decision.',
           ],
           why: [
-            'Delay rarely comes from lack of data but from fear or an invisible opponent. The questions bring out the real condition or person, so you can respond to it.',
+            'Delay often comes from fear of being wrong or from an unseen opponent, not from a lack of data. The questions bring the real condition or person into the open, so you can respond to it.',
             'A reversible decision costs little if wrong, so waiting costs more than erring. A decision that reopens later wastes the time of everyone who had already nodded.',
           ],
           simpler: [
             'Think of someone who keeps saying “I’ll think about it” at a car purchase. Often they doubt not the car but what their partner will think. If you ask about that other person, the real objection comes up.',
-            'Think of choosing a restaurant for tonight versus choosing a house. The first you can do differently tomorrow, so decide fast. The second is fixed for years, so you take your time.',
+            'Think of moving a sofa versus knocking down a wall. If the sofa stands wrong, you push it back tomorrow, so just try. A wall cannot be put back, so you take your time.',
           ],
           example: {
             kind: 'worked',
@@ -2485,13 +2485,13 @@ export default {
         },
         {
           q: 'Two department heads cannot agree on the order of the lines and the decision is stuck. You are going to escalate. What do you do?',
-          options: ['Go to one department head’s boss and ask him to straighten out his employee', 'Let both department heads go to their own line manager', 'Wait for the next steering group and put it under any other business', 'Tell them you take the decision to the sponsor, with options and advice'],
+          options: ['Go to one department head’s boss and ask them to straighten out their employee', 'Let both department heads go to their own line manager', 'Wait for the next steering group and put it under any other business', 'Tell them you take the decision to the sponsor, with options and advice'],
           answer: 'Tell them you take the decision to the sponsor, with options and advice',
           why: 'Escalate the decision, not the person: you put the open decision higher up, after informing those involved. Going to someone’s boss turns it into a complaint.',
         },
         {
           q: 'In a decision note you write: “If there is no decision on the 15th, we carry on with option A.” What is this for?',
-          options: ['It shows what happens if nobody decides before the deadline', 'It replaces a decision by the sponsor, so she does not have to do anything', 'It keeps the note shorter, because the other options then drop out', 'It records who is responsible if option A turns out badly'],
+          options: ['It shows what happens if nobody decides before the deadline', 'It replaces a decision by the sponsor, so they do not have to do anything', 'It keeps the note shorter, because the other options then drop out', 'It records who is responsible if option A turns out badly'],
           answer: 'It shows what happens if nobody decides before the deadline',
           why: 'A default keeps the project moving and makes delay visible. It does not replace the decision and does not point to anyone to blame.',
         },
@@ -2573,9 +2573,9 @@ export default {
       title: 'Escalating in tiers: tier meetings and obeya',
       pre: [
         {
-          q: 'In a plant with tiered meetings a shift leader cannot solve a problem himself. What happens according to the agreement?',
-          options: ['He waits for the monthly meeting, where it is discussed with the rest', 'He looks for a solution himself and reports it when it is done', 'He takes it to the tier above within the agreed time', 'He emails the director, who can solve it faster than the tiers in between'],
-          answer: 'He takes it to the tier above within the agreed time',
+          q: 'In a plant with tiered meetings a shift leader cannot solve a problem themselves. What happens according to the agreement?',
+          options: ['They wait for the monthly meeting, where it is discussed with the rest', 'They look for a solution themselves and report it when it is done', 'They take it to the tier above within the agreed time', 'They email the director, who can solve it faster than the tiers in between'],
+          answer: 'They take it to the tier above within the agreed time',
           why: 'Tiered meetings are built on fixed escalation: what one tier cannot solve goes quickly to the next.',
         },
       ],
@@ -2592,7 +2592,7 @@ export default {
             'A time limit per level makes the maximum wait predictable: the days add up. Without a limit each level can try a little longer, and that is how a problem sinks for weeks.',
           ],
           simpler: [
-            'Think of a hospital with handover moments: the nurse reports to the doctor what they cannot solve themselves, and the doctor to the head of department. Each round it goes a step up, without anyone having to search.',
+            'Think of a scout camp. Every morning the patrol leaders tell the troop leader what they could not solve in their patrol, and the troop leader takes what is too big to the camp leader. Each round it goes a step up, without anyone having to search.',
             'Think of a customer service that says: first line solves it within a day, second line within two, otherwise it goes to the manager. You then know your complaint reaches someone with power after three days at the latest.',
           ],
           pictures: [
@@ -2617,9 +2617,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'You are a junior Lean consultant at a grid operator, on a programme with three workstreams. Problems now sit for weeks: a planner says in the stand-up that he has no access to the new system, and four weeks later it is still there. The sponsor only hears about it in the steering group. The project manager asks you for a proposal.',
+            text: 'You are a junior Lean consultant at a grid operator, on a programme with three workstreams. Problems now sit for weeks: a planner says in the stand-up that they have no access to the new system, and four weeks later it is still there. The sponsor only hears about it in the steering group. The project manager asks you for a proposal.',
             ask: 'How do you set it up, with which escalation rule, and what do you see on the boards?',
-            reveal: 'Three tiers. Tier 1: the stand-up per workstream, at 08:30. Tier 2: at 09:00, fifteen minutes with the project manager and the workstream leads, only for what tier 1 couldn’t solve. Tier 3: twice a week, fifteen minutes with the sponsor.\n\nEscalation rule: one working day at tier 1, two at tier 2. The access problem would then have reached the sponsor after three working days. On the boards: open issues with owner and age, red when they break the rule, and every answer from a higher tier.',
+            reveal: 'Three tiers. Tier 1: the stand-up per workstream, at 08:30. Tier 2: at 09:00, fifteen minutes with the project manager and the workstream leads, only for what tier 1 couldn’t solve. Tier 3: twice a week, fifteen minutes with the sponsor.\n\nEscalation rule: one working day at tier 1, one at tier 2. The access problem would then have reached the sponsor’s tier after two working days, at the next of the two weekly slots, not after four weeks. On the boards: open issues with owner and age, red when they break the rule, and every answer from a higher tier.',
           },
           ask: ['r3'],
         },
@@ -2635,7 +2635,7 @@ export default {
             'Whoever is looked at as if they failed when escalating keeps problems to themselves from then on. Management then notices them only when they are big, and that makes them more expensive.',
           ],
           simpler: [
-            'Think of a reporting line for broken streetlights. If you never hear back, not even “we won’t do this”, you stop reporting next time. A no with a reason keeps the reporting going.',
+            'Think of a staff suggestion box. If you never hear back, not even “we won’t do this”, you stop suggesting. An answer with a reason, even a no, keeps the ideas coming.',
             'Think of a child who breaks something and gets a scolding. Next time it hides the pieces. If the parent reacts calmly, the child comes right away next time to say something is broken.',
           ],
           ask: ['r1', 'r2', 'c1'],
@@ -2658,8 +2658,8 @@ export default {
           why: 'Otherwise tier 2 becomes a second tier 1 and only costs time. Only what the tier below could not solve goes up.',
         },
         {
-          q: 'A planner raised a problem at tier 1 and tier 3 rejected it. Why must he still get that “no” back?',
-          options: ['Because the rejection has to be in the issue log for the next audit', 'Because otherwise he raises the problem at tier 1 again', 'Because otherwise people stop escalating and problems stay put', 'Because otherwise tier 3 gets the feeling that tier 1 is not doing its job'],
+          q: 'A planner raised a problem at tier 1 and tier 3 rejected it. Why must they still get that “no” back?',
+          options: ['Because the rejection has to be in the issue log for the next audit', 'Because otherwise they raise the problem at tier 1 again', 'Because otherwise people stop escalating and problems stay put', 'Because otherwise tier 3 gets the feeling that tier 1 is not doing its job'],
           answer: 'Because otherwise people stop escalating and problems stay put',
           why: 'Without feedback escalating feels like throwing something into a black hole and people stop. A higher tier always sends an answer back, even if it is no.',
         },
@@ -2762,7 +2762,7 @@ export default {
             'Talking with your equal keeps the conversation at one height, so nobody feels pressured. A fixed time limit makes going up an agreement instead of a threat.',
           ],
           simpler: [
-            'Think of two football clubs with a dispute over a player. The coaches talk first, then the secretaries, then the chairs. If a chair immediately calls the other club’s coach, the coach feels ambushed.',
+            'Think of two shopkeepers in a dispute over a shared awning. The shop assistants talk first, then the branch managers, then the owners. If one owner phones the other shop’s assistant, that assistant feels ambushed.',
           ],
           pictures: [
             {
@@ -2779,7 +2779,7 @@ export default {
             'Know the contract, or ask someone who does. Many contracts have a penalty clause: an agreed amount for late delivery, often a percentage per week with a maximum. In Dutch law that is called a contractual penalty (BW 6:91–6:94); a court can moderate an excessive penalty, and the details differ per contract.\n\nCalculate the penalty like this: weeks late × percentage per week, and check the maximum.',
           ],
           why: [
-            'Agreeing a penalty beforehand prevents a quarrel afterwards about the damage, but it is meant as an incentive. Whoever knows how it is calculated can talk about it calmly instead of bluffing.',
+            'A fixed amount agreed beforehand spares you from proving the actual damage, and it pushes the supplier to deliver on time. Whoever knows how it is calculated can talk about it calmly instead of bluffing.',
           ],
           simpler: [
             'Think of a library fine of fifty cents per day, with a maximum of ten euros. You know beforehand what returning late costs. Whoever knows the maximum need not be alarmed and can calculate what it will be.',
@@ -2794,18 +2794,18 @@ export default {
             'What goes wrong: each party keeps its own issue log with a different truth. Or a client who waves the contract at every problem, so the supplier does only the minimum.\n\nExperts differ on how fast to bring in the contract. Many advise: solve it together first, with the contract as a safety net. A sharp question to the supplier: “What do you need from us to hit this date?”',
           ],
           why: [
-            'The law wants the other side to get a fair chance first, except when the date was fixed. A mistake in the letter or the period can void the whole penalty, so you let specialists do it.',
+            'The law wants the other side to get a last fair chance first, unless the date was fixed. A faulty letter or period can mean the supplier is not in default and no penalty is due. So specialists do it.',
             'Whoever cites the contract at every problem turns a partner into an opponent, who does only what is required. Solving together keeps the goodwill, and the contract stays as a safety net.',
           ],
           simpler: [
             'Think of a tenant who is behind with the rent. The landlord first sends a last reminder with a period before taking measures. If the due date was fixed and nothing happened, it is already too late.',
-            'Think of a neighbour whose hedge you want trimmed. If you start with “according to the council regulation you must”, they do just enough. If you first ask kindly, they trim generously and you stay friends.',
+            'Think of a client who quotes the contract at every small question to a freelance designer. The designer then does exactly what is written and nothing more. A client who asks kindly gets the extra care too.',
           ],
           example: {
             kind: 'faded',
-            text: 'You are a junior Lean consultant at a food manufacturer. An automation supplier is building a new packaging cell; contract value 400,000 euros, penalty clause 0.5% per week late, at most 10%. The cell arrives six weeks late. The production manager wants to “claim the penalty straight away” and call the supplier’s director. The joint issue log shows that two of the six weeks come from the plant sending the floor drawings late.',
+            text: 'You are a junior Lean consultant at a food manufacturer. An automation supplier is building a new packaging cell; contract value 250,000 euros, penalty clause 0.5% per week late, at most 10%. The cell arrives six weeks late. The production manager wants to “claim the penalty straight away” and call the supplier’s director. The joint issue log shows that two of the six weeks come from the plant sending the floor drawings late.',
             ask: 'How large would the penalty be, and how do you handle this?',
-            reveal: '6 × 0.5% = 3% of 400,000 = 12,000 euros, well below the cap of 40,000. But two weeks come from the plant itself. For delay the supplier can’t be blamed for, no penalty is due, so it may come out nearer 4 × 0.5% = 2%, or 8,000 euros.\n\nFollow the escalation matrix: first the project managers, with the joint issue log on the table. Ask what the supplier needs to avoid slipping further. Hand the contract side to purchasing. Only escalate to the directors if the project managers can’t settle it within the agreed time.',
+            reveal: '6 × 0.5% = 3% of 250,000 = 7,500 euros, well below the cap of 25,000. But two weeks come from the plant itself. For delay the supplier can’t be blamed for, no penalty is due, so it may come out nearer 4 × 0.5% = 2%, or 5,000 euros.\n\nFollow the escalation matrix: first the project managers, with the joint issue log on the table. Ask what the supplier needs to avoid slipping further. Hand the contract side to purchasing. Only escalate to the directors if the project managers can’t settle it within the agreed time.',
           },
           ask: ['r2', 'c1'],
         },
@@ -2869,7 +2869,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'You are a junior Lean consultant at a plant that needs a new connection to the power grid. The grid operator, the installer and the plant each keep their own schedule. The installer says he is waiting for the grid operator, the grid operator says he is waiting for drawings from the installer. Commissioning has slipped three weeks already.',
+        scene: 'You are a junior Lean consultant at a plant that needs a new connection to the power grid. The grid operator, the installer and the plant each keep their own schedule. The installer says it is waiting for the grid operator, the grid operator says it is waiting for drawings from the installer. Commissioning has slipped three weeks already.',
         ask: 'What do you propose?',
         model: 'I would propose to all three parties one joint issue log and one schedule with the handovers between the parties, reviewed together every week. Plus an escalation matrix: who talks to whom at which level, and after how many working days an issue moves up a level. The first issue in that log: who delivers which drawing to whom, by when.',
         rubric: [

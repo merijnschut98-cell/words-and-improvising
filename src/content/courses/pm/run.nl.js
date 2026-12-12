@@ -23,7 +23,7 @@ export default {
           ],
           why: [
             'Een kleur zonder afspraak is een mening: iedereen legt zijn eigen drempel erin. Met een vaste definitie zeggen twee meldingen van twee mensen hetzelfde.',
-            'De kleuren volgen wie er iets moet doen: bij groen niemand, bij oranje het team zelf, bij rood de stuurgroep. Daarom is rood een verzoek om hulp en geen oordeel over het team.',
+            'Een status helpt pas als hij zegt wat de lezer moet doen. Definieer je elke kleur door wie moet handelen, dan is het een instructie: niemand, het team, de stuurgroep. Dus vraagt rood om hulp en oordeelt het niet.',
           ],
           simpler: [
             'Denk aan een stoplicht dat niemand heeft uitgelegd. De ene automobilist stopt bij oranje, de ander geeft gas. Pas met een afgesproken regel betekent dezelfde kleur voor iedereen hetzelfde.',
@@ -50,7 +50,7 @@ export default {
           ],
           simpler: [
             'Denk aan een lekke band die je een week negeert, omdat je hoopt dat het vanzelf overgaat en niemand de boodschapper wil zijn. Van buiten ziet de auto er prima uit, terwijl de band van binnen steeds platter wordt.',
-            'Denk aan een tankmeter. Meld je bij een kwart tank dat je moet tanken, dan rij je gewoon naar een pomp. Meld je het als de motor sputtert, dan sta je langs de snelweg en is elke keuze duur.',
+            'Denk aan het annuleren van een hotelboeking. Een maand van tevoren krijg je je geld terug en kun je nog opnieuw boeken. Op de dag zelf is de kamer weg en zijn alle keuzes verdwenen.',
           ],
           ask: ['r1'],
         },
@@ -63,7 +63,7 @@ export default {
           ],
           why: [
             'De ontvanger moet snel kunnen kiezen. Eerst het feit en het gevolg, dan een voorstel en een vraag: zo hoeft hij niets zelf uit te zoeken en kan hij meteen ja of nee zeggen.',
-            'Een probleem zonder voorstel laat de ander met een zorg zitten. Met een voorstel en een concrete vraag krijgt hij iets waar hij op kan reageren, dus de kans dat er iets gebeurt is groter.',
+            'Een probleem alleen laat de ander het antwoord zelf bedenken. Een voorstel met een concrete vraag geeft hem iets om ja of nee op te zeggen, en beslissen kost minder moeite dan ontwerpen.',
           ],
           simpler: [
             'Denk aan een bericht aan de huisarts: ik heb sinds gisteren koorts, ik ben bang dat het de longen zijn, ik wil graag een afspraak. Zo’n bericht zegt wat er is, wat het betekent en wat je wilt. De arts hoeft niets uit te vragen.',
@@ -87,7 +87,7 @@ export default {
             'Een percentage afgeronde taken zegt hoeveel er gedaan is, niet of het doel gehaald wordt. Een prognose rekent door naar het einde, en alleen daaraan zie je dat de uitkomst afwijkt.',
           ],
           simpler: [
-            'Denk aan een collega die vraagt of je zijn fout niet doorgeeft. Zeg je vriendelijk dat het nu nog te repareren is, dan snapt hij dat het in zijn voordeel is. Zeg je ruw nee, dan sluit hij zich af.',
+            'Denk aan een vriend die je smeekt zijn partner niets te vertellen over een parkeerboete. Zeg je vriendelijk dat je het begrijpt, maar dat betalen vandaag goedkoop is en de boete alleen maar groeit, dan ziet hij dat het in zijn eigen belang is. Een botte nee laat hem dichtklappen.',
             'Denk aan een marathonloper die zegt dat hij al vijftien kilometer gelopen heeft. Dat is voortgang. De coach vraagt: hoe laat kom je binnen als je dit tempo vasthoudt? Dat is de prognose, en die zegt of je de finish haalt.',
           ],
           ask: ['r3'],
@@ -223,8 +223,8 @@ export default {
             'Een vast vel dwingt je het probleem op één plek te zetten: wat is het doel, waar staan we, wat nu. Wat niet op het vel past, is meestal ook niet nodig voor het besluit.',
           ],
           simpler: [
-            'Denk aan een menukaart van één bladzijde. De gast kiest binnen een paar minuten. Een boek met alle recepten maakt de keuze alleen langzamer. Het stuurgroepstuk is die ene bladzijde.',
-            'Denk aan een boodschappenbriefje met twee kolommen. Links wat je al hebt, rechts wat je nog moet halen. Zo zie je in één oogopslag het verschil. Het A3 doet dat voor een project: links waar je staat, rechts wat er moet gebeuren.',
+            'Denk aan het vertrekbord op een station. Het toont alleen spoor, tijd en vertraging, niet het hele spoorboekje. Een reiziger beslist in een paar seconden. Het stuurgroepstuk is dat bord voor een besluit.',
+            'Denk aan het scherm van een navigatie. Aan de ene kant zie je waar je staat ten opzichte van de route, aan de andere kant de file voor je en de keuzes die je hebt. In één oogopslag zie je de stand en het besluit. Het A3 doet dat voor een project.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -240,7 +240,7 @@ export default {
             'Mensen verzetten zich het hardst tegen wat hen overvalt en in het openbaar gebeurt. Vraag je onder vier ogen wat hen tegenhoudt, dan pas je het voorstel aan voordat iemand zijn gezicht in de zaal moet verdedigen.',
           ],
           simpler: [
-            'Denk aan een verhuizing waarbij je eerst de buren waarschuwt dat er een verhuiswagen komt. Zij hoeven niet te schrikken van een versperde straat en jij krijgt geen ruzie. Nemawashi is die waarschuwing, maar dan voor een voorstel.',
+            'Denk aan iemand die een straatfeest organiseert en eerst aan de buren vraagt wat hen dwarszit: de muziek, de tijden, het parkeren. De bezwaren worden opgelost voordat de vergunning wordt aangevraagd, en niet op het feest geroepen. Nemawashi is dat gesprek, maar dan voor een voorstel.',
             'Denk aan een verjaardag waarvoor je vooraf aan de gasten vraagt of er iets is wat ze niet lusten. Dan ontdek je dat niet pas aan tafel. De vraag wat iemand tegenhoudt doet hetzelfde met een voorstel.',
           ],
           example: {
@@ -258,11 +258,11 @@ export default {
           ],
           why: [
             'Wie slecht nieuws in de zaal hoort, moet meteen reageren zonder na te denken, en dat voelt als een val. Een persoonlijk telefoontje geeft haar tijd om het te verwerken en te bedenken wat ze wil.',
-            'De aandacht in een vergadering zakt naarmate ze langer duurt. Wat bovenaan staat krijgt de scherpste aandacht en de meeste tijd, en de status stond al in het stuk.',
+            'Overleggen lopen vaak uit, dus wat laatst komt, wordt weggedrukt. Mensen zijn ook het scherpst aan het begin. Wat bovenaan staat krijgt de beste aandacht en de meeste tijd; de status stond al in het stuk.',
           ],
           simpler: [
             'Denk aan een arts die een slechte uitslag niet halverwege een drukke wachtkamer meedeelt, maar je eerst uitnodigt voor een rustig gesprek. Je kunt dan nadenken in plaats van schrikken voor iedereen.',
-            'Denk aan een examen waarbij je de moeilijkste vraag het eerst beantwoordt, terwijl je nog scherp bent. De makkelijke vragen kunnen later. Besluiten zijn de moeilijkste vragen van een stuurgroep.',
+            'Denk aan een boer die het zwaarste veldwerk in de koele ochtend doet en de lichte klusjes voor de hete middag bewaart. Besluiten zijn het zware werk van een stuurgroep: ze horen in het frisse begin.',
           ],
           ask: ['r1', 'r2', 'c1'],
         },
@@ -394,7 +394,7 @@ export default {
             'Een verhouding van twee bedragen geeft één getal dat je overal kunt vergelijken. Precies 1 betekent: zoals gepland. Eronder krijg je minder dan je verwachtte, in tijd of in geld.',
           ],
           simpler: [
-            'Denk aan een verhuizing. Je had zes dozen ingepakt moeten hebben, er staan er vier klaar, en je hebt er al een middag aan besteed. Wat gepland was, wat echt klaar is en wat het kostte zijn drie aparte dingen.',
+            'Denk aan het breien van een sjaal voor een deadline. Tot nu toe had je een bepaalde lengte moeten breien, er is een kortere lengte echt af, en je hebt al meer wol verbruikt dan dat stuk nodig had. Wat gepland was, wat echt af is en wat het kostte zijn drie aparte dingen.',
             'Denk aan een bakker die per uur vijftig broden hoort te bakken. Bakt hij er veertig, dan loopt hij achter. Kosten die broden meer meel dan verwacht, dan is het duurder. Twee verhoudingen, twee verschillende vragen.',
           ],
           pictures: [
@@ -417,7 +417,7 @@ export default {
             'Aan het eind is al het geplande werk verdiend, dus EV is gelijk aan PV en de SPI is 1, hoe laat het ook af kwam. De index kijkt naar hoeveel werk er af is, niet naar wanneer.',
           ],
           simpler: [
-            'Denk aan een auto met een snelheidsmeter en een brandstofmeter. De auto kan snel rijden en veel verbruiken, of langzaam en zuinig. Eén groen lampje zegt niet welke van de twee afwijkt.',
+            'Denk aan een fietscomputer. De snelheid zegt hoe hard je rijdt, de hartslag zegt wat het je kost. Je kunt snel en uitgeput zijn, of langzaam en ontspannen. Eén scherm zegt niet welke van de twee afwijkt.',
             'Denk aan een student die altijd te laat inleverde, maar uiteindelijk alle opdrachten gemaakt heeft. Aan het eind staat bij elke opdracht een vinkje. Dat vinkje zegt niets over de datum waarop hij inleverde.',
           ],
           ask: ['r2', 'c1', 'c2'],
@@ -431,10 +431,10 @@ export default {
           ],
           why: [
             'Een gevoel over voortgang is meestal te rooskleurig, want het laatste stuk kost vaak meer dan het lijkt. Een harde regel als “geaccepteerd” laat zien wat echt klaar is en niet wat bijna klaar lijkt.',
-            'Wie EV schat, kan de uitkomst ook ongemerkt mooier maken. Met een afgesproken regel en een tweede persoon die accepteert, is de SPI niet te bespelen.',
+            'Wie de EV schat, kan de uitkomst ongemerkt mooier maken. Met een afgesproken regel en een tweede persoon die accepteert, valt er niets meer te schatten, dus is de SPI veel moeilijker mooi te praten.',
           ],
           simpler: [
-            'Denk aan een bouwvakker die zegt dat de muur voor het grootste deel klaar is. Je ziet hem, maar je weet niet of hij vol zit. Zegt hij: de muur is gekeurd en goedgekeurd, dan weet je het zeker.',
+            'Denk aan een pakketvolger. “Bijna bij je voordeur” telt niet: je hebt het pakket pas als het is bezorgd en getekend. Zo telt een werkpakket pas mee als het is opgeleverd en geaccepteerd.',
             'Denk aan een examen: een half antwoord is geen goed antwoord. De docent geeft pas punten voor wat af is. Zo telt een werkpakket pas mee als het is opgeleverd en goedgekeurd.',
           ],
           example: {
@@ -617,7 +617,7 @@ export default {
             'Die grenzen heten toleranties: de toegestane afwijking van het plan. Voorbeeld: “kosten plus of min 10%, tijd plus twee weken, scope: geen enkel must-have deel mag vervallen”. Bij een budget van 50.000 euro ligt de kostengrens dan op 55.000.\n\nToleranties zijn getrapt: het management boven het project stelt de projecttolerantie vast, de stuurgroep geeft de projectleider per fase een tolerantie, en hij geeft elk team per werkpakket een kleinere. In DMAIC valt zo’n fasegrens samen met de fasepoort.',
           ],
           why: [
-            'Een stuurgroep heeft weinig tijd en moet zich richten op wat het team niet zelf kan beslissen. Afwijkingen binnen de grens kan de projectleider zelf opvangen, dus hoeft de stuurgroep ze niet te zien.',
+            'Senior mensen hebben weinig aandacht te besteden. Met een grens kan de projectleider afwijkingen opvangen waarvan de gevolgen binnen blijven wat de stuurgroep al had afgesproken te dragen. Pas een afwijking daarbuiten vraagt haar besluit.',
             'Een grens maakt vooraf duidelijk wanneer iets voor de stuurgroep is en wanneer niet. Zo hoeft de projectleider niet elke keer te raden of hij moet bellen.',
           ],
           simpler: [
@@ -645,7 +645,7 @@ export default {
           ],
           simpler: [
             'Denk aan een tankbeurt: je ziet de brandstofmeter nog op de helft staan, maar je rekent uit dat je er niet meer mee thuiskomt. Dan tank je nu, niet pas als de motor stopt.',
-            'Denk aan een winkelmand. Je betaalt voor elk artikel meer dan op het etiket stond. Gaat dat zo door, dan kun je uitrekenen wat de hele mand gaat kosten voordat je bij de kassa bent.',
+            'Denk aan een taxameter. Hij rekent per kilometer al meer dan de offerte zei. Blijft dat tarief zo doorlopen, dan kun je de eindprijs uitrekenen lang voordat je er bent.',
           ],
           ask: ['r0', 'c2'],
         },
@@ -679,7 +679,7 @@ export default {
           ],
           simpler: [
             'Denk aan een bezoek aan de garage. Zegt de monteur alleen dat het duur wordt, dan sta je met lege handen. Zegt hij wat er kapot is, wat het kost, de twee manieren om het te herstellen en wat hij zou kiezen, dan kun je beslissen.',
-            'Denk aan een rookmelder die nooit is ingesteld: hij gaat af bij een pannenkoek, of hij zwijgt bij echte rook. Pas als je vooraf bepaalt bij hoeveel rook hij moet piepen, heeft het alarm betekenis.',
+            'Denk aan een spamfilter die nooit is afgesteld: óf alles komt bij je binnen, óf belangrijke mail verdwijnt. Pas als je vooraf bepaalt wat spam is, helpt het filter.',
           ],
           example: {
             kind: 'faded',
@@ -847,7 +847,7 @@ export default {
           ],
           why: [
             'Elk verzoek afzonderlijk is klein genoeg om ja op te zeggen, en niemand telt ze bij elkaar op. Zo groeit het werk in kleine stappen die niemand als een besluit voelt.',
-            'Nieuwe mensen brengen nieuwe wensen mee, en een verschuivend doel laat zien dat het project verandert. Dat jij ’s avonds doorwerkt, betekent dat het werk groeit terwijl de planning stilstaat.',
+            'Elk teken is het spoor van een verzoek dat nooit is afgewogen: nieuwe mensen komen met nieuwe wensen, de doelzin schuift mee met het toegevoegde werk, en avondwerk laat zien dat het plan niet meer bij de echte belasting past.',
           ],
           simpler: [
             'Denk aan een bord dat steeds een scheppeltje extra krijgt van de gastheer. Geen scheppeltje is een probleem, maar na een paar rondes is het bord vol en past er niets meer bij. Niemand heeft besloten dat het vol zou raken.',
@@ -868,7 +868,7 @@ export default {
           ],
           simpler: [
             'Denk aan een boodschappenbriefje. Staat erop wat je voor het avondeten nodig hebt, dan zie je meteen dat een bak ijs er niet bij hoort. Zonder briefje koop je alles wat je tegenkomt. De doelzin is dat briefje.',
-            'Denk aan een restaurant waar extra wensen op een bonnetje komen. Kleine wensen handelt de ober af, voor een grote wens loopt hij naar de chef. Zo weet de keuken wat het kost en loopt de bestelling niet vast.',
+            'Denk aan een incheckbalie op een luchthaven. Een raamplaats regelt de medewerker zelf; voor een extra zware koffer roept ze een leidinggevende, die weet wat het kost. Zo is de prijs bekend en loopt de rij niet vast.',
           ],
           ask: ['r1'],
         },
@@ -906,7 +906,7 @@ export default {
           ],
           simpler: [
             'Denk aan een kapper die er gratis een extra masker bij geeft. De klant is blij, maar die minuten komen van de volgende klant, die nu moet wachten. Niemand heeft dat besloten, het schuift gewoon op.',
-            'Denk aan een gezin dat elke week kijkt of de boodschappen nog bij het weekmenu passen. Eén ijsje extra is geen ramp, maar elke week een extra en het budget is op. De weekvraag houdt dat klein.',
+            'Denk aan een databundel op je telefoon. Af en toe een beetje over je bundel gaan kost weinig, maar kijk je nooit naar je verbruik, dan loopt het elke maand op. Wekelijks kijken houdt het klein.',
           ],
           ask: ['r4', 'c0'],
         },
@@ -1048,14 +1048,14 @@ export default {
           title: 'Wie mag wat beslissen',
           teach: [
             'Niet elke wijziging hoeft naar de stuurgroep. Spreek een mandaat (delegated authority) af: wie mag tot welke grens zelf beslissen. Bijvoorbeeld: de projectleider tot twee dagen werk en geen gevolg voor de einddatum; de sponsor, de manager die het project betaalt, tot 10% van het budget; daarboven de stuurgroep.',
-            'Tel goedgekeurde wijzigingen op. Drie keer “klein” kan samen boven de grens van de sponsor uitkomen. Drie goedgekeurde wijzigingen van 2, 3 en 4 dagen zijn samen 9 dagen: ruim boven de twee dagen die de projectleider zelf mocht beslissen.',
+            'Tel goedgekeurde wijzigingen op. Meerdere “kleine” goedkeuringen kunnen samen boven de grens uitkomen van wie ze goedkeurde. Drie goedgekeurde wijzigingen van 2, 3 en 4 dagen zijn samen 9 dagen: ruim boven de twee dagen die de projectleider zelf mocht beslissen.',
           ],
           why: [
             'Beslissen kost tijd van senior mensen. Een grens per persoon houdt kleine besluiten bij wie het werk kent en bewaart de tijd van de sponsor voor wat echt telt.',
             'Elke wijziging afzonderlijk blijft binnen de grens, maar de gevolgen tellen op. Wie alleen per stuk kijkt, ziet pas te laat dat het totaal groter is dan wat iemand mocht beslissen.',
           ],
           simpler: [
-            'Denk aan een gezin: de kinderen geven zelf een tientje uit, de ouders beslissen over honderd euro, en voor een nieuwe auto zit het hele gezin aan tafel. Zo hoeft niet elk snoepje een gesprek te zijn.',
+            'Denk aan een hotelreceptionist die zelf een kleine korting mag geven, terwijl de manager over een grotere beslist en de eigenaar over een heel grote. Zo hoeft niet elk klein gunstje naar boven.',
             'Denk aan pinbetalingen: een koffie is elke keer klein, maar aan het eind van de maand staat er een flink bedrag. Je ziet het pas als je alle kleine bedragen bij elkaar optelt.',
           ],
           ask: ['r2', 'r0'],
@@ -1205,12 +1205,12 @@ export default {
             'De managementreserve (management reserve) is voor wat niemand zag aankomen. Die valt buiten de kostenbasislijn; gebruiken vraagt een besluit van de sponsor. Bronnen verschillen in de details; spreek bij de start af welke reserve waar zit.\n\nVolg hoe snel de risicoreserve opraakt. Is halverwege het werk al 60% verbruikt, dan is de rest waarschijnlijk te krap.',
           ],
           why: [
-            'Bekende risico’s zijn klein en vaak genoeg om in het budget van de projectleider te passen, zodat hij ze zelf kan opvangen. Daarom zit die reserve binnen zijn grens.',
+            'Een bekend risico kun je vooraf benoemen en inschatten, dus de projectleider kan er geld voor opzijzetten en vrijgeven als het zich voordoet. Daarom zit deze reserve binnen het budget waarop hij stuurt.',
             'Het onvoorziene is groot en onzeker, dus het besluit erover hoort bij iemand met meer geld en overzicht dan de projectleider. De verbruikssnelheid van de risicoreserve laat vroeg zien of het budget klopt.',
           ],
           simpler: [
-            'Denk aan een huishoudpot voor kleine tegenvallers, zoals een kapotte band of een extra verjaardagscadeau. Je weet dat er iets komt en je mag er zelf uit putten zonder te vragen.',
-            'Denk aan een noodfonds bij de bank dat je niet zomaar aanraakt. Voor een lekkend dak heb je de ouders of een lening nodig. En als je potje voor kleine dingen al halverwege het jaar leeg is, weet je dat het te krap bemeten was.',
+            'Denk aan de keukenla waarin een huishouden geld bewaart voor kleine tegenvallers, een kapotte lamp of een vergeten verjaardagscadeau. Je weet dat er iets komt en je mag er zelf uit putten zonder iemand te vragen.',
+            'Denk aan een gezamenlijke spaarrekening waarvoor je allebei akkoord moet geven. Voor een lekkend dak beslis je samen. En is de keukenla al in het voorjaar leeg, dan weet je dat hij te krap bemeten was.',
           ],
           pictures: [
             {
@@ -1232,14 +1232,14 @@ export default {
             'Crashen koopt tijd met geld, fast-tracken met risico, omdat taken die op elkaar wachtten nu zonder elkaars uitkomst starten. Nieuwe mensen moeten eerst ingewerkt worden, en dat kost de tijd van de mensen die al werken.',
           ],
           simpler: [
-            'Denk aan een etentje waarbij de soep het langst duurt. Sla sneller snijden helpt niet, want je kunt pas eten als de soep klaar is. Wie sneller wil zijn, moet de soep versnellen, niet de sla.',
+            'Denk aan een etentje waarbij de soep het langst duurt. De sla sneller snijden helpt niet, want je kunt pas eten als de soep klaar is. Wie sneller wil zijn, moet de soep versnellen, niet de sla.',
             'Denk aan een verhuizing die uitloopt. Extra verhuizers inhuren kost geld, en je moet ze eerst uitleggen waar alles heen moet. Alvast de keuken inpakken terwijl de kamer nog gesleept wordt gaat sneller, maar je moet soms dozen herpakken.',
           ],
           example: {
             kind: 'faded',
-            text: 'Je bent junior Lean-consultant bij een frisdrankfabriek, in een project om een tweede vullijn te verbeteren. Budget 200.000 euro, waarvan 30.000 risicoreserve. Het werk is voor 50% af. Er is 18.000 euro van de risicoreserve verbruikt aan twee late leveringen. Daarnaast loopt de planning twee weken achter op het kritieke pad: eerst de nieuwe sensoren installeren (3 weken), dan de operators trainen (2 weken). De projectleider stelt voor om twee extra monteurs in te huren.',
+            text: 'Je bent junior Lean-consultant bij een frisdrankfabriek, in een project om een tweede vullijn te verbeteren. Budget 200.000 euro, waarvan 25.000 risicoreserve. Het werk is voor 50% af. Er is 20.000 euro van de risicoreserve verbruikt aan twee late leveringen. Daarnaast loopt de planning twee weken achter op het kritieke pad: eerst de nieuwe sensoren installeren (3 weken), dan de operators trainen (2 weken). De projectleider stelt voor om twee extra monteurs in te huren.',
             ask: 'Hoeveel van de risicoreserve is verbruikt, wat zegt dat, en welke optie stel jij voor om tijd te winnen?',
-            reveal: '18.000 / 30.000 = 60% verbruikt bij 50% van het werk: de reserve raakt sneller op dan het werk vordert. Meld dat nu in de status.\n\nVoor de tijd: kijk eerst naar fast-tracken. De training kan deels starten op de sensoren die al hangen, met minder geld en een klein risico op een herhaalsessie. Crashen met twee monteurs kost geld uit een reserve die al krap is, en inwerken kost ook tijd. Leg beide opties met kosten en risico bij de sponsor.',
+            reveal: '20.000 / 25.000 = 80% verbruikt bij 50% van het werk: de reserve raakt sneller op dan het werk vordert. Meld dat nu in de status.\n\nVoor de tijd: kijk eerst naar fast-tracken. De training kan deels starten op de sensoren die al hangen, met minder geld en een klein risico op een herhaalsessie. Crashen met twee monteurs kost geld uit een reserve die al krap is, en inwerken kost ook tijd. Leg beide opties met kosten en risico bij de sponsor.',
           },
           ask: ['r1', 'c1'],
         },
@@ -1359,7 +1359,7 @@ export default {
           ],
           simpler: [
             'Denk aan een huis dat je wilt verbouwen. Staat halverwege vast dat de buurman een flat voor je uitzicht bouwt, dan vraag je je af of de dure serre nog zin heeft. Het bouwplan klopt, maar de reden is weg.',
-            'Denk aan een kaartje voor een concert dat je al hebt gekocht. Of je gaat of niet, het geld is weg. Je vraagt alleen: is de avond mij nog iets waard, nu het regent en ik moet rijden? Alleen wat nog komt telt.',
+            'Denk aan een lange rit. Onderweg vraag je niet hoeveel kilometers je al hebt gereden, alleen of het stuk dat nog voor je ligt de moeite waard is, nu het regent en een weg is afgesloten. De kilometers achter je kun je niet terugrijden.',
           ],
           ask: ['r0'],
         },
@@ -1367,11 +1367,11 @@ export default {
           id: 'sunk',
           title: 'Verzonken kosten en escalatie',
           teach: [
-            'Twee valkuilen houden slechte projecten in leven. Verzonken kosten (sunk costs) zijn kosten die al gemaakt zijn en niet terugkomen. Arkes en Blumer (1985) lieten zien dat mensen die al geïnvesteerd hebben, de kans op succes hoger inschatten.',
+            'Twee valkuilen houden slechte projecten in leven. Verzonken kosten (sunk costs) zijn kosten die al gemaakt zijn en niet terugkomen. Arkes en Blumer (1985) lieten zien dat mensen die al betaald of geïnvesteerd hebben langer doorgaan, ook als het niet meer loont.',
             'Escalatie van commitment (escalation of commitment) is het steeds meer investeren in een gekozen koers omdat je die zelf koos (Staw, 1976). “We kunnen nu niet stoppen, we zitten er al zo diep in.”',
           ],
           why: [
-            'Stoppen maakt de eerdere uitgave tot een verlies, en dat voelt pijnlijker dan een nieuwe uitgave. Daarom wil een brein het bedrag terugverdienen in plaats van opnieuw te rekenen.',
+            'Stoppen maakt het al uitgegeven geld tot een zeker verlies, en dat doet meer pijn dan een nieuwe uitgave van dezelfde omvang. Doorgaan houdt de hoop levend dat je het terugverdient.',
             'Wie een koers koos, voelt zijn eigen oordeel op het spel staan. Meer investeren lijkt dan verstandiger dan toegeven dat de keuze verkeerd was.',
           ],
           simpler: [
@@ -1411,9 +1411,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Je bent junior Lean-consultant bij een groothandel in bouwmaterialen, in een project om het magazijn opnieuw in te delen. Er is 150.000 euro uitgegeven. Afmaken kost nog 90.000 euro. De verwachte besparing was 120.000 euro per jaar, maar omdat de grootste klant vertrekt, is dat nu 70.000 euro per jaar. De businesscase rekent met twee jaar. De sponsor zegt: “We hebben al 150.000 uitgegeven, we gaan dit gewoon afmaken.”',
+            text: 'Je bent junior Lean-consultant bij een groothandel in bouwmaterialen, in een project om het magazijn opnieuw in te delen. Er is 150.000 euro uitgegeven. Afmaken kost nog 80.000 euro. De verwachte besparing was 120.000 euro per jaar, maar omdat de grootste klant vertrekt, is dat nu 60.000 euro per jaar. De businesscase rekent met twee jaar. De sponsor zegt: “We hebben al 150.000 uitgegeven, we gaan dit gewoon afmaken.”',
             ask: 'Is doorgaan nog de moeite waard, en hoe breng je het bij de sponsor?',
-            reveal: 'Alleen de toekomst telt: 70.000 × 2 = 140.000 euro opbrengst tegen 90.000 euro kosten, dus doorgaan levert nog 50.000 euro op. De 150.000 doet niet mee.\n\nDoorgaan is dus verdedigbaar, maar om de goede reden. Zeg onder vier ogen: “Ik denk dat afmaken klopt, maar niet vanwege wat al uitgegeven is. Met de nieuwe cijfers levert het nog 50.000 op. Zullen we ook kijken of een kleinere versie meer oplevert?”',
+            reveal: 'Alleen de toekomst telt: 60.000 × 2 = 120.000 euro opbrengst tegen 80.000 euro kosten, dus doorgaan levert nog 40.000 euro op. De 150.000 doet niet mee.\n\nDoorgaan is dus verdedigbaar, maar om de goede reden. Zeg onder vier ogen: “Ik denk dat afmaken klopt, maar niet vanwege wat al uitgegeven is. Met de nieuwe cijfers levert het nog 40.000 op. Zullen we ook kijken of een kleinere versie meer oplevert?”',
           },
           ask: ['r3', 'c1'],
         },
@@ -1532,7 +1532,7 @@ export default {
           ],
           simpler: [
             'Denk aan een voetbalteam dat voor de wedstrijd kort bij elkaar staat: wie speelt waar, wie is geblesseerd. Geen lange uitleg, alleen wat nu nodig is. Een stand-up is dat korte kringetje.',
-            'Denk aan een bedrijf met een kort dagelijks werkoverleg, een wekelijks overleg van de afdeling en een jaargesprek met de eigenaar. Elk niveau praat over wat daar thuishoort en niet over alles tegelijk.',
+            'Denk aan een schip. De bemanning draagt elke wacht over, de officieren overleggen wekelijks en de kapitein bespreekt om de paar weken de koers met de eigenaar. Elk overleg stelt zijn eigen vraag in zijn eigen tempo.',
           ],
           pictures: [
             {
@@ -1555,7 +1555,7 @@ export default {
           ],
           simpler: [
             'Denk aan een vriendengroep die vraagt: waar gaan we eten? Het gesprek duurt een uur. Vraag je: Italiaan of Thai, stem nu? Dan is het in een minuut klaar. Een besluitpunt als vraag werkt zo.',
-            'Denk aan een school die mededelingen per mail stuurt, zodat de ouderavond over keuzes kan gaan en niet over het voorlezen van mededelingen. Wat je kunt lezen, hoef je niet samen te horen.',
+            'Denk aan een belastingadviseur die je vraagt je papieren vooraf op te sturen. De afspraak kan dan over de keuzes gaan en niet over het voorlezen van bonnetjes. Wat je kunt lezen, hoef je niet samen te horen.',
           ],
           ask: ['r1', 'c1'],
         },
@@ -1571,7 +1571,7 @@ export default {
             'Een actie die niet wordt nagelopen, wordt vanzelf niet gedaan, want niemand merkt het. Wie begint met de acties, laat zien dat afspraken ertoe doen.',
           ],
           simpler: [
-            'Denk aan een boodschappenlijstje na een gesprek thuis: wie haalt wat, wanneer. Niemand wil het hele gesprek teruglezen. Een kort lijstje wordt gebruikt, een lang verslag blijft liggen.',
+            'Denk aan een briefje voor de collega die je tijdens je vakantie vervangt: alleen wat hij moet doen en voor wanneer. Niemand wil het hele verhaal. Een kort briefje wordt gebruikt, een lang verslag blijft in de la liggen.',
             'Denk aan de afspraak om de volgende week de gootsteen te repareren. Als niemand de week erna vraagt of het gedaan is, blijft de lekkage bestaan. Een korte vraag aan het begin houdt de belofte levend.',
           ],
           example: {
@@ -1593,7 +1593,7 @@ export default {
           ],
           simpler: [
             'Denk aan een buurtvereniging waar elke week een vergadering is. Wie al twee verenigingen heeft, zegt vaak af en haakt dan helemaal af. Kijken of een andere vorm past houdt hem erbij.',
-            'Denk aan een schoolreisje waarbij de hele klas steeds in één rij moet wachten op de leerkracht. Het gaat sneller als kleine groepjes zelf voortgaan en alleen samenkomen voor wat echt iedereen aangaat.',
+            'Denk aan een kantoor waar iedereen bij elk telefoongesprek moet meeluisteren, ook bij gesprekken tussen twee mensen. De meesten zitten werkloos terwijl de uren wegtikken. Het werkt beter als alleen wie het aangaat meedoet.',
           ],
           ask: ['r2'],
         },
@@ -1698,7 +1698,7 @@ export default {
           title: 'Sturen zonder baas te zijn',
           teach: [
             'Leidinggeven zonder macht betekent werk gedaan krijgen door mensen die niet aan jou rapporteren. Je team rapporteert aan hun lijnmanager, de baas die hun prioriteiten zet en ze beoordeelt. Je stuurt met wat je hebt: duidelijkheid, hulp en erkenning.\n\nMensen werken aan een project als het hun eigen pijn oplost, als voortgang zichtbaar is, en als hun naam aan het succes hangt. Vraag vroeg: “Wat zou dit project voor jou de moeite waard maken?”',
-            'Een toezegging die standhoudt is klein, concreet en in eigen woorden. Niet “kun je even naar de data kijken?” maar “wat kun je donderdag af hebben?”\n\nLaat ze het hardop zeggen in het teamoverleg en schrijf het op het bord. Check het in het volgende overleg. Mensen houden zich aan beloftes die ze in het openbaar deden; de psycholoog Robert Cialdini noemt dat commitment en consistentie.',
+            'Een toezegging die standhoudt is klein, concreet en in eigen woorden. Niet “kun je even naar de data kijken?” maar “wat kun je donderdag af hebben?”\n\nLaat ze het hardop zeggen in het teamoverleg en schrijf het op het bord. Check het in het volgende overleg. Mensen houden zich vaker aan beloftes die ze in het openbaar deden; de psycholoog Robert Cialdini noemt dat commitment en consistentie.',
           ],
           why: [
             'Jij kunt niemand straffen of belonen met salaris, dus werkt alleen wat de ander zelf wil. Wie ziet wat het hem oplevert, maakt er uit eigen beweging tijd voor vrij.',
@@ -1718,7 +1718,7 @@ export default {
             'Vaak is het het gewone werk, een leidinggevende die van niks weet, of een onduidelijke taak. Help het weg te halen: kleiner stuk, duidelijkere taak, of een belletje naar de lijnmanager voor tijd.\n\nMaak capaciteit aan het begin expliciet: “vier uur per week, dinsdagochtend, afgesproken met je leidinggevende” is beter dan “hij helpt waar hij kan”. Wie voor 20% op je project zit, heeft één dag per week, min overleggen.',
           ],
           why: [
-            'Meestal zit de oorzaak in het gewone werk dat voorgaat, niet in onwil. Een vraag naar het obstakel levert dus de echte reden, terwijl een waarom-vraag een verdediging oproept.',
+            'Vaak zit de oorzaak in het gewone werk dat voorgaat, niet in onwil. Een vraag naar het obstakel levert dus de echte reden, terwijl een waarom-vraag een verdediging oproept.',
             'Een afspraak met uren en een moment is controleerbaar, “waar hij kan” niet. Wie het begin vastlegt, voorkomt dat de leidinggevende later zegt dat hij er nooit van wist.',
           ],
           simpler: [
@@ -1877,7 +1877,7 @@ export default {
           ],
           simpler: [
             'Denk aan twee buren in ruzie over een heg. Praat je eerst met ieder apart, dan vertellen ze eerlijk wat hen dwarszit. Meet je daarna samen de erfgrens op een kadasterkaart, dan beslist de kaart en niet wie het hardst praat.',
-            'Denk aan twee mensen die een huis verkopen. Weet de koper dat hij anders nog maanden in een huurflat zit en de verkoper dat het huis anders leegstaat, dan zoeken ze eerder een prijs. Het gemiddelde van de bieding past meestal bij niemand.',
+            'Denk aan twee mensen die een huis verkopen. Weet de koper dat hij anders nog maanden in een huurflat zit en de verkoper dat het huis anders leegstaat, dan zoeken ze eerder een prijs. Het gemiddelde van de biedingen past meestal bij niemand.',
           ],
           ask: ['r2', 'c0'],
         },
@@ -2021,12 +2021,12 @@ export default {
             'Frederick Brooks liet in The Mythical Man-Month (1975) zien waarom grote teams traag worden. Het aantal communicatielijnen (communication channels) tussen mensen is n × (n − 1) / 2. Bij 4 mensen zijn dat er 6, bij 6 mensen 15, bij 12 mensen al 66.\n\nDe wet van Brooks (Brooks’s law) zegt: extra mensen op een laat softwareproject maken het later. Buiten software geldt het als vuistregel.',
           ],
           why: [
-            'Een klein team hoeft weinig af te stemmen en blijft snel. Wat de werkstromen afzonderlijk niet hoeven te bespreken, moet toch tussen hen bestaan, en dat zijn de naden.',
+            'Een klein team heeft weinig paren om af te stemmen en blijft dus snel. Maar wat de teams van elkaar nodig hebben verdwijnt niet: het verschuift naar de plekken waar hun werk elkaar raakt, de naden.',
             'Elk nieuw teamlid moet met iedereen afstemmen, dus het aantal paren groeit sneller dan het aantal mensen. Dat afstemmen kost tijd die van het werk af gaat.',
           ],
           simpler: [
-            'Denk aan een verhuizing met een kistenploeg, een meubelploeg en een schoonmaakploeg. Elke ploeg werkt snel in zijn eigen hoek. De rommel ontstaat waar de meubelploeg wacht tot de kisten weg zijn: op de overdracht.',
-            'Denk aan een groepsapp. Met vier vrienden is het gezellig, met twaalf lees je honderden berichten en mist iedereen iets. Elk nieuw lid maakt het gesprek zwaarder dan de optelsom van de groep.',
+            'Denk aan een theaterproductie met een decorploeg, een lichtploeg en de acteurs. Elke groep werkt snel in zijn eigen hoek. Het misgaat waar de lichtploeg moet wachten tot het decor klaar is: op de overdracht.',
+            'Denk aan gasten op een feest die elk alle andere gasten willen begroeten. Met een paar gasten is dat zo gebeurd. Naarmate het feest groeit, nemen de begroetingen veel sneller toe dan de gasten, en gaat een groot deel van de avond op aan begroeten.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -2068,7 +2068,7 @@ export default {
             'Elk overleg kost de uren van alle aanwezigen, dus een groot weekoverleg is een dure post. Door alleen de leiders te laten overleggen, houd je de uren voor het werk zelf.',
           ],
           simpler: [
-            'Denk aan een school waar alle leraren elke week drie uur plenair vergaderen. Daar gaan veel lesuren in zitten. Laten ze per vakgroep kort overleggen en komen alleen de voorzitters samen, dan blijft er tijd over voor lesgeven.',
+            'Denk aan een krant waar de hele redactie elke week een lange vergadering heeft. Daar gaan veel uren in zitten. Overlegt elke sectie kort en komen alleen de sectiehoofden samen, dan blijft er tijd over om te schrijven.',
           ],
           example: {
             kind: 'faded',
@@ -2241,7 +2241,7 @@ export default {
           ],
           why: [
             'Bij een risico kun je nog voorkomen of voorbereiden, bij een issue is het al te laat voor voorkomen en moet je oplossen. Daarom heeft elk een eigen lijst en aanpak.',
-            'Zodra het risico gebeurd is, heeft het een eigenaar en een actie nodig in plaats van een kans. Tijdens invoeren verandert er het meest in de praktijk, dus daar komen de meeste problemen boven.',
+            'Een risico is een kans; zodra het gebeurd is, is het een concreet probleem met een eigenaar en een actie nodig. De meeste problemen komen boven in Improve, omdat de oplossing dan voor het eerst in gebruik komt.',
           ],
           simpler: [
             'Denk aan het weerbericht: “morgen kans op regen” is een risico, je neemt een paraplu mee. Staat je gezelschap eenmaal in de stromende regen, dan is het een issue: je moet nu ergens schuilen.',
@@ -2276,7 +2276,7 @@ export default {
             'Als het team het in drie weken niet kon oplossen, ontbreekt iets wat het team niet zelf kan geven: een besluit, geld of een prioriteit. Alleen de sponsor kan dat leveren.',
           ],
           simpler: [
-            'Denk aan een lekkend dak in een huurhuis. Je belt de verhuurder, belt nog eens, en na drie weken is er nog niets. Dan helpt een derde telefoontje niet; je moet naar iemand met de beslissingsmacht, de eigenaar van het pand.',
+            'Denk aan een nieuwe collega die op een laptop wacht. De helpdesk wordt een keer gevraagd, twee keer, en na drie weken is er niets. Een derde verzoek helpt niet: de helpdesk kan de aanschaf niet goedkeuren. Je moet naar wie het budget beheert en kan beslissen.',
           ],
           example: {
             kind: 'worked',
@@ -2296,8 +2296,8 @@ export default {
             'Zichtbaar sluiten laat zien dat de log werkt en houdt hem kort. De vraag dwingt tot één prioriteit met één naam, in plaats van een lijst waar iedereen maar wat uitkiest.',
           ],
           simpler: [
-            'Denk aan een bibliotheek: telt een kwart van de boeken te laat terug, dan werkt het systeem niet. En een kaartenbak met zestig kaarten waarvan niemand weet welke nog gelden, helpt de bezoeker ook niet.',
-            'Denk aan een schoonmaakrooster waar je een klus doorstreept zodra hij klaar is. Het lijstje blijft kort en je ziet vooruitgang. En de vraag “wat is vandaag het meest dringend?” maakt de keuze eenvoudig.',
+            'Denk aan een treinregeling. Rijdt een kwart van de treinen te laat, dan weet je dat het systeem niet werkt, zonder elke trein na te lopen. Het aandeel over de datum zegt hetzelfde over een log.',
+            'Denk aan een mailbox die je elke dag leegmaakt. De paar berichten die overblijven vallen op en je ziet meteen waar een antwoord op moet. Issues zichtbaar sluiten houdt de log net zo helder.',
           ],
           ask: ['r2'],
         },
@@ -2403,7 +2403,7 @@ export default {
           id: 'note',
           title: 'Opties en een advies',
           teach: [
-            'Kom met opties en een advies, niet met een probleem. Een advies is de optie die jij aanraadt, met de reden. Geef twee of drie echte opties, de besluitcriteria die tellen (kosten, tijd, risico, impact op mensen), en de voor- en nadelen. Zet erbij wat er gebeurt als er niet besloten wordt.',
+            'Kom bij de stuurgroep met opties en een advies, niet met een probleem. De stuurgroep is het overleg waarin de sponsor, de manager die het project betaalt, en een paar senior managers de grote besluiten nemen. Een advies is de optie die jij aanraadt, met de reden. Geef twee of drie echte opties, de besluitcriteria die tellen (kosten, tijd, risico, impact op mensen), en de voor- en nadelen. Zet erbij wat er gebeurt als er niet besloten wordt.',
             'Eén A4. Op een goed A4 beslist een manager in tien minuten; een vage vraag kost drie overleggen.',
           ],
           why: [
@@ -2411,7 +2411,7 @@ export default {
             'Beperkte ruimte dwingt jou tot kiezen wat telt. Een lezer die alles op één bladzijde ziet, hoeft niet om meer uitleg te vragen.',
           ],
           simpler: [
-            'Denk aan een ober die vraagt: “Wat wilt u eten?” tegenover “Vis of vlees, ik raad de vis aan”. Bij het tweede kies je in een halve minuut. En ziet u dat de keuken zo sluit, dan weet u dat wachten ook een keuze is.',
+            'Denk aan een reisadviseur die vraagt “Waar wil je heen?” tegenover “Lissabon of Rome, ik raad Lissabon aan, en de aanbieding loopt vrijdag af.” Bij het tweede kies je in een minuut, en je weet dat wachten ook een keuze is.',
             'Denk aan een menukaart van één kantje tegenover een boek met honderd gerechten. Met het kantje bestel je binnen een paar minuten, met het boek zit je er een uur over en vraag je de ober nog van alles.',
           ],
           ask: ['r0', 'c0'],
@@ -2455,12 +2455,12 @@ export default {
             'Niet elk besluit vraagt evenveel zorg. Jeff Bezos van Amazon (aandeelhoudersbrief, 2015) deelde besluiten in als eenrichtingsdeuren, moeilijk terug te draaien, en tweerichtingsdeuren, makkelijk ongedaan te maken. Neem die laatste snel, zo laag mogelijk in de organisatie.\n\nWat misgaat: het besluit dat twee keer genomen wordt, in de stuurgroep (de sponsor en managers) afgesproken en daarna op de gang weer opengebroken. Experts verschillen over consensus; velen kiezen “disagree and commit” (oneens zijn en toch meegaan), een uitdrukking van Intel die Bezos bekend maakte: open discussiëren, daarna draagt iedereen het besluit.',
           ],
           why: [
-            'Uitstel komt zelden door gebrek aan data maar door angst of een onzichtbare tegenstander. De vragen halen de echte voorwaarde of persoon naar voren, zodat je daarop kunt inspelen.',
+            'Uitstel komt vaak door angst om te falen of door een onzichtbare tegenstander, niet door een tekort aan data. De vragen halen de echte voorwaarde of persoon naar voren, zodat je daarop kunt inspelen.',
             'Een omkeerbaar besluit kost bij een fout weinig, dus wachten kost meer dan vergissen. Een besluit dat later weer opengaat, verspilt de tijd van iedereen die al had geknikt.',
           ],
           simpler: [
             'Denk aan iemand die steeds zegt “ik ga erover nadenken” bij een autokoop. Vaak twijfelt hij niet aan de auto maar aan wat zijn partner ervan vindt. Vraag je naar die ander, dan komt het eigenlijke bezwaar op tafel.',
-            'Denk aan het kiezen van een restaurant voor vanavond tegenover het kiezen van een huis. Het eerste kun je morgen anders doen, dus beslis snel. Het tweede ligt jaren vast, dus neem je er de tijd voor.',
+            'Denk aan het verschuiven van een bank tegenover het slopen van een muur. Staat de bank verkeerd, dan schuif je hem morgen terug, dus probeer maar. Een muur zet je niet terug, dus daar neem je de tijd voor.',
           ],
           example: {
             kind: 'worked',
@@ -2592,7 +2592,7 @@ export default {
             'Een tijdslimiet per laag maakt het maximale wachten voorspelbaar: de dagen tellen op. Zonder limiet kan elke laag nog even proberen, en dat is hoe een probleem weken wegzakt.',
           ],
           simpler: [
-            'Denk aan een ziekenhuis met overdrachtsmomenten: de verpleegster meldt aan de arts wat ze niet zelf kan oplossen, en de arts aan de afdelingshoofd. Elke ronde gaat het een stap omhoog, zonder dat iemand hoeft te zoeken.',
+            'Denk aan een scoutingkamp. Elke ochtend melden de patrouilleleiders aan de troepleider wat ze in hun patrouille niet konden oplossen, en de troepleider brengt wat te groot is naar de kampleiding. Elke ronde gaat het een stap omhoog, zonder dat iemand hoeft te zoeken.',
             'Denk aan een klantenservice die zegt: eerste lijn lost het binnen een dag op, tweede lijn binnen twee, anders gaat het naar de manager. Je weet dan dat je klacht uiterlijk na drie dagen bij iemand met macht ligt.',
           ],
           pictures: [
@@ -2619,7 +2619,7 @@ export default {
             kind: 'faded',
             text: 'Je bent junior Lean-consultant bij een netbeheerder, in een programma met drie werkstromen. Problemen blijven nu weken liggen: een planner meldt in de stand-up dat hij geen toegang heeft tot het nieuwe systeem, en vier weken later staat het er nog. De sponsor hoort het pas in de stuurgroep. De projectleider vraagt je om een voorstel.',
             ask: 'Hoe richt je het in, met welke escalatieregel, en wat zie je op de borden?',
-            reveal: 'Drie lagen. Tier 1: de stand-up per werkstroom, om 08:30. Tier 2: om 09:00 een kwartier met de projectleider en de werkstroomleiders, alleen voor wat tier 1 niet kon oplossen. Tier 3: twee keer per week een kwartier met de sponsor.\n\nEscalatieregel: één werkdag op tier 1, twee op tier 2. Het toegangsprobleem had dan na drie werkdagen bij de sponsor gelegen. Op de borden: open issues met eigenaar en ouderdom, rood als ze de regel overschrijden, en elk antwoord van een hogere laag.',
+            reveal: 'Drie lagen. Tier 1: de stand-up per werkstroom, om 08:30. Tier 2: om 09:00 een kwartier met de projectleider en de werkstroomleiders, alleen voor wat tier 1 niet kon oplossen. Tier 3: twee keer per week een kwartier met de sponsor.\n\nEscalatieregel: één werkdag op tier 1, één op tier 2. Het toegangsprobleem was dan na twee werkdagen bij de sponsor aangekomen, bij het eerstvolgende van de twee wekelijkse momenten, en niet pas na vier weken. Op de borden: open issues met eigenaar en ouderdom, rood als ze de regel overschrijden, en elk antwoord van een hogere laag.',
           },
           ask: ['r3'],
         },
@@ -2635,7 +2635,7 @@ export default {
             'Wie bij een escalatie wordt aangekeken alsof hij faalde, houdt problemen voortaan voor zich. Dan merkt de leiding ze pas als ze groot zijn, en dat maakt ze duurder.',
           ],
           simpler: [
-            'Denk aan een meldpunt voor kapotte straatlantaarns. Krijg je nooit bericht terug, ook geen “dit doen we niet”, dan meld je de volgende keer niets meer. Een nee met reden houdt het meldgedrag in stand.',
+            'Denk aan een ideeënbus voor personeel. Hoor je nooit iets terug, ook geen “dit doen we niet”, dan doe je geen suggesties meer. Een antwoord met een reden, ook een nee, houdt de ideeën op gang.',
             'Denk aan een kind dat iets kapotmaakt en een uitbrander krijgt. De volgende keer verstopt het de scherven. Reageert de ouder rustig, dan komt het kind de volgende keer meteen zeggen dat er iets stuk is.',
           ],
           ask: ['r1', 'r2', 'c1'],
@@ -2762,7 +2762,7 @@ export default {
             'Praten met je gelijke houdt het gesprek op één hoogte, zodat niemand zich onder druk gezet voelt. Een vaste termijn maakt het omhoog gaan een afspraak in plaats van een dreiging.',
           ],
           simpler: [
-            'Denk aan twee voetbalclubs met een geschil over een speler. De trainers praten eerst met elkaar, daarna de secretarissen, daarna de voorzitters. Belt de voorzitter meteen de trainer van de ander, dan voelt die zich overvallen.',
+            'Denk aan twee winkeliers met een geschil over een gedeelde luifel. Eerst praten de medewerkers, dan de filiaalmanagers, dan de eigenaren. Belt de ene eigenaar meteen de medewerker van de andere winkel, dan voelt die zich overvallen.',
           ],
           pictures: [
             {
@@ -2779,7 +2779,7 @@ export default {
             'Ken het contract, of vraag iemand die het kent. Veel contracten hebben een boeteclausule (penalty clause): een vooraf afgesproken bedrag bij te late levering, vaak een percentage per week met een maximum. In het Nederlands recht heet dat een boetebeding (BW 6:91–6:94); een rechter kan een buitensporige boete matigen, en de details verschillen per contract.\n\nBereken de boete zo: aantal weken te laat × percentage per week, en controleer het maximum.',
           ],
           why: [
-            'Een boete vooraf afspreken voorkomt een ruzie achteraf over de schade, maar bedoeld is hij als prikkel. Wie weet hoe hij berekend wordt, kan er rustig over praten in plaats van bluffen.',
+            'Een vooraf afgesproken bedrag bespaart je het bewijzen van de werkelijke schade en prikkelt de leverancier om op tijd te leveren. Wie weet hoe het wordt berekend, kan er rustig over praten in plaats van te bluffen.',
           ],
           simpler: [
             'Denk aan een bibliotheekboete van vijftig cent per dag, met een maximum van tien euro. Je weet vooraf wat te laat inleveren kost. Wie het maximum kent, hoeft niet te schrikken en kan zelf uitrekenen wat het wordt.',
@@ -2794,18 +2794,18 @@ export default {
             'Wat misgaat: elke partij houdt een eigen issuelog met een andere waarheid. Of een opdrachtgever die bij elk probleem met het contract zwaait, zodat de leverancier alleen nog het minimum doet.\n\nExperts verschillen over hoe snel je het contract erbij haalt. Velen adviseren: eerst samen oplossen, het contract als vangnet. Een scherpe vraag aan de leverancier: “Wat heb jij van ons nodig om deze datum te halen?”',
           ],
           why: [
-            'Het recht wil dat de ander eerst een eerlijke kans krijgt, behalve als de datum vaststond. Een fout in de brief of de termijn kan de hele boete laten vervallen, dus laat je het door vakmensen doen.',
+            'Het recht wil dat de ander eerst een laatste kans krijgt, behalve als de datum vaststond. Een foute brief of termijn kan betekenen dat de leverancier niet in verzuim is en er geen boete volgt. Laat het vakmensen doen.',
             'Wie bij elk probleem het contract noemt, maakt van een partner een tegenpartij, en die doet alleen wat moet. Samen oplossen houdt de goodwill, en het contract blijft als vangnet.',
           ],
           simpler: [
             'Denk aan een huurder die achterloopt met de huur. De verhuurder stuurt eerst een laatste aanmaning met een termijn voordat hij maatregelen neemt. Stond de huurdatum vast en gebeurde er niets, dan is het al te laat.',
-            'Denk aan een buurman die je heg wil laten snoeien. Begin je met “volgens de gemeentelijke verordening ben je verplicht”, dan doet hij het maar net. Vraag je eerst vriendelijk of het kan, dan snoeit hij ruim en jullie blijven vrienden.',
+            'Denk aan een opdrachtgever die bij elke kleine vraag aan een freelance ontwerper het contract aanhaalt. De ontwerper doet dan precies wat er staat en niets extra’s. Wie vriendelijk vraagt, krijgt die extra zorg er ook bij.',
           ],
           example: {
             kind: 'faded',
-            text: 'Je bent junior Lean-consultant bij een voedingsmiddelenfabriek. Een automatiseringsleverancier bouwt een nieuwe verpakkingscel; contractwaarde 400.000 euro, boeteclausule 0,5% per week te laat, maximaal 10%. De cel komt zes weken te laat. De productiemanager wil “meteen de boete eisen” en de directeur van de leverancier bellen. Uit de gezamenlijke issuelog blijkt dat twee van de zes weken komen doordat de fabriek de tekeningen van de vloer te laat aanleverde.',
+            text: 'Je bent junior Lean-consultant bij een voedingsmiddelenfabriek. Een automatiseringsleverancier bouwt een nieuwe verpakkingscel; contractwaarde 250.000 euro, boeteclausule 0,5% per week te laat, maximaal 10%. De cel komt zes weken te laat. De productiemanager wil “meteen de boete eisen” en de directeur van de leverancier bellen. Uit de gezamenlijke issuelog blijkt dat twee van de zes weken komen doordat de fabriek de tekeningen van de vloer te laat aanleverde.',
             ask: 'Hoe hoog zou de boete zijn, en hoe pak je dit aan?',
-            reveal: '6 × 0,5% = 3% van 400.000 = 12.000 euro, ruim onder het maximum van 40.000. Maar twee weken komen door de fabriek zelf. Voor vertraging die de leverancier niet te verwijten is, is geen boete verschuldigd, dus het kan eerder 4 × 0,5% = 2% worden, of 8.000 euro.\n\nVolg de escalatiematrix: eerst de projectleiders, met de gezamenlijke issuelog op tafel. Vraag wat de leverancier nodig heeft om niet verder uit te lopen. Leg het contractdeel bij inkoop. Escaleer pas naar de directeuren als de projectleiders er binnen de afgesproken termijn niet uitkomen.',
+            reveal: '6 × 0,5% = 3% van 250.000 = 7.500 euro, ruim onder het maximum van 25.000. Maar twee weken komen door de fabriek zelf. Voor vertraging die de leverancier niet te verwijten is, is geen boete verschuldigd, dus het kan eerder 4 × 0,5% = 2% worden, of 5.000 euro.\n\nVolg de escalatiematrix: eerst de projectleiders, met de gezamenlijke issuelog op tafel. Vraag wat de leverancier nodig heeft om niet verder uit te lopen. Leg het contractdeel bij inkoop. Escaleer pas naar de directeuren als de projectleiders er binnen de afgesproken termijn niet uitkomen.',
           },
           ask: ['r2', 'c1'],
         },
