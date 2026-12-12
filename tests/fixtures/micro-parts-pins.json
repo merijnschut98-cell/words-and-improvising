@@ -1025,6 +1025,119 @@
       "concentration",
       "fake",
       "choice"
+    ],
+    "pm.intake.ask": [
+      "layers",
+      "dig",
+      "cost",
+      "kpi",
+      "people",
+      "hypo"
+    ],
+    "pm.intake.firsttalk": [
+      "shape",
+      "morepies",
+      "talk",
+      "resist",
+      "leave"
+    ],
+    "pm.intake.problemstatement": [
+      "statement",
+      "strict",
+      "gemba",
+      "isisnot",
+      "traps"
+    ],
+    "pm.intake.issuetree": [
+      "hypo",
+      "tree",
+      "pick",
+      "request",
+      "bias"
+    ],
+    "pm.intake.stakeholders": [
+      "roles",
+      "map",
+      "ask",
+      "resist",
+      "blind"
+    ],
+    "pm.intake.start": [
+      "twotracks",
+      "kickoff",
+      "floor",
+      "rhythm",
+      "resist"
+    ],
+    "pm.intake.contracting": [
+      "meaning",
+      "wants",
+      "half",
+      "hard",
+      "limits"
+    ],
+    "pm.intake.coalition": [
+      "core",
+      "informal",
+      "or",
+      "approach",
+      "debate"
+    ],
+    "pm.intake.done": [
+      "goal",
+      "baseline",
+      "scope",
+      "creep",
+      "accept"
+    ],
+    "pm.intake.charter": [
+      "what",
+      "layout",
+      "a3",
+      "assume",
+      "test"
+    ],
+    "pm.intake.sipoc": [
+      "whatis",
+      "build",
+      "needs",
+      "handover",
+      "trap"
+    ],
+    "pm.intake.phasing": [
+      "stages",
+      "gonogo",
+      "tolerance",
+      "change",
+      "trap"
+    ],
+    "pm.intake.value": [
+      "what",
+      "costs",
+      "benefits",
+      "payback",
+      "trap"
+    ],
+    "pm.intake.proposal": [
+      "what",
+      "scq",
+      "approach",
+      "price",
+      "trap"
+    ],
+    "pm.intake.no": [
+      "flags",
+      "hidden",
+      "reshape",
+      "pushback",
+      "checkpoint"
+    ],
+    "pm.intake.sensitivity": [
+      "sens",
+      "correct",
+      "npv",
+      "tell",
+      "range"
     ]
   }
 }
