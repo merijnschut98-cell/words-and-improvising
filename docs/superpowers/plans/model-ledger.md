@@ -516,4 +516,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Render: eng.joining.arc, metallurgy (transformers.principle skipped: stale build assert) | sonnet | 44 | 36 min | 132k | guards pass (1 arc nl sentence split); uploaded, bytes verified |
 | 2026-12-12 | Render: eng.moulding.cavities, cooling, cycle | sonnet | 33 | 39 min | 124k | all guards pass, no sentence changed; uploaded, bytes verified |
 | 2026-12-12 | Fix stale film eng.transformers.principle | sonnet | 23 | 3 min | 122k | s4 formula replaced by the micro-split wording, asserts updated; reviewed, merged; render next |
-| 2026-12-12 | Review: eng.transformers.principle fix | sonnet | ? | ? | ? | sound; spoken sums in s7 and s9 removed, s4 repeat reworded, s5 sentence split |
+| 2026-12-12 | Review: eng.transformers.principle fix | sonnet | 24 | 4 min | 137k | sound; spoken sums in s7 and s9 removed, s4 repeat reworded, s5 sentence split |
