@@ -5,12 +5,9 @@
     "eng.gridplanning.flex",
     "eng.joining.arc",
     "eng.joining.metallurgy",
-    "eng.mechanics.strength",
-    "eng.mechanics.stress",
     "eng.moulding.cavities",
     "eng.moulding.cooling",
     "eng.moulding.cycle",
-    "eng.power.motors",
     "eng.switchgear.protection",
     "eng.transformers.principle"
   ]

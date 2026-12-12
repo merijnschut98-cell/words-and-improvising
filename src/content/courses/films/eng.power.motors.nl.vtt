@@ -1,0 +1,257 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.694
+Pompen, ventilatoren,
+
+2
+00:00:03.089 --> 00:00:05.747
+transportbanden en compressoren draaien bijna
+
+3
+00:00:05.782 --> 00:00:07.500
+allemaal op een asynchrone motor (induction motor).
+
+4
+00:00:08.125 --> 00:00:11.197
+Hij is robuust, goedkoop en heeft weinig onderhoud nodig.
+
+5
+00:00:12.233 --> 00:00:14.416
+In doorsnede zie je het vaste buitendeel.
+
+6
+00:00:15.112 --> 00:00:19.512
+Dat is de stator, met koperen wikkelingen in de groeven, een set per fase.
+
+7
+00:00:20.489 --> 00:00:22.846
+De stromen in de drie fasen pieken om de beurt,
+
+8
+00:00:23.113 --> 00:00:25.818
+dus het magnetisch veld schuift steeds op en draait rond.
+
+9
+00:00:26.522 --> 00:00:28.612
+Er beweegt niets, en toch draait het veld.
+
+10
+00:00:29.590 --> 00:00:32.379
+Hoe snel hangt af van de netfrequentie en het aantal polen.
+
+11
+00:00:33.048 --> 00:00:35.637
+Dat zijn de magnetische polen die de wikkelingen vormen.
+
+12
+00:00:36.339 --> 00:00:39.091
+Er zijn er 2, 4, 6 of meer.
+
+13
+00:00:40.336 --> 00:00:42.321
+In de stator draait de rotor op de as.
+
+14
+00:00:43.012 --> 00:00:46.971
+Stalen plaatjes met staven erdoor, aan de uiteinden verbonden door ringen,
+
+15
+00:00:47.273 --> 00:00:48.097
+vormen een kooi.
+
+16
+00:00:49.054 --> 00:00:51.867
+Het draaiveld snijdt door de staven en wekt er stroom in op.
+
+17
+00:00:52.549 --> 00:00:56.160
+Die stroom maakt een eigen veld, en zo sleept het veld de rotor mee.
+
+18
+00:00:57.101 --> 00:00:58.355
+Maar hij haalt het veld nooit in.
+
+19
+00:00:58.982 --> 00:01:02.186
+Het verschil heet de slip, meestal 1 tot 5 procent.
+
+20
+00:01:02.923 --> 00:01:04.595
+Daarom heet de motor asynchroon.
+
+21
+00:01:05.607 --> 00:01:08.556
+Zonder slip geen stroom in de staven, en geen koppel.
+
+22
+00:01:09.214 --> 00:01:11.283
+Hoe zwaarder de last, hoe meer slip.
+
+23
+00:01:12.569 --> 00:01:14.612
+Het veld draait met het synchrone toerental (synchronous speed).
+
+24
+00:01:15.283 --> 00:01:18.623
+Dat is 120 keer de frequentie, gedeeld door het aantal polen.
+
+25
+00:01:19.295 --> 00:01:22.952
+Bij 50 hertz en 4 polen komt dat op 1.500 toeren per minuut.
+
+26
+00:01:23.963 --> 00:01:29.107
+Twee polen geven 3.000 toeren, zes polen 1.000 en acht polen 750.
+
+27
+00:01:30.172 --> 00:01:35.640
+Een motor met vier polen draait in werkelijkheid zo’n 1.450 tot 1.480 toeren.
+
+28
+00:01:36.318 --> 00:01:39.313
+Op het plaatje van deze motor staat 1.470.
+
+29
+00:01:40.088 --> 00:01:41.713
+Dat is een slip van 2 procent.
+
+30
+00:01:43.023 --> 00:01:45.624
+Koppel en vermogen hangen samen via het toerental.
+
+31
+00:01:46.278 --> 00:01:49.471
+Bij hetzelfde vermogen hoort een lager toerental bij een groter koppel.
+
+32
+00:01:50.436 --> 00:01:52.607
+Een tandwielkast verlaagt het toerental en
+
+33
+00:01:52.654 --> 00:01:54.778
+verhoogt het koppel in dezelfde verhouding,
+
+34
+00:01:55.034 --> 00:01:55.905
+min zijn verliezen.
+
+35
+00:01:56.594 --> 00:01:58.626
+Langzamer eruit, meer koppel.
+
+36
+00:01:59.616 --> 00:02:05.340
+Onze motor van 30 kilowatt op 1.470 toeren levert zo’n 195 newtonmeter.
+
+37
+00:02:06.013 --> 00:02:07.313
+Dat is zijn nominale koppel.
+
+38
+00:02:08.261 --> 00:02:11.558
+Draait een motor duidelijk langzamer dan het toerental op zijn plaatje,
+
+39
+00:02:11.837 --> 00:02:13.845
+dan draagt hij meer dan zijn nominale belasting.
+
+40
+00:02:15.125 --> 00:02:17.006
+Op het plaatje staat ook de IE-klasse (IE class).
+
+41
+00:02:17.687 --> 00:02:21.391
+Dat is het rendement in klassen, van IE1 tot IE5.
+
+42
+00:02:22.389 --> 00:02:26.998
+In de EU moeten de meeste nieuwe motoren sinds 2021 minstens IE3 zijn,
+
+43
+00:02:27.230 --> 00:02:30.423
+en de grotere sinds 2023 meestal IE4.
+
+44
+00:02:31.404 --> 00:02:34.806
+Een hogere klasse levert het meest op bij motoren die veel uren draaien.
+
+45
+00:02:35.481 --> 00:02:39.928
+Eén procent rendement op een grote motor is dan al duizenden kilowattuur per jaar.
+
+46
+00:02:40.903 --> 00:02:43.991
+Neem een motor die 25 kilowatt aan de as levert.
+
+47
+00:02:44.703 --> 00:02:49.301
+Een oude IE1 haalt zo’n 90 procent en een IE3 93,6.
+
+48
+00:02:49.974 --> 00:02:52.575
+Daardoor neemt de IE3 ruim een kilowatt minder op.
+
+49
+00:02:53.505 --> 00:02:57.813
+Dat scheelt zo’n 6.400 kilowattuur per jaar, bijna duizend euro.
+
+50
+00:02:58.501 --> 00:03:00.382
+De moeite waard als de oude het begeeft,
+
+51
+00:03:00.637 --> 00:03:03.110
+zelden een reden om een gezonde motor te vervangen.
+
+52
+00:03:04.373 --> 00:03:05.604
+Wat valt er in zo’n motor uit?
+
+53
+00:03:06.318 --> 00:03:09.836
+De meeste storingen zitten in de lagers en in de wikkelisolatie.
+
+54
+00:03:10.807 --> 00:03:11.899
+De isolatieklasse (insulation class)
+
+55
+00:03:11.945 --> 00:03:15.672
+geeft de hoogste temperatuur waarvoor de isolatie van de wikkeling is gemaakt.
+
+56
+00:03:16.351 --> 00:03:20.438
+Klasse F, de meest gangbare, staat voor 155 graden.
+
+57
+00:03:21.415 --> 00:03:22.831
+Warmte sloopt isolatie.
+
+58
+00:03:23.526 --> 00:03:27.090
+Een gangbare regel is dat elke 10 graden boven de toegestane
+
+59
+00:03:27.148 --> 00:03:30.329
+temperatuur halveert ruwweg de levensduur van de wikkeling.
+
+60
+00:03:31.345 --> 00:03:35.524
+Lagerproblemen hoor je als gerommel of gejank, en warmte voel je aan de behuizing.
+
+61
+00:03:36.502 --> 00:03:38.580
+Loont het herwikkelen van een doorgebrande motor,
+
+62
+00:03:38.940 --> 00:03:41.622
+of is een nieuwe IE3 over zijn levensduur goedkoper?
+
+63
+00:03:42.321 --> 00:03:43.366
+Experts verschillen.
+
+64
+00:03:44.002 --> 00:03:47.176
+Vraag naar temperatuur, trillingen en starts per uur.
