@@ -2708,22 +2708,107 @@ export default {
       pre: [
         {
           q: 'A project costs €30,000 and yields €2,500 a month. What does that say about the project?',
-          options: ['It pays for itself in about six months', 'It pays for itself in about a year', 'It pays for itself in about two years', 'You need the OEE added before you can work out the payback period'],
+          options: [
+            'It pays for itself in about six months',
+            'It pays for itself in about a year',
+            'It pays for itself in about two years',
+            'You need the OEE added before you can work out the payback period',
+          ],
           answer: 'It pays for itself in about a year',
           why: 'Payback period is the one-off cost divided by the benefits per month: 30,000 / 2,500 = 12 months. Six months or two years is another number; for the sum you do not need the OEE.',
         },
       ],
-      teach: [
-        'A business case is the sum that shows whether a project is worth it: what it costs, what it yields, and how certain that is. For a small improvement project that is often one table, not a report.\n\nAs a junior you don’t make it alone. But you need to understand the sum, because every sponsor asks: “What does it yield?” Preferably in euros.\n\nThe business case belongs to Define and is recalculated at the Analyse tollgate, once the cause is known.',
-        'Split the costs into two kinds. One-off costs you pay once: consultant, training, a new tool. On top of that come costs that stay, such as a licence per year or extra maintenance.\n\nDon’t forget your own people’s time. Two operators four hours a week for eight weeks is 64 hours; they don’t run those hours in production. Many business cases leave that out and look cheaper than they are.',
-        'Benefits are the measurable gain the project brings the organisation, expressed in money where possible. Less scrap: kilos times the material price. Less downtime: hours times what an hour of production is worth. Less overtime: hours times the overtime rate.\n\nBe honest about the difference between real and paper benefits. Two hours less downtime a week only yields money if you can also sell those hours. Otherwise it is capacity, not euros.',
-        'The simplest measure is the payback period: one-off costs divided by the net benefits per month or per year (benefits minus the costs that stay). If a project costs €30,000 and yields €2,500 a month net, it has paid for itself after 12 months.\n\nMany companies use a rule of thumb, such as “under two years”, but that differs by company and sector. Ask the controller: “What payback period do you consider good?”',
-        'Where experts disagree: the payback period ignores what happens after payback and how certain the benefits are. Finance people therefore often also use net present value, which comes later. For a first conversation the payback period is clear.\n\nA common mistake: adding up benefits that overlap, such as less downtime and more output from the same hours. A sharp question: “On which line of the income statement will I see this?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'What a business case is',
+          teach: [
+            'Say a project costs €30,000 and yields €2,500 every month. Then you already know whether it is worth it. That is a business case: the sum that shows what a project costs, what it yields and how certain that is. For a small improvement project that is often one table, not a report.',
+            'As a junior you do not make it alone, but you must understand the sum: every sponsor asks “What does it yield?”, preferably in euros. The business case belongs to Define, the first step of DMAIC. At the Analyse tollgate, the moment you decide whether you may continue, you recalculate it, now that the cause is known.',
+          ],
+          why: [
+            'A sponsor decides with money. A table with costs, benefits and certainty lets him compare at a glance, without reading a report.',
+            'In Define you still know little about the cause, so the first sum is an estimate. Once the cause is known, you can calculate more precisely.',
+          ],
+          simpler: [
+            'Think of buying a bike to ride to work. You set side by side what it costs and what you save on travel. One simple sum, no thick report, and you can decide with it.',
+            'Think of a route planner. Its first estimate of the travel time is roughly right. As soon as you know there is a traffic jam, it calculates again. A project sum works the same way.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'costs',
+          title: 'What the project costs',
+          teach: [
+            'Take a project with a consultant and a new tool. You split the costs into two kinds. One-off costs you pay once: consultant, training, a new tool. On top of that come costs that stay, such as a licence per year or extra maintenance.',
+            'Do not forget your own people’s time. Two operators four hours a week for eight weeks is 64 hours; they do not run those hours in production. Many business cases leave that out and look cheaper than they are. Count those hours at their hourly rate.',
+          ],
+          why: [
+            'One-off costs count once, costs that stay count every year again. Mix them up and the project looks cheaper or dearer than it is.',
+            'Your own people cost wages and production, even when no invoice arrives. A sum without their hours shows only the invoices.',
+          ],
+          simpler: [
+            'Think of buying a car. You pay the purchase once, but insurance and fuel you pay again and again. Whoever looks only at the purchase price sees just part of what the car costs.',
+            'Think of a house move with help from friends. It costs you no money, but those friends do not work that day. Their time is the bill nobody sees.',
+          ],
+          ask: ['r3', 'r5'],
+        },
+        {
+          id: 'benefits',
+          title: 'What the project yields',
+          teach: [
+            'Say a project removes four hours of downtime a week. Benefits are the measurable gain the project brings the organisation, expressed in money where possible. Less scrap: kilos times the material price. Less downtime: hours times what an hour of production is worth. Less overtime: hours times the overtime rate.',
+            'An hour of production is worth what is left after the variable costs, such as material: the contribution margin, not the revenue. Multiply it by the hours and by the number of production weeks. Be honest about real and paper benefits: two hours less downtime a week only yields money if you can also sell those hours. Otherwise it is capacity, not euros.',
+          ],
+          why: [
+            'Money appears only when something is sold or saved. A freed-up hour nobody buys brings in nothing, while on paper it looks like a saving.',
+            'Part of every euro sold goes to material. Only the part that remains, the contribution margin, is profit the hours really yield.',
+          ],
+          simpler: [
+            'Think of a baker who can bake an hour faster. If no customers wait for those extra loaves, he has a free hour but no extra money. Only sold bread turns time into profit.',
+            'Think of a roll that sells for three euros. The baker does not keep three euros, because flour and energy come off. What is left is the real contribution per roll.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'payback',
+          title: 'The payback period',
+          teach: [
+            'If a project costs €30,000 and yields €2,500 a month net, it has paid for itself after 12 months. The simplest measure is the payback period: one-off costs divided by the net benefits per month or per year (benefits minus the costs that stay). This is how you work it out: first add up the one-off costs, then the benefits per month, subtract the costs that stay, and divide.',
+            'Many companies use a rule of thumb, such as “under two years”, but that differs by company and sector. Ask the controller, the company’s finance specialist: “What payback period do you consider good?”',
+          ],
+          why: [
+            'The payback period says how long your money is tied up before it returns. That is what a sponsor wants to know, because in a short time little can go wrong.',
+            'Every company has its own risks and return demands. So a limit that is fine for one company is too long for another.',
+          ],
+          simpler: [
+            'Think of a solar panel on your roof. You divide what it cost by what you save on electricity each month, and you know after how many months it has paid for itself. After that every month is profit.',
+            'Think of how long you are willing to wait for your money. One person waits a year, another three. So ask what the controller of the company considers a good waiting time.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a packaging plant a changeover project costs €45,000 one-off: consultant €30,000, quick-change tooling €10,000 and 100 operator hours at €50 = €5,000. The project cuts downtime by 6 hours a week. The plant can sell everything it makes, and an hour of production yields €400 contribution margin (revenue minus variable costs).\n\nBenefits: 6 × €400 = €2,400 a week; over 46 production weeks that is €110,400 a year. Payback period: €45,000 / €110,400 = 0.41 years, about 5 months.\n\nYou still ask the controller: can we really sell those extra hours? If not, it is capacity, not money.',
+          },
+          ask: ['r0', 'r6'],
+        },
+        {
+          id: 'trap',
+          title: 'What payback does not say',
+          teach: [
+            'Where experts disagree: the payback period ignores what happens after payback and how certain the benefits are. Finance people therefore often also use net present value, which you learn in the last lesson of this module. For a first conversation the payback period is clear.',
+            'A common mistake: adding up benefits that overlap, such as less downtime and more output from the same hours. Then you count one hour twice. A sharp question: “On which line of the income statement will I see this?” (The income statement shows what a company earns and spends.)',
+          ],
+          why: [
+            'A short payback says nothing about what follows. Two projects with the same time can go on very differently afterwards.',
+            'A gain you cannot point to on a line of the income statement probably exists only in the sum. The question forces you to tie the benefit to real money.',
+          ],
+          simpler: [
+            'Think of two cars that are both paid back within three years. One keeps running for ten more years, the other falls apart. The payback period does not see that difference.',
+            'Think of a receipt you add up twice because two lines are about the same item. The total is wrong. Ask where the euro really lands on the account and you see it at once.',
+          ],
+          ask: ['r7', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a packaging plant a changeover project costs €45,000 one-off: consultant €30,000, quick-change tooling €10,000 and 100 operator hours at €50 = €5,000. The project cuts downtime by 6 hours a week. The plant can sell everything it makes, and an hour of production yields €400 contribution margin (revenue minus variable costs).\n\nBenefits: 6 × €400 = €2,400 a week; over 46 production weeks that is €110,400 a year. Payback period: €45,000 / €110,400 = 0.41 years, about 5 months.\n\nYou still ask the controller: can we really sell those extra hours? If not, it is capacity, not money.',
-      },
       said: 'What you hear in projects: “That easily yields a hundred grand.” Then ask: “Show me the sum.”',
       recall: [
         {
@@ -2735,7 +2820,12 @@ export default {
         },
         {
           q: 'A project saves 4 hours of downtime a week. The sponsor books that straight away as a saving of 4 × €350. When is that right?',
-          options: ['When downtime ends below five percent of production time afterwards', 'When the factory can also sell the extra production hours', 'When the project has paid back within a year', 'When the controller puts the hours on the profit and loss account'],
+          options: [
+            'When downtime ends below five percent of production time afterwards',
+            'When the factory can also sell the extra production hours',
+            'When the project has paid back within a year',
+            'When the controller puts the hours on the profit and loss account',
+          ],
           answer: 'When the factory can also sell the extra production hours',
           why: 'Less downtime only earns money if you can sell the hours it frees up; otherwise it is capacity, not euros. Whether downtime ends below five percent, whether it pays back fast or whether the controller books the hours says nothing about that.',
         },
@@ -2748,9 +2838,77 @@ export default {
         },
         {
           q: 'A business case counts the consultant and the tooling. The project also needs two operators four hours a week for eight weeks, but that is not mentioned. Which item is missing?',
-          options: ['The consultant’s days, which are in the proposal', 'Tooling the team already has in house', 'The 64 hours of the own operators', 'Costs that keep running after the start'],
+          options: [
+            'The consultant’s days, which are in the proposal',
+            'Tooling the team already has in house',
+            'The 64 hours of the own operators',
+            'Costs that keep running after the start',
+          ],
           answer: 'The 64 hours of the own operators',
           why: 'Two operators × 4 hours × 8 weeks is 64 hours that do not run in production. Many business cases leave out the time of their own people and so look cheaper than they are.',
+        },
+        {
+          q: 'A sponsor asks what a business case for a small improvement project shows. Which things belong in it? Select all that apply.',
+          kind: 'all',
+          options: ['What the project yields', 'Which shift likes the project', 'How certain costs and benefits are', 'What the project costs'],
+          answers: ['What the project yields', 'How certain costs and benefits are', 'What the project costs'],
+          why: 'A business case puts costs, benefits and certainty side by side. What a shift likes does not count in the sum.',
+        },
+        {
+          q: 'Match each item to the kind of cost or the place where you put it in the sum.',
+          kind: 'match',
+          pairs: [
+            ['A consultant or training', 'One-off costs'],
+            ['A licence per year', 'Costs that stay'],
+            ['Two operators four hours a week', 'Own people’s time, to be counted'],
+          ],
+          why: 'You pay a consultant once, a licence runs on. The hours of your own operators are on no invoice, but they do cost production.',
+        },
+        {
+          q: 'Put the steps of the payback period in the right order.',
+          kind: 'order',
+          items: [
+            'Add up the one-off costs',
+            'Work out the benefits per month',
+            'Subtract the costs that stay: those are the net benefits',
+            'Divide the one-off costs by the net benefits',
+          ],
+          why: 'First the costs, then the benefits, then you take off the costs that stay for the net benefits, and only then do you divide. Otherwise you divide by too large a number.',
+        },
+        {
+          q: 'A colleague adds up “less downtime” and “more output from the same hours” as two benefits. What is the problem?',
+          options: [
+            'The two benefits come from the same hours, so you count them twice',
+            'The benefits are not in the same unit, so you may not add them up',
+            'More output is not a benefit, less downtime is',
+            'The controller approves benefits from one source',
+          ],
+          answer: 'The two benefits come from the same hours, so you count them twice',
+          why: 'Less downtime and more output are two sides of the same hour. Adding them makes the project look better than it is.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Your sponsor asks: “What does the project yield?” What is the best first answer?',
+          options: [
+            'A sum in euros: what it costs, what it yields and how certain that is',
+            'I know after the pilot, so I will not name a number yet',
+            'A lot, because the shifts will soon run a good deal more smoothly',
+            'A report of twenty pages with the possible effects',
+          ],
+          answer: 'A sum in euros: what it costs, what it yields and how certain that is',
+          why: 'The sponsor wants to see the business case: a short sum with costs, benefits and certainty. A vague answer or a thick report does not help him decide.',
+        },
+        {
+          q: 'Which question helps you recognise a paper benefit in the business case?',
+          options: [
+            'On which line of the income statement will I see this?',
+            'How many people think this project is a good idea?',
+            'How long will it take before the consultant is done?',
+            'Which department proposed the project?',
+          ],
+          answer: 'On which line of the income statement will I see this?',
+          why: 'A real benefit leaves a trace in the company’s figures. If you cannot point to a line, it is probably capacity or counted twice.',
         },
       ],
       situation: {
@@ -2777,10 +2935,22 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds how you work out the payback period of an improvement project.',
       terms: [
-        { term: 'Business case', def: 'The sum that shows whether a project is worth it: costs, benefits and how certain they are.' },
-        { term: 'One-off costs', def: 'Costs you incur once, such as consultant, training or tooling.' },
-        { term: 'Benefits', def: 'The measurable gain the project brings the organisation, expressed in money where possible.' },
-        { term: 'Payback period', def: 'One-off costs divided by the net benefits per month or year: how long until the project pays for itself.' },
+        {
+          term: 'Business case',
+          def: 'The sum that shows whether a project is worth it: costs, benefits and how certain they are.',
+        },
+        {
+          term: 'One-off costs',
+          def: 'Costs you incur once, such as consultant, training or tooling.',
+        },
+        {
+          term: 'Benefits',
+          def: 'The measurable gain the project brings the organisation, expressed in money where possible.',
+        },
+        {
+          term: 'Payback period',
+          def: 'One-off costs divided by the net benefits per month or year: how long until the project pays for itself.',
+        },
       ],
     },
     {
@@ -2790,33 +2960,128 @@ export default {
       pre: [
         {
           q: 'After an intake at a dairy plant you write a proposal. How do you open the first page?',
-          options: ['With the team’s CVs and the firm’s references', 'With the client’s situation and problem, in his own words', 'With the price and the payment terms, so it is clear at once what it costs', 'With the firm’s method and how it has worked before'],
+          options: [
+            'With the team’s CVs and the firm’s references',
+            'With the client’s situation and problem, in his own words',
+            'With the price and the payment terms, so it is clear at once what it costs',
+            'With the firm’s method and how it has worked before',
+          ],
           answer: 'With the client’s situation and problem, in his own words',
           why: 'After the first page the client must know you understand his problem. CVs, price and method are about you; they come later, after his own story is given back.',
         },
       ],
-      teach: [
-        'A proposal is the document in which you offer the client an approach, a result and a price. It follows the intake and often forms the basis of the assignment.\n\nA good proposal is short, often three to five pages. After the first page the client must know: they understand my problem, this is what they will do, this is what it yields, and this is what it costs.',
-        'A well-known structure for the opening is SCQ: situation, complication, question; your answer follows. Barbara Minto describes it in The Pyramid Principle. Situation: “You deliver 92% of orders on time.” Complication: “Customers demand 98%, and two large customers threaten to leave.” Question: “How do you reach 98% within a year?”\n\nUse the words the client used in the intake. Then he recognises his own story.',
-        'Next: the approach in phases, with what you deliver per phase; what you need from the client (people, data, time); team; plan; price; and assumptions. Make the approach concrete: “weeks 1 to 3: baseline and diagnosis on lines 2 and 3”, not “a thorough analysis”.\n\nOffer options where you can: a small and a large variant. Then the client’s question is no longer “yes or no?” but “which one?”',
-        'There are two common pricing forms. With a fixed price the client pays an agreed amount for an agreed result; the risk of overrun lies with the firm, which therefore often adds a margin. With time and materials the client pays for the hours worked.\n\nA fixed price gives the client certainty but needs a sharp scope. Time and materials is flexible, but the client carries the risk.',
-        'Where experts disagree: some advisers argue for value-based pricing, a price based on what the result is worth to the client, sometimes a share of the measured savings. Others find that hard to measure and a source of disputes.\n\nA common mistake: a proposal that is mostly about the firm. A sharp test: count how often “we” appears and how often the client’s name does. And read it to your sponsor before it is sent officially; surprises don’t belong in a proposal.',
+      parts: [
+        {
+          id: 'what',
+          title: 'What a proposal is',
+          teach: [
+            'Say that after the intake at a dairy plant the client says: “Just send a proposal.” A proposal is the document in which you offer the client an approach, a result and a price. It follows the intake and often forms the basis of the assignment. In DMAIC it belongs to Define, the first step.',
+            'A good proposal is short, often three to five pages. After the first page the client must know: they understand my problem, this is what they will do, this is what it yields, and this is what it costs.',
+          ],
+          why: [
+            'A client reads a proposal between other things. What is not clear in the first minute is not read or not understood.',
+            'Four questions decide whether he says yes: do they get me, what will they do, what does it yield, what does it cost. If the first page answers them, the rest only has to support it.',
+          ],
+          simpler: [
+            'Think of a leaflet in your letterbox. What you do not grasp in a few seconds goes in the paper bin. A proposal must say just as quickly what it is about.',
+            'Think of a cook showing you a menu. You want to know what you get, what it costs and whether he understands what you feel like eating. If that is at the top, you read on.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'scq',
+          title: 'The opening in three sentences',
+          teach: [
+            'A good proposal does not start with yourself but with the client’s problem. For that you use SCQ: situation, complication, question; your answer follows. Barbara Minto describes this structure in The Pyramid Principle. Situation: “You deliver 92% of orders on time.” Complication: “Customers demand 98%, and two large customers threaten to leave.” Question: “How do you reach 98% within a year?”',
+            'Use the words the client used in the intake. Then he recognises his own story and knows you listened.',
+          ],
+          why: [
+            'The situation is something the client already agrees with. That puts him in a nodding mood, so the complication, the problem, becomes a shared worry instead of an attack.',
+            'A client trusts his own words. If he hears them back, he sees that you understand the problem the way he sees it.',
+          ],
+          simpler: [
+            'Think of a doctor who starts with: “You have had trouble with your knee for weeks, and walking no longer works.” You nod, and then listen openly to what he proposes. First your story, then his answer.',
+            'Think of a friend who uses your own words when he sums up your problem. You feel heard. A different word can already give the feeling that he is solving another problem.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'approach',
+          title: 'The approach and options',
+          teach: [
+            'After the opening comes the approach in phases, with what you deliver per phase. Make the approach concrete: “weeks 1 to 3: baseline and diagnosis on lines 2 and 3”, not “a thorough analysis”. Also say what you need from the client (people, data, time), who is in the team, what the plan is and which assumptions you make.',
+            'Offer options where you can: a small and a large variant. If a client hesitates over a large proposal of twenty consulting days, add a small variant with only the diagnosis. Then his question is no longer “yes or no?” but “which one?”',
+          ],
+          why: [
+            'A vague approach can be read differently by every client and leads later to a quarrel about what was promised. Weeks and places can be checked.',
+            'With one proposal the client chooses between yes and no, and no is the safe choice. With two variants he chooses which fits, and then he often says yes.',
+          ],
+          simpler: [
+            'Think of a builder who says: “I will do the kitchen.” That can mean anything. If he says: “Monday the old one out, Thursday the new one in”, you know what you get and can check it.',
+            'Think of a restaurant with one menu: you take it or you leave. With two menus you choose. The same happens with a proposal that has a small and a large variant.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'After an intake at a dairy plant you write a proposal with your manager. SCQ: “The filling line runs 3 shifts (situation). With more small orders the line now changes over 6 times a day, and the extra volume for a new customer no longer fits (complication). How do you make room for that volume within 4 months without a fourth shift? (question)”\n\nApproach: phase 1 diagnosis (3 weeks), phase 2 pilot on changeover and cleaning (6 weeks). From the client: 2 operators and a shift leader. Two options: diagnosis only, or both phases.\n\nPrice: 20 consulting days at €1,000 with a 15% margin for a fixed price, so €23,000.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'price',
+          title: 'The price: fixed or time-based',
+          teach: [
+            'Say the client wants certainty about the total amount. Then a fixed price fits: the client pays an agreed amount for an agreed result. The risk of overrun lies with the firm, which therefore often adds a margin. With time and materials the client pays for the hours worked.',
+            'A fixed price gives the client certainty, but needs a sharp scope. Time and materials is flexible, but the client carries the risk. You work out a fixed price like this: consulting days times the day rate, plus the margin. Costs you charge separately, such as travel, are not part of that fixed price.',
+          ],
+          why: [
+            'Whoever pays for the overrun watches the overrun most. With a fixed price that is the firm, with time and materials the client. The margin is the price the firm asks for that risk.',
+            'A fixed price only works if both sides see the same scope. If it is vague, every extra question becomes a discussion about what was included.',
+          ],
+          simpler: [
+            'Think of a taxi. A fixed price up front is pleasant, because you know what you pay, even when the driver sits in a traffic jam. On the meter you pay for the jam yourself. That is how the risk shifts.',
+            'Think of a handyman who names a fixed price for a wall. He adds a little for what goes wrong. A clearly described job makes that amount smaller.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'trap',
+          title: 'Value, “we” and the sponsor',
+          teach: [
+            'Where experts disagree: some advisers argue for value-based pricing, a price based on what the result is worth to the client, sometimes a share of the measured savings. Others find that hard to measure and a source of disputes.',
+            'A common mistake: a proposal that is mostly about the firm. A sharp test: count how often “we” appears and how often the client’s name does. Read it to your sponsor before it is sent officially; surprises do not belong in a proposal.',
+          ],
+          why: [
+            'A price by value ties the firm to the result, but needs a measurement both sides agree on. Without it the discussion is about the number instead of the work.',
+            'A sponsor who already knows the proposal can correct mistakes and stands behind it. A surprise in an official document feels to him like a trap.',
+          ],
+          simpler: [
+            'Think of a hairdresser who wants to be paid by how happy you are with your hair. Who measures that, and who decides what happy is? Without that it is a source of quarrels.',
+            'Think of an invitation that is half about the host. The guest does not feel invited. A proposal that only talks about the firm gives the client that same feeling.',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'After an intake at a dairy plant you write a proposal with your manager. SCQ: “The filling line runs 3 shifts (situation). With more small orders the line now changes over 6 times a day, and the extra volume for a new customer no longer fits (complication). How do you make room for that volume within 4 months without a fourth shift? (question)”\n\nApproach: phase 1 diagnosis (3 weeks), phase 2 pilot on changeover and cleaning (6 weeks). From the client: 2 operators and a shift leader. Two options: diagnosis only, or both phases.\n\nPrice: 20 consulting days at €1,000 with a 15% margin for a fixed price, so €23,000.',
-      },
       said: 'What you hear in projects: “Just send a proposal and we’ll look at it.” Better to call first: a proposal nobody expects ends up at the bottom of the pile.',
       recall: [
         {
           q: 'Which opening of a proposal is an SCQ?',
-          options: ['“We are a firm with twenty years of experience in improvement projects in industry.”', '“We propose to work in three phases, with a fixed price per phase and a go/no-go at the end.”', '“You deliver 92% on time, customers demand 98% and two threaten to leave. How do you reach 98% in a year?”', '“You asked for a proposal; here we send our approach and a price quote for the first quarter of the project.”'],
+          options: [
+            '“We are a firm with twenty years of experience in improvement projects in industry.”',
+            '“We propose to work in three phases, with a fixed price per phase and a go/no-go at the end.”',
+            '“You deliver 92% on time, customers demand 98% and two threaten to leave. How do you reach 98% in a year?”',
+            '“You asked for a proposal; here we send our approach and a price quote for the first quarter of the project.”',
+          ],
           answer: '“You deliver 92% on time, customers demand 98% and two threaten to leave. How do you reach 98% in a year?”',
           why: 'SCQ is situation, complication, question: 92% on time, customers demanding 98%, and the question of how to get there. The other openings are about the firm, the approach or the price.',
         },
         {
           q: 'A client wants certainty about the total amount and the scope is sharply described. Which pricing form fits, and who then carries the risk of overrun?',
-          options: ['Time and materials, and the risk lies with the client', 'Time and materials, and the risk lies with the firm', 'Fixed price, and the risk lies with the firm', 'Fixed price, and the risk lies with the client'],
+          options: [
+            'Time and materials, and the risk lies with the client',
+            'Time and materials, and the risk lies with the firm',
+            'Fixed price, and the risk lies with the firm',
+            'Fixed price, and the risk lies with the client',
+          ],
           answer: 'Fixed price, and the risk lies with the firm',
           why: 'With a fixed price the client pays an agreed amount for an agreed result; overrun is for the firm, which therefore often adds a surcharge. With time and materials the client carries that risk.',
         },
@@ -2829,9 +3094,27 @@ export default {
         },
         {
           q: 'A client hesitates over a large proposal of 20 consulting days. What do you add?',
-          options: ['A small variant with just the diagnosis, next to the large one', 'A 10% discount if he signs within a week', 'A second proposal from a fellow firm for comparison', 'An extra page with references from earlier clients'],
+          options: [
+            'A small variant with just the diagnosis, next to the large one',
+            'A 10% discount if he signs within a week',
+            'A second proposal from a fellow firm for comparison',
+            'An extra page with references from earlier clients',
+          ],
           answer: 'A small variant with just the diagnosis, next to the large one',
           why: 'With a small and a large variant the client’s question becomes not “yes or no?” but “which?”. A discount, a competitor or references do not turn the hesitation into a choice.',
+        },
+        {
+          q: 'What must a client know after the first page of your proposal? Select all that apply.',
+          kind: 'all',
+          options: ['How long your firm has existed', 'That you understand his problem', 'What it costs', 'What it yields'],
+          answers: ['That you understand his problem', 'What it costs', 'What it yields'],
+          why: 'After the first page the client knows: they understand my problem, this is what they will do, this is what it yields and this is what it costs. How long a firm has existed tells him nothing yet about his own problem.',
+        },
+        {
+          q: 'Put the steps before sending a proposal in the right order.',
+          kind: 'order',
+          items: ['Write the proposal', 'Count how often “we” and the client’s name appear', 'Read it to your sponsor', 'Send the proposal officially'],
+          why: 'First you write, then you check whether it is about the client, then you hear the sponsor, and only then does it go out officially, so that there is no surprise in it.',
         },
       ],
       situation: {
@@ -2858,10 +3141,22 @@ export default {
       },
       sayIt: 'Explain to a colleague in 60 seconds how you build a proposal, from SCQ to price.',
       terms: [
-        { term: 'Proposal', def: 'The document in which you offer the client an approach, result and price.' },
-        { term: 'SCQ', def: 'Situation, complication, question: an opening that sets out the client’s problem in his words (Minto).' },
-        { term: 'Fixed price', def: 'The client pays an agreed amount for an agreed result; the firm carries the risk of overrun.' },
-        { term: 'Time and materials', def: 'The client pays for the hours actually worked; he carries the risk of overrun.' },
+        {
+          term: 'Proposal',
+          def: 'The document in which you offer the client an approach, result and price.',
+        },
+        {
+          term: 'SCQ',
+          def: 'Situation, complication, question: an opening that sets out the client’s problem in his words (Minto).',
+        },
+        {
+          term: 'Fixed price',
+          def: 'The client pays an agreed amount for an agreed result; the firm carries the risk of overrun.',
+        },
+        {
+          term: 'Time and materials',
+          def: 'The client pays for the hours actually worked; he carries the risk of overrun.',
+        },
       ],
     },
     {
@@ -2871,51 +3166,178 @@ export default {
       pre: [
         {
           q: 'A client wants a project, but nobody on his side has time to take part. What is the most likely outcome?',
-          options: ['A faster project, because the consultant is not distracted by the team', 'A cheaper project, because fewer client hours are booked', 'A report that reads well, but no lasting change', 'Good results, because the sponsor frees people once it is running'],
+          options: [
+            'A faster project, because the consultant is not distracted by the team',
+            'A cheaper project, because fewer client hours are booked',
+            'A report that reads well, but no lasting change',
+            'Good results, because the sponsor frees people once it is running',
+          ],
           answer: 'A report that reads well, but no lasting change',
           why: 'No time from their people is a red flag: the result becomes a report without lasting change, with your name on it. Faster or cheaper is an illusion; freeing people up rarely comes afterwards.',
         },
       ],
-      teach: [
-        'A red flag is a sign at intake that the project will probably fail as set up. The common ones: no sponsor who can decide; the solution is fixed and you’re only asked to sign it off; no time from their people; a goal nobody can measure; a deadline set before anyone knows the problem.\n\nOne flag is normal. Three means the project will probably fail, with your name on it.',
-        'The hardest flag to spot is a hidden agenda: the real reason for the project differs from the one you’re told. “We need this to justify a reorganisation” rarely gets said out loud.\n\nSigns: the conclusion seems decided before the analysis, people avoid the question “what will you do with the result?”, or some departments are left out of the interviews. Ask it directly and kindly: “What decision will this help you make?”',
-        'Reshape before you refuse. Most bad projects have a good one inside. To rescope is to reshape a project into a smaller or different one that can succeed.\n\nOffer a sharper version: “Instead of all four lines in three months, let’s do line 2 in six weeks, with two operators per shift freed up four hours a week. If it works, we scale up.” Smaller scope, real commitment, proof first.',
-        'How to push back: start from their goal, name the risk, then offer an option. “You want shorter lead times by summer. Without anyone from planning involved, I expect we deliver a report, not shorter lead times. That’s not worth your money. What I can propose is…”\n\nNever say “that’s not possible” without an alternative. Experts differ on whether a junior should ever refuse alone; most firms want a partner or manager in that decision.',
-        'If they still insist, put the conditions in writing and agree a checkpoint: a fixed moment to decide whether to continue, stop or rescope. “If the planners aren’t involved by week 4, we stop or rescope.”\n\nWhen you’re unsure whether to say no, involve your own manager before you commit. Saying no well often raises your credibility; clients remember who was honest with them. A sharp question to yourself: “Would I bet my own money that this works?”',
+      parts: [
+        {
+          id: 'flags',
+          title: 'Red flags at intake',
+          teach: [
+            'Say a client wants a project, but nobody on his side has time for it. That is a red flag: a sign at intake that the project will probably fail as set up. The common ones: no sponsor who can decide; the solution is fixed and you’re only asked to sign it off; no time from their people; a goal nobody can measure; a deadline set before anyone knows the problem.',
+            'One flag is normal. Three means the project will probably fail, with your name on it. The sponsor is the manager who pays for the project and stands behind it; without someone who can decide, every decision hangs.',
+          ],
+          why: [
+            'Each flag removes something a project needs: a decider, room to change, time or a measurable goal. Without it the project sinks before it starts.',
+            'One shortage you can often absorb. With three at once too little is left to carry the work, and the outcome falls on the one who put his name under it.',
+          ],
+          simpler: [
+            'Think of building a house. If one wall is missing, you can solve it. If the roof is missing too and nobody may approve the plans, it stops being a house.',
+            'Think of a car with a light on the dashboard. One light can wait. If three are on, you know the trip will probably not end well and you go to the garage first.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'hidden',
+          title: 'The hidden agenda',
+          teach: [
+            'Say a client asks for an analysis “to plan better”, but the director actually wants to justify a reorganisation with it. That is a hidden agenda: the real reason for the project differs from the one you are told. It rarely gets said out loud.',
+            'Signs: the conclusion seems decided before the analysis, people avoid the question “what will you do with the result?”, or some departments are left out of the interviews. Ask it directly and kindly: “What decision will this help you make?”',
+          ],
+          why: [
+            'A hidden agenda is invisible, but its traces are not: a fixed conclusion, an avoided question, a skipped department. Whoever knows those traces can search with purpose.',
+            'An open question about the decision is no accusation. The answer shows what the result will be used for, even when the client first talks around it.',
+          ],
+          simpler: [
+            'Think of a friend who suddenly asks many questions about your holiday. If you notice he is looking for a house for that week himself, his questions make sense at once. The real reason decides what he does with your answer.',
+            'Think of someone who says he is just looking around in a shop. If you kindly ask what he is looking for, you usually hear the real reason.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'reshape',
+          title: 'Reshape before you refuse',
+          teach: [
+            'Say a client wants four lines in three months, without a planner. Reshape before you refuse. Most bad projects have a good one inside. To rescope is to reshape a project into a smaller or different one that can succeed.',
+            'Offer a sharper version: “Instead of all four lines in three months, let’s do line 2 in six weeks, with two operators per shift freed up four hours a week. If it works, we scale up.” Smaller scope, real commitment, proof first.',
+          ],
+          why: [
+            'A smaller project with a real commitment has more chance than a big one with a vague one. It delivers proof quickly, and proof convinces the client more than your opinion.',
+            'A bare refusal leaves the client empty-handed with the same wish. An offer gives him a way to go on after all.',
+          ],
+          simpler: [
+            'Think of a friend who wants to convert the whole attic while nobody has time. You do not say no, you suggest doing one room first. If that works, you go on.',
+            'Think of a cook asked to feed two hundred guests with one stove. He starts with a trial evening for a small group. Then everyone knows whether it works.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A machine builder asks you to “halve lead times (the weeks from order to delivery) across the whole plant in three months”. There is no time budgeted for their people, and the director will be away for half that period. One product family (a group of similar products made the same way) accounts for 35% of volume and now has a lead time of 6 weeks.',
+            ask: 'Which red flags do you see, and how do you reshape the project?',
+            reveal: 'Red flags: no sponsor present, no time from their people, unrealistic scope. Three flags: as it stands, it will probably fail.\n\nReshape instead of refusing: one product family, eight weeks, a named deputy sponsor, and 4 hours a week from the planner and one team lead. Target: lead time for that family from 6 to 4 weeks. If the director agrees, the result becomes the case for the rest of the plant.',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'pushback',
+          title: 'Pushing back in three steps',
+          teach: [
+            'How to push back: start from their goal, name the risk, then offer an option. “You want shorter lead times by summer. Without anyone from planning involved, I expect we deliver a report, not shorter lead times. That’s not worth your money. What I can propose is…”',
+            'Never say “that’s not possible” without an alternative. Experts differ on whether a junior should ever refuse alone; most firms want a partner (the most senior adviser of the firm) or manager in that decision.',
+          ],
+          why: [
+            'If you start from their goal, you stand on the same side. The risk then sounds like concern for their result and not like an excuse to do nothing.',
+            'An option turns a refusal into a next step. Whoever only says “no” leaves the client with his problem, and he looks elsewhere.',
+          ],
+          simpler: [
+            'Think of a friend who wants to join your mountain hike without shoes. You say: you want to reach the top, without shoes it will be your feet, how about these shoes? Goal, risk, option.',
+            'Think of a shopkeeper who says a product is out of stock but points to a nearly identical one. That feels like help, not like a refusal.',
+          ],
+          ask: ['r2', 'r5'],
+        },
+        {
+          id: 'checkpoint',
+          title: 'Conditions and a checkpoint',
+          teach: [
+            'Say the client still insists on his plan. Then put the conditions in writing and agree a checkpoint: a fixed moment to decide whether to continue, stop or rescope. “If the planners aren’t involved by week 4, we stop or rescope.”',
+            'When you’re unsure, involve your own manager before you commit. Saying no well often raises your credibility; clients remember who was honest with them. A sharp question to yourself: “Would I bet my own money that this works?”',
+          ],
+          why: [
+            'A condition on paper is hard to forget or deny. A fixed decision moment forces everyone to check whether the agreement still holds, before the damage is big.',
+            'A client who heard you warn him honestly believes you sooner later on. Your advice then weighs more than that of someone who always says yes.',
+          ],
+          simpler: [
+            'Think of a hike with an agreement: if we are not at the hut by noon, we turn back. You do not decide in the dark, but beforehand, with a map in your hand.',
+            'Think of a friend who honestly says your plan has a risk. If it goes wrong later, you know he said so. You trust such a person sooner next time.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A machine builder asks you to “halve lead times (the weeks from order to delivery) across the whole plant in three months”. There is no time budgeted for their people, and the director will be away for half that period. One product family (a group of similar products made the same way) accounts for 35% of volume and now has a lead time of 6 weeks.',
-        ask: 'Which red flags do you see, and how do you reshape the project?',
-        reveal: 'Red flags: no sponsor present, no time from their people, unrealistic scope. Three flags: as it stands, it will probably fail.\n\nReshape instead of refusing: one product family, eight weeks, a named deputy sponsor, and 4 hours a week from the planner and one team lead. Target: lead time for that family from 6 to 4 weeks. If the director agrees, the result becomes the case for the rest of the plant.',
-      },
       said: 'What you hear in projects: “Can you just put it in a report? Then we can move forward.”',
       recall: [
         {
           q: 'You do an intake at a machine builder and see four signals. Which signal is the strongest red flag for the project?',
-          options: ['The client is sceptical about consultants and wants a trial period first', 'Nobody on the client side can decide whether people are freed up', 'The data is spread over three Excel files and an old system', 'The deadline is six months away and was set after a first look at the data'],
+          options: [
+            'The client is sceptical about consultants and wants a trial period first',
+            'Nobody on the client side can decide whether people are freed up',
+            'The data is spread over three Excel files and an old system',
+            'The deadline is six months away and was set after a first look at the data',
+          ],
           answer: 'Nobody on the client side can decide whether people are freed up',
           why: 'Without someone who can decide on people and resources the project stalls, however good the plan. Scepticism, Excel data and a deadline are awkward but workable; a missing sponsor is not.',
         },
         {
           kind: 'best',
           q: 'At an intake you see three red flags and expect the project to fail. What is your best first move?',
-          options: ['Offer a smaller, sharper version with real commitment', 'First bring in your own manager before you commit to anything', 'Politely refuse, with a short explanation of the risk', 'Agree and adjust after two weeks'],
+          options: [
+            'Offer a smaller, sharper version with real commitment',
+            'First bring in your own manager before you commit to anything',
+            'Politely refuse, with a short explanation of the risk',
+            'Agree and adjust after two weeks',
+          ],
           answer: 'Offer a smaller, sharper version with real commitment',
           close: 'First bring in your own manager before you commit to anything',
           why: 'Rebuild before you refuse: a smaller scope with real commitment gives the project a chance. Bringing in your manager is also good and wins when you are junior and unsure whether you may make such a counter-offer.',
         },
         {
           q: 'The sponsor wants all lines done in three months and has no planner available. Which reaction follows goal, risk, option?',
-          options: ['“That is not possible in three months: all lines without a planner is not feasible, so let’s talk about it later.”', '“Our method needs a planner; without one we won’t do it, that is simply how we work.”', '“We will do our best, but we cannot promise anything here; we will see how far we get.”', '“You want all lines in three months. Without a planner you get a report. I propose line 2 in six weeks.”'],
+          options: [
+            '“That is not possible in three months: all lines without a planner is not feasible, so let’s talk about it later.”',
+            '“Our method needs a planner; without one we won’t do it, that is simply how we work.”',
+            '“We will do our best, but we cannot promise anything here; we will see how far we get.”',
+            '“You want all lines in three months. Without a planner you get a report. I propose line 2 in six weeks.”',
+          ],
           answer: '“You want all lines in three months. Without a planner you get a report. I propose line 2 in six weeks.”',
           why: 'First name his goal, then the risk, then an option. “That is not possible” without an alternative, the method as an excuse or vague promises give him nothing to answer.',
         },
         {
           q: 'The client holds on to the original plan despite your doubts. What protects you both?',
-          options: ['Starting with an extra consultant so the scope is finished sooner', 'Lowering the rate so the risk for the client is smaller and he approves the project sooner', 'Putting the conditions on paper and agreeing a checkpoint in week 4 to stop or adjust', 'Starting and discussing the conditions orally once they chafe, without recording them'],
+          options: [
+            'Starting with an extra consultant so the scope is finished sooner',
+            'Lowering the rate so the risk for the client is smaller and he approves the project sooner',
+            'Putting the conditions on paper and agreeing a checkpoint in week 4 to stop or adjust',
+            'Starting and discussing the conditions orally once they chafe, without recording them',
+          ],
           answer: 'Putting the conditions on paper and agreeing a checkpoint in week 4 to stop or adjust',
           why: 'If the client holds on, put the conditions on paper and agree a checkpoint: a fixed moment to decide whether you continue, stop or rescope. More people or a lower rate does not solve the risk.',
+        },
+        {
+          q: 'Which signs at an intake can point to a hidden agenda at the client? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The conclusion seems decided before the analysis',
+            'Some departments are left out of the interviews',
+            'The client sends you the requested data on time',
+            'People avoid the question of what they will do with the result',
+          ],
+          answers: [
+            'The conclusion seems decided before the analysis',
+            'Some departments are left out of the interviews',
+            'People avoid the question of what they will do with the result',
+          ],
+          why: 'A fixed conclusion, a skipped department and an avoided question are the traces of a reason other than the stated one. Sending data on time says nothing about this.',
+        },
+        {
+          q: 'The client wants something that cannot succeed as it stands and you push back. Put the steps in the right order.',
+          kind: 'order',
+          items: ['Start from the client’s goal', 'Name the risk', 'Offer an option'],
+          why: 'First the goal, so you stand on the same side, then the risk, and then an option. That turns a refusal into a next step.',
         },
       ],
       situation: {
@@ -2942,10 +3364,22 @@ export default {
       },
       sayIt: 'Explain to your own manager in 60 seconds why you want to reshape a project the client already wants to sign.',
       terms: [
-        { term: 'Red flag', def: 'A sign at intake that the project is likely to fail as set up.' },
-        { term: 'Hidden agenda', def: 'A real reason for the project that differs from the one you are told.' },
-        { term: 'Rescope', def: 'Reshape the project to a smaller or different scope that can actually succeed.' },
-        { term: 'Checkpoint', def: 'An agreed moment to decide whether to continue, stop or rescope.' },
+        {
+          term: 'Red flag',
+          def: 'A sign at intake that the project is likely to fail as set up.',
+        },
+        {
+          term: 'Hidden agenda',
+          def: 'A real reason for the project that differs from the one you are told.',
+        },
+        {
+          term: 'Rescope',
+          def: 'Reshape the project to a smaller or different scope that can actually succeed.',
+        },
+        {
+          term: 'Checkpoint',
+          def: 'An agreed moment to decide whether to continue, stop or rescope.',
+        },
       ],
     },
     {
@@ -2955,29 +3389,119 @@ export default {
       pre: [
         {
           q: 'The controller receives a business case with one number for the benefits: €20,000 a year, a payback of exactly 3 years, the company’s limit. What does the case lack?',
-          options: ['A higher discount rate to soften the number and make the case more certain', 'A second payback period for the costs that stay, such as the annual licence', 'An extra page with the sources of the estimate and the name of the estimator', 'A range: what happens to the payback period if the benefits fall short'],
+          options: [
+            'A higher discount rate to soften the number and make the case more certain',
+            'A second payback period for the costs that stay, such as the annual licence',
+            'An extra page with the sources of the estimate and the name of the estimator',
+            'A range: what happens to the payback period if the benefits fall short',
+          ],
           answer: 'A range: what happens to the payback period if the benefits fall short',
           why: 'One number does not show what happens if an assumption turns out differently. A sensitivity analysis with low, expected and high shows whether the case holds if the benefits fall short.',
         },
       ],
-      teach: [
-        'A sensitivity analysis shows how the outcome changes if an assumption turns out differently. What if the benefits are 25% lower? What if the project starts two months later?\n\nPick the two or three assumptions that matter most and work them through. Often one assumption turns out decisive, for example whether the extra capacity can be sold. That is where your diagnosis should focus. In DMAIC you recalculate it at the Analyse tollgate, once the cause is known.',
-        'People systematically overestimate benefits and underestimate costs and time. Kahneman and Tversky called this the planning fallacy (1979); Bent Flyvbjerg showed with large datasets of projects that optimism bias is widespread and that most large projects overrun.\n\nHis remedy is reference class forecasting: take a reference class, a group of comparable projects, and look at how they really went. Adjust your numbers to that, instead of to your own best guess.',
-        'Finance people often calculate with net present value (NPV). A euro in three years is worth less than a euro now, because you can invest the euro now or because borrowing costs money. So you divide future benefits by (1 + r) to the power of the year.\n\nThe r is the discount rate: the minimum return the company expects. It differs by company; 8 to 10% is common, but ask the controller.',
-        'An example of the sum: investment €100,000, benefits €50,000 a year, three years, discount rate 8%. Year 1: 50,000 / 1.08 = €46,296. Year 2: 50,000 / 1.08² = €42,867. Year 3: €39,692. Together €128,855, minus the investment: NPV about €28,855.\n\nA positive NPV means the project yields more than the minimum return. Let the controller do the sums; you need to understand what the number says.',
-        'Where experts disagree: some find NPV false precision for small improvement projects, because the benefits themselves are uncertain; they use payback with a range. Others want every project compared the same way.\n\nAlways present a range: low, expected, high. A sharp question to ask yourself: “At what setback does this project become a bad idea, and how likely is that?”',
+      parts: [
+        {
+          id: 'sens',
+          title: 'What if it falls short',
+          teach: [
+            'Say a business case states: benefits €20,000 a year, payback of exactly 3 years, the company’s limit. What if the benefits fall short? A sensitivity analysis shows how the outcome changes if an assumption turns out differently. What if the benefits are 25% lower? What if the project starts two months later?',
+            'Pick the two or three assumptions that matter most and work them through. Often one assumption turns out decisive, for example whether the extra capacity can be sold. That is where your diagnosis should focus. In DMAIC you recalculate it at the Analyse tollgate, once the cause is known.',
+          ],
+          why: [
+            'A single number hides how fragile it is. By moving one assumption at a time you see which one hits the outcome most, and that is the one you must check.',
+            'Your time is limited. Working through two or three assumptions shows where research buys the most certainty, instead of checking everything equally thoroughly.',
+          ],
+          simpler: [
+            'Think of a table on four legs. You wobble each leg and see that one is loose. You tighten that one and leave the others alone. That is how you find what matters.',
+            'Think of planning a trip with a tight connection. If the train is a few minutes late, you miss the link. That one change decides your whole trip, so you look mostly there.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'correct',
+          title: 'Correcting optimism with facts',
+          teach: [
+            'Say two earlier projects reached only 80% of their estimated benefits. Then your new estimate is probably too high as well. People systematically overestimate benefits and underestimate costs and time. That is called optimism bias. Kahneman and Tversky called it the planning fallacy (1979); Bent Flyvbjerg showed with large datasets that most large projects overrun.',
+            'His remedy is reference class forecasting: take a reference class, a group of comparable projects, and look at how they really went. Adjust your numbers to that, instead of to your own best guess. If they reached 80%, calculate with 80% of the new estimate.',
+          ],
+          why: [
+            'Whoever makes a plan sees the plan and not the things that go wrong. Earlier projects show what really went wrong, which you do not foresee yourself.',
+            'A sponsor’s estimate is an expectation. The outcome of ten comparable projects is a measurement. A measurement weighs more than an expectation.',
+          ],
+          simpler: [
+            'Think of someone who estimates the job is done in an afternoon. The previous times it took two days every time. So you plan for two days. What happened before predicts better than his good will.',
+            'Think of a friend who always says he will be there in ten minutes and arrives half an hour late every time. You calculate with that delay, not with what he says.',
+          ],
+          ask: ['r3', 'r1'],
+        },
+        {
+          id: 'npv',
+          title: 'Bringing later euros back',
+          teach: [
+            'Say you get a hundred euros today or in three years. Today is better: you can invest it now, or borrowing costs money. That is why finance people often calculate with net present value (NPV): you divide future benefits by (1 + r) to the power of the year. The r is the discount rate: the minimum return the company expects. It differs by company; 8 to 10% is common, but ask the controller.',
+            'An example: investment €100,000, benefits €50,000 a year, three years, 8%. Year 1: 50,000 / 1.08 = €46,296. Year 2: 50,000 / 1.08² = €42,867. Year 3: €39,692. Together €128,855, minus the investment: NPV about €28,855. Positive means: more than the minimum return. Let the controller do the sums; you need to understand what the number says.',
+          ],
+          why: [
+            'A euro that comes later cannot be used now, and you run the risk that it never comes. Discounting puts all euros at the same point in time, so you can add them up fairly.',
+            'The discount rate is the bar the project has to clear. If profit remains after subtracting it, the project beats what the company could otherwise have done with the money.',
+          ],
+          simpler: [
+            'Think of a savings account. An amount you have now grows with interest. An amount you only get later has missed that growth. That is why it is worth something now and less later.',
+            'Think of the difference between a cake now and a cake in three years. You would rather have it now. If you do want it later, it must be bigger. That extra piece is the bar for the project.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'tell',
+          title: 'Answering the finance director',
+          teach: [
+            'Say the finance director asks: “How certain is that payback?” Answer in four steps: work through a setback, say what the payback becomes then, say it depends mainly on those benefits, and propose to start small and measure.',
+            'That is how an uncertain yes becomes a small, smart step: first invest in part and measure, then decide about the rest. You do not give the director an evasive answer, but a number and a plan.',
+          ],
+          why: [
+            'A director who hears “not certain” wonders how bad it can get. A number for the bad case answers that question, and a small trial limits the loss.',
+            'Measuring before you invest everything replaces an estimate with a fact, and does so at a small part of the cost.',
+          ],
+          simpler: [
+            'Think of new shoes you want to buy for a long hike. You first walk a round in them. If they pinch, you have not wasted a large amount. A small trial gives you certainty.',
+            'Think of a friend who asks whether you are sure a restaurant is good. You do not say yes, you say: the reviews are good, but let us first taste one dish.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'An investment in quick-change systems in an injection moulding department costs €60,000. The production manager expects €20,000 of benefits a year, so a payback period of 3 years; the company’s limit is 3 years. Two earlier projects in the plant show that benefits came out about 25% lower than estimated. The finance director asks: “How certain is that 3 years?”',
+            ask: 'Work through the setback and say what you answer the finance director.',
+            reveal: 'With 25% lower benefits: €20,000 × 0.75 = €15,000 a year. Payback period: €60,000 / €15,000 = 4 years, above the limit.\n\nAnswer: “In the expected case 3 years, right on the limit. If the benefits fall short like on the last two projects, 4 years. So it depends mainly on those benefits. Proposal: first convert one machine for €15,000 and measure for three months. Then you know before you invest in the rest.” So an uncertain yes becomes a small, smart step.',
+          },
+          ask: ['r6'],
+        },
+        {
+          id: 'range',
+          title: 'A range, and the disagreement',
+          teach: [
+            'Say an improvement project yields benefits somewhere between €10,000 and €30,000 a year. Where experts disagree: some find NPV false precision for small improvement projects, because the benefits themselves are uncertain; they use payback with a range. Others want every project compared the same way.',
+            'Always present a range: low, expected, high. Low is what happens if the benefits fall short, expected is your best estimate, high is if they exceed it. A sharp question to ask yourself: “At what setback does this project become a bad idea, and how likely is that?”',
+          ],
+          why: [
+            'A number precise to the euro suggests a certainty that is not there. A range shows the uncertainty and lets the sponsor choose what he dares.',
+            'Comparing in the same way makes projects fairly comparable, but is only as precise as the weakest estimate in it. Each side sees something the other misses.',
+          ],
+          simpler: [
+            'Think of a weather forecast. “Tomorrow between ten and twenty degrees” is more honest than “seventeen degrees”. You take a jacket and can prepare.',
+            'Think of two people who both want to calculate a route to the mountain. One calculates to the minute, the other looks at the weather and allows room. Both have a point.',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'An investment in quick-change systems in an injection moulding department costs €60,000. The production manager expects €20,000 of benefits a year, so a payback period of 3 years; the company’s limit is 3 years. Two earlier projects in the plant show that benefits came out about 25% lower than estimated. The finance director asks: “How certain is that 3 years?”',
-        ask: 'Work through the setback and say what you answer the finance director.',
-        reveal: 'With 25% lower benefits: €20,000 × 0.75 = €15,000 a year. Payback period: €60,000 / €15,000 = 4 years, above the limit.\n\nAnswer: “In the expected case 3 years, right on the limit. If the benefits fall short like on the last two projects, 4 years. So it depends mainly on those benefits. Proposal: first convert one machine for €15,000 and measure for three months. Then you know before you invest in the rest.” So an uncertain yes becomes a small, smart step.',
-      },
       said: 'What you hear in projects: “This is a conservative estimate.” Then ask: “Compared with what?”',
       recall: [
         {
           q: 'The business case for quick-change tooling depends mostly on the benefits per year and the start date. Which question does a sensitivity analysis answer here?',
-          options: ['At which disappointing benefits or later start the payback period rises above the limit', 'How satisfied the controller is with the benefits of the project and the pace of the approach', 'What the benefits will be per year, to the euro, so the sponsor has a fixed number', 'Which department profits most from the project and so has to carry the benefits'],
+          options: [
+            'At which disappointing benefits or later start the payback period rises above the limit',
+            'How satisfied the controller is with the benefits of the project and the pace of the approach',
+            'What the benefits will be per year, to the euro, so the sponsor has a fixed number',
+            'Which department profits most from the project and so has to carry the benefits',
+          ],
           answer: 'At which disappointing benefits or later start the payback period rises above the limit',
           why: 'A sensitivity analysis shows how the outcome changes if an assumption turns out differently. You pick the two or three assumptions the case depends on most and work them through.',
         },
@@ -2990,15 +3514,62 @@ export default {
         },
         {
           q: 'The controller discounts the year 3 benefits at 8%: €50,000 / 1.08³. A colleague says that makes the benefits look smaller than they are. What do you answer?',
-          options: ['It spreads the investment evenly over the years, so the costs per year are equal', 'A euro in three years is worth less than a euro now, so you convert back to now', 'The tax authority prescribes that correction for investments above a certain amount', 'It deducts the costs that stay, such as the licence, from the benefits so that the net benefits remain'],
+          options: [
+            'It spreads the investment evenly over the years, so the costs per year are equal',
+            'A euro in three years is worth less than a euro now, so you convert back to now',
+            'The tax authority prescribes that correction for investments above a certain amount',
+            'It deducts the costs that stay, such as the licence, from the benefits so that the net benefits remain',
+          ],
           answer: 'A euro in three years is worth less than a euro now, so you convert back to now',
           why: 'Net present value converts future euros back to today, because you can invest a euro now or because borrowing costs money. Costs that stay are already deducted in the net benefits, and you correct optimism with a reference class of real projects.',
         },
         {
           q: 'Your sponsor estimates the benefits at €40,000 a year. Two earlier projects in the plant achieved only 70% of their estimated benefits. What do you do with his estimate?',
-          options: ['Choose a higher discount rate to cover the uncertainty and make the case more certain', 'Follow his estimate, because he knows the process and the market best', 'Extend the term so the benefits keep growing and the payback period falls', 'Correct it to what comparable projects really achieved, and show a range'],
+          options: [
+            'Choose a higher discount rate to cover the uncertainty and make the case more certain',
+            'Follow his estimate, because he knows the process and the market best',
+            'Extend the term so the benefits keep growing and the payback period falls',
+            'Correct it to what comparable projects really achieved, and show a range',
+          ],
           answer: 'Correct it to what comparable projects really achieved, and show a range',
           why: 'People systematically estimate benefits too high (optimism bias). The remedy is reference class forecasting: look at how comparable projects really went and adjust your numbers, with a range alongside.',
+        },
+        {
+          q: 'You test the business case of a project with a sensitivity analysis. Which questions belong to it? Select all that apply.',
+          kind: 'all',
+          options: [
+            'What if the benefits are 25% lower?',
+            'What if the project starts two months later?',
+            'How often does the consultant visit?',
+            'At what setback does the project become a bad idea?',
+          ],
+          answers: [
+            'What if the benefits are 25% lower?',
+            'What if the project starts two months later?',
+            'At what setback does the project become a bad idea?',
+          ],
+          why: 'A sensitivity analysis shifts assumptions, such as lower benefits or a later start, and looks for the setback at which the project tips. The number of consultant visits is not an assumption of the sum.',
+        },
+        {
+          q: 'Match each part of a range to what it means for the benefits of the project.',
+          kind: 'match',
+          pairs: [
+            ['Low', 'The benefits fall short'],
+            ['Expected', 'Your best estimate'],
+            ['High', 'The benefits exceed the estimate'],
+          ],
+          why: 'Low is the disappointing case, expected your best estimate, high the case that goes better. Together they show the uncertainty.',
+        },
+        {
+          q: 'The finance director asks how certain your payback is. Put your answer in the right order.',
+          kind: 'order',
+          items: [
+            'Work through what a setback in the benefits does',
+            'Say what the payback becomes then',
+            'Say it depends mainly on those benefits',
+            'Propose to start small and measure',
+          ],
+          why: 'First the number for the bad case, then what it means, then what is decisive, and last a small step that removes the uncertainty.',
         },
       ],
       situation: {
@@ -3011,10 +3582,7 @@ export default {
           'Offers a way to reduce the uncertainty, such as a pilot',
         ],
         pushback: {
-          lines: [
-            '“A range sounds uncertain. The board wants a number.”',
-            '“If I say it might be half, I won’t get the budget.”',
-          ],
+          lines: ['“A range sounds uncertain. The board wants a number.”', '“If I say it might be half, I won’t get the budget.”'],
           model: '“You do give them a number: €1.2 million expected. The range shows you know what it depends on, and that makes you more credible when the finance director digs in. And with the pilot you first ask for a smaller budget, with a clear decision point.”',
           rubric: [
             'Acknowledges that the board wants a number',
@@ -3025,11 +3593,26 @@ export default {
       },
       sayIt: 'Explain to a sponsor in 60 seconds why you present a business case with a range instead of one number.',
       terms: [
-        { term: 'Sensitivity analysis', def: 'Working out how the outcome changes if an assumption turns out differently.' },
-        { term: 'Optimism bias', def: 'The tendency to estimate benefits too high and costs and time too low.' },
-        { term: 'Reference class', def: 'A group of comparable past projects whose real outcomes you use to correct your own estimate (Flyvbjerg).' },
-        { term: 'Net present value', def: 'All future benefits and costs converted to money of today, minus the investment.' },
-        { term: 'Discount rate', def: 'The minimum return used to convert future euros to today; differs by company.' },
+        {
+          term: 'Sensitivity analysis',
+          def: 'Working out how the outcome changes if an assumption turns out differently.',
+        },
+        {
+          term: 'Optimism bias',
+          def: 'The tendency to estimate benefits too high and costs and time too low.',
+        },
+        {
+          term: 'Reference class',
+          def: 'A group of comparable past projects whose real outcomes you use to correct your own estimate (Flyvbjerg).',
+        },
+        {
+          term: 'Net present value',
+          def: 'All future benefits and costs converted to money of today, minus the investment.',
+        },
+        {
+          term: 'Discount rate',
+          def: 'The minimum return used to convert future euros to today; differs by company.',
+        },
       ],
     },
   ],

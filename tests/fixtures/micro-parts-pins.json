@@ -922,6 +922,34 @@
       "tolerance",
       "change",
       "trap"
+    ],
+    "pm.intake.value": [
+      "what",
+      "costs",
+      "benefits",
+      "payback",
+      "trap"
+    ],
+    "pm.intake.proposal": [
+      "what",
+      "scq",
+      "approach",
+      "price",
+      "trap"
+    ],
+    "pm.intake.no": [
+      "flags",
+      "hidden",
+      "reshape",
+      "pushback",
+      "checkpoint"
+    ],
+    "pm.intake.sensitivity": [
+      "sens",
+      "correct",
+      "npv",
+      "tell",
+      "range"
     ]
   }
 }

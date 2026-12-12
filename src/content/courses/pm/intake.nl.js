@@ -2708,22 +2708,107 @@ export default {
       pre: [
         {
           q: 'Een project kost €30.000 en levert €2.500 per maand op. Wat zegt dat over het project?',
-          options: ['Het verdient zichzelf in ongeveer zes maanden terug', 'Het verdient zichzelf in ongeveer een jaar terug', 'Het verdient zichzelf in ongeveer twee jaar terug', 'Je moet de OEE erbij hebben om de terugverdientijd te berekenen'],
+          options: [
+            'Het verdient zichzelf in ongeveer zes maanden terug',
+            'Het verdient zichzelf in ongeveer een jaar terug',
+            'Het verdient zichzelf in ongeveer twee jaar terug',
+            'Je moet de OEE erbij hebben om de terugverdientijd te berekenen',
+          ],
           answer: 'Het verdient zichzelf in ongeveer een jaar terug',
           why: 'Terugverdientijd is de eenmalige kosten gedeeld door de baten per maand: 30.000 / 2.500 = 12 maanden. Zes maanden of twee jaar is een ander getal; voor de som heb je de OEE niet nodig.',
         },
       ],
-      teach: [
-        'Een businesscase (business case) is de som die laat zien of een project het waard is: wat het kost, wat het oplevert, en hoe zeker dat is. Voor een klein verbeterproject is dat vaak één tabel, geen rapport.\n\nAls junior maak je hem niet alleen. Maar je moet de som snappen, want elke sponsor stelt de vraag: “Wat levert het op?” En liefst in euro’s.\n\nDe businesscase hoort bij Define en wordt bij de fasepoort van Analyse opnieuw doorgerekend, als de oorzaak bekend is.',
-        'De kosten splits je in twee soorten. Eenmalige kosten betaal je één keer: consultant, training, een nieuw gereedschap. Daarnaast zijn er kosten die blijven, zoals een licentie per jaar of extra onderhoud.\n\nVergeet de tijd van de eigen mensen niet. Twee operators vier uur per week gedurende acht weken is 64 uur; die uren draaien ze niet in productie. Veel businesscases laten dat weg en lijken daardoor goedkoper dan ze zijn.',
-        'Baten zijn de meetbare winst die het project de organisatie brengt, uitgedrukt in geld waar het kan. Minder afkeur: kilo’s maal de materiaalprijs. Minder stilstand: uren maal wat een uur productie waard is. Minder overwerk: uren maal het overwerktarief.\n\nWees eerlijk over het verschil tussen echte en papieren baten. Twee uur minder stilstand per week levert alleen geld op als je die uren ook kunt verkopen. Anders is het capaciteit, geen euro’s.',
-        'De eenvoudigste maat is de terugverdientijd (payback period): eenmalige kosten gedeeld door de netto baten per maand of per jaar (baten min de kosten die blijven). Kost een project €30.000 en levert het netto €2.500 per maand op, dan is het na 12 maanden terugverdiend.\n\nVeel bedrijven hanteren een vuistregel, zoals “onder de twee jaar”, maar dat verschilt per bedrijf en sector. Vraag het de controller: “Welke terugverdientijd vinden jullie goed?”',
-        'Waar experts het over oneens zijn: de terugverdientijd negeert wat er na het terugverdienen gebeurt en hoe zeker de baten zijn. Financiële mensen gebruiken daarom vaak ook netto contante waarde, die later komt. Voor een eerste gesprek is de terugverdientijd wel helder.\n\nEen veelgemaakte fout: baten optellen die elkaar overlappen, zoals minder stilstand en meer output van dezelfde uren. Scherpe vraag: “Op welke regel in de resultatenrekening zie ik dit terug?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat een businesscase is',
+          teach: [
+            'Stel, een project kost €30.000 en levert elke maand €2.500 op. Dan weet je al of het de moeite waard is. Dat is een businesscase (business case): de som die laat zien wat een project kost, wat het oplevert en hoe zeker dat is. Voor een klein verbeterproject is dat vaak één tabel, geen rapport.',
+            'Als junior maak je hem niet alleen, maar je moet de som snappen: elke sponsor vraagt “Wat levert het op?”, liefst in euro’s. De businesscase hoort bij Define, de eerste stap van DMAIC. Bij de fasepoort van Analyse, het moment waarop je beslist of je door mag, reken je hem opnieuw door, nu de oorzaak bekend is.',
+          ],
+          why: [
+            'Een sponsor beslist met geld. Een tabel met kosten, baten en zekerheid laat hem in één blik vergelijken, zonder dat hij een rapport hoeft te lezen.',
+            'In Define weet je nog weinig over de oorzaak, dus de eerste som is een schatting. Is de oorzaak bekend, dan kun je preciezer rekenen.',
+          ],
+          simpler: [
+            'Denk aan een fiets kopen om naar je werk te gaan. Je zet naast elkaar wat hij kost en wat je aan reiskosten uitspaart. Eén simpele som, geen dik rapport, en daarmee kun je beslissen.',
+            'Denk aan een routeplanner. Je eerste schatting van de reistijd klopt grofweg. Zodra je weet dat er file staat, rekent hij opnieuw. Zo werkt de som van een project ook.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'costs',
+          title: 'Wat het project kost',
+          teach: [
+            'Neem een project met een consultant en nieuw gereedschap. De kosten splits je in twee soorten. Eenmalige kosten betaal je één keer: consultant, training, een nieuw gereedschap. In het Engels heten ze one-off costs. Daarnaast zijn er kosten die blijven, zoals een licentie per jaar of extra onderhoud.',
+            'Vergeet de tijd van de eigen mensen niet. Twee operators vier uur per week gedurende acht weken is 64 uur; die uren draaien ze niet in productie. Veel businesscases laten dat weg en lijken daardoor goedkoper dan ze zijn. Reken die uren mee tegen hun uurtarief.',
+          ],
+          why: [
+            'Eenmalige kosten tellen één keer, blijvende kosten elk jaar weer. Haal je ze door elkaar, dan lijkt het project goedkoper of duurder dan het is.',
+            'Eigen mensen kosten loon en productie, ook als er geen factuur komt. Een som zonder hun uren toont alleen de facturen.',
+          ],
+          simpler: [
+            'Denk aan een auto kopen. De aanschaf betaal je één keer, maar verzekering en benzine betaal je telkens weer. Wie alleen naar de aanschafprijs kijkt, ziet maar een deel van wat de auto kost.',
+            'Denk aan een verhuizing met hulp van vrienden. Het kost je geen geld, maar die vrienden werken die dag niet. Hun tijd is de rekening die niemand ziet.',
+          ],
+          ask: ['r3', 'r5'],
+        },
+        {
+          id: 'benefits',
+          title: 'Wat het project oplevert',
+          teach: [
+            'Stel, een project haalt vier uur stilstand per week weg. Baten zijn de meetbare winst die het project de organisatie brengt, uitgedrukt in geld waar het kan. Minder afkeur: kilo’s maal de materiaalprijs. Minder stilstand: uren maal wat een uur productie waard is. Minder overwerk: uren maal het overwerktarief.',
+            'Een uur productie is waard wat het overhoudt na de variabele kosten, zoals materiaal: de dekkingsbijdrage (contribution margin), niet de omzet. Reken die maal de uren en maal het aantal productieweken. Wees eerlijk over echte en papieren baten: twee uur minder stilstand per week levert alleen geld op als je die uren ook kunt verkopen. Anders is het capaciteit, geen euro’s.',
+          ],
+          why: [
+            'Geld ontstaat pas als iets verkocht of bespaard wordt. Een vrijgekomen uur dat niemand koopt, brengt niets binnen, terwijl het op papier wel een besparing lijkt.',
+            'Van elke verkochte euro gaat een deel naar materiaal. Alleen het deel dat overblijft, de dekkingsbijdrage, is winst die de uren echt opleveren.',
+          ],
+          simpler: [
+            'Denk aan een bakker die een uur sneller kan bakken. Staan er geen klanten voor die extra broden, dan heeft hij een vrij uur maar geen extra geld. Pas verkocht brood maakt van tijd winst.',
+            'Denk aan een broodje van drie euro. De bakker houdt niet drie euro over, want meel en energie gaan eraf. Wat overblijft is de echte bijdrage per broodje.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'payback',
+          title: 'De terugverdientijd',
+          teach: [
+            'Kost een project €30.000 en levert het netto €2.500 per maand op, dan is het na 12 maanden terugverdiend. De eenvoudigste maat is de terugverdientijd (payback period): eenmalige kosten gedeeld door de netto baten per maand of per jaar (baten min de kosten die blijven). Zo reken je: eerst de eenmalige kosten optellen, dan de baten per maand, dan de blijvende kosten daarvan aftrekken, en delen.',
+            'Veel bedrijven hanteren een vuistregel, zoals “onder de twee jaar”, maar dat verschilt per bedrijf en sector. Vraag het de controller, de financiële specialist van het bedrijf: “Welke terugverdientijd vinden jullie goed?”',
+          ],
+          why: [
+            'De terugverdientijd zegt hoe lang je geld vastzit voordat het terugkomt. Dat is wat een sponsor wil weten, omdat een korte tijd weinig kan misgaan.',
+            'Elk bedrijf heeft eigen risico’s en rendementseisen. Daarom is een grens die voor het ene bedrijf goed is, voor het andere te lang.',
+          ],
+          simpler: [
+            'Denk aan een zonnepaneel op je dak. Je deelt wat het kostte door wat je per maand aan stroom bespaart, en weet na hoeveel maanden het zichzelf heeft betaald. Daarna is elke maand winst.',
+            'Denk aan de vraag hoe lang je bereid bent te wachten op je geld. De een wacht een jaar, de ander drie. Vraag dus wat de controller van het bedrijf een goede wachttijd vindt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een verpakkingsfabriek kost een omstelproject eenmalig €45.000: consultant €30.000, snelwisselgereedschap (quick-change tooling) €10.000 en 100 uur operatortijd à €50 = €5.000. Het project brengt de stilstand terug met 6 uur per week. De fabriek kan alles verkopen wat ze maakt, en een uur productie levert €400 dekkingsbijdrage (contribution margin: omzet min de variabele kosten) op.\n\nBaten: 6 × €400 = €2.400 per week; over 46 productieweken is dat €110.400 per jaar. Terugverdientijd: €45.000 / €110.400 = 0,41 jaar, ongeveer 5 maanden.\n\nJe vraagt de controller nog: kunnen we die extra uren echt verkopen? Zo niet, dan is het capaciteit, geen geld.',
+          },
+          ask: ['r0', 'r6'],
+        },
+        {
+          id: 'trap',
+          title: 'Wat de terugverdientijd niet zegt',
+          teach: [
+            'Waar experts het over oneens zijn: de terugverdientijd negeert wat er na het terugverdienen gebeurt en hoe zeker de baten zijn. Financiële mensen gebruiken daarom vaak ook netto contante waarde (net present value), die je in de laatste les van deze module leert. Voor een eerste gesprek is de terugverdientijd wel helder.',
+            'Een veelgemaakte fout: baten optellen die elkaar overlappen, zoals minder stilstand en meer output van dezelfde uren. Dan tel je één uur twee keer. Scherpe vraag: “Op welke regel in de resultatenrekening zie ik dit terug?” (De resultatenrekening laat zien wat een bedrijf verdient en uitgeeft.)',
+          ],
+          why: [
+            'Een korte terugverdientijd zegt niets over wat daarna volgt. Twee projecten met dezelfde tijd kunnen daarna heel verschillend doorlopen.',
+            'Een winst die je niet op een regel van de resultatenrekening kunt aanwijzen, bestaat waarschijnlijk alleen in de som. De vraag dwingt je de baat aan echt geld te koppelen.',
+          ],
+          simpler: [
+            'Denk aan twee auto’s die allebei binnen drie jaar zijn terugbetaald. De ene rijdt daarna nog tien jaar, de andere valt uit elkaar. De terugverdientijd ziet dat verschil niet.',
+            'Denk aan een kassabon die je dubbel optelt omdat twee regels over hetzelfde gaan. Het totaal klopt niet. Vraag je waar de euro echt op de rekening staat, dan zie je dat meteen.',
+          ],
+          ask: ['r7', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een verpakkingsfabriek kost een omstelproject eenmalig €45.000: consultant €30.000, snelwisselgereedschap (quick-change tooling) €10.000 en 100 uur operatortijd à €50 = €5.000. Het project brengt de stilstand terug met 6 uur per week. De fabriek kan alles verkopen wat ze maakt, en een uur productie levert €400 dekkingsbijdrage (contribution margin: omzet min de variabele kosten) op.\n\nBaten: 6 × €400 = €2.400 per week; over 46 productieweken is dat €110.400 per jaar. Terugverdientijd: €45.000 / €110.400 = 0,41 jaar, ongeveer 5 maanden.\n\nJe vraagt de controller nog: kunnen we die extra uren echt verkopen? Zo niet, dan is het capaciteit, geen geld.',
-      },
       said: 'Wat je hoort in projecten: “Dat levert makkelijk een ton op.” Vraag dan: “Laat me de som zien.”',
       recall: [
         {
@@ -2735,7 +2820,12 @@ export default {
         },
         {
           q: 'Een project bespaart 4 uur stilstand per week. De sponsor boekt dat direct als besparing van 4 × €350. Wanneer klopt dat?',
-          options: ['Als de stilstand daarna onder de vijf procent van de productietijd uitkomt', 'Als de fabriek de extra uren productie ook kan verkopen', 'Als het project binnen een jaar is terugverdiend', 'Als de controller de uren op de resultatenrekening zet'],
+          options: [
+            'Als de stilstand daarna onder de vijf procent van de productietijd uitkomt',
+            'Als de fabriek de extra uren productie ook kan verkopen',
+            'Als het project binnen een jaar is terugverdiend',
+            'Als de controller de uren op de resultatenrekening zet',
+          ],
           answer: 'Als de fabriek de extra uren productie ook kan verkopen',
           why: 'Minder stilstand levert alleen geld op als je de vrijgekomen uren ook kunt verkopen; anders is het capaciteit, geen euro’s. Of de stilstand onder de vijf procent komt, het snel is terugverdiend of de controller de uren boekt, zegt daar niets over.',
         },
@@ -2748,9 +2838,77 @@ export default {
         },
         {
           q: 'Een businesscase telt de consultant en het gereedschap. Het project vraagt ook twee operators vier uur per week gedurende acht weken, maar daar staat niets over. Welke post ontbreekt?',
-          options: ['De dagen van de consultant, die in het voorstel staan', 'Het gereedschap dat het team al in huis heeft', 'De 64 uur van de eigen operators', 'Kosten die na de start blijven doorlopen'],
+          options: [
+            'De dagen van de consultant, die in het voorstel staan',
+            'Het gereedschap dat het team al in huis heeft',
+            'De 64 uur van de eigen operators',
+            'Kosten die na de start blijven doorlopen',
+          ],
           answer: 'De 64 uur van de eigen operators',
           why: 'Twee operators × 4 uur × 8 weken is 64 uur die niet in productie draaien. Veel businesscases laten de tijd van de eigen mensen weg en lijken daardoor goedkoper dan ze zijn.',
+        },
+        {
+          q: 'Een sponsor vraagt wat een businesscase voor een klein verbeterproject laat zien. Welke dingen horen erin? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Wat het project oplevert', 'Welke ploeg het project leuk vindt', 'Hoe zeker kosten en baten zijn', 'Wat het project kost'],
+          answers: ['Wat het project oplevert', 'Hoe zeker kosten en baten zijn', 'Wat het project kost'],
+          why: 'Een businesscase zet kosten, baten en zekerheid naast elkaar. Wat een ploeg leuk vindt telt niet mee in de som.',
+        },
+        {
+          q: 'Koppel elke post aan het soort kosten of de plek waar je hem in de som zet.',
+          kind: 'match',
+          pairs: [
+            ['Een consultant of training', 'Eenmalige kosten'],
+            ['Een licentie per jaar', 'Kosten die blijven'],
+            ['Twee operators vier uur per week', 'Tijd van eigen mensen, mee te tellen'],
+          ],
+          why: 'Een consultant betaal je één keer, een licentie loopt door. De uren van eigen operators staan niet op een factuur, maar kosten wel productie.',
+        },
+        {
+          q: 'Zet de stappen van de terugverdientijd in de juiste volgorde.',
+          kind: 'order',
+          items: [
+            'Tel de eenmalige kosten op',
+            'Reken de baten per maand uit',
+            'Trek de kosten die blijven daarvan af: dat zijn de netto baten',
+            'Deel de eenmalige kosten door de netto baten',
+          ],
+          why: 'Eerst de kosten, dan de baten, dan haal je de blijvende kosten eraf voor de netto baten, en pas dan deel je. Anders deel je door een te groot getal.',
+        },
+        {
+          q: 'Een collega telt “minder stilstand” en “meer output van dezelfde uren” bij elkaar op als twee baten. Wat is het probleem?',
+          options: [
+            'De twee baten komen van dezelfde uren, dus je telt ze dubbel',
+            'De baten staan niet in dezelfde eenheid, dus je mag ze niet optellen',
+            'Meer output is geen baat, minder stilstand is dat wel',
+            'De controller keurt baten uit één bron goed',
+          ],
+          answer: 'De twee baten komen van dezelfde uren, dus je telt ze dubbel',
+          why: 'Minder stilstand en meer output zijn twee kanten van hetzelfde uur. Optellen laat het project beter lijken dan het is.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je sponsor vraagt: “Wat levert het project op?” Wat is het beste eerste antwoord?',
+          options: [
+            'Een som in euro’s: wat het kost, wat het oplevert en hoe zeker dat is',
+            'Dat weet ik na de pilot, dus ik noem nu nog geen getal',
+            'Veel, want de ploegen draaien straks een stuk soepeler',
+            'Een rapport van twintig pagina’s met de mogelijke effecten',
+          ],
+          answer: 'Een som in euro’s: wat het kost, wat het oplevert en hoe zeker dat is',
+          why: 'De sponsor wil de businesscase zien: een korte som met kosten, baten en zekerheid. Een vaag antwoord of een dik rapport helpt hem niet beslissen.',
+        },
+        {
+          q: 'Welke vraag helpt je om een papieren baat te herkennen die in de businesscase staat?',
+          options: [
+            'Op welke regel in de resultatenrekening zie ik dit terug?',
+            'Hoeveel mensen vinden dit project een goed idee?',
+            'Hoe lang duurt het voordat de consultant klaar is?',
+            'Welke afdeling heeft het project voorgesteld?',
+          ],
+          answer: 'Op welke regel in de resultatenrekening zie ik dit terug?',
+          why: 'Een echte baat laat een spoor na in de cijfers van het bedrijf. Kun je geen regel aanwijzen, dan is het waarschijnlijk capaciteit of dubbel geteld.',
         },
       ],
       situation: {
@@ -2777,10 +2935,22 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit hoe je de terugverdientijd van een verbeterproject uitrekent.',
       terms: [
-        { term: 'Businesscase', def: 'De som die laat zien of een project het waard is: kosten, baten en hoe zeker die zijn.' },
-        { term: 'Eenmalige kosten', def: 'Kosten die je één keer maakt, zoals consultant, training of gereedschap.' },
-        { term: 'Baten', def: 'De meetbare winst die het project de organisatie brengt, in geld uitgedrukt waar het kan.' },
-        { term: 'Terugverdientijd', def: 'Eenmalige kosten gedeeld door de netto baten per maand of jaar: hoe lang het duurt voor het project zich terugbetaalt.' },
+        {
+          term: 'Businesscase',
+          def: 'De som die laat zien of een project het waard is: kosten, baten en hoe zeker die zijn.',
+        },
+        {
+          term: 'Eenmalige kosten',
+          def: 'Kosten die je één keer maakt, zoals consultant, training of gereedschap.',
+        },
+        {
+          term: 'Baten',
+          def: 'De meetbare winst die het project de organisatie brengt, in geld uitgedrukt waar het kan.',
+        },
+        {
+          term: 'Terugverdientijd',
+          def: 'Eenmalige kosten gedeeld door de netto baten per maand of jaar: hoe lang het duurt voor het project zich terugbetaalt.',
+        },
       ],
     },
     {
@@ -2790,33 +2960,128 @@ export default {
       pre: [
         {
           q: 'Je schrijft na een intake bij een zuivelfabriek een voorstel. Hoe begin je de eerste pagina?',
-          options: ['Met de cv’s van het team en de referenties van het bureau', 'Met de situatie en het probleem van de klant, in zijn eigen woorden', 'Met de prijs en de betalingsvoorwaarden, zodat meteen duidelijk is wat het kost', 'Met de methode van het bureau en hoe die eerder heeft gewerkt'],
+          options: [
+            'Met de cv’s van het team en de referenties van het bureau',
+            'Met de situatie en het probleem van de klant, in zijn eigen woorden',
+            'Met de prijs en de betalingsvoorwaarden, zodat meteen duidelijk is wat het kost',
+            'Met de methode van het bureau en hoe die eerder heeft gewerkt',
+          ],
           answer: 'Met de situatie en het probleem van de klant, in zijn eigen woorden',
           why: 'De klant moet na de eerste pagina weten dat je zijn probleem snapt. Cv’s, prijs en methode gaan over jou; zij komen later, nadat zijn eigen verhaal is teruggegeven.',
         },
       ],
-      teach: [
-        'Een voorstel (proposal) is het document waarin je de klant een aanpak, een resultaat en een prijs aanbiedt. Het volgt op de intake en vormt vaak de basis voor de opdracht.\n\nEen goed voorstel is kort, vaak drie tot vijf pagina’s. De klant moet na de eerste pagina weten: ze snappen mijn probleem, dit gaan ze doen, dit levert het op, en dit kost het.',
-        'Een bekende opbouw voor de opening is SCQ: situatie, complicatie, vraag (situation, complication, question); daarna volgt jouw antwoord. Barbara Minto beschrijft die in The Pyramid Principle. Situatie: “Jullie leveren 92% van de orders op tijd.” Complicatie: “Klanten eisen 98%, en twee grote klanten dreigen te vertrekken.” Vraag: “Hoe halen jullie binnen een jaar 98%?”\n\nGebruik de woorden die de klant in de intake gebruikte. Dan herkent hij zijn eigen verhaal.',
-        'Daarna: aanpak in fasen, met per fase wat je oplevert; wat je van de klant nodig hebt (mensen, data, tijd); team; planning; prijs; en aannames. Maak de aanpak concreet: “week 1 tot 3: nulmeting en diagnose op lijn 2 en 3”, niet “een grondige analyse”.\n\nBied waar het kan opties: een kleine en een grote variant. Dan wordt de vraag van de klant niet “ja of nee?” maar “welke?”',
-        'Er zijn twee gangbare prijsvormen. Bij een vaste prijs (fixed price) betaalt de klant een afgesproken bedrag voor een afgesproken resultaat; het risico van uitloop ligt bij het bureau, dat daarom vaak een opslag rekent. Bij nacalculatie (time and materials) betaalt de klant de gewerkte uren.\n\nVaste prijs geeft de klant zekerheid, maar vraagt een scherpe scope. Nacalculatie is flexibel, maar de klant draagt het risico.',
-        'Waar experts het over oneens zijn: sommige adviseurs pleiten voor prijzen op basis van waarde (value-based pricing): een prijs naar wat het resultaat de klant waard is, soms een deel van de gemeten besparing. Anderen vinden dat lastig te meten en een bron van ruzie.\n\nEen veelgemaakte fout: een voorstel dat vooral over het bureau gaat. Scherpe test: tel hoe vaak “wij” en hoe vaak de naam van de klant voorkomt. En lees het voor aan je sponsor voordat het officieel verstuurd wordt; verrassingen horen niet in een voorstel.',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat een voorstel is',
+          teach: [
+            'Stel, na de intake bij een zuivelfabriek zegt de klant: “Stuur maar een voorstel.” Een voorstel (proposal) is het document waarin je de klant een aanpak, een resultaat en een prijs aanbiedt. Het volgt op de intake en vormt vaak de basis voor de opdracht. In DMAIC hoort het bij Define, de eerste stap.',
+            'Een goed voorstel is kort, vaak drie tot vijf pagina’s. De klant moet na de eerste pagina weten: ze snappen mijn probleem, dit gaan ze doen, dit levert het op, en dit kost het.',
+          ],
+          why: [
+            'Een klant leest een voorstel tussen andere dingen door. Wat niet in de eerste minuut duidelijk is, wordt niet gelezen of niet begrepen.',
+            'Vier vragen bepalen of hij ja zegt: snappen ze mij, wat gaan ze doen, wat levert het, wat kost het. Beantwoordt de eerste pagina die, dan hoeft de rest alleen te onderbouwen.',
+          ],
+          simpler: [
+            'Denk aan een folder in je brievenbus. Wat je niet in een paar seconden snapt, gaat de papierbak in. Een voorstel moet net zo snel zeggen waar het over gaat.',
+            'Denk aan een kok die je een menu laat zien. Je wilt weten wat je krijgt, wat het kost en of hij begrijpt waar je trek in hebt. Staat dat bovenaan, dan lees je door.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'scq',
+          title: 'De opening in drie zinnen',
+          teach: [
+            'Een goed voorstel begint niet met jezelf maar met het probleem van de klant. Daarvoor gebruik je SCQ: situatie, complicatie, vraag (situation, complication, question); daarna volgt jouw antwoord. Barbara Minto beschrijft die opbouw in The Pyramid Principle. Situatie: “Jullie leveren 92% van de orders op tijd.” Complicatie: “Klanten eisen 98%, en twee grote klanten dreigen te vertrekken.” Vraag: “Hoe halen jullie binnen een jaar 98%?”',
+            'Gebruik de woorden die de klant in de intake gebruikte. Dan herkent hij zijn eigen verhaal en weet hij dat je geluisterd hebt.',
+          ],
+          why: [
+            'De situatie is iets waar de klant al ja op zegt. Dat maakt hem instemmend, zodat de complicatie, het probleem, geen aanval maar een gedeelde zorg wordt.',
+            'Een klant vertrouwt zijn eigen woorden. Hoort hij ze terug, dan merkt hij dat je het probleem zo snapt als hij het ziet.',
+          ],
+          simpler: [
+            'Denk aan een dokter die begint met: “U heeft al weken last van uw knie, en lopen lukt niet meer.” U knikt, en luistert dan open naar wat hij voorstelt. Eerst jouw verhaal, dan zijn antwoord.',
+            'Denk aan een vriend die je eigen woorden gebruikt als hij je probleem samenvat. Je voelt je gehoord. Een ander woord kan al het gevoel geven dat hij een ander probleem oplost.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'approach',
+          title: 'De aanpak en opties',
+          teach: [
+            'Na de opening volgt de aanpak in fasen, met per fase wat je oplevert. Maak de aanpak concreet: “week 1 tot 3: nulmeting en diagnose op lijn 2 en 3”, niet “een grondige analyse”. Zeg ook wat je van de klant nodig hebt (mensen, data, tijd), wie in het team zit, wat de planning is en welke aannames je maakt.',
+            'Bied waar het kan opties: een kleine en een grote variant. Twijfelt een klant over een groot voorstel van twintig adviesdagen, voeg dan een kleine variant toe met alleen de diagnose. Dan wordt zijn vraag niet “ja of nee?” maar “welke?”',
+          ],
+          why: [
+            'Een vage aanpak kan elke klant anders lezen en leidt later tot ruzie over wat beloofd was. Weken en plekken zijn controleerbaar.',
+            'Bij één voorstel kiest de klant tussen ja en nee, en nee is de veilige keuze. Bij twee varianten kiest hij welke past, en dan zegt hij vaak ja.',
+          ],
+          simpler: [
+            'Denk aan een aannemer die zegt: “Ik doe de keuken.” Dat kan van alles zijn. Zegt hij: “Maandag de oude weg, donderdag de nieuwe erin”, dan weet je wat je krijgt en kun je het nakijken.',
+            'Denk aan een restaurant met één menu: je neemt het of je gaat weg. Zijn er twee, dan kies je. Hetzelfde gebeurt bij een voorstel met een kleine en een grote variant.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Na een intake bij een zuivelfabriek schrijf je met je manager een voorstel. SCQ: “De afvullijn draait op 3 ploegen (situatie). Door meer kleine orders stelt de lijn nu 6 keer per dag om, en het extra volume voor een nieuwe klant past niet meer (complicatie). Hoe maken jullie binnen 4 maanden ruimte voor dat volume zonder vierde ploeg? (vraag)”\n\nAanpak: fase 1 diagnose (3 weken), fase 2 pilot omstellen en reinigen (6 weken). Van de klant: 2 operators en een ploegleider. Twee opties: alleen diagnose, of beide fasen.\n\nPrijs: 20 adviesdagen à €1.000 met 15% opslag voor een vaste prijs, dus €23.000.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'price',
+          title: 'De prijs: vast of nacalculatie',
+          teach: [
+            'Stel, de klant wil zekerheid over het totaalbedrag. Dan past een vaste prijs (fixed price): de klant betaalt een afgesproken bedrag voor een afgesproken resultaat. Het risico van uitloop ligt bij het bureau, dat daarom vaak een opslag rekent. Bij nacalculatie (time and materials) betaalt de klant de gewerkte uren.',
+            'Een vaste prijs geeft de klant zekerheid, maar vraagt een scherpe scope. Nacalculatie is flexibel, maar de klant draagt het risico. Je rekent een vaste prijs zo: adviesdagen maal het dagtarief, plus de opslag. Kosten die je apart doorrekent, zoals reiskosten, horen niet in die vaste prijs.',
+          ],
+          why: [
+            'Wie de uitloop betaalt, let het meest op de uitloop. Bij een vaste prijs is dat het bureau, bij nacalculatie de klant. De opslag is de prijs die het bureau vraagt voor dat risico.',
+            'Een vaste prijs werkt alleen als beide kanten dezelfde scope zien. Is die vaag, dan wordt elke extra vraag een discussie over wat erbij hoorde.',
+          ],
+          simpler: [
+            'Denk aan een taxi. Een vaste prijs vooraf is prettig, want je weet wat je betaalt, ook als de chauffeur in de file staat. Op de meter betaal je de file zelf. Zo verschuift het risico.',
+            'Denk aan een klusser die een vaste prijs noemt voor een muur. Hij rekent wat extra mee voor wat tegenvalt. Een duidelijk beschreven klus maakt dat bedrag kleiner.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'trap',
+          title: 'Waarde, “wij” en de sponsor',
+          teach: [
+            'Waar experts het over oneens zijn: sommige adviseurs pleiten voor waardegebaseerde prijzen (value-based pricing): een prijs naar wat het resultaat de klant waard is, soms een deel van de gemeten besparing. Anderen vinden dat lastig te meten en een bron van ruzie.',
+            'Een veelgemaakte fout: een voorstel dat vooral over het bureau gaat. Scherpe test: tel hoe vaak “wij” en hoe vaak de naam van de klant voorkomt. Lees het voor aan je sponsor voordat het officieel verstuurd wordt; verrassingen horen niet in een voorstel.',
+          ],
+          why: [
+            'Een prijs naar waarde koppelt het bureau aan het resultaat, maar vraagt een meting waar beide kanten het over eens zijn. Zonder die meting gaat de discussie over het getal in plaats van over het werk.',
+            'Een sponsor die het voorstel al kent, kan fouten rechtzetten en staat erachter. Een verrassing in een officieel stuk voelt voor hem als een val.',
+          ],
+          simpler: [
+            'Denk aan een kapper die betaald wil worden naar hoe blij je bent met je haar. Wie meet dat, en wie bepaalt wat blij is? Zonder dat is het een bron van ruzie.',
+            'Denk aan een uitnodiging die voor de helft over de organisator gaat. De gast voelt zich niet uitgenodigd. Een voorstel dat alleen over het bureau praat, geeft de klant datzelfde gevoel.',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Na een intake bij een zuivelfabriek schrijf je met je manager een voorstel. SCQ: “De afvullijn draait op 3 ploegen (situatie). Door meer kleine orders stelt de lijn nu 6 keer per dag om, en het extra volume voor een nieuwe klant past niet meer (complicatie). Hoe maken jullie binnen 4 maanden ruimte voor dat volume zonder vierde ploeg? (vraag)”\n\nAanpak: fase 1 diagnose (3 weken), fase 2 pilot omstellen en reinigen (6 weken). Van de klant: 2 operators en een ploegleider. Twee opties: alleen diagnose, of beide fasen.\n\nPrijs: 20 adviesdagen à €1.000 met 15% opslag voor een vaste prijs, dus €23.000.',
-      },
       said: 'Wat je hoort in projecten: “Stuur maar een voorstel, dan kijken we ernaar.” Bel liever eerst: een voorstel dat niemand verwacht, belandt onderop de stapel.',
       recall: [
         {
           q: 'Welke opening van een voorstel is een SCQ?',
-          options: ['“Wij zijn een bureau met twintig jaar ervaring in verbeterprojecten in de industrie.”', '“Wij stellen voor in drie fasen te werken, met een vaste prijs per fase en een go/no-go aan het eind.”', '“Jullie leveren 92% op tijd, klanten eisen 98% en twee dreigen weg te gaan. Hoe halen jullie in een jaar 98%?”', '“Jullie vroegen om een voorstel; hierbij sturen wij onze aanpak en een prijsopgave voor het eerste kwartaal van het project.”'],
+          options: [
+            '“Wij zijn een bureau met twintig jaar ervaring in verbeterprojecten in de industrie.”',
+            '“Wij stellen voor in drie fasen te werken, met een vaste prijs per fase en een go/no-go aan het eind.”',
+            '“Jullie leveren 92% op tijd, klanten eisen 98% en twee dreigen weg te gaan. Hoe halen jullie in een jaar 98%?”',
+            '“Jullie vroegen om een voorstel; hierbij sturen wij onze aanpak en een prijsopgave voor het eerste kwartaal van het project.”',
+          ],
           answer: '“Jullie leveren 92% op tijd, klanten eisen 98% en twee dreigen weg te gaan. Hoe halen jullie in een jaar 98%?”',
           why: 'SCQ is situatie, complicatie, vraag: 92% op tijd, klanten die 98% eisen, en de vraag hoe je daar komt. De andere openingen gaan over het bureau, de aanpak of de prijs.',
         },
         {
           q: 'Een klant wil zekerheid over het totaalbedrag en de scope is scherp beschreven. Welke prijsvorm past, en wie draagt dan het risico van uitloop?',
-          options: ['Nacalculatie, en het risico ligt bij de klant', 'Nacalculatie, en het risico ligt bij het bureau', 'Vaste prijs, en het risico ligt bij het bureau', 'Vaste prijs, en het risico ligt bij de klant'],
+          options: [
+            'Nacalculatie, en het risico ligt bij de klant',
+            'Nacalculatie, en het risico ligt bij het bureau',
+            'Vaste prijs, en het risico ligt bij het bureau',
+            'Vaste prijs, en het risico ligt bij de klant',
+          ],
           answer: 'Vaste prijs, en het risico ligt bij het bureau',
           why: 'Bij een vaste prijs betaalt de klant een afgesproken bedrag voor een afgesproken resultaat; uitloop is voor het bureau, dat daarom vaak een opslag rekent. Bij nacalculatie draagt de klant dat risico.',
         },
@@ -2829,9 +3094,32 @@ export default {
         },
         {
           q: 'Een klant twijfelt over een groot voorstel van 20 adviesdagen. Wat voeg je toe?',
-          options: ['Een kleine variant met alleen de diagnose, naast de grote', 'Een korting van 10% als hij binnen een week tekent', 'Een tweede voorstel van een collega-bureau ter vergelijking', 'Een extra pagina met referenties van eerdere klanten'],
+          options: [
+            'Een kleine variant met alleen de diagnose, naast de grote',
+            'Een korting van 10% als hij binnen een week tekent',
+            'Een tweede voorstel van een collega-bureau ter vergelijking',
+            'Een extra pagina met referenties van eerdere klanten',
+          ],
           answer: 'Een kleine variant met alleen de diagnose, naast de grote',
           why: 'Met een kleine en een grote variant wordt de vraag van de klant niet “ja of nee?” maar “welke?”. Korting, een concurrent of referenties verleggen de twijfel niet naar een keuze.',
+        },
+        {
+          q: 'Wat moet een klant na de eerste pagina van je voorstel weten? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Hoe lang je bureau al bestaat', 'Dat je zijn probleem snapt', 'Wat het kost', 'Wat het oplevert'],
+          answers: ['Dat je zijn probleem snapt', 'Wat het kost', 'Wat het oplevert'],
+          why: 'Na de eerste pagina weet de klant: ze snappen mijn probleem, dit gaan ze doen, dit levert het op en dit kost het. Hoe lang een bureau bestaat zegt hem nog niets over zijn eigen probleem.',
+        },
+        {
+          q: 'Zet de stappen voor het versturen van een voorstel in de juiste volgorde.',
+          kind: 'order',
+          items: [
+            'Schrijf het voorstel uit',
+            'Tel hoe vaak “wij” en de naam van de klant voorkomt',
+            'Lees het voor aan je sponsor',
+            'Verstuur het voorstel officieel',
+          ],
+          why: 'Eerst schrijf je, dan controleer je of het over de klant gaat, dan hoor je de sponsor, en pas daarna gaat het officieel weg, zodat er geen verrassing in zit.',
         },
       ],
       situation: {
@@ -2858,10 +3146,22 @@ export default {
       },
       sayIt: 'Leg een collega in 60 seconden uit hoe je een voorstel opbouwt, van SCQ tot prijs.',
       terms: [
-        { term: 'Voorstel', def: 'Het document waarin je de klant een aanpak, resultaat en prijs aanbiedt.' },
-        { term: 'SCQ', def: 'Situatie, complicatie, vraag: een opening die het probleem van de klant in zijn woorden neerzet (Minto).' },
-        { term: 'Vaste prijs', def: 'De klant betaalt een afgesproken bedrag voor een afgesproken resultaat; het bureau draagt het risico van uitloop.' },
-        { term: 'Nacalculatie', def: 'De klant betaalt de werkelijk gewerkte uren; hij draagt het risico van uitloop.' },
+        {
+          term: 'Voorstel',
+          def: 'Het document waarin je de klant een aanpak, resultaat en prijs aanbiedt.',
+        },
+        {
+          term: 'SCQ',
+          def: 'Situatie, complicatie, vraag: een opening die het probleem van de klant in zijn woorden neerzet (Minto).',
+        },
+        {
+          term: 'Vaste prijs',
+          def: 'De klant betaalt een afgesproken bedrag voor een afgesproken resultaat; het bureau draagt het risico van uitloop.',
+        },
+        {
+          term: 'Nacalculatie',
+          def: 'De klant betaalt de werkelijk gewerkte uren; hij draagt het risico van uitloop.',
+        },
       ],
     },
     {
@@ -2871,51 +3171,178 @@ export default {
       pre: [
         {
           q: 'Een klant wil een project, maar niemand aan zijn kant heeft tijd om mee te doen. Wat is de meest waarschijnlijke uitkomst?',
-          options: ['Een sneller project, want de consultant wordt niet afgeleid door het team', 'Een goedkoper project, want er worden minder uren van de klant geboekt', 'Een rapport dat goed leest, maar geen blijvende verandering', 'Goede resultaten, omdat de sponsor mensen vrijmaakt zodra het loopt'],
+          options: [
+            'Een sneller project, want de consultant wordt niet afgeleid door het team',
+            'Een goedkoper project, want er worden minder uren van de klant geboekt',
+            'Een rapport dat goed leest, maar geen blijvende verandering',
+            'Goede resultaten, omdat de sponsor mensen vrijmaakt zodra het loopt',
+          ],
           answer: 'Een rapport dat goed leest, maar geen blijvende verandering',
           why: 'Geen tijd van hun mensen is een rode vlag: het resultaat wordt een rapport zonder blijvende verandering, met jouw naam erop. Dat het sneller of goedkoper lijkt, is schijn; vrijmaken komt zelden achteraf.',
         },
       ],
-      teach: [
-        'Een rode vlag is een signaal bij de intake dat het project zoals het nu staat waarschijnlijk mislukt. De bekende: geen sponsor die kan beslissen; de oplossing staat al vast en jij mag alleen tekenen; geen tijd van hun mensen; een doel dat niemand kan meten; een deadline die vaststond voordat iemand het probleem kende.\n\nEén vlag is normaal. Drie betekent dat het project waarschijnlijk mislukt, met jouw naam erop.',
-        'De lastigste vlag is een verborgen agenda: de echte reden voor het project is een andere dan die jij hoort. “We hebben dit nodig om een reorganisatie te onderbouwen” wordt zelden hardop gezegd.\n\nSignalen: de conclusie lijkt al vast te staan voor de analyse, mensen ontwijken de vraag “wat gaan jullie met de uitkomst doen?”, of sommige afdelingen worden niet geïnterviewd. Vraag het direct en vriendelijk: “Welk besluit helpt dit je nemen?”',
-        'Bouw om voordat je weigert. In de meeste slechte projecten zit een goed project. Herscopen is een project ombouwen naar een kleiner of ander project dat wel kan slagen.\n\nBied een scherpere versie aan: “In plaats van alle vier de lijnen in drie maanden, doen we lijn 2 in zes weken, met per ploeg twee operators die vier uur per week vrij zijn. Werkt het, dan schalen we op.” Kleinere scope, echte commitment, eerst bewijs.',
-        'Zo geef je tegengas: begin bij hun doel, benoem het risico, bied dan een optie. “Jullie willen voor de zomer kortere doorlooptijden. Zonder iemand van planning erbij verwacht ik dat we een rapport opleveren, geen kortere doorlooptijden. Dat is jullie geld niet waard. Wat ik wel voorstel is…”\n\nZeg nooit “dat kan niet” zonder alternatief. Of een junior ooit alleen mag weigeren, daarover verschillen experts; de meeste bureaus willen er een partner of manager bij.',
-        'Houdt de klant toch vast aan het plan, leg dan de voorwaarden op papier en spreek een checkpoint af: een vast moment om te beslissen of je doorgaat, stopt of herscoopt. “Zijn de planners er in week 4 niet bij, dan stoppen we of passen we de scope aan.”\n\nTwijfel je, betrek dan je eigen manager voordat je toezegt. Goed nee zeggen vergroot vaak je geloofwaardigheid; klanten onthouden wie eerlijk was. Scherpe vraag aan jezelf: “Zou ik mijn eigen geld erop zetten dat dit werkt?”',
+      parts: [
+        {
+          id: 'flags',
+          title: 'Rode vlaggen bij de intake',
+          teach: [
+            'Stel, een klant wil een project, maar niemand aan zijn kant heeft er tijd voor. Dat is een rode vlag (red flag): een signaal bij de intake dat het project zoals het nu staat waarschijnlijk mislukt. De bekende: geen sponsor die kan beslissen; de oplossing staat al vast en jij mag alleen tekenen; geen tijd van hun mensen; een doel dat niemand kan meten; een deadline die vaststond voordat iemand het probleem kende.',
+            'Eén vlag is normaal. Drie betekent dat het project waarschijnlijk mislukt, met jouw naam erop. De sponsor is de manager die het project betaalt en erachter staat; zonder iemand die kan beslissen blijft elk besluit hangen.',
+          ],
+          why: [
+            'Elke vlag haalt iets weg wat een project nodig heeft: een beslisser, ruimte om te veranderen, tijd of een meetbaar doel. Zonder dat zakt het project al voor het begint.',
+            'Eén tekort kun je vaak opvangen. Bij drie tegelijk is er te weinig over om het werk te dragen, en de uitkomst valt terug op degene die zijn naam eronder zette.',
+          ],
+          simpler: [
+            'Denk aan een huis bouwen. Mist er één muur, dan valt dat op te lossen. Mist ook het dak en is er niemand die de bouwtekening mag goedkeuren, dan wordt het geen huis meer.',
+            'Denk aan een auto met een lampje op het dashboard. Eén lampje kan wachten. Branden er drie, dan weet je dat de rit waarschijnlijk niet goed afloopt en wil je eerst naar de garage.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'hidden',
+          title: 'De verborgen agenda',
+          teach: [
+            'Stel, een klant vraagt om een analyse “om beter te plannen”, maar de directeur wil er eigenlijk een reorganisatie mee onderbouwen. Dat is een verborgen agenda (hidden agenda): de echte reden voor het project is een andere dan die jij hoort. Zo iets wordt zelden hardop gezegd.',
+            'Signalen: de conclusie lijkt al vast te staan voor de analyse, mensen ontwijken de vraag “wat gaan jullie met de uitkomst doen?”, of sommige afdelingen worden niet geïnterviewd. Vraag het direct en vriendelijk: “Welk besluit helpt dit je nemen?”',
+          ],
+          why: [
+            'Een verborgen agenda is onzichtbaar, maar zijn sporen niet: een vaste conclusie, een ontweken vraag, een gemeden afdeling. Wie die sporen kent, kan gericht zoeken.',
+            'Een open vraag naar het besluit is geen beschuldiging. Het antwoord laat zien waar de uitkomst voor gebruikt wordt, ook als de klant er eerst omheen praat.',
+          ],
+          simpler: [
+            'Denk aan een vriend die ineens veel vragen stelt over je vakantie. Merk je dat hij eigenlijk zelf een huis zoekt voor die week, dan snap je zijn vragen opeens. De echte reden bepaalt wat hij met je antwoord doet.',
+            'Denk aan iemand die zegt dat hij maar even rondkijkt in de winkel. Vraag je vriendelijk waar hij naar zoekt, dan hoor je de echte reden meestal wel.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'reshape',
+          title: 'Ombouwen voor je weigert',
+          teach: [
+            'Stel, een klant wil vier lijnen in drie maanden, zonder planner. Bouw om voordat je weigert. In de meeste slechte projecten zit een goed project. Herscopen (rescope) is een project ombouwen naar een kleiner of ander project dat wel kan slagen.',
+            'Bied een scherpere versie aan: “In plaats van alle vier de lijnen in drie maanden, doen we lijn 2 in zes weken, met per ploeg twee operators die vier uur per week vrij zijn. Werkt het, dan schalen we op.” Kleinere scope, echte commitment, eerst bewijs.',
+          ],
+          why: [
+            'Een kleiner project met een echte toezegging heeft meer kans dan een groot project met een vage. Het levert snel bewijs, en bewijs overtuigt de klant meer dan jouw mening.',
+            'Een kale weigering laat de klant met lege handen en dezelfde wens. Een aanbod geeft hem een weg om toch door te gaan.',
+          ],
+          simpler: [
+            'Denk aan een vriend die de hele zolder wil verbouwen terwijl niemand tijd heeft. Je zegt niet nee, je stelt voor eerst één kamer te doen. Lukt dat, dan gaan jullie door.',
+            'Denk aan een kok die gevraagd wordt voor tweehonderd gasten, met één fornuis. Hij begint met een proefavond voor twintig. Dan weet iedereen of het werkt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een machinebouwer vraagt je “de doorlooptijden (lead times, de weken van order tot levering) in de hele fabriek in drie maanden te halveren”. Er is geen tijd begroot voor hun mensen, en de directeur is de helft van die periode weg. Eén productfamilie (een groep vergelijkbare producten die op dezelfde manier gemaakt worden) is goed voor 35% van het volume en heeft nu een doorlooptijd van 6 weken.',
+            ask: 'Welke rode vlaggen zie je, en hoe bouw je het project om?',
+            reveal: 'Rode vlaggen: geen sponsor aanwezig, geen tijd van hun mensen, onrealistische scope. Drie vlaggen: zo mislukt het waarschijnlijk.\n\nBouw om in plaats van te weigeren: één productfamilie, acht weken, een vervangende sponsor met naam, en 4 uur per week van de planner en één teamleider. Target: doorlooptijd van die familie van 6 naar 4 weken. Gaat de directeur akkoord, dan wordt het resultaat de business case voor de rest van de fabriek.',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'pushback',
+          title: 'Tegengas in drie stappen',
+          teach: [
+            'Zo geef je tegengas: begin bij hun doel, benoem het risico, bied dan een optie. “Jullie willen voor de zomer kortere doorlooptijden. Zonder iemand van planning erbij verwacht ik dat we een rapport opleveren, geen kortere doorlooptijden. Dat is jullie geld niet waard. Wat ik wel voorstel is…”',
+            'Zeg nooit “dat kan niet” zonder alternatief. Of een junior ooit alleen mag weigeren, daarover verschillen experts; de meeste bureaus willen er een partner (de hoogste adviseur van het bureau) of manager bij.',
+          ],
+          why: [
+            'Begin je bij hun doel, dan staan jullie aan dezelfde kant. Het risico klinkt dan als zorg om hun resultaat en niet als een excuus om niets te doen.',
+            'Een optie maakt van een weigering een volgende stap. Wie alleen “nee” zegt, laat de klant met zijn probleem zitten en zoekt hij elders.',
+          ],
+          simpler: [
+            'Denk aan een vriend die jouw bergtocht wil meelopen zonder schoenen. Je zegt: je wilt de top halen, zonder schoenen worden het je voeten, wat dacht je van deze schoenen? Doel, risico, optie.',
+            'Denk aan een winkelier die zegt dat een product niet op voorraad is, maar ook wijst op een bijna gelijk exemplaar. Dat voelt als hulp, niet als weigering.',
+          ],
+          ask: ['r2', 'r5'],
+        },
+        {
+          id: 'checkpoint',
+          title: 'Voorwaarden en een checkpoint',
+          teach: [
+            'Stel, de klant houdt toch vast aan zijn plan. Leg dan de voorwaarden op papier en spreek een checkpoint af: een vast moment om te beslissen of je doorgaat, stopt of herscoopt. “Zijn de planners er in week 4 niet bij, dan stoppen we of passen we de scope aan.”',
+            'Twijfel je, betrek dan je eigen manager voordat je toezegt. Goed nee zeggen vergroot vaak je geloofwaardigheid; klanten onthouden wie eerlijk was. Scherpe vraag aan jezelf: “Zou ik mijn eigen geld erop zetten dat dit werkt?”',
+          ],
+          why: [
+            'Een voorwaarde op papier is moeilijk te vergeten of te ontkennen. Een vast beslismoment dwingt iedereen te kijken of de afspraak nog klopt, voordat de schade groot is.',
+            'Een klant die je eerlijk heeft horen waarschuwen, gelooft je later eerder. Je advies weegt dan zwaarder dan dat van wie altijd ja zegt.',
+          ],
+          simpler: [
+            'Denk aan een wandeling met een afspraak: zijn we om twaalf uur niet bij de hut, dan keren we om. Je beslist niet in het donker, maar vooraf, met een kaart in de hand.',
+            'Denk aan een vriend die eerlijk zegt dat je plan risico heeft. Als het later misgaat, weet je dat hij het zei. Zo iemand vertrouw je de volgende keer eerder.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een machinebouwer vraagt je “de doorlooptijden (lead times, de weken van order tot levering) in de hele fabriek in drie maanden te halveren”. Er is geen tijd begroot voor hun mensen, en de directeur is de helft van die periode weg. Eén productfamilie (een groep vergelijkbare producten die op dezelfde manier gemaakt worden) is goed voor 35% van het volume en heeft nu een doorlooptijd van 6 weken.',
-        ask: 'Welke rode vlaggen zie je, en hoe bouw je het project om?',
-        reveal: 'Rode vlaggen: geen sponsor aanwezig, geen tijd van hun mensen, onrealistische scope. Drie vlaggen: zo mislukt het waarschijnlijk.\n\nBouw om in plaats van te weigeren: één productfamilie, acht weken, een vervangende sponsor met naam, en 4 uur per week van de planner en één teamleider. Target: doorlooptijd van die familie van 6 naar 4 weken. Gaat de directeur akkoord, dan wordt het resultaat de business case voor de rest van de fabriek.',
-      },
       said: 'Wat je hoort in projecten: “Kun je het niet gewoon in een rapport zetten? Dan kunnen we verder.”',
       recall: [
         {
           q: 'Je doet een intake bij een machinebouwer en ziet vier signalen. Welk signaal is de sterkste rode vlag voor het project?',
-          options: ['De klant staat sceptisch tegenover consultants en wil eerst een proefperiode', 'Niemand aan klantzijde kan beslissen of mensen worden vrijgemaakt', 'De data staat verspreid over drie Excel-bestanden en een oud systeem', 'De deadline ligt over zes maanden en is vastgesteld na een eerste blik op de data'],
+          options: [
+            'De klant staat sceptisch tegenover consultants en wil eerst een proefperiode',
+            'Niemand aan klantzijde kan beslissen of mensen worden vrijgemaakt',
+            'De data staat verspreid over drie Excel-bestanden en een oud systeem',
+            'De deadline ligt over zes maanden en is vastgesteld na een eerste blik op de data',
+          ],
           answer: 'Niemand aan klantzijde kan beslissen of mensen worden vrijgemaakt',
           why: 'Zonder iemand die kan beslissen over mensen en middelen strandt het project, hoe goed het plan ook is. Scepsis, Excel-data en een deadline zijn lastig maar te hanteren; een ontbrekende sponsor niet.',
         },
         {
           kind: 'best',
           q: 'Je ziet bij een intake drie rode vlaggen en verwacht dat het project mislukt. Wat is je beste eerste zet?',
-          options: ['Een kleinere, scherpere versie aanbieden met echte commitment', 'Eerst je eigen manager erbij halen voordat je iets toezegt', 'Netjes weigeren, met een korte uitleg waarom', 'Akkoord gaan en na twee weken bijsturen'],
+          options: [
+            'Een kleinere, scherpere versie aanbieden met echte commitment',
+            'Eerst je eigen manager erbij halen voordat je iets toezegt',
+            'Netjes weigeren, met een korte uitleg waarom',
+            'Akkoord gaan en na twee weken bijsturen',
+          ],
           answer: 'Een kleinere, scherpere versie aanbieden met echte commitment',
           close: 'Eerst je eigen manager erbij halen voordat je iets toezegt',
           why: 'Bouw om voordat je weigert: een kleinere scope met echte commitment geeft het project een kans. Je manager erbij halen is ook goed en wint als je junior bent en niet zeker weet of je zo’n tegenvoorstel mag doen.',
         },
         {
           q: 'De sponsor wil in drie maanden alle lijnen doen en heeft geen planner beschikbaar. Welke reactie volgt doel, risico, optie?',
-          options: ['“Dat kan niet binnen drie maanden: alle lijnen zonder planner is niet haalbaar, dus laten we er later over praten.”', '“Onze methode vraagt een planner; zonder die doen wij het niet, dat is nu eenmaal de werkwijze.”', '“We doen ons best, maar beloven kunnen we hierbij niets; we zien wel hoe ver we komen.”', '“Jullie willen alle lijnen in drie maanden. Zonder planner krijg je een rapport. Ik stel lijn 2 in zes weken voor.”'],
+          options: [
+            '“Dat kan niet binnen drie maanden: alle lijnen zonder planner is niet haalbaar, dus laten we er later over praten.”',
+            '“Onze methode vraagt een planner; zonder die doen wij het niet, dat is nu eenmaal de werkwijze.”',
+            '“We doen ons best, maar beloven kunnen we hierbij niets; we zien wel hoe ver we komen.”',
+            '“Jullie willen alle lijnen in drie maanden. Zonder planner krijg je een rapport. Ik stel lijn 2 in zes weken voor.”',
+          ],
           answer: '“Jullie willen alle lijnen in drie maanden. Zonder planner krijg je een rapport. Ik stel lijn 2 in zes weken voor.”',
           why: 'Eerst zijn doel noemen, dan het risico, dan een optie. “Dat kan niet” zonder alternatief, de methode als excuus of vage beloften geven hem niets om op te antwoorden.',
         },
         {
           q: 'De klant houdt vast aan het oorspronkelijke plan, ondanks je twijfel. Wat beschermt jullie allebei?',
-          options: ['Het project met een extra consultant starten zodat de scope sneller af is', 'Het tarief verlagen zodat het risico voor de klant kleiner wordt en hij het project eerder goedkeurt', 'De voorwaarden op papier zetten en een checkpoint in week 4 afspreken om te stoppen of bij te sturen', 'Beginnen en de voorwaarden mondeling bespreken zodra ze knellen, zonder ze vast te leggen'],
+          options: [
+            'Het project met een extra consultant starten zodat de scope sneller af is',
+            'Het tarief verlagen zodat het risico voor de klant kleiner wordt en hij het project eerder goedkeurt',
+            'De voorwaarden op papier zetten en een checkpoint in week 4 afspreken om te stoppen of bij te sturen',
+            'Beginnen en de voorwaarden mondeling bespreken zodra ze knellen, zonder ze vast te leggen',
+          ],
           answer: 'De voorwaarden op papier zetten en een checkpoint in week 4 afspreken om te stoppen of bij te sturen',
           why: 'Houdt de klant vast, leg dan de voorwaarden op papier en spreek een checkpoint af: een vast moment om te beslissen of je doorgaat, stopt of herscoopt. Meer mensen of een lager tarief lost het risico niet op.',
+        },
+        {
+          q: 'Welke signalen bij een intake kunnen wijzen op een verborgen agenda bij de klant? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De conclusie lijkt al vast te staan voor de analyse',
+            'Sommige afdelingen worden niet geïnterviewd',
+            'De klant stuurt je op tijd de gevraagde data',
+            'Mensen ontwijken de vraag wat ze met de uitkomst doen',
+          ],
+          answers: [
+            'De conclusie lijkt al vast te staan voor de analyse',
+            'Sommige afdelingen worden niet geïnterviewd',
+            'Mensen ontwijken de vraag wat ze met de uitkomst doen',
+          ],
+          why: 'Een vaste conclusie, een gemeden afdeling en een ontweken vraag zijn de sporen van een andere reden dan de genoemde. Data op tijd sturen zegt hierover niets.',
+        },
+        {
+          q: 'De klant wil iets dat zo niet kan slagen en jij geeft tegengas. Zet de stappen in de goede volgorde.',
+          kind: 'order',
+          items: ['Begin bij het doel van de klant', 'Benoem het risico', 'Bied een optie aan'],
+          why: 'Eerst het doel, zodat je aan dezelfde kant staat, dan het risico, en dan een optie. Zo wordt een weigering een volgende stap.',
         },
       ],
       situation: {
@@ -2942,10 +3369,22 @@ export default {
       },
       sayIt: 'Leg je eigen manager in 60 seconden uit waarom je een project wilt ombouwen dat de klant al wil tekenen.',
       terms: [
-        { term: 'Rode vlag', def: 'Een signaal bij de intake dat het project zoals het nu staat waarschijnlijk mislukt.' },
-        { term: 'Verborgen agenda', def: 'Een echte reden voor het project die anders is dan de reden die jij hoort.' },
-        { term: 'Herscopen', def: 'Het project ombouwen naar een kleinere of andere scope die wel kan slagen.' },
-        { term: 'Checkpoint', def: 'Een afgesproken moment om te beslissen: doorgaan, stoppen of de scope aanpassen.' },
+        {
+          term: 'Rode vlag',
+          def: 'Een signaal bij de intake dat het project zoals het nu staat waarschijnlijk mislukt.',
+        },
+        {
+          term: 'Verborgen agenda',
+          def: 'Een echte reden voor het project die anders is dan de reden die jij hoort.',
+        },
+        {
+          term: 'Herscopen',
+          def: 'Het project ombouwen naar een kleinere of andere scope die wel kan slagen.',
+        },
+        {
+          term: 'Checkpoint',
+          def: 'Een afgesproken moment om te beslissen: doorgaan, stoppen of de scope aanpassen.',
+        },
       ],
     },
     {
@@ -2955,29 +3394,119 @@ export default {
       pre: [
         {
           q: 'De controller krijgt een businesscase met één getal voor de baten: €20.000 per jaar, een terugverdientijd van precies 3 jaar, de grens van het bedrijf. Wat mist de case?',
-          options: ['Een hogere disconteringsvoet om het getal te verzachten en de case zekerder te maken', 'Een tweede terugverdientijd voor de kosten die blijven, zoals de jaarlijkse licentie', 'Een extra pagina met de bronnen van de schatting en de naam van de schatter', 'Een bandbreedte: wat gebeurt er met de terugverdientijd als de baten tegenvallen'],
+          options: [
+            'Een hogere disconteringsvoet om het getal te verzachten en de case zekerder te maken',
+            'Een tweede terugverdientijd voor de kosten die blijven, zoals de jaarlijkse licentie',
+            'Een extra pagina met de bronnen van de schatting en de naam van de schatter',
+            'Een bandbreedte: wat gebeurt er met de terugverdientijd als de baten tegenvallen',
+          ],
           answer: 'Een bandbreedte: wat gebeurt er met de terugverdientijd als de baten tegenvallen',
           why: 'Eén getal laat niet zien wat er gebeurt als een aanname anders uitvalt. Een gevoeligheidsanalyse met laag, verwacht en hoog laat zien of de case standhoudt als de baten tegenvallen.',
         },
       ],
-      teach: [
-        'Een gevoeligheidsanalyse (sensitivity analysis) laat zien hoe de uitkomst verandert als een aanname anders uitvalt. Wat als de baten 25% lager zijn? Wat als het project twee maanden later start?\n\nKies de twee of drie aannames waar het meest van afhangt en reken ze door. Vaak blijkt één aanname bepalend, bijvoorbeeld of de extra capaciteit verkocht kan worden. Daar hoort je diagnose zich op te richten. In DMAIC reken je hem bij de fasepoort van Analyse opnieuw door, nu de oorzaak bekend is.',
-        'Mensen schatten baten structureel te hoog en kosten en tijd te laag. Kahneman en Tversky noemden dat de planningsdwaling (planning fallacy, 1979); Bent Flyvbjerg toonde met grote datasets van projecten aan dat optimisme-bias (optimism bias) wijdverbreid is en dat de meeste grote projecten uitlopen.\n\nZijn remedie heet referentieklasse-prognose (reference class forecasting): neem een referentieklasse, een groep vergelijkbare projecten, en kijk hoe die echt liepen. Pas je getallen daarop aan, in plaats van op je eigen beste schatting.',
-        'Financiële mensen rekenen vaak met netto contante waarde (net present value, NPV). Een euro over drie jaar is minder waard dan een euro nu, omdat je die euro nu kunt beleggen of omdat lenen geld kost. Je deelt toekomstige baten daarom door (1 + r) tot de macht van het jaar.\n\nDe r is de disconteringsvoet (discount rate): het rendement dat het bedrijf minimaal verwacht. Die verschilt per bedrijf; 8 tot 10% is gangbaar, maar vraag het de controller.',
-        'Een voorbeeld van de som: investering €100.000, baten €50.000 per jaar, drie jaar, disconteringsvoet 8%. Jaar 1: 50.000 / 1,08 = €46.296. Jaar 2: 50.000 / 1,08² = €42.867. Jaar 3: €39.692. Samen €128.855, min de investering: NPV ongeveer €28.855.\n\nEen positieve NPV betekent dat het project meer oplevert dan het minimale rendement. Laat de controller rekenen; jij moet snappen wat het getal zegt.',
-        'Waar experts het over oneens zijn: sommigen vinden NPV voor kleine verbeterprojecten schijnprecisie, omdat de baten zelf onzeker zijn; zij gebruiken terugverdientijd met een bandbreedte. Anderen willen elk project op dezelfde manier vergelijken.\n\nPresenteer altijd een bandbreedte: laag, verwacht, hoog. Scherpe vraag aan jezelf: “Bij welke tegenvaller wordt dit project een slecht idee, en hoe waarschijnlijk is dat?”',
+      parts: [
+        {
+          id: 'sens',
+          title: 'Wat als het tegenvalt',
+          teach: [
+            'Stel, een businesscase zegt: baten €20.000 per jaar, terugverdientijd precies 3 jaar, de grens van het bedrijf. Wat als de baten tegenvallen? Een gevoeligheidsanalyse (sensitivity analysis) laat zien hoe de uitkomst verandert als een aanname anders uitvalt. Wat als de baten 25% lager zijn? Wat als het project twee maanden later start?',
+            'Kies de twee of drie aannames waar het meest van afhangt en reken ze door. Vaak blijkt één aanname bepalend, bijvoorbeeld of de extra capaciteit verkocht kan worden. Daar hoort je diagnose zich op te richten. In DMAIC reken je hem bij de fasepoort van Analyse opnieuw door, nu de oorzaak bekend is.',
+          ],
+          why: [
+            'Een enkel getal verbergt hoe breekbaar het is. Door één aanname tegelijk te verschuiven zie je welke de uitkomst het meest raakt, en dat is de aanname die je moet controleren.',
+            'Je tijd is beperkt. Rekenen aan twee of drie aannames laat zien waar onderzoek de meeste zekerheid oplevert, in plaats van alles even grondig na te lopen.',
+          ],
+          simpler: [
+            'Denk aan een tafel op vier poten. Je wiebelt even aan elke poot en ziet dat er één loszit. Daar schroef je, en je laat de andere met rust. Zo vind je wat telt.',
+            'Denk aan een reis plannen met een krappe overstap. Mist de trein een paar minuten, dan haal je de aansluiting niet. Die ene overstap bepaalt je hele reis, dus je kijkt vooral daar naar.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'correct',
+          title: 'Optimisme corrigeren met feiten',
+          teach: [
+            'Stel, twee eerdere projecten haalden maar 80% van hun geschatte baten. Dan is jouw nieuwe schatting waarschijnlijk ook te hoog. Mensen schatten baten structureel te hoog en kosten en tijd te laag. Dat heet optimisme-bias (optimism bias). Kahneman en Tversky noemden het de planningsdwaling (planning fallacy, 1979); Bent Flyvbjerg toonde met grote datasets aan dat de meeste grote projecten uitlopen.',
+            'Zijn remedie heet referentieklasse-prognose (reference class forecasting): neem een referentieklasse, een groep vergelijkbare projecten, en kijk hoe die echt liepen. Pas je getallen daarop aan, in plaats van op je eigen beste schatting. Haalden ze 80%, reken dan met 80% van de nieuwe schatting.',
+          ],
+          why: [
+            'Wie een plan maakt, ziet het plan en niet de dingen die misgaan. Eerdere projecten laten zien wat er echt misging, wat je zelf niet voorziet.',
+            'Een schatting van een sponsor is een verwachting. De uitkomst van tien vergelijkbare projecten is een meting. Een meting weegt zwaarder dan een verwachting.',
+          ],
+          simpler: [
+            'Denk aan iemand die schat dat de klus in een middag klaar is. De vorige keren duurde het steeds twee dagen. Je plant dus op twee dagen. Wat er eerder gebeurde, is een beter voorspeller dan zijn goede wil.',
+            'Denk aan een vriend die altijd zegt dat hij er over tien minuten is en elke keer een halfuur te laat komt. Je rekent met die vertraging, niet met wat hij zegt.',
+          ],
+          ask: ['r3', 'r1'],
+        },
+        {
+          id: 'npv',
+          title: 'Euro’s van later terugrekenen',
+          teach: [
+            'Stel, je krijgt honderd euro vandaag of over drie jaar. Vandaag is beter: je kunt het nu beleggen, of lenen kost geld. Daarom rekenen financiële mensen vaak met netto contante waarde (net present value, NPV): toekomstige baten deel je door (1 + r) tot de macht van het jaar. De r is de disconteringsvoet (discount rate): het rendement dat het bedrijf minimaal verwacht. Die verschilt per bedrijf; 8 tot 10% is gangbaar, maar vraag het de controller.',
+            'Een voorbeeld: investering €100.000, baten €50.000 per jaar, drie jaar, 8%. Jaar 1: 50.000 / 1,08 = €46.296. Jaar 2: 50.000 / 1,08² = €42.867. Jaar 3: €39.692. Samen €128.855, min de investering: NPV ongeveer €28.855. Positief betekent: meer dan het minimale rendement. Laat de controller rekenen; jij moet snappen wat het getal zegt.',
+          ],
+          why: [
+            'Een euro die later komt, kun je nu niet inzetten en je loopt het risico dat hij niet komt. Terugrekenen zet alle euro’s op dezelfde plek in de tijd, zodat je ze eerlijk kunt optellen.',
+            'De disconteringsvoet is de lat die het project moet halen. Blijft er na aftrek nog winst over, dan verslaat het project wat het bedrijf anders met het geld had kunnen doen.',
+          ],
+          simpler: [
+            'Denk aan een spaarrekening. Een bedrag dat je nu hebt, groeit door rente. Een bedrag dat je pas later krijgt, heeft die groei gemist. Daarom is het nu iets waard en later minder.',
+            'Denk aan het verschil tussen een taart nu en een taart over drie jaar. Je zou liever nu hebben. Wil je hem later toch, dan moet hij groter zijn. Dat extra stuk is de lat voor het project.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'tell',
+          title: 'Antwoord aan de financieel directeur',
+          teach: [
+            'Stel, de financieel directeur vraagt: “Hoe zeker is die terugverdientijd?” Antwoord in vier stappen: reken een tegenvaller door, zeg wat de terugverdientijd dan wordt, zeg dat het vooral van die baten afhangt, en stel voor klein te beginnen en te meten.',
+            'Zo verandert een onzekere ja in een kleine, slimme stap: eerst een deel investeren en meten, daarna beslissen over de rest. Je geeft de directeur geen ontwijkend antwoord, maar een getal en een plan.',
+          ],
+          why: [
+            'Een directeur die “niet zeker” hoort, vraagt zich af hoe erg het kan worden. Een getal voor het slechte geval beantwoordt die vraag, en een kleine proef begrenst het verlies.',
+            'Meten voordat je alles investeert vervangt een schatting door een feit, en dat tegen een klein deel van de kosten.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe schoen die je wilt kopen voor een lange wandeltocht. Je loopt er eerst een rondje mee. Knelt hij, dan heb je geen groot bedrag verspild. Een kleine proef geeft je de zekerheid.',
+            'Denk aan een vriend die vraagt of je zeker weet dat een restaurant goed is. Je zegt niet ja, je zegt: de recensies zijn goed, maar laten we eerst één gerecht proeven.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een investering in snelwisselsystemen op een spuitgietafdeling kost €60.000. De productiemanager verwacht €20.000 baten per jaar, dus een terugverdientijd van 3 jaar; de grens van het bedrijf is 3 jaar. Uit twee eerdere projecten in de fabriek blijkt dat de baten zo’n 25% lager uitvielen dan geschat. De financieel directeur vraagt: “Hoe zeker is die 3 jaar?”',
+            ask: 'Reken de tegenvaller door en zeg wat je de financieel directeur antwoordt.',
+            reveal: 'Met 25% lagere baten: €20.000 × 0,75 = €15.000 per jaar. Terugverdientijd: €60.000 / €15.000 = 4 jaar, boven de grens.\n\nAntwoord: “In de verwachting 3 jaar, precies op de grens. Vallen de baten tegen zoals bij de vorige twee projecten, dan 4 jaar. Het hangt dus vooral af van die baten. Voorstel: eerst één machine ombouwen voor €15.000 en drie maanden meten. Dan weet je het voordat je de rest investeert.” Zo wordt een onzekere ja een kleine, slimme stap.',
+          },
+          ask: ['r6'],
+        },
+        {
+          id: 'range',
+          title: 'Een bandbreedte en het meningsverschil',
+          teach: [
+            'Stel, een verbeterproject levert baten ergens tussen €10.000 en €30.000 per jaar. Waar experts het over oneens zijn: sommigen vinden NPV voor kleine verbeterprojecten schijnprecisie, omdat de baten zelf onzeker zijn; zij gebruiken terugverdientijd met een bandbreedte. Anderen willen elk project op dezelfde manier vergelijken.',
+            'Presenteer altijd een bandbreedte: laag, verwacht, hoog. Laag is wat er gebeurt als de baten tegenvallen, verwacht is je beste schatting, hoog is als ze meevallen. Scherpe vraag aan jezelf: “Bij welke tegenvaller wordt dit project een slecht idee, en hoe waarschijnlijk is dat?”',
+          ],
+          why: [
+            'Een getal op de euro nauwkeurig suggereert een zekerheid die er niet is. Een bandbreedte laat de onzekerheid zien en laat de sponsor kiezen wat hij aandurft.',
+            'Vergelijken op dezelfde manier maakt projecten eerlijk naast elkaar zetbaar, maar is zo precies als de zwakste schatting erin. Beide kanten zien iets wat de ander mist.',
+          ],
+          simpler: [
+            'Denk aan een weersverwachting. “Morgen tussen tien en twintig graden” is eerlijker dan “zeventien graden”. Je neemt een jas mee en kunt je erop voorbereiden.',
+            'Denk aan twee mensen die allebei een route naar de berg willen berekenen. De een rekent tot op de minuut, de ander kijkt naar het weer en rekent ruim. Allebei hebben een punt.',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een investering in snelwisselsystemen op een spuitgietafdeling kost €60.000. De productiemanager verwacht €20.000 baten per jaar, dus een terugverdientijd van 3 jaar; de grens van het bedrijf is 3 jaar. Uit twee eerdere projecten in de fabriek blijkt dat de baten zo’n 25% lager uitvielen dan geschat. De financieel directeur vraagt: “Hoe zeker is die 3 jaar?”',
-        ask: 'Reken de tegenvaller door en zeg wat je de financieel directeur antwoordt.',
-        reveal: 'Met 25% lagere baten: €20.000 × 0,75 = €15.000 per jaar. Terugverdientijd: €60.000 / €15.000 = 4 jaar, boven de grens.\n\nAntwoord: “In de verwachting 3 jaar, precies op de grens. Vallen de baten tegen zoals bij de vorige twee projecten, dan 4 jaar. Het hangt dus vooral af van die baten. Voorstel: eerst één machine ombouwen voor €15.000 en drie maanden meten. Dan weet je het voordat je de rest investeert.” Zo wordt een onzekere ja een kleine, slimme stap.',
-      },
       said: 'Wat je hoort in projecten: “Dit is een conservatieve schatting.” Vraag dan: “Vergeleken met wat?”',
       recall: [
         {
           q: 'De businesscase voor snelwisselgereedschap hangt vooral af van de baten per jaar en de startdatum. Welke vraag beantwoordt een gevoeligheidsanalyse hier?',
-          options: ['Bij welke tegenvallende baten of latere start de terugverdientijd boven de grens komt', 'Hoe tevreden de controller is over de baten van het project en het tempo van de aanpak', 'Wat het project per jaar gaat opleveren, op de euro nauwkeurig, zodat de sponsor een vast getal heeft', 'Welke afdeling het meest van het project profiteert en de baten dus moet dragen'],
+          options: [
+            'Bij welke tegenvallende baten of latere start de terugverdientijd boven de grens komt',
+            'Hoe tevreden de controller is over de baten van het project en het tempo van de aanpak',
+            'Wat het project per jaar gaat opleveren, op de euro nauwkeurig, zodat de sponsor een vast getal heeft',
+            'Welke afdeling het meest van het project profiteert en de baten dus moet dragen',
+          ],
           answer: 'Bij welke tegenvallende baten of latere start de terugverdientijd boven de grens komt',
           why: 'Een gevoeligheidsanalyse laat zien hoe de uitkomst verandert als een aanname anders uitvalt. Je kiest de twee of drie aannames waar het meest van afhangt en rekent ze door.',
         },
@@ -2990,15 +3519,62 @@ export default {
         },
         {
           q: 'De controller rekent de baten van jaar 3 terug met 8%: €50.000 / 1,08³. Een collega zegt dat dat de baten kleiner laat lijken dan ze zijn. Wat antwoord je?',
-          options: ['Het spreidt de investering gelijk over de jaren, zodat de kosten per jaar gelijk zijn', 'Een euro over drie jaar is minder waard dan een euro nu, dus je rekent terug naar nu', 'De Belastingdienst schrijft die correctie voor bij investeringen vanaf een bepaald bedrag', 'Het trekt de kosten die blijven, zoals de licentie, van de baten af, zodat de netto baten overblijven'],
+          options: [
+            'Het spreidt de investering gelijk over de jaren, zodat de kosten per jaar gelijk zijn',
+            'Een euro over drie jaar is minder waard dan een euro nu, dus je rekent terug naar nu',
+            'De Belastingdienst schrijft die correctie voor bij investeringen vanaf een bepaald bedrag',
+            'Het trekt de kosten die blijven, zoals de licentie, van de baten af, zodat de netto baten overblijven',
+          ],
           answer: 'Een euro over drie jaar is minder waard dan een euro nu, dus je rekent terug naar nu',
           why: 'Netto contante waarde rekent toekomstige euro’s terug naar nu, omdat je een euro nu kunt beleggen of omdat lenen geld kost. Kosten die blijven trek je al af bij de netto baten, en optimisme corrigeer je met een referentieklasse van echte projecten.',
         },
         {
           q: 'Je sponsor schat de baten op €40.000 per jaar. Twee eerdere projecten in de fabriek haalden maar 70% van hun geschatte baten. Wat doe je met zijn schatting?',
-          options: ['Een hogere disconteringsvoet kiezen om de onzekerheid te dekken en de case zekerder te maken', 'Zijn schatting volgen, want hij kent het proces en de markt het best', 'De looptijd verlengen zodat de baten verder oplopen en de terugverdientijd daalt', 'Corrigeren naar wat vergelijkbare projecten echt haalden, en een bandbreedte laten zien'],
+          options: [
+            'Een hogere disconteringsvoet kiezen om de onzekerheid te dekken en de case zekerder te maken',
+            'Zijn schatting volgen, want hij kent het proces en de markt het best',
+            'De looptijd verlengen zodat de baten verder oplopen en de terugverdientijd daalt',
+            'Corrigeren naar wat vergelijkbare projecten echt haalden, en een bandbreedte laten zien',
+          ],
           answer: 'Corrigeren naar wat vergelijkbare projecten echt haalden, en een bandbreedte laten zien',
           why: 'Mensen schatten baten structureel te hoog (optimisme-bias). De remedie is referentieklasse-prognose: kijk hoe vergelijkbare projecten echt liepen en pas je getallen daarop aan, met een bandbreedte erbij.',
+        },
+        {
+          q: 'Je toetst de businesscase van een project met een gevoeligheidsanalyse. Welke vragen horen daarbij? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Wat als de baten 25% lager uitvallen?',
+            'Wat als het project twee maanden later start?',
+            'Hoe vaak komt de consultant op bezoek?',
+            'Bij welke tegenvaller wordt het project een slecht idee?',
+          ],
+          answers: [
+            'Wat als de baten 25% lager uitvallen?',
+            'Wat als het project twee maanden later start?',
+            'Bij welke tegenvaller wordt het project een slecht idee?',
+          ],
+          why: 'Een gevoeligheidsanalyse verschuift aannames, zoals lagere baten of een latere start, en zoekt de tegenvaller waarbij het project omslaat. Het aantal consultantbezoeken is geen aanname van de som.',
+        },
+        {
+          q: 'Koppel elk deel van een bandbreedte aan wat het betekent voor de baten van het project.',
+          kind: 'match',
+          pairs: [
+            ['Laag', 'De baten vallen tegen'],
+            ['Verwacht', 'Je beste schatting'],
+            ['Hoog', 'De baten vallen mee'],
+          ],
+          why: 'Laag is het tegenvallende geval, verwacht je beste schatting, hoog het meevallende geval. Samen laten ze de onzekerheid zien.',
+        },
+        {
+          q: 'De financieel directeur vraagt hoe zeker je terugverdientijd is. Zet je antwoord in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Reken door wat een tegenvaller van de baten doet',
+            'Zeg wat de terugverdientijd dan wordt',
+            'Zeg dat het vooral van die baten afhangt',
+            'Stel voor klein te beginnen en te meten',
+          ],
+          why: 'Eerst het getal voor het slechte geval, dan wat het betekent, dan wat bepalend is, en als laatste een kleine stap die de onzekerheid wegneemt.',
         },
       ],
       situation: {
@@ -3011,10 +3587,7 @@ export default {
           'Biedt een manier om de onzekerheid te verkleinen, zoals een pilot',
         ],
         pushback: {
-          lines: [
-            '“Een bandbreedte klinkt onzeker. De directie wil een getal.”',
-            '“Als ik zeg dat het misschien de helft is, krijg ik het budget niet.”',
-          ],
+          lines: ['“Een bandbreedte klinkt onzeker. De directie wil een getal.”', '“Als ik zeg dat het misschien de helft is, krijg ik het budget niet.”'],
           model: '“Je geeft ze ook een getal: €1,2 miljoen verwacht. De bandbreedte laat zien dat je weet waar het van afhangt, en dat maakt je geloofwaardiger als de financieel directeur doorvraagt. En met de pilot vraag je eerst een kleiner budget, met een duidelijk besluitmoment.”',
           rubric: [
             'Erkent dat de directie een getal wil',
@@ -3025,11 +3598,26 @@ export default {
       },
       sayIt: 'Leg een sponsor in 60 seconden uit waarom je een businesscase met een bandbreedte presenteert in plaats van één getal.',
       terms: [
-        { term: 'Gevoeligheidsanalyse', def: 'Doorrekenen hoe de uitkomst verandert als een aanname anders uitvalt.' },
-        { term: 'Optimisme-bias', def: 'De neiging baten te hoog en kosten en tijd te laag te schatten.' },
-        { term: 'Referentieklasse', def: 'Een groep vergelijkbare eerdere projecten waarvan je de echte uitkomsten gebruikt om je eigen schatting te corrigeren (Flyvbjerg).' },
-        { term: 'Netto contante waarde', def: 'Alle toekomstige baten en kosten teruggerekend naar geld van nu, min de investering.' },
-        { term: 'Disconteringsvoet', def: 'Het minimale rendement waarmee je toekomstige euro’s terugrekent naar nu; verschilt per bedrijf.' },
+        {
+          term: 'Gevoeligheidsanalyse',
+          def: 'Doorrekenen hoe de uitkomst verandert als een aanname anders uitvalt.',
+        },
+        {
+          term: 'Optimisme-bias',
+          def: 'De neiging baten te hoog en kosten en tijd te laag te schatten.',
+        },
+        {
+          term: 'Referentieklasse',
+          def: 'Een groep vergelijkbare eerdere projecten waarvan je de echte uitkomsten gebruikt om je eigen schatting te corrigeren (Flyvbjerg).',
+        },
+        {
+          term: 'Netto contante waarde',
+          def: 'Alle toekomstige baten en kosten teruggerekend naar geld van nu, min de investering.',
+        },
+        {
+          term: 'Disconteringsvoet',
+          def: 'Het minimale rendement waarmee je toekomstige euro’s terugrekent naar nu; verschilt per bedrijf.',
+        },
       ],
     },
   ],
