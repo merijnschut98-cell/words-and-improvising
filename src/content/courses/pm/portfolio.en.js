@@ -614,17 +614,60 @@ export default {
           why: 'Without a hard line, everything starts and the scarce people are spread over all of it.',
         },
       ],
-      teach: [
-        'Score each project on four things: value (euros, or a KPI, a key performance indicator, moved per year), effort (days from the scarce people), risk (the chance it doesn’t deliver) and fit with strategy. Keep it rough; a 1–5 scale is fine.\n\nThe point is not precision but moving the conversation from “everything is important” to “this before that”. Experts argue about weighted scoring models: they look objective, but whoever sets the weights sets the outcome.',
-        'The bottleneck is the resource that limits how much gets done: usually a few scarce experts, not money. So value per scarce day settles most debates. Project A: €300k a year for 120 days of the two process engineers, so €2.5k per day. Project B: €150k for 30 days, so €5k per day. B goes first, although A looks bigger.\n\nThen use the risk-adjusted value: €300k at 50% confidence counts as €150k.',
-        'Capacity is the hard line. Count the scarce people, not the headcount. Two process engineers with 120 project days each give 240 days.\n\nRank the list and draw the capacity line where the running total reaches 240. Everything below the line waits. The typical failure: the line is drawn in January and quietly ignored by March, because every new request “only needs a few days”.',
-        'Work in progress is everything started and not yet finished. Little’s law (1961), from queueing theory, the maths of queues: average lead time (start to finish) = work in progress ÷ throughput (projects finished per period). If a plant finishes three projects a quarter, twelve open projects take about four quarters each; six open projects take about two.\n\nIn practice it is worse, because switching and waiting also cut throughput. So twelve projects at half speed deliver less than six at full speed.',
-        'Saying no at portfolio level is never a bare no. It is “not now, and here is what it would push out.”\n\n“We can start this. With the people we have, it means project B stops or slips three months. Which do you prefer?” The choice goes to the person who owns both. Keep a visible waiting list, so “not now” doesn’t become “never”. A sharp question for any new request: what do we stop to make room for this?',
+      parts: [
+        {
+          id: 'value',
+          title: 'Scoring and ranking',
+          teach: [
+            'A factory has twelve improvement projects and nobody says no. So score each project on four things: value (euros, or a KPI, a key performance indicator, that moves per year), effort (days of the scarce people), risk (the chance it does not deliver) and fit with the strategy. Keep it rough: a scale of 1 to 5 is fine.\n\nIt is not about precision, but about moving the conversation from “everything is important” to “this before that”.',
+            'What decides how much gets done is the bottleneck: usually a few scarce experts, not money. So rank by value per scarce day. Project A delivers €300k a year for 120 days of the two process engineers: €2.5k a day. Project B delivers €150k for 30 days: €5k a day. B goes first, even though A looks bigger.\n\nCount uncertainty too: the risk-adjusted value of €300k with 50% confidence is €150k.',
+          ],
+          why: [
+            'Without shared questions you compare apples with pears, and the project of whoever shouts loudest wins. A rough score forces the same questions on every project.',
+            'A factory can only finish as much as its narrowest link allows, and that is rarely the euros but the hours of a few experts. Extra money does not help when those hours run out.',
+          ],
+          simpler: [
+            'Think of picking a restaurant with friends. Without criteria, whoever shouts loudest wins. Agree that it must be affordable, close and tasty, and you talk about the choices instead of about who says what.',
+            'Think of a supermarket with only one checkout open. How many customers get through per hour depends on that checkout, not on how many are in the shop. Put that checkout on whatever earns most per minute and you gain the most.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'line',
+          title: 'Capacity and work in progress',
+          teach: [
+            'Capacity is the hard limit. Count the scarce people, not the headcount (the total number of employees). Two process engineers with 120 project days each give 240 days.\n\nRank the list and draw the capacity line where the running total reaches 240. Everything below the line waits. The trap: the line is drawn in January and quietly ignored in March, because every new request costs “just a few days”.',
+            'Work in progress is everything that has started and is not yet finished. How long a project takes from start to finish, the lead time, follows from work in progress divided by throughput (projects finished per period). If a factory finishes three projects a quarter, twelve open projects take about four quarters each; six open projects about two.\n\nIn practice it is worse: switching and waiting also lower throughput. Twelve projects at half speed deliver less than six at full speed.',
+          ],
+          why: [
+            'An expert’s days exist only once. Every “few extra days” comes off something else, and you only notice when that other project is late.',
+            'A team works on one thing at a time. With twelve projects open, each waits most of the time for someone busy with another. Waiting costs lead time, and switching eats working time on top.',
+          ],
+          simpler: [
+            'Think of a bus with fifty seats. You can put the people waiting in order, but at seat fifty the door closes. Whoever sneaks in to stand beside the driver afterwards makes the bus dangerously full.',
+            'Think of a hairdresser who starts cutting twelve customers at once, a little on each. Nobody is done soon and everyone sits waiting in the chair. If the hairdresser finishes one at a time, customers walk out satisfied one by one.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'saynot',
+          title: 'Saying no at portfolio level',
+          teach: [
+            'Saying no at portfolio level is never a bare no. It is “not now, and this is what it would push out.” For example: “We can start this. With the people we have, that means project B stops or slips three months. What do you prefer?” The choice lies with whoever is in charge of both.\n\nKeep a visible waiting list, so “not now” does not become “never”. For every new request, ask: what do we stop to make room for this?',
+          ],
+          why: [
+            'A bare no feels like rejection and invites escalation. A choice between two things shows that capacity is finite, and puts the loss with whoever decides on both.',
+          ],
+          simpler: [
+            'Think of a full luggage rack on a train. You do not just say your case does not fit. You ask who will take which bag away to make room. That makes the limit visible and lets the person who knows both bags choose.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Management team (MT) of a food producer. Two process engineers have 240 project days between them this year. On the table: A, energy saving, €200k a year, 80 days. B, changeover reduction, €180k, 40 days. C, a new MES (manufacturing execution system: software that steers and records the production orders on the floor), €400k but only 50% confidence, 200 days. D, packaging waste, €90k, 30 days. E, the plant director’s dashboard, value not stated, 40 days. Everyone wants all five.\n\nThe working: value per engineer day is B €4.5k, D €3k, A €2.5k, and C €1k after the 50% risk adjustment; E is unknown. B, D and A together take 150 days: start those. C does not fit and is the most uncertain, so propose a 60-day first phase that tests the big assumption before committing 200 days. That makes 210 days and leaves 30 as a buffer. For E, ask the plant director for a number: “If it beats €2.5k per day, it goes ahead of A.” Then the MT chooses, not you.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Management team (MT) of a food producer. Two process engineers have 240 project days between them this year. On the table: A, energy saving, €200k a year, 80 days. B, changeover reduction, €180k, 40 days. C, a new MES (manufacturing execution system: software that steers and records the production orders on the floor), €400k but only 50% confidence, 200 days. D, packaging waste, €90k, 30 days. E, the plant director’s dashboard, value not stated, 40 days. Everyone wants all five.\n\nThe working: value per engineer day is B €4.5k, D €3k, A €2.5k, and C €1k after the 50% risk adjustment; E is unknown. B, D and A together take 150 days: start those. C does not fit and is the most uncertain, so propose a 60-day first phase that tests the big assumption before committing 200 days. That makes 210 days and leaves 30 as a buffer. For E, ask the plant director for a number: “If it beats €2.5k per day, it goes ahead of A.” Then the MT chooses, not you.',
-      },
       said: 'What you hear in projects: “Everything on this list is priority one.”',
       recall: [
         {
@@ -652,6 +695,21 @@ export default {
           options: ['The budgets get split into pieces too small to use', 'The project managers are overloaded by the extra reporting', 'Switching and waiting eat the time', 'They don’t; the total output is the same'],
           answer: 'Switching and waiting eat the time',
           why: 'Each project waits for people who are busy elsewhere, so everything takes longer.',
+        },
+      ],
+      practice: [
+        {
+          q: 'An MT wants to rank five projects for two scarce process engineers. What do you need for each project? Select all that apply.',
+          kind: 'all',
+          options: ['The number of people in the department (the headcount)', 'The value per year, in euros or in a KPI', 'The days of the scarce engineers it costs', 'The chance that the project does not deliver', 'The fit with the strategy'],
+          answers: ['The value per year, in euros or in a KPI', 'The days of the scarce engineers it costs', 'The chance that the project does not deliver', 'The fit with the strategy'],
+          why: 'You score on value, effort in scarce days, risk and fit with the strategy. The department’s headcount says nothing about the days of the two engineers who are the limit.',
+        },
+        {
+          q: 'You have to draw the capacity line for the two process engineers. Put the steps in a sensible order.',
+          kind: 'order',
+          items: ['Count the project days of the scarce people: that is your capacity', 'Work out the value per scarce day of each project', 'Rank the list from high to low', 'Draw the line where the running total reaches the capacity'],
+          why: 'First you know how many days there are and what each project yields per day, then you rank, and only then can you draw the line where the days run out.',
         },
       ],
       situation: {
@@ -697,17 +755,74 @@ export default {
           why: 'Spreading one expert thin turns him into the bottleneck of four projects at once.',
         },
       ],
-      teach: [
-        'At most clients the problem is not total hours but the same five people: the senior process engineer, the planner who knows the system, the one data analyst. Build a capacity matrix: names down, projects across, days per month in each cell, and, in a last column, each person’s real available days.\n\nOverbooked rows are your resource conflicts: more days promised to projects than the person has. Often you find two or three red rows, and they explain most of the delay.',
-        'Real availability is lower than people think. Of about 260 weekdays a year, holidays, public holidays, sickness and training take roughly 50, and general meetings and admin about 20 more. About 190 real days remain.\n\nIf the day job takes 70%, there are 57 project days a year: about five a month. Booking that person “two days a week” on your project is planning fiction.',
-        'Context switching is the time lost when someone jumps between projects and has to pick up the thread again. Gerald Weinberg’s rule of thumb (1992): with two projects you lose about 20% of your time to switching, with three about 40%, with five about 75%. It is an estimate, not a measurement, but people recognise it.\n\nAnd each project waits for that person, so lead times, the calendar time from start to finish, grow.',
-        'Better: fewer projects in parallel, each with a real block of time, such as Tuesdays and Thursdays on project A.\n\nMake trade-offs visible, then let the owner decide. Show the matrix with the red cells and two options: “Option 1: Jan works on A and B, C starts in May. Option 2: a contractor does C, 40 days at €1,000, so €40k.” The planning of one project’s people is in pm.plan; here it is the same people across many projects.',
-        'Don’t solve conflicts quietly by asking people to work evenings. It hides the real cost and burns out your best people.\n\nWhat you hear when it is going wrong: “basically committed”, “she’ll manage”, “just borrow him for a few days”. Experts differ on how full to plan: some book scarce people to 80% and keep 20% for surprises, others plan only a quarter ahead. The sharp question: “Whose days are we counting on, and has she seen this plan?”',
+      parts: [
+        {
+          id: 'matrix',
+          title: 'The capacity matrix',
+          teach: [
+            'At most clients the problem is not the total of hours, but the same five people: the senior process engineer, the planner who knows the system, that one data analyst. Make a capacity matrix: names down the side, projects across, days per month in each cell, and in a last column everyone’s real available days.\n\nIs a row overbooked? Then someone has promised more days to projects than they have: a resource conflict. You often find two or three red rows, and they explain most of the delay.',
+          ],
+          why: [
+            'A total of hours hides that the work sits with one specific person. Only when you add up by name do you see that this very person has been promised four times.',
+          ],
+          simpler: [
+            'Think of the diary of a busy family doctor. In the totals for the whole hospital there is room, but this one doctor has four appointments in the same hour. You only see such a double-booked line when you look by name.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'availability',
+          title: 'Real availability',
+          teach: [
+            'Real availability is lower than people think. Of about 260 working days a year, roughly 50 go on holiday, public holidays, illness and training, and general meetings and admin take another 20 or so. About 190 real days remain.\n\nIf someone spends 70% on their own work, 30% of those 190 is left: 57 project days a year, about five a month. Planning that person “two days a week” on your project is planning fiction.',
+          ],
+          why: [
+            'A calendar year holds days nobody can really deploy, and the normal work simply carries on. Whoever counts from 260 plans on days that were never there.',
+          ],
+          simpler: [
+            'Think of your salary: gross looks like a lot, but after tax and fixed costs only part is left to really spend. Days work the same way: the calendar looks full, but after holidays and their own work only a small part is left for projects.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'switching',
+          title: 'Switching costs time',
+          teach: [
+            'Context switching costs time: you jump to another project and must pick up the thread again. Rule of thumb from Gerald Weinberg (1992): with two projects you lose about 20% of your time to switching, with three about 40%, with five about 75%. It is an estimate, not a measurement, but people recognise it.',
+            'On top of that, every project waits for that person, so the lead time (the calendar time from start to finish) grows. Better is fewer projects at once, each with a real block of time, like Tuesday and Thursday for project A.',
+          ],
+          why: [
+            'The brain has to reload at every switch: where was I, what was the plan. That restart produces nothing, so the more often you switch, the more time disappears into it.',
+            'A project that keeps waiting until the expert has time stands still for most of the calendar. A fixed block turns that waiting time into working time.',
+          ],
+          simpler: [
+            'Think of a cook who watches five pans at once. At every pan he has to work out again what is in it and how long it has been on. A large part of his time goes into the switching, not the cooking.',
+            'Think of a plumber who works two fixed days a week at your place instead of an hour a day at five customers. Then he can finish a job, and you know when he is coming.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'conflicts',
+          title: 'Resolving conflicts',
+          teach: [
+            'Make trade-offs visible and let the owner decide. Show the matrix with the red cells and two options: “Option 1: Jan works on A and B, C starts in May. Option 2: a contractor does C, 40 days at €1,000, so €40k.” The owner is whoever is in charge of all the projects involved, not the expert.',
+            'Do not quietly solve conflicts by having people work evenings. That hides the real costs, and your best people burn out. This is how you hear it going wrong: “it’s more or less fixed”, “she’ll manage”, “just borrow him for a few days”. A sharp question: “Whose days are we counting on, and has she seen this plan?”',
+          ],
+          why: [
+            'An expert cannot choose between projects of different bosses. Only whoever is in charge of both can say which project may wait, provided they see the consequences.',
+            'Extra hours on top of a full roster vanish from all the figures, so the plan seems to hold. The bill comes later: illness, mistakes and people leaving.',
+          ],
+          simpler: [
+            'Think of two children who want the same bike. The children cannot choose themselves. Put the choice with the parent, with the consequences attached, and it gets decided instead of fudged: one first, or borrow a second bike.',
+            'Think of a car you keep driving with the handbrake on. It seems to work and you arrive, but the brakes wear and the engine runs hot. An expert working evenings brings the plan in but pays with themselves.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a grid operator, the senior planner Fatima is named on four projects, including yours. Each project lead assumed one day a week from her. Her manager says she has about four project days a month next to her normal planning work. Your project’s pilot needs her for 8 days in March, and two other leads are planning on her in March as well.\n\nThe working: four projects at one day a week is four days a week, about 16 to 17 days a month; she has 4. You build the matrix for her and the two or three other scarce people, ask Fatima first what she thinks is realistic, and take it to the person who owns all four projects, not to Fatima. You bring options: “March goes to the pilot and the others move her work to April and May; or the regional office lends a second planner for 10 days; or the pilot moves a month.” Then everyone plans on the decision, not on hope.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a grid operator, the senior planner Fatima is named on four projects, including yours. Each project lead assumed one day a week from her. Her manager says she has about four project days a month next to her normal planning work. Your project’s pilot needs her for 8 days in March, and two other leads are planning on her in March as well.\n\nThe working: four projects at one day a week is four days a week, about 16 to 17 days a month; she has 4. You build the matrix for her and the two or three other scarce people, ask Fatima first what she thinks is realistic, and take it to the person who owns all four projects, not to Fatima. You bring options: “March goes to the pilot and the others move her work to April and May; or the regional office lends a second planner for 10 days; or the pilot moves a month.” Then everyone plans on the decision, not on hope.',
-      },
       said: 'What you hear in projects: “Can’t we just borrow Fatima for a few days?”',
       recall: [
         {
@@ -735,6 +850,21 @@ export default {
           options: ['The experts spend less travel time between sites', 'Most managers simply prefer a shorter list', 'It mainly saves meetings, and lead times stay the same', 'Less switching and waiting, so each finishes sooner'],
           answer: 'Less switching and waiting, so each finishes sooner',
           why: 'Focused blocks of time cut lead times for every project.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A senior planner has 260 working days on paper, but only a small part is available for projects. Which things explain that? Select all that apply.',
+          kind: 'all',
+          options: ['Her projects are too small for the amount of work', 'Holidays, public holidays, illness and training', 'General meetings and admin', 'Her own work that simply carries on', 'A lower salary than her colleagues'],
+          answers: ['Holidays, public holidays, illness and training', 'General meetings and admin', 'Her own work that simply carries on'],
+          why: 'Of the 260 days about 50 go on holidays, illness and training, another 20 or so on meetings and admin, and her own work takes a large part of the rest. Project size and salary do not change her days.',
+        },
+        {
+          q: 'A project lead asks what the terms you use around the capacity matrix mean. Match each term to its description.',
+          kind: 'match',
+          pairs: [['Capacity matrix', 'Names down the side, projects across, days in each cell'], ['Resource conflict', 'Someone has promised more days than they have'], ['Context switching', 'Losing time by jumping from one project to another'], ['Lead time', 'The calendar time from start to finish']],
+          why: 'The matrix shows who spends how much on which project, a conflict is an overbooked row, a context switch costs time when changing, and lead time is the calendar time from start to finish.',
         },
       ],
       situation: {
@@ -780,19 +910,65 @@ export default {
           why: 'Whatever waits loses its monthly saving for 3 months: B waiting costs €30k, A waiting costs €120k.',
         },
       ],
-      teach: [
-        'Cost of delay is the value lost for each unit of time something is not yet live. A press-line project that will save €40k a month costs €40k for every month it waits. Don Reinertsen (The Principles of Product Development Flow, 2009) calls it the one number to quantify if you quantify only one.\n\npm.scaled shows SAFe’s relative WSJF scores. A capex and improvement portfolio usually has savings in euros already, so you can use real money.',
-        'The urgency profile describes how the cost of delay changes over time. Kanban practitioners (David Anderson’s classes of service) name common shapes. Standard: about the same cost every month. Fixed date: little cost until a deadline, then a big one, such as a customer’s start of production or a new legal requirement. Expedite: very high right now, such as a line that is down. Joshua Arnold (Black Swan Farming) draws them as curves.\n\nThe profile decides whether “later” is cheap or expensive.',
-        'CD3, cost of delay divided by duration, orders a queue when one team does one job at a time: highest first. The sequence matters in euros, and you can check it with a calculation.\n\nWhat you check: with one team, whatever goes second waits for whatever goes first, and loses its monthly cost of delay for that time. Compare the total for each order and pick the lowest.',
-        'Limits: estimates are rough, and Arnold argues that in most portfolios a few items carry most of the cost of delay, so the order of magnitude matters more than the decimals. CD3 is for sequencing, not for deciding whether something is worth doing at all.\n\nIt does not fit when work runs in parallel on different people. A fixed-date item needs a latest start date, not just a rank.',
-        'The people side: a euro figure on waiting moves the debate from “my project is strategic” to “what does a month later cost, and who pays?”\n\nWatch for the hidden queue: projects waiting for approval, a quote or an engineer also lose money, but nobody sees that queue. A sharp question for any capex committee: “If this starts three months later, what do we lose, in euros per month?”',
+      parts: [
+        {
+          id: 'cod',
+          title: 'What waiting costs',
+          teach: [
+            'Cost of delay is the value you lose per unit of time while something is not yet live. A press project that will save €40k a month costs €40k for every month it waits. A portfolio of investment projects (capex: money for machines and buildings) usually already has the savings in euros, so you can use real money.\n\nDon Reinertsen, a writer on product development, calls this the one number to quantify if you quantify only one.',
+            'The urgency profile shows how the cost of delay changes over time. Standard: about the same cost every month. Fixed date: little cost until a deadline, then suddenly a lot, like a customer’s production start or a new legal requirement. Expedite: very high right now, like a line that has stopped.\n\nThe profile decides whether “later” is cheap or expensive.',
+          ],
+          why: [
+            'Waiting feels free because nothing visible happens. But every month a saving is not running is money you never get back.',
+            'The damage of waiting depends on what is at stake. Before a deadline a week costs nothing; after it, the whole customer deal or a penalty is at stake.',
+          ],
+          simpler: [
+            'Think of a broken freezer that has not been replaced yet. Every day it is off, food spoils. That spoilage counts per day, even if nobody sees it. Cost of delay counts per month in the same way.',
+            'Think of filing a tax return. A week earlier or later makes no difference, until the deadline. After that comes a fine. That is how a fixed date works. A dripping tap costs the same every day: that is the standard profile.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'cd3',
+          title: 'CD3: setting the order',
+          teach: [
+            'CD3 is cost of delay divided by duration. It puts a queue in order when one team does one job at a time: highest first. A project that saves €24k a month and takes 3 months has CD3 = 24 ÷ 3 = 8.\n\nIt is a rule of thumb that often beats choosing by feel, and you can check the order by calculation.',
+            'Why does it work? With one team, whatever comes second waits for whatever comes first, and loses its monthly cost of delay all that time. If the monthly costs are equal, the shortest job goes first: then the other waits the shortest time. Compare the total for each order and pick the lowest.',
+          ],
+          why: [
+            'A job that finishes quickly puts its saving to work and keeps the second waiting only briefly. A long job in front makes the other wait long for nothing extra.',
+            'The cost of waiting counts per month and per project. So the question is not which job is bigger, but which order gives the fewest months of delay in total.',
+          ],
+          simpler: [
+            'Think of two customers at one checkout in the same hurry. One has two items, the other forty. Serve the big shop first and the small one waits long for no reason. The short one first costs the least waiting time overall.',
+            'Think of two leaks in a house and one plumber. One leaks a lot of water every day, the other hardly any. He starts with the big leak. Whoever compares the total damage for each order sees why.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'The capex committee of a dairy plant has one engineering team for three projects.\n\nC, a new clean-in-place system (automatic cleaning of tanks and pipes): saves €25k a month, takes 4 months. D, energy recovery from the coolers: €15k a month, 2 months. E, a packing line for a new customer: the contract starts in month 6, and every month after that without the line costs €60k; takes 3 months.',
+            ask: 'In which order would you do them, and why?',
+            reveal: 'E has a fixed date: it must start by month 3 at the latest. CD3 for the others: D 15 ÷ 2 = 7.5, C 25 ÷ 4 = 6.25.\n\nOrder D, E, C: D ready in month 2, E in month 5 (in time), C waits 5 months: 5 × 25 = €125k. Order C, E, D: E is a month late (€60k) and D waits 7 months (€105k): €165k. Order E, D, C: D waits 3 months (€45k), C waits 5 (€125k): €170k. So D, E, C, and you show the committee all three totals.',
+          },
+          ask: ['r0', 'r2', 'c1'],
+        },
+        {
+          id: 'limits',
+          title: 'The limits of CD3',
+          teach: [
+            'Estimates are rough. Joshua Arnold, a consultant who wrote a lot on this, argues that in most portfolios a few projects carry most of the cost of delay. So the order of magnitude matters more than the decimals. CD3 is for ordering, not for deciding whether something is worth doing.\n\nIt also does not fit when different people do work in parallel. A project with a fixed date needs a latest start date, not just a place in the queue.',
+            'The people side: a euro amount on waiting moves the discussion from “my project is strategic” to “what does a month’s delay cost, and who pays for it?”\n\nWatch for the hidden queue: projects waiting for approval, a quote or an engineer also lose money, but nobody sees that queue. A sharp question for every investment committee: “If this starts three months later, what do we lose, in euros per month?”',
+          ],
+          why: [
+            'CD3 divides by the duration and does not compare the saving with what the project costs. A small, cheap project can therefore score high without being worth doing.',
+            'A number in euros is harder to dodge than a word like “strategic”. Whoever wants their project at the front must now justify the damage of waiting.',
+          ],
+          simpler: [
+            'Think of a shopping list sorted by urgency. It says what you fetch first, not whether you need the things at all. Whether something is worth buying you decide earlier, from cost and benefit.',
+            'Think of a traffic jam where you only see the front. Cars stand still further back too, but nobody counts them. In the same way, projects waiting for a signature cost money while nobody sees that queue. Count the queue and you see what waiting costs.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The capex committee of a dairy plant has one engineering team for three projects.\n\nC, a new clean-in-place system (automatic cleaning of tanks and pipes): saves €25k a month, takes 4 months. D, energy recovery from the coolers: €15k a month, 2 months. E, a packing line for a new customer: the contract starts in month 6, and every month after that without the line costs €60k; takes 3 months.',
-        ask: 'In which order would you do them, and why?',
-        reveal: 'E has a fixed date: it must start by month 3 at the latest. CD3 for the others: D 15 ÷ 2 = 7.5, C 25 ÷ 4 = 6.25.\n\nOrder D, E, C: D ready in month 2, E in month 5 (in time), C waits 5 months: 5 × 25 = €125k. Order C, E, D: E is a month late (€60k) and D waits 7 months (€105k): €165k. Order E, D, C: D waits 3 months (€45k), C waits 5 (€125k): €170k. So D, E, C, and you show the committee all three totals.',
-      },
       said: 'What you hear in capex meetings: “It’s been waiting a year already, so another quarter won’t matter.”',
       recall: [
         {
@@ -820,6 +996,21 @@ export default {
           options: ['Deciding whether a project is worth doing at all', 'Ordering a queue of ready work for one team', 'Comparing projects whose savings are in euros', 'Making the price of waiting visible in a meeting'],
           answer: 'Deciding whether a project is worth doing at all',
           why: 'CD3 orders work that is already worth doing; whether to do it is a business-case question.',
+        },
+      ],
+      practice: [
+        {
+          q: 'An investment committee sees four projects. Which have a fixed date as urgency profile? Select all that apply.',
+          kind: 'all',
+          options: ['An energy saving that yields about the same per month', 'A packing line that must be ready for a new customer’s production start', 'A line that has stopped and must run again right now', 'A system change due to a new legal requirement with a deadline'],
+          answers: ['A packing line that must be ready for a new customer’s production start', 'A system change due to a new legal requirement with a deadline'],
+          why: 'With a fixed date the cost is low until a deadline and then suddenly high, as with a customer start or a legal requirement. An even saving is standard and a stopped line is expedite.',
+        },
+        {
+          q: 'You need to put two projects for one team in order. Put the steps in a sensible order.',
+          kind: 'order',
+          items: ['Work out the cost of delay per month for each project', 'Divide that cost by the duration in months (CD3)', 'Calculate the total waiting cost for each order', 'Choose the order with the lowest total'],
+          why: 'First the cost per month, then CD3 to suggest an order, then you check the totals for each order and choose the lowest.',
         },
       ],
       situation: {
@@ -865,19 +1056,65 @@ export default {
           why: 'Stalled projects still take meeting time, reporting and people’s attention, and make the list look like work that will happen.',
         },
       ],
-      teach: [
-        'PMI’s Standard for Portfolio Management defines a portfolio as projects, programmes and operational work managed as a group to meet strategic objectives. Portfolio management asks three questions: are we doing the right projects, in the right mix, and are they still worth it?\n\nRanking by value per scarce day or cost of delay answers only part of that. This lesson is about the mix and the clean-up.',
-        'Take mandatory projects off the top before you rank: safety, legal compliance, keeping a permit. They use capacity whatever their score.\n\nBut challenge the label. “Mandatory” is a popular way to jump the queue. Ask: which law or customer requirement, by which date, and what is the minimum scope that meets it? Often the mandatory part turns out much smaller than what was asked.',
-        'Strategic buckets split the capacity in advance across types of work, for example 50% run (keeping the plant running: replacements, maintenance), 30% improve (cost and quality) and 20% grow (new products, new markets). You rank within each bucket.\n\nRobert Cooper recommends this so that many small, safe projects don’t crowd out the strategic ones. The split is a yearly management choice, not a formula. SAFe’s capacity allocation, one of the Lean budget guardrails in pm.scaled, uses the same idea.',
-        'Hold a portfolio review every quarter: for each running project, is it still aligned, still worth it, still possible? Stop zombie projects: officially alive, but not moving or without a realistic business case. Signs: no progress for three months, no sponsor in sight, a team “waiting for” something.\n\nEvery stop frees capacity. A portfolio Kanban with a limit on active initiatives, as in pm.scaled, makes this visible.',
-        'What experts argue about: balance charts, such as bubbles of risk against value, look neat, but the real fights are political. A board that never stops anything has no portfolio management, only a list.\n\nWhat you see when it works: a shorter list each quarter, and managers who propose stopping their own projects. A sharp question at every review: “If we hadn’t started this, would we start it today?”',
+      parts: [
+        {
+          id: 'mandatory',
+          title: 'Portfolio and mandatory work',
+          teach: [
+            'Portfolio management is steering an organisation’s projects, programmes and everyday operational work as one group, to reach the strategy. It asks three questions: are we doing the right projects, in the right mix, and are they still worth it?\n\nA ranking answers only part of that. This lesson is about the mix and about cleaning up.',
+            'Take every mandatory project out before you rank: safety, legal requirements, keeping a permit. Such a project uses capacity whatever its score.\n\nBut question the label. “Mandatory” is a popular way to jump the queue. Ask: which law or customer requirement, by when, and what is the smallest scope that meets it? Often the mandatory part turns out much smaller than what was asked.',
+          ],
+          why: [
+            'A list of separate decisions misses the whole. Projects that each look good can together form the wrong mix or eat capacity for work that no longer counts.',
+            'A project that has to happen cannot be chosen: it happens anyway. Including it in the ranking crowds out your real choices, while only its size can still be steered.',
+          ],
+          simpler: [
+            'Think of a bookcase. Each book is good on its own, but you also look at the whole: too many cookbooks, no dictionary, and a few books you never open again. Clear out and fill in.',
+            'Think of the rent and the insurance in your monthly budget. You pay those first, however nice the rest is. Only the rest is yours to choose. But do check whether your insurance really has to be that expensive.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'buckets',
+          title: 'Strategic buckets',
+          teach: [
+            'Strategic buckets divide capacity or money in advance over kinds of work, for example 50% run (keeping the factory running: replacements, maintenance), 30% improve (cost and quality) and 20% grow (new products, new markets). You rank within each bucket.\n\nRobert Cooper, a researcher of product development, recommends this so that many small, safe projects do not crowd out the strategic ones.',
+            'The split is an annual management choice, not a formula. First you take off the mandatory part, then you divide the rest. If a factory has €2.0 million and the mandatory part costs €0.4 million, you divide €1.6 million: at 50% run that is €800k.',
+          ],
+          why: [
+            'Safe projects have a reliable, quick payoff and win every ranking. Without a fixed split nothing is left for work with a big but uncertain gain.',
+            'The mandatory part cannot be chosen and so always comes first. What remains is what management can really steer, so only over that do you make the split.',
+          ],
+          simpler: [
+            'Think of a household budget with pots for groceries, saving and outings. Without pots, everything goes on groceries and nothing is ever left for that one outing. The pots protect what is important but not urgent.',
+            'Think of a cake from which the tax comes off first. What remains you slice into pieces for run, improve and grow. Whoever divides the pieces over the whole cake, tax included, counts themselves rich.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'zombies',
+          title: 'Clearing out zombie projects',
+          teach: [
+            'Hold a portfolio review every quarter: is every running project still in line with the strategy, still worth it, still feasible? Stop zombie projects: officially still alive, but they do not move or no longer have a realistic business case. Signs: three months without progress, no sponsor in sight, a team “waiting for” something.\n\nEvery stop frees capacity.',
+            'The best test: “If we had not yet started this, would we start it today?” That question ignores the money already spent, because you do not get it back anyway. A board that never stops anything has no portfolio management, only a list.',
+          ],
+          why: [
+            'Projects do not die by themselves: nobody stops something that has an owner and a budget. Without a fixed moment to look, it lives on and eats attention and people.',
+            'Money already spent does not come back, whatever the project does next. Only what is still to come and what it yields can still be influenced, so only that counts.',
+          ],
+          simpler: [
+            'Think of a cupboard full of things you never use. They are not broken, but they take up room. Look at them every quarter and ask whether you would still buy them, and room frees up for what you do need.',
+            'Think of a film you find boring after an hour. The tickets are already paid. If you stay because you paid, you lose your evening as well. Better to ask: would I buy tickets now?',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A metal plant has €3.0M of capex for next year and 18 projects on the list. Two are labelled mandatory: fire-safety upgrades (€400k, of which an inspection report requires €250k this year) and an emissions filter (€250k, legal deadline next autumn).\n\nFive projects have shown no progress for over three months. One of them, a new warehouse layout, lost its sponsor when the logistics manager left. The list has twelve replacement projects and only one aimed at new products.',
+            ask: 'What would you propose for the yearly portfolio review?',
+            reveal: 'First the mandatory part: €250k fire safety plus €250k filter is €500k; the remaining €150k of fire safety competes like any other project. Of the €2.5M left, propose buckets, for example 50% run (€1.25M), 30% improve (€750k), 20% grow (€500k), and let the MT choose the split.\n\nTake the five stalled projects one by one with the question “would we start it today?” and stop at least the warehouse layout unless someone takes it on. Rank within each bucket and limit how many run at the same time.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A metal plant has €3.0M of capex for next year and 18 projects on the list. Two are labelled mandatory: fire-safety upgrades (€400k, of which an inspection report requires €250k this year) and an emissions filter (€250k, legal deadline next autumn).\n\nFive projects have shown no progress for over three months. One of them, a new warehouse layout, lost its sponsor when the logistics manager left. The list has twelve replacement projects and only one aimed at new products.',
-        ask: 'What would you propose for the yearly portfolio review?',
-        reveal: 'First the mandatory part: €250k fire safety plus €250k filter is €500k; the remaining €150k of fire safety competes like any other project. Of the €2.5M left, propose buckets, for example 50% run (€1.25M), 30% improve (€750k), 20% grow (€500k), and let the MT choose the split.\n\nTake the five stalled projects one by one with the question “would we start it today?” and stop at least the warehouse layout unless someone takes it on. Rank within each bucket and limit how many run at the same time.',
-      },
       said: 'What you hear at portfolio reviews: “We can’t stop it now, we’ve already put so much into it.”',
       recall: [
         {
@@ -905,6 +1142,21 @@ export default {
           options: ['How much have we spent on it so far?', 'Who sponsors it now, and how often does the steering group still meet?', 'Is it still on the strategy slide the board saw this year?', 'If we hadn’t started this, would we start it today?'],
           answer: 'If we hadn’t started this, would we start it today?',
           why: 'It ignores money already spent and asks whether the project earns its place now.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A metalworking firm is drawing up its capex list. Which projects do you take out as mandatory before you rank? Select all that apply.',
+          kind: 'all',
+          options: ['An energy saving that the board has a preference for', 'An emission filter with a legal deadline next year', 'A project the sponsor calls mandatory without a law or customer requirement', 'A permit that lapses if the work is not done'],
+          answers: ['An emission filter with a legal deadline next year', 'A permit that lapses if the work is not done'],
+          why: 'Mandatory is what must happen to keep safety, legal compliance or a permit. A board preference or a sponsor’s label without a law or customer requirement is not: there you ask for the smallest scope and simply rank it.',
+        },
+        {
+          q: 'You are preparing a quarterly review. Put the steps in a sensible order.',
+          kind: 'order',
+          items: ['Look at every running project: still in line with the strategy and feasible?', 'Ask the question: would we start it today?', 'Stop the zombie projects that do not survive it', 'Use the freed capacity for what is waiting'],
+          why: 'First you look at each project, then you test them with the question of whether you would start today, then you stop what does not hold, and only then does capacity free up for the work that waits.',
         },
       ],
       situation: {

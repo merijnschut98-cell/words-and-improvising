@@ -858,6 +858,27 @@
       "saturation",
       "review",
       "closure"
+    ],
+    "pm.portfolio.prioritise": [
+      "value",
+      "line",
+      "saynot"
+    ],
+    "pm.portfolio.capacity": [
+      "matrix",
+      "availability",
+      "switching",
+      "conflicts"
+    ],
+    "pm.portfolio.costofdelay": [
+      "cod",
+      "cd3",
+      "limits"
+    ],
+    "pm.portfolio.balance": [
+      "mandatory",
+      "buckets",
+      "zombies"
     ]
   }
 }

@@ -614,17 +614,60 @@ export default {
           why: 'Zonder harde streep start alles, en worden de schaarse mensen over alles uitgesmeerd.',
         },
       ],
-      teach: [
-        'Scoor elk project op vier dingen: waarde (euro’s, of een KPI, een kernprestatie-indicator, die per jaar beweegt), inspanning (dagen van de schaarse mensen), risico (de kans dat het niet levert) en fit met de strategie. Houd het grof; een schaal van 1 tot 5 is prima.\n\nHet gaat niet om precisie, maar om het gesprek te verschuiven van “alles is belangrijk” naar “dit vóór dat”. Experts twisten over gewogen scoremodellen: ze lijken objectief, maar wie de gewichten kiest, kiest de uitkomst.',
-        'De bottleneck is wat bepaalt hoeveel er af komt: meestal een paar schaarse experts, niet geld. Daarom beslecht waarde per schaarse dag de meeste discussies. Project A: € 300k per jaar voor 120 dagen van de twee procesengineers, dus € 2,5k per dag. Project B: € 150k voor 30 dagen, dus € 5k per dag. B gaat eerst, al lijkt A groter.\n\nGebruik dan de risicogecorrigeerde waarde: € 300k bij 50% vertrouwen telt als € 150k.',
-        'Capaciteit is de harde grens. Tel de schaarse mensen, niet de headcount (het totale aantal medewerkers). Twee procesengineers met elk 120 projectdagen geven 240 dagen.\n\nRangschik de lijst en trek de capaciteitsstreep waar het lopende totaal 240 bereikt. Alles onder de streep wacht. Typische valkuil: de streep wordt in januari getrokken en in maart stilletjes genegeerd, omdat elk nieuw verzoek “maar een paar dagen” kost.',
-        'Onderhanden werk (work in progress) is alles wat gestart en nog niet af is. De wet van Little (1961), uit de wachtrijtheorie: gemiddelde doorlooptijd (lead time: van start tot klaar) = onderhanden werk ÷ doorzet (throughput: projecten klaar per periode). Maakt een fabriek drie projecten per kwartaal af, dan duren twaalf open projecten elk zo’n vier kwartalen; zes open projecten zo’n twee.\n\nIn de praktijk is het erger, want schakelen en wachten verlagen ook de doorzet. Twaalf projecten op halve snelheid leveren dus minder op dan zes op volle snelheid.',
-        'Nee zeggen op portfolioniveau is nooit een kaal nee. Het is “niet nu, en dit is wat het zou verdringen.”\n\n“We kunnen hiermee starten. Met de mensen die we hebben, betekent dat dat project B stopt of drie maanden opschuift. Wat heeft je voorkeur?” De keuze ligt bij degene die over allebei gaat. Houd een zichtbare wachtlijst bij, zodat “niet nu” niet “nooit” wordt. Scherpe vraag bij elk nieuw verzoek: wat stoppen we om hier ruimte voor te maken?',
+      parts: [
+        {
+          id: 'value',
+          title: 'Scoren en rangschikken',
+          teach: [
+            'Een fabriek heeft twaalf verbeterprojecten en niemand zegt nee. Scoor daarom elk project op vier dingen: waarde (euro’s, of een KPI, een kernprestatie-indicator, die per jaar beweegt), inspanning (dagen van de schaarse mensen), risico (de kans dat het niet levert) en fit met de strategie. Houd het grof: een schaal van 1 tot 5 is prima.\n\nHet gaat niet om precisie, maar om het gesprek te verschuiven van “alles is belangrijk” naar “dit vóór dat”.',
+            'Wat bepaalt hoeveel er af komt, is de bottleneck: meestal een paar schaarse experts, niet geld. Rangschik daarom op waarde per schaarse dag. Project A levert € 300k per jaar voor 120 dagen van de twee procesengineers: € 2,5k per dag. Project B levert € 150k voor 30 dagen: € 5k per dag. B gaat eerst, al lijkt A groter.\n\nTel onzekerheid mee: de risicogecorrigeerde waarde van € 300k met 50% vertrouwen is € 150k.',
+          ],
+          why: [
+            'Zonder gemeenschappelijke vragen vergelijk je appels met peren, en wint het project van wie het hardst roept. Een grove score dwingt tot dezelfde vragen per project.',
+            'Een fabriek kan alleen zoveel afmaken als de smalste schakel toelaat, en dat zijn zelden de euro’s maar de uren van een paar experts. Extra geld helpt niet als die uren op zijn.',
+          ],
+          simpler: [
+            'Denk aan het kiezen van een restaurant met vrienden. Zonder criteria wint wie het hardst roept. Spreek je af dat het betaalbaar, dichtbij en lekker moet zijn, dan praat je over de keuzes in plaats van over wie het zegt.',
+            'Denk aan een supermarkt met maar één open kassa. Hoeveel klanten per uur wegkomen hangt van die kassa af, niet van hoeveel er in de winkel lopen. Zet je die kassa bij wat per minuut het meeste oplevert, dan win je het meest.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'line',
+          title: 'Capaciteit en onderhanden werk',
+          teach: [
+            'Capaciteit is de harde grens. Tel de schaarse mensen, niet de headcount (het totale aantal medewerkers). Twee procesengineers met elk 120 projectdagen geven 240 dagen.\n\nRangschik de lijst en trek de capaciteitsstreep (capacity line) waar het lopende totaal 240 bereikt. Alles onder de streep wacht. Valkuil: de streep wordt in januari getrokken en in maart stilletjes genegeerd, omdat elk nieuw verzoek “maar een paar dagen” kost.',
+            'Onderhanden werk (work in progress) is alles wat gestart en nog niet af is. Hoe lang een project duurt van start tot klaar, de doorlooptijd (lead time), volgt uit onderhanden werk gedeeld door de doorzet (throughput: projecten klaar per periode). Maakt een fabriek drie projecten per kwartaal af, dan duren twaalf open projecten elk zo’n vier kwartalen; zes open projecten zo’n twee.\n\nIn de praktijk is het erger: schakelen en wachten verlagen ook de doorzet. Twaalf projecten op halve snelheid leveren minder op dan zes op volle snelheid.',
+          ],
+          why: [
+            'Dagen van een expert zijn er maar één keer. Elke “paar dagen erbij” komt ergens anders af, en dat zie je pas als dat andere project te laat is.',
+            'Een team werkt aan één ding tegelijk. Staan er twaalf projecten open, dan wacht elk project het grootste deel van de tijd op iemand die met een ander bezig is. Wachten kost doorlooptijd, en schakelen eet bovendien werktijd.',
+          ],
+          simpler: [
+            'Denk aan een bus met vijftig stoelen. Je kunt de wachtenden op volgorde zetten, maar bij stoel vijftig gaat de deur dicht. Wie daarna stiekem naast de chauffeur gaat staan, maakt de bus gevaarlijk vol.',
+            'Denk aan een kapper die twaalf klanten tegelijk begint te knippen, bij elk een beetje. Niemand is snel klaar en iedereen zit te wachten in de stoel. Maakt de kapper er steeds één af, dan lopen klanten één voor één tevreden weg.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'saynot',
+          title: 'Nee zeggen op portfolioniveau',
+          teach: [
+            'Nee zeggen op portfolioniveau is nooit een kaal nee. Het is “niet nu, en dit is wat het zou verdringen.” Bijvoorbeeld: “We kunnen hiermee starten. Met de mensen die we hebben, betekent dat dat project B stopt of drie maanden opschuift. Wat heeft je voorkeur?” De keuze ligt bij degene die over allebei gaat.\n\nHoud een zichtbare wachtlijst bij, zodat “niet nu” niet “nooit” wordt. Vraag bij elk nieuw verzoek: wat stoppen we om hier ruimte voor te maken?',
+          ],
+          why: [
+            'Een kaal nee voelt als afwijzing en lokt escalatie uit. Een keuze tussen twee dingen laat zien dat capaciteit eindig is, en legt het verlies bij wie over beide beslist.',
+          ],
+          simpler: [
+            'Denk aan een vol bagagerek in de trein. Je zegt niet alleen dat je koffer niet past. Je vraagt wie welke tas weghaalt om plek te maken. Zo wordt de beperking zichtbaar en kiest degene die beide tassen kent.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'MT (managementteam) van een levensmiddelenproducent. Twee procesengineers hebben dit jaar samen 240 projectdagen. Op tafel: A, energiebesparing, € 200k per jaar, 80 dagen. B, kortere omsteltijden, € 180k, 40 dagen. C, een nieuw MES (manufacturing execution system: software die de productieorders op de vloer aanstuurt en vastlegt), € 400k, maar slechts 50% vertrouwen, 200 dagen. D, verpakkingsafval, € 90k, 30 dagen. E, het dashboard van de plantdirecteur, waarde niet genoemd, 40 dagen. Iedereen wil ze alle vijf.\n\nDe uitwerking: waarde per engineersdag is B € 4,5k, D € 3k, A € 2,5k, en C € 1k na de correctie voor 50% risico; E is onbekend. B, D en A kosten samen 150 dagen: daarmee starten. C past niet en is het onzekerst, dus stel je een eerste fase van 60 dagen voor die de grote aanname test voordat je 200 dagen vastlegt. Dan zit je op 210 dagen, met 30 als buffer. Voor E vraag je de plantdirecteur om een getal: “Komt het boven € 2,5k per dag, dan gaat het vóór A.” Dan kiest het MT, niet jij.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'MT (managementteam) van een levensmiddelenproducent. Twee procesengineers hebben dit jaar samen 240 projectdagen. Op tafel: A, energiebesparing, € 200k per jaar, 80 dagen. B, kortere omsteltijden, € 180k, 40 dagen. C, een nieuw MES (manufacturing execution system: software die de productieorders op de vloer aanstuurt en vastlegt), € 400k, maar slechts 50% vertrouwen, 200 dagen. D, verpakkingsafval, € 90k, 30 dagen. E, het dashboard van de plantdirecteur, waarde niet genoemd, 40 dagen. Iedereen wil ze alle vijf.\n\nDe uitwerking: waarde per engineersdag is B € 4,5k, D € 3k, A € 2,5k, en C € 1k na de correctie voor 50% risico; E is onbekend. B, D en A kosten samen 150 dagen: daarmee starten. C past niet en is het onzekerst, dus stel je een eerste fase van 60 dagen voor die de grote aanname test voordat je 200 dagen vastlegt. Dan zit je op 210 dagen, met 30 als buffer. Voor E vraag je de plantdirecteur om een getal: “Komt het boven € 2,5k per dag, dan gaat het vóór A.” Dan kiest het MT, niet jij.',
-      },
       said: 'Wat je hoort in projecten: “Alles op deze lijst heeft prioriteit één.”',
       recall: [
         {
@@ -652,6 +695,21 @@ export default {
           options: ['De budgetten worden in te kleine stukjes verdeeld', 'De projectmanagers raken overbelast door extra rapportages', 'Schakelen en wachten eten de tijd op', 'Dat is niet zo; de totale output is hetzelfde'],
           answer: 'Schakelen en wachten eten de tijd op',
           why: 'Elk project wacht op mensen die elders bezig zijn, dus alles duurt langer.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een MT wil vijf projecten rangschikken voor twee schaarse procesengineers. Welke gegevens heb je per project nodig? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het aantal medewerkers van de afdeling (de headcount)', 'De waarde per jaar, in euro’s of in een KPI', 'De dagen van de schaarse engineers die het kost', 'De kans dat het project niet levert', 'De fit met de strategie'],
+          answers: ['De waarde per jaar, in euro’s of in een KPI', 'De dagen van de schaarse engineers die het kost', 'De kans dat het project niet levert', 'De fit met de strategie'],
+          why: 'Je scoort op waarde, inspanning in schaarse dagen, risico en fit met de strategie. De headcount van de afdeling zegt niets over de dagen van de twee engineers die de beperking vormen.',
+        },
+        {
+          q: 'Je moet voor de twee procesengineers de capaciteitsstreep trekken. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: ['Tel de projectdagen van de schaarse mensen: dat is je capaciteit', 'Bereken de waarde per schaarse dag van elk project', 'Rangschik de lijst van hoog naar laag', 'Trek de streep waar het lopende totaal de capaciteit bereikt'],
+          why: 'Eerst weet je hoeveel dagen er zijn en wat elk project per dag oplevert, dan rangschik je, en pas dan kun je de streep trekken waar de dagen op zijn.',
         },
       ],
       situation: {
@@ -697,17 +755,74 @@ export default {
           why: 'Eén expert dun uitsmeren maakt hem de bottleneck van vier projecten tegelijk.',
         },
       ],
-      teach: [
-        'Bij de meeste klanten is het probleem niet het totaal aan uren, maar dezelfde vijf mensen: de senior procesengineer, de planner die het systeem kent, die ene data-analist. Maak een capaciteitsmatrix: namen verticaal, projecten horizontaal, dagen per maand in elk vakje, en in een laatste kolom ieders echte beschikbare dagen.\n\nOverboekte rijen zijn je capaciteitsconflicten: iemand heeft meer dagen aan projecten beloofd dan hij heeft. Vaak vind je twee of drie rode rijen, en die verklaren het grootste deel van de vertraging.',
-        'Echte beschikbaarheid is lager dan mensen denken. Van zo’n 260 werkdagen per jaar gaan er grofweg 50 af aan vakantie, feestdagen, ziekte en opleiding, en algemeen overleg en administratie kosten er nog zo’n 20. Er blijven zo’n 190 echte dagen over.\n\nKost het eigen werk 70%, dan zijn er 57 projectdagen per jaar: ongeveer vijf per maand. Die persoon “twee dagen per week” op je project inplannen is planningsfictie.',
-        'Bij elke contextswitch verlies je tijd: je springt naar een ander project en moet de draad weer oppakken. Vuistregel van Gerald Weinberg (1992): met twee projecten verlies je zo’n 20% van je tijd aan schakelen, met drie zo’n 40%, met vijf zo’n 75%. Het is een schatting, geen meting, maar mensen herkennen het.\n\nEn elk project wacht op die persoon, dus de doorlooptijd, de kalendertijd van start tot klaar, groeit.',
-        'Beter: minder projecten tegelijk, elk met een echt blok tijd, zoals dinsdag en donderdag voor project A.\n\nMaak afwegingen zichtbaar en laat de eigenaar beslissen. Laat de matrix zien met de rode vakjes en twee opties: “Optie 1: Jan werkt aan A en B, C start in mei. Optie 2: een externe doet C, 40 dagen à € 1.000, dus € 40k.” Mensen plannen binnen één project staat in pm.plan; hier gaat het om dezelfde mensen over veel projecten.',
-        'Los conflicten niet stilletjes op door mensen ’s avonds te laten doorwerken. Dat verstopt de echte kosten en je beste mensen branden op.\n\nZo hoor je dat het misgaat: “ligt eigenlijk wel vast”, “ze redt het wel”, “leen hem gewoon een paar dagen”. Experts verschillen over hoe vol je plant: sommigen boeken schaarse mensen tot 80% en houden 20% achter de hand voor verrassingen, anderen plannen maar één kwartaal vooruit. Scherpe vraag: “Op wiens dagen rekenen we, en heeft zij dit plan gezien?”',
+      parts: [
+        {
+          id: 'matrix',
+          title: 'De capaciteitsmatrix',
+          teach: [
+            'Bij de meeste klanten is het probleem niet het totaal aan uren, maar dezelfde vijf mensen: de senior procesengineer, de planner die het systeem kent, die ene data-analist. Maak een capaciteitsmatrix (capacity matrix): namen onder elkaar, projecten naast elkaar, dagen per maand in elk vakje, en in een laatste kolom ieders echte beschikbare dagen.\n\nIs een rij overboekt? Dan heeft iemand meer dagen aan projecten beloofd dan hij heeft: een capaciteitsconflict (resource conflict). Vaak vind je twee of drie rode rijen, en die verklaren het grootste deel van de vertraging.',
+          ],
+          why: [
+            'Een totaal aan uren verbergt dat het werk bij één specifieke persoon ligt. Pas als je per naam optelt, zie je dat juist die persoon vier keer is beloofd.',
+          ],
+          simpler: [
+            'Denk aan de agenda van een drukke huisarts. In de totalen van het hele ziekenhuis is er ruimte, maar deze ene dokter heeft vier afspraken op hetzelfde uur. Zo’n dubbel geboekte regel zie je alleen als je per naam kijkt.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'availability',
+          title: 'Echte beschikbaarheid',
+          teach: [
+            'Echte beschikbaarheid (real availability) is lager dan mensen denken. Van zo’n 260 werkdagen per jaar gaan er grofweg 50 af aan vakantie, feestdagen, ziekte en opleiding, en algemeen overleg en administratie kosten er nog zo’n 20. Er blijven zo’n 190 echte dagen over.\n\nBesteedt iemand 70% aan zijn eigen werk, dan houdt hij 30% van die 190 over: 57 projectdagen per jaar, ongeveer vijf per maand. Die persoon “twee dagen per week” op je project inplannen is planningsfictie.',
+          ],
+          why: [
+            'Een kalenderjaar telt dagen die niemand echt kan inzetten, en het gewone werk loopt gewoon door. Wie vanaf 260 rekent, plant op dagen die er nooit waren.',
+          ],
+          simpler: [
+            'Denk aan je salaris: bruto lijkt veel, maar na belasting en vaste lasten houd je een deel over om echt uit te geven. Zo is het met dagen: de kalender lijkt vol, maar na vakantie en eigen werk blijft een klein deel voor projecten.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'switching',
+          title: 'Schakelen kost tijd',
+          teach: [
+            'Bij elke contextswitch (context switching) verlies je tijd: je springt naar een ander project en moet de draad weer oppakken. Vuistregel van Gerald Weinberg (1992): met twee projecten verlies je zo’n 20% van je tijd aan schakelen, met drie zo’n 40%, met vijf zo’n 75%. Het is een schatting, geen meting, maar mensen herkennen het.',
+            'Bovendien wacht elk project op die persoon, dus de doorlooptijd (lead time: de kalendertijd van start tot klaar) groeit. Beter is minder projecten tegelijk, elk met een echt blok tijd, zoals dinsdag en donderdag voor project A.',
+          ],
+          why: [
+            'Het brein moet bij elke overstap opnieuw laden: waar was ik, wat was het plan. Dat opstarten levert niets op, dus hoe vaker je wisselt, hoe meer tijd erin verdwijnt.',
+            'Een project dat steeds wacht tot de expert tijd heeft, staat het grootste deel van de kalender stil. Een vast blok zet die wachttijd om in werktijd.',
+          ],
+          simpler: [
+            'Denk aan een kok die tegelijk vijf pannen bewaakt. Bij elke pan moet hij weer bedenken wat erin zit en hoe lang het al staat. Een groot deel van zijn tijd gaat zitten in het wisselen, niet in het koken.',
+            'Denk aan een loodgieter die twee vaste dagen per week bij jou werkt in plaats van elke dag een uurtje bij vijf klanten. Dan kan hij een klus afmaken, en jij weet wanneer hij komt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'conflicts',
+          title: 'Conflicten oplossen',
+          teach: [
+            'Maak afwegingen zichtbaar en laat de eigenaar beslissen. Laat de matrix zien met de rode vakjes en twee opties: “Optie 1: Jan werkt aan A en B, C start in mei. Optie 2: een externe doet C, 40 dagen à € 1.000, dus € 40k.” De eigenaar is degene die over alle betrokken projecten gaat, niet de expert zelf.',
+            'Los conflicten niet stilletjes op door mensen ’s avonds te laten doorwerken. Dat verstopt de echte kosten, en je beste mensen branden op. Zo hoor je dat het misgaat: “ligt eigenlijk wel vast”, “ze redt het wel”, “leen hem gewoon een paar dagen”. Scherpe vraag: “Op wiens dagen rekenen we, en heeft zij dit plan gezien?”',
+          ],
+          why: [
+            'Een expert kan niet zelf kiezen tussen projecten van verschillende bazen. Alleen wie over beide gaat kan zeggen welk project mag wachten, mits hij de gevolgen ziet.',
+            'Extra uren bovenop een vol rooster verdwijnen uit alle cijfers, dus het plan lijkt te kloppen. De rekening komt later: ziekte, fouten en vertrek.',
+          ],
+          simpler: [
+            'Denk aan twee kinderen die dezelfde fiets willen. De kinderen kunnen niet zelf kiezen. Leg je de keuze bij de ouder, met de gevolgen erbij, dan wordt er beslist in plaats van gesmokkeld: eerst de een, of een tweede fiets lenen.',
+            'Denk aan een auto die je steeds met de handrem aan laat rijden. Het lijkt te lukken en je komt aan, maar de remmen slijten en de motor wordt heet. Een expert die ’s avonds doorwerkt, haalt het plan binnen maar betaalt met zichzelf.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een netbeheerder staat senior planner Fatima op vier projecten, waaronder het jouwe. Elke projectleider ging uit van één dag per week van haar. Haar manager zegt dat ze naast haar gewone planningswerk zo’n vier projectdagen per maand heeft. De pilot van jouw project heeft haar in maart 8 dagen nodig, en twee andere projectleiders rekenen in maart ook op haar.\n\nDe uitwerking: vier projecten van één dag per week is vier dagen per week, zo’n 16 à 17 dagen per maand; ze heeft er 4. Je maakt de matrix voor haar en de twee of drie andere schaarse mensen, vraagt Fatima eerst wat zij realistisch vindt, en neemt hem mee naar degene die over alle vier de projecten gaat, niet naar Fatima. Je komt met opties: “Maart gaat naar de pilot en de anderen schuiven haar werk naar april en mei; of het regiokantoor leent 10 dagen een tweede planner uit; of de pilot schuift een maand op.” Daarna plant iedereen op het besluit, niet op hoop.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een netbeheerder staat senior planner Fatima op vier projecten, waaronder het jouwe. Elke projectleider ging uit van één dag per week van haar. Haar manager zegt dat ze naast haar gewone planningswerk zo’n vier projectdagen per maand heeft. De pilot van jouw project heeft haar in maart 8 dagen nodig, en twee andere projectleiders rekenen in maart ook op haar.\n\nDe uitwerking: vier projecten van één dag per week is vier dagen per week, zo’n 16 à 17 dagen per maand; ze heeft er 4. Je maakt de matrix voor haar en de twee of drie andere schaarse mensen, vraagt Fatima eerst wat zij realistisch vindt, en neemt hem mee naar degene die over alle vier de projecten gaat, niet naar Fatima. Je komt met opties: “Maart gaat naar de pilot en de anderen schuiven haar werk naar april en mei; of het regiokantoor leent 10 dagen een tweede planner uit; of de pilot schuift een maand op.” Daarna plant iedereen op het besluit, niet op hoop.',
-      },
       said: 'Wat je hoort in projecten: “Kunnen we Fatima niet gewoon een paar dagen lenen?”',
       recall: [
         {
@@ -735,6 +850,21 @@ export default {
           options: ['Dan hoeven de experts minder reistijd tussen locaties te maken', 'De meeste managers vinden een korte lijst gewoon prettiger', 'Het scheelt vooral vergaderingen, en de doorlooptijd blijft hetzelfde', 'Minder schakelen en wachten, dus elk is eerder klaar'],
           answer: 'Minder schakelen en wachten, dus elk is eerder klaar',
           why: 'Gerichte blokken tijd verkorten de doorlooptijd van elk project.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een senior planner heeft op papier 260 werkdagen, maar haalt maar een klein deel voor projecten. Welke dingen verklaren dat? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Haar projecten zijn te klein voor de hoeveelheid werk', 'Vakantie, feestdagen, ziekte en opleiding', 'Algemeen overleg en administratie', 'Haar eigen werk dat gewoon doorloopt', 'Een lager salaris dan haar collega’s'],
+          answers: ['Vakantie, feestdagen, ziekte en opleiding', 'Algemeen overleg en administratie', 'Haar eigen werk dat gewoon doorloopt'],
+          why: 'Van de 260 dagen gaan er zo’n 50 af aan vakantie, ziekte en opleiding, nog zo’n 20 aan overleg en administratie, en haar eigen werk neemt een groot deel van de rest. Projectgrootte en salaris veranderen niets aan haar dagen.',
+        },
+        {
+          q: 'Een projectleider vraagt je wat de begrippen betekenen die je in de capaciteitsmatrix gebruikt. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [['Capaciteitsmatrix', 'Namen onder elkaar, projecten naast elkaar, dagen in elk vakje'], ['Capaciteitsconflict', 'Iemand heeft meer dagen beloofd dan hij heeft'], ['Contextswitch', 'Tijd verliezen door van het ene project naar het andere te springen'], ['Doorlooptijd', 'De kalendertijd van start tot klaar']],
+          why: 'De matrix toont wie hoeveel aan welk project besteedt, een conflict is een overboekte rij, een contextswitch kost tijd bij het wisselen, en doorlooptijd is de kalendertijd van start tot klaar.',
         },
       ],
       situation: {
@@ -780,19 +910,65 @@ export default {
           why: 'Wat wacht, mist 3 maanden zijn maandbesparing: B laten wachten kost € 30k, A laten wachten € 120k.',
         },
       ],
-      teach: [
-        'Kosten van vertraging (cost of delay) is de waarde die je verliest per tijdseenheid dat iets nog niet live is. Een persproject dat € 40k per maand gaat besparen, kost € 40k voor elke maand dat het wacht. Don Reinertsen (The Principles of Product Development Flow, 2009) noemt het het ene getal om te kwantificeren als je er maar één kwantificeert.\n\npm.scaled laat de relatieve WSJF-scores van SAFe zien. Een portfolio van capex en verbeterprojecten heeft de besparingen meestal al in euro’s, dus je kunt echt geld gebruiken.',
-        'Het urgentieprofiel (urgency profile) beschrijft hoe de kosten van vertraging in de tijd veranderen. Kanban-praktijkmensen (de classes of service van David Anderson) noemen een paar vaste vormen. Standaard: elke maand ongeveer dezelfde kosten. Vaste datum (fixed date): weinig kosten tot een deadline, dan ineens veel, zoals de productiestart van een klant of een nieuwe wettelijke eis. Spoed (expedite): nu meteen heel hoog, zoals een lijn die stilstaat. Joshua Arnold (Black Swan Farming) tekent ze als curves.\n\nHet profiel bepaalt of “later” goedkoop of duur is.',
-        'CD3, kosten van vertraging gedeeld door de duur, zet een wachtrij op volgorde als één team één klus tegelijk doet: hoogste eerst. De volgorde scheelt euro’s, en dat kun je narekenen.\n\nWat je nagaat: met één team wacht wat als tweede komt op wat als eerste komt, en mist het zolang zijn maandelijkse kosten van vertraging. Vergelijk het totaal per volgorde en kies de laagste.',
-        'Grenzen: schattingen zijn grof, en Arnold stelt dat in de meeste portfolio’s een paar projecten het grootste deel van de kosten van vertraging dragen, dus de orde van grootte telt meer dan de decimalen. CD3 is om te ordenen, niet om te beslissen of iets het doen waard is.\n\nHet past niet als werk parallel door verschillende mensen gedaan wordt. Een project met een vaste datum heeft een uiterste startdatum nodig, niet alleen een plek in de rij.',
-        'De mensenkant: een eurobedrag op wachten verschuift de discussie van “mijn project is strategisch” naar “wat kost een maand later, en wie betaalt dat?”\n\nLet op de verborgen wachtrij (hidden queue): projecten die wachten op goedkeuring, een offerte of een engineer verliezen ook geld, maar niemand ziet die rij. Scherpe vraag voor elke investeringscommissie: “Als dit drie maanden later start, wat verliezen we dan, in euro’s per maand?”',
+      parts: [
+        {
+          id: 'cod',
+          title: 'Wat wachten kost',
+          teach: [
+            'Kosten van vertraging (cost of delay) is de waarde die je per tijdseenheid verliest zolang iets niet live is. Een persproject dat € 40k per maand gaat besparen, kost € 40k voor elke maand dat het wacht. Een portfolio van investeringsprojecten (capex: geld voor machines en gebouwen) heeft de besparingen meestal al in euro’s, dus je kunt echt geld gebruiken.\n\nDon Reinertsen, een schrijver over productontwikkeling, noemt dit het ene getal om te kwantificeren als je er maar één kwantificeert.',
+            'Het urgentieprofiel (urgency profile) laat zien hoe de kosten van vertraging in de tijd veranderen. Standaard: elke maand ongeveer dezelfde kosten. Vaste datum (fixed date): weinig kosten tot een deadline, dan ineens veel, zoals de productiestart van een klant of een nieuwe wettelijke eis. Spoed (expedite): nu meteen heel hoog, zoals een lijn die stilstaat.\n\nHet profiel bepaalt of “later” goedkoop of duur is.',
+          ],
+          why: [
+            'Wachten voelt gratis omdat er niets zichtbaars gebeurt. Maar elke maand dat een besparing niet loopt, is geld dat je nooit meer terugkrijgt.',
+            'De schade van wachten hangt af van wat er op het spel staat. Vóór een deadline kost een week niets, erna staat de hele klantafspraak of een boete op het spel.',
+          ],
+          simpler: [
+            'Denk aan een kapotte vriezer die nog niet vervangen is. Elke dag dat hij uit staat, bederft er eten. Dat bederf telt per dag, ook als niemand het ziet. Zo tellen kosten van vertraging per maand.',
+            'Denk aan het inleveren van een belastingaangifte. Een week eerder of later maakt niets uit, tot de deadline. Daarna volgt een boete. Zo werkt een vaste datum. Een lekkende kraan kost elke dag hetzelfde: dat is het standaardprofiel.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'cd3',
+          title: 'CD3: de volgorde bepalen',
+          teach: [
+            'CD3 is kosten van vertraging gedeeld door de duur. Het zet een wachtrij op volgorde als één team één klus tegelijk doet: hoogste eerst. Een project dat € 24k per maand bespaart en 3 maanden duurt, heeft CD3 = 24 ÷ 3 = 8.\n\nHet is een vuistregel die vaak wint van op gevoel kiezen, en je kunt de volgorde narekenen.',
+            'Waarom werkt het? Met één team wacht wat als tweede komt op wat als eerste komt, en mist het zolang zijn maandelijkse kosten van vertraging. Zijn de kosten per maand gelijk, dan gaat de kortste klus voor: dan wacht de ander het minst lang. Vergelijk het totaal per volgorde en kies de laagste.',
+          ],
+          why: [
+            'Een klus die snel af is, zet zijn besparing al aan het werk en laat de tweede maar kort wachten. Een lange klus vooraan laat de ander lang wachten voor niets extra’s.',
+            'De kosten van wachten tellen per maand en per project. Daarom is de vraag niet welke klus groter is, maar welke volgorde samen de minste maanden vertraging oplevert.',
+          ],
+          simpler: [
+            'Denk aan twee klanten bij één kassa met dezelfde haast. De ene heeft twee boodschappen, de andere veertig. Laat je de grote klant eerst, dan wacht de kleine zonder reden lang. De korte eerst kost samen de minste wachttijd.',
+            'Denk aan twee lekken in huis voor één loodgieter. Het ene lekt elke dag veel water, het andere bijna niets. Hij begint bij het grote lek. Wie de totale schade per volgorde vergelijkt, ziet waarom.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'De investeringscommissie van een zuivelfabriek heeft één engineeringteam voor drie projecten.\n\nC, een nieuwe CIP-installatie (clean-in-place: automatisch reinigen van tanks en leidingen): bespaart € 25k per maand, duurt 4 maanden. D, energieterugwinning uit de koelers: € 15k per maand, 2 maanden. E, een inpaklijn voor een nieuwe klant: het contract start in maand 6, en elke maand daarna zonder lijn kost € 60k; duurt 3 maanden.',
+            ask: 'In welke volgorde zou jij ze doen, en waarom?',
+            reveal: 'E heeft een vaste datum: uiterlijk in maand 3 starten. CD3 voor de andere twee: D 15 ÷ 2 = 7,5, C 25 ÷ 4 = 6,25.\n\nVolgorde D, E, C: D klaar in maand 2, E in maand 5 (op tijd), C wacht 5 maanden: 5 × 25 = € 125k. Volgorde C, E, D: E is een maand te laat (€ 60k) en D wacht 7 maanden (€ 105k): € 165k. Volgorde E, D, C: D wacht 3 maanden (€ 45k), C wacht 5 (€ 125k): € 170k. Dus D, E, C, en je laat de commissie alle drie de totalen zien.',
+          },
+          ask: ['r0', 'r2', 'c1'],
+        },
+        {
+          id: 'limits',
+          title: 'Grenzen van CD3',
+          teach: [
+            'Schattingen zijn grof. Joshua Arnold, een adviseur die hier veel over schreef, stelt dat in de meeste portfolio’s een paar projecten het grootste deel van de kosten van vertraging dragen. De orde van grootte telt dus meer dan de decimalen. CD3 is om te ordenen, niet om te beslissen of iets het doen waard is.\n\nHet past ook niet als verschillende mensen werk parallel doen. Een project met een vaste datum heeft een uiterste startdatum nodig, niet alleen een plek in de rij.',
+            'De mensenkant: een eurobedrag op wachten verschuift de discussie van “mijn project is strategisch” naar “wat kost een maand later, en wie betaalt dat?”\n\nLet op de verborgen wachtrij (hidden queue): projecten die wachten op goedkeuring, een offerte of een engineer verliezen ook geld, maar niemand ziet die rij. Scherpe vraag voor elke investeringscommissie: “Als dit drie maanden later start, wat verliezen we dan, in euro’s per maand?”',
+          ],
+          why: [
+            'CD3 deelt door de duur en vergelijkt de besparing niet met wat het project kost. Een klein, goedkoop project kan dus hoog scoren zonder de moeite waard te zijn.',
+            'Een getal in euro’s is lastiger te ontlopen dan een woord als “strategisch”. Wie wil dat zijn project vooraan staat, moet nu de schade van wachten onderbouwen.',
+          ],
+          simpler: [
+            'Denk aan een boodschappenlijstje dat je op haast hebt gezet. Het zegt wat je eerst haalt, niet of je de spullen überhaupt nodig hebt. Of iets de moeite waard is, beslis je eerder, aan de hand van kosten en opbrengst.',
+            'Denk aan een file waarvan je alleen de kop ziet. Auto’s staan ook verderop stil, maar niemand telt ze. Zo kosten projecten die op een handtekening wachten geld terwijl niemand die rij ziet. Tel de wachtrij mee en je ziet wat wachten kost.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'De investeringscommissie van een zuivelfabriek heeft één engineeringteam voor drie projecten.\n\nC, een nieuwe CIP-installatie (clean-in-place: automatisch reinigen van tanks en leidingen): bespaart € 25k per maand, duurt 4 maanden. D, energieterugwinning uit de koelers: € 15k per maand, 2 maanden. E, een inpaklijn voor een nieuwe klant: het contract start in maand 6, en elke maand daarna zonder lijn kost € 60k; duurt 3 maanden.',
-        ask: 'In welke volgorde zou jij ze doen, en waarom?',
-        reveal: 'E heeft een vaste datum: uiterlijk in maand 3 starten. CD3 voor de andere twee: D 15 ÷ 2 = 7,5, C 25 ÷ 4 = 6,25.\n\nVolgorde D, E, C: D klaar in maand 2, E in maand 5 (op tijd), C wacht 5 maanden: 5 × 25 = € 125k. Volgorde C, E, D: E is een maand te laat (€ 60k) en D wacht 7 maanden (€ 105k): € 165k. Volgorde E, D, C: D wacht 3 maanden (€ 45k), C wacht 5 (€ 125k): € 170k. Dus D, E, C, en je laat de commissie alle drie de totalen zien.',
-      },
       said: 'Wat je hoort in investeringsoverleggen: “Het ligt al een jaar te wachten, dan maakt een kwartaal meer ook niet uit.”',
       recall: [
         {
@@ -820,6 +996,21 @@ export default {
           options: ['Beslissen of een project het doen waard is', 'Een wachtrij met klaar werk voor één team ordenen', 'Projecten met besparingen in euro’s vergelijken', 'De prijs van wachten zichtbaar maken in een overleg'],
           answer: 'Beslissen of een project het doen waard is',
           why: 'CD3 ordent werk dat al de moeite waard is; óf je het doet is een vraag voor de businesscase.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een investeringscommissie ziet vier projecten. Welke hebben een vaste datum als urgentieprofiel? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een energiebesparing die per maand ongeveer evenveel oplevert', 'Een inpaklijn die klaar moet zijn voor de productiestart van een nieuwe klant', 'Een lijn die stilstaat en nu meteen weer moet draaien', 'Een systeemwijziging door een nieuwe wettelijke eis met een deadline'],
+          answers: ['Een inpaklijn die klaar moet zijn voor de productiestart van een nieuwe klant', 'Een systeemwijziging door een nieuwe wettelijke eis met een deadline'],
+          why: 'Bij een vaste datum zijn de kosten laag tot een deadline en daarna ineens hoog, zoals bij een klantstart of een wettelijke eis. Een gelijkmatige besparing is standaard en een stilstaande lijn is spoed.',
+        },
+        {
+          q: 'Je moet twee projecten voor één team in volgorde zetten. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: ['Bepaal per project de kosten van vertraging per maand', 'Deel die kosten door de duur in maanden (CD3)', 'Bereken het totaal aan wachtkosten voor elke volgorde', 'Kies de volgorde met het laagste totaal'],
+          why: 'Eerst de kosten per maand, dan CD3 om een volgorde voor te stellen, dan reken je de totalen per volgorde na en kies je de laagste.',
         },
       ],
       situation: {
@@ -865,19 +1056,65 @@ export default {
           why: 'Stilstaande projecten kosten nog steeds overlegtijd, rapportage en aandacht, en laten de lijst lijken op werk dat gaat gebeuren.',
         },
       ],
-      teach: [
-        'De Standard for Portfolio Management van PMI definieert een portfolio als projecten, programma’s en operationeel werk die als groep gestuurd worden om strategische doelen te halen. Portfoliomanagement stelt drie vragen: doen we de juiste projecten, in de juiste mix, en zijn ze het nog waard?\n\nRangschikken op waarde per schaarse dag of op kosten van vertraging beantwoordt maar een deel daarvan. Deze les gaat over de mix en het opschonen.',
-        'Haal elk verplicht project (mandatory project) er bovenaf voordat je rangschikt: veiligheid, wettelijke eisen, een vergunning houden. Zo’n project gebruikt capaciteit, wat zijn score ook is.\n\nMaar zet vraagtekens bij het etiket. “Verplicht” is een populaire manier om voor te dringen. Vraag: welke wet of klanteis, per wanneer, en wat is de kleinste scope die eraan voldoet? Vaak blijkt het verplichte deel veel kleiner dan wat er gevraagd werd.',
-        'Strategische potjes (strategic buckets) verdelen de capaciteit vooraf over soorten werk, bijvoorbeeld 50% draaien (de fabriek laten draaien: vervangingen, onderhoud), 30% verbeteren (kosten en kwaliteit) en 20% groeien (nieuwe producten, nieuwe markten). Je rangschikt binnen elk potje.\n\nRobert Cooper raadt dit aan zodat veel kleine, veilige projecten de strategische niet verdringen. De verdeling is een jaarlijkse managementkeuze, geen formule. De capacity allocation van SAFe, een van de guardrails van Lean budgets in pm.scaled, werkt met hetzelfde idee.',
-        'Houd elk kwartaal een portfolioreview: is elk lopend project nog in lijn met de strategie, nog de moeite waard, nog haalbaar? Stop zombieprojecten (zombie projects): officieel nog in leven, maar ze bewegen niet of hebben geen realistische businesscase meer. Signalen: drie maanden geen voortgang, geen sponsor te zien, een team dat “wacht op” iets.\n\nElke stop maakt capaciteit vrij. Een portfolio-Kanban met een limiet op het aantal actieve initiatieven, zoals in pm.scaled, maakt dit zichtbaar.',
-        'Waar experts over twisten: balansplaatjes, zoals bellen van risico tegen waarde, zien er netjes uit, maar de echte gevechten zijn politiek. Een directie die nooit iets stopt, heeft geen portfoliomanagement, alleen een lijst.\n\nZo zie je dat het werkt: elk kwartaal een kortere lijst, en managers die zelf voorstellen hun project te stoppen. Scherpe vraag bij elke review: “Als we hier nog niet aan begonnen waren, zouden we er vandaag aan beginnen?”',
+      parts: [
+        {
+          id: 'mandatory',
+          title: 'Portfolio en verplicht werk',
+          teach: [
+            'Portfoliomanagement (portfolio management) is de projecten, programma’s en gewone operationele taken van een organisatie sturen als één groep, om de strategie te halen. Het stelt drie vragen: doen we de juiste projecten, in de juiste mix, en zijn ze het nog waard?\n\nEen rangorde beantwoordt maar een deel daarvan. Deze les gaat over de mix en over het opschonen.',
+            'Haal elk verplicht project (mandatory project) eruit voordat je rangschikt: veiligheid, wettelijke eisen, een vergunning houden. Zo’n project gebruikt capaciteit, wat zijn score ook is.\n\nMaar zet vraagtekens bij het etiket. “Verplicht” is een populaire manier om voor te dringen. Vraag: welke wet of klanteis, per wanneer, en wat is de kleinste scope die eraan voldoet? Vaak blijkt het verplichte deel veel kleiner dan wat er gevraagd werd.',
+          ],
+          why: [
+            'Een lijst met losse beslissingen mist het geheel. Projecten die elk goed lijken, kunnen samen de verkeerde mix vormen of capaciteit opeten voor werk dat niet meer telt.',
+            'Een project dat moet, valt niet te kiezen: het gebeurt toch. Het meenemen in de rangschikking verdringt je echte keuzes, terwijl alleen de omvang nog te sturen is.',
+          ],
+          simpler: [
+            'Denk aan een boekenkast. Elk boek is op zich goed, maar je kijkt ook naar het geheel: te veel kookboeken, geen woordenboek, en een paar boeken die je nooit meer openslaat. Ruim op en vul aan.',
+            'Denk aan de huur en de verzekering in je maandbudget. Die betaal je altijd eerst, hoe gezellig de rest ook is. Alleen over de rest kun je kiezen. Maar controleer wel of je verzekering echt zo duur moet zijn.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'buckets',
+          title: 'Strategische potjes',
+          teach: [
+            'Strategische potjes (strategic buckets) verdelen de capaciteit of het geld vooraf over soorten werk, bijvoorbeeld 50% draaien (de fabriek laten draaien: vervangingen, onderhoud), 30% verbeteren (kosten en kwaliteit) en 20% groeien (nieuwe producten, nieuwe markten). Je rangschikt binnen elk potje.\n\nRobert Cooper, een onderzoeker naar productontwikkeling, raadt dit aan zodat veel kleine, veilige projecten de strategische niet verdringen.',
+            'De verdeling is een jaarlijkse managementkeuze, geen formule. Eerst haal je het verplichte deel eraf, daarna verdeel je de rest. Heeft een fabriek € 2,0 miljoen en kost het verplichte deel € 0,4 miljoen, dan verdeel je € 1,6 miljoen: bij 50% draaien is dat € 800k.',
+          ],
+          why: [
+            'Veilige projecten hebben een betrouwbare, snelle opbrengst en winnen elke rangschikking. Zonder vaste verdeling blijft er niets over voor werk met een grote, maar onzekere winst.',
+            'Het verplichte deel valt niet te kiezen en komt dus altijd eerst. Wat overblijft is wat de directie echt kan sturen, dus alleen daarover maak je de verdeling.',
+          ],
+          simpler: [
+            'Denk aan een gezinsbudget met potjes voor boodschappen, sparen en uitjes. Zonder potjes gaat alles naar de boodschappen en blijft er nooit iets over voor dat ene uitje. De potjes beschermen wat belangrijk maar niet dringend is.',
+            'Denk aan een taart waar eerst de belasting af gaat. Wat overblijft, snij je in stukken voor draaien, verbeteren en groeien. Wie de stukken verdeelt over de hele taart, belasting inbegrepen, rekent zich rijk.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'zombies',
+          title: 'Opschonen: zombieprojecten',
+          teach: [
+            'Houd elk kwartaal een portfolioreview (portfolio review): is elk lopend project nog in lijn met de strategie, nog de moeite waard, nog haalbaar? Stop zombieprojecten (zombie projects): officieel nog in leven, maar ze bewegen niet of hebben geen realistische businesscase meer. Signalen: drie maanden geen voortgang, geen sponsor te zien, een team dat “wacht op” iets.\n\nElke stop maakt capaciteit vrij.',
+            'De beste toets: “Als we hier nog niet aan begonnen waren, zouden we er vandaag aan beginnen?” Die vraag negeert het geld dat al is uitgegeven, want dat krijg je toch niet terug. Een directie die nooit iets stopt, heeft geen portfoliomanagement, alleen een lijst.',
+          ],
+          why: [
+            'Projecten sterven niet vanzelf: niemand stopt iets wat een eigenaar en een budget heeft. Zonder vast moment om te kijken blijft het door leven, en eet het aandacht en mensen.',
+            'Geld dat al is uitgegeven krijg je niet terug, hoe het project ook verdergaat. Alleen wat nog moet komen en wat het oplevert is nog te beïnvloeden, dus alleen dat telt.',
+          ],
+          simpler: [
+            'Denk aan een kast vol spullen die je nooit gebruikt. Ze zijn niet kapot, maar nemen plek in. Kijk je er elk kwartaal naar met de vraag of je ze nog zou kopen, dan komt er ruimte vrij voor wat je wél nodig hebt.',
+            'Denk aan een film die je na een uur saai vindt. De kaartjes zijn al betaald. Blijf je zitten omdat je betaald hebt, dan verlies je ook nog je avond. Je vraagt beter: zou ik nu nog kaartjes kopen?',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een metaalbedrijf heeft voor volgend jaar € 3,0 miljoen aan capex en 18 projecten op de lijst. Twee heten verplicht: brandveiligheid (€ 400k, waarvan een inspectierapport € 250k dit jaar eist) en een emissiefilter (€ 250k, wettelijke deadline volgend najaar).\n\nVijf projecten laten al meer dan drie maanden geen voortgang zien. Eén ervan, een nieuwe magazijnindeling, verloor zijn sponsor toen de logistiek manager vertrok. Op de lijst staan twaalf vervangingsprojecten en maar één dat op nieuwe producten gericht is.',
+            ask: 'Wat zou jij voorstellen voor de jaarlijkse portfolioreview?',
+            reveal: 'Eerst het verplichte deel: € 250k brandveiligheid plus € 250k filter is € 500k; de overige € 150k brandveiligheid concurreert zoals elk ander project. Van de € 2,5 miljoen die overblijft, stel je potjes voor, bijvoorbeeld 50% draaien (€ 1,25 miljoen), 30% verbeteren (€ 750k), 20% groeien (€ 500k), en laat je het MT de verdeling kiezen.\n\nNeem de vijf stilstaande projecten een voor een door met de vraag “zouden we er vandaag aan beginnen?” en stop in elk geval de magazijnindeling, tenzij iemand hem oppakt. Rangschik binnen elk potje en beperk hoeveel er tegelijk lopen.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een metaalbedrijf heeft voor volgend jaar € 3,0 miljoen aan capex en 18 projecten op de lijst. Twee heten verplicht: brandveiligheid (€ 400k, waarvan een inspectierapport € 250k dit jaar eist) en een emissiefilter (€ 250k, wettelijke deadline volgend najaar).\n\nVijf projecten laten al meer dan drie maanden geen voortgang zien. Eén ervan, een nieuwe magazijnindeling, verloor zijn sponsor toen de logistiek manager vertrok. Op de lijst staan twaalf vervangingsprojecten en maar één dat op nieuwe producten gericht is.',
-        ask: 'Wat zou jij voorstellen voor de jaarlijkse portfolioreview?',
-        reveal: 'Eerst het verplichte deel: € 250k brandveiligheid plus € 250k filter is € 500k; de overige € 150k brandveiligheid concurreert zoals elk ander project. Van de € 2,5 miljoen die overblijft, stel je potjes voor, bijvoorbeeld 50% draaien (€ 1,25 miljoen), 30% verbeteren (€ 750k), 20% groeien (€ 500k), en laat je het MT de verdeling kiezen.\n\nNeem de vijf stilstaande projecten een voor een door met de vraag “zouden we er vandaag aan beginnen?” en stop in elk geval de magazijnindeling, tenzij iemand hem oppakt. Rangschik binnen elk potje en beperk hoeveel er tegelijk lopen.',
-      },
       said: 'Wat je hoort bij portfolioreviews: “We kunnen nu niet stoppen, we hebben er al zoveel in gestoken.”',
       recall: [
         {
@@ -905,6 +1142,21 @@ export default {
           options: ['Hoeveel hebben we er tot nu toe in totaal aan uitgegeven?', 'Wie sponsort het nu, en hoe vaak komt de stuurgroep nog bijeen?', 'Staat het dit jaar nog op de slide met de strategie?', 'Waren we nog niet begonnen, zouden we het vandaag starten?'],
           answer: 'Waren we nog niet begonnen, zouden we het vandaag starten?',
           why: 'Die vraag negeert geld dat al weg is en toetst of het project nu zijn plek verdient.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een metaalbedrijf maakt zijn capexlijst op. Welke projecten haal je er als verplicht bovenaf, voordat je rangschikt? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een energiebesparing waar de directie een voorkeur voor heeft', 'Een emissiefilter met een wettelijke deadline volgend jaar', 'Een project dat de sponsor verplicht noemt zonder wet of klanteis', 'Een vergunning die verloopt als het werk niet gebeurt'],
+          answers: ['Een emissiefilter met een wettelijke deadline volgend jaar', 'Een vergunning die verloopt als het werk niet gebeurt'],
+          why: 'Verplicht is wat moet om veiligheid, wetgeving of een vergunning te houden. Een voorkeur van de directie of een etiket van de sponsor zonder wet of klanteis is dat niet: daar vraag je naar de kleinste scope en rangschik je gewoon mee.',
+        },
+        {
+          q: 'Je bereidt een kwartaalreview voor. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: ['Bekijk elk lopend project: nog in lijn met de strategie en haalbaar?', 'Stel de vraag: zouden we er vandaag aan beginnen?', 'Stop de zombieprojecten die daar niet tegen kunnen', 'Zet de vrijgekomen capaciteit in voor wat wacht'],
+          why: 'Eerst kijk je naar elk project, dan toets je ze met de vraag of je er vandaag aan zou beginnen, dan stop je wat niet standhoudt, en pas dan komt er capaciteit vrij voor het werk dat wacht.',
         },
       ],
       situation: {

@@ -176,7 +176,7 @@ export default {
       id: 'b11',
       topic: 'priorities',
       level: 1,
-      source: { lesson: 'pm.portfolio.prioritise', quote: 'The bottleneck is the resource that limits how much gets done: usually a few scarce experts, not money.' },
+      source: { lesson: 'pm.portfolio.prioritise', quote: 'What decides how much gets done is the bottleneck: usually a few scarce experts, not money.' },
       kind: 'order',
       q: 'Two process engineers are the bottleneck of a brewery’s improvement portfolio. Rank these four projects by risk-adjusted value per engineer day, the best first.',
       items: [
@@ -191,7 +191,7 @@ export default {
       id: 'b12',
       topic: 'priorities',
       level: 1,
-      source: { lesson: 'pm.portfolio.prioritise', quote: 'The bottleneck is the resource that limits how much gets done: usually a few scarce experts, not money.' },
+      source: { lesson: 'pm.portfolio.prioritise', quote: 'What decides how much gets done is the bottleneck: usually a few scarce experts, not money.' },
       kind: 'gap',
       q: 'Fill in the missing number.',
       text: 'A project is worth €210k a year and needs 30 days of a scarce process engineer plus 150 days of operators, who are plentiful. Its value per scarce day is €___k.',
@@ -203,7 +203,7 @@ export default {
       id: 'b13',
       topic: 'priorities',
       level: 1,
-      source: { lesson: 'pm.portfolio.prioritise', quote: 'average lead time (start to finish) = work in progress ÷ throughput (projects finished per period)' },
+      source: { lesson: 'pm.portfolio.prioritise', quote: 'How long a project takes from start to finish, the lead time, follows from work in progress divided by throughput (projects finished per period).' },
       kind: 'mc',
       q: 'A university IT department finishes 5 projects a quarter and has 15 open. The dean pauses 5 of them, and the department keeps finishing 5 a quarter. About how long does a project now take from start to finish, on average?',
       options: [
@@ -219,7 +219,7 @@ export default {
       id: 'b14',
       topic: 'priorities',
       level: 2,
-      source: { lesson: 'pm.portfolio.capacity', quote: 'Overbooked rows are your resource conflicts: more days promised to projects than the person has.' },
+      source: { lesson: 'pm.portfolio.capacity', quote: 'Then someone has promised more days to projects than they have: a resource conflict.' },
       kind: 'all',
       q: 'A capacity matrix of a logistics firm lists, per person, the project days available next month and the days booked. Which people are overbooked? Select all that apply.',
       options: [
@@ -239,7 +239,7 @@ export default {
       id: 'b15',
       topic: 'priorities',
       level: 2,
-      source: { lesson: 'pm.portfolio.capacity', quote: 'And each project waits for that person, so lead times, the calendar time from start to finish, grow.' },
+      source: { lesson: 'pm.portfolio.capacity', quote: 'On top of that, every project waits for that person, so the lead time (the calendar time from start to finish) grows.' },
       kind: 'mc',
       q: 'A migration job needs 20 days of the company’s one database specialist, who can give projects 5 days a month. If she starts on 1 February, when is the job realistically done?',
       options: [
@@ -255,7 +255,7 @@ export default {
       id: 'b16',
       topic: 'priorities',
       level: 3,
-      source: { lesson: 'pm.portfolio.costofdelay', quote: 'Fixed date: little cost until a deadline, then a big one' },
+      source: { lesson: 'pm.portfolio.costofdelay', quote: 'Fixed date: little cost until a deadline, then suddenly a lot' },
       kind: 'match',
       q: 'A plant’s capex committee has three items on the table. Match each to the urgency profile that fits it best.',
       pairs: [
@@ -269,7 +269,7 @@ export default {
       id: 'b17',
       topic: 'priorities',
       level: 3,
-      source: { lesson: 'pm.portfolio.costofdelay', quote: 'CD3, cost of delay divided by duration, orders a queue when one team does one job at a time: highest first.' },
+      source: { lesson: 'pm.portfolio.costofdelay', quote: 'It puts a queue in order when one team does one job at a time: highest first.' },
       kind: 'order',
       q: 'One engineering team does one job at a time. Put these four projects in the order that costs the least in delay, first job first.',
       items: [
@@ -284,7 +284,7 @@ export default {
       id: 'b18',
       topic: 'priorities',
       level: 3,
-      source: { lesson: 'pm.portfolio.costofdelay', quote: 'A fixed-date item needs a latest start date, not just a rank.' },
+      source: { lesson: 'pm.portfolio.costofdelay', quote: 'A project with a fixed date needs a latest start date, not just a place in the queue.' },
       kind: 'best',
       q: 'One team has two projects. L, a new labelling line, saves €45k a month and takes 3 months. S, software required by law from month 7, takes 4 months; waiting costs nothing until month 7 and €100k a month after it. Which plan is best?',
       options: [
@@ -301,7 +301,7 @@ export default {
       id: 'b19',
       topic: 'priorities',
       level: 4,
-      source: { lesson: 'pm.portfolio.balance', quote: 'Take mandatory projects off the top before you rank: safety, legal compliance, keeping a permit.' },
+      source: { lesson: 'pm.portfolio.balance', quote: 'Take every mandatory project out before you rank: safety, legal requirements, keeping a permit.' },
       kind: 'all',
       q: 'A medicine maker sets aside capacity for mandatory projects before ranking the rest. Which of these requests can legitimately come off the top? Select all that apply.',
       options: [
@@ -321,7 +321,7 @@ export default {
       id: 'b20',
       topic: 'priorities',
       level: 4,
-      source: { lesson: 'pm.portfolio.balance', quote: 'Stop zombie projects: officially alive, but not moving or without a realistic business case.' },
+      source: { lesson: 'pm.portfolio.balance', quote: 'Stop zombie projects: officially still alive, but they do not move or no longer have a realistic business case.' },
       kind: 'mc',
       q: 'At the quarterly portfolio review of a water utility, four running projects are discussed. Which one is the zombie?',
       options: [

@@ -176,7 +176,7 @@ export default {
       id: 'b11',
       topic: 'priorities',
       level: 1,
-      source: { lesson: 'pm.portfolio.prioritise', quote: 'De bottleneck is wat bepaalt hoeveel er af komt: meestal een paar schaarse experts, niet geld.' },
+      source: { lesson: 'pm.portfolio.prioritise', quote: 'Wat bepaalt hoeveel er af komt, is de bottleneck: meestal een paar schaarse experts, niet geld.' },
       kind: 'order',
       q: 'Twee procesengineers vormen de bottleneck in het verbeterportfolio van een brouwerij. Rangschik deze vier projecten op risicogecorrigeerde waarde per engineerdag, de beste eerst.',
       items: [
@@ -191,7 +191,7 @@ export default {
       id: 'b12',
       topic: 'priorities',
       level: 1,
-      source: { lesson: 'pm.portfolio.prioritise', quote: 'De bottleneck is wat bepaalt hoeveel er af komt: meestal een paar schaarse experts, niet geld.' },
+      source: { lesson: 'pm.portfolio.prioritise', quote: 'Wat bepaalt hoeveel er af komt, is de bottleneck: meestal een paar schaarse experts, niet geld.' },
       kind: 'gap',
       q: 'Vul het ontbrekende getal in.',
       text: 'Een project is € 210k per jaar waard en vraagt 30 dagen van een schaarse procesengineer plus 150 dagen van operators, die ruim beschikbaar zijn. De waarde per schaarse dag is € ___k.',
@@ -203,7 +203,7 @@ export default {
       id: 'b13',
       topic: 'priorities',
       level: 1,
-      source: { lesson: 'pm.portfolio.prioritise', quote: 'gemiddelde doorlooptijd (lead time: van start tot klaar) = onderhanden werk ÷ doorzet (throughput: projecten klaar per periode)' },
+      source: { lesson: 'pm.portfolio.prioritise', quote: 'Hoe lang een project duurt van start tot klaar, de doorlooptijd (lead time), volgt uit onderhanden werk gedeeld door de doorzet (throughput: projecten klaar per periode).' },
       kind: 'mc',
       q: 'De IT-afdeling van een universiteit rondt 5 projecten per kwartaal af en heeft er 15 open. De decaan zet er 5 stil en de afdeling blijft 5 per kwartaal afronden. Hoe lang duurt een project nu gemiddeld van start tot klaar?',
       options: [
@@ -219,7 +219,7 @@ export default {
       id: 'b14',
       topic: 'priorities',
       level: 2,
-      source: { lesson: 'pm.portfolio.capacity', quote: 'Overboekte rijen zijn je capaciteitsconflicten: iemand heeft meer dagen aan projecten beloofd dan hij heeft.' },
+      source: { lesson: 'pm.portfolio.capacity', quote: 'Dan heeft iemand meer dagen aan projecten beloofd dan hij heeft: een capaciteitsconflict (resource conflict).' },
       kind: 'all',
       q: 'In de capaciteitsmatrix van een logistiek bedrijf staat per persoon hoeveel projectdagen volgende maand beschikbaar zijn en hoeveel er geboekt zijn. Wie is overboekt? Selecteer alles wat past.',
       options: [
@@ -239,7 +239,7 @@ export default {
       id: 'b15',
       topic: 'priorities',
       level: 2,
-      source: { lesson: 'pm.portfolio.capacity', quote: 'En elk project wacht op die persoon, dus de doorlooptijd, de kalendertijd van start tot klaar, groeit.' },
+      source: { lesson: 'pm.portfolio.capacity', quote: 'Bovendien wacht elk project op die persoon, dus de doorlooptijd (lead time: de kalendertijd van start tot klaar) groeit.' },
       kind: 'mc',
       q: 'Een migratieklus vraagt 20 dagen van de enige databasespecialist van het bedrijf, die 5 dagen per maand aan projecten kan geven. Als zij op 1 februari begint, wanneer is de klus dan realistisch klaar?',
       options: [
@@ -269,7 +269,7 @@ export default {
       id: 'b17',
       topic: 'priorities',
       level: 3,
-      source: { lesson: 'pm.portfolio.costofdelay', quote: 'CD3, kosten van vertraging gedeeld door de duur, zet een wachtrij op volgorde als één team één klus tegelijk doet: hoogste eerst.' },
+      source: { lesson: 'pm.portfolio.costofdelay', quote: 'Het zet een wachtrij op volgorde als één team één klus tegelijk doet: hoogste eerst.' },
       kind: 'order',
       q: 'Eén engineeringteam doet één klus tegelijk. Zet deze vier projecten in de volgorde die het minste vertraging kost, de eerste klus eerst.',
       items: [
