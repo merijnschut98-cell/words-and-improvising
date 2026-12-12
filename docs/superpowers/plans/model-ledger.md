@@ -527,3 +527,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Clarity rewrite eng.gridbasics topic rules | sonnet | 39 | 13 min | 246k | done; no film, lint lowered |
 | 2026-12-12 | Review clarity topic rules | sonnet | 29 | 4 min | 161k | ready; removed unverified outage minutes, fixed tariff date, GOTORK claim, dangling text |
 | 2026-12-12 | Review clarity topic grid | sonnet | 27 | 9 min | 162k | path film-pinned (not ready there); levels, balance, backbone fixed and fact-checked |
+| 2026-12-12 | Help ladder design ('Snap ik niet' andon + AI ask) | opus | 30 | - | - | done; doc + 9 mockups, 8 decisions for Merijn |
