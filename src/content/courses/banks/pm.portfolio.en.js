@@ -337,7 +337,7 @@ export default {
       id: 'b21',
       topic: 'governance',
       level: 1,
-      source: { lesson: 'pm.portfolio.governance', quote: 'the project lead decides within 10% on budget and two weeks on timeline; the steering group decides beyond that' },
+      source: { lesson: 'pm.portfolio.governance', quote: 'the project lead decides within 10% on budget and two weeks on schedule; beyond that the steering group' },
       kind: 'mc',
       q: 'On a hospital IT project the project lead may decide up to 5% on budget and 3 weeks on the timeline; the steering group decides up to 15% and 8 weeks; the board decides beyond that. The forecast now shows 4% over budget and a delay of 5 weeks. Who decides?',
       options: [
@@ -353,7 +353,7 @@ export default {
       id: 'b22',
       topic: 'governance',
       level: 1,
-      source: { lesson: 'pm.portfolio.governance', quote: 'The agenda lists decisions, not updates.' },
+      source: { lesson: 'pm.portfolio.governance', quote: 'The agenda holds decisions, not updates' },
       kind: 'all',
       q: 'A steering group prepares the agenda for next week’s meeting on a municipality’s housing programme. Which items belong on it as decisions to be taken? Select all that apply.',
       options: [
@@ -373,7 +373,7 @@ export default {
       id: 'b23',
       topic: 'governance',
       level: 2,
-      source: { lesson: 'pm.portfolio.gates', quote: 'go (fund the next stage), kill (stop), hold (good, but no money or people now) and recycle (redo part of the stage)' },
+      source: { lesson: 'pm.portfolio.gates', quote: 'go (fund the next phase), kill (stop), hold (good, but no money or people now) and recycle (redo part of the phase)' },
       kind: 'match',
       q: 'Four capex proposals reach the gate of a food-packaging group. Match each situation to the best gate decision.',
       pairs: [
@@ -388,7 +388,7 @@ export default {
       id: 'b24',
       topic: 'governance',
       level: 2,
-      source: { lesson: 'pm.portfolio.gates', quote: 'Watch for salami slicing: splitting one €400k investment into eight requests of €50k to stay under someone’s limit.' },
+      source: { lesson: 'pm.portfolio.gates', quote: 'Watch for salami slicing: cutting one €400k investment into eight requests of €50k to stay under someone’s limit.' },
       kind: 'mc',
       q: 'The site manager of a logistics firm may approve up to €60k. In one month he signs requests of €58k, €55k and €57k for the same sorting line, all with the same supplier. What should the controller do?',
       options: [
@@ -404,7 +404,7 @@ export default {
       id: 'b25',
       topic: 'governance',
       level: 2,
-      source: { lesson: 'pm.portfolio.gates', quote: 'Gates fail when they never kill.' },
+      source: { lesson: 'pm.portfolio.gates', quote: 'Gates fail when they never stop anything.' },
       kind: 'best',
       q: 'In its yearly review, a chemicals plant finds that all 22 projects that reached the first gate in the last two years got a go. Engineering’s pipeline is now full for two years. What is the best change?',
       options: [
@@ -421,7 +421,7 @@ export default {
       id: 'b26',
       topic: 'governance',
       level: 3,
-      source: { lesson: 'pm.portfolio.boardroom', quote: 'your recommendation, and what happens if they don’t decide' },
+      source: { lesson: 'pm.portfolio.boardroom', quote: 'your recommendation, and what happens if they do not decide' },
       kind: 'best',
       q: 'Your board paper asks for €850k to replace the two bottle washers of a beverage plant. The options and the recommendation are written. Which sentence best fills the part on what happens if the board does not decide?',
       options: [
@@ -438,7 +438,7 @@ export default {
       id: 'b27',
       topic: 'governance',
       level: 3,
-      source: { lesson: 'pm.portfolio.boardroom', quote: 'If someone will oppose, you want to know now, not in the room.' },
+      source: { lesson: 'pm.portfolio.boardroom', quote: 'If someone is going to obstruct, you want to know now, not in the room.' },
       kind: 'mc',
       q: 'Two weeks before the board meeting you walk your proposal through with the CEO and the COO, who support it. You skip the finance director, who opposed your last two proposals, to avoid giving her time to build a case. What is wrong with this approach?',
       options: [
@@ -454,7 +454,7 @@ export default {
       id: 'b28',
       topic: 'governance',
       level: 3,
-      source: { lesson: 'pm.portfolio.boardroom', quote: 'Don’t walk through twenty slides; they will interrupt you at slide three anyway.' },
+      source: { lesson: 'pm.portfolio.boardroom', quote: 'Do not walk through twenty slides; they will interrupt you at slide three anyway.' },
       kind: 'best',
       q: 'Right before your slot, the chair announces that the item is cut from 20 to 10 minutes. You have 14 slides ready. What is the best thing to do?',
       options: [
@@ -471,7 +471,7 @@ export default {
       id: 'b29',
       topic: 'governance',
       level: 4,
-      source: { lesson: 'pm.portfolio.assurance', quote: 'supportive (templates, reporting), controlling (demands that methods are followed) and directive (manages projects itself)' },
+      source: { lesson: 'pm.portfolio.assurance', quote: 'supportive (templates, reporting), controlling (requires methods to be followed) and directive (leads projects itself)' },
       kind: 'match',
       q: 'Three companies describe what their programme office does. Match each to the type of PMO.',
       pairs: [

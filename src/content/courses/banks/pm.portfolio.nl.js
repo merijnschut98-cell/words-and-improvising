@@ -353,7 +353,7 @@ export default {
       id: 'b22',
       topic: 'governance',
       level: 1,
-      source: { lesson: 'pm.portfolio.governance', quote: 'Op de agenda staan besluiten, geen updates.' },
+      source: { lesson: 'pm.portfolio.governance', quote: 'Op de agenda staan besluiten, geen updates' },
       kind: 'all',
       q: 'Een stuurgroep bereidt de agenda voor van het overleg van volgende week over een woningbouwprogramma van een gemeente. Welke punten horen erop als te nemen besluiten? Selecteer alles wat past.',
       options: [

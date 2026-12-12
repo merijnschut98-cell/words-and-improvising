@@ -1204,17 +1204,71 @@ export default {
           why: 'Groups talk instead of decide when decision rights were never made explicit.',
         },
       ],
-      teach: [
-        'Governance is the set of agreements on who decides what, made in advance. Write down decision rights for scope, budget, timeline and people.\n\nFor example: the project lead decides within 10% on budget and two weeks on timeline; the steering group decides beyond that; the board decides beyond 20% or on anything that touches strategy. One page, signed off by the sponsor. Those margins are tolerances; PRINCE2, a widely used project method, calls this management by exception.',
-        'A steering group that decides has five to seven people, each able to commit their department.\n\nThe agenda lists decisions, not updates. Papers go out three days before. The minutes are a decision log: what was decided, by whom, by when.\n\nIf there is no decision on the agenda, cancel the meeting and send an e-mail. The failure you see most: a 15-slide status update, good discussion, and “let’s take it offline”, meaning nobody decides.',
-        'Escalation means passing a problem up to the level that may decide on it. Escalation lines say in advance what goes up, how fast and to whom. A good rule: escalate when a tolerance is breached, or will be within two weeks, and bring options with a recommendation.\n\nEscalating is not failing; it is the system working. Escalating late is the failure.',
-        'The people side: a member who never decides often lacks a mandate, the authority from his own boss to commit his department. Ask him privately: “When this comes up, can you decide for your department, or do you need to check first?” Then either help him get the mandate, or invite the person who has it.',
-        'Experts argue about size and formality. Large groups feel inclusive but rarely decide. A RACI chart (who is Responsible, Accountable, Consulted and Informed) helps, but one that nobody reads changes nothing.\n\nWhat you see when governance works: short meetings, decisions in the first half hour, and project leads who know without asking what they may decide themselves. The sharp question to open any steering group: “Which decisions do we need from this group today?”',
+      parts: [
+        {
+          id: 'authority',
+          title: 'Who decides what',
+          teach: [
+            'Governance is the set of agreements on who decides what, laid down in advance. Set down decision rights for scope, budget, schedule and people. For example: the project lead decides within 10% on budget and two weeks on schedule; beyond that the steering group (the managers who oversee the project) decides; above 20%, or on anything touching the strategy, the board decides.\n\nPut that on one A4, signed off by the sponsor. Such a margin is a tolerance.',
+          ],
+          why: [
+            'Without limits agreed in advance, nobody knows whether they may decide. Then everyone waits for everyone, or someone decides too much without telling anyone.',
+          ],
+          simpler: [
+            'Think of a pocket-money rule at home. Up to a certain amount you buy what you like, above it you check with a parent. Because the limit is set in advance, everyone knows what is allowed, and you need not ask for every purchase.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'meeting',
+          title: 'A steering group that decides',
+          teach: [
+            'A steering group that decides has five to seven people, who can each commit their department. The agenda holds decisions, not updates, and the papers go out three days beforehand. The minutes are a decision log: what was decided, by whom, by when.\n\nIf there is no decision on the agenda, cancel the meeting and send an email. The trap seen most often: a status update of 15 slides, a good discussion, and “let’s pick this up offline”: nobody decides.',
+          ],
+          why: [
+            'A decision is only a decision when someone knows it was taken and who carries it out. A discussion without an owner and a date evaporates after the meeting, and then it starts again.',
+          ],
+          simpler: [
+            'Think of a family meeting about the holiday. If there is no choice on the table and everyone only says what they like, you go home without a plan. End with a list of where, when and who books, and it goes ahead.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'escalate',
+          title: 'Escalating',
+          teach: [
+            'Escalation means passing a problem on to the level that may decide on it. Escalation lines set down in advance what goes up, how fast and to whom. A good rule: escalate when a tolerance is exceeded, or will be within two weeks, and come with options and a recommendation.\n\nEscalating is not failing; it is the system working. Escalating too late, that is the failure.',
+          ],
+          why: [
+            'Whoever reports early that the limit is in sight leaves the higher level some choices. Whoever waits until it has gone wrong can only report the damage.',
+          ],
+          simpler: [
+            'Think of a smoke alarm that goes off at smoke, not only at flames. With smoke you can still act. Whoever waits until the whole house is burning can only call the fire brigade. So escalate when the limit comes close.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'mandate',
+          title: 'Mandate and the people side',
+          teach: [
+            'The people side: a member who never decides often lacks a mandate: the authority, from their own boss, to commit their department. Ask them privately: “When this comes to the table, can you decide for your department, or do you have to go back first?” Then help them get that mandate, or invite whoever has it.',
+            'A RACI chart (who is Responsible, Accountable, Consulted and Informed: who does it, who answers for it, who is consulted and who is kept informed) helps, but a chart nobody reads changes nothing. This is how you see that governance works: short meetings, decisions in the first half hour, and project leads who know what they may decide themselves. Open every steering group with: “Which decisions do we need from this group today?”',
+          ],
+          why: [
+            'A member only says yes if their own boss will not reverse it afterwards. Without that mandate they stay careful and the decision goes back to their department.',
+            'A chart on paper changes behaviour only if people use it. What counts is whether everyone in the meeting really knows what they may do.',
+          ],
+          simpler: [
+            'Think of a shop assistant who has to approve a discount. If the manager has given them room, they say yes. If not, they say: let me check. It is not down to them, but to what they are allowed.',
+            'Think of the rules of a board game. They help only if everyone knows them and looks at them. A fine rule book in the cupboard changes nothing about who may roll.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A grid operator’s steering group has eleven members. For two months it has deferred three decisions: an 18% overrun on contractor costs, whether the second region is in scope this year, and who supplies the two planners. Each meeting has a 15-slide status update and ends with “let’s take it offline”. The sponsor asks Vantage what is going on.\n\nWhat you do: tell the sponsor plainly, “This group isn’t deciding because nobody knows who may decide what.” Propose a one-page decision-rights table with tolerances, and reduce the group to six voting members, with the others as advisers. Rebuild the next agenda around the three decisions, each with options, costs and a recommendation, sent three days before. Pre-meet the two members who have blocked before and ask whether they have the mandate. Open the meeting with: “Today we need three decisions.” Log them, with owners and dates.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A grid operator’s steering group has eleven members. For two months it has deferred three decisions: an 18% overrun on contractor costs, whether the second region is in scope this year, and who supplies the two planners. Each meeting has a 15-slide status update and ends with “let’s take it offline”. The sponsor asks Vantage what is going on.\n\nWhat you do: tell the sponsor plainly, “This group isn’t deciding because nobody knows who may decide what.” Propose a one-page decision-rights table with tolerances, and reduce the group to six voting members, with the others as advisers. Rebuild the next agenda around the three decisions, each with options, costs and a recommendation, sent three days before. Pre-meet the two members who have blocked before and ask whether they have the mandate. Open the meeting with: “Today we need three decisions.” Log them, with owners and dates.',
-      },
       said: 'What you hear in projects: “Good discussion. Let’s take this offline.”',
       recall: [
         {
@@ -1240,6 +1294,21 @@ export default {
           options: ['He is not interested', 'The papers arrive too late and are too unclear', 'He quietly disagrees with the project goal', 'He lacks a mandate from his own boss'],
           answer: 'He lacks a mandate from his own boss',
           why: 'People who cannot commit their department avoid deciding; fix the mandate, not the person.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A steering group of eleven people has been postponing decisions for months. What helps it decide? Select all that apply.',
+          kind: 'all',
+          options: ['A status update of fifteen slides at the start', 'Cut it to five to seven members who can commit their department', 'Send the papers out three days beforehand', 'Minutes as a verbatim record of the discussion', 'An agenda with decisions instead of updates'],
+          answers: ['Cut it to five to seven members who can commit their department', 'Send the papers out three days beforehand', 'An agenda with decisions instead of updates'],
+          why: 'A small group with a mandate, papers read in advance and an agenda of decisions make deciding possible. A long update and a verbatim record keep the discussion alive without anyone deciding anything.',
+        },
+        {
+          q: 'A new project lead asks what the key words in governance mean. Match each term to its description.',
+          kind: 'match',
+          pairs: [['Decision rights', 'Agreed in advance who may decide what'], ['Tolerance', 'The margin within which the project lead decides alone'], ['Escalation', 'Passing a problem on to the level that may decide on it'], ['Mandate', 'Your own boss’s authority to commit your department']],
+          why: 'Decision rights and tolerances set down who is in charge of what and up to which margin. Escalation is passing it up, and a mandate is the room someone gets from their own boss.',
         },
       ],
       situation: {
@@ -1286,17 +1355,74 @@ export default {
           why: 'The case is sound and one item is open, so you approve with a condition and a date rather than stopping or ignoring it.',
         },
       ],
-      teach: [
-        'A stage gate splits a project into stages with a decision point between them, where the gatekeepers decide whether money and people go to the next stage. Robert Cooper developed Stage-Gate for product development in the 1980s; most manufacturers use a version of it for capex, capital expenditure: money for assets used for years, such as machines and buildings.\n\npm.scaled shows gates combined with agile in product development. Here it is about investment decisions.',
-        'At each gate there are four outcomes: go (fund the next stage), kill (stop), hold (good, but no money or people now) and recycle (redo part of the stage). Many firms also allow a conditional go.\n\nThe gate criteria are agreed in advance: must-meet items that knock a project out (safety, legal, strategic fit) and should-meet items that are scored (value, risk, payback). Typical capex gates: idea, feasibility, business case and approval, execution, review after start-up.',
-        'Approval authority says who may approve how much. For example: the plant manager up to €50k, the site management team up to €250k, the group board above that. The board approves at the main gate; then the plant steers within tolerances.\n\nWatch for salami slicing: splitting one €400k investment into eight requests of €50k to stay under someone’s limit.',
-        'Gates fail when they never kill. Everything gets a go, the pipeline clogs, and the gate becomes a stamp. A healthy funnel narrows: more ideas at the first gate than projects at the approval gate.\n\nThe worked example below shows a gate decision with payback, the investment divided by the yearly saving, against the plant’s hurdle: the payback period the company accepts at most.',
-        'The people side: project leads experience a gate as an exam. Publish the criteria and a gate checklist in advance, so there are no surprises. Gatekeepers must be the people who own the money and the people; otherwise a go releases nothing.\n\nWhat you hear when gates are weak: “it’s already ordered, we just need the signature.” A sharp question for every gate: “What would make us say kill here?”',
+      parts: [
+        {
+          id: 'stagegate',
+          title: 'What a stage gate is',
+          teach: [
+            'A stage gate cuts a project into phases with a decision moment between them. At each decision moment, the gate, the gatekeepers decide whether money and people go to the next phase. Most manufacturers use this for capex, capital expenditure: money for assets that last years, like machines and buildings.\n\nTypical gates: idea, feasibility, business case and approval, execution, review after start-up.',
+            'At each gate there are four outcomes: go (fund the next phase), kill (stop), hold (good, but no money or people now) and recycle (redo part of the phase). Many companies also have a conditional go: proceed once one condition is met, before a fixed date.',
+          ],
+          why: [
+            'Spending money in phases keeps the damage small if it turns out not to hold. At each decision moment you know more than at the last, so the decision is better than one big gamble up front.',
+            'A plain yes or no forces a poor decision when the case is half ready. Four outcomes let the decision fit what is really going on.',
+          ],
+          simpler: [
+            'Think of a renovation approved in steps: first the design is approved, then the foundations, then the walls. If the design disappoints, no house has been built yet. Each step is a gate.',
+            'Think of a traffic system with more options than green and red. Green is go, red is kill, a lay-by is hold and turning back is recycle. With only green and red you must stop good projects or let bad ones through.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'authority',
+          title: 'Approval authority',
+          teach: [
+            'The approval authority sets down who may approve how much. For example: the plant manager up to €50k, site management up to €250k, group management above that. The highest level approves at the main gate; after that the factory steers within tolerances.\n\nWatch for salami slicing: cutting one €400k investment into eight requests of €50k to stay under someone’s limit.',
+          ],
+          why: [
+            'The higher the amount, the more damage a mistake can do, so the higher the level that looks along. Whoever dodges the limit removes that second pair of eyes.',
+          ],
+          simpler: [
+            'Think of a bank card with a limit. You tap small amounts yourself, bigger ones you must confirm. Whoever cuts one big purchase into ten small payments gets round that check.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'criteria',
+          title: 'Criteria and the funnel',
+          teach: [
+            'Gate criteria are set in advance. Knock-out requirements (must-meet) throw a project out if they are not met: safety, legislation, strategic fit. Wish requirements (should-meet) are scored: value, risk, payback.\n\nPayback is the investment divided by the yearly saving. If a robot costs €200k and saves €100k a year, that is 2 years. The company sets a norm: the payback it accepts at most.',
+            'Gates fail when they never stop anything. Everything gets a go, the pipeline fills up, and the gate becomes a rubber stamp. A healthy funnel narrows: more ideas at the first gate than projects at the approval gate.',
+          ],
+          why: [
+            'Criteria fixed in advance make the decision about the project, not about who argues for it. A requirement chosen afterwards always fits whatever you happened to want.',
+            'Once nobody expects a no, everyone brings their weakest proposals too. Then the gate filters nothing and becomes a formality.',
+          ],
+          simpler: [
+            'Think of buying a house. First there are requirements it cannot do without, like a roof that does not leak. Then you look at what is nice, like the kitchen. Payback is how long it takes to earn the costs back.',
+            'Think of a doorman at a party where everyone gets in. Then he is pointless and it gets too crowded inside. A good doorman lets fewer people in than are waiting outside.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'people',
+          title: 'Gatekeepers and the people side',
+          teach: [
+            'The people side: project leads experience a gate as an exam. Publish the criteria and a gate checklist in advance, so there are no surprises. Gatekeepers must be the people who control the money and the people; otherwise a go releases nothing.\n\nThis is how you hear that gates are weak: “it’s already ordered, we only need the signature.” A sharp question at every gate: “What would make us say stop here?”',
+          ],
+          why: [
+            'A go from someone who cannot commit money or people is an opinion. Only when the gatekeeper controls the budget and the teams does execution follow.',
+          ],
+          simpler: [
+            'Think of an adviser who says you could buy a new kitchen, while only your partner holds the bank card. The advice is nice, but nothing changes. Only when the one with the card says yes does anything get ordered.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a packaging plant the engineering manager proposes a palletising robot for €320k. Approval authority: plant manager up to €50k, site management team up to €250k, the group board above that. So this goes to the board.\n\nGate check. Must-meet: the safety risk assessment for the robot cell is done, and the project fits the automation theme in the strategy. Should-meet: the robot saves two operators per shift on the end-of-line work, which the controller values at €110k a year after maintenance costs. Payback is 320 ÷ 110 = 2.9 years, within the plant’s hurdle of 3 years.\n\nOne item is open: a floor-load study for the new position. Decision: conditional go. The board approves the €320k; the order is only released once the study is in, by week 12. A review 12 months after start-up compares the actual saving with the €110k.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a packaging plant the engineering manager proposes a palletising robot for €320k. Approval authority: plant manager up to €50k, site management team up to €250k, the group board above that. So this goes to the board.\n\nGate check. Must-meet: the safety risk assessment for the robot cell is done, and the project fits the automation theme in the strategy. Should-meet: the robot saves two operators per shift on the end-of-line work, which the controller values at €110k a year after maintenance costs. Payback is 320 ÷ 110 = 2.9 years, within the plant’s hurdle of 3 years.\n\nOne item is open: a floor-load study for the new position. Decision: conditional go. The board approves the €320k; the order is only released once the study is in, by week 12. A review 12 months after start-up compares the actual saving with the €110k.',
-      },
       said: 'What you hear before a gate: “It’s already ordered, we just need the signature.”',
       recall: [
         {
@@ -1324,6 +1450,21 @@ export default {
           options: ['They know the technical details better than anyone', 'Only then does a go actually release the resources', 'The method says the most senior people must attend', 'They are ultimately accountable for the project’s technical quality'],
           answer: 'Only then does a go actually release the resources',
           why: 'A go from people who can’t commit resources is a decision that nothing follows.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A factory wants to run a new investment through the gates. Which things are knock-out requirements? Select all that apply.',
+          kind: 'all',
+          options: ['The project has a short payback', 'The project complies with legislation', 'The project has a high value per year', 'The project fits the strategy', 'Safety is in order'],
+          answers: ['The project complies with legislation', 'The project fits the strategy', 'Safety is in order'],
+          why: 'Knock-out requirements are safety, legislation and strategic fit: if they are not met, the project is out. Payback and value are wish requirements you score.',
+        },
+        {
+          q: 'Put the gates of a capex project in the order in which they occur.',
+          kind: 'order',
+          items: ['Idea', 'Feasibility', 'Business case and approval', 'Execution', 'Review after start-up'],
+          why: 'An idea is first tested for feasibility, then comes the business case with approval, then execution, and after start-up you check whether it delivered what was promised.',
         },
       ],
       situation: {
@@ -1370,19 +1511,62 @@ export default {
           why: 'Boards listen differently once they know what they are being asked to decide.',
         },
       ],
-      teach: [
-        'One page, answer first: the top line is the decision you need. This is the pyramid principle, which Barbara Minto developed at McKinsey: the conclusion first, then the arguments, then the evidence.\n\nA board paper then gives: why now, two or three options with cost, benefit and risk each, your recommendation, and what happens if they don’t decide. Detail goes in an appendix. A board reads the first paragraph and the numbers; write for that.',
-        'Twenty minutes on the agenda means about five minutes of talking and fifteen of discussion. Open with: “I need one decision today: X. I recommend Y, for three reasons.” Don’t walk through twenty slides; they will interrupt you at slide three anyway.\n\nThe typical failure: the background takes ten minutes, the ask comes in minute eighteen, and the chair says “let’s come back to this next month.”',
-        'Pre-wiring: the week before, walk the paper through one-on-one with the two or three people whose view carries weight. Nothing in the meeting should surprise them.\n\nMany board decisions are in effect made before the meeting; the meeting confirms them. If someone will oppose, you want to know now, not in the room. Experts disagree on where pre-wiring ends and backroom politics starts; a test: would you be comfortable if the whole board knew whom you met?',
-        'The tough question. Let it finish, repeat the core, answer in one sentence, then give the evidence.\n\nIf you don’t know: “I don’t have that number here; you’ll have it by Thursday.” Never argue with the chair in the room.\n\nWhat you hear when a board member is unconvinced: questions about details on page 6, or “interesting, but…”. Thank them and ask: “What would you need to see to support this?”',
-        'Often a question hides an objection. “Is this really the priority?” usually means “Is this better than what I care about?”: a hidden objection. Name it: “You’re asking whether this beats the ERP upgrade, the new company-wide system for orders, stock and finance. Here’s the comparison.”\n\nPrepare for it: list the projects competing for the same money, with one line on each. The sharp question before any board slot: what is the one decision I need, and who could block it?',
+      parts: [
+        {
+          id: 'a4',
+          title: 'One A4 and twenty minutes',
+          teach: [
+            'A board paper is one A4, answer first: at the top is the decision you need. This is the pyramid principle of Barbara Minto, a McKinsey consultant: first the conclusion, then the arguments, then the evidence.\n\nThen follow: why now, two or three options with cost, benefit and risk for each, your recommendation, and what happens if they do not decide. Detail goes in an appendix.',
+            'Twenty minutes on the agenda means about five minutes of talking and fifteen minutes of discussion. Open with: “I need one decision today: X. I recommend Y, for three reasons.” Do not walk through twenty slides; they will interrupt you at slide three anyway.\n\nTypical trap: the background takes ten minutes, the question comes in minute eighteen, and the chair says “let’s come back to this next month.”',
+          ],
+          why: [
+            'A board member reads the first paragraph and looks at the numbers; what sits deeper they do not always reach. With the decision at the top, they know what it was about even if they drop out.',
+            'The board decides in the discussion, not during your presentation. Whoever uses the time on background leaves too little for the one thing they are there for.',
+          ],
+          simpler: [
+            'Think of a newspaper headline. You read first what happened and only then the background. Whoever stops after the headline still knows the main thing. That is how you write a board paper: the decision is in the headline.',
+            'Think of a short cooking class. If the cook spends most of the time on his childhood, you can no longer cook together. Keep the explanation short, so time is left for the conversation.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'prewire',
+          title: 'Pre-wiring',
+          teach: [
+            'Pre-wiring: the week before, you walk through the paper one-to-one with the two or three people whose opinion weighs heavily. Nothing in the meeting should surprise them.\n\nMany board decisions are in effect settled before the meeting; the meeting confirms them. If someone is going to obstruct, you want to know now, not in the room. A test of whether you go too far: would you be fine with the whole board knowing who you spoke to?',
+          ],
+          why: [
+            'People react badly to surprises in public: they defend themselves or postpone. Someone who already knows the paper and has been able to voice their concern can say yes in the room.',
+          ],
+          simpler: [
+            'Think of a friend’s birthday party for which you discussed the cake with them beforehand. At the party itself there is no fuss about the flavour. A surprise is nice for a present, not for a decision.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'questions',
+          title: 'Difficult questions',
+          teach: [
+            'The difficult question. Let them finish, repeat the core, answer in one sentence, then give the evidence. If you do not know: “I don’t have that figure here; you’ll have it Thursday.” Never argue with the chair in the room.\n\nThis is how you hear that a board member is not convinced: questions about details on page 6, or “interesting, but…”. Thank them and ask: “What would you need to see to support this?”',
+            'Behind a question there is often an objection. “Is this really the priority?” usually means “Is this better than what I care about?”: a hidden objection. Name it: “You are asking whether this matters more than the ERP upgrade, the new company-wide system for orders, stock and finance. Here is the comparison.” Line up beforehand the projects competing for the same money.',
+          ],
+          why: [
+            'Someone who is interrupted stops listening. By repeating the core you show you heard the concern, and then there is room for your answer.',
+            'People rarely ask the real thing: a question about priority is often a worry about their own project. If you answer only the words, the worry stays and comes back.',
+          ],
+          simpler: [
+            'Think of a customer complaining in a shop. They first want to hear they are understood. Only then do they listen to a solution. So let them finish, say in one sentence what you heard and then give your answer.',
+            'Think of a child asking what time dinner is ready. What they want to know is whether there is still time to play. If you answer only with a time, they keep asking. Name what they really want to know.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Vantage has run a pilot in one region of a grid operator: cancellations from 14% to 9%. You will ask the board for €1.2M to roll it out to four regions over 18 months.\n\nYou have 20 minutes next Tuesday. The CFO (chief financial officer) is known for taking proposals apart, and last month she pushed back on another programme because “benefits are always overstated”.',
+            ask: 'How would you prepare and open?',
+            reveal: 'Write one page: the decision (€1.2M for four regions), the pilot result with the baseline the controller agreed, the expected benefit as a range with your attribution, and two options: full roll-out, or two regions first for €650k with a go or no-go decision, continue or stop, after 9 months.\n\nMeet the CFO beforehand: “I know you’ve seen benefits overstated. Here is how we measured, and here is the conservative case.” Ask what would convince her.\n\nIn the room, open with the decision and the recommendation, and use the pilot numbers as evidence, not as a story.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Vantage has run a pilot in one region of a grid operator: cancellations from 14% to 9%. You will ask the board for €1.2M to roll it out to four regions over 18 months.\n\nYou have 20 minutes next Tuesday. The CFO (chief financial officer) is known for taking proposals apart, and last month she pushed back on another programme because “benefits are always overstated”.',
-        ask: 'How would you prepare and open?',
-        reveal: 'Write one page: the decision (€1.2M for four regions), the pilot result with the baseline the controller agreed, the expected benefit as a range with your attribution, and two options: full roll-out, or two regions first for €650k with a go or no-go decision, continue or stop, after 9 months.\n\nMeet the CFO beforehand: “I know you’ve seen benefits overstated. Here is how we measured, and here is the conservative case.” Ask what would convince her.\n\nIn the room, open with the decision and the recommendation, and use the pilot numbers as evidence, not as a story.',
-      },
       said: 'What you hear in projects: “What exactly are you asking us to decide?”',
       recall: [
         {
@@ -1410,6 +1594,21 @@ export default {
           options: ['Name the hidden comparison: “You’re asking if this beats X. Here’s how.”', 'Repeat the main benefits of your project once more, and say them more firmly', 'Say that the sponsor has already agreed to the proposal', 'Promise to come back next quarter with a fuller analysis'],
           answer: 'Name the hidden comparison: “You’re asking if this beats X. Here’s how.”',
           why: 'It answers the real objection instead of the words.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You are writing a board paper of one A4. What belongs in it? Select all that apply.',
+          kind: 'all',
+          options: ['The full project history in chronological order', 'At the top, the decision you need', 'Two or three options with cost, benefit and risk', 'The details of execution, down to the test plan', 'What happens if they do not decide'],
+          answers: ['At the top, the decision you need', 'Two or three options with cost, benefit and risk', 'What happens if they do not decide'],
+          why: 'A board paper opens with the decision and gives options, your recommendation and the consequences of not deciding. History and execution details belong in an appendix.',
+        },
+        {
+          q: 'You need to get a decision out of the MT next week. Put the steps in a sensible order.',
+          kind: 'order',
+          items: ['Walk through the paper one-to-one with the people whose opinion weighs heavily', 'Open the meeting with the decision you need and your recommendation', 'Let a difficult question finish and repeat the core', 'Answer in one sentence and then give the evidence'],
+          why: 'First pre-wire, then open with the decision, and with a difficult question first listen and repeat the core before you answer and give evidence.',
         },
       ],
       situation: {
@@ -1455,19 +1654,65 @@ export default {
           why: 'Those who run and report on the work have a stake in the outcome; an independent view tests whether the green holds.',
         },
       ],
-      teach: [
-        'Assurance is an independent check that gives the decision makers confidence that a programme is on track and reports honestly. A compliance audit, which mostly looks back, is one form of it. The PMO, which supports the work, is usually not independent enough to give it.\n\nMSP and PRINCE2 both separate assurance from the people who do the work: whoever reports progress should not be the only one judging it.',
-        'The Three Lines Model of the IIA, the international body of internal auditors (2020 update): management runs the work and owns its risks (first line, here the programme); expert functions support and challenge it (second line: risk, quality, finance, often the PMO); internal audit gives independent assurance (third line). The board stays accountable for governance.\n\nFor a plant: who challenges the programme’s green, and does that person report to the programme manager? Then it isn’t independent.',
-        'The Gateway review comes from UK government (2001; today run by NISTA, which took over from the Infrastructure and Projects Authority): short reviews by experienced peers from outside the programme at key points, from Gate 0 (strategic assessment) to Gate 5 (operations review and benefits realisation), each with a delivery confidence rating from green to red.\n\nCompanies copy the idea as a health check before a big decision such as an ERP go-live. How to lead such a review yourself is in pm.stuck.',
-        'The PMO, the project or programme management office, comes in three types in PMI’s description: supportive (templates, reporting), controlling (demands that methods are followed) and directive (manages projects itself).\n\nA PMO that only collects status slides adds cost, not confidence. A good one checks the data behind the colours: dates that moved, milestones that were re-planned, forecasts against actuals.',
-        'What experts argue about: too much assurance breeds paperwork and defensive reporting; too little leaves watermelons. A common rule is assurance in proportion to size and risk, planned in advance, which MSP calls an integrated assurance approach, so reviews don’t pile up in the same month.\n\nA sharp question for any board: “When did someone outside the programme last check this green?”',
+      parts: [
+        {
+          id: 'independent',
+          title: 'Independent review',
+          teach: [
+            'Assurance is an independent check that gives decision-makers confidence a programme is on course and reporting honestly. An audit of compliance, which mostly looks back, is one form of it.\n\nThe principle: whoever does the work and reports on it should not be the only one to judge it. That is in MSP and in PRINCE2, a widely used project method.',
+            'The Three Lines Model of the IIA (the international professional body of internal auditors) spreads the tasks over three lines. The first line is the management that runs the work and owns the risks, here the programme. The second line consists of expert functions that support and challenge: risk, quality, finance. The third line is internal audit, which gives independent assurance. The board remains ultimately accountable for governance.',
+          ],
+          why: [
+            'Whoever does the work wants it to go well and spots mistakes less quickly. A second pair of eyes with no stake in the outcome finds what the maker does not see or does not want to see.',
+            'Separating a task from the check on it works only if the checker does not depend on the doer. Three lines make visible who does what and whom the board can rely on.',
+          ],
+          simpler: [
+            'Think of a pupil marking their own test. They know what they meant and read their mistakes past easily. Another teacher does see them. That is how it is with a programme that gives itself green.',
+            'Think of a factory: an operator runs the machine, a quality technician measures samples, and an external auditor checks whether those measurements are right. Each layer looks at the layer below, and the last has no stake in the result.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'gateway',
+          title: 'Gateway review and health check',
+          teach: [
+            'The Gateway review comes from the British government: short reviews by experienced peers from outside the programme at key moments, each with a delivery confidence from green to red. Companies adopt the idea as a health check: a short, independent check before a big decision, like an ERP go-live.',
+            'Agree the criteria in advance. For a go-live, for example: at most an agreed share of faulty records, users trained, a rehearsed cutover (the weekend the old system is switched off) and support ready on the floor. With 10,000 records and at most 2% faulty, 200 faulty records are allowed; whatever is above that must be repaired. The reviewers give a verdict and three to five recommendations; the SRO decides.',
+          ],
+          why: [
+            'A reviewer from outside has no reason to be nice or protect the plan, and has seen what went wrong in other programmes. At the right moment that is cheaper than learning it yourself.',
+            'If you pick the yardstick after the measurement, the result fits what you wanted to hear. Criteria in advance turn “feels fine” into a number the SRO can decide on.',
+          ],
+          simpler: [
+            'Think of an inspection before you drive far: a mechanic who does not know your car checks whether it can make it. They have no stake in your trip going well and have seen many other cars. That is how a health check works.',
+            'Think of an exam whose requirements are known in advance. You know what counts as a pass and nobody can adjust the grade afterwards. The criteria for a go-live work the same way.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'pmo',
+          title: 'The PMO and the right dose',
+          teach: [
+            'The PMO (project management office) is the project or programme office. According to PMI, the big professional body for project managers, there are three kinds: supportive (templates, reporting), controlling (requires methods to be followed) and directive (leads projects itself). In the Three Lines Model a PMO usually sits in the second line: it supports and challenges, but is not independent.\n\nA good PMO checks the data behind the colours: dates that have moved, milestones that were re-planned, forecasts against reality.',
+            'Too much assurance breeds paperwork and defensive reporting; too little lets watermelons survive (green outside, red inside). A common rule is assurance in proportion to size and risk, planned in advance, so reviews do not all fall in the same month.\n\nA sharp question for any board: “When did someone from outside the programme last check this green?”',
+          ],
+          why: [
+            'A PMO works for the programme manager and gets its figures from the projects. It can challenge, but does not report separately from the programme, so it is not an independent check.',
+            'Every check costs the team time. The art is to look enough where the risk is big, and not to let the team work for the reporting.',
+          ],
+          simpler: [
+            'Think of a company’s bookkeeper. They help the director keep the figures in order and look critically along. But they work for the company, and so are not the same as the external accountant who judges independently.',
+            'Think of security in a building. At the vault there is a guard and a key, at the coffee machine not. Check everything equally hard and the work suffers. Check nothing and the vault stands open.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'An ERP programme at a metal plant goes live in eight weeks and reports green. The PMO tracks milestones only. In the second data-migration test, 18% of the item master records (the central list of parts and materials) failed the quality check.\n\nThe programme manager says it will be fixed by the cutover, the weekend the old system is switched off. Users have had half the planned training. The SRO asks Merijn, who is not part of the programme, what he thinks.',
+            ask: 'What would you propose to the SRO?',
+            reveal: 'Propose an independent go-live readiness check in the next two weeks: three days, by someone outside the programme, for example the IT manager of a sister plant with an external reviewer. Agree the criteria first: at most a set share of failing records, users trained, a rehearsed cutover, and support ready on the floor.\n\nThe reviewers rate readiness and give three to five recommendations. The SRO then decides go, go with conditions, or move the date. Ask the PMO to report the data-quality figure weekly from now on, not just milestones.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'An ERP programme at a metal plant goes live in eight weeks and reports green. The PMO tracks milestones only. In the second data-migration test, 18% of the item master records (the central list of parts and materials) failed the quality check.\n\nThe programme manager says it will be fixed by the cutover, the weekend the old system is switched off. Users have had half the planned training. The SRO asks Merijn, who is not part of the programme, what he thinks.',
-        ask: 'What would you propose to the SRO?',
-        reveal: 'Propose an independent go-live readiness check in the next two weeks: three days, by someone outside the programme, for example the IT manager of a sister plant with an external reviewer. Agree the criteria first: at most a set share of failing records, users trained, a rehearsed cutover, and support ready on the floor.\n\nThe reviewers rate readiness and give three to five recommendations. The SRO then decides go, go with conditions, or move the date. Ask the PMO to report the data-quality figure weekly from now on, not just milestones.',
-      },
       said: 'What you hear before go-live: “It’s green. The data will be fine by cutover.”',
       recall: [
         {
@@ -1495,6 +1740,21 @@ export default {
           unit: 'records',
           why: '2% of 15,000 = 300 failing records allowed; 2,700 − 300 = 2,400.',
           hint: 'Work out how many failing records the 2% allows, then compare with how many fail now.',
+        },
+      ],
+      practice: [
+        {
+          q: 'An ERP programme has reported green for months. Who can give the board real assurance that this is right? Select all that apply.',
+          kind: 'all',
+          options: ['The programme manager themselves', 'A reviewer from outside the programme', 'The programme office that collects the status slides', 'Internal audit', 'The sponsor who wants the programme'],
+          answers: ['A reviewer from outside the programme', 'Internal audit'],
+          why: 'Assurance must come from someone with no stake in the result: a reviewer from outside or internal audit. The programme manager, the programme office and the sponsor are in or close to the programme itself.',
+        },
+        {
+          q: 'A director asks you about the Three Lines Model. Match each line to its role.',
+          kind: 'match',
+          pairs: [['First line', 'Runs the work and owns the risks'], ['Second line', 'Supports and challenges, like risk, quality and finance'], ['Third line', 'Internal audit, which gives independent assurance']],
+          why: 'The first line does the work, the second line supports and challenges, and only the third line, internal audit, is independent of management.',
         },
       ],
       situation: {

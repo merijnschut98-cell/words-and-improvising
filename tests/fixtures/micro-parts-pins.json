@@ -879,6 +879,28 @@
       "mandatory",
       "buckets",
       "zombies"
+    ],
+    "pm.portfolio.governance": [
+      "authority",
+      "meeting",
+      "escalate",
+      "mandate"
+    ],
+    "pm.portfolio.gates": [
+      "stagegate",
+      "authority",
+      "criteria",
+      "people"
+    ],
+    "pm.portfolio.boardroom": [
+      "a4",
+      "prewire",
+      "questions"
+    ],
+    "pm.portfolio.assurance": [
+      "independent",
+      "gateway",
+      "pmo"
     ]
   }
 }

@@ -1204,17 +1204,71 @@ export default {
           why: 'Groepen praten in plaats van beslissen als beslisbevoegdheden nooit expliciet zijn gemaakt.',
         },
       ],
-      teach: [
-        'Governance is het geheel van afspraken over wie wat beslist, vooraf vastgelegd. Leg beslisbevoegdheden vast voor scope, budget, planning en mensen.\n\nBijvoorbeeld: de projectleider beslist binnen 10% op budget en twee weken op planning; daarbuiten beslist de stuurgroep; boven 20%, of bij alles wat de strategie raakt, beslist de directie. Eén A4, afgetekend door de sponsor. Die marges zijn toleranties; PRINCE2, een veelgebruikte projectmethode, noemt dit management by exception: sturen op uitzonderingen.',
-        'Een stuurgroep die beslist heeft vijf tot zeven mensen, die elk hun afdeling kunnen committeren.\n\nOp de agenda staan besluiten, geen updates. De stukken gaan drie dagen vooraf rond. De notulen zijn een besluitenlijst: wat is besloten, door wie, wanneer klaar.\n\nStaat er geen besluit op de agenda, zeg het overleg dan af en stuur een mail. De valkuil die je het vaakst ziet: een statusupdate van 15 slides, een goede discussie, en “laten we dit offline oppakken”, oftewel: niemand beslist.',
-        'Escalatie betekent een probleem doorgeven aan het niveau dat erover mag beslissen. Escalatielijnen leggen vooraf vast wat omhoog gaat, hoe snel en naar wie. Een goede regel: escaleer als een tolerantie overschreden is, of binnen twee weken overschreden wordt, en kom met opties en een advies.\n\nEscaleren is geen falen; het is het systeem dat werkt. Te laat escaleren, dát is het falen.',
-        'De mensenkant: een lid dat nooit beslist, mist vaak mandaat: de bevoegdheid, van zijn eigen baas, om zijn afdeling ergens aan te binden. Vraag het hem onder vier ogen: “Als dit straks op tafel komt, kun jij dan voor je afdeling beslissen, of moet je eerst terug?” Help hem dan aan dat mandaat, of nodig degene uit die het wel heeft.',
-        'Experts twisten over omvang en vorm. Grote groepen voelen inclusief maar beslissen zelden. Een RACI-schema (wie is Responsible, Accountable, Consulted en Informed) helpt, maar een schema dat niemand leest verandert niks.\n\nZo zie je dat governance werkt: korte overleggen, besluiten in het eerste halfuur, en projectleiders die zonder te vragen weten wat ze zelf mogen beslissen. De scherpe vraag om elke stuurgroep mee te openen: “Welke besluiten hebben we vandaag van deze groep nodig?”',
+      parts: [
+        {
+          id: 'authority',
+          title: 'Wie beslist wat',
+          teach: [
+            'Governance is het geheel van afspraken over wie wat beslist, vooraf vastgelegd. Leg beslisbevoegdheden (decision rights) vast voor scope, budget, planning en mensen. Bijvoorbeeld: de projectleider beslist binnen 10% op budget en twee weken op planning; daarbuiten beslist de stuurgroep (de managers die het project bewaken); boven 20%, of bij alles wat de strategie raakt, beslist de directie.\n\nZet dat op één A4, afgetekend door de sponsor. Zo’n marge is een tolerantie (tolerance).',
+          ],
+          why: [
+            'Zonder vooraf afgesproken grenzen weet niemand of hij mag beslissen. Dan wacht iedereen op iedereen, of beslist iemand te veel zonder het te melden.',
+          ],
+          simpler: [
+            'Denk aan een zakgeldafspraak thuis. Tot een bedrag mag je zelf kopen, daarboven overleg je met een ouder. Door die grens vooraf weet iedereen wat mag, en hoef je niet bij elke aankoop te vragen.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'meeting',
+          title: 'Een stuurgroep die beslist',
+          teach: [
+            'Een stuurgroep die beslist heeft vijf tot zeven mensen, die elk hun afdeling kunnen committeren. Op de agenda staan besluiten, geen updates, en de stukken gaan drie dagen vooraf rond. De notulen zijn een besluitenlijst (decision log): wat is besloten, door wie, wanneer klaar.\n\nStaat er geen besluit op de agenda, zeg het overleg dan af en stuur een mail. De vaakst geziene valkuil: een statusupdate van 15 slides, een goede discussie, en “laten we dit offline oppakken”: niemand beslist.',
+          ],
+          why: [
+            'Een besluit is pas een besluit als iemand weet dat het is genomen en wie het uitvoert. Een discussie zonder eigenaar en datum verdampt na het overleg, en dan begint het opnieuw.',
+          ],
+          simpler: [
+            'Denk aan een gezinsberaad over de vakantie. Als er geen keuze op tafel ligt en iedereen alleen vertelt wat hij leuk vindt, ga je zonder plan naar huis. Eindig je met een lijstje van waar, wanneer en wie boekt, dan gaat het door.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'escalate',
+          title: 'Escaleren',
+          teach: [
+            'Escalatie (escalation) betekent een probleem doorgeven aan het niveau dat erover mag beslissen. Escalatielijnen leggen vooraf vast wat omhoog gaat, hoe snel en naar wie. Een goede regel: escaleer als een tolerantie overschreden is, of binnen twee weken overschreden wordt, en kom met opties en een advies.\n\nEscaleren is geen falen; het is het systeem dat werkt. Te laat escaleren, dát is het falen.',
+          ],
+          why: [
+            'Wie vroeg meldt dat de grens in zicht is, laat het hogere niveau nog keuzes. Wie wacht tot het misgegaan is, kan alleen nog de schade melden.',
+          ],
+          simpler: [
+            'Denk aan een rookmelder die afgaat bij rook, niet pas bij vlammen. Bij rook kun je nog iets doen. Wie wacht tot het hele huis brandt, kan alleen nog de brandweer bellen. Escaleer dus als de grens dichtbij komt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'mandate',
+          title: 'Mandaat en de mensenkant',
+          teach: [
+            'De mensenkant: een lid dat nooit beslist, mist vaak mandaat (mandate): de bevoegdheid, van zijn eigen baas, om zijn afdeling ergens aan te binden. Vraag het hem onder vier ogen: “Als dit straks op tafel komt, kun jij dan voor je afdeling beslissen, of moet je eerst terug?” Help hem dan aan dat mandaat, of nodig degene uit die het wel heeft.',
+            'Een RACI-schema (wie is Responsible, Accountable, Consulted en Informed: wie voert uit, wie is eindverantwoordelijk, wie wordt geraadpleegd en wie wordt op de hoogte gehouden) helpt, maar een schema dat niemand leest verandert niks. Zo zie je dat governance werkt: korte overleggen, besluiten in het eerste halfuur, en projectleiders die weten wat ze zelf mogen beslissen. Open elke stuurgroep met: “Welke besluiten hebben we vandaag van deze groep nodig?”',
+          ],
+          why: [
+            'Een lid zegt pas ja als zijn eigen baas het achteraf niet terugdraait. Zonder dat mandaat blijft hij voorzichtig en gaat het besluit terug naar zijn afdeling.',
+            'Een schema op papier verandert gedrag alleen als mensen het gebruiken. Wat telt is of iedereen in het overleg ook echt weet wat hij mag.',
+          ],
+          simpler: [
+            'Denk aan een winkelmedewerker die een korting moet goedkeuren. Heeft hij van zijn manager de ruimte, dan zegt hij ja. Heeft hij die niet, dan zegt hij: ik vraag het even. Het ligt niet aan hem, maar aan wat hij mag.',
+            'Denk aan de spelregels op het bord van een gezelschapsspel. Ze helpen alleen als iedereen ze kent en ernaar kijkt. Een mooie regeldoos in de kast verandert niets aan wie er mag gooien.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'De stuurgroep van een netbeheerder heeft elf leden. Al twee maanden schuift hij drie besluiten voor zich uit: 18% overschrijding op de aannemerskosten, of de tweede regio dit jaar in scope is, en wie de twee planners levert. Elk overleg heeft een statusupdate van 15 slides en eindigt met “laten we dit offline oppakken”. De sponsor vraagt Vantage wat er aan de hand is.\n\nWat je doet: je zegt het de sponsor eerlijk, “Deze groep beslist niet, omdat niemand weet wie wat mag beslissen.” Je stelt een tabel met beslisbevoegdheden en toleranties op één A4 voor, en brengt de groep terug naar zes stemhebbende leden; de rest wordt adviseur. Je bouwt de volgende agenda op rond de drie besluiten, elk met opties, kosten en een advies, drie dagen vooraf verstuurd. Je spreekt de twee leden die eerder blokkeerden vooraf en vraagt of ze mandaat hebben. Je opent het overleg met: “Vandaag hebben we drie besluiten nodig.” En je legt ze vast, met eigenaren en datums.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'De stuurgroep van een netbeheerder heeft elf leden. Al twee maanden schuift hij drie besluiten voor zich uit: 18% overschrijding op de aannemerskosten, of de tweede regio dit jaar in scope is, en wie de twee planners levert. Elk overleg heeft een statusupdate van 15 slides en eindigt met “laten we dit offline oppakken”. De sponsor vraagt Vantage wat er aan de hand is.\n\nWat je doet: je zegt het de sponsor eerlijk, “Deze groep beslist niet, omdat niemand weet wie wat mag beslissen.” Je stelt een tabel met beslisbevoegdheden en toleranties op één A4 voor, en brengt de groep terug naar zes stemhebbende leden; de rest wordt adviseur. Je bouwt de volgende agenda op rond de drie besluiten, elk met opties, kosten en een advies, drie dagen vooraf verstuurd. Je spreekt de twee leden die eerder blokkeerden vooraf en vraagt of ze mandaat hebben. Je opent het overleg met: “Vandaag hebben we drie besluiten nodig.” En je legt ze vast, met eigenaren en datums.',
-      },
       said: 'Wat je hoort in projecten: “Goede discussie. Laten we dit offline oppakken.”',
       recall: [
         {
@@ -1240,6 +1294,21 @@ export default {
           options: ['Hij is niet geïnteresseerd', 'De stukken komen te laat en zijn te onduidelijk', 'Hij is het stilletjes niet eens met het projectdoel', 'Hij mist mandaat van zijn eigen baas'],
           answer: 'Hij mist mandaat van zijn eigen baas',
           why: 'Wie zijn afdeling niet kan committeren, ontloopt besluiten; los het mandaat op, niet de persoon.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een stuurgroep van elf mensen schuift al maanden besluiten voor zich uit. Wat helpt om hem te laten beslissen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een statusupdate van vijftien slides aan het begin', 'Terug naar vijf tot zeven leden die hun afdeling kunnen committeren', 'Stukken drie dagen vooraf rondsturen', 'De notulen als woordelijk verslag van de discussie', 'Een agenda met besluiten in plaats van updates'],
+          answers: ['Terug naar vijf tot zeven leden die hun afdeling kunnen committeren', 'Stukken drie dagen vooraf rondsturen', 'Een agenda met besluiten in plaats van updates'],
+          why: 'Een kleine groep met mandaat, vooraf gelezen stukken en een agenda met besluiten maken beslissen mogelijk. Een lange update en een woordelijk verslag houden de discussie in leven zonder dat iemand iets besluit.',
+        },
+        {
+          q: 'Een nieuwe projectleider vraagt je wat de belangrijkste woorden in governance betekenen. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [['Beslisbevoegdheid', 'Vooraf afgesproken wie wat mag beslissen'], ['Tolerantie', 'De marge waarbinnen de projectleider zelf beslist'], ['Escalatie', 'Een probleem doorgeven aan het niveau dat erover mag beslissen'], ['Mandaat', 'De bevoegdheid van je eigen baas om je afdeling ergens aan te binden']],
+          why: 'Beslisbevoegdheden en toleranties leggen vast wie waarover gaat en tot welke marge. Escalatie is het doorgeven aan een hoger niveau, en mandaat de ruimte die iemand van zijn eigen baas krijgt.',
         },
       ],
       situation: {
@@ -1286,17 +1355,74 @@ export default {
           why: 'De case is gezond en één punt staat open, dus je keurt goed met een voorwaarde en een datum, in plaats van te stoppen of het te negeren.',
         },
       ],
-      teach: [
-        'Een stage gate knipt een project op in fasen met een beslismoment ertussen, waar de poortwachters (gatekeepers) beslissen of er geld en mensen naar de volgende fase gaan. Robert Cooper ontwikkelde Stage-Gate in de jaren 80 voor productontwikkeling; de meeste fabrikanten gebruiken een versie ervan voor capex, investeringsuitgaven (capital expenditure): geld voor bezittingen die jaren meegaan, zoals machines en gebouwen.\n\npm.scaled laat gates in combinatie met agile zien bij productontwikkeling. Hier gaat het om investeringsbesluiten.',
-        'Bij elke gate zijn er vier uitkomsten: go (de volgende fase financieren), kill (stoppen), hold (goed, maar nu geen geld of mensen) en recycle (een deel van de fase overdoen). Veel bedrijven kennen ook een voorwaardelijke go.\n\nDe gatecriteria liggen vooraf vast: knock-outeisen (must-meet) die een project eruit gooien (veiligheid, wetgeving, strategische fit) en wenseisen (should-meet) die gescoord worden (waarde, risico, terugverdientijd). Typische capexgates: idee, haalbaarheid, businesscase en goedkeuring, uitvoering, review na de opstart.',
-        'De goedkeuringsbevoegdheid (approval authority) legt vast wie hoeveel mag goedkeuren. Bijvoorbeeld: de plantmanager tot € 50k, het vestigingsmanagement tot € 250k, de groepsdirectie daarboven. De directie keurt goed bij de hoofdgate; daarna stuurt de fabriek binnen toleranties.\n\nLet op salamitactiek (salami slicing): één investering van € 400k opknippen in acht aanvragen van € 50k om onder iemands grens te blijven.',
-        'Gates falen als ze nooit stoppen. Alles krijgt een go, de pijplijn loopt vol, en de gate wordt een stempel. Een gezonde trechter wordt smaller: meer ideeën bij de eerste gate dan projecten bij de goedkeuringsgate.\n\nHet uitgewerkte voorbeeld hieronder laat een gatebesluit zien met de terugverdientijd, de investering gedeeld door de jaarlijkse besparing, tegen de norm van de fabriek: de terugverdientijd die het bedrijf maximaal accepteert.',
-        'De mensenkant: projectleiders beleven een gate als een examen. Publiceer de criteria en een gatechecklist vooraf, zodat er geen verrassingen zijn. Poortwachters moeten de mensen zijn die over het geld en de mensen gaan; anders maakt een go niks vrij.\n\nZo hoor je dat gates zwak zijn: “het is al besteld, we hebben alleen de handtekening nodig.” Scherpe vraag bij elke gate: “Wat zou ons hier laten zeggen: stoppen?”',
+      parts: [
+        {
+          id: 'stagegate',
+          title: 'Wat is een stage gate',
+          teach: [
+            'Een stage gate knipt een project op in fasen met een beslismoment ertussen. Bij elk beslismoment, de gate, beslissen de poortwachters (gatekeepers) of er geld en mensen naar de volgende fase gaan. De meeste fabrikanten gebruiken dit voor capex, investeringsuitgaven (capital expenditure): geld voor bezittingen die jaren meegaan, zoals machines en gebouwen.\n\nTypische gates: idee, haalbaarheid, businesscase en goedkeuring, uitvoering, review na de opstart.',
+            'Bij elke gate zijn er vier uitkomsten: go (de volgende fase financieren), kill (stoppen), hold (goed, maar nu geen geld of mensen) en recycle (een deel van de fase overdoen). Veel bedrijven kennen ook een voorwaardelijke go: verder zodra aan één voorwaarde voldaan is, vóór een vaste datum.',
+          ],
+          why: [
+            'Geld uitgeven in fasen houdt de schade klein als blijkt dat het niet klopt. Bij elk beslismoment weet je meer dan bij het vorige, dus de beslissing wordt beter dan één grote gok vooraf.',
+            'Ja of nee dwingt tot een slecht besluit als de zaak half klaar is. Vier uitkomsten laten het besluit passen bij wat er echt aan de hand is.',
+          ],
+          simpler: [
+            'Denk aan een verbouwing met vergunning in stappen: eerst het ontwerp goedkeuren, dan pas de fundering, dan de muren. Valt het ontwerp tegen, dan staat er nog geen huis. Elke stap is een gate.',
+            'Denk aan een verkeerslicht met meer standen dan groen en rood. Groen is go, rood is kill, een wachtstrook is hold en omkeren is recycle. Met alleen groen en rood moet je goede projecten stoppen of slechte laten rijden.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'authority',
+          title: 'Goedkeuringsbevoegdheid',
+          teach: [
+            'De goedkeuringsbevoegdheid (approval authority) legt vast wie hoeveel mag goedkeuren. Bijvoorbeeld: de plantmanager tot € 50k, het vestigingsmanagement tot € 250k, de groepsdirectie daarboven. Het hoogste niveau keurt goed bij de hoofdgate; daarna stuurt de fabriek binnen toleranties.\n\nLet op salamitactiek (salami slicing): één investering van € 400k opknippen in acht aanvragen van € 50k om onder iemands grens te blijven.',
+          ],
+          why: [
+            'Hoe hoger het bedrag, hoe meer schade een fout kan doen, dus hoe hoger het niveau dat meekijkt. Wie de grens omzeilt, haalt dat tweede paar ogen weg.',
+          ],
+          simpler: [
+            'Denk aan een bankpas met een limiet. Kleine bedragen pin je zelf, grotere moet je bevestigen. Wie een grote aankoop in tien kleine pinbetalingen knipt, omzeilt die controle.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'criteria',
+          title: 'Criteria en de trechter',
+          teach: [
+            'Gatecriteria (gate criteria) liggen vooraf vast. Knock-outeisen (must-meet) gooien een project eruit als ze niet gehaald worden: veiligheid, wetgeving, strategische fit. Wenseisen (should-meet) worden gescoord: waarde, risico, terugverdientijd.\n\nTerugverdientijd (payback) is de investering gedeeld door de jaarlijkse besparing. Kost een robot € 200k en bespaart hij € 100k per jaar, dan is dat 2 jaar. Het bedrijf stelt een norm: de terugverdientijd die het maximaal accepteert.',
+            'Gates falen als ze nooit stoppen. Alles krijgt een go, de pijplijn loopt vol, en de gate wordt een stempel. Een gezonde trechter wordt smaller: meer ideeën bij de eerste gate dan projecten bij de goedkeuringsgate.',
+          ],
+          why: [
+            'Criteria die vooraf vastliggen laten de beslissing over het project gaan, niet over wie ervoor pleit. Een eis die je achteraf kiest, past altijd bij wat je toevallig wilde.',
+            'Zodra niemand een nee verwacht, brengt iedereen ook zijn zwakste voorstellen mee. Dan filtert de gate niets meer en wordt het een formaliteit.',
+          ],
+          simpler: [
+            'Denk aan het kopen van een huis. Eerst zijn er eisen waar het niet zonder kan, zoals een dak dat niet lekt. Daarna kijk je naar wat leuk is, zoals de keuken. De terugverdientijd is hoe lang je erover doet om de kosten eruit te halen.',
+            'Denk aan een portier bij een feest waar iedereen binnenkomt. Dan is hij overbodig en wordt het binnen te vol. Een goede portier laat minder mensen binnen dan er buiten staan.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'people',
+          title: 'Poortwachters en de mensenkant',
+          teach: [
+            'De mensenkant: projectleiders beleven een gate als een examen. Publiceer de criteria en een gatechecklist vooraf, zodat er geen verrassingen zijn. Poortwachters moeten de mensen zijn die over het geld en de mensen gaan; anders maakt een go niks vrij.\n\nZo hoor je dat gates zwak zijn: “het is al besteld, we hebben alleen de handtekening nodig.” Scherpe vraag bij elke gate: “Wat zou ons hier laten zeggen: stoppen?”',
+          ],
+          why: [
+            'Een go van iemand die geen geld of mensen kan toezeggen, is een mening. Pas als de poortwachter zelf het budget en de teams beheert, volgt er ook een uitvoering.',
+          ],
+          simpler: [
+            'Denk aan een adviseur die zegt dat je best een nieuwe keuken kunt kopen, terwijl alleen je partner de pinpas heeft. Het advies is leuk, maar er verandert niets. Pas als degene met de pas ja zegt, wordt er besteld.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een verpakkingsfabriek stelt de engineeringmanager een palletiseerrobot voor van € 320k. Goedkeuringsbevoegdheid: plantmanager tot € 50k, vestigingsmanagement tot € 250k, de groepsdirectie daarboven. Dit gaat dus naar de directie.\n\nGatecheck. Knock-outeisen: de risicobeoordeling voor de veiligheid van de robotcel is gedaan, en het project past in het automatiseringsthema van de strategie. Wenseisen: de robot scheelt twee operators per ploeg aan het eind van de lijn, wat de controller op € 110k per jaar zet na onderhoudskosten. De terugverdientijd is 320 ÷ 110 = 2,9 jaar, binnen de norm van de fabriek van 3 jaar.\n\nEén punt staat open: een vloerbelastingsonderzoek voor de nieuwe plek. Besluit: voorwaardelijke go. De directie keurt de € 320k goed; de bestelling gaat pas de deur uit als het onderzoek er is, uiterlijk week 12. Een review 12 maanden na de opstart vergelijkt de echte besparing met de € 110k.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een verpakkingsfabriek stelt de engineeringmanager een palletiseerrobot voor van € 320k. Goedkeuringsbevoegdheid: plantmanager tot € 50k, vestigingsmanagement tot € 250k, de groepsdirectie daarboven. Dit gaat dus naar de directie.\n\nGatecheck. Knock-outeisen: de risicobeoordeling voor de veiligheid van de robotcel is gedaan, en het project past in het automatiseringsthema van de strategie. Wenseisen: de robot scheelt twee operators per ploeg aan het eind van de lijn, wat de controller op € 110k per jaar zet na onderhoudskosten. De terugverdientijd is 320 ÷ 110 = 2,9 jaar, binnen de norm van de fabriek van 3 jaar.\n\nEén punt staat open: een vloerbelastingsonderzoek voor de nieuwe plek. Besluit: voorwaardelijke go. De directie keurt de € 320k goed; de bestelling gaat pas de deur uit als het onderzoek er is, uiterlijk week 12. Een review 12 maanden na de opstart vergelijkt de echte besparing met de € 110k.',
-      },
       said: 'Wat je hoort vóór een gate: “Het is al besteld, we hebben alleen de handtekening nodig.”',
       recall: [
         {
@@ -1324,6 +1450,21 @@ export default {
           options: ['Ze kennen de technische details beter dan wie ook', 'Alleen dan maakt een go de middelen ook echt vrij', 'De methode schrijft voor dat de hoogste mensen erbij zijn', 'Zij zijn eindverantwoordelijk voor de technische kwaliteit van het project'],
           answer: 'Alleen dan maakt een go de middelen ook echt vrij',
           why: 'Een go van mensen die geen middelen kunnen toezeggen, is een besluit waar niks op volgt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een fabriek wil een nieuwe investering door de gates laten lopen. Welke dingen zijn knock-outeisen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het project heeft een korte terugverdientijd', 'Het project voldoet aan de wetgeving', 'Het project heeft een hoge waarde per jaar', 'Het project past bij de strategie', 'De veiligheid is in orde'],
+          answers: ['Het project voldoet aan de wetgeving', 'Het project past bij de strategie', 'De veiligheid is in orde'],
+          why: 'Knock-outeisen zijn veiligheid, wetgeving en strategische fit: halen ze die niet, dan gaat het project eruit. Terugverdientijd en waarde zijn wenseisen die je scoort.',
+        },
+        {
+          q: 'Zet de gates van een capexproject in de volgorde waarin ze voorkomen.',
+          kind: 'order',
+          items: ['Idee', 'Haalbaarheid', 'Businesscase en goedkeuring', 'Uitvoering', 'Review na de opstart'],
+          why: 'Een idee wordt eerst op haalbaarheid getoetst, dan volgt de businesscase met goedkeuring, dan de uitvoering, en na de opstart kijk je of het opleverde wat beloofd was.',
         },
       ],
       situation: {
@@ -1370,19 +1511,62 @@ export default {
           why: 'Een directie luistert anders zodra ze weet waarover ze moet beslissen.',
         },
       ],
-      teach: [
-        'Eén A4, antwoord eerst: bovenaan staat het besluit dat je nodig hebt. Dit is het piramideprincipe, dat Barbara Minto bij McKinsey ontwikkelde: eerst de conclusie, dan de argumenten, dan het bewijs.\n\nEen directiestuk geeft daarna: waarom nu, twee of drie opties met elk kosten, baten en risico, jouw advies, en wat er gebeurt als ze niet beslissen. Detail gaat in een bijlage. Een directie leest de eerste alinea en de getallen; schrijf daarvoor.',
-        'Twintig minuten op de agenda betekent ongeveer vijf minuten praten en vijftien minuten discussie. Open met: “Ik heb vandaag één besluit nodig: X. Ik adviseer Y, om drie redenen.” Loop geen twintig slides door; ze onderbreken je toch bij slide drie.\n\nTypische valkuil: de achtergrond duurt tien minuten, de vraag komt in minuut achttien, en de voorzitter zegt “laten we hier volgende maand op terugkomen.”',
-        'Voorsorteren: de week ervoor loop je het stuk één-op-één door met de twee of drie mensen wiens mening zwaar weegt. Niks in het overleg mag hen verrassen.\n\nVeel directiebesluiten liggen in feite vóór het overleg al vast; het overleg bevestigt ze. Gaat iemand dwarsliggen, dan wil je dat nu weten, niet in de kamer. Experts verschillen over waar voorsorteren ophoudt en achterkamerpolitiek begint; een test: zou je het prima vinden als de hele directie wist wie je sprak?',
-        'De lastige vraag. Laat hem uitpraten, herhaal de kern, antwoord in één zin, en geef dan het bewijs.\n\nWeet je het niet: “Dat getal heb ik hier niet; je hebt het donderdag.” Ga in de kamer nooit in discussie met de voorzitter.\n\nZo hoor je dat een directielid niet overtuigd is: vragen over details op pagina 6, of “interessant, maar…”. Bedank hem en vraag: “Wat zou je moeten zien om dit te steunen?”',
-        'Vaak zit er een bezwaar achter een vraag. “Is dit echt de prioriteit?” betekent meestal “Is dit beter dan waar ik om geef?”: een verborgen bezwaar. Benoem het: “Je vraagt of dit belangrijker is dan de ERP-upgrade, het nieuwe bedrijfsbrede systeem voor orders, voorraad en financiën. Hier is de vergelijking.”\n\nBereid het voor: zet de projecten op een rij die om hetzelfde geld strijden, met één regel per project. Scherpe vraag vóór elk directieslot: welk ene besluit heb ik nodig, en wie kan het blokkeren?',
+      parts: [
+        {
+          id: 'a4',
+          title: 'Eén A4 en twintig minuten',
+          teach: [
+            'Een directiestuk (board paper) is één A4, antwoord eerst (answer first): bovenaan staat het besluit dat je nodig hebt. Dit is het piramideprincipe (pyramid principle) van Barbara Minto, een McKinsey-adviseur: eerst de conclusie, dan de argumenten, dan het bewijs.\n\nDaarna volgt: waarom nu, twee of drie opties met elk kosten, baten en risico, jouw advies, en wat er gebeurt als ze niet beslissen. Detail gaat in een bijlage.',
+            'Twintig minuten op de agenda betekent ongeveer vijf minuten praten en vijftien minuten discussie. Open met: “Ik heb vandaag één besluit nodig: X. Ik adviseer Y, om drie redenen.” Loop geen twintig slides door; ze onderbreken je toch bij slide drie.\n\nTypische valkuil: de achtergrond duurt tien minuten, de vraag komt in minuut achttien, en de voorzitter zegt “laten we hier volgende maand op terugkomen.”',
+          ],
+          why: [
+            'Een directielid leest de eerste alinea en kijkt naar de getallen; wat dieper staat, haalt hij niet altijd. Staat het besluit bovenaan, dan weet hij ook als hij afhaakt waar het om ging.',
+            'De directie beslist in de discussie, niet tijdens je presentatie. Wie de tijd opmaakt aan achtergrond, laat te weinig over voor het enige waar ze voor zitten.',
+          ],
+          simpler: [
+            'Denk aan een krantenkop. Je leest eerst wat er gebeurd is en pas daarna de achtergrond. Wie na de kop stopt, weet toch het belangrijkste. Zo schrijf je een directiestuk: het besluit staat in de kop.',
+            'Denk aan een korte kookles. Als de kok het grootste deel van de tijd over zijn jeugd vertelt, kunnen jullie niet meer samen koken. Houd de uitleg kort, zodat de tijd overblijft voor het gesprek.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'prewire',
+          title: 'Voorsorteren',
+          teach: [
+            'Voorsorteren (pre-wiring): de week ervoor loop je het stuk één-op-één door met de twee of drie mensen wiens mening zwaar weegt. Niks in het overleg mag hen verrassen.\n\nVeel directiebesluiten liggen in feite vóór het overleg al vast; het overleg bevestigt ze. Gaat iemand dwarsliggen, dan wil je dat nu weten, niet in de kamer. Test of je ver genoeg gaat: zou je het prima vinden als de hele directie wist wie je sprak?',
+          ],
+          why: [
+            'Mensen reageren slecht op verrassingen in het openbaar: ze verdedigen zich of stellen uit. Wie het stuk al kent en zijn zorg heeft kunnen uiten, kan in de kamer ja zeggen.',
+          ],
+          simpler: [
+            'Denk aan het verjaardagsfeest van een vriend waarvan je de taart vooraf met hem hebt besproken. Op het feest zelf is er geen gedoe over de smaak. Een verrassing is leuk bij een cadeau, niet bij een besluit.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'questions',
+          title: 'Lastige vragen',
+          teach: [
+            'De lastige vraag. Laat hem uitpraten, herhaal de kern, antwoord in één zin, en geef dan het bewijs. Weet je het niet: “Dat getal heb ik hier niet; je hebt het donderdag.” Ga in de kamer nooit in discussie met de voorzitter.\n\nZo hoor je dat een directielid niet overtuigd is: vragen over details op pagina 6, of “interessant, maar…”. Bedank hem en vraag: “Wat zou je moeten zien om dit te steunen?”',
+            'Vaak zit er een bezwaar achter een vraag. “Is dit echt de prioriteit?” betekent meestal “Is dit beter dan waar ik om geef?”: een verborgen bezwaar (hidden objection). Benoem het: “Je vraagt of dit belangrijker is dan de ERP-upgrade, het nieuwe bedrijfsbrede systeem voor orders, voorraad en financiën. Hier is de vergelijking.” Zet vooraf de projecten op een rij die om hetzelfde geld strijden.',
+          ],
+          why: [
+            'Wie onderbroken wordt, luistert niet meer. Door de kern te herhalen laat je zien dat je de zorg hebt gehoord, en dan is er ruimte voor je antwoord.',
+            'Mensen vragen zelden het eigenlijke: een vraag over prioriteit is vaak een zorg over hun eigen project. Beantwoord je alleen de woorden, dan blijft de zorg staan en komt hij terug.',
+          ],
+          simpler: [
+            'Denk aan een klant die klaagt in een winkel. Hij wil eerst horen dat hij begrepen wordt. Pas daarna luistert hij naar een oplossing. Laat hem dus uitpraten, zeg in één zin wat je hoorde en geef dan je antwoord.',
+            'Denk aan een kind dat vraagt hoe laat het eten klaar is. Eigenlijk wil het weten of er nog tijd is om te spelen. Antwoord je alleen met een tijd, dan blijft het vragen. Benoem wat het echt wil weten.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Vantage heeft bij een netbeheerder een pilot gedraaid in één regio: afzeggingen van 14% naar 9%. Je gaat de directie € 1,2 miljoen vragen om het in 18 maanden uit te rollen naar vier regio’s.\n\nJe hebt volgende dinsdag 20 minuten. De CFO (financieel directeur) staat erom bekend voorstellen uit elkaar te trekken, en vorige maand schoot ze een ander programma af omdat “baten altijd te rooskleurig zijn”.',
+            ask: 'Hoe zou jij je voorbereiden en openen?',
+            reveal: 'Schrijf één A4: het besluit (€ 1,2 miljoen voor vier regio’s), het pilotresultaat met de nulmeting waar de controller mee akkoord ging, de verwachte baten als bandbreedte met jouw toerekening, en twee opties: volledige uitrol, of eerst twee regio’s voor € 650k met na 9 maanden een go/no-go: het moment waarop je beslist om door te gaan of te stoppen.\n\nSpreek de CFO vooraf: “Ik weet dat je vaker te rooskleurige baten hebt gezien. Zo hebben we gemeten, en dit is de voorzichtige variant.” Vraag wat haar zou overtuigen.\n\nOpen in de kamer met het besluit en het advies, en gebruik de pilotcijfers als bewijs, niet als verhaal.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Vantage heeft bij een netbeheerder een pilot gedraaid in één regio: afzeggingen van 14% naar 9%. Je gaat de directie € 1,2 miljoen vragen om het in 18 maanden uit te rollen naar vier regio’s.\n\nJe hebt volgende dinsdag 20 minuten. De CFO (financieel directeur) staat erom bekend voorstellen uit elkaar te trekken, en vorige maand schoot ze een ander programma af omdat “baten altijd te rooskleurig zijn”.',
-        ask: 'Hoe zou jij je voorbereiden en openen?',
-        reveal: 'Schrijf één A4: het besluit (€ 1,2 miljoen voor vier regio’s), het pilotresultaat met de nulmeting waar de controller mee akkoord ging, de verwachte baten als bandbreedte met jouw toerekening, en twee opties: volledige uitrol, of eerst twee regio’s voor € 650k met na 9 maanden een go/no-go: het moment waarop je beslist om door te gaan of te stoppen.\n\nSpreek de CFO vooraf: “Ik weet dat je vaker te rooskleurige baten hebt gezien. Zo hebben we gemeten, en dit is de voorzichtige variant.” Vraag wat haar zou overtuigen.\n\nOpen in de kamer met het besluit en het advies, en gebruik de pilotcijfers als bewijs, niet als verhaal.',
-      },
       said: 'Wat je hoort in projecten: “Waar vraag je ons nu precies over te beslissen?”',
       recall: [
         {
@@ -1410,6 +1594,21 @@ export default {
           options: ['De verborgen vergelijking benoemen: “Je vraagt of dit beter is dan X. Zo zit het.”', 'De belangrijkste voordelen van je project nog een keer herhalen, en dan stelliger', 'Zeggen dat de sponsor al akkoord is met het voorstel', 'Beloven volgend kwartaal terug te komen met een vollere analyse'],
           answer: 'De verborgen vergelijking benoemen: “Je vraagt of dit beter is dan X. Zo zit het.”',
           why: 'Zo beantwoord je het echte bezwaar in plaats van de woorden.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je schrijft een directiestuk van één A4. Wat hoort erin? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De hele projectgeschiedenis in chronologische volgorde', 'Bovenaan het besluit dat je nodig hebt', 'Twee of drie opties met kosten, baten en risico', 'De details van de uitvoering, tot en met het testplan', 'Wat er gebeurt als ze niet beslissen'],
+          answers: ['Bovenaan het besluit dat je nodig hebt', 'Twee of drie opties met kosten, baten en risico', 'Wat er gebeurt als ze niet beslissen'],
+          why: 'Een directiestuk opent met het besluit en geeft opties, jouw advies en de gevolgen van niet beslissen. Geschiedenis en uitvoeringsdetails horen in een bijlage.',
+        },
+        {
+          q: 'Je moet volgende week een besluit uit het MT halen. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: ['Loop het stuk één-op-één door met de mensen wiens mening zwaar weegt', 'Open het overleg met het besluit dat je nodig hebt en je advies', 'Laat een lastige vraag uitpraten en herhaal de kern', 'Antwoord in één zin en geef dan het bewijs'],
+          why: 'Eerst voorsorteren, dan openen met het besluit, en bij een lastige vraag eerst luisteren en de kern herhalen voordat je antwoordt en bewijs geeft.',
         },
       ],
       situation: {
@@ -1455,19 +1654,65 @@ export default {
           why: 'Wie het werk doet en erover rapporteert, heeft belang bij de uitkomst; een onafhankelijke blik toetst of het groen klopt.',
         },
       ],
-      teach: [
-        'Assurance is een onafhankelijke toets die de beslissers vertrouwen geeft dat een programma op koers ligt en eerlijk rapporteert. Een audit op naleving, die vooral terugkijkt, is er één vorm van. Het PMO, dat het werk ondersteunt, is daar meestal niet onafhankelijk genoeg voor.\n\nMSP en PRINCE2 scheiden allebei assurance van de mensen die het werk doen: wie de voortgang rapporteert, hoort niet de enige te zijn die erover oordeelt.',
-        'Het Three Lines Model van het IIA, de internationale beroepsvereniging van interne auditors (update 2020): het management draait het werk en is eigenaar van de risico’s (eerste lijn, hier het programma); expertfuncties ondersteunen en dagen uit (tweede lijn: risk, kwaliteit, finance, vaak het PMO); interne audit geeft onafhankelijke zekerheid (derde lijn). De directie blijft eindverantwoordelijk voor governance.\n\nVoor een fabriek: wie zet vraagtekens bij het groen van het programma, en rapporteert die aan de programmamanager? Dan is het niet onafhankelijk.',
-        'De Gateway-review komt van de Britse overheid (2001; nu uitgevoerd door NISTA, dat het overnam van de Infrastructure and Projects Authority): korte reviews door ervaren vakgenoten van buiten het programma op sleutelmomenten, van Gate 0 (strategische toets) tot Gate 5 (operationele review en batenrealisatie), elk met een slagingskans (delivery confidence) van groen tot rood.\n\nBedrijven nemen het idee over als gezondheidscheck (health check) vóór een groot besluit zoals een ERP-livegang. Hoe je zo’n review zelf leidt, staat in pm.stuck.',
-        'Het PMO, het project- of programmabureau (project management office), komt in de beschrijving van PMI in drie soorten: ondersteunend (sjablonen, rapportage), controlerend (eist dat methodes gevolgd worden) en sturend (leidt projecten zelf).\n\nEen PMO dat alleen statusslides verzamelt, voegt kosten toe, geen vertrouwen. Een goed PMO checkt de data achter de kleuren: datums die verschoven zijn, mijlpalen die opnieuw gepland zijn, prognoses tegen werkelijkheid.',
-        'Waar experts over twisten: te veel assurance kweekt papierwerk en defensief rapporteren; te weinig laat watermeloenen bestaan. Een gangbare regel is assurance naar verhouding van omvang en risico, vooraf gepland, wat MSP een geïntegreerde aanpak van assurance noemt, zodat reviews niet allemaal in dezelfde maand vallen.\n\nScherpe vraag voor elke directie: “Wanneer heeft iemand van buiten het programma dit groen voor het laatst gecheckt?”',
+      parts: [
+        {
+          id: 'independent',
+          title: 'Onafhankelijke toetsing',
+          teach: [
+            'Assurance is een onafhankelijke toets die de beslissers vertrouwen geeft dat een programma op koers ligt en eerlijk rapporteert. Een audit op naleving, die vooral terugkijkt, is er één vorm van.\n\nHet principe: wie het werk doet en erover rapporteert, hoort niet de enige te zijn die erover oordeelt. Dat staat in MSP en in PRINCE2, een veelgebruikte projectmethode.',
+            'Het Three Lines Model van het IIA (de internationale beroepsvereniging van interne auditors) verdeelt de taken over drie lijnen. De eerste lijn is het management dat het werk draait en eigenaar is van de risico’s, hier het programma. De tweede lijn bestaat uit expertfuncties die ondersteunen en uitdagen: risk, kwaliteit, finance. De derde lijn is interne audit, die onafhankelijke zekerheid geeft. De directie blijft eindverantwoordelijk voor governance.',
+          ],
+          why: [
+            'Wie zelf het werk doet, wil dat het goed gaat en ziet fouten minder snel. Een tweede paar ogen zonder belang in de uitkomst vindt wat de maker niet ziet of niet wil zien.',
+            'Een taak scheiden van de controle erop werkt alleen als de controleur niet van de uitvoerder afhangt. Drie lijnen maken zichtbaar wie wat doet en op wie de directie kan rekenen.',
+          ],
+          simpler: [
+            'Denk aan een leerling die zijn eigen proefwerk nakijkt. Hij weet wat hij bedoelde en leest zijn fouten er makkelijk overheen. Een andere docent ziet ze wel. Zo is het met een programma dat zichzelf groen geeft.',
+            'Denk aan een fabriek: een operator draait de machine, een kwaliteitsmedewerker meet steekproeven, en een externe auditor komt kijken of die metingen kloppen. Elke laag kijkt naar de laag eronder, en de laatste heeft geen belang bij de uitkomst.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'gateway',
+          title: 'Gateway-review en gezondheidscheck',
+          teach: [
+            'De Gateway-review (Gateway review) komt van de Britse overheid: korte reviews door ervaren vakgenoten van buiten het programma op sleutelmomenten, elk met een slagingskans (delivery confidence) van groen tot rood. Bedrijven nemen het idee over als gezondheidscheck (health check): een korte, onafhankelijke toets vóór een groot besluit, zoals een ERP-livegang.',
+            'Spreek de criteria vooraf af. Voor een livegang bijvoorbeeld: hooguit een vastgesteld aandeel foute records, gebruikers getraind, een geoefende cutover (het weekend waarin het oude systeem uitgaat) en ondersteuning klaar op de vloer. Bij 10.000 records en hooguit 2% fout zijn 200 foute records toegestaan; wat daarboven zit, moet hersteld zijn. De reviewers geven een oordeel en drie tot vijf aanbevelingen; de SRO beslist.',
+          ],
+          why: [
+            'Een reviewer van buiten heeft geen reden om aardig te zijn of de planning te beschermen, en heeft gezien wat er bij andere programma’s misging. Op het juiste moment is dat goedkoper dan het zelf te leren.',
+            'Als je de maat pas na de meting kiest, past de uitkomst bij wat je wilde horen. Criteria vooraf maken van “voelt goed” een getal waar de SRO op kan beslissen.',
+          ],
+          simpler: [
+            'Denk aan een keuring voordat je ver weg rijdt: een monteur die jouw auto niet kent kijkt of hij mee kan. Hij heeft geen belang bij het slagen van je reis en heeft veel andere auto’s gezien. Zo werkt een gezondheidscheck.',
+            'Denk aan een examen waarvan de eisen vooraf bekend zijn. Je weet wat voldoende is en niemand kan het cijfer achteraf bijstellen. Zo ook met de criteria voor een livegang.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'pmo',
+          title: 'Het PMO en de juiste dosis',
+          teach: [
+            'Het PMO (project management office) is het project- of programmabureau. Volgens PMI, de grote beroepsvereniging voor projectmanagers, zijn er drie soorten: ondersteunend (sjablonen, rapportage), controlerend (eist dat methodes gevolgd worden) en sturend (leidt projecten zelf). In het Three Lines Model zit een PMO meestal in de tweede lijn: het ondersteunt en daagt uit, maar is niet onafhankelijk.\n\nEen goed PMO checkt de data achter de kleuren: datums die verschoven zijn, mijlpalen die opnieuw gepland zijn, prognoses tegen werkelijkheid.',
+            'Te veel assurance kweekt papierwerk en defensief rapporteren; te weinig laat watermeloenen bestaan (groen buiten, rood binnen). Een gangbare regel is assurance naar verhouding van omvang en risico, vooraf gepland, zodat reviews niet allemaal in dezelfde maand vallen.\n\nScherpe vraag voor elke directie: “Wanneer heeft iemand van buiten het programma dit groen voor het laatst gecheckt?”',
+          ],
+          why: [
+            'Een PMO werkt voor de programmamanager en krijgt zijn cijfers van de projecten. Het kan uitdagen, maar rapporteert niet los van het programma, dus het is geen onafhankelijke toets.',
+            'Elke toets kost tijd van het team. De kunst is genoeg te kijken waar het risico groot is, en het team niet te laten werken voor de rapportage.',
+          ],
+          simpler: [
+            'Denk aan de boekhouder van een bedrijf. Hij helpt de directeur de cijfers op orde te houden en kijkt kritisch mee. Maar hij werkt voor het bedrijf, en is dus niet hetzelfde als de externe accountant die onafhankelijk oordeelt.',
+            'Denk aan beveiliging in een gebouw. Bij de kluis staat een bewaker en een sleutel, bij de koffieautomaat niet. Controleer je alles even zwaar, dan lijdt het werk eronder. Controleer je niets, dan staat de kluis open.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een ERP-programma bij een metaalbedrijf gaat over acht weken live en meldt groen. Het PMO volgt alleen mijlpalen. In de tweede test van de datamigratie viel 18% van de records in de artikelstam (de centrale lijst van onderdelen en materialen) door de kwaliteitscheck.\n\nDe programmamanager zegt dat het voor de cutover opgelost is, het weekend waarin het oude systeem uitgaat. Gebruikers hebben de helft van de geplande training gehad. De SRO vraagt Merijn, die geen deel van het programma is, wat hij ervan vindt.',
+            ask: 'Wat zou jij de SRO voorstellen?',
+            reveal: 'Stel een onafhankelijke check op gereedheid voor de livegang voor, in de komende twee weken: drie dagen, door iemand van buiten het programma, bijvoorbeeld de IT-manager van een zusterfabriek met een externe reviewer. Spreek eerst de criteria af: hooguit een vastgesteld aandeel foute records, gebruikers getraind, een geoefende cutover, en ondersteuning klaar op de vloer.\n\nDe reviewers geven een oordeel over de gereedheid en drie tot vijf aanbevelingen. De SRO beslist dan: go, go met voorwaarden, of de datum verschuiven. Vraag het PMO om vanaf nu wekelijks het datakwaliteitscijfer te rapporteren, niet alleen mijlpalen.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een ERP-programma bij een metaalbedrijf gaat over acht weken live en meldt groen. Het PMO volgt alleen mijlpalen. In de tweede test van de datamigratie viel 18% van de records in de artikelstam (de centrale lijst van onderdelen en materialen) door de kwaliteitscheck.\n\nDe programmamanager zegt dat het voor de cutover opgelost is, het weekend waarin het oude systeem uitgaat. Gebruikers hebben de helft van de geplande training gehad. De SRO vraagt Merijn, die geen deel van het programma is, wat hij ervan vindt.',
-        ask: 'Wat zou jij de SRO voorstellen?',
-        reveal: 'Stel een onafhankelijke check op gereedheid voor de livegang voor, in de komende twee weken: drie dagen, door iemand van buiten het programma, bijvoorbeeld de IT-manager van een zusterfabriek met een externe reviewer. Spreek eerst de criteria af: hooguit een vastgesteld aandeel foute records, gebruikers getraind, een geoefende cutover, en ondersteuning klaar op de vloer.\n\nDe reviewers geven een oordeel over de gereedheid en drie tot vijf aanbevelingen. De SRO beslist dan: go, go met voorwaarden, of de datum verschuiven. Vraag het PMO om vanaf nu wekelijks het datakwaliteitscijfer te rapporteren, niet alleen mijlpalen.',
-      },
       said: 'Wat je hoort vóór een livegang: “Het staat op groen. De data is wel goed tegen de cutover.”',
       recall: [
         {
@@ -1495,6 +1740,21 @@ export default {
           unit: 'records',
           why: '2% van 15.000 = 300 foute records toegestaan; 2.700 − 300 = 2.400.',
           hint: 'Reken uit hoeveel foute records die 2% toestaat, en vergelijk dat met hoeveel er nu fout zijn.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een ERP-programma meldt al maanden groen. Wie kan de directie echte zekerheid geven dat dat klopt? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De programmamanager zelf', 'Een reviewer van buiten het programma', 'Het programmabureau dat de statusslides verzamelt', 'Interne audit', 'De sponsor die het programma wil'],
+          answers: ['Een reviewer van buiten het programma', 'Interne audit'],
+          why: 'Zekerheid moet komen van iemand zonder belang bij de uitkomst: een reviewer van buiten of interne audit. De programmamanager, het programmabureau en de sponsor staan in of dicht bij het programma zelf.',
+        },
+        {
+          q: 'Een directeur vraagt je naar het Three Lines Model. Koppel elke lijn aan zijn rol.',
+          kind: 'match',
+          pairs: [['Eerste lijn', 'Draait het werk en is eigenaar van de risico’s'], ['Tweede lijn', 'Ondersteunt en daagt uit, zoals risk, kwaliteit en finance'], ['Derde lijn', 'Interne audit, die onafhankelijke zekerheid geeft']],
+          why: 'De eerste lijn doet het werk, de tweede lijn ondersteunt en daagt uit, en alleen de derde lijn, interne audit, is onafhankelijk van het management.',
         },
       ],
       situation: {
