@@ -502,7 +502,7 @@ export default {
       id: 'b31',
       topic: 'benefits',
       level: 1,
-      source: { lesson: 'pm.portfolio.benefits', quote: 'and there is a trigger: if the number slips past an agreed level two months in a row, the owner acts.' },
+      source: { lesson: 'pm.portfolio.benefits', quote: 'if the figure drops below an agreed level two months in a row, the owner steps in' },
       kind: 'gap',
       q: 'Fill in the missing number.',
       text: 'A benefit owner will act if a monthly figure falls below 92% two months in a row. In the first six months after go-live it reads 94, 91, 93, 90, 89 and 95. The trigger fires after month ___.',
@@ -514,7 +514,7 @@ export default {
       id: 'b32',
       topic: 'benefits',
       level: 1,
-      source: { lesson: 'pm.portfolio.benefits', quote: 'The cleanest evidence is a comparison: a region without the check over the same months.' },
+      source: { lesson: 'pm.portfolio.benefits', quote: 'the strongest proof is a region without the check in the same months' },
       kind: 'order',
       q: 'A training programme is meant to cut errors on a packing line. Rank these pieces of evidence that the training caused the drop, from weakest to strongest.',
       items: [
@@ -529,7 +529,7 @@ export default {
       id: 'b33',
       topic: 'benefits',
       level: 2,
-      source: { lesson: 'pm.portfolio.benefitsmap', quote: 'Put dis-benefits on the map too: negative effects someone feels, such as planners losing their own spreadsheets or operators scanning more.' },
+      source: { lesson: 'pm.portfolio.benefitsmap', quote: 'a downside someone feels, such as planners who lose their own spreadsheets or operators who have to scan more' },
       kind: 'all',
       q: 'A programme gives customers a self-service portal for orders. Which of these are dis-benefits that belong on the benefits map, each with an owner? Select all that apply.',
       options: [
@@ -550,7 +550,7 @@ export default {
       id: 'b34',
       topic: 'benefits',
       level: 2,
-      source: { lesson: 'pm.portfolio.benefitsmap', quote: 'Track the intermediate ones to learn early whether the chain works.' },
+      source: { lesson: 'pm.portfolio.benefitsmap', quote: 'Follow the interim benefits to learn early whether the chain works.' },
       kind: 'best',
       q: 'A programme to cut unplanned downtime installs condition sensors on 60 machines. Technicians are to act on the alerts. Four months after go-live the board asks whether the chain is working, long before downtime figures can show it. Which measure is best to track now?',
       options: [
@@ -567,7 +567,7 @@ export default {
       id: 'b35',
       topic: 'benefits',
       level: 2,
-      source: { lesson: 'pm.portfolio.benefitsmap', quote: 'Build it backwards. Start at the objective and ask: which benefit shows we got there?' },
+      source: { lesson: 'pm.portfolio.benefitsmap', quote: 'Build it backwards. Start at the goal and ask: by which benefit will we see that we are there?' },
       kind: 'mc',
       q: 'An airline wants to cut late departures. In the first workshop for the benefits map, one participant starts with a list of features of the new planning software. Which question should the facilitator ask instead?',
       options: [
@@ -583,7 +583,7 @@ export default {
       id: 'b36',
       topic: 'benefits',
       level: 3,
-      source: { lesson: 'pm.portfolio.tracking', quote: 'Track actuals against that ramp-up, not against the full number.' },
+      source: { lesson: 'pm.portfolio.tracking', quote: 'Track reality against that ramp-up, not against the full amount.' },
       kind: 'mc',
       q: 'A benefit of €360k a year is planned to ramp up: 10% in the first quarter after go-live, 40% in the second, full from the third. At the end of the second quarter the actual run rate is 30% of the full amount. How should this be reported?',
       options: [
@@ -599,7 +599,7 @@ export default {
       id: 'b37',
       topic: 'benefits',
       level: 3,
-      source: { lesson: 'pm.portfolio.tracking', quote: 'some boards only count savings visible in the P&L (hard savings); others also track freed capacity and soft gains' },
+      source: { lesson: 'pm.portfolio.tracking', quote: 'some boards count only savings visible in the P&L (hard savings)' },
       kind: 'all',
       q: 'A manufacturer’s board counts only savings that will show in the P&L. Which of these claims will? Select all that apply.',
       options: [
@@ -622,7 +622,7 @@ export default {
       id: 'b38',
       topic: 'benefits',
       level: 3,
-      source: { lesson: 'pm.portfolio.tracking', quote: 'Benefits erode when volume changes the baseline or people slip back.' },
+      source: { lesson: 'pm.portfolio.tracking', quote: 'Benefits wear off when volume shifts the baseline or people fall back.' },
       kind: 'best',
       q: 'A project to cut machine downtime reports overtime down from 1,000 to 700 hours a quarter. In the same quarter the plant’s output fell by 25% because of weak demand. The controller hesitates to book the saving. What is the best next step?',
       options: [
@@ -639,7 +639,7 @@ export default {
       id: 'b39',
       topic: 'benefits',
       level: 4,
-      source: { lesson: 'pm.portfolio.realism', quote: 'The first needs better methods; the second needs incentives and accountability, such as a benefit owner who signs the case.' },
+      source: { lesson: 'pm.portfolio.realism', quote: 'The remedies differ: better methods against the first, incentives and accountability against the second.' },
       kind: 'match',
       q: 'Three business cases at a capex committee show different problems. Match each to the remedy that fits it best.',
       pairs: [
@@ -653,7 +653,7 @@ export default {
       id: 'b40',
       topic: 'benefits',
       level: 4,
-      source: { lesson: 'pm.portfolio.realism', quote: 'judges a case by how similar past projects actually did' },
+      source: { lesson: 'pm.portfolio.realism', quote: 'judges a case by how comparable earlier projects really did' },
       kind: 'best',
       q: 'A retailer’s board reviews a case for an automated pallet shuttle at one warehouse, with savings of €300k a year. The controller wants a reference class to check the savings. Which set of past projects is best?',
       options: [

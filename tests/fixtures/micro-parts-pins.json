@@ -901,6 +901,27 @@
       "independent",
       "gateway",
       "pmo"
+    ],
+    "pm.portfolio.benefits": [
+      "levels",
+      "owner",
+      "follow"
+    ],
+    "pm.portfolio.benefitsmap": [
+      "read",
+      "backwards",
+      "negative",
+      "phases"
+    ],
+    "pm.portfolio.tracking": [
+      "register",
+      "rampup",
+      "pnl"
+    ],
+    "pm.portfolio.realism": [
+      "iron",
+      "outside",
+      "review"
     ]
   }
 }

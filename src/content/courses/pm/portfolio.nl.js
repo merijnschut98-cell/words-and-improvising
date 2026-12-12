@@ -1802,17 +1802,63 @@ export default {
           why: 'Het team vertrekt, de aandacht gaat ergens anders heen, en de oude manier sluipt terug terwijl niemand naar het getal kijkt.',
         },
       ],
-      teach: [
-        'Output, uitkomst, baten.\n\nOutput: wat het project oplevert, zoals de gereedheidscheck die live gaat. Uitkomst: de verandering in prestatie, zoals afzeggingen die dalen van 14% naar 8%. Baten: de meetbare winst voor de organisatie, zoals zo’n 1.200 verspilde ploegdagen per jaar minder, € 900k waard bij € 750 per ploegdag.\n\nProjecten leveren output; de lijn, de managers die de dagelijkse operatie draaien, is eigenaar van uitkomsten en baten.',
-        'Benoem de batenhouder voordat het project start: een manager op wiens budget of KPI (kernprestatie-indicator) het landt, niet de projectleider, want die vertrekt.\n\nSpreek de nulmeting af, de startwaarde en precies hoe je die meet, voordat je begint. Hoe tel je een afzegging? Over welke periode? Tellen stormweken mee of niet? Schrijf het op en laat de controller, de financiële collega die over de cijfers gaat, het aftekenen. Zonder nulmeting wordt elk resultaat een discussie over definities.',
-        'Plan het volgen van de baten voor 6 tot 12 maanden na de livegang (go-live), de dag dat de verandering in gebruik gaat. De eigenaar bekijkt het getal maandelijks; er is een check-in na 3 en na 6 maanden; en er is een trigger: zakt het getal twee maanden achter elkaar voorbij een afgesproken niveau, dan grijpt de eigenaar in. Zet dit in het afsluitplan, met namen en data, anders gebeurt het niet.',
-        'Wees eerlijk over toerekening: hoeveel van een verandering je aan je project mag toeschrijven. Daalden de afzeggingen terwijl er ook een nieuwe aannemer begon, dan kun je niet alles claimen.\n\nZeg “we schatten dat 60 tot 70% van de gereedheidscheck komt”, en laat zien waarom. Het sterkste bewijs is een vergelijking: een regio zonder de check in dezelfde maanden. Een directie vertrouwt een bescheiden getal dat je kunt verdedigen meer dan een groot getal dat je niet kunt verdedigen.',
-        'Directies zijn niet voor niks sceptisch: groot onderzoek naar projecten laat zien dat baten vaak tegenvallen; de expertles van dit onderwerp kijkt naar waarom. pm.land behandelt baten voor één project; dit onderwerp neemt het perspectief van programma en portfolio.\n\nZo zie je baten weglekken: het project sluit, het team gaat verder, en binnen een paar maanden sluipt de oude manier terug. Scherpe vraag bij elke afsluiting: “Wie kijkt volgende maand naar dit getal, en wat doet die als het wegzakt?”',
+      parts: [
+        {
+          id: 'levels',
+          title: 'Output, uitkomst, baat',
+          teach: [
+            'Een project levert drie dingen die je uit elkaar moet houden. Output: wat het project oplevert, zoals de gereedheidscheck die live gaat. Uitkomst: de verandering in prestatie, zoals afzeggingen die dalen van 14% naar 8%. Baten: de meetbare winst voor de organisatie, zoals 800 verspilde ploegdagen per jaar minder, € 400k waard bij € 500 per ploegdag.',
+            'Projecten leveren output; de lijn, de managers die de dagelijkse operatie draaien, is eigenaar van uitkomsten en baten.',
+          ],
+          why: [
+            'Een systeem dat live is, levert nog geen geld op. Pas als mensen er anders door gaan werken verandert de prestatie, en pas dan komt er winst die je kunt tellen.',
+            'De projectleider stopt als het werk af is. Wie na afloop het dagelijks werk bepaalt, kan de uitkomst en de baat laten gebeuren of laten wegzakken.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe fiets kopen om gezonder te worden. De fiets zelf is de output, dat je er echt mee naar je werk rijdt en conditie opbouwt is de uitkomst, en minder ziekteverlof is wat je werkgever als winst telt.',
+            'Denk aan een kok die een nieuw recept ontwerpt. Zijn werk is af als het recept op papier staat. Of het restaurant er meer door verdient, hangt af van de koks die het elke avond echt gaan koken.',
+          ],
+          ask: ['r2', 'r1'],
+        },
+        {
+          id: 'owner',
+          title: 'Batenhouder en nulmeting',
+          teach: [
+            'Benoem de batenhouder (benefit owner) voordat het project start: een manager op wiens budget of KPI (kernprestatie-indicator) het landt, niet de projectleider, want die vertrekt.',
+            'Spreek de nulmeting (baseline) af, de startwaarde en hoe je die meet, voordat je begint. Hoe tel je een afzegging? Over welke periode? Tellen stormweken mee? Schrijf het op en laat de controller, de financiële collega die over de cijfers gaat, het aftekenen. Zonder nulmeting wordt elk resultaat een discussie over definities.',
+          ],
+          why: [
+            'Een baat heeft iemand nodig die er na afloop nog is en er belang bij heeft. De projectleider is dan al weg, en wat niemand bezit, gebeurt niet.',
+            'Wie de startwaarde pas achteraf bepaalt, kiest er een die het resultaat mooi maakt. Vooraf vastgelegd kan niemand daarna over de uitkomst twisten.',
+          ],
+          simpler: [
+            'Denk aan een verhuizing. Voordat je begint, schrijf je op hoeveel dozen er staan, en wie er na afloop de sleutel van het nieuwe huis houdt. Anders weet niemand later wat er veranderd is of wie het moet regelen.',
+            'Denk aan een weegschaal bij een dieet. Je noteert je startgewicht en hoe je weegt, vóór je begint. Zonder die vaste startmeting kun je na maanden niet bewijzen dat er iets veranderd is.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'follow',
+          title: 'Volgen en toerekening',
+          teach: [
+            'Plan het volgen van de baten voor 6 tot 12 maanden na de livegang (go-live), de dag dat de verandering in gebruik gaat. De eigenaar bekijkt het getal maandelijks, er is een check-in na 3 en na 6 maanden, en er is een trigger: zakt het getal twee maanden achter elkaar onder een afgesproken niveau, dan grijpt de eigenaar in. Zet dit in het afsluitplan, met namen en data.',
+            'Wees eerlijk over toerekening (attribution): hoeveel van een verandering je aan je project mag toeschrijven. Daalden de afzeggingen terwijl er ook een nieuwe aannemer begon, dan kun je niet alles claimen. Zeg “we schatten dat 60 tot 70% van de gereedheidscheck komt”, en laat zien waarom; het sterkste bewijs is een regio zonder de check in dezelfde maanden.',
+          ],
+          why: [
+            'Na de livegang gaat iedereen terug naar zijn dagelijkse werk, en de oude manier sluipt terug. Alleen een vaste eigenaar met een getal en een trigger voorkomt dat de baat stil verdwijnt.',
+            'Directies hebben vaak gezien dat baten tegenvielen. Een bescheiden getal met bewijs wordt geloofd, een groot getal dat je niet kunt verdedigen kost je daarna ook de rest van je krediet.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe sportroutine. Als je na de eerste week niemand hebt die meekijkt en je geen vast moment hebt om te wegen, val je terug in oude gewoontes. Een afspraak met een maatje houdt de verandering vast.',
+            'Denk aan een kind dat beter gaat leren terwijl er ook een nieuwe leraar komt. Wie zegt dat alleen zijn bijles het verschil maakte, overdrijft. Eerlijker is te zeggen welk deel waarschijnlijk van de bijles kwam.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een omstelproject bij een fabrikant is in maart afgesloten. De gemiddelde omsteltijd ging van 90 naar 45 minuten; de business case beloofde € 300k per jaar. In september vraagt de CFO (financieel directeur) waar die € 300k is. Jij vindt twee dingen: de omstellingen zijn teruggekropen naar 70 minuten, en de vrijgekomen capaciteit is nooit benut, want sales heeft geen volume toegevoegd en de weekenddienst draaide gewoon door.\n\nWat je doet: je haalt de twee problemen uit elkaar. De uitkomst is weggezakt: dat is voor de operationeel manager, die de standaard herstelt met een korte audit en een maandelijkse review. En zelfs bij 45 minuten waren er geen baten, want vrijgekomen capaciteit wordt pas geld als iemand er geld van maakt. Je legt het MT de keuze voor: de weekenddienst schrappen, of meer volume verkopen, elk met een getal. Dan benoem je één batenhouder, spreek je de meetwijze af met de controller, en boek je de € 300k pas als dat besluit genomen is. Je zegt dit de CFO direct, zonder de oude business case te verdedigen.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een omstelproject bij een fabrikant is in maart afgesloten. De gemiddelde omsteltijd ging van 90 naar 45 minuten; de business case beloofde € 300k per jaar. In september vraagt de CFO (financieel directeur) waar die € 300k is. Jij vindt twee dingen: de omstellingen zijn teruggekropen naar 70 minuten, en de vrijgekomen capaciteit is nooit benut, want sales heeft geen volume toegevoegd en de weekenddienst draaide gewoon door.\n\nWat je doet: je haalt de twee problemen uit elkaar. De uitkomst is weggezakt: dat is voor de operationeel manager, die de standaard herstelt met een korte audit en een maandelijkse review. En zelfs bij 45 minuten waren er geen baten, want vrijgekomen capaciteit wordt pas geld als iemand er geld van maakt. Je legt het MT de keuze voor: de weekenddienst schrappen, of meer volume verkopen, elk met een getal. Dan benoem je één batenhouder, spreek je de meetwijze af met de controller, en boek je de € 300k pas als dat besluit genomen is. Je zegt dit de CFO direct, zonder de oude business case te verdedigen.',
-      },
       said: 'Wat je hoort in projecten: “Het project is afgesloten. Wie houdt dat getal nu eigenlijk in de gaten?”',
       recall: [
         {
@@ -1840,6 +1886,21 @@ export default {
           options: ['Een geschat aandeel met onderbouwing, bijvoorbeeld 60 tot 70%', 'De hele daling claimen, want het project deed toch het meeste werk', 'Niets claimen, voor de zekerheid', 'Finance laten bepalen wat je over het resultaat zegt'],
           answer: 'Een geschat aandeel met onderbouwing, bijvoorbeeld 60 tot 70%',
           why: 'Een onderbouwde bandbreedte is geloofwaardig; een volledige claim wordt uit elkaar getrokken.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een project voor een nieuwe planningstool start volgende maand. Wat hoort vóór de start vastgelegd te zijn? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een bonus voor de projectleider als het project op tijd klaar is', 'Een batenhouder op wiens budget of KPI de baat landt', 'Het uiteindelijke getal van de baten, dat na de livegang bekend wordt', 'De nulmeting, met hoe je de startwaarde meet', 'Een check-in na 3 en na 6 maanden'],
+          answers: ['Een batenhouder op wiens budget of KPI de baat landt', 'De nulmeting, met hoe je de startwaarde meet', 'Een check-in na 3 en na 6 maanden'],
+          why: 'Batenhouder, nulmeting en volgmomenten leg je vooraf vast. De bonus voor de projectleider zegt niets over baten, en het eindgetal kun je pas na de livegang meten.',
+        },
+        {
+          q: 'Een manager vat samen wat een gereedheidscheck oplevert. Koppel elk voorbeeld aan het juiste begrip.',
+          kind: 'match',
+          pairs: [['De gereedheidscheck gaat live', 'Output'], ['Afzeggingen dalen van 14% naar 8%', 'Uitkomst'], ['800 verspilde ploegdagen per jaar minder, € 400k waard', 'Baten'], ['Het aantal afzeggingen per maand vóór de start', 'Nulmeting']],
+          why: 'Het live gaan is wat het project oplevert, de daling van afzeggingen is de verandering in prestatie, de ploegdagen in geld zijn de baat, en het aantal vooraf is de nulmeting.',
         },
       ],
       situation: {
@@ -1886,17 +1947,74 @@ export default {
           why: 'Een systeem is een middel; de baten komen pas als mensen er anders mee gaan werken.',
         },
       ],
-      teach: [
-        'Een batenkaart (benefits map) laat zien hoe wat een programma oplevert tot zijn doelen leidt. John Ward en Elizabeth Daniel van Cranfield noemen het een benefits dependency network; de versie van Gerald Bradley lijkt erop.\n\nLees hem van rechts naar links: doelen (waarom), baten (meetbare winst), bedrijfsveranderingen (business changes: nieuwe manieren van werken) en middelen (enablers: wat de projecten opleveren, zoals een systeemmodule of een training).',
-        'Bouw hem achterstevoren. Begin bij het doel en vraag: aan welke baat zien we dat we er zijn? Wat moeten mensen anders doen voor die baat? Wat hebben ze nodig om dat te kunnen?\n\nEen middel zonder lijn naar een baat is een kandidaat om te schrappen, of er ontbreekt een verband. Een baat zonder bedrijfsverandering erachter is een wens.',
-        'Zet ook elke negatieve baat (dis-benefit) op de kaart: een nadeel dat iemand voelt, zoals planners die hun eigen spreadsheets kwijtraken of operators die meer moeten scannen. Geef elk een eigenaar, anders wordt het weerstand.\n\nVoor elke baat raadt MSP een batenprofiel (benefits profile) aan: één A4 met de beschrijving, eigenaar, meetwijze, nulmeting, doel, wanneer hij verwacht wordt en waar hij van afhangt.',
-        'Onderscheid tussenbaten, die vroeg zichtbaar zijn (meer orders op tijd gepland), van eindbaten, die later komen (lagere voorraad, betere leverbetrouwbaarheid). Volg de tussenbaten om vroeg te leren of de keten werkt.\n\npm.land behandelt baten voor één project. De kaart verdient haar plek bij programma’s, waar veel middelen een paar eindbaten voeden.',
-        'Waar experts over twisten: kaarten kunnen uitgroeien tot posters zo groot als een muur die niemand leest. Veel praktijkmensen houden ze op één A4, met drie tot vijf eindbaten.\n\nZo zie je dat een kaart werkt: een raad die vraagt naar bedrijfsveranderingen, niet alleen naar livegangen van systemen. Scherpe vraag bij elke baat op de kaart: “Van welke bedrijfsverandering hangt deze af, en wie moet die maken?”',
+      parts: [
+        {
+          id: 'read',
+          title: 'Wat een batenkaart is',
+          teach: [
+            'Een batenkaart (benefits map) laat zien hoe wat een programma oplevert tot zijn doelen leidt. John Ward en Elizabeth Daniel van Cranfield noemen het een benefits dependency network.\n\nLees hem van rechts naar links: doelen (waarom), baten (meetbare winst), bedrijfsveranderingen (business changes: nieuwe manieren van werken) en middelen (enablers: wat de projecten opleveren, zoals een systeemmodule of een training).',
+          ],
+          why: [
+            'Een systeem op zich verandert niets. Alleen als mensen anders gaan werken ontstaat een baat, dus tussen wat je bouwt en wat je wilt bereiken zit altijd een verandering in gedrag.',
+          ],
+          simpler: [
+            'Denk aan een routekaart van je doel naar je startpunt. Het doel is de bestemming, de baten zijn de plekken waar je ziet dat je er bijna bent, de veranderingen zijn de wegen die je moet nemen, en de middelen zijn de auto en de benzine.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'backwards',
+          title: 'Achterstevoren bouwen',
+          teach: [
+            'Bouw hem achterstevoren. Begin bij het doel en vraag: aan welke baat zien we dat we er zijn? Wat moeten mensen anders doen voor die baat? Wat hebben ze nodig om dat te kunnen?\n\nEen middel zonder lijn naar een baat is een kandidaat om te schrappen, of er ontbreekt een verband. Een baat zonder bedrijfsverandering erachter is een wens.',
+          ],
+          why: [
+            'Begin je bij de middelen, dan bouw je wat je al had gepland en zoek je er achteraf een nut bij. Vanaf het doel terugredeneren laat zien wat echt nodig is en wat overbodig is.',
+          ],
+          simpler: [
+            'Denk aan het plannen van een verjaardagsfeest. Je begint bij hoe het feest moet zijn, en vraagt dan wat je daarvoor moet regelen. Een tent die nergens bij hoort kun je schrappen, en een feest zonder gasten blijft een wens.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'negative',
+          title: 'Negatieve baten en profiel',
+          teach: [
+            'Zet ook elke negatieve baat (dis-benefit) op de kaart: een nadeel dat iemand voelt, zoals planners die hun eigen spreadsheets kwijtraken of operators die meer moeten scannen. Geef elk een eigenaar, anders wordt het weerstand.',
+            'Voor elke baat raadt MSP een batenprofiel (benefits profile) aan: één A4 met de beschrijving, eigenaar, meetwijze, nulmeting, doel, wanneer hij verwacht wordt en waar hij van afhangt.',
+          ],
+          why: [
+            'Mensen die iets inleveren zonder dat iemand dat ziet, gaan zich verzetten. Een nadeel met een eigenaar wordt een punt waar je over kunt praten en dat je kunt verzachten.',
+            'Een profiel dwingt je alles op te schrijven wat je later nodig hebt om de baat te meten. Wat nu niet kan worden ingevuld, is wat nog niet is uitgedacht.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe afvalbak-regeling in de straat. Veel mensen vinden het prettig schoner, maar wie nu verder moet lopen voelt een nadeel. Noteer dat, noem wie het oppakt, en je voorkomt klachten later.',
+            'Denk aan een paspoort voor elke baat. Op één pagina staat wie hij is, van wie hij is, hoe je hem meet en waar hij vandaan komt. Zo kan niemand later zeggen dat hij het niet wist.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'phases',
+          title: 'Tussenbaten en eindbaten',
+          teach: [
+            'Onderscheid tussenbaten, die vroeg zichtbaar zijn (meer orders op tijd gepland), van eindbaten, die later komen (lagere voorraad, betere leverbetrouwbaarheid). Volg de tussenbaten om vroeg te leren of de keten werkt.\n\nEen daling van de voorraad van € 3,0 naar € 2,5 miljoen is € 0,5 miljoen kasgeld, eenmalig. Rekent de controller 10% per jaar voor voorraad aanhouden, dan bespaart de fabriek ook 10% × € 0,5 miljoen = € 50k per jaar.',
+            'Waar experts over twisten: kaarten kunnen uitgroeien tot posters zo groot als een muur die niemand leest. Veel praktijkmensen houden ze op één A4, met drie tot vijf eindbaten.\n\nScherpe vraag bij elke baat: “Van welke bedrijfsverandering hangt deze af, en wie moet die maken?”',
+          ],
+          why: [
+            'Eindbaten zie je pas na maanden, maar tussenbaten tonen binnen weken of de keten werkt. Zo kun je bijsturen voordat het te laat is.',
+            'Een eenmalige voorraaddaling is geld dat je één keer krijgt, de kosten die je niet meer betaalt komen elk jaar terug. Wie ze door elkaar telt, belooft te veel.',
+          ],
+          simpler: [
+            'Denk aan een zaadje planten. De eerste scheut is een tussenbaat: een teken dat het werkt. De oogst volgt later en is de eindbaat. Wie de scheut volgt, weet eerder of de moestuin het gaat halen.',
+            'Denk aan het verkopen van je oude auto. De verkoopprijs krijg je één keer, maar de verzekering en belasting die je niet meer betaalt, houd je elk jaar over. Dat zijn twee verschillende soorten winst.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een ERP-programma bij een maker van metalen onderdelen heeft als doel “meer dan € 1 miljoen aan kasgeld vrijmaken”. Merijn bouwt de kaart met de supply chain manager, van rechts naar links.\n\nEindbaten: voorraad van € 6,0 naar € 4,8 miljoen, en leverbetrouwbaarheid van 82% naar 92%. Bedrijfsveranderingen: planners plannen wekelijks op de materiaalvoorstellen van het systeem, het magazijn telt elke dag een deel van de voorraad (cycle counting) in plaats van één keer per jaar, en inkopers bestellen op systeemvoorstellen. Middelen: de planningsmodule, een opgeschoonde artikelstam, training en een nieuwe planningsprocedure. Negatieve baten: inkopers verliezen wat vrijheid, en operators scannen elke pallet.\n\nDe uitwerking: de daling van de voorraad is € 1,2 miljoen kasgeld, eenmalig. De controller zet de jaarlijkse kosten van voorraad aanhouden op 15% van de waarde, dus de fabriek bespaart ook 0,15 × € 1,2 miljoen = € 180k per jaar. De supply chain manager is eigenaar van beide eindbaten.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een ERP-programma bij een maker van metalen onderdelen heeft als doel “meer dan € 1 miljoen aan kasgeld vrijmaken”. Merijn bouwt de kaart met de supply chain manager, van rechts naar links.\n\nEindbaten: voorraad van € 6,0 naar € 4,8 miljoen, en leverbetrouwbaarheid van 82% naar 92%. Bedrijfsveranderingen: planners plannen wekelijks op de materiaalvoorstellen van het systeem, het magazijn telt elke dag een deel van de voorraad (cycle counting) in plaats van één keer per jaar, en inkopers bestellen op systeemvoorstellen. Middelen: de planningsmodule, een opgeschoonde artikelstam, training en een nieuwe planningsprocedure. Negatieve baten: inkopers verliezen wat vrijheid, en operators scannen elke pallet.\n\nDe uitwerking: de daling van de voorraad is € 1,2 miljoen kasgeld, eenmalig. De controller zet de jaarlijkse kosten van voorraad aanhouden op 15% van de waarde, dus de fabriek bespaart ook 0,15 × € 1,2 miljoen = € 180k per jaar. De supply chain manager is eigenaar van beide eindbaten.',
-      },
       said: 'Wat je hoort in programma’s die IT leidt: “De baat is realtime data.”',
       recall: [
         {
@@ -1924,6 +2042,21 @@ export default {
           options: ['Een nadeel van de verandering dat iemand voelt', 'Een baat die kleiner uitviel dan gepland', 'Een kostenpost van het project in de businesscase', 'Een baat die twee projecten tegelijk claimen'],
           answer: 'Een nadeel van de verandering dat iemand voelt',
           why: 'Negatieve baten zijn echte gevolgen voor mensen; er vroeg eigenaar van zijn vermindert weerstand.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je maakt de batenkaart voor een programma. Wat hoort er op? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De dagplanning van de projecten', 'De bedrijfsveranderingen tussen middelen en baten', 'Het budget van de projecten per kwartaal', 'De negatieve baten, met een eigenaar'],
+          answers: ['De bedrijfsveranderingen tussen middelen en baten', 'De negatieve baten, met een eigenaar'],
+          why: 'Een batenkaart laat zien hoe middelen via bedrijfsveranderingen tot baten en doelen leiden, en neemt de negatieve baten mee. Dagplanning en kwartaalbudget horen in het plan van de projecten.',
+        },
+        {
+          q: 'Zet de stappen waarmee je een batenkaart opbouwt in de goede volgorde.',
+          kind: 'order',
+          items: ['Het doel', 'De baten die laten zien dat je er bent', 'De bedrijfsveranderingen die daarvoor nodig zijn', 'De middelen die dat mogelijk maken'],
+          why: 'Je bouwt achterstevoren: eerst het doel, dan welke baat dat laat zien, welke verandering die baat nodig heeft, en pas dan welke middelen daarvoor nodig zijn.',
         },
       ],
       situation: {
@@ -1969,19 +2102,65 @@ export default {
           why: 'Meerdere projecten die aan dezelfde kostenpost werken, claimen vaak dezelfde euro.',
         },
       ],
-      teach: [
-        'Een batenregister (benefits register) is één lijst voor het hele portfolio: elke baat met het project of de projecten, eigenaar, meetwijze, nulmeting, doel, het verwachte verloop in de tijd en het werkelijke resultaat. De controller tekent de definities af.\n\nHet laat de directie op één plek zien wat beloofd is, wat er binnenkomt en wat achterloopt. Zonder register vertelt elk project zijn eigen succesverhaal.',
-        'Dubbeltelling (double counting) ontstaat als meerdere projecten dezelfde euro claimen: het omstel-, het OEE- en het onderhoudsproject claimen allemaal dezelfde vrijgekomen persuren. De regel: elke baat heeft één thuis, en een gedeelde baat wordt verdeeld met een sleutel die vóór de start is afgesproken.\n\nCheck de som tegen de resultatenrekening (P&L): tellen alle claims op tot € 2 miljoen maar bewogen de kostenregels € 0,8 miljoen, dan is een deel dubbel geteld of nooit geld geworden.',
-        'Baten groeien aan in plaats van op dag één vol te zijn, bijvoorbeeld 25% in het eerste kwartaal, 50% in het tweede, vol vanaf het derde. Volg de werkelijkheid tegen die aanloopcurve (ramp-up), niet tegen het volle bedrag.\n\nEen voorlopende indicator (leading indicator) beweegt eerst en vertelt je vroeg of de keten werkt, zoals het aandeel orders dat in het systeem gepland wordt. Een achterlopende indicator (lagging indicator) laat later het eindresultaat zien, zoals voorraad of leverbetrouwbaarheid.',
-        'Bekijk de baten bij elke gate en portfolioreview: klopt de businesscase nog? Baten slijten als volume de nulmeting verschuift of mensen terugvallen. pm.close laat zien hoe je corrigeert voor volume en je eigen effect apart zet.\n\nBehandel een tekort aan baten als een budgetoverschrijding, met een tolerantie en escalatie, in plaats van als voetnoot.',
-        'Waar experts over twisten: sommige directies tellen alleen besparingen die in de P&L zichtbaar zijn (hard savings); andere volgen ook vrijgekomen capaciteit en zachte winst, wat pm.land uitlegt. Veel praktijkmensen zeggen dat het volgen van baten de meest verwaarloosde stap van portfoliomanagement is.\n\nScherpe vraag bij elke baat in het register: “Waar in de P&L zien we dit terug, en in welke maand?”',
+      parts: [
+        {
+          id: 'register',
+          title: 'Het batenregister',
+          teach: [
+            'Een batenregister (benefits register) is één lijst voor het hele portfolio: elke baat met het project of de projecten, eigenaar, meetwijze, nulmeting, doel, het verwachte verloop in de tijd en het werkelijke resultaat. De controller tekent de definities af. Het laat de directie op één plek zien wat beloofd is, wat er binnenkomt en wat achterloopt.',
+            'Dubbeltelling (double counting) ontstaat als meerdere projecten dezelfde euro claimen: het omstel-, het OEE- en het onderhoudsproject claimen allemaal dezelfde vrijgekomen persuren. De regel: elke baat heeft één thuis, en een gedeelde baat wordt verdeeld met een sleutel die vóór de start is afgesproken.',
+          ],
+          why: [
+            'Zonder register vertelt elk project zijn eigen succesverhaal en klopt de som niet. Eén lijst met afgetekende definities maakt dat de cijfers van projecten vergelijkbaar zijn.',
+            'Een gedeelde baat verdelen nadat het resultaat bekend is, wordt een ruzie over wie de winst verdient. Een sleutel vooraf maakt dat een vraag van rekenen in plaats van onderhandelen.',
+          ],
+          simpler: [
+            'Denk aan een gezamenlijke boodschappenlijst voor het hele gezin. Staat alles op één lijst, dan zie je wat er al is en wat nog mist. Schrijft ieder zijn eigen lijstje, dan koop je drie keer melk.',
+            'Denk aan twee buren die allebei zeggen dat zij de haag hebben gesnoeid, terwijl er één haag is. Spreek vooraf af wie de haag heeft, anders telt hetzelfde werk dubbel en vragen beiden de vergoeding.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'rampup',
+          title: 'Aanloop en indicatoren',
+          teach: [
+            'Baten groeien aan in plaats van op dag één vol te zijn, bijvoorbeeld 25% in het eerste kwartaal, 50% in het tweede, vol vanaf het derde. Volg de werkelijkheid tegen die aanloopcurve (ramp-up), niet tegen het volle bedrag.\n\nEen baat van € 120k per jaar is € 30k per kwartaal: in jaar één dus 7,5 + 15 + 30 + 30 = € 82,5k.',
+            'Een voorlopende indicator (leading indicator) beweegt eerst en vertelt je vroeg of de keten werkt, zoals het aandeel orders dat in het systeem gepland wordt. Een achterlopende indicator (lagging indicator) laat later het eindresultaat zien, zoals voorraad of leverbetrouwbaarheid.',
+          ],
+          why: [
+            'Een verandering moet eerst ingeslepen worden voordat ze volle winst geeft. Wie meteen het volle bedrag verwacht, noemt een gezond project achterop.',
+            'Het eindresultaat zie je pas maanden na de verandering. Een voorlopend getal laat al in de eerste weken zien of mensen het nieuwe systeem echt gebruiken.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe bakker die in de eerste maanden nog weinig brood verkoopt. Die verkoop loopt op naarmate mensen hem leren kennen. Zou je meteen de volle omzet verwachten, dan lijkt de zaak steeds te falen.',
+            'Denk aan een weersvoorspelling met een barometer. Zakt de luchtdruk, dan weet je vroeg dat het gaat regenen. Dat is een voorlopend teken. De natte straat later is de achterlopende uitkomst die je al verwachtte.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'pnl',
+          title: 'De P&L-check',
+          teach: [
+            'Check de som tegen de resultatenrekening (P&L): tellen alle claims op tot € 2 miljoen maar bewogen de kostenregels € 0,8 miljoen, dan is een deel dubbel geteld of nooit geld geworden.\n\nBekijk de baten bij elke gate en portfolioreview: klopt de businesscase nog? Baten slijten als volume de nulmeting verschuift of mensen terugvallen.',
+            'Behandel een tekort aan baten als een budgetoverschrijding, met een tolerantie en escalatie, in plaats van als voetnoot. Waar experts over twisten: sommige directies tellen alleen besparingen die in de P&L zichtbaar zijn (hard savings); andere volgen ook vrijgekomen capaciteit. Scherpe vraag: “Waar in de P&L zien we dit terug, en in welke maand?”',
+          ],
+          why: [
+            'De P&L is de plek waar geld echt bewogen heeft. Wat daar niet in terug te vinden is, is een belofte of een rekensom, geen opbrengst.',
+            'Als een tekort in baten een voetnoot blijft, grijpt niemand in. Door het als overschrijding te behandelen komt het bij iemand met mandaat om te beslissen.',
+          ],
+          simpler: [
+            'Denk aan een spaarpot waar je zegt dat je honderd euro hebt bespaard. Pas als het geld echt op je bankrekening staat, telt het. Telt je bank minder dan jouw lijstje, dan klopt je lijstje niet.',
+            'Denk aan een lekkende emmer. Valt het peil toch onder het streepje, dan wacht je niet tot het leeg is. Je roept iemand erbij die erover gaat, net als bij een budget dat dreigt te worden overschreden.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Het batenregister van een kunststofverwerker over vorig jaar: het omstelproject claimt € 180k (vrijgekomen persuren), het OEE-project € 220k (minder stops op dezelfde persen) en het onderhoudsproject € 100k (minder storingen, deels dezelfde uren). Totaal: € 500k.\n\nDe controller laat de P&L zien: het overwerk op de persen daalde met € 260k. Er is geen extra volume verkocht, en het aantal mensen is gelijk gebleven.',
+            ask: 'Wat rapporteer je aan het MT, en wat verander je voor volgend jaar?',
+            reveal: 'Rapporteer € 260k als gerealiseerde harde besparing, en de rest van de claims als vrijgekomen capaciteit die nog geen geld is geworden, met de keuze die er geld van maakt (meer verkopen, of een ploeg schrappen). Wijs achteraf geen winnaar aan tussen de projecten.\n\nVoor volgend jaar: één thuis per baat, een verdeelsleutel die vastligt voordat projecten op dezelfde persen starten, de controller vanaf dag één in het register, en per baat een voorlopende indicator, zoals de persuren per week die verloren gaan aan omstellen en stops.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Het batenregister van een kunststofverwerker over vorig jaar: het omstelproject claimt € 180k (vrijgekomen persuren), het OEE-project € 220k (minder stops op dezelfde persen) en het onderhoudsproject € 100k (minder storingen, deels dezelfde uren). Totaal: € 500k.\n\nDe controller laat de P&L zien: het overwerk op de persen daalde met € 260k. Er is geen extra volume verkocht, en het aantal mensen is gelijk gebleven.',
-        ask: 'Wat rapporteer je aan het MT, en wat verander je voor volgend jaar?',
-        reveal: 'Rapporteer € 260k als gerealiseerde harde besparing, en de rest van de claims als vrijgekomen capaciteit die nog geen geld is geworden, met de keuze die er geld van maakt (meer verkopen, of een ploeg schrappen). Wijs achteraf geen winnaar aan tussen de projecten.\n\nVoor volgend jaar: één thuis per baat, een verdeelsleutel die vastligt voordat projecten op dezelfde persen starten, de controller vanaf dag één in het register, en per baat een voorlopende indicator, zoals de persuren per week die verloren gaan aan omstellen en stops.',
-      },
       said: 'Wat je hoort in portfolioreviews: “Elk project haalde zijn doel, maar de kosten van de fabriek bewogen niet.”',
       recall: [
         {
@@ -2009,6 +2188,21 @@ export default {
           options: ['Het grootste van de twee projecten de hele besparing laten claimen', 'Beide claims rapporteren en de directie achteraf laten kiezen', 'Vooraf afspreken wie eigenaar is van de baat, of een verdeelsleutel', 'Het project tellen dat als eerste klaar was'],
           answer: 'Vooraf afspreken wie eigenaar is van de baat, of een verdeelsleutel',
           why: 'Vooraf het thuis van een baat vastleggen voorkomt achteraf ruzie en opgeblazen totalen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je zet een batenregister op voor het portfolio van een fabriek. Wat past daarbij? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De claims van de projecten bij elkaar optellen zonder controle', 'Eén thuis per baat in het register', 'De som van de claims toetsen aan de P&L', 'Volgen tegen de aanloopcurve in plaats van het volle bedrag', 'De controller de definities laten aftekenen'],
+          answers: ['Eén thuis per baat in het register', 'De som van de claims toetsen aan de P&L', 'Volgen tegen de aanloopcurve in plaats van het volle bedrag', 'De controller de definities laten aftekenen'],
+          why: 'Een betrouwbaar register geeft elke baat één thuis, laat de controller de definities tekenen, volgt de aanloop en toetst de som aan de P&L. Ongecontroleerd optellen leidt tot dubbeltelling.',
+        },
+        {
+          q: 'Koppel elk begrip uit het baten volgen aan wat het betekent.',
+          kind: 'match',
+          pairs: [['Meerdere projecten claimen dezelfde euro', 'Dubbeltelling'], ['Baten groeien aan: een kwart in het eerste kwartaal', 'Aanloopcurve'], ['Het aandeel orders dat in het systeem wordt gepland', 'Voorlopende indicator'], ['De leverbetrouwbaarheid over het hele jaar', 'Achterlopende indicator']],
+          why: 'Dezelfde euro twee keer claimen is dubbeltelling, groeiende baten volg je tegen de aanloopcurve, wat eerst beweegt is voorlopend, en wat het eindresultaat toont is achterlopend.',
         },
       ],
       situation: {
@@ -2054,19 +2248,65 @@ export default {
           why: 'In hun database haalde zo’n 8,5% budget en planning, en zo’n 0,5% budget, planning én baten.',
         },
       ],
-      teach: [
-        'Businesscases voor grote investeringen beloven vaak meer dan ze waarmaken. De database van Bent Flyvbjerg (How Big Things Get Done, 2023, met Dan Gardner) telt zo’n 16.000 projecten: ruwweg 8,5% bleef binnen budget en planning, en zo’n 0,5% binnen budget, planning én baten.\n\nHij noemt dit de ijzeren wet (iron law): over budget, over tijd, onder de baten, keer op keer. Zijn data gaat vooral over grote projecten; ERP en capex op fabrieksniveau laten vaak een vergelijkbaar patroon zien, in mildere vorm.',
-        'Er zijn twee verklaringen. Optimisme (optimism bias): mensen verwachten oprecht dat het beter gaat dan het gaat, de planningsdrogreden (planning fallacy) die Kahneman en Tversky beschreven. Strategisch mooier voorstellen (strategic misrepresentation): bewust rooskleurige getallen, om goedkeuring te krijgen als afdelingen om dezelfde capex strijden.\n\nDe remedies verschillen. Het eerste vraagt betere methodes; het tweede prikkels en verantwoording, zoals een batenhouder die de case tekent.',
-        'Referentieklasseprognose (reference class forecasting), de buitenblik (outside view) van Kahneman zoals Flyvbjerg die toepast, beoordeelt een case op hoe vergelijkbare eerdere projecten het echt deden. Leverden je laatste vijf automatiseringsprojecten gemiddeld 60% van de beloofde baten, zeg dat dan en corrigeer de nieuwe case.\n\npm.plan leert het voor schattingen van tijd en kosten; hier gaat het om baten. Het Green Book van de Britse schatkist vraagt beoordelaars in dezelfde geest te corrigeren voor optimisme.',
-        'Toets een case bij de gate: wie schreef hem, en wie heeft baat bij goedkeuring? Welke aannames dragen de meeste waarde? Wat als de baat 30% lager is, of een half jaar later komt? Is er een batenhouder die tekent?\n\nHoud een evaluatie na de investering (post-investment review) 12 tot 18 maanden na de opstart: werkelijkheid tegen de case. Voed het resultaat in je referentieklasse; zonder evaluatie leert niemand, en komt volgend jaar hetzelfde optimisme terug.',
-        'De mensenkant: de case van een manager toetsen kan voelen als hem een leugenaar noemen. Breng het als methode, niet als wantrouwen: “We passen dezelfde correctie op elke case toe.”\n\nWaar experts over twisten: critici zoals Love en Ahiaga-Dagbui (2018) zeggen dat overschrijdingen vooral komen door scopewijzigingen en fouten onderweg, en trekken in twijfel hoe Flyvbjerg ze meet; hij antwoordt dat optimisme en strategisch mooier voorstellen achter die wijzigingen zitten. Scherpe vraag bij elke businesscase: “Hoe deden de laatste drie projecten zoals dit het in werkelijkheid?”',
+      parts: [
+        {
+          id: 'iron',
+          title: 'De ijzeren wet',
+          teach: [
+            'Businesscases voor grote investeringen beloven vaak meer dan ze waarmaken. De database van Bent Flyvbjerg (How Big Things Get Done, 2023, met Dan Gardner) telt zo’n 16.000 projecten: ruwweg 8,5% bleef binnen budget en planning, en zo’n 0,5% binnen budget, planning én baten. Hij noemt dit de ijzeren wet (iron law): over budget, over tijd, onder de baten, keer op keer.',
+            'Er zijn twee verklaringen. Optimisme (optimism bias): mensen verwachten oprecht dat het beter gaat dan het gaat. Strategisch mooier voorstellen (strategic misrepresentation): bewust rooskleurige getallen, om goedkeuring te krijgen als afdelingen om dezelfde capex strijden. De remedies verschillen: betere methodes tegen het eerste, prikkels en verantwoording tegen het tweede.',
+          ],
+          why: [
+            'Wie een voorstel schrijft, wil dat het gehaald wordt, en de beste verhalen krijgen het geld. Daardoor wint steeds de meest rooskleurige case, terwijl de gemiddelde uitkomst tegenvalt.',
+            'Bij oprecht optimisme helpt het mensen een betere methode te geven. Bij bewust mooi voorstellen helpt dat niet, want dan moet de prikkel veranderen.',
+          ],
+          simpler: [
+            'Denk aan een aannemer die altijd zegt dat de verbouwing in vier weken klaar is. Soms gelooft hij dat zelf, soms zegt hij het om de klus te krijgen. Voor jou, de klant, is het resultaat hetzelfde: het duurt langer.',
+            'Denk aan twee soorten fouten bij het rekenen. Een leerling die zich vergist weet het niet, en een die slim gokt doet het opzettelijk. De eerste leer je sommen, de tweede leer je dat het niet loont.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'outside',
+          title: 'De buitenblik',
+          teach: [
+            'Referentieklasseprognose (reference class forecasting), de buitenblik (outside view) van Kahneman zoals Flyvbjerg die toepast, beoordeelt een case op hoe vergelijkbare eerdere projecten het echt deden. Belooft een case € 200k per jaar en leverden je laatste automatiseringsprojecten gemiddeld 60% van wat ze beloofden, dan reken je met € 120k per jaar.',
+            'Gebruik daarvoor de eigen evaluaties of een externe set van vergelijkbare projecten, niet het gedetailleerde plan van dit ene project. Het Green Book van de Britse schatkist vraagt beoordelaars in dezelfde geest te corrigeren voor optimisme.',
+          ],
+          why: [
+            'Wie naar zijn eigen plan kijkt, ziet alle redenen waarom het zal lukken. Vergelijkbare projecten laten zien wat er gemiddeld gebeurt, ook al denkt niemand dat zijn project de uitzondering is.',
+            'Een percentage uit eerdere projecten is een feit en geen mening. Daarmee verandert de discussie van “geloof ik jou” in “wat gebeurde er de vorige keer”.',
+          ],
+          simpler: [
+            'Denk aan het inschatten hoe lang je over een reis doet. Kijk je naar je eigen plan, dan reken je op geen files. Kijk je naar hoe lang de vorige keren duurde, dan weet je wat echt gebeurt.',
+            'Denk aan een kok die een recept volgt maar de kookgids heeft zien mislukken bij tien anderen. Hij corrigeert vooraf, omdat de gids bij anderen steeds iets te mooi was, ook al verwacht hij zelf een goed gerecht.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'review',
+          title: 'Toetsen en leren',
+          teach: [
+            'Toets een case bij de gate: wie schreef hem, en wie heeft baat bij goedkeuring? Welke aannames dragen de meeste waarde? Wat als de baat 30% lager is, een half jaar later komt of de kosten hoger uitvallen? Is er een batenhouder die tekent?\n\nHoud een evaluatie na de investering (post-investment review) 12 tot 18 maanden na de opstart: werkelijkheid tegen de case. Voed het resultaat in je referentieklasse, anders komt volgend jaar hetzelfde optimisme terug.',
+            'De mensenkant: de case van een manager toetsen kan voelen als hem een leugenaar noemen. Breng het als methode, niet als wantrouwen: “We passen dezelfde correctie op elke case toe.” Waar experts over twisten: critici zeggen dat overschrijdingen vooral komen door scopewijzigingen onderweg; Flyvbjerg zegt dat optimisme daarachter zit.',
+          ],
+          why: [
+            'Een case die niet getest wordt, krijgt het voordeel van de twijfel. Stel je de vragen vooraf, dan ziet de directie welke aanname de hele waarde draagt.',
+            'Zonder terugkijken weet niemand hoe ver de beloftes van de werkelijkheid af zaten. Elke evaluatie vult de referentieklasse en maakt de volgende case beter te toetsen.',
+          ],
+          simpler: [
+            'Denk aan een huis kopen. Je vraagt wie de woning aanprijst en wat die ervan wint, en je laat een keuring doen. Een jaar later check je of het huis net zo is als beloofd, zodat je volgende keer scherper kiest.',
+            'Denk aan een collega die uitlegt dat je zijn werk steeds opnieuw moet controleren. Het voelt als wantrouwen. Zeg je dat je bij iedereen dezelfde controle doet, dan neemt niemand het persoonlijk.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'De investeringscommissie van een metaalgroep bekijkt een automatiseringscase van één fabriek: € 1,1 miljoen investering, € 400k per jaar besparing, dus een terugverdientijd van 2,75 jaar tegen een groepsnorm van 3 jaar.\n\nDe groepscontroller heeft de evaluaties van de laatste vier automatiseringsprojecten: gemiddeld leverden ze 65% van de beloofde besparing, en de besparing begon zo’n zes maanden later dan gepland.',
+            ask: 'Wat zou jij de commissie adviseren?',
+            reveal: 'Corrigeer de case met de referentieklasse: 65% van € 400k is € 260k per jaar, dus een terugverdientijd van 1,1 ÷ 0,26 = 4,2 jaar, plus de gebruikelijke zes maanden vertraging. Dat haalt de norm niet.\n\nWijs hem niet botweg af. Stuur hem terug met vragen: welke aannames dragen de besparing, kan het gefaseerd (eerst één cel), en wie tekent als batenhouder? Spreek af dat elke case voortaan dezelfde correctie krijgt, en plan de evaluatie van deze nu al.',
+          },
+          ask: ['r3', 'c0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'De investeringscommissie van een metaalgroep bekijkt een automatiseringscase van één fabriek: € 1,1 miljoen investering, € 400k per jaar besparing, dus een terugverdientijd van 2,75 jaar tegen een groepsnorm van 3 jaar.\n\nDe groepscontroller heeft de evaluaties van de laatste vier automatiseringsprojecten: gemiddeld leverden ze 65% van de beloofde besparing, en de besparing begon zo’n zes maanden later dan gepland.',
-        ask: 'Wat zou jij de commissie adviseren?',
-        reveal: 'Corrigeer de case met de referentieklasse: 65% van € 400k is € 260k per jaar, dus een terugverdientijd van 1,1 ÷ 0,26 = 4,2 jaar, plus de gebruikelijke zes maanden vertraging. Dat haalt de norm niet.\n\nWijs hem niet botweg af. Stuur hem terug met vragen: welke aannames dragen de besparing, kan het gefaseerd (eerst één cel), en wie tekent als batenhouder? Spreek af dat elke case voortaan dezelfde correctie krijgt, en plan de evaluatie van deze nu al.',
-      },
       said: 'Wat je hoort in investeringscommissies: “Deze is anders. We hebben hem echt heel goed doordacht.”',
       recall: [
         {
@@ -2094,6 +2334,21 @@ export default {
           options: ['Om te beslissen over de bonus van de projectmanager', 'Om de leverancier te beoordelen voor de volgende aanbesteding', 'Om het project opnieuw op te starten als de baten tegenvallen', 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases'],
           answer: 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases',
           why: 'Zo bouw je de referentieklasse op die de volgende businesscases realistischer maakt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je toetst bij de gate een businesscase voor een nieuwe lijn. Wat is een goede aanpak? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De case goedkeuren omdat de manager er zelf in gelooft', 'Vragen wie de case schreef en wie baat heeft bij goedkeuring', 'De referentieklasse overslaan omdat dit project uniek is', 'Vragen wat er gebeurt als de baat 30% lager uitvalt', 'Een batenhouder laten tekenen'],
+          answers: ['Vragen wie de case schreef en wie baat heeft bij goedkeuring', 'Vragen wat er gebeurt als de baat 30% lager uitvalt', 'Een batenhouder laten tekenen'],
+          why: 'Een goede toets kijkt naar wie baat heeft bij goedkeuring, test de gevoeligheid van de baat en eist een batenhouder. Geloof van de manager en “dit project is uniek” zijn juist de redenen waarom cases te mooi worden.',
+        },
+        {
+          q: 'Zet de stappen van een correctie met de buitenblik in de goede volgorde.',
+          kind: 'order',
+          items: ['Zoek vergelijkbare eerdere projecten, de referentieklasse', 'Bepaal hoeveel van de belofte ze gemiddeld haalden', 'Corrigeer de nieuwe case met dat percentage', 'Houd na de opstart een evaluatie en voed het resultaat terug'],
+          why: 'Je begint bij vergelijkbare projecten, bepaalt het gemiddelde dat zij haalden, corrigeert de nieuwe case daarmee, en voedt na de evaluatie het resultaat terug in de referentieklasse.',
         },
       ],
       situation: {

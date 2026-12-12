@@ -1802,17 +1802,63 @@ export default {
           why: 'The team leaves, attention moves, and the old way creeps back while nobody watches the number.',
         },
       ],
-      teach: [
-        'Output, outcome, benefit.\n\nOutput: what the project delivers, such as the readiness check going live. Outcome: the change in performance, such as cancellations dropping from 14% to 8%. Benefit: the measurable gain for the organisation, such as about 1,200 fewer wasted crew-days a year, worth €900k at €750 per crew-day.\n\nProjects deliver outputs; the line, the managers who run daily operations, owns outcomes and benefits.',
-        'Name the benefit owner before the project starts: a manager whose budget or KPI (key performance indicator) carries it, not the project lead, who leaves.\n\nAgree the baseline, the starting value and exactly how it is measured, before you start. How do you count a cancellation? Over which period? Are storm weeks in or out? Write it down and get the controller, the finance person who owns the numbers, to agree. Without it, every result becomes an argument about definitions.',
-        'Plan benefits tracking for 6–12 months after go-live, the day the change goes into use. The owner reviews the measure monthly; there is a check-in at 3 and 6 months; and there is a trigger: if the number slips past an agreed level two months in a row, the owner acts. Put this in the close-out plan, with names and dates, or it will not happen.',
-        'Be honest about attribution: how much of a change you can credit to your project. If cancellations dropped while a new contractor also started, you can’t claim it all.\n\nSay “we estimate 60–70% comes from the readiness check”, and show why. The cleanest evidence is a comparison: a region without the check over the same months. A board trusts a modest number it can defend more than a big one it can’t.',
-        'Boards are sceptical for good reason: large studies of projects find that benefits often fall short; the expert lesson of this topic looks at why. pm.land covers benefits for one project; this topic takes the programme and portfolio view.\n\nWhat you see when benefits leak: the project closes, the team moves on, and the old way creeps back within months. The sharp question at every close-out: “Who looks at this number next month, and what do they do if it slips?”',
+      parts: [
+        {
+          id: 'levels',
+          title: 'Output, outcome, benefit',
+          teach: [
+            'A project delivers three things you must keep apart. Output: what the project delivers, such as the readiness check going live. Outcome: the change in performance, such as cancellations dropping from 14% to 8%. Benefit: the measurable gain for the organisation, such as 800 fewer wasted crew-days a year, worth €400k at €500 per crew-day.',
+            'Projects deliver outputs; the line, the managers who run daily operations, owns outcomes and benefits.',
+          ],
+          why: [
+            'A system that is live earns no money yet. Only when people work differently because of it does performance change, and only then is there a gain you can count.',
+            'The project lead stops when the work is done. Whoever runs the daily work afterwards can make the outcome and benefit happen, or let it fade.',
+          ],
+          simpler: [
+            'Think of buying a new bike to get healthier. The bike itself is the output, that you really ride it to work and build fitness is the outcome, and fewer sick days is what your employer counts as a gain.',
+            'Think of a chef who designs a new recipe. Their work is done when the recipe is on paper. Whether the restaurant earns more depends on the cooks who really make it in the evenings.',
+          ],
+          ask: ['r2', 'r1'],
+        },
+        {
+          id: 'owner',
+          title: 'Benefit owner and baseline',
+          teach: [
+            'Name the benefit owner before the project starts: a manager whose budget or KPI (key performance indicator) carries it, not the project lead, who leaves.',
+            'Agree the baseline, the starting value and how you measure it, before you begin. How do you count a cancellation? Over which period? Do storm weeks count? Write it down and have the controller, the finance colleague in charge of the figures, sign it off. Without a baseline every result becomes a debate about definitions.',
+          ],
+          why: [
+            'A benefit needs someone who is still there afterwards and has a stake in it. The project lead is gone by then, and what nobody owns does not happen.',
+            'Whoever sets the starting value only afterwards will pick one that flatters the result. Fixed beforehand, nobody can argue about the outcome later.',
+          ],
+          simpler: [
+            'Think of moving house. Before you begin, you write down how many boxes there are, and who keeps the key to the new house afterwards. Otherwise nobody knows later what has changed or who has to arrange it.',
+            'Think of a scale in a diet. You note your starting weight and how you weigh, before you begin. Without that fixed start you cannot prove after months that anything has changed.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'follow',
+          title: 'Following up and attribution',
+          teach: [
+            'Plan the follow-up of the benefits for 6 to 12 months after go-live, the day the change goes into use. The owner looks at the figure monthly, there is a check-in after 3 and after 6 months, and there is a trigger: if the figure drops below an agreed level two months in a row, the owner steps in. Put this in the closure plan, with names and dates.',
+            'Be honest about attribution: how much of a change you may credit to your project. If cancellations fell while a new contractor also started, you cannot claim all of it. Say “we estimate 60 to 70% comes from the readiness check”, and show why; the strongest proof is a region without the check in the same months.',
+          ],
+          why: [
+            'After go-live everyone goes back to daily work, and the old way creeps back. Only a standing owner with a figure and a trigger stops the benefit from quietly disappearing.',
+            'Boards have often seen benefits fall short. A modest figure with proof is believed, while a big figure you cannot defend costs you your credit on everything else too.',
+          ],
+          simpler: [
+            'Think of a new exercise routine. If after the first week nobody checks in and you have no fixed moment to weigh in, you slide back into old habits. A date with a buddy holds the change in place.',
+            'Think of a child who starts doing better at school while a new teacher also arrives. Whoever says only their tutoring made the difference is overstating. More honest is to say which part probably came from the tutoring.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A changeover project at a manufacturer closed in March. Average changeover went from 90 to 45 minutes; the business case promised €300k a year. In September the CFO (chief financial officer) asks where the €300k is. You find two things: changeovers have crept back to 70 minutes, and the freed capacity was never used, because sales did not add volume and the weekend shift kept running.\n\nWhat you do: separate the two problems. The outcome slipped: that is for the operations manager, who restores the standard with a short audit and a monthly review. And even at 45 minutes there was no benefit, because freed capacity is only money when someone turns it into money. You put the choice to the MT: cut the weekend shift, or sell more volume, each with a number. Then you name one benefit owner, agree the measure with the controller, and book the €300k only once that decision is made. You tell the CFO this directly, without defending the old business case.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A changeover project at a manufacturer closed in March. Average changeover went from 90 to 45 minutes; the business case promised €300k a year. In September the CFO (chief financial officer) asks where the €300k is. You find two things: changeovers have crept back to 70 minutes, and the freed capacity was never used, because sales did not add volume and the weekend shift kept running.\n\nWhat you do: separate the two problems. The outcome slipped: that is for the operations manager, who restores the standard with a short audit and a monthly review. And even at 45 minutes there was no benefit, because freed capacity is only money when someone turns it into money. You put the choice to the MT: cut the weekend shift, or sell more volume, each with a number. Then you name one benefit owner, agree the measure with the controller, and book the €300k only once that decision is made. You tell the CFO this directly, without defending the old business case.',
-      },
       said: 'What you hear in projects: “The project is closed. So who is watching the number now?”',
       recall: [
         {
@@ -1840,6 +1886,21 @@ export default {
           options: ['An estimated share with the reasoning, such as 60–70%', 'Claim the whole drop, since the project caused most of it', 'Claim nothing, to be on the safe side', 'Let finance decide what to say about the result'],
           answer: 'An estimated share with the reasoning, such as 60–70%',
           why: 'A defended range is credible; a full claim gets picked apart.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A project for a new planning tool starts next month. What belongs to be fixed before the start? Select all that apply.',
+          kind: 'all',
+          options: ['A bonus for the project lead if the project finishes on time', 'A benefit owner whose budget or KPI carries the benefit', 'The final figure of the benefits, which becomes known after go-live', 'The baseline, with how you measure the starting value', 'A check-in after 3 and after 6 months'],
+          answers: ['A benefit owner whose budget or KPI carries the benefit', 'The baseline, with how you measure the starting value', 'A check-in after 3 and after 6 months'],
+          why: 'Benefit owner, baseline and follow-up moments are fixed in advance. The project lead’s bonus says nothing about benefits, and the final figure can only be measured after go-live.',
+        },
+        {
+          q: 'A manager sums up what a readiness check delivers. Match each example to the right term.',
+          kind: 'match',
+          pairs: [['The readiness check goes live', 'Output'], ['Cancellations drop from 14% to 8%', 'Outcome'], ['800 fewer wasted crew-days a year, worth €400k', 'Benefit'], ['The number of cancellations per month before the start', 'Baseline']],
+          why: 'Going live is what the project delivers, the drop in cancellations is the change in performance, the crew-days in money are the benefit, and the figure beforehand is the baseline.',
         },
       ],
       situation: {
@@ -1886,17 +1947,74 @@ export default {
           why: 'A system is an enabler; the benefit only appears when people work differently with it.',
         },
       ],
-      teach: [
-        'A benefits map shows how a programme’s deliverables lead to its goals. John Ward and Elizabeth Daniel at Cranfield call it a benefits dependency network; Gerald Bradley’s version is similar.\n\nRead it from right to left: objectives (why), benefits (measurable gains), business changes (new ways of working) and enablers (what the projects deliver, such as a system module or a training course).',
-        'Build it backwards. Start at the objective and ask: which benefit shows we got there? What must people do differently for that benefit? What do they need to be able to do it?\n\nAn enabler without a line to a benefit is a candidate to cut, or a link is missing. A benefit without a business change behind it is a wish.',
-        'Put dis-benefits on the map too: negative effects someone feels, such as planners losing their own spreadsheets or operators scanning more. Give each one an owner, or it turns into resistance.\n\nFor each benefit, MSP suggests a benefits profile: one page with the description, owner, measure, baseline, target, when it is expected and what it depends on.',
-        'Separate intermediate benefits, which show early (more orders planned on time), from end benefits, which come later (lower stock, better on-time delivery). Track the intermediate ones to learn early whether the chain works.\n\npm.land treats benefits for one project. The map earns its place in programmes, where many enablers feed a few end benefits.',
-        'What experts argue about: maps can grow into wall-sized posters nobody reads. Many practitioners keep them to one page with three to five end benefits.\n\nWhat you see when a map works: a board that asks about business changes, not just about system go-lives. A sharp question for every benefit on the map: “Which business change does this depend on, and who has to make it?”',
+      parts: [
+        {
+          id: 'read',
+          title: 'What a benefits map is',
+          teach: [
+            'A benefits map shows how what a programme delivers leads to its goals. John Ward and Elizabeth Daniel of Cranfield call it a benefits dependency network.\n\nRead it from right to left: goals (why), benefits (measurable gain), business changes (new ways of working) and enablers (what the projects deliver, such as a system module or a training).',
+          ],
+          why: [
+            'A system on its own changes nothing. Only when people work differently does a benefit arise, so between what you build and what you want to achieve there is always a change in behaviour.',
+          ],
+          simpler: [
+            'Think of a route map from your goal back to your start. The goal is the destination, the benefits are the landmarks that show you are nearly there, the changes are the roads you must take, and the enablers are the car and the fuel.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'backwards',
+          title: 'Building it backwards',
+          teach: [
+            'Build it backwards. Start at the goal and ask: by which benefit will we see that we are there? What must people do differently for that benefit? What do they need to be able to do that?\n\nAn enabler with no line to a benefit is a candidate for scrapping, or a link is missing. A benefit with no business change behind it is a wish.',
+          ],
+          why: [
+            'If you start at the enablers, you build what you had already planned and look for a use afterwards. Reasoning back from the goal shows what is really needed and what is superfluous.',
+          ],
+          simpler: [
+            'Think of planning a birthday party. You start with how the party should be, and then ask what you must arrange for that. A tent that goes with nothing can be scrapped, and a party without guests stays a wish.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'negative',
+          title: 'Negative benefits and the profile',
+          teach: [
+            'Put every dis-benefit on the map too: a downside someone feels, such as planners who lose their own spreadsheets or operators who have to scan more. Give each an owner, otherwise it turns into resistance.',
+            'For each benefit MSP recommends a benefits profile: one A4 with the description, owner, measure, baseline, target, when it is expected and what it depends on.',
+          ],
+          why: [
+            'People who give something up without anyone noticing start to resist. A downside with an owner becomes a point you can talk about and soften.',
+            'A profile forces you to write down everything you will later need to measure the benefit. What cannot be filled in now has not been thought through yet.',
+          ],
+          simpler: [
+            'Think of a new street rule for waste bins. Many people like the cleaner street, but whoever now has to walk further feels a downside. Write it down, name who takes it on, and you avoid complaints later.',
+            'Think of a passport for each benefit. One page says what it is, whose it is, how you measure it and where it comes from. That way nobody can say later that they did not know.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'phases',
+          title: 'Interim and end benefits',
+          teach: [
+            'Tell interim benefits, which show early (more orders planned on time), from end benefits, which come later (lower stock, better delivery reliability). Follow the interim benefits to learn early whether the chain works.\n\nA drop in stock from €3.0 to €2.5 million is €0.5 million of cash, one-off. If the controller puts the cost of holding stock at 10% a year, the factory also saves 10% × €0.5 million = €50k a year.',
+            'Where experts disagree: maps can grow into wall-sized posters that nobody reads. Many practitioners keep them to one A4, with three to five end benefits.\n\nA sharp question for each benefit: “Which business change does this depend on, and who has to make it?”',
+          ],
+          why: [
+            'End benefits show only after months, but interim benefits show within weeks whether the chain works. That lets you adjust before it is too late.',
+            'A one-off drop in stock is money you get once, the costs you no longer pay come back year after year. Whoever mixes them up promises too much.',
+          ],
+          simpler: [
+            'Think of planting a seed. The first shoot is an interim benefit: a sign that it works. The harvest comes later and is the end benefit. Whoever watches the shoot knows sooner whether the vegetable garden will make it.',
+            'Think of selling your old car. You get the sale price once, but the insurance and tax you no longer pay stay saved year after year. Those are two different kinds of gain.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'An ERP programme at a metal parts plant has the objective “free up more than €1M of cash”. Merijn builds the map with the supply chain manager, from right to left.\n\nEnd benefits: stock from €6.0M to €4.8M, and on-time delivery from 82% to 92%. Business changes: planners plan weekly on the system’s material proposals, the warehouse counts a part of the stock every day (cycle counting) instead of once a year, and buyers order on system proposals. Enablers: the planning module, a cleaned item master, training and a new planning procedure. Dis-benefits: buyers lose some freedom, and operators scan every pallet.\n\nThe working: the stock drop is €1.2M of cash, once. The controller puts the yearly cost of holding stock at 15% of its value, so the plant also saves 0.15 × €1.2M = €180k a year. The supply chain manager owns both end benefits.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An ERP programme at a metal parts plant has the objective “free up more than €1M of cash”. Merijn builds the map with the supply chain manager, from right to left.\n\nEnd benefits: stock from €6.0M to €4.8M, and on-time delivery from 82% to 92%. Business changes: planners plan weekly on the system’s material proposals, the warehouse counts a part of the stock every day (cycle counting) instead of once a year, and buyers order on system proposals. Enablers: the planning module, a cleaned item master, training and a new planning procedure. Dis-benefits: buyers lose some freedom, and operators scan every pallet.\n\nThe working: the stock drop is €1.2M of cash, once. The controller puts the yearly cost of holding stock at 15% of its value, so the plant also saves 0.15 × €1.2M = €180k a year. The supply chain manager owns both end benefits.',
-      },
       said: 'What you hear in IT-led programmes: “The benefit is real-time data.”',
       recall: [
         {
@@ -1924,6 +2042,21 @@ export default {
           options: ['A negative effect of the change that someone feels', 'A benefit that turned out smaller than planned', 'A cost line of the project in the business case', 'A benefit claimed by two projects at the same time'],
           answer: 'A negative effect of the change that someone feels',
           why: 'Dis-benefits are real consequences for people; owning them early reduces resistance.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You are making the benefits map for a programme. What belongs on it? Select all that apply.',
+          kind: 'all',
+          options: ['The day planning of the projects', 'The business changes between enablers and benefits', 'The budget of the projects per quarter', 'The dis-benefits, with an owner'],
+          answers: ['The business changes between enablers and benefits', 'The dis-benefits, with an owner'],
+          why: 'A benefits map shows how enablers lead through business changes to benefits and goals, and includes the dis-benefits. Day planning and quarterly budget belong in the projects’ plan.',
+        },
+        {
+          q: 'Put the steps for building a benefits map in the right order.',
+          kind: 'order',
+          items: ['The goal', 'The benefits that show you are there', 'The business changes needed for them', 'The enablers that make that possible'],
+          why: 'You build it backwards: first the goal, then which benefit shows it, which change that benefit needs, and only then which enablers are needed for it.',
         },
       ],
       situation: {
@@ -1969,19 +2102,65 @@ export default {
           why: 'Several projects working on the same cost line tend to claim the same euro.',
         },
       ],
-      teach: [
-        'A benefits register is one list for the whole portfolio: every benefit with its project or projects, owner, measure, baseline, target, expected profile over time and the actual result. The controller agrees the definitions.\n\nIt shows the board in one place what was promised, what is coming in, and what is late. Without it, each project reports its own success story.',
-        'Double counting happens when several projects claim the same euro: the changeover, OEE and maintenance projects all claim the same freed press hours. The rule: each benefit has one home, and a shared benefit is split by a key agreed before the start.\n\nCheck the sum against the P&L, the profit and loss account: if all claims add up to €2M but the cost lines moved €0.8M, part was double counted or never turned into money.',
-        'Benefits ramp up rather than jumping to full on day one, for example 25% in the first quarter, 50% in the second, full from the third. Track actuals against that ramp-up, not against the full number.\n\nA leading indicator moves first and tells you early whether the chain works, such as the share of orders planned in the system. A lagging indicator shows the end result later, such as stock or on-time delivery.',
-        'Review benefits at every gate and portfolio review: does the business case still hold? Benefits erode when volume changes the baseline or people slip back. pm.close shows how to normalise for volume and separate your own effect.\n\nTreat a benefit shortfall like a budget overrun, with a tolerance and escalation, instead of a footnote.',
-        'What experts argue about: some boards only count savings visible in the P&L (hard savings); others also track freed capacity and soft gains, which pm.land explains. Many practitioners say benefits tracking is the most neglected step in portfolio management.\n\nA sharp question for every benefit in the register: “Where in the P&L will we see this, and in which month?”',
+      parts: [
+        {
+          id: 'register',
+          title: 'The benefits register',
+          teach: [
+            'A benefits register is one list for the whole portfolio: each benefit with the project or projects, owner, measure, baseline, target, the expected course over time and the actual result. The controller signs off the definitions. It shows the board in one place what was promised, what is coming in and what is behind.',
+            'Double counting arises when several projects claim the same euro: the changeover, OEE and maintenance projects all claim the same freed-up press hours. The rule: each benefit has one home, and a shared benefit is split with a key agreed before the start.',
+          ],
+          why: [
+            'Without a register every project tells its own success story and the sum does not add up. One list with signed-off definitions makes the figures of projects comparable.',
+            'Splitting a shared benefit after the result is known turns into a fight over who deserves the gain. A key agreed in advance makes it a matter of arithmetic instead of negotiation.',
+          ],
+          simpler: [
+            'Think of a shared shopping list for the whole family. If everything is on one list, you see what is already there and what is missing. If everyone writes their own, you buy milk three times.',
+            'Think of two neighbours who both say they trimmed the hedge, while there is one hedge. Agree beforehand whose hedge it is, otherwise the same work counts twice and both ask for the payment.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'rampup',
+          title: 'Ramp-up and indicators',
+          teach: [
+            'Benefits build up instead of being full on day one, for example 25% in the first quarter, 50% in the second, full from the third. Track reality against that ramp-up, not against the full amount.\n\nA benefit of €120k a year is €30k a quarter: so in year one 7.5 + 15 + 30 + 30 = €82.5k.',
+            'A leading indicator moves first and tells you early whether the chain works, such as the share of orders planned in the system. A lagging indicator shows the end result later, such as stock or delivery reliability.',
+          ],
+          why: [
+            'A change must first bed in before it gives full gain. Whoever expects the full amount at once calls a healthy project late.',
+            'You see the end result only months after the change. A leading figure shows within the first weeks whether people really use the new system.',
+          ],
+          simpler: [
+            'Think of a new baker who sells little bread in the first months. Sales climb as people get to know the shop. If you expected the full turnover at once, the business would always seem to be failing.',
+            'Think of a weather forecast with a barometer. If the air pressure falls, you know early it will rain. That is a leading sign. The wet street later is the lagging result you already expected.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'pnl',
+          title: 'The P&L check',
+          teach: [
+            'Check the sum against the profit and loss account (P&L): if all claims add up to €2 million but the cost lines moved €0.8 million, then part was counted twice or never became money.\n\nLook at the benefits at each gate and portfolio review: does the business case still hold? Benefits wear off when volume shifts the baseline or people fall back.',
+            'Treat a shortfall in benefits as a budget overrun, with a tolerance and escalation, instead of as a footnote. Where experts disagree: some boards count only savings visible in the P&L (hard savings); others also track freed-up capacity. A sharp question: “Where in the P&L do we see this, and in which month?”',
+          ],
+          why: [
+            'The P&L is where money has really moved. What cannot be found there is a promise or a calculation, not a return.',
+            'If a shortfall in benefits stays a footnote, nobody steps in. Treating it as an overrun brings it to someone with the mandate to decide.',
+          ],
+          simpler: [
+            'Think of a piggy bank where you say you saved a hundred euros. Only when the money is really in your bank account does it count. If your bank shows less than your list, your list is wrong.',
+            'Think of a leaking bucket. If the level drops below the mark, you do not wait until it is empty. You call someone in charge, just like with a budget that threatens to be overrun.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'The benefits register of a plastics processor for last year: the changeover project claims €180k (freed press hours), the OEE project €220k (fewer stops on the same presses) and the maintenance project €100k (fewer breakdowns, partly the same hours). Total: €500k.\n\nThe controller shows the P&L: overtime on the presses fell by €260k. No extra volume was sold, and headcount is unchanged.',
+            ask: 'What do you report to the MT, and what do you change for next year?',
+            reveal: 'Report €260k as the realised hard saving, and the remaining claims as freed capacity not yet turned into money, with the choice that would turn it into money (sell more, or cut a shift). Don’t pick a winner among the projects in hindsight.\n\nFor next year: one home per benefit, a split key agreed before projects start on the same presses, the controller in the register from day one, and a leading indicator per benefit, such as weekly press hours lost to changeovers and stops.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The benefits register of a plastics processor for last year: the changeover project claims €180k (freed press hours), the OEE project €220k (fewer stops on the same presses) and the maintenance project €100k (fewer breakdowns, partly the same hours). Total: €500k.\n\nThe controller shows the P&L: overtime on the presses fell by €260k. No extra volume was sold, and headcount is unchanged.',
-        ask: 'What do you report to the MT, and what do you change for next year?',
-        reveal: 'Report €260k as the realised hard saving, and the remaining claims as freed capacity not yet turned into money, with the choice that would turn it into money (sell more, or cut a shift). Don’t pick a winner among the projects in hindsight.\n\nFor next year: one home per benefit, a split key agreed before projects start on the same presses, the controller in the register from day one, and a leading indicator per benefit, such as weekly press hours lost to changeovers and stops.',
-      },
       said: 'What you hear in portfolio reviews: “Each project hit its target, but the plant’s costs didn’t move.”',
       recall: [
         {
@@ -2009,6 +2188,21 @@ export default {
           options: ['Let the larger of the two projects claim the whole saving', 'Report both claims and let the board decide afterwards', 'Agree before the start who owns the benefit, or a split key', 'Count the project that happened to finish first'],
           answer: 'Agree before the start who owns the benefit, or a split key',
           why: 'Deciding the home of a benefit in advance avoids arguments and inflated totals afterwards.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You set up a benefits register for a factory portfolio. What fits? Select all that apply.',
+          kind: 'all',
+          options: ['Adding the claims of the projects together without a check', 'One home per benefit in the register', 'Testing the sum of the claims against the P&L', 'Tracking against the ramp-up instead of the full amount', 'Having the controller sign off the definitions'],
+          answers: ['One home per benefit in the register', 'Testing the sum of the claims against the P&L', 'Tracking against the ramp-up instead of the full amount', 'Having the controller sign off the definitions'],
+          why: 'A reliable register gives each benefit one home, has the controller sign the definitions, tracks the ramp-up and tests the sum against the P&L. Adding up unchecked leads to double counting.',
+        },
+        {
+          q: 'Match each term from following up benefits to what it means.',
+          kind: 'match',
+          pairs: [['Several projects claim the same euro', 'Double counting'], ['Benefits build up: a quarter in the first quarter', 'Ramp-up'], ['The share of orders planned in the system', 'Leading indicator'], ['Delivery reliability over the whole year', 'Lagging indicator']],
+          why: 'Claiming the same euro twice is double counting, growing benefits are tracked against the ramp-up, what moves first is leading, and what shows the end result is lagging.',
         },
       ],
       situation: {
@@ -2054,19 +2248,65 @@ export default {
           why: 'In their database about 8.5% met budget and time, and about 0.5% met budget, time and benefits.',
         },
       ],
-      teach: [
-        'Business cases for big investments tend to promise more than they deliver. Bent Flyvbjerg’s database (How Big Things Get Done, 2023, with Dan Gardner) holds about 16,000 projects: some 8.5% met budget and time, and about 0.5% met budget, time and benefits.\n\nHe calls this the iron law: over budget, over time, under benefits, over and over again. His data is mostly large projects; plant-level ERP and capex often show a similar pattern, in milder form.',
-        'There are two explanations. Optimism bias: people genuinely expect things to go better than they do, the planning fallacy Kahneman and Tversky described. Strategic misrepresentation: rosy numbers on purpose, to win approval when departments compete for the same capex.\n\nThe cures differ. The first needs better methods; the second needs incentives and accountability, such as a benefit owner who signs the case.',
-        'Reference class forecasting, Kahneman’s outside view as applied by Flyvbjerg, judges a case by how similar past projects actually did. If your last five automation projects delivered on average 60% of the promised benefits, say so and correct the new case.\n\npm.plan teaches it for estimates of time and cost; here it is for benefits. The UK Treasury’s Green Book asks appraisers to adjust for optimism bias in the same spirit.',
-        'Challenge a case at the gate: who wrote it, and who gains from approval? Which assumptions carry most of the value? What happens if the benefit is 30% lower, or six months later? Is there a benefit owner who signs?\n\nHold a post-investment review 12–18 months after start-up: actual against the case. Feed the result into your reference class; without it nobody learns, and the same optimism returns next year.',
-        'The people side: challenging a manager’s case can feel like calling him a liar. Frame it as method, not distrust: “We apply the same correction to every case.”\n\nWhat experts argue about: critics such as Love and Ahiaga-Dagbui (2018) say overruns come mostly from scope changes and errors during the project, and question how Flyvbjerg measures them; he replies that bias and misrepresentation sit behind those changes. A sharp question for any business case: “How did the last three projects like this one actually do?”',
+      parts: [
+        {
+          id: 'iron',
+          title: 'The iron law',
+          teach: [
+            'Business cases for big investments often promise more than they deliver. The database of Bent Flyvbjerg (How Big Things Get Done, 2023, with Dan Gardner) counts some 16,000 projects: roughly 8.5% stayed within budget and schedule, and about 0.5% within budget, schedule and benefits. He calls this the iron law: over budget, over time, under benefits, again and again.',
+            'There are two explanations. Optimism bias: people sincerely expect things to go better than they do. Strategic misrepresentation: deliberately rosy figures, to win approval when departments compete for the same capex. The remedies differ: better methods against the first, incentives and accountability against the second.',
+          ],
+          why: [
+            'Whoever writes a proposal wants it approved, and the best stories win the money. So the rosiest case keeps winning, while the average outcome disappoints.',
+            'With sincere optimism it helps to give people a better method. With deliberate flattering it does not, because then the incentive must change.',
+          ],
+          simpler: [
+            'Think of a builder who always says the renovation will be done in four weeks. Sometimes they believe it themselves, sometimes they say it to win the job. For you, the client, the result is the same: it takes longer.',
+            'Think of two kinds of mistakes in sums. A pupil who errs does not know it, and one who bluffs does it on purpose. You teach the first the sums, you teach the second that it does not pay.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'outside',
+          title: 'The outside view',
+          teach: [
+            'Reference class forecasting, the outside view of Kahneman as Flyvbjerg applies it, judges a case by how comparable earlier projects really did. If a case promises €200k a year and your last automation projects delivered on average 60% of what they promised, you work with €120k a year.',
+            'Use for this your own evaluations or an external set of comparable projects, not the detailed plan of this one project. The Green Book of the British Treasury asks assessors in the same spirit to correct for optimism.',
+          ],
+          why: [
+            'Whoever looks at their own plan sees all the reasons why it will work. Comparable projects show what happens on average, even though nobody thinks their project is the exception.',
+            'A percentage from earlier projects is a fact, not an opinion. It changes the discussion from “do I believe you” into “what happened last time”.',
+          ],
+          simpler: [
+            'Think of estimating how long a journey takes. If you look at your own plan, you count on no traffic jams. If you look at how long the previous trips took, you know what really happens.',
+            'Think of a cook who follows a recipe but has seen the cookbook fail for ten others. They correct beforehand, because the book was a bit too flattering for others each time, although they expect a good dish themselves.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'review',
+          title: 'Testing and learning',
+          teach: [
+            'Test a case at the gate: who wrote it, and who gains from approval? Which assumptions carry the most value? What if the benefit is 30% lower, comes half a year later or the cost comes out higher? Is there a benefit owner who signs?\n\nHold a post-investment review 12 to 18 months after start-up: reality against the case. Feed the result into your reference class, otherwise the same optimism returns next year.',
+            'The people side: testing a manager’s case can feel like calling them a liar. Present it as method, not distrust: “We apply the same correction to every case.” Where experts disagree: critics say overruns come mostly from scope changes along the way; Flyvbjerg says optimism sits behind those.',
+          ],
+          why: [
+            'A case that is not tested gets the benefit of the doubt. If you ask the questions beforehand, the board sees which assumption carries the whole value.',
+            'Without looking back, nobody knows how far the promises were from reality. Each review fills the reference class and makes the next case easier to test.',
+          ],
+          simpler: [
+            'Think of buying a house. You ask who is promoting the property and what they gain, and you have a survey done. A year later you check whether the house is as promised, so you choose more sharply next time.',
+            'Think of a colleague who finds it insulting that you keep checking their work. It feels like distrust. If you say you do the same check for everyone, nobody takes it personally.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'The capex committee of a metal group reviews an automation case from one plant: €1.1M investment, €400k a year in savings, so a payback of 2.75 years against a group hurdle of 3 years.\n\nThe group controller has the post-investment reviews of the last four automation projects: on average they delivered 65% of the promised savings, and the savings started about six months later than planned.',
+            ask: 'What would you advise the committee?',
+            reveal: 'Correct the case with the reference class: 65% of €400k is €260k a year, so a payback of 1.1 ÷ 0.26 = 4.2 years, plus the usual six months of delay. That misses the hurdle.\n\nDon’t reject it outright. Send it back with questions: which assumptions carry the savings, can it be phased (one cell first), and who signs as benefit owner? Agree that every case from now on gets the same correction, and plan the post-investment review for this one now.',
+          },
+          ask: ['r3', 'c0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The capex committee of a metal group reviews an automation case from one plant: €1.1M investment, €400k a year in savings, so a payback of 2.75 years against a group hurdle of 3 years.\n\nThe group controller has the post-investment reviews of the last four automation projects: on average they delivered 65% of the promised savings, and the savings started about six months later than planned.',
-        ask: 'What would you advise the committee?',
-        reveal: 'Correct the case with the reference class: 65% of €400k is €260k a year, so a payback of 1.1 ÷ 0.26 = 4.2 years, plus the usual six months of delay. That misses the hurdle.\n\nDon’t reject it outright. Send it back with questions: which assumptions carry the savings, can it be phased (one cell first), and who signs as benefit owner? Agree that every case from now on gets the same correction, and plan the post-investment review for this one now.',
-      },
       said: 'What you hear at capex committees: “This one is different. We’ve thought it through really carefully.”',
       recall: [
         {
@@ -2094,6 +2334,21 @@ export default {
           options: ['To decide on the bonus of the project manager', 'To assess the supplier for the next tender', 'To restart the project if the benefits come in too low', 'To compare actual with promised and feed future cases'],
           answer: 'To compare actual with promised and feed future cases',
           why: 'It builds the reference class that makes the next business cases more realistic.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You test a business case for a new line at the gate. What is a good approach? Select all that apply.',
+          kind: 'all',
+          options: ['Approve the case because the manager believes in it', 'Ask who wrote the case and who gains from approval', 'Skip the reference class because this project is unique', 'Ask what happens if the benefit comes out 30% lower', 'Have a benefit owner sign'],
+          answers: ['Ask who wrote the case and who gains from approval', 'Ask what happens if the benefit comes out 30% lower', 'Have a benefit owner sign'],
+          why: 'A good test looks at who gains from approval, tests how sensitive the benefit is and requires a benefit owner. The manager’s belief and “this project is unique” are exactly why cases get too rosy.',
+        },
+        {
+          q: 'Put the steps of a correction with the outside view in the right order.',
+          kind: 'order',
+          items: ['Find comparable earlier projects, the reference class', 'Work out how much of the promise they delivered on average', 'Correct the new case with that percentage', 'Hold a review after start-up and feed the result back'],
+          why: 'You start with comparable projects, work out the average they delivered, correct the new case with it, and after the review feed the result back into the reference class.',
         },
       ],
       situation: {

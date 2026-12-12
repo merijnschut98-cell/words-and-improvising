@@ -502,7 +502,7 @@ export default {
       id: 'b31',
       topic: 'benefits',
       level: 1,
-      source: { lesson: 'pm.portfolio.benefits', quote: 'en er is een trigger: zakt het getal twee maanden achter elkaar voorbij een afgesproken niveau, dan grijpt de eigenaar in.' },
+      source: { lesson: 'pm.portfolio.benefits', quote: 'zakt het getal twee maanden achter elkaar onder een afgesproken niveau, dan grijpt de eigenaar in' },
       kind: 'gap',
       q: 'Vul het ontbrekende getal in.',
       text: 'Een batenhouder grijpt in als een maandcijfer twee maanden achter elkaar onder de 92% zakt. In de eerste zes maanden na de livegang is het 94, 91, 93, 90, 89 en 95. De trigger gaat af na maand ___.',
@@ -514,7 +514,7 @@ export default {
       id: 'b32',
       topic: 'benefits',
       level: 1,
-      source: { lesson: 'pm.portfolio.benefits', quote: 'Het sterkste bewijs is een vergelijking: een regio zonder de check in dezelfde maanden.' },
+      source: { lesson: 'pm.portfolio.benefits', quote: 'het sterkste bewijs is een regio zonder de check in dezelfde maanden' },
       kind: 'order',
       q: 'Een trainingsprogramma moet de fouten op een inpaklijn verminderen. Zet dit bewijs dat de training de daling veroorzaakte op volgorde, van zwakst naar sterkst.',
       items: [
@@ -639,7 +639,7 @@ export default {
       id: 'b39',
       topic: 'benefits',
       level: 4,
-      source: { lesson: 'pm.portfolio.realism', quote: 'Het eerste vraagt betere methodes; het tweede prikkels en verantwoording, zoals een batenhouder die de case tekent.' },
+      source: { lesson: 'pm.portfolio.realism', quote: 'De remedies verschillen: betere methodes tegen het eerste, prikkels en verantwoording tegen het tweede.' },
       kind: 'match',
       q: 'Drie businesscases bij een investeringscommissie laten verschillende problemen zien. Koppel elk aan de remedie die het best past.',
       pairs: [
