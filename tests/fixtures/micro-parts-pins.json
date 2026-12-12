@@ -1643,6 +1643,36 @@
       "positive",
       "reserve",
       "enough"
+    ],
+    "eng.mechanics.forces": [
+      "weight",
+      "moment",
+      "balance",
+      "kinds",
+      "lift",
+      "motor"
+    ],
+    "eng.mechanics.stress": [
+      "sigma",
+      "strain",
+      "modulus",
+      "stiff",
+      "shape",
+      "rod"
+    ],
+    "eng.mechanics.bending": [
+      "moment",
+      "section",
+      "torsion",
+      "deflect",
+      "check"
+    ],
+    "eng.mechanics.calccheck": [
+      "fem",
+      "mises",
+      "bc",
+      "singular",
+      "hand"
     ]
   }
 }

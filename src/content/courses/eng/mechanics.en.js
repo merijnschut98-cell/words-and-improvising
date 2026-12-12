@@ -5,10 +5,6 @@ export default {
     {
       id: 'eng.mechanics.forces',
       gist: 'Weight is mass × 9.81 m/s² and a moment is force × arm; dynamic and impact loads can be a multiple of the static weight.',
-      pictures: [
-        { id: 'eng.mechanics.forces.loads', after: 3, alt: 'Table of three kinds of load with an example of each: static, dynamic and impact.' },
-        { id: 'eng.mechanics.forces.moment', after: 'example', alt: 'Flow of the worked example: weight 490 N, moment at the wall 196 Nm, and 392 Nm with the motor out at 0.8 m.' },
-      ],
       title: 'Force, weight and torque',
       pre: [
         {
@@ -18,17 +14,99 @@ export default {
           why: 'Weight = mass × 9.81 m/s²: 100 × 9.81 = 981 N, about 1 kN.',
         },
       ],
-      teach: [
-        'Force is a push or a pull, measured in newtons (N). Mass is how much material there is, in kilograms. Weight is the force gravity puts on a mass: mass × 9.81 m/s². So a 100 kg crate pulls on its hook with about 981 N; engineers round to “1 kN per 100 kg” (a kilonewton, kN, is 1,000 N).\n\nDrawings and data sheets give loads, the forces a part must carry, in N or kN.',
-        'Torque is a turning force: force × lever arm, the distance from the turning point to where the force acts. Pushing 200 N on a wrench 0.25 m long gives 50 Nm (newton-metres).\n\nDouble the arm and you need half the force for the same torque. Bolts are tightened to a set torque, motors deliver torque at their shaft, and a gearbox trades speed for torque: slower out, more torque.',
-        'A part that doesn’t move is in equilibrium: all its forces and torques balance out. That simple rule lets engineers work out what each support, bolt or bearing carries.\n\nA load exactly in the middle of a beam on two supports puts half its weight on each. Move it close to one support and that support takes nearly all of it. The total stays the same; the split changes.',
-        'Loads come in kinds, and each has a familiar example. A static load is constant, like a tank on its legs. A dynamic load changes over time, like a press stroke or a vibrating motor. An impact load is a sudden blow: a dropped load, an emergency stop.\n\nDynamic and impact loads can be several times the static weight. Designers multiply the weight by a dynamic factor, often somewhere between 1.1 and 2. When someone says “it only weighs 200 kg”, ask how it is loaded.',
-        'Lifting gear such as slings, shackles (U-shaped links closed by a pin) and hoists carries a working load limit (WLL): the maximum load it may lift in normal use, on a tag or stamped on the part. The breaking load is several times higher, typically 4 to 7 times, but that margin is not yours to use.\n\nA common mistake: forgetting the sling angle: with two legs spread 120° apart, each leg carries the full load. On the floor, ask: where is the WLL tag, and who checked the angle?',
+      parts: [
+        {
+          id: 'weight',
+          title: 'Mass, weight and the newton',
+          teach: [
+            'Force is a push or a pull, measured in newtons (N). Mass is how much material there is, in kilograms. Weight is the force gravity puts on a mass: mass × 9.81 m/s². So a 100 kg crate pulls on its hook with about 981 N; engineers round to “1 kN per 100 kg” (a kilonewton, kN, is 1,000 N).\n\nDrawings and data sheets give loads, the forces a part must carry, in N or kN.',
+          ],
+          why: [
+            'The earth pulls on every kilogram with the same force, about 9.81 N. Double the mass gives double the pull. Weight is therefore a force that grows with the mass, not a property of the material.',
+          ],
+          simpler: [
+            'Think of a shopping bag. What is inside is the amount of stuff: the mass. How hard the bag pulls on your hand is the weight. On the moon the same stuff is in it, but it pulls much less.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'moment',
+          title: 'Moment: force times arm',
+          teach: [
+            'Torque is a turning force: force × lever arm, the distance from the turning point to where the force acts. Pushing 200 N on a wrench 0.25 m long gives 50 Nm (newton-metres).\n\nDouble the arm and you need half the force for the same torque. Bolts are tightened to a set torque, motors deliver torque at their shaft, and a gearbox trades speed for torque: slower out, more torque.',
+          ],
+          why: [
+            'A lever multiplies your force. At the end of a long arm you push less hard for the same turning effect. The turning effect depends on how far from the pivot you push, not only on how hard.',
+          ],
+          simpler: [
+            'Think of a door. Push close to the hinges and it takes a lot of force. Push at the edge, by the handle, and it opens easily. The further from the pivot, the less force you need.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'balance',
+          title: 'Equilibrium: what does each support carry?',
+          teach: [
+            'A part that doesn’t move is in equilibrium: all its forces and torques balance out. That simple rule lets engineers work out what each support, bolt or bearing carries.\n\nA load exactly in the middle of a beam on two supports puts half its weight on each. Move it close to one support and that support takes nearly all of it. The total stays the same; the split changes.',
+          ],
+          why: [
+            'When something does not move, all forces push and pull exactly against each other. What pushes the load down, the supports must together push up. How that is shared between the supports follows from where the load sits.',
+          ],
+          simpler: [
+            'Think of a plank that you carry with a friend, with a heavy bucket on it. With the bucket in the middle, you both feel the same. With the bucket close to you, you feel almost all of it and your friend almost nothing.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'kinds',
+          title: 'Static, dynamic and impact',
+          teach: [
+            'Loads come in kinds, and each has a familiar example. A static load is constant, like a tank on its legs. A dynamic load changes over time, like a press stroke or a vibrating motor. An impact load is a sudden blow: a dropped load, an emergency stop.\n\nDynamic and impact loads can be several times the static weight. Designers multiply the weight by a dynamic factor, often somewhere between 1.1 and 2. When someone says “it only weighs 200 kg”, ask how it is loaded.',
+          ],
+          why: [
+            'A load that arrives suddenly has no time to build up gently: the part must catch it all at once. A varying load pushes again and again. The same mass can load a part far harder than a still one.',
+          ],
+          simpler: [
+            'Think of a bucket of water. Holding it still is calm. When it starts swinging, you feel extra pull all the time. Let it drop a little and catch it, and you feel a jolt much bigger than its weight.',
+          ],
+          pictures: [
+            {
+              id: 'eng.mechanics.forces.loads',
+              alt: 'Table of three kinds of load with an example of each: static, dynamic and impact.',
+            },
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'lift',
+          title: 'Lifting gear and working load',
+          teach: [
+            'Lifting gear such as slings, shackles (U-shaped links closed by a pin) and hoists carries a working load limit (WLL): the maximum load it may lift in normal use, on a tag or stamped on the part. The breaking load is several times higher, typically 4 to 7 times, but that margin is not yours to use.\n\nA common mistake: forgetting the sling angle: with two legs spread 120° apart, each leg carries the full load. On the floor, ask: where is the WLL tag, and who checked the angle?',
+          ],
+          why: [
+            'A slanted sling leg must pull sideways as well as up. The more slanted the leg, the harder it has to pull to carry the load. That is why each leg carries more than its own share of the weight.',
+          ],
+          simpler: [
+            'Think of a hammock between trees. Hang it tight and the ropes pull much harder on the trees than when it sags deeply. Slings that stand wide apart are loaded harder in the same way than the load alone suggests.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'motor',
+          title: 'A motor on the wall',
+          pictures: [
+            {
+              id: 'eng.mechanics.forces.moment',
+              alt: 'Flow of the worked example: weight 490 N, moment at the wall 196 Nm, and 392 Nm with the motor out at 0.8 m.',
+            },
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A 50 kg motor is mounted on a wall bracket, with its centre 0.4 m from the wall. Weight: 50 × 9.81 = 490 N. The turning moment at the wall: 490 N × 0.4 m = 196 Nm, and the top bolts take that as tension, a pull.\n\nA redesign moves the motor out to 0.8 m: the moment doubles to 392 Nm, with the same motor. Because the motor vibrates, the engineer also applies a factor for the dynamic load on top. The weight didn’t change; the lever arm and the way it’s loaded did.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A 50 kg motor is mounted on a wall bracket, with its centre 0.4 m from the wall. Weight: 50 × 9.81 = 490 N. The turning moment at the wall: 490 N × 0.4 m = 196 Nm, and the top bolts take that as tension, a pull.\n\nA redesign moves the motor out to 0.8 m: the moment doubles to 392 Nm, with the same motor. Because the motor vibrates, the engineer also applies a factor for the dynamic load on top. The weight didn’t change; the lever arm and the way it’s loaded did.',
-      },
       said: 'What engineers say: “It’s only fifty kilos, but it hangs eight hundred mil out and it vibrates. Check the bolts.”',
       recall: [
         {
@@ -40,26 +118,75 @@ export default {
           why: '250 × 9.81 = 2,452.5 N.',
         },
         {
-          q: 'A technician pushes with 150 N at the end of a 0.4 m wrench, at right angles to it. What torque does that give, in Nm?',
-          number: 60,
-          tolerance: 0.5,
-          unit: 'Nm',
-          hint: 'Torque is the force times the length of the lever arm.',
-          why: 'Torque = force × arm = 150 × 0.4 = 60 Nm.',
+          q: 'A bolt must be tightened to 60 Nm. The fitter picks a wrench that is twice as long. What is true?',
+          options: [
+            'The moment on the bolt becomes twice as big',
+            'They need twice as much force',
+            'Nothing changes, because the moment does not depend on the wrench',
+            'They reach the same moment with about half the force',
+          ],
+          answer: 'They reach the same moment with about half the force',
+          why: 'Moment is force times arm. With an arm twice as long, half the force is enough for the same moment.',
         },
         {
-          q: 'A beam rests on two supports 2 m apart. A load of 6 kN sits exactly in the middle; ignore the beam’s own weight. What force does each support carry, in kN?',
-          number: 3,
-          tolerance: 0.05,
-          unit: 'kN',
-          hint: 'With the load exactly in the middle, both supports carry the same share.',
-          why: 'A load in the middle splits equally: 6 / 2 = 3 kN per support.',
+          q: 'A beam rests on two supports. A heavy load sits close to the left support. What happens to the forces on the supports?',
+          options: [
+            'The left support carries almost the whole load, the right one almost nothing',
+            'Both supports keep carrying half of the load',
+            'The right support carries the most, because it sits at a greater distance',
+            'Together they carry less than the load, because the beam carries part itself',
+          ],
+          answer: 'The left support carries almost the whole load, the right one almost nothing',
+          why: 'Together the supports must carry the whole load. With the load close to one support, that one carries almost all of it; the total stays the same.',
         },
         {
           q: 'A press hits a part once every second, all day. What kind of load is that on the press frame?',
           options: ['Static', 'Dynamic', 'No load', 'Only a weight load'],
           answer: 'Dynamic',
           why: 'The load changes with every stroke; repeated changing loads are dynamic.',
+        },
+        {
+          q: 'A crew lifts a machine part with a two-leg sling. Which questions belong in a good check beforehand? Select all that apply.',
+          kind: 'all',
+          options: [
+            'What is the working load limit (WLL) on the label?',
+            'How many kWh does the hoist use per year?',
+            'What angle is there between the two legs?',
+            'How old is the paint on the hook?',
+            'Who checked the label and the angle?',
+            'How heavy is the load that hangs on it?',
+          ],
+          answers: [
+            'What is the working load limit (WLL) on the label?',
+            'What angle is there between the two legs?',
+            'Who checked the label and the angle?',
+            'How heavy is the load that hangs on it?',
+          ],
+          why: 'The working load on the label and the angle of the legs decide what the slings carry, and someone must have checked that. Energy use and paint say nothing about the carrying capacity.',
+        },
+        {
+          q: 'Put the steps in order to judge whether a wall bracket can take a vibrating motor.',
+          kind: 'order',
+          items: [
+            'Work out the weight of the motor',
+            'Multiply the weight by the distance to the wall: that is the moment',
+            'Add a dynamic factor on top for the vibration',
+            'Compare the result with what the bolts and the wall can take',
+          ],
+          why: 'You start with the weight, turn it into a moment with the arm, count the vibration and compare the result with what the fixing can take.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each quantity to its unit.',
+          kind: 'match',
+          pairs: [
+            ['Mass', 'Kilogram (kg)'],
+            ['Weight, a force', 'Newton (N)'],
+            ['Moment', 'Newton metre (Nm)'],
+            ['A thousand newtons', 'Kilonewton (kN)'],
+          ],
+          why: 'Mass is measured in kilograms, a force like weight in newtons, a moment in newton metres, and a thousand newtons is a kilonewton.',
         },
       ],
       situation: {
@@ -74,12 +201,30 @@ export default {
       },
       sayIt: 'Explain to a production supervisor in 60 seconds the difference between mass, weight and torque.',
       terms: [
-        { term: 'Newton', def: 'Unit of force (N); 100 kg weighs about 1,000 N, or 1 kN.' },
-        { term: 'Torque', def: 'Turning force: force × lever arm, in Nm.' },
-        { term: 'Equilibrium', def: 'All forces and torques on a part that doesn’t move balance out; used to work out what each support carries.' },
-        { term: 'Static load', def: 'A load that stays constant, like a tank on its legs.' },
-        { term: 'Dynamic load', def: 'A load that changes over time; can be several times the static weight.' },
-        { term: 'Working load limit (WLL)', def: 'The maximum load lifting gear may carry in normal use, marked on the gear.' },
+        {
+          term: 'Newton',
+          def: 'Unit of force (N); 100 kg weighs about 1,000 N, or 1 kN.',
+        },
+        {
+          term: 'Torque',
+          def: 'Turning force: force × lever arm, in Nm.',
+        },
+        {
+          term: 'Equilibrium',
+          def: 'All forces and torques on a part that doesn’t move balance out; used to work out what each support carries.',
+        },
+        {
+          term: 'Static load',
+          def: 'A load that stays constant, like a tank on its legs.',
+        },
+        {
+          term: 'Dynamic load',
+          def: 'A load that changes over time; can be several times the static weight.',
+        },
+        {
+          term: 'Working load limit (WLL)',
+          def: 'The maximum load lifting gear may carry in normal use, marked on the gear.',
+        },
       ],
     },
     {
@@ -90,22 +235,98 @@ export default {
       pre: [
         {
           q: 'Two rods of the same diameter, one steel and one aluminium, carry the same pulling force. Both stay elastic. Which stretches more?',
-          options: ['The aluminium rod', 'The steel rod', 'Both stretch exactly the same', 'Neither: elastic means no stretch'],
+          options: [
+            'The aluminium rod',
+            'The steel rod',
+            'Both stretch exactly the same',
+            'Neither: elastic means no stretch',
+          ],
           answer: 'The aluminium rod',
           why: 'Aluminium is about a third as stiff as steel (E about 70,000 against 210,000 MPa), so it stretches about three times as much.',
         },
       ],
-      teach: [
-        'Stress is force per area: σ = F / A. The area is the cross-section: the surface you would see if you sawed the part straight through. Stress is in N/mm², which is the same as MPa (megapascal). A 10 kN pull on a rod with a 100 mm² cross-section gives 100 MPa.\n\nStress, not force, decides whether a part fails: the same force is harmless on a thick bar and fatal on a thin one.',
-        'Strain is how much a part stretches relative to its length: ε = ΔL / L, the change in length divided by the original length. A 1,000 mm bar that gets 0.5 mm longer has a strain of 0.0005.\n\nUp to a limit, metals behave like a spring: pull harder and they stretch more, let go and they spring back. That is the elastic range.',
-        'In the elastic range, stress = E × strain. E, Young’s modulus, is the stiffness of the material itself: about 210,000 MPa (210 GPa) for steel, 70,000 for aluminium, 2,000 to 3,000 for many plastics.\n\nSo under the same stress, aluminium stretches three times as much as steel, and plastic about a hundred times as much. E barely changes between grades: a cheap steel and an expensive one have almost the same E.',
-        'Stiffness and strength are different things. Stiffness is how much a part deflects, bends or stretches, under load; strength is how much load it takes before it bends permanently or breaks.\n\nHigh-strength steel is much stronger than mild steel, the common low-carbon structural steel, but just as stiff: the same E. If a frame flexes too much, a stronger grade won’t help; more material or a better shape will.',
-        'Shape matters as much as material. The bending stiffness of a beam rises with its height cubed: a beam twice as tall is eight times stiffer. That is why beams are I-shaped and why a tube beats a solid rod of the same weight.\n\nIn practice you see it as a frame that shakes when the machine runs, or a dial gauge needle that moves when someone leans on the table. The sharp question: is this about breaking, or about moving?',
+      parts: [
+        {
+          id: 'sigma',
+          title: 'Stress: force per area',
+          teach: [
+            'Stress is force per area: σ = F / A. The area is the cross-section: the surface you would see if you sawed the part straight through. Stress is in N/mm², which is the same as MPa (megapascal). A 10 kN pull on a rod with a 100 mm² cross-section gives 100 MPa.\n\nStress, not force, decides whether a part fails: the same force is harmless on a thick bar and fatal on a thin one.',
+          ],
+          why: [
+            'The same force spreads over the area of the cross-section. When that area is small, every bit of material carries a lot and it fails there. So force per area decides, not force alone.',
+          ],
+          simpler: [
+            'Think of stiletto heels. Someone on stilettos sinks through a soft floor, while an elephant on broad feet does not, although the elephant is far heavier. The same force on a small area is much harder on the material than spread over a large area.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'strain',
+          title: 'Strain and the elastic range',
+          teach: [
+            'Strain is how much a part stretches relative to its length: ε = ΔL / L, the change in length divided by the original length. A 1,000 mm bar that gets 0.5 mm longer has a strain of 0.0005.\n\nUp to a limit, metals behave like a spring: pull harder and they stretch more, let go and they spring back. That is the elastic range.',
+          ],
+          why: [
+            'Metal is made of atoms held together by forces, like balls with springs between them. Pull a little and the springs stretch and pull back when you let go. Only with too much do the atoms slide past each other.',
+          ],
+          simpler: [
+            'Think of a rubber band. Pull it gently and it springs back when you let go. Pull it far too hard and it stays slack or snaps. Metal does the same, only you need a much bigger force.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'modulus',
+          title: 'E: the stiffness of the material',
+          teach: [
+            'In the elastic range, stress = E × strain. E, Young’s modulus, is the stiffness of the material itself: about 210,000 MPa (210 GPa) for steel, 70,000 for aluminium, 2,000 to 3,000 for many plastics.\n\nSo under the same stress, aluminium stretches three times as much as steel, and plastic about a hundred times as much. E barely changes between grades: a cheap steel and an expensive one have almost the same E.',
+          ],
+          why: [
+            'E depends on how firmly the atoms hold together: the stiffer that bond, the less you can pull them apart. All steels are mostly iron, so E stays almost the same, even when the steel gets stronger.',
+          ],
+          simpler: [
+            'Think of a steel wire and a rubber cord of the same thickness. Hang the same weight on both and the rubber cord stretches much further. The material itself is floppier. That is what E says: how stiff the material is, apart from its shape.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'stiff',
+          title: 'Stiffness is not strength',
+          teach: [
+            'Stiffness and strength are different things. Stiffness is how much a part deflects, bends or stretches, under load; strength is how much load it takes before it bends permanently or breaks.\n\nHigh-strength steel is much stronger than mild steel, the common low-carbon structural steel, but just as stiff: the same E. If a frame flexes too much, a stronger grade won’t help; more material or a better shape will.',
+          ],
+          why: [
+            'Stiffness is about the elastic range: how much a part gives before anything permanent happens. Strength is about the edge of that range. A stronger grade moves that edge, but not the slope, and so not the stiffness.',
+          ],
+          simpler: [
+            'Think of a ruler sticking out over the edge of a table. It does not break, but it sags under a small eraser. A ruler made of stronger material sags just as far. Stand it on its edge and it hardly sags.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'shape',
+          title: 'Shape counts as much',
+          teach: [
+            'Shape matters as much as material. The bending stiffness of a beam rises with its height cubed: a beam twice as tall is eight times stiffer. That is why beams are I-shaped and why a tube beats a solid rod of the same weight.\n\nIn practice you see it as a frame that shakes when the machine runs, or a dial gauge needle that moves when someone leans on the table. The sharp question: is this about breaking, or about moving?',
+          ],
+          why: [
+            'When bending, the outer layers are stretched or squeezed most and the middle hardly at all. Material far from the middle does most of the work. So a tall section is stiffer than a flat one with the same steel.',
+          ],
+          simpler: [
+            'Think of a stack of paper. As loose sheets they bend with almost no force. Glue them into a thick stack and it feels stiff. The same amount of material, but taller: that is where the stiffness comes from.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'rod',
+          title: 'Tie rod: steel versus aluminium',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'A steel tie rod, a rod that only carries a pull, of Ø20 mm (20 mm diameter) has a cross-section of 314 mm². It carries 31.4 kN: stress = 31,400 / 314 = 100 MPa. Strain = 100 / 210,000 = 0.000476. Over its 2,000 mm length that is 0.95 mm of stretch.\n\nThe same rod in aluminium: 100 / 70,000 × 2,000 = 2.86 mm. Both are well below their yield strength, the stress where they would start to bend for good (assuming structural steel and a structural aluminium alloy such as 6082), so both are strong enough.\n\nBut if the rod holds a machine alignment, the aluminium version moves three times as much. The question was never only “will it break?”, but also “how much will it move?”',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A steel tie rod, a rod that only carries a pull, of Ø20 mm (20 mm diameter) has a cross-section of 314 mm². It carries 31.4 kN: stress = 31,400 / 314 = 100 MPa. Strain = 100 / 210,000 = 0.000476. Over its 2,000 mm length that is 0.95 mm of stretch.\n\nThe same rod in aluminium: 100 / 70,000 × 2,000 = 2.86 mm. Both are well below their yield strength, the stress where they would start to bend for good (assuming structural steel and a structural aluminium alloy such as 6082), so both are strong enough.\n\nBut if the rod holds a machine alignment, the aluminium version moves three times as much. The question was never only “will it break?”, but also “how much will it move?”',
-      },
       said: 'What engineers say: “Strength isn’t the issue, it’s stiffness. High-tensile steel won’t help; we need a deeper section.”',
       recall: [
         {
@@ -117,24 +338,80 @@ export default {
           why: '20,000 N / 400 mm² = 50 N/mm² = 50 MPa.',
         },
         {
-          q: 'A steel bar (E = 210,000 MPa) of 3,000 mm long carries a stress of 210 MPa and stays elastic. How much does it stretch, in mm?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'mm',
-          hint: 'Strain is stress divided by E; multiply the strain by the length.',
-          why: 'Strain = 210 / 210,000 = 0.001; 0.001 × 3,000 mm = 3 mm.',
+          q: 'A fitter pulls a steel bar a little and lets go: it springs all the way back to its old length. What does that tell you?',
+          options: [
+            'The stress stayed within the elastic range',
+            'The stress went above yield and the steel recovered',
+            'The bar did not stretch, because steel is too stiff to stretch',
+            'The bar has become stiffer from the pulling',
+          ],
+          answer: 'The stress stayed within the elastic range',
+          why: 'Springing back is the sign of the elastic range. Above yield, part of the deformation stays, even when you let go.',
         },
         {
           q: 'A steel machine frame deflects too much under load, but nothing breaks. What helps?',
-          options: ['Swap to high-strength steel of the same dimensions', 'Make the section taller or add stiffeners', 'Paint it to protect against corrosion damage', 'Tighten all the frame bolts a lot harder than before'],
+          options: [
+            'Swap to high-strength steel of the same dimensions',
+            'Make the section taller or add stiffeners',
+            'Paint it to protect against corrosion damage',
+            'Tighten all the frame bolts a lot harder than before',
+          ],
           answer: 'Make the section taller or add stiffeners',
           why: 'All steels have about the same E; only more material in the right place adds stiffness.',
         },
         {
           q: 'A beam is made twice as tall, with the same width and material. What happens to its bending stiffness?',
-          options: ['It doubles', 'It becomes four times as large', 'It becomes eight times as large', 'It stays the same, as only the width counts'],
+          options: [
+            'It doubles',
+            'It becomes four times as large',
+            'It becomes eight times as large',
+            'It stays the same, as only the width counts',
+          ],
           answer: 'It becomes eight times as large',
           why: 'Bending stiffness rises with height cubed: 2 × 2 × 2 = 8.',
+        },
+        {
+          q: 'Which statements about E, the modulus of elasticity, are true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Steel has a higher E than aluminium',
+            'A stronger steel has a much higher E',
+            'At the same stress, plastic stretches far more than steel',
+            'E tells you how stiff the material itself is',
+            'E is the force a part can carry before it breaks',
+          ],
+          answers: [
+            'Steel has a higher E than aluminium',
+            'At the same stress, plastic stretches far more than steel',
+            'E tells you how stiff the material itself is',
+          ],
+          why: 'E is the stiffness of the material: steel is stiffer than aluminium and much stiffer than plastic. E hardly changes between steels, and the load capacity is a different property.',
+        },
+        {
+          q: 'An aluminium tie rod passes the strength check with room to spare. What is the best next question before it replaces a steel rod that keeps a machine aligned?',
+          kind: 'best',
+          options: [
+            'Is the yield strength of the alloy high enough for this load?',
+            'Can the rod be thicker, so the stress gets even lower?',
+            'How far does the rod stretch, now that aluminium is about three times as floppy?',
+            'Does aluminium have a fatigue limit, like steel?',
+          ],
+          answer: 'How far does the rod stretch, now that aluminium is about three times as floppy?',
+          close: 'Can the rod be thicker, so the stress gets even lower?',
+          why: 'The strength is already checked. What remains is the stiffness: with a third of the E, the rod stretches three times as far. A thicker rod can help, but you only know whether you need one once you know the stretch.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it describes.',
+          kind: 'match',
+          pairs: [
+            ['Strength', 'How much load a part takes before it deforms permanently or breaks'],
+            ['Stiffness', 'How little a part bends or stretches under load'],
+            ['Stress', 'The force per area of the cross-section'],
+            ['Strain', 'The stretch relative to the original length'],
+          ],
+          why: 'Strength is about the limit where something deforms permanently or breaks, stiffness about how much it gives, stress about force per area and strain about stretch relative to length.',
         },
       ],
       situation: {
@@ -149,12 +426,30 @@ export default {
       },
       sayIt: 'Explain the difference between stiffness and strength to a project manager in 60 seconds.',
       terms: [
-        { term: 'Stress', def: 'Force per area, in N/mm² or MPa.' },
-        { term: 'Cross-section', def: 'The surface you would see if you sawed a part straight through; its area carries the load.' },
-        { term: 'Strain', def: 'Stretch relative to the original length: ΔL / L.' },
-        { term: 'Young’s modulus', def: 'E: the stiffness of a material, stress divided by strain in the elastic range; about 210,000 MPa for steel.' },
-        { term: 'Stiffness', def: 'How little a part deflects under load; set by the material’s E and the part’s shape.' },
-        { term: 'Strength', def: 'How much load a part takes before it bends permanently or breaks.' },
+        {
+          term: 'Stress',
+          def: 'Force per area, in N/mm² or MPa.',
+        },
+        {
+          term: 'Cross-section',
+          def: 'The surface you would see if you sawed a part straight through; its area carries the load.',
+        },
+        {
+          term: 'Strain',
+          def: 'Stretch relative to the original length: ΔL / L.',
+        },
+        {
+          term: 'Young’s modulus',
+          def: 'E: the stiffness of a material, stress divided by strain in the elastic range; about 210,000 MPa for steel.',
+        },
+        {
+          term: 'Stiffness',
+          def: 'How little a part deflects under load; set by the material’s E and the part’s shape.',
+        },
+        {
+          term: 'Strength',
+          def: 'How much load a part takes before it bends permanently or breaks.',
+        },
       ],
     },
     {
@@ -164,53 +459,164 @@ export default {
       pre: [
         {
           q: 'A flat steel bar, 60 mm wide and 20 mm thick, bends easily when you load it on its flat side, but hardly when you stand it on its edge. Why?',
-          options: ['On edge, the bar is taller in the load direction', 'On edge, the steel is harder because it was rolled that way', 'On edge, the load is shared by more of the supports', 'It is the same bar, so it only feels stiffer'],
+          options: [
+            'On edge, the bar is taller in the load direction',
+            'On edge, the steel is harder because it was rolled that way',
+            'On edge, the load is shared by more of the supports',
+            'It is the same bar, so it only feels stiffer',
+          ],
           answer: 'On edge, the bar is taller in the load direction',
           why: 'Bending strength rises with the height squared and stiffness with the height cubed; on edge the height in the load direction is 60 mm instead of 20 mm.',
         },
       ],
-      teach: [
-        'Most machine parts don’t simply get pulled; they bend or twist. A bending moment is the turning effect that bends a beam: force × distance. A cantilever, a beam fixed at one end and free at the other, like a wall bracket, has its largest bending moment at the wall: 2 kN at 0.5 m gives 1 kNm.\n\nThat is why brackets crack at the wall or at the first weld, not at the tip.',
-        'Bending stress is σ = M / W: the bending moment divided by the section modulus W, a number that says how well a cross-section resists bending. For a rectangle W = b × h² / 6 (b the width, h the height in the load direction); for a solid round shaft W ≈ 0.1 × d³.\n\nWork in N and mm: a moment in Nm × 1,000 gives Nmm, and Nmm / mm³ gives MPa. Most hand calculation errors are unit errors.',
-        'Torsion is twisting: a shaft that drives a pump carries the motor torque. The shear stress, the stress that tries to slide layers of material past each other, is τ = T / Wp, with Wp ≈ 0.2 × d³ for a solid shaft.\n\nBecause d is cubed, a slightly thicker shaft helps a lot: from 40 to 50 mm, the stress drops to about half. A torsional fatigue crack often runs at 45° along the shaft, like a spiral.',
-        'Deflection is how far a beam moves under load. For a cantilever with a load at the tip, δ = F × L³ / (3 × E × I). I is the moment of inertia (more exactly the second moment of area), the section’s resistance to bending deflection: b × h³ / 12 for a rectangle.\n\nLength is cubed too: a bracket twice as long deflects eight times as much. A camera arm or a sensor mount usually fails on deflection long before stress matters.',
-        'In practice an engineer checks three things: stress against the yield strength with a safety factor, deflection against what the function allows (often a fraction of a millimetre for alignment), and fatigue if the load varies.\n\nWhat you can ask without doing the sums: where is the largest moment, which way is the profile turned, and did the change make the part longer or thinner? Those three questions catch most of the surprises.',
+      parts: [
+        {
+          id: 'moment',
+          title: 'Bending moment at the fixed end',
+          teach: [
+            'Most machine parts don’t simply get pulled; they bend or twist. A bending moment is the turning effect that bends a beam: force × distance. A cantilever, a beam fixed at one end and free at the other, like a wall bracket, has its largest bending moment at the wall: 2 kN at 0.5 m gives 1 kNm.\n\nThat is why brackets crack at the wall or at the first weld, not at the tip.',
+          ],
+          why: [
+            'A load at the free end pulls with a long arm on the place where the beam is fixed. That place takes all the turning effect. That is where the moment is largest and where it cracks.',
+          ],
+          simpler: [
+            'Think of a wall shelf with books. The weight hangs at the far end, but the shelf is loaded hardest where it meets the wall. If it is overloaded, it breaks at the wall, not at the books.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'section',
+          title: 'Bending stress and section modulus',
+          teach: [
+            'Bending stress is σ = M / W: the bending moment divided by the section modulus W, a number that says how well a cross-section resists bending. For a rectangle W = b × h² / 6 (b the width, h the height in the load direction); for a solid round shaft W ≈ 0.1 × d³.\n\nWork in N and mm: a moment in Nm × 1,000 gives Nmm, and Nmm / mm³ gives MPa. Most hand calculation errors are unit errors.',
+          ],
+          why: [
+            'When bending, the outer fibres do the hardest work and the middle hardly any. A tall section puts material far from the middle, where it carries the most. That is why the height counts squared in the section modulus.',
+          ],
+          simpler: [
+            'Think of a piece of cardboard. Lay it flat between stacks of books and it sags. Fold the edges up into a kind of roof and it holds much more. Material far from the middle makes a section stronger against bending.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'torsion',
+          title: 'Torsion: a shaft that twists',
+          teach: [
+            'Torsion is twisting: a shaft that drives a pump carries the motor torque. The shear stress, the stress that tries to slide layers of material past each other, is τ = T / Wp, with Wp ≈ 0.2 × d³ for a solid shaft.\n\nBecause d is cubed, a slightly thicker shaft helps a lot: from 40 to 50 mm, the stress drops to about half. A torsional fatigue crack often runs at 45° along the shaft, like a spiral.',
+          ],
+          why: [
+            'When twisting, one layer of the shaft turns relative to the next, most at the outside. A thicker shaft has more material further from the middle, and those effects multiply. So the diameter counts to the third power.',
+          ],
+          simpler: [
+            'Think of a washcloth that you wring out. The cloth at the outside turns furthest, the cloth in the middle hardly at all. A shaft is the same: the outer layer gets the most stress, so a slightly thicker shaft helps a lot.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'deflect',
+          title: 'Deflection: the length counts most',
+          teach: [
+            'Deflection is how far a beam moves under load. For a cantilever with a load at the tip, δ = F × L³ / (3 × E × I). I is the moment of inertia (more exactly the second moment of area), the section’s resistance to bending deflection: b × h³ / 12 for a rectangle.\n\nLength is cubed too: a bracket twice as long deflects eight times as much. A camera arm or a sensor mount usually fails on deflection long before stress matters.',
+          ],
+          why: [
+            'A longer beam has a longer lever, so a bigger moment. That moment bends every little piece a bit, and those small angles add up over the whole length. Both effects grow with the length, together to the third power.',
+          ],
+          simpler: [
+            'Think of a long fishing rod. Hold it out with a weight at the end and the tip sags much further than with a short rod. A longer overhang has a much bigger effect than you would expect.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'check',
+          title: 'What does an engineer check?',
+          teach: [
+            'In practice an engineer checks three things: stress against the yield strength with a safety factor, deflection against what the function allows (often a fraction of a millimetre for alignment), and fatigue if the load varies.\n\nWhat you can ask without doing the sums: where is the largest moment, which way is the profile turned, and did the change make the part longer or thinner? Those three questions catch most of the surprises.',
+          ],
+          why: [
+            'A part can fail in three ways: the stress goes above the limit, it bends too much, or a varying load grows a crack. Each check catches one of those ways, and none covers the others.',
+          ],
+          simpler: [
+            'An inspector does not only ask whether a bridge will collapse. They also look at whether it sags too much and whether cracks have formed after years. Each question fits its own kind of failure, and only together do they give the full picture.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A steel bracket of S235, a flat strip 20 mm wide and 60 mm high, sticks out 500 mm from a column and carries 2 kN at its tip. The moment at the column is 1,000,000 Nmm. With a section modulus of 12,000 mm³ the bending stress is 83 MPa. S235 only guarantees 225 MPa yield strength at 20 mm thickness: a safety factor of 2.7.\n\nDuring a modification a fitter mounts the same strip flat, 60 mm wide and 20 mm high, because it fits better. The section modulus is then a third: 4,000 mm³. The bending stress comes out at 250 MPa and the deflection becomes nine times as big.',
+            ask: 'Can the strip stay like this, and what do you ask the fitter?',
+            reveal: 'No. At 250 MPa the stress is above the yield strength of 225 MPa: the strip bends permanently. The safety factor of 2.7 has dropped below 1.\n\nSame strip, same load, turned 90°: only the height in the load direction changed. Ask why the strip was turned, who reviewed that change and whether it can go back on its edge. If that does not fit, choose another section with the same height.',
+          },
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A steel bracket of S235, a flat bar 20 mm wide and 60 mm tall, sticks out 500 mm from a column and carries 2 kN at its tip. The moment at the column: 2,000 N × 500 mm = 1,000,000 Nmm. W = 20 × 60² / 6 = 12,000 mm³, so σ = 1,000,000 / 12,000 = 83 MPa. S235 only guarantees 225 MPa yield at 20 mm thickness, so the safety factor is 225 / 83 = 2.7 against yield.\n\nDuring a rebuild a fitter mounts the same bar flat, 60 mm wide and 20 mm tall, because it fits better.',
-        ask: 'What is the bending stress with the bar mounted flat, and what happens to the bracket?',
-        reveal: 'W = 60 × 20² / 6 = 4,000 mm³, so σ = 1,000,000 / 4,000 = 250 MPa: above the 225 MPa yield of this S235 bar. The bracket bends permanently.\n\nThe deflection is worse still: I drops from 20 × 60³ / 12 to 60 × 20³ / 12, a factor of 9, so it would deflect nine times as much even before yielding. Same bar, same load, turned 90°.',
-      },
       said: 'What engineers say: “It’s the same flat bar, but you’ve put it on its weak axis. Turn it on edge or it’ll fold.”',
       recall: [
         {
-          q: 'A cantilever bracket 0.8 m long carries a load of 1.5 kN at its free end. What bending moment does that give at the fixed end, in Nm?',
-          number: 1200,
-          tolerance: 1,
-          unit: 'Nm',
-          hint: 'Convert kN to N and multiply by the distance from the load to the fixed end.',
-          why: '1,500 N × 0.8 m = 1,200 Nm.',
+          q: 'A cantilever bracket carries a load at its free end. Where is the bending moment largest?',
+          options: [
+            'Halfway along the bracket',
+            'At the free end, where the load hangs',
+            'The same along the whole bracket',
+            'At the fixed end, where it is attached',
+          ],
+          answer: 'At the fixed end, where it is attached',
+          why: 'The moment is the force times the distance to the place you look at. That distance is largest at the fixed end, so that is where the moment is largest.',
         },
         {
-          q: 'A bar 30 mm wide and 40 mm tall (in the load direction) carries a bending moment of 600 Nm. Using W = b × h² / 6, what is the bending stress, in MPa?',
-          number: 75,
-          tolerance: 0.5,
-          unit: 'MPa',
-          hint: 'Work out W in mm³, convert the moment to Nmm, then divide the moment by W.',
-          why: 'W = 30 × 40² / 6 = 8,000 mm³; 600,000 Nmm / 8,000 mm³ = 75 MPa.',
+          q: 'An engineer works out bending stress as σ = M / W. The section is made twice as tall, with the same width and the same moment. What happens to the stress, roughly?',
+          options: [
+            'The bending stress halves',
+            'The bending stress stays the same',
+            'The bending stress becomes about a quarter',
+            'The bending stress becomes about eight times smaller',
+          ],
+          answer: 'The bending stress becomes about a quarter',
+          why: 'The section modulus of a rectangle grows with the height squared: twice as tall gives four times the W, so about a quarter of the stress.',
         },
         {
           q: 'A solid shaft is made thicker, from 40 to 50 mm diameter, with the same torque. What happens to the shear stress from torsion?',
-          options: ['It drops by about 20%, like the diameter', 'It drops to about a quarter of what it was', 'It stays the same, as torque does not change', 'It drops to about half of what it was before'],
+          options: [
+            'It drops by about 20%, like the diameter',
+            'It drops to about a quarter of what it was',
+            'It stays the same, as torque does not change',
+            'It drops to about half of what it was before',
+          ],
           answer: 'It drops to about half of what it was before',
           why: 'Wp grows with d³: (40 / 50)³ = 0.51, so the stress roughly halves.',
         },
         {
           q: 'A sensor arm is made twice as long, with the same profile and load at the tip. What happens to the deflection at the tip?',
-          options: ['About eight times as large as before', 'It doubles, in line with the length', 'It becomes four times as large', 'It stays the same, as the load is equal'],
+          options: [
+            'About eight times as large as before',
+            'It doubles, in line with the length',
+            'It becomes four times as large',
+            'It stays the same, as the load is equal',
+          ],
           answer: 'About eight times as large as before',
           why: 'Cantilever deflection grows with the length cubed: 2³ = 8.',
+        },
+        {
+          q: 'Which questions can you ask about a change to a bracket without calculating? Select all that apply.',
+          kind: 'all',
+          options: [
+            'How nice is the paint on the bracket?',
+            'Where is the largest moment?',
+            'Which brand of bolt is in the bracket?',
+            'How is the section turned?',
+          ],
+          answers: ['Where is the largest moment?', 'How is the section turned?'],
+          why: 'The moment and the way the section is turned together decide the stress and the deflection. The brand of the bolt and the paint do not change that.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it describes.',
+          kind: 'match',
+          pairs: [
+            ['Bending moment', 'The turning effect that bends a beam'],
+            ['Section modulus', 'How well a cross-section resists bending stress'],
+            ['Shear stress', 'Layers of material trying to slide past each other'],
+            ['Deflection', 'How far a beam moves under load'],
+          ],
+          why: 'The bending moment is the turning effect, the section modulus the resistance of the cross-section, shear stress the sliding of layers and deflection the distance the beam moves.',
         },
       ],
       situation: {
@@ -225,12 +631,30 @@ export default {
       },
       sayIt: 'Explain to a team leader in 60 seconds why a bracket that gets longer or is turned flat can suddenly bend or shake.',
       terms: [
-        { term: 'Bending moment', def: 'The turning effect that bends a beam: force × distance, largest at the fixed end of a cantilever.' },
-        { term: 'Cantilever', def: 'A beam fixed at one end and free at the other, like a wall bracket or a sensor arm.' },
-        { term: 'Section modulus', def: 'W: how well a cross-section resists bending stress; b × h² / 6 for a rectangle. Bending stress = M / W.' },
-        { term: 'Torsion', def: 'Twisting of a shaft by a torque; gives shear stress τ = T / Wp.' },
-        { term: 'Deflection', def: 'How far a beam moves under load; for a cantilever it grows with the length cubed.' },
-        { term: 'Moment of inertia', def: 'I, the second moment of area: a section’s resistance to bending deflection; b × h³ / 12 for a rectangle.' },
+        {
+          term: 'Bending moment',
+          def: 'The turning effect that bends a beam: force × distance, largest at the fixed end of a cantilever.',
+        },
+        {
+          term: 'Cantilever',
+          def: 'A beam fixed at one end and free at the other, like a wall bracket or a sensor arm.',
+        },
+        {
+          term: 'Section modulus',
+          def: 'W: how well a cross-section resists bending stress; b × h² / 6 for a rectangle. Bending stress = M / W.',
+        },
+        {
+          term: 'Torsion',
+          def: 'Twisting of a shaft by a torque; gives shear stress τ = T / Wp.',
+        },
+        {
+          term: 'Deflection',
+          def: 'How far a beam moves under load; for a cantilever it grows with the length cubed.',
+        },
+        {
+          term: 'Moment of inertia',
+          def: 'I, the second moment of area: a section’s resistance to bending deflection; b × h³ / 12 for a rectangle.',
+        },
       ],
     },
     {
@@ -240,53 +664,169 @@ export default {
       pre: [
         {
           q: 'An engineer shows a colourful FEA plot of a frame with one red spot. What does the red spot tell you on its own?',
-          options: ['That the frame will crack at that spot in service', 'That the steel there is of a lower grade than elsewhere', 'Little, without the scale, loads and supports', 'That the frame was modelled too coarsely'],
+          options: [
+            'That the frame will crack at that spot in service',
+            'That the steel there is of a lower grade than elsewhere',
+            'Little, without the scale, loads and supports',
+            'That the frame was modelled too coarsely',
+          ],
           answer: 'Little, without the scale, loads and supports',
           why: 'Colour only shows the highest value of that run. Whether it matters depends on the colour scale, what was loaded and held, and what the stress is compared with.',
         },
       ],
-      teach: [
-        'FEA (finite element analysis) cuts a 3D model of a part into thousands of small pieces and computes the stress in each. The result is a colour plot: blue low, red high.\n\nThe pieces together are the mesh. A coarse mesh, with big elements, smooths out peaks; a fine mesh in the right places catches them. A plot is only as good as its inputs: the geometry, the material, the loads and how the part is held.',
-        'The plot usually shows the von Mises stress: one number that combines tension, bending and shear into an equivalent stress you can compare with the yield strength. For bending plus torsion in a shaft, σv = √(σ² + 3τ²).\n\nSo 80 MPa of bending plus 40 MPa of torsional shear gives about 106 MPa, not 120. The units on the colour bar matter too: MPa, Pa or psi.',
-        'The boundary conditions are how the model is held and loaded: which faces are fixed, where the forces act, and how large they are. A frame modelled as rigidly fixed at its feet, while in reality it stands on rubber mounts, gives a different answer.\n\nMost wrong FEA results come from boundary conditions, not from the software. Ask to see them, and which load cases, the combinations of loads, were run.',
-        'A singularity is a spot where the model shows a stress that isn’t real: usually a perfectly sharp inside corner, or a point load. Refine the mesh and the peak keeps climbing, 300, 450, 700 MPa, without settling.\n\nEngineers handle it by modelling the real radius, or by reading the stress a small distance away. A peak that settles when the mesh is refined is real; one that keeps climbing is the model.',
-        'A good engineer checks FEA with a hand calculation: a quick sum with σ = F / A or M / W that should give the right order of magnitude. If the FEA says 500 MPa and the hand calculation 120, one of them is wrong, often a unit or a load entered as 1,000 times too big.\n\nAs a consultant you don’t judge the mesh. You ask: which loads and supports, which stress compared with what, and does a hand check agree?',
+      parts: [
+        {
+          id: 'fem',
+          title: 'What an FEA plot is',
+          teach: [
+            'FEA (finite element analysis) cuts a 3D model of a part into thousands of small pieces and computes the stress in each. The result is a colour plot: blue low, red high.\n\nThe pieces together are the mesh. A coarse mesh, with big elements, smooths out peaks; a fine mesh in the right places catches them. A plot is only as good as its inputs: the geometry, the material, the loads and how the part is held.',
+          ],
+          why: [
+            'A computer cannot calculate a complicated shape in one go. So it cuts the shape into small blocks and calculates per block, with the shape, material and loads you entered. A mistake in the input is therefore in every block.',
+          ],
+          simpler: [
+            'Think of a calculator where you key in a sum. Key in a wrong number and it still gives a confident answer. An FEA plot is like that: colourful and convincing, but the result is only as good as what was put in.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'mises',
+          title: 'The von Mises stress',
+          teach: [
+            'The plot usually shows the von Mises stress: one number that combines tension, bending and shear into an equivalent stress you can compare with the yield strength. For bending plus torsion in a shaft, σv = √(σ² + 3τ²).\n\nSo 80 MPa of bending plus 40 MPa of torsional shear gives about 106 MPa, not 120. The units on the colour bar matter too: MPa, Pa or psi.',
+          ],
+          why: [
+            'A piece of material can be pulled, bent and sheared at the same time. Those stresses act in different directions and do not simply add up. Von Mises combines them into one number for the total load.',
+          ],
+          simpler: [
+            'Think of a suitcase that is pulled, twisted and squeezed at the same time. Each force gives its own load, but the suitcase feels them together. Von Mises is the single figure that says how hard the suitcase has it in total.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'bc',
+          title: 'Boundary conditions',
+          teach: [
+            'The boundary conditions are how the model is held and loaded: which faces are fixed, where the forces act, and how large they are. A frame modelled as rigidly fixed at its feet, while in reality it stands on rubber mounts, gives a different answer.\n\nMost wrong FEA results come from boundary conditions, not from the software. Ask to see them, and which load cases, the combinations of loads, were run.',
+          ],
+          why: [
+            'How a part behaves depends on how it is held. A stiff support lets nothing move, a rubber block does. The model only knows that if you say so, so a different support gives a different answer.',
+          ],
+          simpler: [
+            'Think of a swing seat. Fixed to a solid beam it does not sway, hung from an elastic cord it does. If the computer calculates as if it is firmly fixed while in reality it hangs from an elastic cord, the result is wrong.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'singular',
+          title: 'Singularity: a false peak',
+          teach: [
+            'A singularity is a spot where the model shows a stress that isn’t real: usually a perfectly sharp inside corner, or a point load. Refine the mesh and the peak keeps climbing, 300, 450, 700 MPa, without settling.\n\nEngineers handle it by modelling the real radius, or by reading the stress a small distance away. A peak that settles when the mesh is refined is real; one that keeps climbing is the model.',
+          ],
+          why: [
+            'In a perfectly sharp corner the radius is zero, and the stress rises towards infinity in theory. A finer mesh gets closer to that point, so the value keeps climbing. Real corners always have a small rounding.',
+          ],
+          simpler: [
+            'Think of the tip of a drawing pin. The sharper the tip, the greater the pressure under the point. For a perfectly sharp point the computer calculates towards endless. A real corner is always a little round, so the real pressure stays finite.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'hand',
+          title: 'The hand calculation as a check',
+          teach: [
+            'A good engineer checks FEA with a hand calculation: a quick sum with σ = F / A or M / W that should give the right order of magnitude. If the FEA says 500 MPa and the hand calculation 120, one of them is wrong, often a unit or a load entered as 1,000 times too big.\n\nAs a consultant you don’t judge the mesh. You ask: which loads and supports, which stress compared with what, and does a hand check agree?',
+          ],
+          why: [
+            'A hand sum with rough formulas does not fall for a wrong unit or a set-up error in the model. If both land in the same range, that is good. If they differ widely, one of them is wrong.',
+          ],
+          simpler: [
+            'Think of a handyman who estimates the length of a plank by eye before measuring. If the measurement lands near his guess, he trusts it. If there is a big difference, something is not right.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'An output shaft of a gearbox, in quenched and tempered 42CrMo4, has a diameter of 60 mm. At the most heavily loaded cross-section the bending stress is 80 MPa and the shear stress from torsion 40 MPa. Combined with von Mises that gives about 106 MPa. The material standard gives a minimum yield strength of 650 MPa for this diameter: a static safety factor of well over 6.\n\nThe FEA plot shows a red peak of 410 MPa in the sharp corner of a shoulder, the step where the diameter changes. In the model that corner is perfectly sharp, with no rounding.',
+            ask: 'Is the shaft safe, and how do you read the 410 MPa peak?',
+            reveal: 'Static failure is unlikely: 106 MPa against a yield strength of 650 MPa. The peak sits in a perfectly sharp corner and is probably a singularity. Ask for a calculation with the real rounding from the drawing.\n\nBecause the shaft rotates, the real question remains fatigue at that shoulder, not yielding. So ask about the rounding on the drawing, the number of load cycles and a hand check of the stress in that corner.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A gearbox output shaft of 42CrMo4, quenched and tempered, is 60 mm in diameter. At its most loaded section the engineer calculates a bending stress of 80 MPa and a torsional shear stress of 40 MPa. The material standard gives a minimum yield strength of 650 MPa for this diameter.\n\nThe FEA plot shows a red peak of 410 MPa in the sharp corner of a shoulder, the step where the diameter changes, modelled without a radius.',
-        ask: 'What is the von Mises stress at the section, the static safety factor, and how do you read the 410 MPa peak?',
-        reveal: 'σv = √(80² + 3 × 40²) = √11,200 = 106 MPa; 650 / 106 = 6.1 against yield, so a static failure is unlikely.\n\nThe 410 MPa sits in a corner modelled perfectly sharp: probably a singularity. Ask for a run with the real radius from the drawing. Because the shaft rotates, the question that remains is fatigue at that shoulder, not yield.',
-      },
       said: 'What engineers say: “That red spot is a singularity, it’s a sharp corner in the model. Put the real radius in and run it again.”',
       recall: [
         {
-          q: 'A shaft section sees a bending stress of 60 MPa and a torsional shear stress of 30 MPa. Using σv = √(σ² + 3τ²), what is the von Mises stress, in MPa?',
-          number: 79.4,
-          tolerance: 0.5,
-          unit: 'MPa',
-          hint: 'Square the bending stress, add three times the squared shear stress, then take the square root.',
-          why: '√(60² + 3 × 30²) = √(3,600 + 2,700) = √6,300 = 79.4 MPa.',
+          q: 'A shaft takes bending and torsion at the same time. What does an engineer use the von Mises stress for?',
+          options: [
+            'For the sum of the bending stress and the shear stress',
+            'For one comparison number to hold against the yield strength',
+            'For the stress at which the shaft gets fatigue',
+            'For the average stress over the cross-section',
+          ],
+          answer: 'For one comparison number to hold against the yield strength',
+          why: 'Von Mises combines tension, bending and shear into one number you can compare with the yield strength. It is not the sum, because the stresses act in different directions.',
         },
         {
-          q: 'An FEA run reports 520 MPa in a bracket section. Your hand check: 10 kN acting 0.3 m from that section, with a section modulus W of 25,000 mm³. What bending stress does the hand check give, in MPa?',
-          number: 120,
-          tolerance: 1,
-          unit: 'MPa',
-          hint: 'Work out the moment in Nmm from force and distance, then divide by W.',
-          why: 'M = 10,000 N × 300 mm = 3,000,000 Nmm; 3,000,000 / 25,000 = 120 MPa. A factor of four away from the FEA: check the loads and units in the model.',
+          q: 'The FEA gives 520 MPa in a cross-section, your hand calculation 120 MPa. What do you do?',
+          options: [
+            'Take the hand calculation, because a lower number is safer',
+            'Take the average of the FEA and the hand calculation',
+            'Take the FEA, because a computer calculates more accurately',
+            'Look for a mistake in one of them: units, loads or boundary conditions',
+          ],
+          answer: 'Look for a mistake in one of them: units, loads or boundary conditions',
+          why: 'A difference this large is not a matter of accuracy. One of them is wrong, often through a unit, a load entered too big or a wrong support.',
         },
         {
           q: 'The peak stress in a sharp inside corner rises from 280 to 410 to 590 MPa each time the mesh is refined. What is the best reading?',
-          options: ['A model singularity: add the real radius', 'The part really sees 590 MPa and will yield at once', 'The finest mesh is always right, so 590 MPa is the design value', 'The software is unreliable and FEA should be dropped'],
+          options: [
+            'A model singularity: add the real radius',
+            'The part really sees 590 MPa and will yield at once',
+            'The finest mesh is always right, so 590 MPa is the design value',
+            'The software is unreliable and FEA should be dropped',
+          ],
           answer: 'A model singularity: add the real radius',
           why: 'A real peak settles when the mesh is refined; one that keeps climbing at a sharp corner is an artefact of the model.',
         },
         {
           q: 'You may only ask one question about an FEA result before a design review. Which gives most insight?',
-          options: ['How many elements did the mesh have in total?', 'Which software package and version was used?', 'Was the plot made in colour or in grey tones?', 'Which loads and supports, compared with what?'],
+          options: [
+            'How many elements did the mesh have in total?',
+            'Which software package and version was used?',
+            'Was the plot made in colour or in grey tones?',
+            'Which loads and supports, compared with what?',
+          ],
           answer: 'Which loads and supports, compared with what?',
           why: 'Most wrong results come from boundary conditions and from comparing with the wrong limit; the element count or software says little on its own.',
+        },
+        {
+          q: 'Put the steps in order to read an FEA plot critically.',
+          kind: 'order',
+          items: [
+            'Ask which loads and supports were used',
+            'Ask what the stress is compared with',
+            'Check whether a peak stabilises with a finer mesh',
+            'Let a hand calculation check the order of magnitude',
+          ],
+          why: 'You start with the input, then the yardstick, then the peaks, and you finish with an independent hand check.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which things can make an FEA result wrong? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The colours in the FEA plot',
+            'A load entered 1,000 times too big',
+            'A support that is rigid in the model but rubber in reality',
+            'The name of the file with the plot',
+            'A perfectly sharp inside corner in the model',
+          ],
+          answers: [
+            'A load entered 1,000 times too big',
+            'A support that is rigid in the model but rubber in reality',
+            'A perfectly sharp inside corner in the model',
+          ],
+          why: 'Wrong loads, wrong supports and sharp corners without rounding give a wrong result. The colour or the file name changes nothing in the calculation.',
         },
       ],
       situation: {
@@ -301,12 +841,30 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds why “the FEA is green” is not yet a reason to release a design.',
       terms: [
-        { term: 'FEA', def: 'Finite element analysis: a computer model that splits a part into small elements and computes the stress in each.' },
-        { term: 'Mesh', def: 'The network of small elements in an FEA model; finer where stresses change quickly.' },
-        { term: 'Von Mises stress', def: 'One equivalent stress that combines tension, bending and shear, to compare with the yield strength.' },
-        { term: 'Boundary conditions', def: 'How an FEA model is held and loaded: fixed faces, forces and where they act.' },
-        { term: 'Singularity', def: 'A false stress peak in a model, at a perfectly sharp corner or point load, that keeps rising as the mesh gets finer.' },
-        { term: 'Hand calculation', def: 'A quick sum with basic formulas, used to check that an FEA result has the right order of magnitude.' },
+        {
+          term: 'FEA',
+          def: 'Finite element analysis: a computer model that splits a part into small elements and computes the stress in each.',
+        },
+        {
+          term: 'Mesh',
+          def: 'The network of small elements in an FEA model; finer where stresses change quickly.',
+        },
+        {
+          term: 'Von Mises stress',
+          def: 'One equivalent stress that combines tension, bending and shear, to compare with the yield strength.',
+        },
+        {
+          term: 'Boundary conditions',
+          def: 'How an FEA model is held and loaded: fixed faces, forces and where they act.',
+        },
+        {
+          term: 'Singularity',
+          def: 'A false stress peak in a model, at a perfectly sharp corner or point load, that keeps rising as the mesh gets finer.',
+        },
+        {
+          term: 'Hand calculation',
+          def: 'A quick sum with basic formulas, used to check that an FEA result has the right order of magnitude.',
+        },
       ],
     },
     // Topic: Material strength and testing
@@ -318,22 +876,16 @@ export default {
       pre: [
         {
           q: 'A structural steel is called S355. What does the 355 stand for?',
-          options: ['The carbon content, in hundredths of a percent', 'The maximum service temperature in °C', 'The year the grade was standardised', 'A minimum yield strength of 355 MPa'],
+          options: [
+            'The carbon content, in hundredths of a percent',
+            'The maximum service temperature in °C',
+            'The year the grade was standardised',
+            'A minimum yield strength of 355 MPa',
+          ],
           answer: 'A minimum yield strength of 355 MPa',
           why: 'European structural steels carry their minimum yield strength in the name.',
         },
       ],
-      teach: [
-        'A tensile test pulls a sample bar until it breaks and plots stress against strain. At first the line is straight: elastic, the sample springs back when you let go.\n\nAt the yield strength the material starts to deform permanently. Pull on and the stress still rises, to the highest point: the tensile strength (UTS, ultimate tensile strength). Then the bar necks, gets visibly thinner in one spot, and breaks.',
-        'Designers keep stresses below yield, because a permanently bent part has usually failed. European structural steels carry their minimum yield in their name: S235 yields at 235 MPa or more, S355 at 355 MPa, for plate up to 16 mm thick; thicker plate is slightly lower.\n\nBolts carry a property class (ISO 898-1). In 8.8, the first number × 100 is the tensile strength in MPa (800); the second number × 10 is the yield as a percentage of it (80%), so 640 MPa: nominal values, used in calculations.',
-        'A ductile material stretches a lot before it breaks, which gives a warning: it bends, necks, sags. Most steels, aluminium and copper are ductile. A brittle material breaks with little warning: cast iron, glass, ceramics, very hard steels.\n\nCold makes some steels brittle. That is why steel certificates show an impact test: a notched bar is broken by a swinging hammer and the energy it absorbs is measured, for example at least 27 J at −20 °C.',
-        'The safety factor is the margin between strength and the expected stress: yield divided by working stress, the stress the part sees in normal use. Typical values run from about 1.5 for well-known static loads to 3 or more for uncertain or dynamic loads. Lifting gear uses 4 to 7 against breaking, depending on type.\n\nA safety factor covers unknowns: scatter in the material, a load nobody foresaw, a sloppy weld. It is not spare capacity for extra load.',
-        'Each batch of steel should come with a material certificate, often a 3.1 certificate (EN 10204): the measured yield, tensile strength, elongation (stretch at break) and impact energy of that batch. Ask for it on safety-critical parts.\n\nA common failure: someone quotes a safety factor of 2, but against breaking instead of yield, or on the static weight while the load is dynamic. Experts argue less about the number than about what it is measured against. The sharp question: “Safety factor against what, and on which load?”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A bracket of S235 sees a working stress of 120 MPa. Safety factor: 235 / 120 = 1.96, fine for a steady load. After a process change the load doubles: 240 MPa, above yield. The bracket will bend permanently.\n\nSwitching to S355 gives 355 / 240 = 1.48: it holds, but the margin is thin if the load vibrates, and fatigue, cracking from repeated loading, may become the next problem. A thicker bracket in S235, bringing the stress back to 120 MPa, restores the original margin. The question is always: what is the stress now, and what margin do we need for this kind of load?',
-      },
       said: 'What engineers say: “It’s not about whether it breaks. At that load it yields, and then it’s scrap anyway.”',
       recall: [
         {
@@ -360,7 +912,12 @@ export default {
         },
         {
           q: 'What does the yield strength mark?',
-          options: ['The stress at which the part finally breaks in two', 'The stress at which permanent deformation starts', 'The highest working stress the designer allows', 'The stiffness of the material in the elastic range'],
+          options: [
+            'The stress at which the part finally breaks in two',
+            'The stress at which permanent deformation starts',
+            'The highest working stress the designer allows',
+            'The stiffness of the material in the elastic range',
+          ],
           answer: 'The stress at which permanent deformation starts',
           why: 'Below yield the material springs back; above it, it stays bent.',
         },
@@ -377,13 +934,42 @@ export default {
       },
       sayIt: 'Explain to a maintenance technician in 60 seconds what yield strength and a safety factor are.',
       terms: [
-        { term: 'Tensile test', def: 'Pulling a sample bar until it breaks while plotting stress against strain.' },
-        { term: 'Yield strength', def: 'The stress at which permanent deformation starts.' },
-        { term: 'Tensile strength', def: 'UTS: the highest stress a material reaches before it necks and breaks.' },
-        { term: 'Ductile', def: 'Stretches a lot before breaking, which gives a warning; most steels, aluminium, copper.' },
-        { term: 'Brittle', def: 'Breaks with little warning; cast iron, glass, very hard steel.' },
-        { term: 'Safety factor', def: 'Strength divided by the working stress: the margin for unknowns.' },
+        {
+          term: 'Tensile test',
+          def: 'Pulling a sample bar until it breaks while plotting stress against strain.',
+        },
+        {
+          term: 'Yield strength',
+          def: 'The stress at which permanent deformation starts.',
+        },
+        {
+          term: 'Tensile strength',
+          def: 'UTS: the highest stress a material reaches before it necks and breaks.',
+        },
+        {
+          term: 'Ductile',
+          def: 'Stretches a lot before breaking, which gives a warning; most steels, aluminium, copper.',
+        },
+        {
+          term: 'Brittle',
+          def: 'Breaks with little warning; cast iron, glass, very hard steel.',
+        },
+        {
+          term: 'Safety factor',
+          def: 'Strength divided by the working stress: the margin for unknowns.',
+        },
       ],
+      teach: [
+        'A tensile test pulls a sample bar until it breaks and plots stress against strain. At first the line is straight: elastic, the sample springs back when you let go.\n\nAt the yield strength the material starts to deform permanently. Pull on and the stress still rises, to the highest point: the tensile strength (UTS, ultimate tensile strength). Then the bar necks, gets visibly thinner in one spot, and breaks.',
+        'Designers keep stresses below yield, because a permanently bent part has usually failed. European structural steels carry their minimum yield in their name: S235 yields at 235 MPa or more, S355 at 355 MPa, for plate up to 16 mm thick; thicker plate is slightly lower.\n\nBolts carry a property class (ISO 898-1). In 8.8, the first number × 100 is the tensile strength in MPa (800); the second number × 10 is the yield as a percentage of it (80%), so 640 MPa: nominal values, used in calculations.',
+        'A ductile material stretches a lot before it breaks, which gives a warning: it bends, necks, sags. Most steels, aluminium and copper are ductile. A brittle material breaks with little warning: cast iron, glass, ceramics, very hard steels.\n\nCold makes some steels brittle. That is why steel certificates show an impact test: a notched bar is broken by a swinging hammer and the energy it absorbs is measured, for example at least 27 J at −20 °C.',
+        'The safety factor is the margin between strength and the expected stress: yield divided by working stress, the stress the part sees in normal use. Typical values run from about 1.5 for well-known static loads to 3 or more for uncertain or dynamic loads. Lifting gear uses 4 to 7 against breaking, depending on type.\n\nA safety factor covers unknowns: scatter in the material, a load nobody foresaw, a sloppy weld. It is not spare capacity for extra load.',
+        'Each batch of steel should come with a material certificate, often a 3.1 certificate (EN 10204): the measured yield, tensile strength, elongation (stretch at break) and impact energy of that batch. Ask for it on safety-critical parts.\n\nA common failure: someone quotes a safety factor of 2, but against breaking instead of yield, or on the static weight while the load is dynamic. Experts argue less about the number than about what it is measured against. The sharp question: “Safety factor against what, and on which load?”',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'A bracket of S235 sees a working stress of 120 MPa. Safety factor: 235 / 120 = 1.96, fine for a steady load. After a process change the load doubles: 240 MPa, above yield. The bracket will bend permanently.\n\nSwitching to S355 gives 355 / 240 = 1.48: it holds, but the margin is thin if the load vibrates, and fatigue, cracking from repeated loading, may become the next problem. A thicker bracket in S235, bringing the stress back to 120 MPa, restores the original margin. The question is always: what is the stress now, and what margin do we need for this kind of load?',
+      },
     },
     {
       id: 'eng.mechanics.testing',
@@ -392,22 +978,16 @@ export default {
       pre: [
         {
           q: 'Aluminium and many hardened steels show no clear point where they start to yield. Which value does the lab report instead?',
-          options: ['Only the tensile strength, as yield cannot be measured', 'The hardness, converted to a yield value', 'The stress at the moment the bar breaks', 'The stress that leaves 0.2% permanent stretch'],
+          options: [
+            'Only the tensile strength, as yield cannot be measured',
+            'The hardness, converted to a yield value',
+            'The stress at the moment the bar breaks',
+            'The stress that leaves 0.2% permanent stretch',
+          ],
           answer: 'The stress that leaves 0.2% permanent stretch',
           why: 'For materials without a distinct yield point, EN ISO 6892-1 uses the 0.2% proof strength, Rp0.2.',
         },
       ],
-      teach: [
-        'The tensile test is done to EN ISO 6892-1. A test specimen, a machined round or flat bar cut from the material, is clamped in a test machine and pulled at a controlled rate while force and stretch are recorded.\n\nThe gauge length is the marked length over which stretch is measured. For round bars it is usually proportional: 5.65 × √(cross-section), so 50 mm for a 10 mm diameter specimen.',
-        'The report gives a few values. Rm, the tensile strength: maximum force / original cross-section. ReH, the upper yield strength, for steels with a clear yield point; otherwise Rp0.2, the 0.2% proof strength: the stress that leaves 0.2% permanent stretch.\n\nA, the elongation after fracture: how much longer the gauge length is after the break, in %. Z, the reduction of area at the neck. A and Z show how ductile the batch is.',
-        'Hardness tests press an indenter into the surface. Brinell (ISO 6506): a 10 mm carbide ball, often with a 3,000 kgf load, and the dent diameter is measured; written as HBW. Vickers (ISO 6507): a diamond pyramid, the diagonals are measured, any load from tiny to large, written as HV10 for 10 kgf.\n\nRockwell (ISO 6508): a diamond cone for HRC, the depth is measured automatically. Fast, so it suits the shop floor.',
-        'Each test has its place. Brinell averages over a large dent: good for castings and coarse material. Vickers with a small load can measure thin layers and case depth on a cut section. Rockwell is quick but needs a part thick enough, very roughly ten times the dent depth, and a clean, flat spot.\n\nA decarburised skin, where the surface lost carbon in the furnace, reads soft. Grind it off first, or the test lies.',
-        'A hardness conversion translates one scale into another, or into an estimated tensile strength, with tables in ISO 18265; for steels, very roughly Rm ≈ 3.4 × HB (in MPa). The standard itself warns that these conversions are approximate and least reliable for strength.\n\nSo a hardness test is a cheap screening check: fine to spot a soft batch, not a replacement for a tensile test when the strength matters. A sharp question: “Converted or measured?”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A batch of S355 plate is tested. The round specimen has a diameter of 10 mm: cross-section π × 5² = 78.5 mm², gauge length 5.65 × √78.5 = 50 mm. The force at yield is 29.0 kN: 29,000 / 78.5 = 369 MPa, above the 355 MPa minimum. The maximum force is 41.6 kN: 41,600 / 78.5 = 530 MPa, inside the 470 to 630 MPa range for this plate.\n\nAfter the break the gauge marks are 61 mm apart: (61 − 50) / 50 = 22% elongation, which just meets the 22% minimum. On the certificate this batch passes, without much margin on ductility.',
-      },
       said: 'What engineers say: “Is that 260 HB measured, or converted from HRC? Converted is a guess; I want a proper tensile test on this heat.”',
       recall: [
         {
@@ -428,13 +1008,23 @@ export default {
         },
         {
           q: 'You need to check the hardness of a 0.5 mm deep hardened layer on a cut, polished cross-section of a gear. Which test fits?',
-          options: ['Brinell with a 10 mm ball, for a big average dent', 'Rockwell C on the outside of the tooth', 'Vickers with a small load', 'A file test by the operator'],
+          options: [
+            'Brinell with a 10 mm ball, for a big average dent',
+            'Rockwell C on the outside of the tooth',
+            'Vickers with a small load',
+            'A file test by the operator',
+          ],
           answer: 'Vickers with a small load',
           why: 'A small Vickers dent fits inside a thin layer and can be placed at steps from the surface inward.',
         },
         {
           q: 'An incoming check measures 200 HB on a steel bar, and a table converts that to about 675 MPa tensile strength. How should you treat the 675 MPa?',
-          options: ['An estimate: confirm with a tensile test if needed', 'As a measured value, as good as a tensile test', 'As the yield strength, for the design check', 'As meaningless: hardness and strength are unlinked'],
+          options: [
+            'An estimate: confirm with a tensile test if needed',
+            'As a measured value, as good as a tensile test',
+            'As the yield strength, for the design check',
+            'As meaningless: hardness and strength are unlinked',
+          ],
           answer: 'An estimate: confirm with a tensile test if needed',
           why: 'ISO 18265 conversions are approximate; they screen a batch but don’t replace a tensile test.',
         },
@@ -451,13 +1041,42 @@ export default {
       },
       sayIt: 'Explain to a buyer in 60 seconds what a tensile test report tells you and why a converted hardness is not the same thing.',
       terms: [
-        { term: 'Test specimen', def: 'A machined bar cut from the material, pulled in the tensile test.' },
-        { term: 'Gauge length', def: 'The marked length over which stretch is measured in a tensile test; usually 5.65 × √(cross-section).' },
-        { term: 'Proof strength', def: 'Rp0.2: the stress that leaves 0.2% permanent stretch; used when there is no clear yield point.' },
-        { term: 'Elongation after fracture', def: 'A: how much longer the gauge length is after the break, in %; a measure of ductility.' },
-        { term: 'Vickers', def: 'Hardness test with a diamond pyramid (HV); small loads can measure thin layers.' },
-        { term: 'Hardness conversion', def: 'Translating one hardness scale into another, or into an estimated tensile strength, with ISO 18265 tables; approximate.' },
+        {
+          term: 'Test specimen',
+          def: 'A machined bar cut from the material, pulled in the tensile test.',
+        },
+        {
+          term: 'Gauge length',
+          def: 'The marked length over which stretch is measured in a tensile test; usually 5.65 × √(cross-section).',
+        },
+        {
+          term: 'Proof strength',
+          def: 'Rp0.2: the stress that leaves 0.2% permanent stretch; used when there is no clear yield point.',
+        },
+        {
+          term: 'Elongation after fracture',
+          def: 'A: how much longer the gauge length is after the break, in %; a measure of ductility.',
+        },
+        {
+          term: 'Vickers',
+          def: 'Hardness test with a diamond pyramid (HV); small loads can measure thin layers.',
+        },
+        {
+          term: 'Hardness conversion',
+          def: 'Translating one hardness scale into another, or into an estimated tensile strength, with ISO 18265 tables; approximate.',
+        },
       ],
+      teach: [
+        'The tensile test is done to EN ISO 6892-1. A test specimen, a machined round or flat bar cut from the material, is clamped in a test machine and pulled at a controlled rate while force and stretch are recorded.\n\nThe gauge length is the marked length over which stretch is measured. For round bars it is usually proportional: 5.65 × √(cross-section), so 50 mm for a 10 mm diameter specimen.',
+        'The report gives a few values. Rm, the tensile strength: maximum force / original cross-section. ReH, the upper yield strength, for steels with a clear yield point; otherwise Rp0.2, the 0.2% proof strength: the stress that leaves 0.2% permanent stretch.\n\nA, the elongation after fracture: how much longer the gauge length is after the break, in %. Z, the reduction of area at the neck. A and Z show how ductile the batch is.',
+        'Hardness tests press an indenter into the surface. Brinell (ISO 6506): a 10 mm carbide ball, often with a 3,000 kgf load, and the dent diameter is measured; written as HBW. Vickers (ISO 6507): a diamond pyramid, the diagonals are measured, any load from tiny to large, written as HV10 for 10 kgf.\n\nRockwell (ISO 6508): a diamond cone for HRC, the depth is measured automatically. Fast, so it suits the shop floor.',
+        'Each test has its place. Brinell averages over a large dent: good for castings and coarse material. Vickers with a small load can measure thin layers and case depth on a cut section. Rockwell is quick but needs a part thick enough, very roughly ten times the dent depth, and a clean, flat spot.\n\nA decarburised skin, where the surface lost carbon in the furnace, reads soft. Grind it off first, or the test lies.',
+        'A hardness conversion translates one scale into another, or into an estimated tensile strength, with tables in ISO 18265; for steels, very roughly Rm ≈ 3.4 × HB (in MPa). The standard itself warns that these conversions are approximate and least reliable for strength.\n\nSo a hardness test is a cheap screening check: fine to spot a soft batch, not a replacement for a tensile test when the strength matters. A sharp question: “Converted or measured?”',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'A batch of S355 plate is tested. The round specimen has a diameter of 10 mm: cross-section π × 5² = 78.5 mm², gauge length 5.65 × √78.5 = 50 mm. The force at yield is 29.0 kN: 29,000 / 78.5 = 369 MPa, above the 355 MPa minimum. The maximum force is 41.6 kN: 41,600 / 78.5 = 530 MPa, inside the 470 to 630 MPa range for this plate.\n\nAfter the break the gauge marks are 61 mm apart: (61 − 50) / 50 = 22% elongation, which just meets the 22% minimum. On the certificate this batch passes, without much margin on ductility.',
+      },
     },
     {
       id: 'eng.mechanics.toughness',
@@ -466,24 +1085,16 @@ export default {
       pre: [
         {
           q: 'Two structural steels are called S355JR and S355J2. What is the difference?',
-          options: ['J2 is impact tested at −20 °C, JR at +20 °C', 'J2 has a higher yield strength than JR, by about 10%', 'J2 contains more chromium, so it rusts less', 'JR is for welding, J2 only for bolting'],
+          options: [
+            'J2 is impact tested at −20 °C, JR at +20 °C',
+            'J2 has a higher yield strength than JR, by about 10%',
+            'J2 contains more chromium, so it rusts less',
+            'JR is for welding, J2 only for bolting',
+          ],
           answer: 'J2 is impact tested at −20 °C, JR at +20 °C',
           why: 'Both need 27 J in the Charpy test; JR at +20 °C, J2 at −20 °C (EN 10025-2). The yield strength is the same.',
         },
       ],
-      teach: [
-        'Toughness is the energy a material absorbs before it breaks, and its resistance to a crack running through it. Strength and toughness are different: very hard steel is strong but often not tough.\n\nThe Charpy test (EN ISO 148-1) measures it. A 10 × 10 × 55 mm bar with a 2 mm V-shaped notch is broken by a swinging pendulum; the energy it absorbs, in joules (J), is the impact energy.',
-        'Structural steels carry a quality grade after the yield number: JR means at least 27 J at +20 °C, J0 at 0 °C, J2 at −20 °C, and K2 means 40 J at −20 °C (EN 10025-2).\n\nThe certificate shows three specimens per test. EN 10025 takes the average against the minimum, and lets one value fall below it, but not below 70% of the minimum.',
-        'Ordinary carbon steels have a ductile-to-brittle transition: above a certain temperature they break tough and fibrous, below it they break like glass with little energy. The Liberty ships of the Second World War, some of which cracked in cold seas, made this famous.\n\nAustenitic stainless steels such as 304 and 316, and aluminium, have no such transition: they stay tough in the cold. That is why cryogenic tanks use them.',
-        'Brittle fracture becomes more likely with low temperature, thick sections, fast loading such as an impact, and a sharp notch or crack. A crane on an outdoor quay in winter, or a thick welded frame with a crack at a weld, has all of them.\n\nFracture toughness, a material property often written KIc, says how large a crack a part tolerates at a given stress. It matters for heavy, high-stress parts; most plant engineers meet it only in failure reports.',
-        'Hydrogen embrittlement is a separate trap. High-strength steels, roughly above 1,000 MPa tensile strength such as 10.9 and 12.9 bolts, can absorb hydrogen during pickling or electroplating and crack hours or days after they are tightened, without any overload.\n\nISO 4042 describes baking after plating, which lowers the risk but does not remove it; hot-dip galvanised bolts stop at class 10.9 (ISO 10684). Hydrogen cracks in welds are covered in Welding and joining. The sharp question for broken plated bolts: “Which class, which coating, and was it baked?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A structural steel supplier delivers S355J2 plate for an outdoor conveyor bridge. The 3.1 certificate shows three Charpy V-notch results at −20 °C: 31, 24 and 35 J. The requirement for J2 is an average of at least 27 J; one single value may be lower, but not below 70% of that minimum.',
-        ask: 'Does this batch meet J2? Work out the average and the lowest value allowed.',
-        reveal: 'Average (31 + 24 + 35) / 3 = 30 J, above 27 J. The lowest allowed single value is 0.7 × 27 = 18.9 J, and 24 J is above it. The batch meets J2.\n\nThe margin is small, though. For a bridge outdoors in a Dutch winter that is fine; for a part that sees impact loads in the cold, an engineer might ask for K2 (40 J) instead.',
-      },
       said: 'What engineers say: “It’s outside and it gets knocked by forklifts. I want J2 at least, and no plated 12.9 bolts on that bracket.”',
       recall: [
         {
@@ -504,13 +1115,23 @@ export default {
         },
         {
           q: 'Which of these materials shows no ductile-to-brittle transition and stays tough in deep cold?',
-          options: ['S235JR structural steel', 'Grey cast iron, as used for machine beds', 'Stainless steel 304', 'Hardened tool steel at 60 HRC'],
+          options: [
+            'S235JR structural steel',
+            'Grey cast iron, as used for machine beds',
+            'Stainless steel 304',
+            'Hardened tool steel at 60 HRC',
+          ],
           answer: 'Stainless steel 304',
           why: 'Austenitic stainless steel and aluminium keep their toughness at low temperatures; carbon steels and cast iron lose it.',
         },
         {
           q: 'Electroplated 12.9 bolts on a press tool crack two days after assembly, without any overload. What is the most likely cause?',
-          options: ['Fatigue from the press strokes in two days', 'A tightening torque that was set too low', 'Creep of the bolt steel at room temperature', 'Hydrogen embrittlement from the plating'],
+          options: [
+            'Fatigue from the press strokes in two days',
+            'A tightening torque that was set too low',
+            'Creep of the bolt steel at room temperature',
+            'Hydrogen embrittlement from the plating',
+          ],
           answer: 'Hydrogen embrittlement from the plating',
           why: 'High-strength bolts can take up hydrogen during plating and crack later under their own preload; baking after plating reduces the risk.',
         },
@@ -527,13 +1148,44 @@ export default {
       },
       sayIt: 'Explain to a buyer in 60 seconds why S355JR and S355J2 have the same strength but are not interchangeable.',
       terms: [
-        { term: 'Toughness', def: 'The energy a material absorbs before breaking; its resistance to a running crack.' },
-        { term: 'Charpy test', def: 'Impact test (EN ISO 148-1): a notched bar is broken by a pendulum and the absorbed energy, in J, is measured.' },
-        { term: 'Impact energy', def: 'The energy in joules a Charpy specimen absorbs when it breaks.' },
-        { term: 'Ductile-to-brittle transition', def: 'The temperature range in which carbon steel changes from tough to brittle fracture.' },
-        { term: 'Fracture toughness', def: 'KIc: how large a crack a material tolerates at a given stress before it runs.' },
-        { term: 'Hydrogen embrittlement', def: 'Delayed cracking of high-strength steel that took up hydrogen, for example during plating.' },
+        {
+          term: 'Toughness',
+          def: 'The energy a material absorbs before breaking; its resistance to a running crack.',
+        },
+        {
+          term: 'Charpy test',
+          def: 'Impact test (EN ISO 148-1): a notched bar is broken by a pendulum and the absorbed energy, in J, is measured.',
+        },
+        {
+          term: 'Impact energy',
+          def: 'The energy in joules a Charpy specimen absorbs when it breaks.',
+        },
+        {
+          term: 'Ductile-to-brittle transition',
+          def: 'The temperature range in which carbon steel changes from tough to brittle fracture.',
+        },
+        {
+          term: 'Fracture toughness',
+          def: 'KIc: how large a crack a material tolerates at a given stress before it runs.',
+        },
+        {
+          term: 'Hydrogen embrittlement',
+          def: 'Delayed cracking of high-strength steel that took up hydrogen, for example during plating.',
+        },
       ],
+      teach: [
+        'Toughness is the energy a material absorbs before it breaks, and its resistance to a crack running through it. Strength and toughness are different: very hard steel is strong but often not tough.\n\nThe Charpy test (EN ISO 148-1) measures it. A 10 × 10 × 55 mm bar with a 2 mm V-shaped notch is broken by a swinging pendulum; the energy it absorbs, in joules (J), is the impact energy.',
+        'Structural steels carry a quality grade after the yield number: JR means at least 27 J at +20 °C, J0 at 0 °C, J2 at −20 °C, and K2 means 40 J at −20 °C (EN 10025-2).\n\nThe certificate shows three specimens per test. EN 10025 takes the average against the minimum, and lets one value fall below it, but not below 70% of the minimum.',
+        'Ordinary carbon steels have a ductile-to-brittle transition: above a certain temperature they break tough and fibrous, below it they break like glass with little energy. The Liberty ships of the Second World War, some of which cracked in cold seas, made this famous.\n\nAustenitic stainless steels such as 304 and 316, and aluminium, have no such transition: they stay tough in the cold. That is why cryogenic tanks use them.',
+        'Brittle fracture becomes more likely with low temperature, thick sections, fast loading such as an impact, and a sharp notch or crack. A crane on an outdoor quay in winter, or a thick welded frame with a crack at a weld, has all of them.\n\nFracture toughness, a material property often written KIc, says how large a crack a part tolerates at a given stress. It matters for heavy, high-stress parts; most plant engineers meet it only in failure reports.',
+        'Hydrogen embrittlement is a separate trap. High-strength steels, roughly above 1,000 MPa tensile strength such as 10.9 and 12.9 bolts, can absorb hydrogen during pickling or electroplating and crack hours or days after they are tightened, without any overload.\n\nISO 4042 describes baking after plating, which lowers the risk but does not remove it; hot-dip galvanised bolts stop at class 10.9 (ISO 10684). Hydrogen cracks in welds are covered in Welding and joining. The sharp question for broken plated bolts: “Which class, which coating, and was it baked?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A structural steel supplier delivers S355J2 plate for an outdoor conveyor bridge. The 3.1 certificate shows three Charpy V-notch results at −20 °C: 31, 24 and 35 J. The requirement for J2 is an average of at least 27 J; one single value may be lower, but not below 70% of that minimum.',
+        ask: 'Does this batch meet J2? Work out the average and the lowest value allowed.',
+        reveal: 'Average (31 + 24 + 35) / 3 = 30 J, above 27 J. The lowest allowed single value is 0.7 × 27 = 18.9 J, and 24 J is above it. The batch meets J2.\n\nThe margin is small, though. For a bridge outdoors in a Dutch winter that is fine; for a part that sees impact loads in the cold, an engineer might ask for K2 (40 J) instead.',
+      },
     },
     {
       id: 'eng.mechanics.traceability',
@@ -542,24 +1194,16 @@ export default {
       pre: [
         {
           q: 'A steel bar has a painted code like “H 4417852” on its end. What is that?',
-          options: ['The order number of the customer, for the dispatch department', 'The bar’s weight in grams, for the stock system', 'The heat number, linking the bar to its certificate', 'The price code of the stockholder'],
+          options: [
+            'The order number of the customer, for the dispatch department',
+            'The bar’s weight in grams, for the stock system',
+            'The heat number, linking the bar to its certificate',
+            'The price code of the stockholder',
+          ],
           answer: 'The heat number, linking the bar to its certificate',
           why: 'The heat number identifies the melt the steel came from; the certificate gives the tests for that heat.',
         },
       ],
-      teach: [
-        'EN 10204 defines the types of inspection documents. A 2.1 is only a declaration that the product meets the order. A 2.2 test report gives results of the maker’s routine tests, not necessarily from your batch. An inspection certificate 3.1 gives test results of the actual delivered batch, signed by the maker’s inspector, independent of production. A 3.2 is also signed by an inspector of the buyer or a third party.\n\nSafety-critical parts usually ask for 3.1; pressure equipment and offshore often 3.2.',
-        'The heat number is the identity of the melt, the batch of steel cast at the mill. It is stamped or painted on the bar and printed on the certificate.\n\nTraceability means you can follow that number from the certificate through cutting, machining and assembly to the finished part. Each time a bar is cut, the number must move to the pieces; once it is lost, the certificate no longer proves anything about the part.',
-        'Reading a certificate: does it name the right grade, dimension and delivery condition, for example 42CrMo4 quenched and tempered, Ø50? Are the measured yield, tensile strength, elongation and impact values above the minimums of the standard for that size? Does the chemistry fit?\n\nA certificate can also be wrong or even forged. If numbers look too round, or identical across heats, ask questions.',
-        'A material mix-up is common and invisible: C45 and 42CrMo4 look the same, so do 304 and 316. PMI (positive material identification) checks the alloy on the spot, often with a handheld XRF analyser, a gun that reads the elements in seconds.\n\nXRF sees chromium, nickel and molybdenum well, but light elements such as carbon poorly; spark spectrometry (OES) can measure carbon. So XRF tells 304 from 316, but not a low-carbon steel from a medium-carbon one.',
-        'When a mix-up is found, the response follows the heat number: quarantine every bar of that heat, check which parts were already made from it, and ask the supplier for root cause.\n\nExperts argue about cost: 100% PMI on incoming bar costs time; skipping it costs a recall. Many plants do 100% PMI on stainless and alloy steel for critical parts, and sample checks elsewhere. A sharp question: “Can you show me the heat number on this part, and the certificate behind it?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A machine shop receives 40 bars of 42CrMo4 quenched and tempered, Ø60, for drive shafts. The 3.1 certificate shows Rp0.2 760 MPa and Rm 980 MPa; the standard asks for at least 650 MPa and 900 to 1,100 MPa at this size. A PMI check with a handheld XRF on all 40 bars finds 3 bars with almost no chromium and no molybdenum.',
-        ask: 'What share of the bars is suspect, what are they probably, and what do you do?',
-        reveal: '3 / 40 = 7.5% of the bars. Without chromium and molybdenum they are probably a plain carbon steel such as C45, which XRF cannot tell apart on carbon.\n\nQuarantine the whole delivery, mark the 3 bars, check whether shafts were already cut from this delivery and test them, and ask the stockholder how the bars got mixed. The certificate was right for the heat; the bars were not all from that heat.',
-      },
       said: 'What engineers say: “The cert is fine, but three bars don’t have any chrome in them. Somebody mixed the racks.”',
       recall: [
         {
@@ -572,19 +1216,34 @@ export default {
         },
         {
           q: 'Which EN 10204 document gives test results of the delivered batch itself, signed by the maker’s inspector who is independent of production?',
-          options: ['Inspection certificate 3.1', 'Test report 2.2', 'Declaration of compliance 2.1', 'A delivery note with the grade on it'],
+          options: [
+            'Inspection certificate 3.1',
+            'Test report 2.2',
+            'Declaration of compliance 2.1',
+            'A delivery note with the grade on it',
+          ],
           answer: 'Inspection certificate 3.1',
           why: 'A 3.1 gives specific test results for the batch; a 2.2 gives non-specific results, a 2.1 none at all.',
         },
         {
           q: 'Which mix-up can a handheld XRF analyser not reliably detect?',
-          options: ['304 delivered instead of 316, both stainless', 'Brass delivered instead of bronze', 'Aluminium delivered instead of stainless, or the reverse', 'A low-carbon steel instead of C45'],
+          options: [
+            '304 delivered instead of 316, both stainless',
+            'Brass delivered instead of bronze',
+            'Aluminium delivered instead of stainless, or the reverse',
+            'A low-carbon steel instead of C45',
+          ],
           answer: 'A low-carbon steel instead of C45',
           why: 'XRF reads heavier elements such as Cr, Ni and Mo well, but not carbon; C45 and a low-carbon steel differ mainly in carbon.',
         },
         {
           q: 'A 3.1 certificate for 42CrMo4, quenched and tempered, Ø60, shows Rp0.2 = 620 MPa, while the standard asks for at least 650 MPa at this size. What do you do?',
-          options: ['Accept it: 620 is close enough to 650 for most use', 'Accept it, but tighten the bolts a little less', 'Hold the batch: it fails its own certificate', 'Retest the hardness and use that instead'],
+          options: [
+            'Accept it: 620 is close enough to 650 for most use',
+            'Accept it, but tighten the bolts a little less',
+            'Hold the batch: it fails its own certificate',
+            'Retest the hardness and use that instead',
+          ],
           answer: 'Hold the batch: it fails its own certificate',
           why: 'The certificate itself shows non-conformity; the batch goes on hold until engineering and the supplier decide.',
         },
@@ -601,13 +1260,44 @@ export default {
       },
       sayIt: 'Explain to a warehouse lead in 60 seconds why the painted number on the end of a bar matters.',
       terms: [
-        { term: 'EN 10204', def: 'The standard for types of inspection documents for metal products: 2.1, 2.2, 3.1 and 3.2.' },
-        { term: 'Inspection certificate 3.1', def: 'Document with test results of the delivered batch, signed by the maker’s inspector, independent of production.' },
-        { term: 'Heat number', def: 'The identity of the melt the steel came from; it links a bar to its certificate.' },
-        { term: 'Traceability', def: 'Being able to follow material from its certificate through every step to the finished part.' },
-        { term: 'PMI', def: 'Positive material identification: checking the alloy on the spot, often with a handheld XRF analyser.' },
-        { term: 'Material mix-up', def: 'A wrong grade delivered or used, often invisible because the steels look alike.' },
+        {
+          term: 'EN 10204',
+          def: 'The standard for types of inspection documents for metal products: 2.1, 2.2, 3.1 and 3.2.',
+        },
+        {
+          term: 'Inspection certificate 3.1',
+          def: 'Document with test results of the delivered batch, signed by the maker’s inspector, independent of production.',
+        },
+        {
+          term: 'Heat number',
+          def: 'The identity of the melt the steel came from; it links a bar to its certificate.',
+        },
+        {
+          term: 'Traceability',
+          def: 'Being able to follow material from its certificate through every step to the finished part.',
+        },
+        {
+          term: 'PMI',
+          def: 'Positive material identification: checking the alloy on the spot, often with a handheld XRF analyser.',
+        },
+        {
+          term: 'Material mix-up',
+          def: 'A wrong grade delivered or used, often invisible because the steels look alike.',
+        },
       ],
+      teach: [
+        'EN 10204 defines the types of inspection documents. A 2.1 is only a declaration that the product meets the order. A 2.2 test report gives results of the maker’s routine tests, not necessarily from your batch. An inspection certificate 3.1 gives test results of the actual delivered batch, signed by the maker’s inspector, independent of production. A 3.2 is also signed by an inspector of the buyer or a third party.\n\nSafety-critical parts usually ask for 3.1; pressure equipment and offshore often 3.2.',
+        'The heat number is the identity of the melt, the batch of steel cast at the mill. It is stamped or painted on the bar and printed on the certificate.\n\nTraceability means you can follow that number from the certificate through cutting, machining and assembly to the finished part. Each time a bar is cut, the number must move to the pieces; once it is lost, the certificate no longer proves anything about the part.',
+        'Reading a certificate: does it name the right grade, dimension and delivery condition, for example 42CrMo4 quenched and tempered, Ø50? Are the measured yield, tensile strength, elongation and impact values above the minimums of the standard for that size? Does the chemistry fit?\n\nA certificate can also be wrong or even forged. If numbers look too round, or identical across heats, ask questions.',
+        'A material mix-up is common and invisible: C45 and 42CrMo4 look the same, so do 304 and 316. PMI (positive material identification) checks the alloy on the spot, often with a handheld XRF analyser, a gun that reads the elements in seconds.\n\nXRF sees chromium, nickel and molybdenum well, but light elements such as carbon poorly; spark spectrometry (OES) can measure carbon. So XRF tells 304 from 316, but not a low-carbon steel from a medium-carbon one.',
+        'When a mix-up is found, the response follows the heat number: quarantine every bar of that heat, check which parts were already made from it, and ask the supplier for root cause.\n\nExperts argue about cost: 100% PMI on incoming bar costs time; skipping it costs a recall. Many plants do 100% PMI on stainless and alloy steel for critical parts, and sample checks elsewhere. A sharp question: “Can you show me the heat number on this part, and the certificate behind it?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A machine shop receives 40 bars of 42CrMo4 quenched and tempered, Ø60, for drive shafts. The 3.1 certificate shows Rp0.2 760 MPa and Rm 980 MPa; the standard asks for at least 650 MPa and 900 to 1,100 MPa at this size. A PMI check with a handheld XRF on all 40 bars finds 3 bars with almost no chromium and no molybdenum.',
+        ask: 'What share of the bars is suspect, what are they probably, and what do you do?',
+        reveal: '3 / 40 = 7.5% of the bars. Without chromium and molybdenum they are probably a plain carbon steel such as C45, which XRF cannot tell apart on carbon.\n\nQuarantine the whole delivery, mark the 3 bars, check whether shafts were already cut from this delivery and test them, and ask the stockholder how the bars got mixed. The certificate was right for the heat; the bars were not all from that heat.',
+      },
     },
     // Topic: Fatigue and failure
     {
@@ -618,22 +1308,16 @@ export default {
       pre: [
         {
           q: 'A shaft breaks after two years in service. The calculated stress was always well below yield. What is the most likely mechanism?',
-          options: ['Fatigue: millions of load cycles grew a crack', 'A single overload that went past the yield strength', 'The steel softened from heat in the bearing', 'Corrosion of the surface paint only'],
+          options: [
+            'Fatigue: millions of load cycles grew a crack',
+            'A single overload that went past the yield strength',
+            'The steel softened from heat in the bearing',
+            'Corrosion of the surface paint only',
+          ],
           answer: 'Fatigue: millions of load cycles grew a crack',
           why: 'Repeated stress far below yield can still grow a crack over time.',
         },
       ],
-      teach: [
-        'Fatigue is, by many estimates, the most common way machine parts break: a load that repeats millions of times grows a small crack until the part snaps, even though the stress stays well below yield.\n\nEach repeat is one load cycle: for a rotating shaft that bends, one revolution is one cycle. A shaft at 1,500 rpm (revolutions per minute) sees over 2 million load cycles a day.',
-        'A fatigue fracture has a typical look. Beach marks, curved rings like the lines a wave leaves on sand, spread out from where the crack started. The crack grows a little in each period of running, and each stop or change of load leaves a ring.\n\nAt the end the remaining metal is too small and breaks at once: a rough, grainy final zone. A small final zone means the stress was low; the crack had time to grow.',
-        'The S-N curve plots stress (S) against the number of cycles to failure (N): the lower the stress, the more cycles a part survives. Many steels show an endurance limit: below roughly half their tensile strength, polished test samples survive 10 million cycles and are taken to last indefinitely.\n\nAluminium has no real limit: it eventually fails at any repeated stress, so designs state a life in cycles. Researchers also see steels fail far beyond 10 million cycles, so “infinite life” is a useful approximation, not a law.',
-        'Cracks start at a stress concentration: a spot where the shape makes the stress pile up. Think of sharp corners, holes, keyways (the slot in a shaft for a key, a steel block that locks a gear to it), threads, weld toes (where weld metal meets the plate), scratches and corrosion pits.\n\nA small round hole in a wide plate locally triples the stress. A generous radius where a shaft steps down, a smooth surface and shot peening (blasting with steel balls, which compresses the skin) can multiply fatigue life.',
-        'Real fatigue strength is much lower than the polished-sample value: rough surfaces, larger sizes, corrosion and welds all cut it. So a static calculation that says “strong enough” proves nothing for a vibrating part.\n\nOn site, cracks are found with dye penetrant: a red liquid that seeps into cracks and shows them on a white coating. When a part breaks again after being replaced with a stronger one, suspect fatigue: ask about the cycles, the vibration and the corner radius.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'The shaft of an agitator, a mixer in a tank, broke at the end of its keyway twice in 18 months. After the first failure it was replaced with a stronger steel; it broke again in the same place. The fracture shows beach marks starting at the sharp corner of the keyway.\n\nTwo things combine: the liquid keeps pushing the impeller, the mixing blades on the shaft, to the same side, so the shaft bends and every revolution swaps tension and compression; and the sharp keyway corner concentrates that stress. An unbalanced impeller also makes the shaft vibrate. The fix: a rounded keyway end, an alignment check and a balanced impeller. Stronger steel alone did little, because high-strength steels are often more sensitive to notches. How often such failures come back, and what that says about the asset, is a topic of the module Reliability and asset strategy.',
-      },
       said: 'What engineers say: “Look at those beach marks. It started at the keyway corner. Stronger steel won’t fix a sharp corner.”',
       recall: [
         {
@@ -646,19 +1330,34 @@ export default {
         },
         {
           q: 'What does a fatigue fracture surface typically show?',
-          options: ['A stretched, necked break with a cup and cone shape, as after one overload', 'Beach marks spreading from a start point, with a small rough final zone', 'A flat, shiny break with arrow-shaped marks across the whole surface', 'Smooth, melted metal along the edge, as after overheating'],
+          options: [
+            'A stretched, necked break with a cup and cone shape, as after one overload',
+            'Beach marks spreading from a start point, with a small rough final zone',
+            'A flat, shiny break with arrow-shaped marks across the whole surface',
+            'Smooth, melted metal along the edge, as after overheating',
+          ],
           answer: 'Beach marks spreading from a start point, with a small rough final zone',
           why: 'The crack grows step by step, leaving rings, until the rest breaks suddenly.',
         },
         {
           q: 'Where on a shaft is a fatigue crack most likely to start?',
-          options: ['In the middle of a smooth, polished section', 'At the sharp corner of a keyway', 'Inside the shaft’s centre', 'On the painted surface far from any change in shape'],
+          options: [
+            'In the middle of a smooth, polished section',
+            'At the sharp corner of a keyway',
+            'Inside the shaft’s centre',
+            'On the painted surface far from any change in shape',
+          ],
           answer: 'At the sharp corner of a keyway',
           why: 'Sharp changes in shape concentrate stress, and cracks start there.',
         },
         {
           q: 'A part fails by fatigue again after it was replaced with a stronger grade. What is the best next step?',
-          options: ['Fit an even stronger grade of steel and keep the same design', 'Remove the notch and the vibration: radius, finish, balance', 'Paint the part so cracks cannot start at the surface', 'Keep the design but replace the part twice as often'],
+          options: [
+            'Fit an even stronger grade of steel and keep the same design',
+            'Remove the notch and the vibration: radius, finish, balance',
+            'Paint the part so cracks cannot start at the surface',
+            'Keep the design but replace the part twice as often',
+          ],
           answer: 'Remove the notch and the vibration: radius, finish, balance',
           why: 'Fatigue is driven by repeated stress at a notch; removing either is more effective than a stronger material.',
         },
@@ -675,13 +1374,42 @@ export default {
       },
       sayIt: 'Explain fatigue to a plant manager in 60 seconds, and why a stronger part doesn’t always help.',
       terms: [
-        { term: 'Fatigue', def: 'Failure by a crack that grows under repeated loading, below the yield strength.' },
-        { term: 'Load cycle', def: 'One repeat of a changing load; for a bending, rotating shaft, one revolution.' },
-        { term: 'Beach marks', def: 'Curved rings on a fatigue fracture, spreading from where the crack started.' },
-        { term: 'S-N curve', def: 'Stress against number of cycles to failure.' },
-        { term: 'Endurance limit', def: 'The stress below which many steels survive 10 million cycles and are treated as lasting indefinitely; aluminium has none.' },
-        { term: 'Stress concentration', def: 'A local stress peak at a hole, corner, keyway or weld toe.' },
+        {
+          term: 'Fatigue',
+          def: 'Failure by a crack that grows under repeated loading, below the yield strength.',
+        },
+        {
+          term: 'Load cycle',
+          def: 'One repeat of a changing load; for a bending, rotating shaft, one revolution.',
+        },
+        {
+          term: 'Beach marks',
+          def: 'Curved rings on a fatigue fracture, spreading from where the crack started.',
+        },
+        {
+          term: 'S-N curve',
+          def: 'Stress against number of cycles to failure.',
+        },
+        {
+          term: 'Endurance limit',
+          def: 'The stress below which many steels survive 10 million cycles and are treated as lasting indefinitely; aluminium has none.',
+        },
+        {
+          term: 'Stress concentration',
+          def: 'A local stress peak at a hole, corner, keyway or weld toe.',
+        },
       ],
+      teach: [
+        'Fatigue is, by many estimates, the most common way machine parts break: a load that repeats millions of times grows a small crack until the part snaps, even though the stress stays well below yield.\n\nEach repeat is one load cycle: for a rotating shaft that bends, one revolution is one cycle. A shaft at 1,500 rpm (revolutions per minute) sees over 2 million load cycles a day.',
+        'A fatigue fracture has a typical look. Beach marks, curved rings like the lines a wave leaves on sand, spread out from where the crack started. The crack grows a little in each period of running, and each stop or change of load leaves a ring.\n\nAt the end the remaining metal is too small and breaks at once: a rough, grainy final zone. A small final zone means the stress was low; the crack had time to grow.',
+        'The S-N curve plots stress (S) against the number of cycles to failure (N): the lower the stress, the more cycles a part survives. Many steels show an endurance limit: below roughly half their tensile strength, polished test samples survive 10 million cycles and are taken to last indefinitely.\n\nAluminium has no real limit: it eventually fails at any repeated stress, so designs state a life in cycles. Researchers also see steels fail far beyond 10 million cycles, so “infinite life” is a useful approximation, not a law.',
+        'Cracks start at a stress concentration: a spot where the shape makes the stress pile up. Think of sharp corners, holes, keyways (the slot in a shaft for a key, a steel block that locks a gear to it), threads, weld toes (where weld metal meets the plate), scratches and corrosion pits.\n\nA small round hole in a wide plate locally triples the stress. A generous radius where a shaft steps down, a smooth surface and shot peening (blasting with steel balls, which compresses the skin) can multiply fatigue life.',
+        'Real fatigue strength is much lower than the polished-sample value: rough surfaces, larger sizes, corrosion and welds all cut it. So a static calculation that says “strong enough” proves nothing for a vibrating part.\n\nOn site, cracks are found with dye penetrant: a red liquid that seeps into cracks and shows them on a white coating. When a part breaks again after being replaced with a stronger one, suspect fatigue: ask about the cycles, the vibration and the corner radius.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'The shaft of an agitator, a mixer in a tank, broke at the end of its keyway twice in 18 months. After the first failure it was replaced with a stronger steel; it broke again in the same place. The fracture shows beach marks starting at the sharp corner of the keyway.\n\nTwo things combine: the liquid keeps pushing the impeller, the mixing blades on the shaft, to the same side, so the shaft bends and every revolution swaps tension and compression; and the sharp keyway corner concentrates that stress. An unbalanced impeller also makes the shaft vibrate. The fix: a rounded keyway end, an alignment check and a balanced impeller. Stronger steel alone did little, because high-strength steels are often more sensitive to notches. How often such failures come back, and what that says about the asset, is a topic of the module Reliability and asset strategy.',
+      },
     },
     {
       id: 'eng.mechanics.fracture',
@@ -690,22 +1418,16 @@ export default {
       pre: [
         {
           q: 'A steel bolt broke. The fracture is dull grey and fibrous, and the bolt is visibly thinner just next to the break. What happened most likely?',
-          options: ['Fatigue over many months of vibration and load', 'Brittle fracture in the cold, without any warning', 'Hydrogen embrittlement after plating', 'A ductile overload: it was pulled too hard once'],
+          options: [
+            'Fatigue over many months of vibration and load',
+            'Brittle fracture in the cold, without any warning',
+            'Hydrogen embrittlement after plating',
+            'A ductile overload: it was pulled too hard once',
+          ],
           answer: 'A ductile overload: it was pulled too hard once',
           why: 'Necking and a dull, fibrous surface are the signs of a ductile overload fracture.',
         },
       ],
-      teach: [
-        'The fracture surface, the face of the break, tells how a part failed. Fractography is the study of it, from the naked eye and a magnifier up to an electron microscope in a lab.\n\nThree basic types: an overload fracture, a single load too high for the part; a fatigue fracture, a crack that grew under repeated loads; and fracture helped by the environment, such as corrosion or hydrogen. Each leaves its own marks.',
-        'A ductile overload fracture shows necking, the part got thinner before it broke, and a dull, grey, fibrous surface. A round bar often breaks as cup and cone: one half hollow, the other pointed.\n\nA brittle overload fracture is flat, often shiny or grainy, with hardly any deformation. Chevron marks, V-shaped ridges on the surface, point back to where the crack started, like arrows.',
-        'A fatigue fracture shows beach marks spreading from the start, and a rough final zone where the rest broke at once. The size of that final zone shows the load: small means a low nominal stress and a long life; large means a high stress.\n\nRatchet marks, small steps on the edge between several crack starts, point to several origins: a high stress or a sharp stress concentration all around, such as a sharp shoulder on a shaft.',
-        'First aid for a broken part matters more than the analysis. Keep both halves dry and don’t fit them together: the surfaces get damaged. Don’t wire-brush, clean or oil them. Photograph the part in place before it is removed.\n\nWrite down the running hours, the load and anything unusual before the failure, and keep a sister part, an unbroken one from the same batch, for comparison. A lab can only read what is left.',
-        'A lab failure analysis typically adds a hardness test, a microscope look at the steel’s structure, and a chemical analysis, to check whether the material and heat treatment were right. Expect days to weeks, and a cost often in the low thousands of euros.\n\nThe module Reliability and asset strategy shows how to see whether failures are random or wear-out. Here you learn to read one broken part. The sharp question: “Where did the crack start, and why there?”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'The drive shaft of a conveyor broke after 14 months. The motor runs at 1,450 rpm through a 25 : 1 gearbox, so the shaft turns 1,450 / 25 = 58 rpm, 24 hours a day: 58 × 60 × 24 = 83,520 revolutions a day. Over 14 months, about 425 days, that is 83,520 × 425 = about 35 million load cycles.\n\nThe fracture shows beach marks from one origin at the end of a keyway and a small final zone, about 15% of the section. Reading: one crack start, a low nominal stress, a long time growing. That points to the keyway corner and a bending load, perhaps a misaligned coupling, not to a material too weak.',
-      },
       said: 'What engineers say: “Don’t touch the fracture. Bag both halves, take photos, and find me a sister shaft from the same batch.”',
       recall: [
         {
@@ -718,19 +1440,34 @@ export default {
         },
         {
           q: 'A fatigue fracture on a shaft shoulder shows ratchet marks all around the edge. What do they point to?',
-          options: ['Many crack starts: a high stress or a sharp notch all round', 'One crack start, with a very low stress over a long time', 'A brittle overload in the cold, from one single blow or impact', 'Corrosion only, without any cycling load'],
+          options: [
+            'Many crack starts: a high stress or a sharp notch all round',
+            'One crack start, with a very low stress over a long time',
+            'A brittle overload in the cold, from one single blow or impact',
+            'Corrosion only, without any cycling load',
+          ],
           answer: 'Many crack starts: a high stress or a sharp notch all round',
           why: 'Ratchet marks separate several crack origins; many origins mean the stress at the edge was high everywhere.',
         },
         {
           q: 'A gearbox shaft has just broken. What should the technicians do first with the two halves?',
-          options: ['Fit them together to see how well they match', 'Clean them with a wire brush first', 'Keep them dry and apart, and photograph them', 'Oil them against rust till the lab sees them'],
+          options: [
+            'Fit them together to see how well they match',
+            'Clean them with a wire brush first',
+            'Keep them dry and apart, and photograph them',
+            'Oil them against rust till the lab sees them',
+          ],
           answer: 'Keep them dry and apart, and photograph them',
           why: 'Fitting, brushing or oiling destroys the fine marks a lab needs to read the fracture.',
         },
         {
           q: 'A flat, grainy fracture on a cold steel part shows chevron marks. What do they show?',
-          options: ['How many load cycles the part has seen', 'The hardness of the steel near the surface', 'The direction the weld was laid', 'Where the brittle crack started'],
+          options: [
+            'How many load cycles the part has seen',
+            'The hardness of the steel near the surface',
+            'The direction the weld was laid',
+            'Where the brittle crack started',
+          ],
           answer: 'Where the brittle crack started',
           why: 'Chevron marks are V-shaped ridges on a brittle fracture that point back to the origin.',
         },
@@ -747,13 +1484,42 @@ export default {
       },
       sayIt: 'Explain to a shift leader in 60 seconds why you should never clean or fit together a broken part before someone has looked at it.',
       terms: [
-        { term: 'Fracture surface', def: 'The face of a break; its marks show how and where the part failed.' },
-        { term: 'Fractography', def: 'The study of fracture surfaces, from the naked eye to the electron microscope.' },
-        { term: 'Overload fracture', def: 'A break from a single load too high for the part; ductile with necking, or brittle and flat.' },
-        { term: 'Chevron marks', def: 'V-shaped ridges on a brittle fracture that point back to where the crack started.' },
-        { term: 'Ratchet marks', def: 'Small steps on the edge of a fatigue fracture between several crack starts.' },
-        { term: 'Sister part', def: 'An unbroken part from the same batch, kept to compare with the failed one.' },
+        {
+          term: 'Fracture surface',
+          def: 'The face of a break; its marks show how and where the part failed.',
+        },
+        {
+          term: 'Fractography',
+          def: 'The study of fracture surfaces, from the naked eye to the electron microscope.',
+        },
+        {
+          term: 'Overload fracture',
+          def: 'A break from a single load too high for the part; ductile with necking, or brittle and flat.',
+        },
+        {
+          term: 'Chevron marks',
+          def: 'V-shaped ridges on a brittle fracture that point back to where the crack started.',
+        },
+        {
+          term: 'Ratchet marks',
+          def: 'Small steps on the edge of a fatigue fracture between several crack starts.',
+        },
+        {
+          term: 'Sister part',
+          def: 'An unbroken part from the same batch, kept to compare with the failed one.',
+        },
       ],
+      teach: [
+        'The fracture surface, the face of the break, tells how a part failed. Fractography is the study of it, from the naked eye and a magnifier up to an electron microscope in a lab.\n\nThree basic types: an overload fracture, a single load too high for the part; a fatigue fracture, a crack that grew under repeated loads; and fracture helped by the environment, such as corrosion or hydrogen. Each leaves its own marks.',
+        'A ductile overload fracture shows necking, the part got thinner before it broke, and a dull, grey, fibrous surface. A round bar often breaks as cup and cone: one half hollow, the other pointed.\n\nA brittle overload fracture is flat, often shiny or grainy, with hardly any deformation. Chevron marks, V-shaped ridges on the surface, point back to where the crack started, like arrows.',
+        'A fatigue fracture shows beach marks spreading from the start, and a rough final zone where the rest broke at once. The size of that final zone shows the load: small means a low nominal stress and a long life; large means a high stress.\n\nRatchet marks, small steps on the edge between several crack starts, point to several origins: a high stress or a sharp stress concentration all around, such as a sharp shoulder on a shaft.',
+        'First aid for a broken part matters more than the analysis. Keep both halves dry and don’t fit them together: the surfaces get damaged. Don’t wire-brush, clean or oil them. Photograph the part in place before it is removed.\n\nWrite down the running hours, the load and anything unusual before the failure, and keep a sister part, an unbroken one from the same batch, for comparison. A lab can only read what is left.',
+        'A lab failure analysis typically adds a hardness test, a microscope look at the steel’s structure, and a chemical analysis, to check whether the material and heat treatment were right. Expect days to weeks, and a cost often in the low thousands of euros.\n\nThe module Reliability and asset strategy shows how to see whether failures are random or wear-out. Here you learn to read one broken part. The sharp question: “Where did the crack start, and why there?”',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'The drive shaft of a conveyor broke after 14 months. The motor runs at 1,450 rpm through a 25 : 1 gearbox, so the shaft turns 1,450 / 25 = 58 rpm, 24 hours a day: 58 × 60 × 24 = 83,520 revolutions a day. Over 14 months, about 425 days, that is 83,520 × 425 = about 35 million load cycles.\n\nThe fracture shows beach marks from one origin at the end of a keyway and a small final zone, about 15% of the section. Reading: one crack start, a low nominal stress, a long time growing. That points to the keyway corner and a bending load, perhaps a misaligned coupling, not to a material too weak.',
+      },
     },
     {
       id: 'eng.mechanics.snlife',
@@ -762,24 +1528,16 @@ export default {
       pre: [
         {
           q: 'A part vibrates with the same stress swing as before, but now a steady pulling stress is added on top. What happens to its fatigue life?',
-          options: ['It gets shorter', 'It stays the same, as only the swing counts', 'It gets longer, as the part is held tight', 'It becomes unlimited, as the load is steadier'],
+          options: [
+            'It gets shorter',
+            'It stays the same, as only the swing counts',
+            'It gets longer, as the part is held tight',
+            'It becomes unlimited, as the load is steadier',
+          ],
           answer: 'It gets shorter',
           why: 'For unwelded parts, a tensile mean stress lowers the stress swing a part can survive (Goodman and similar rules).',
         },
       ],
-      teach: [
-        'A fatigue calculation starts with the stress cycle. The stress range Δσ is the difference between the highest and lowest stress: σmax − σmin. The stress amplitude is half of that, and the mean stress is the middle: (σmax + σmin) / 2.\n\nA shaft that swings from −100 to +100 MPa has a range of 200, an amplitude of 100 and a mean of 0. A bolt swinging from 400 to 460 has a range of only 60 but a high mean.',
-        'For unwelded parts, a tensile mean stress lowers the amplitude a part survives; the Goodman line is the classic way to correct for it. A compressive mean stress helps, which is why shot peening and rolled threads last longer.\n\nWelds behave differently: they hold tensile residual stresses near yield, so codes for welds use the stress range only and ignore the mean.',
-        'On a log-log chart the S-N curve is close to a straight line: N = Nref × (Sref / S)^m. The slope m tells how sensitive life is to stress. For welded steel details m = 3: a 20% lower stress gives about twice the life. Smooth machined parts have a flatter curve, a larger m, so life is even more sensitive.\n\nFatigue life is the number of cycles a part survives at a stress level, read from that curve.',
-        'Real parts see a mix of loads: many small cycles and a few big ones. Miner’s rule (Palmgren-Miner) adds the damage: for each level, cycles applied / cycles to failure, summed into D. At D = 1 failure is predicted.\n\nIt is a rough rule: tests show failures anywhere from about D = 0.3 to 3, and the order of loads matters. Some designers use D = 0.5 for safety; codes use D = 1 with safety factors on the stress.',
-        'The polished-sample endurance limit is cut down for real parts: Shigley’s Marin factors reduce it for surface finish, size, load type, temperature and reliability. A machined surface typically loses 15 to 30%, more in stronger steels; a rough forged surface can lose more than half.\n\nSo a fatigue calculation has big uncertainty: a factor of two in life is normal. Engineers argue less about the formula than about the load spectrum. The sharp question: “Where does the load data come from: measured or assumed?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A machine part follows the S-N line N = 2,000,000 × (80 / Δσ)³, assume one slope all the way. Per year it sees 200,000 cycles with a stress range of 120 MPa (start-stops) and 1,000,000 cycles at 80 MPa (normal running).',
-        ask: 'What is the Miner damage per year, and the expected life in years?',
-        reveal: 'At 120 MPa: N = 2,000,000 × (80 / 120)³ = 592,593 cycles; damage 200,000 / 592,593 = 0.34. At 80 MPa: N = 2,000,000; damage 1,000,000 / 2,000,000 = 0.50. D per year = 0.84, so life is about 1 / 0.84 = 1.2 years.\n\nThe few start-stops do 40% of the damage. Fewer stops or a softer start would buy more life than a stronger material.',
-      },
       said: 'What engineers say: “The running load is harmless. It’s the start-stops: fifty a day at full torque eat up most of the life.”',
       recall: [
         {
@@ -800,13 +1558,23 @@ export default {
         },
         {
           q: 'The stress at a point swings between 50 and 150 MPa. What are the stress amplitude and the mean stress?',
-          options: ['Amplitude 100 MPa, mean 50 MPa', 'Amplitude 150 MPa, mean 100 MPa', 'Amplitude 50 MPa, mean 100 MPa', 'Amplitude 100 MPa, mean 100 MPa'],
+          options: [
+            'Amplitude 100 MPa, mean 50 MPa',
+            'Amplitude 150 MPa, mean 100 MPa',
+            'Amplitude 50 MPa, mean 100 MPa',
+            'Amplitude 100 MPa, mean 100 MPa',
+          ],
           answer: 'Amplitude 50 MPa, mean 100 MPa',
           why: 'Range 150 − 50 = 100, amplitude half of it = 50; mean (150 + 50) / 2 = 100 MPa.',
         },
         {
           q: 'A Miner calculation gives D = 1 at the end of the planned life. What does that mean?',
-          options: ['Predicted failure, with wide real-life scatter', 'The part is guaranteed to last exactly the planned life', 'The part has used none of its fatigue life', 'The stress is exactly at the endurance limit of the part'],
+          options: [
+            'Predicted failure, with wide real-life scatter',
+            'The part is guaranteed to last exactly the planned life',
+            'The part has used none of its fatigue life',
+            'The stress is exactly at the endurance limit of the part',
+          ],
           answer: 'Predicted failure, with wide real-life scatter',
           why: 'Miner’s rule is approximate; failures in tests range from roughly D = 0.3 to 3.',
         },
@@ -823,12 +1591,40 @@ export default {
       },
       sayIt: 'Explain to an operations manager in 60 seconds why a fatigue life of “22 years” is not a promise.',
       terms: [
-        { term: 'Stress range', def: 'Δσ: the difference between the highest and lowest stress in a load cycle.' },
-        { term: 'Stress amplitude', def: 'Half the stress range: how far the stress swings from the middle.' },
-        { term: 'Mean stress', def: 'The middle of the stress cycle; a tensile mean lowers the fatigue strength of unwelded parts.' },
-        { term: 'Fatigue life', def: 'The number of cycles a part survives at a given stress level.' },
-        { term: 'Miner’s rule', def: 'Adds fatigue damage over load levels: the sum of cycles applied / cycles to failure; failure predicted at D = 1.' },
+        {
+          term: 'Stress range',
+          def: 'Δσ: the difference between the highest and lowest stress in a load cycle.',
+        },
+        {
+          term: 'Stress amplitude',
+          def: 'Half the stress range: how far the stress swings from the middle.',
+        },
+        {
+          term: 'Mean stress',
+          def: 'The middle of the stress cycle; a tensile mean lowers the fatigue strength of unwelded parts.',
+        },
+        {
+          term: 'Fatigue life',
+          def: 'The number of cycles a part survives at a given stress level.',
+        },
+        {
+          term: 'Miner’s rule',
+          def: 'Adds fatigue damage over load levels: the sum of cycles applied / cycles to failure; failure predicted at D = 1.',
+        },
       ],
+      teach: [
+        'A fatigue calculation starts with the stress cycle. The stress range Δσ is the difference between the highest and lowest stress: σmax − σmin. The stress amplitude is half of that, and the mean stress is the middle: (σmax + σmin) / 2.\n\nA shaft that swings from −100 to +100 MPa has a range of 200, an amplitude of 100 and a mean of 0. A bolt swinging from 400 to 460 has a range of only 60 but a high mean.',
+        'For unwelded parts, a tensile mean stress lowers the amplitude a part survives; the Goodman line is the classic way to correct for it. A compressive mean stress helps, which is why shot peening and rolled threads last longer.\n\nWelds behave differently: they hold tensile residual stresses near yield, so codes for welds use the stress range only and ignore the mean.',
+        'On a log-log chart the S-N curve is close to a straight line: N = Nref × (Sref / S)^m. The slope m tells how sensitive life is to stress. For welded steel details m = 3: a 20% lower stress gives about twice the life. Smooth machined parts have a flatter curve, a larger m, so life is even more sensitive.\n\nFatigue life is the number of cycles a part survives at a stress level, read from that curve.',
+        'Real parts see a mix of loads: many small cycles and a few big ones. Miner’s rule (Palmgren-Miner) adds the damage: for each level, cycles applied / cycles to failure, summed into D. At D = 1 failure is predicted.\n\nIt is a rough rule: tests show failures anywhere from about D = 0.3 to 3, and the order of loads matters. Some designers use D = 0.5 for safety; codes use D = 1 with safety factors on the stress.',
+        'The polished-sample endurance limit is cut down for real parts: Shigley’s Marin factors reduce it for surface finish, size, load type, temperature and reliability. A machined surface typically loses 15 to 30%, more in stronger steels; a rough forged surface can lose more than half.\n\nSo a fatigue calculation has big uncertainty: a factor of two in life is normal. Engineers argue less about the formula than about the load spectrum. The sharp question: “Where does the load data come from: measured or assumed?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A machine part follows the S-N line N = 2,000,000 × (80 / Δσ)³, assume one slope all the way. Per year it sees 200,000 cycles with a stress range of 120 MPa (start-stops) and 1,000,000 cycles at 80 MPa (normal running).',
+        ask: 'What is the Miner damage per year, and the expected life in years?',
+        reveal: 'At 120 MPa: N = 2,000,000 × (80 / 120)³ = 592,593 cycles; damage 200,000 / 592,593 = 0.34. At 80 MPa: N = 2,000,000; damage 1,000,000 / 2,000,000 = 0.50. D per year = 0.84, so life is about 1 / 0.84 = 1.2 years.\n\nThe few start-stops do 40% of the damage. Fewer stops or a softer start would buy more life than a stronger material.',
+      },
     },
     {
       id: 'eng.mechanics.weldfatigue',
@@ -837,24 +1633,16 @@ export default {
       pre: [
         {
           q: 'On a vibrating frame, why does a fatigue crack almost always start at a weld and not in the plate next to it?',
-          options: ['Weld metal is always much softer than the plate', 'Welds are painted less well, so they rust', 'The weld is the thinnest part of the frame', 'The weld toe is a notch, with residual stress'],
+          options: [
+            'Weld metal is always much softer than the plate',
+            'Welds are painted less well, so they rust',
+            'The weld is the thinnest part of the frame',
+            'The weld toe is a notch, with residual stress',
+          ],
           answer: 'The weld toe is a notch, with residual stress',
           why: 'The weld toe is a sharp change of shape, the weld leaves tensile residual stress, and small flaws act as ready-made crack starts.',
         },
       ],
-      teach: [
-        'Welds are the weak spots of a structure in fatigue. The weld toe, where weld metal meets the plate, is a notch; welding leaves residual stress, stress locked in by cooling, often near yield; and small flaws act as ready-made cracks.\n\nSo welded details are designed by stress range alone, with S-N curves from codes such as EN 1993-1-9 (Eurocode 3) or the IIW recommendations of the International Institute of Welding.',
-        'Each type of weld gets a detail category, also written FAT: the stress range in MPa it survives for 2 million cycles. A ground butt weld might be FAT 100 or more, a fillet-welded attachment 71 or 80, a poor detail 36.\n\nWith slope 3, life = 2 million × (FAT / Δσ)³. A better detail beats a stronger steel: as-welded details have about the same fatigue strength in S235 as in S690.',
-        'Real codes add more: a flatter slope or a cut-off at low stress ranges, partial safety factors, and a thickness correction for thick plates. The constant slope of 3 is a simplification for a first look.\n\nFor complex shapes where no category fits, engineers use the hot-spot stress: the stress at the weld toe read from FEA or strain gauges in a set way, compared with a hot-spot S-N curve.',
-        'Post-weld treatment can raise the fatigue strength of an existing weld toe: grinding it smooth, TIG dressing (remelting the toe), or hammer peening and HFMI (high-frequency mechanical impact), which leave compressive stress. The IIW gives credit for these, with conditions; they need a procedure and inspection.\n\nThe cheaper route is usually design: keep welds out of high-stress zones, avoid attachments ending on a tension flange, and give transitions a gentle shape.',
-        'Welded frames that vibrate need an inspection plan: where cracks will appear first, how often to look, and with which method. Visual and dye penetrant find surface cracks; the module Welding and joining explains the NDT methods.\n\nA crack ground out and rewelded without changing the detail or the stress usually returns, often faster. The sharp question: “Which detail category is this, what is the stress range, and who checks it?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A vibrating screen frame has a fillet-welded bracket, detail category 71. Strain gauges measure a stress range of 60 MPa, and the screen makes about 3 million cycles a year. Assume life = 2,000,000 × (FAT / Δσ)³ with a single slope.\n\nThe supplier proposes to switch the frame to S690. The engineer proposes instead a redesigned bracket with a smooth, ground transition, detail category 90, plus a stiffener that brings the stress range down to 45 MPa.',
-        ask: 'What is the life now, with S690, and with the engineer’s redesign?',
-        reveal: 'Now: 2,000,000 × (71 / 60)³ = 3.3 million cycles, about 1.1 years. S690 changes almost nothing: as-welded fatigue strength barely depends on the steel grade, so still about 1.1 years.\n\nRedesign: 2,000,000 × (90 / 45)³ = 16 million cycles, about 5.3 years; with the code’s flatter slope at low stress ranges, even longer. A better detail and a lower stress range multiply the life; a stronger steel doesn’t.',
-      },
       said: 'What engineers say: “S690 won’t help a fillet weld in fatigue. Change the detail or bring the stress range down.”',
       recall: [
         {
@@ -867,13 +1655,23 @@ export default {
         },
         {
           q: 'A fillet-welded frame cracks in fatigue. The supplier proposes the same design in S690 instead of S355. What does that do for fatigue at the welds?',
-          options: ['Little or nothing, for as-welded details', 'It doubles the fatigue life, in line with the yield strength', 'It removes the residual stress from welding', 'It makes the welds immune to cracking'],
+          options: [
+            'Little or nothing, for as-welded details',
+            'It doubles the fatigue life, in line with the yield strength',
+            'It removes the residual stress from welding',
+            'It makes the welds immune to cracking',
+          ],
           answer: 'Little or nothing, for as-welded details',
           why: 'The weld toe notch and residual stresses govern; codes give the same detail category for all structural steel grades.',
         },
         {
           q: 'Which treatment raises the fatigue strength of an existing weld toe?',
-          options: ['Painting the weld with a thick coat', 'Adding an extra layer of weld on top', 'Grinding the toe smooth, or HFMI peening', 'Heating the weld red-hot and quenching it in water'],
+          options: [
+            'Painting the weld with a thick coat',
+            'Adding an extra layer of weld on top',
+            'Grinding the toe smooth, or HFMI peening',
+            'Heating the weld red-hot and quenching it in water',
+          ],
           answer: 'Grinding the toe smooth, or HFMI peening',
           why: 'Grinding removes the notch and flaws; peening adds compressive stress. Both are recognised by the IIW, with conditions.',
         },
@@ -898,12 +1696,40 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds why rewelding a fatigue crack, or buying stronger steel, doesn’t stop it coming back.',
       terms: [
-        { term: 'Residual stress', def: 'Stress locked into a part by welding or other processes, without any outside load.' },
-        { term: 'Detail category', def: 'FAT: the stress range in MPa a weld detail survives for 2 million cycles in a fatigue code.' },
-        { term: 'EN 1993-1-9', def: 'The Eurocode part for fatigue of steel structures, with detail categories and S-N curves.' },
-        { term: 'Hot-spot stress', def: 'The stress at a weld toe read from FEA or strain gauges in a set way, for complex shapes.' },
-        { term: 'Post-weld treatment', def: 'Grinding, TIG dressing or peening a weld toe to raise its fatigue strength.' },
+        {
+          term: 'Residual stress',
+          def: 'Stress locked into a part by welding or other processes, without any outside load.',
+        },
+        {
+          term: 'Detail category',
+          def: 'FAT: the stress range in MPa a weld detail survives for 2 million cycles in a fatigue code.',
+        },
+        {
+          term: 'EN 1993-1-9',
+          def: 'The Eurocode part for fatigue of steel structures, with detail categories and S-N curves.',
+        },
+        {
+          term: 'Hot-spot stress',
+          def: 'The stress at a weld toe read from FEA or strain gauges in a set way, for complex shapes.',
+        },
+        {
+          term: 'Post-weld treatment',
+          def: 'Grinding, TIG dressing or peening a weld toe to raise its fatigue strength.',
+        },
       ],
+      teach: [
+        'Welds are the weak spots of a structure in fatigue. The weld toe, where weld metal meets the plate, is a notch; welding leaves residual stress, stress locked in by cooling, often near yield; and small flaws act as ready-made cracks.\n\nSo welded details are designed by stress range alone, with S-N curves from codes such as EN 1993-1-9 (Eurocode 3) or the IIW recommendations of the International Institute of Welding.',
+        'Each type of weld gets a detail category, also written FAT: the stress range in MPa it survives for 2 million cycles. A ground butt weld might be FAT 100 or more, a fillet-welded attachment 71 or 80, a poor detail 36.\n\nWith slope 3, life = 2 million × (FAT / Δσ)³. A better detail beats a stronger steel: as-welded details have about the same fatigue strength in S235 as in S690.',
+        'Real codes add more: a flatter slope or a cut-off at low stress ranges, partial safety factors, and a thickness correction for thick plates. The constant slope of 3 is a simplification for a first look.\n\nFor complex shapes where no category fits, engineers use the hot-spot stress: the stress at the weld toe read from FEA or strain gauges in a set way, compared with a hot-spot S-N curve.',
+        'Post-weld treatment can raise the fatigue strength of an existing weld toe: grinding it smooth, TIG dressing (remelting the toe), or hammer peening and HFMI (high-frequency mechanical impact), which leave compressive stress. The IIW gives credit for these, with conditions; they need a procedure and inspection.\n\nThe cheaper route is usually design: keep welds out of high-stress zones, avoid attachments ending on a tension flange, and give transitions a gentle shape.',
+        'Welded frames that vibrate need an inspection plan: where cracks will appear first, how often to look, and with which method. Visual and dye penetrant find surface cracks; the module Welding and joining explains the NDT methods.\n\nA crack ground out and rewelded without changing the detail or the stress usually returns, often faster. The sharp question: “Which detail category is this, what is the stress range, and who checks it?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A vibrating screen frame has a fillet-welded bracket, detail category 71. Strain gauges measure a stress range of 60 MPa, and the screen makes about 3 million cycles a year. Assume life = 2,000,000 × (FAT / Δσ)³ with a single slope.\n\nThe supplier proposes to switch the frame to S690. The engineer proposes instead a redesigned bracket with a smooth, ground transition, detail category 90, plus a stiffener that brings the stress range down to 45 MPa.',
+        ask: 'What is the life now, with S690, and with the engineer’s redesign?',
+        reveal: 'Now: 2,000,000 × (71 / 60)³ = 3.3 million cycles, about 1.1 years. S690 changes almost nothing: as-welded fatigue strength barely depends on the steel grade, so still about 1.1 years.\n\nRedesign: 2,000,000 × (90 / 45)³ = 16 million cycles, about 5.3 years; with the code’s flatter slope at low stress ranges, even longer. A better detail and a lower stress range multiply the life; a stronger steel doesn’t.',
+      },
     },
     // Topic: Heat treatment and material choice
     {
@@ -918,17 +1744,6 @@ export default {
           why: 'Aluminium (2,700 kg/m³) is about a third as dense as steel (7,850 kg/m³).',
         },
       ],
-      teach: [
-        'Carbon steel is the workhorse: iron with a little carbon, strong, stiff, cheap and weldable, with a density (mass per volume) of about 7,850 kg/m³. More carbon means harder and stronger, but harder to weld.\n\nIt rusts, so it is painted, galvanised (zinc-coated) or oiled. Structural grades such as S235 and S355 go into frames; medium-carbon and alloy grades such as C45 or 42CrMo4 into shafts and gears.',
-        'Stainless steel contains at least about 10.5% chromium, which forms a thin, invisible oxide layer that protects it. 304 (1.4301 in the European numbering) is the general grade; 316 (1.4401) adds molybdenum for better resistance to chlorides: salt and many cleaning and disinfecting agents. That is why food and pharma plants often specify it.\n\nStainless costs more, machines harder, and can still corrode: as pitting (small deep holes) or in crevices, narrow gaps where the oxide layer can’t repair itself.',
-        'Aluminium weighs about a third of steel (2,700 kg/m³) and is about a third as stiff. Alloys such as 6082 or 7075 can match mild steel in strength. It machines fast and doesn’t rust.\n\nBut it has no endurance limit for fatigue, loses strength next to welds, and is attacked by strong alkaline cleaners such as caustic soda (sodium hydroxide). Its oxide layer protects it in neutral conditions, not in strong lye.',
-        'Cast iron is iron with a lot of carbon, poured into moulds. It is cheap, casts into complex shapes and damps vibration well, so it is used for machine beds and pump housings, but grey cast iron is brittle.\n\nPlastics such as PA (nylon), POM (acetal) and PE-UHMW (ultra-high-molecular-weight polyethylene) are used for wear strips and guides: light and quiet, but far less stiff than metal. Under a constant load they show creep: they keep slowly deforming over weeks or months. Heat speeds it up.',
-        'Galvanic corrosion: put two different metals in contact in a wet environment and they form a battery. The less noble metal, the one that gives up electrons more easily, corrodes fast: aluminium or zinc against stainless steel, for example.\n\nOn site you see white powder around stainless bolts in an aluminium frame. The fix is to break the circuit: insulating washers and sleeves, sealant, or keeping it dry. The sharp question: which metals touch here, and does it get wet?',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A food client is choosing the frame material for a new washdown machine, cleaned daily with chlorinated foam and sometimes with caustic soda. Painted carbon steel: paint flakes can end up in food, not acceptable in the product zone. Aluminium: light, but caustic cleaners attack it.\n\nStainless 304: common, but chlorides in the foam can cause pitting over time. Stainless 316: better against chlorides, but noticeably more expensive than 304 (the gap moves with nickel and molybdenum prices). The engineer picks 316 in the splash zone and 304 for the parts away from the product. For the plastic guides and wear strips, the module Injection moulding explains how polymers behave.',
-      },
       said: 'What engineers say: “With chlorinated foam every day, 304 will pit in the splash zone. Spec 316 there, 304 is fine underneath.”',
       recall: [
         {
@@ -941,7 +1756,12 @@ export default {
         },
         {
           q: 'Why do food plants often specify 316 rather than 304 stainless steel?',
-          options: ['316 is cheaper, and easier to buy in sheet, bar and tube sizes', 'Its molybdenum resists chlorides from salt and cleaners better', '316 is magnetic, so metal detectors find its fragments', '316 welds more easily than any other stainless grade on the market'],
+          options: [
+            '316 is cheaper, and easier to buy in sheet, bar and tube sizes',
+            'Its molybdenum resists chlorides from salt and cleaners better',
+            '316 is magnetic, so metal detectors find its fragments',
+            '316 welds more easily than any other stainless grade on the market',
+          ],
           answer: 'Its molybdenum resists chlorides from salt and cleaners better',
           why: 'Chlorides cause pitting; molybdenum improves resistance to it.',
         },
@@ -953,7 +1773,12 @@ export default {
         },
         {
           q: 'Stainless steel bolts hold an aluminium frame outdoors. After a year the aluminium around the bolts is badly corroded. Why?',
-          options: ['The bolts were overtightened and crushed the aluminium around them', 'Galvanic corrosion: wet contact with stainless attacks the aluminium', 'Aluminium corrodes this fast outdoors anyway, with or without bolts', 'The stainless bolts rusted first, and that rust then ate into the frame'],
+          options: [
+            'The bolts were overtightened and crushed the aluminium around them',
+            'Galvanic corrosion: wet contact with stainless attacks the aluminium',
+            'Aluminium corrodes this fast outdoors anyway, with or without bolts',
+            'The stainless bolts rusted first, and that rust then ate into the frame',
+          ],
           answer: 'Galvanic corrosion: wet contact with stainless attacks the aluminium',
           why: 'Two different metals plus moisture form a cell; the less noble one corrodes.',
         },
@@ -970,13 +1795,42 @@ export default {
       },
       sayIt: 'Explain to a buyer in 60 seconds why “just use aluminium, it’s lighter” is not a simple swap.',
       terms: [
-        { term: 'Carbon steel', def: 'Iron with a little carbon: strong, stiff, cheap and weldable, but it rusts.' },
-        { term: 'Stainless steel', def: 'Steel with at least about 10.5% chromium; 316 adds molybdenum for chloride resistance.' },
-        { term: 'Aluminium', def: 'A third of the weight and a third of the stiffness of steel; no fatigue limit, attacked by caustic cleaners.' },
-        { term: 'Cast iron', def: 'Iron with a lot of carbon, cast into shape; damps vibration well but grey cast iron is brittle.' },
-        { term: 'Creep', def: 'Slow deformation under a constant load, especially in plastics and at high temperature.' },
-        { term: 'Galvanic corrosion', def: 'Fast corrosion of the less noble metal when two different metals touch in a wet environment.' },
+        {
+          term: 'Carbon steel',
+          def: 'Iron with a little carbon: strong, stiff, cheap and weldable, but it rusts.',
+        },
+        {
+          term: 'Stainless steel',
+          def: 'Steel with at least about 10.5% chromium; 316 adds molybdenum for chloride resistance.',
+        },
+        {
+          term: 'Aluminium',
+          def: 'A third of the weight and a third of the stiffness of steel; no fatigue limit, attacked by caustic cleaners.',
+        },
+        {
+          term: 'Cast iron',
+          def: 'Iron with a lot of carbon, cast into shape; damps vibration well but grey cast iron is brittle.',
+        },
+        {
+          term: 'Creep',
+          def: 'Slow deformation under a constant load, especially in plastics and at high temperature.',
+        },
+        {
+          term: 'Galvanic corrosion',
+          def: 'Fast corrosion of the less noble metal when two different metals touch in a wet environment.',
+        },
       ],
+      teach: [
+        'Carbon steel is the workhorse: iron with a little carbon, strong, stiff, cheap and weldable, with a density (mass per volume) of about 7,850 kg/m³. More carbon means harder and stronger, but harder to weld.\n\nIt rusts, so it is painted, galvanised (zinc-coated) or oiled. Structural grades such as S235 and S355 go into frames; medium-carbon and alloy grades such as C45 or 42CrMo4 into shafts and gears.',
+        'Stainless steel contains at least about 10.5% chromium, which forms a thin, invisible oxide layer that protects it. 304 (1.4301 in the European numbering) is the general grade; 316 (1.4401) adds molybdenum for better resistance to chlorides: salt and many cleaning and disinfecting agents. That is why food and pharma plants often specify it.\n\nStainless costs more, machines harder, and can still corrode: as pitting (small deep holes) or in crevices, narrow gaps where the oxide layer can’t repair itself.',
+        'Aluminium weighs about a third of steel (2,700 kg/m³) and is about a third as stiff. Alloys such as 6082 or 7075 can match mild steel in strength. It machines fast and doesn’t rust.\n\nBut it has no endurance limit for fatigue, loses strength next to welds, and is attacked by strong alkaline cleaners such as caustic soda (sodium hydroxide). Its oxide layer protects it in neutral conditions, not in strong lye.',
+        'Cast iron is iron with a lot of carbon, poured into moulds. It is cheap, casts into complex shapes and damps vibration well, so it is used for machine beds and pump housings, but grey cast iron is brittle.\n\nPlastics such as PA (nylon), POM (acetal) and PE-UHMW (ultra-high-molecular-weight polyethylene) are used for wear strips and guides: light and quiet, but far less stiff than metal. Under a constant load they show creep: they keep slowly deforming over weeks or months. Heat speeds it up.',
+        'Galvanic corrosion: put two different metals in contact in a wet environment and they form a battery. The less noble metal, the one that gives up electrons more easily, corrodes fast: aluminium or zinc against stainless steel, for example.\n\nOn site you see white powder around stainless bolts in an aluminium frame. The fix is to break the circuit: insulating washers and sleeves, sealant, or keeping it dry. The sharp question: which metals touch here, and does it get wet?',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'A food client is choosing the frame material for a new washdown machine, cleaned daily with chlorinated foam and sometimes with caustic soda. Painted carbon steel: paint flakes can end up in food, not acceptable in the product zone. Aluminium: light, but caustic cleaners attack it.\n\nStainless 304: common, but chlorides in the foam can cause pitting over time. Stainless 316: better against chlorides, but noticeably more expensive than 304 (the gap moves with nickel and molybdenum prices). The engineer picks 316 in the splash zone and 304 for the parts away from the product. For the plastic guides and wear strips, the module Injection moulding explains how polymers behave.',
+      },
     },
     {
       id: 'eng.mechanics.heattreat',
@@ -986,22 +1840,16 @@ export default {
       pre: [
         {
           q: 'A medium-carbon steel shaft is heated until red-hot and then quenched in water. What happens to it?',
-          options: ['It becomes soft and easy to machine', 'Nothing changes; only slow cooling matters', 'It becomes stainless at the surface', 'It becomes very hard and brittle'],
+          options: [
+            'It becomes soft and easy to machine',
+            'Nothing changes; only slow cooling matters',
+            'It becomes stainless at the surface',
+            'It becomes very hard and brittle',
+          ],
           answer: 'It becomes very hard and brittle',
           why: 'Fast cooling from the hardening temperature traps a hard, brittle structure; tempering is needed afterwards.',
         },
       ],
-      teach: [
-        'Hardness is a material’s resistance to being dented. A tester presses a hard ball, diamond or cone into the surface and measures the dent. Three common scales: Brinell (HB) for softer steels and castings, Vickers (HV) for any material and thin layers, Rockwell C (HRC) for hardened steel.\n\nMild steel is about 120 HB; a hardened tool steel 60 HRC or more. Hardness tracks strength and wear resistance, and the test is quick and cheap, so it is a common incoming check.',
-        'Steel with enough carbon, roughly 0.3% or more, can be hardened. Heat it to roughly 800 to 900 °C, until its internal structure changes, then cool it very fast. That fast cooling is quenching: plunging the part into water, oil or a polymer solution. The steel becomes very hard, but also brittle.\n\nQuenching also causes distortion and sometimes quench cracks, especially at sharp corners and sudden changes in thickness.',
-        'Then comes tempering: reheating to typically 150 to 650 °C, which trades some hardness back for toughness, the ability to take a blow without cracking. Low tempering keeps it hard (tools); high tempering makes it tough (shafts).\n\nQuench and temper together is how shafts, gears and tools get their properties. A quenched part that is never tempered can crack by itself, sometimes days later.',
-        'Annealing does the opposite: heating and then cooling slowly makes steel soft and easy to machine or form. Stress relieving is a gentler treatment, for steel typically around 550 to 650 °C, that removes internal stresses after welding or rough machining, so parts don’t warp (bend out of shape) later. The module Welding and joining explains what welding heat does to the steel.\n\nYou see the need when a welded frame moves after machining: the stresses locked in by welding are released as material is cut away.',
-        'Case hardening gives a hard skin, the case, on a tough core: carburising (adding carbon to the surface at about 900 °C, then quenching), nitriding (nitrogen into the surface at around 500 °C, little distortion) and induction hardening (heating only the surface with an electric coil, then quenching). Gears and bearing seats use it.\n\nA drawing note like “58–62 HRC, case depth 0.8–1.2 mm” is a spec to check, not decoration. The sharp question to a supplier: “Show me the hardness profile and furnace record for this batch.”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Gear teeth from a new supplier wear out within weeks. The drawing says “carburised and hardened, 58–62 HRC, case depth 0.8–1.2 mm”. The incoming hardness check measures 48 HRC at the surface.\n\nPossible causes: the carburising was skipped or too short, the surface lost carbon in the furnace, or the quench was too slow. Actions: quarantine the stock, cut one gear and measure the hardness profile in HV from the surface inward to see the real case depth, and ask the supplier for the furnace records and heat-treatment certificate for that batch.',
-      },
       said: 'What engineers say: “The drawing says 58 to 62 HRC, we measure 48. At 48 that gear is just soft; it was never going to last. Cut one and check the case depth.”',
       recall: [
         {
@@ -1012,19 +1860,34 @@ export default {
         },
         {
           q: 'Why is steel tempered after quenching?',
-          options: ['To make it harder still, since quenching alone leaves it soft', 'To regain toughness, because quenched steel is too brittle', 'To clean the scale off the surface before it is painted', 'To make the surface stainless so it no longer rusts outdoors'],
+          options: [
+            'To make it harder still, since quenching alone leaves it soft',
+            'To regain toughness, because quenched steel is too brittle',
+            'To clean the scale off the surface before it is painted',
+            'To make the surface stainless so it no longer rusts outdoors',
+          ],
           answer: 'To regain toughness, because quenched steel is too brittle',
           why: 'Tempering trades some hardness for toughness.',
         },
         {
           q: 'A welded steel frame warps after it is machined. Which step before machining would most likely have prevented that?',
-          options: ['Painting the frame before machining', 'Stress relieving after welding', 'Quenching the frame in cold water', 'A hardness test on each of the welds'],
+          options: [
+            'Painting the frame before machining',
+            'Stress relieving after welding',
+            'Quenching the frame in cold water',
+            'A hardness test on each of the welds',
+          ],
           answer: 'Stress relieving after welding',
           why: 'Welding leaves internal stresses; machining releases them and the part moves. Stress relieving removes them first.',
         },
         {
           q: 'Which treatment gives a hard surface on a tough core?',
-          options: ['Annealing: heating and cooling slowly so the whole part softens', 'Case hardening, such as carburising or induction hardening', 'Stress relieving at about 600 °C after welding or machining', 'Galvanising: dipping the part in a bath of molten zinc'],
+          options: [
+            'Annealing: heating and cooling slowly so the whole part softens',
+            'Case hardening, such as carburising or induction hardening',
+            'Stress relieving at about 600 °C after welding or machining',
+            'Galvanising: dipping the part in a bath of molten zinc',
+          ],
           answer: 'Case hardening, such as carburising or induction hardening',
           why: 'Case hardening hardens only the surface layer, leaving the core tough.',
         },
@@ -1041,13 +1904,42 @@ export default {
       },
       sayIt: 'Explain to a buyer in 60 seconds what hardening and tempering do, and why a heat-treatment note on a drawing matters.',
       terms: [
-        { term: 'Hardness', def: 'Resistance to being dented, measured on the Brinell (HB), Vickers (HV) or Rockwell C (HRC) scale.' },
-        { term: 'Quenching', def: 'Cooling hot steel very fast in water, oil or polymer to harden it; leaves it hard but brittle.' },
-        { term: 'Tempering', def: 'Reheating quenched steel to 150–650 °C to trade some hardness for toughness.' },
-        { term: 'Annealing', def: 'Heating and slowly cooling steel to make it soft and easy to machine or form.' },
-        { term: 'Stress relieving', def: 'A gentle heat treatment that removes internal stresses after welding or rough machining.' },
-        { term: 'Case hardening', def: 'Hardening only the surface layer: carburising, nitriding or induction hardening.' },
+        {
+          term: 'Hardness',
+          def: 'Resistance to being dented, measured on the Brinell (HB), Vickers (HV) or Rockwell C (HRC) scale.',
+        },
+        {
+          term: 'Quenching',
+          def: 'Cooling hot steel very fast in water, oil or polymer to harden it; leaves it hard but brittle.',
+        },
+        {
+          term: 'Tempering',
+          def: 'Reheating quenched steel to 150–650 °C to trade some hardness for toughness.',
+        },
+        {
+          term: 'Annealing',
+          def: 'Heating and slowly cooling steel to make it soft and easy to machine or form.',
+        },
+        {
+          term: 'Stress relieving',
+          def: 'A gentle heat treatment that removes internal stresses after welding or rough machining.',
+        },
+        {
+          term: 'Case hardening',
+          def: 'Hardening only the surface layer: carburising, nitriding or induction hardening.',
+        },
       ],
+      teach: [
+        'Hardness is a material’s resistance to being dented. A tester presses a hard ball, diamond or cone into the surface and measures the dent. Three common scales: Brinell (HB) for softer steels and castings, Vickers (HV) for any material and thin layers, Rockwell C (HRC) for hardened steel.\n\nMild steel is about 120 HB; a hardened tool steel 60 HRC or more. Hardness tracks strength and wear resistance, and the test is quick and cheap, so it is a common incoming check.',
+        'Steel with enough carbon, roughly 0.3% or more, can be hardened. Heat it to roughly 800 to 900 °C, until its internal structure changes, then cool it very fast. That fast cooling is quenching: plunging the part into water, oil or a polymer solution. The steel becomes very hard, but also brittle.\n\nQuenching also causes distortion and sometimes quench cracks, especially at sharp corners and sudden changes in thickness.',
+        'Then comes tempering: reheating to typically 150 to 650 °C, which trades some hardness back for toughness, the ability to take a blow without cracking. Low tempering keeps it hard (tools); high tempering makes it tough (shafts).\n\nQuench and temper together is how shafts, gears and tools get their properties. A quenched part that is never tempered can crack by itself, sometimes days later.',
+        'Annealing does the opposite: heating and then cooling slowly makes steel soft and easy to machine or form. Stress relieving is a gentler treatment, for steel typically around 550 to 650 °C, that removes internal stresses after welding or rough machining, so parts don’t warp (bend out of shape) later. The module Welding and joining explains what welding heat does to the steel.\n\nYou see the need when a welded frame moves after machining: the stresses locked in by welding are released as material is cut away.',
+        'Case hardening gives a hard skin, the case, on a tough core: carburising (adding carbon to the surface at about 900 °C, then quenching), nitriding (nitrogen into the surface at around 500 °C, little distortion) and induction hardening (heating only the surface with an electric coil, then quenching). Gears and bearing seats use it.\n\nA drawing note like “58–62 HRC, case depth 0.8–1.2 mm” is a spec to check, not decoration. The sharp question to a supplier: “Show me the hardness profile and furnace record for this batch.”',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Gear teeth from a new supplier wear out within weeks. The drawing says “carburised and hardened, 58–62 HRC, case depth 0.8–1.2 mm”. The incoming hardness check measures 48 HRC at the surface.\n\nPossible causes: the carburising was skipped or too short, the surface lost carbon in the furnace, or the quench was too slow. Actions: quarantine the stock, cut one gear and measure the hardness profile in HV from the surface inward to see the real case depth, and ask the supplier for the furnace records and heat-treatment certificate for that batch.',
+      },
     },
     {
       id: 'eng.mechanics.designation',
@@ -1056,24 +1948,16 @@ export default {
       pre: [
         {
           q: 'A drawing calls for S355J2+N. What does the “+N” say?',
-          options: ['That the steel contains nitrogen', 'That it must be nickel-plated', 'The delivery condition: normalised', 'That it is a new grade, after 2019'],
+          options: [
+            'That the steel contains nitrogen',
+            'That it must be nickel-plated',
+            'The delivery condition: normalised',
+            'That it is a new grade, after 2019',
+          ],
           answer: 'The delivery condition: normalised',
           why: 'After the plus sign comes the delivery condition; N means normalised, a heat treatment that gives an even, fine structure.',
         },
       ],
-      teach: [
-        'EN 10027-1 sets how European steel names are built. Steels named by use start with a letter: S structural steel, E engineering steel, P for pressure equipment. The number is the minimum yield strength in MPa for the thinnest products: S355, P265.\n\nThe quality grade follows: JR, J0, J2 or K2 for the impact test. After a plus sign comes the delivery condition, how the steel is supplied: +N normalised, +AR as rolled, +QT quenched and tempered.',
-        'Steels named by chemistry tell you their composition. Unalloyed: C45 is carbon steel with 0.45% carbon. Low-alloyed: 42CrMo4 has 0.42% carbon; the 4 belongs to chromium, divided by a factor of 4: about 1% chromium, plus some molybdenum. The factor is 4 for Cr, Ni, Mn and Si, 10 for Mo, V and Cu, 100 for P, S and N.\n\nHigh-alloyed starts with X: X5CrNi18-10 has 0.05% carbon, 18% chromium, 10% nickel, in plain percent.',
-        'EN 10027-2 gives every steel a material number: 1.0577 for S355J2, 1.7225 for 42CrMo4, 1.4301 for X5CrNi18-10, which the US calls 304. The number is short, unambiguous and easy to search in a stock system.\n\nAmerican names such as AISI 4140 or 316L are common on the floor. 4140 is close to 42CrMo4, but close is not identical: chemistry ranges and test requirements differ.',
-        'Aluminium has its own system: EN AW-6082 is a wrought alloy (AW) of the 6000 series, aluminium with magnesium and silicon. The temper designation after it says how it was treated: O annealed and soft, T6 solution heat treated and artificially aged, the strong condition.\n\nWelding destroys T6 locally: next to the weld the alloy can lose a large part of its strength. The module Welding and joining explains the heat-affected zone.',
-        'Name, number and condition belong together. 42CrMo4 annealed and 42CrMo4+QT are the same steel, but the first is soft for machining and the second has roughly one and a half times the yield strength, or more.\n\nA common failure: an order says only “42CrMo4”, and the stockholder delivers whatever is on the rack. Also, S355 meets 355 MPa only up to 16 mm thick; at 16 to 40 mm the minimum is 345. The sharp question: “Grade, condition and size: are all three on the order?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A drawing for a drive shaft says: “42CrMo4+QT (1.7225), Ø80”. To save cost and lead time, a stockholder offers “AISI 4140, annealed, Ø80” from stock. For this size the standard gives 42CrMo4+QT a tensile strength of 900 to 1,100 MPa.',
-        ask: 'What does each part of the drawing’s name mean, and what is wrong with the offer?',
-        reveal: '42: 0.42% carbon; Cr with 4 / 4 = about 1% chromium; Mo: molybdenum; +QT: quenched and tempered; 1.7225: its material number.\n\nThe offer is close in chemistry, but annealed means soft: below the 900 MPa the shaft was designed for, with a much lower yield strength. Either the shop has it hardened and tempered with a certificate, or it orders 42CrMo4+QT. Engineering approves any substitution in writing.',
-      },
       said: 'What engineers say: “4140 annealed is not 42CrMo4 QT. Same family, a lot weaker. Send it to the heat treater or don’t use it.”',
       recall: [
         {
@@ -1094,13 +1978,23 @@ export default {
         },
         {
           q: 'What does “+QT” behind a steel name mean?',
-          options: ['Quenched and tempered', 'Quality tested by a third party', 'Quick turning, a free-machining grade', 'Quarter-hard temper, as in aluminium'],
+          options: [
+            'Quenched and tempered',
+            'Quality tested by a third party',
+            'Quick turning, a free-machining grade',
+            'Quarter-hard temper, as in aluminium',
+          ],
           answer: 'Quenched and tempered',
           why: 'QT is the delivery condition quenched and tempered: hardened, then tempered for toughness.',
         },
         {
           q: 'What does the name X2CrNiMo17-12-2 tell you?',
-          options: ['A low-alloy steel with 2% carbon, 17% nickel and some chromium', 'A tool steel for cutting, hardened to 17 HRC', 'An aluminium alloy of the 2000 series', 'A stainless steel: 17% chromium, 12% nickel, 2% molybdenum'],
+          options: [
+            'A low-alloy steel with 2% carbon, 17% nickel and some chromium',
+            'A tool steel for cutting, hardened to 17 HRC',
+            'An aluminium alloy of the 2000 series',
+            'A stainless steel: 17% chromium, 12% nickel, 2% molybdenum',
+          ],
           answer: 'A stainless steel: 17% chromium, 12% nickel, 2% molybdenum',
           why: 'X marks a high-alloyed steel with plain percentages; the 2 at the start is 0.02% carbon. It is 1.4404, known as 316L.',
         },
@@ -1117,12 +2011,40 @@ export default {
       },
       sayIt: 'Explain to a buyer in 60 seconds how to read a steel name like S355J2+N or 42CrMo4+QT.',
       terms: [
-        { term: 'EN 10027', def: 'The European standard for steel names (part 1) and material numbers (part 2).' },
-        { term: 'Quality grade', def: 'The letters after a structural steel’s yield number, such as JR or J2, that set the impact test.' },
-        { term: 'Delivery condition', def: 'How the steel is supplied, after a plus sign: +N normalised, +AR as rolled, +QT quenched and tempered.' },
-        { term: 'Material number', def: 'The EN 10027-2 number of a steel, such as 1.7225 for 42CrMo4.' },
-        { term: 'Temper designation', def: 'The letters after an aluminium alloy, such as O or T6, that say how it was treated.' },
+        {
+          term: 'EN 10027',
+          def: 'The European standard for steel names (part 1) and material numbers (part 2).',
+        },
+        {
+          term: 'Quality grade',
+          def: 'The letters after a structural steel’s yield number, such as JR or J2, that set the impact test.',
+        },
+        {
+          term: 'Delivery condition',
+          def: 'How the steel is supplied, after a plus sign: +N normalised, +AR as rolled, +QT quenched and tempered.',
+        },
+        {
+          term: 'Material number',
+          def: 'The EN 10027-2 number of a steel, such as 1.7225 for 42CrMo4.',
+        },
+        {
+          term: 'Temper designation',
+          def: 'The letters after an aluminium alloy, such as O or T6, that say how it was treated.',
+        },
       ],
+      teach: [
+        'EN 10027-1 sets how European steel names are built. Steels named by use start with a letter: S structural steel, E engineering steel, P for pressure equipment. The number is the minimum yield strength in MPa for the thinnest products: S355, P265.\n\nThe quality grade follows: JR, J0, J2 or K2 for the impact test. After a plus sign comes the delivery condition, how the steel is supplied: +N normalised, +AR as rolled, +QT quenched and tempered.',
+        'Steels named by chemistry tell you their composition. Unalloyed: C45 is carbon steel with 0.45% carbon. Low-alloyed: 42CrMo4 has 0.42% carbon; the 4 belongs to chromium, divided by a factor of 4: about 1% chromium, plus some molybdenum. The factor is 4 for Cr, Ni, Mn and Si, 10 for Mo, V and Cu, 100 for P, S and N.\n\nHigh-alloyed starts with X: X5CrNi18-10 has 0.05% carbon, 18% chromium, 10% nickel, in plain percent.',
+        'EN 10027-2 gives every steel a material number: 1.0577 for S355J2, 1.7225 for 42CrMo4, 1.4301 for X5CrNi18-10, which the US calls 304. The number is short, unambiguous and easy to search in a stock system.\n\nAmerican names such as AISI 4140 or 316L are common on the floor. 4140 is close to 42CrMo4, but close is not identical: chemistry ranges and test requirements differ.',
+        'Aluminium has its own system: EN AW-6082 is a wrought alloy (AW) of the 6000 series, aluminium with magnesium and silicon. The temper designation after it says how it was treated: O annealed and soft, T6 solution heat treated and artificially aged, the strong condition.\n\nWelding destroys T6 locally: next to the weld the alloy can lose a large part of its strength. The module Welding and joining explains the heat-affected zone.',
+        'Name, number and condition belong together. 42CrMo4 annealed and 42CrMo4+QT are the same steel, but the first is soft for machining and the second has roughly one and a half times the yield strength, or more.\n\nA common failure: an order says only “42CrMo4”, and the stockholder delivers whatever is on the rack. Also, S355 meets 355 MPa only up to 16 mm thick; at 16 to 40 mm the minimum is 345. The sharp question: “Grade, condition and size: are all three on the order?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A drawing for a drive shaft says: “42CrMo4+QT (1.7225), Ø80”. To save cost and lead time, a stockholder offers “AISI 4140, annealed, Ø80” from stock. For this size the standard gives 42CrMo4+QT a tensile strength of 900 to 1,100 MPa.',
+        ask: 'What does each part of the drawing’s name mean, and what is wrong with the offer?',
+        reveal: '42: 0.42% carbon; Cr with 4 / 4 = about 1% chromium; Mo: molybdenum; +QT: quenched and tempered; 1.7225: its material number.\n\nThe offer is close in chemistry, but annealed means soft: below the 900 MPa the shaft was designed for, with a much lower yield strength. Either the shop has it hardened and tempered with a certificate, or it orders 42CrMo4+QT. Engineering approves any substitution in writing.',
+      },
     },
     {
       id: 'eng.mechanics.selection',
@@ -1131,24 +2053,16 @@ export default {
       pre: [
         {
           q: 'Aluminium costs several times more per kg than structural steel. Can an aluminium part still be the cheaper option?',
-          options: ['Yes, per part: less mass, faster machining', 'No: the price per kg always decides in the end', 'Only if it is welded rather than machined', 'Only for parts under 100 grams'],
+          options: [
+            'Yes, per part: less mass, faster machining',
+            'No: the price per kg always decides in the end',
+            'Only if it is welded rather than machined',
+            'Only for parts under 100 grams',
+          ],
           answer: 'Yes, per part: less mass, faster machining',
           why: 'Aluminium weighs about a third of steel and machines much faster, so the cost per part can come out lower.',
         },
       ],
-      teach: [
-        'Material choice starts from the function: strength, stiffness, wear, corrosion, temperature, weight. Then the process: can it be machined, welded, formed and heat treated in your shop? Then supply: standard sizes, lead time, more than one source. Then cost per part, not per kg.\n\nMichael Ashby’s method, from his book on materials selection, ranks materials on such combinations, for example strength per kg or stiffness per euro.',
-        'Specific stiffness, E divided by density, is almost the same for steel, aluminium and titanium: about 26 GPa per 1,000 kg/m³. So for a rod in tension, aluminium gives no weight gain at equal stiffness.\n\nIn bending, it does: stiffness grows with thickness cubed, so an aluminium plate about 44% thicker matches steel at about half the weight. Shape and load case decide, not the material alone.',
-        'Machinability is how easily a material cuts: tool life, speed, chips. Free-cutting steels with added sulphur, such as 11SMnPb30, cut fast but weld poorly. 303 stainless machines better than 304, but resists corrosion worse and is not meant for welding.\n\nWeldability is how easily a steel welds without cracking; it falls with carbon and alloy content. The module Welding and joining explains the carbon equivalent that engineers use for it.',
-        'Material substitution, swapping one material for another in an existing part, is a favourite of cost-down projects. Check all functions, not just strength: stiffness, fatigue, corrosion, temperature, wear, and the downstream processes such as heat treatment, welding procedure and coating.\n\nAn equivalent grade from another standard, such as AISI 4140 for 42CrMo4, is close but rarely identical. Treat every substitution as a design change.',
-        'In automotive and other regulated sectors the customer must approve a material change, often through a new PPAP (production part approval process) submission; the module Quality basics explains PPAP. Elsewhere it goes through engineering change control, with a test where a property is critical.\n\nExperts argue about how much testing is enough. A sound minimum: compare the data sheets per function, run the critical test, and document the decision. The sharp question: “Which functions did we check, and who signed off?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A machined bracket is made of S355: 2.4 kg, steel at €1.50 per kg, machining 12 minutes at a machine hour rate of €80. The proposal: the same shape in aluminium EN AW-6082-T6. It weighs 2.4 × 2,700 / 7,850 = 0.83 kg, at €5.00 per kg, and machines in 6 minutes.',
-        ask: 'What does each version cost per part, and what must be checked before the switch?',
-        reveal: 'Steel: 2.4 × 1.50 = €3.60 material + 12 / 60 × 80 = €16.00 machining = €19.60. Aluminium: 0.83 × 5.00 = €4.15 + 6 / 60 × 80 = €8.00 = €12.15. Aluminium is about €7.45 cheaper per part.\n\nBut it is a third as stiff with the same shape, has no endurance limit in fatigue, and needs insulation from stainless bolts. Check deflection, the load cycles, and corrosion, then approve it as a design change.',
-      },
       said: 'What engineers say: “Cheaper per part, sure. Now show me the deflection and the fatigue check before it goes on the machine.”',
       recall: [
         {
@@ -1169,13 +2083,23 @@ export default {
         },
         {
           q: 'To speed up machining, someone proposes 303 stainless instead of 316 for parts in a washdown zone that are welded to the frame. What is the answer?',
-          options: ['Yes: 303 is the same steel, just cheaper', 'Yes, if the parts are polished', 'Only if the welds get painted', 'No: 303 corrodes faster and welds poorly'],
+          options: [
+            'Yes: 303 is the same steel, just cheaper',
+            'Yes, if the parts are polished',
+            'Only if the welds get painted',
+            'No: 303 corrodes faster and welds poorly',
+          ],
           answer: 'No: 303 corrodes faster and welds poorly',
           why: 'The added sulphur that makes 303 cut well lowers its corrosion resistance and weldability.',
         },
         {
           q: 'A cost-down team wants to switch a shaft from 42CrMo4+QT to a cheaper equivalent grade from another standard. How should the change be handled?',
-          options: ['The buyer decides, since the table says the grades are equivalent', 'Production tries it on one machine first, then decides', 'As a design change: check functions, test, approve', 'No action is needed as long as the hardness matches'],
+          options: [
+            'The buyer decides, since the table says the grades are equivalent',
+            'Production tries it on one machine first, then decides',
+            'As a design change: check functions, test, approve',
+            'No action is needed as long as the hardness matches',
+          ],
           answer: 'As a design change: check functions, test, approve',
           why: 'Equivalent grades are close, not identical; a substitution needs engineering review, tests on critical properties and customer approval where required.',
         },
@@ -1192,13 +2116,44 @@ export default {
       },
       sayIt: 'Explain to a cost-down team in 60 seconds what you must check before swapping a material.',
       terms: [
-        { term: 'Specific stiffness', def: 'E divided by density; about the same for steel, aluminium and titanium.' },
-        { term: 'Machinability', def: 'How easily a material cuts: tool life, speed and chip form.' },
-        { term: 'Weldability', def: 'How easily a material welds without cracking; it falls with carbon and alloy content.' },
-        { term: 'Material substitution', def: 'Swapping one material for another in an existing part; treated as a design change.' },
-        { term: 'Equivalent grade', def: 'A grade from another standard with similar properties, such as AISI 4140 for 42CrMo4; close but rarely identical.' },
-        { term: 'PPAP', def: 'Production part approval process: the automotive procedure to get customer approval for a new or changed part.' },
+        {
+          term: 'Specific stiffness',
+          def: 'E divided by density; about the same for steel, aluminium and titanium.',
+        },
+        {
+          term: 'Machinability',
+          def: 'How easily a material cuts: tool life, speed and chip form.',
+        },
+        {
+          term: 'Weldability',
+          def: 'How easily a material welds without cracking; it falls with carbon and alloy content.',
+        },
+        {
+          term: 'Material substitution',
+          def: 'Swapping one material for another in an existing part; treated as a design change.',
+        },
+        {
+          term: 'Equivalent grade',
+          def: 'A grade from another standard with similar properties, such as AISI 4140 for 42CrMo4; close but rarely identical.',
+        },
+        {
+          term: 'PPAP',
+          def: 'Production part approval process: the automotive procedure to get customer approval for a new or changed part.',
+        },
       ],
+      teach: [
+        'Material choice starts from the function: strength, stiffness, wear, corrosion, temperature, weight. Then the process: can it be machined, welded, formed and heat treated in your shop? Then supply: standard sizes, lead time, more than one source. Then cost per part, not per kg.\n\nMichael Ashby’s method, from his book on materials selection, ranks materials on such combinations, for example strength per kg or stiffness per euro.',
+        'Specific stiffness, E divided by density, is almost the same for steel, aluminium and titanium: about 26 GPa per 1,000 kg/m³. So for a rod in tension, aluminium gives no weight gain at equal stiffness.\n\nIn bending, it does: stiffness grows with thickness cubed, so an aluminium plate about 44% thicker matches steel at about half the weight. Shape and load case decide, not the material alone.',
+        'Machinability is how easily a material cuts: tool life, speed, chips. Free-cutting steels with added sulphur, such as 11SMnPb30, cut fast but weld poorly. 303 stainless machines better than 304, but resists corrosion worse and is not meant for welding.\n\nWeldability is how easily a steel welds without cracking; it falls with carbon and alloy content. The module Welding and joining explains the carbon equivalent that engineers use for it.',
+        'Material substitution, swapping one material for another in an existing part, is a favourite of cost-down projects. Check all functions, not just strength: stiffness, fatigue, corrosion, temperature, wear, and the downstream processes such as heat treatment, welding procedure and coating.\n\nAn equivalent grade from another standard, such as AISI 4140 for 42CrMo4, is close but rarely identical. Treat every substitution as a design change.',
+        'In automotive and other regulated sectors the customer must approve a material change, often through a new PPAP (production part approval process) submission; the module Quality basics explains PPAP. Elsewhere it goes through engineering change control, with a test where a property is critical.\n\nExperts argue about how much testing is enough. A sound minimum: compare the data sheets per function, run the critical test, and document the decision. The sharp question: “Which functions did we check, and who signed off?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A machined bracket is made of S355: 2.4 kg, steel at €1.50 per kg, machining 12 minutes at a machine hour rate of €80. The proposal: the same shape in aluminium EN AW-6082-T6. It weighs 2.4 × 2,700 / 7,850 = 0.83 kg, at €5.00 per kg, and machines in 6 minutes.',
+        ask: 'What does each version cost per part, and what must be checked before the switch?',
+        reveal: 'Steel: 2.4 × 1.50 = €3.60 material + 12 / 60 × 80 = €16.00 machining = €19.60. Aluminium: 0.83 × 5.00 = €4.15 + 6 / 60 × 80 = €8.00 = €12.15. Aluminium is about €7.45 cheaper per part.\n\nBut it is a third as stiff with the same shape, has no endurance limit in fatigue, and needs insulation from stainless bolts. Check deflection, the load cycles, and corrosion, then approve it as a design change.',
+      },
     },
   ],
 };

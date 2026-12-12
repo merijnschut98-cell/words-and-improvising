@@ -5,30 +5,113 @@ export default {
     {
       id: 'eng.mechanics.forces',
       gist: 'Gewicht is massa × 9,81 m/s² en een moment is kracht × arm; dynamische en stootbelastingen kunnen een veelvoud van het statische gewicht zijn.',
-      pictures: [
-        { id: 'eng.mechanics.forces.loads', after: 3, alt: 'Tabel met drie soorten belasting en een voorbeeld van elk: statisch, dynamisch en stoot.' },
-        { id: 'eng.mechanics.forces.moment', after: 'example', alt: 'Stroomschema van het voorbeeld: gewicht 490 N, moment bij de muur 196 Nm, en bij 0,8 m uit de muur 392 Nm.' },
-      ],
       title: 'Kracht, gewicht en moment',
       pre: [
         {
           q: 'Een kist met een massa van 100 kg hangt stil aan een haak. Hoe groot is de kracht op de haak ongeveer?',
-          options: ['Ongeveer 10.000 N', 'Ongeveer 10 N', 'Ongeveer 100 N (0,1 kN)', 'Ongeveer 1.000 N (1 kN)'],
+          options: [
+            'Ongeveer 10.000 N',
+            'Ongeveer 10 N',
+            'Ongeveer 100 N (0,1 kN)',
+            'Ongeveer 1.000 N (1 kN)',
+          ],
           answer: 'Ongeveer 1.000 N (1 kN)',
           why: 'Gewicht = massa × 9,81 m/s²: 100 × 9,81 = 981 N, ongeveer 1 kN.',
         },
       ],
-      teach: [
-        'Kracht is duwen of trekken, en meet je in newton (N). Massa is hoeveel materiaal er is, in kilogram. Gewicht is de kracht die de zwaartekracht op een massa uitoefent: massa × 9,81 m/s². Een kist van 100 kg trekt dus met zo’n 981 N aan zijn haak; engineers ronden af naar “1 kN per 100 kg” (een kilonewton, kN, is 1.000 N).\n\nTekeningen en datasheets geven belastingen (loads), de krachten die een onderdeel moet dragen, in N of kN.',
-        'Een moment is een draaiende kracht: kracht × arm, de afstand van het draaipunt tot waar de kracht aangrijpt. Bij motoren heet het meestal koppel. Met 200 N duwen aan een sleutel van 0,25 m geeft 50 Nm (newtonmeter).\n\nVerdubbel de arm en je hebt de helft van de kracht nodig voor hetzelfde moment. Bouten worden aangehaald op een voorgeschreven moment, motoren leveren koppel aan hun as, en een tandwielkast (gearbox) ruilt toerental in voor koppel: langzamer eruit, meer koppel.',
-        'Een onderdeel dat niet beweegt, is in evenwicht: al zijn krachten en momenten heffen elkaar op. Met die simpele regel rekenen engineers uit wat elke steun, bout of lager (bearing) draagt.\n\nEen last precies in het midden van een balk op twee steunpunten zet de helft van zijn gewicht op elke steun. Schuif hem dicht naar één steun en die draagt bijna alles. Het totaal blijft gelijk; de verdeling verandert.',
-        'Belastingen zijn er in soorten, en elke soort heeft een bekend voorbeeld. Een statische belasting is constant, zoals een tank op zijn poten. Een dynamische belasting verandert in de tijd, zoals een persslag of een trillende motor. Een stootbelasting (impact load) is een plotselinge klap: een vallende last, een noodstop.\n\nDynamische en stootbelastingen kunnen een veelvoud van het statische gewicht zijn. Ontwerpers vermenigvuldigen het gewicht met een dynamische factor, vaak tussen 1,1 en 2. Zegt iemand “het weegt maar 200 kg”, vraag dan hoe het belast wordt.',
-        'Hijsmiddelen zoals stroppen (slings), sluitingen (shackles: U-beugels met een bout) en takels hebben een werklast (WLL): de maximale last die ze bij normaal gebruik mogen heffen, op een label of ingeslagen in het onderdeel. De breuklast ligt een paar keer hoger, meestal 4 à 7 keer, maar die marge is niet voor jou.\n\nEen veelgemaakte fout: de hoek van de stroppen vergeten: met twee poten die 120° uit elkaar staan, draagt elke poot de volle last. Vraag op de vloer: waar zit het WLL-label, en wie heeft de hoek gecheckt?',
+      parts: [
+        {
+          id: 'weight',
+          title: 'Massa, gewicht en newton',
+          teach: [
+            'Kracht is duwen of trekken, en meet je in newton (N). Massa is hoeveel materiaal er is, in kilogram. Gewicht is de kracht die de zwaartekracht op een massa uitoefent: massa × 9,81 m/s². Een kist van 100 kg trekt dus met zo’n 981 N aan zijn haak; engineers ronden af naar “1 kN per 100 kg” (een kilonewton, kN, is 1.000 N).\n\nTekeningen en datasheets geven belastingen (loads), de krachten die een onderdeel moet dragen, in N of kN.',
+          ],
+          why: [
+            'De aarde trekt aan elke kilogram met dezelfde kracht, zo’n 9,81 N. Dubbele massa geeft dus een dubbele trek. Gewicht is daarom een kracht die met de massa meegroeit, geen eigenschap van het materiaal.',
+          ],
+          simpler: [
+            'Denk aan een boodschappentas. Wat erin zit, is de hoeveelheid spullen: de massa. Hoe hard de tas aan je hand trekt, is het gewicht. Op de maan zit er evenveel in, maar hij trekt veel minder.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'moment',
+          title: 'Moment: kracht maal arm',
+          teach: [
+            'Een moment is een draaiende kracht: kracht × arm, de afstand van het draaipunt tot waar de kracht aangrijpt. Bij motoren heet het meestal koppel. Met 200 N duwen aan een sleutel van 0,25 m geeft 50 Nm (newtonmeter).\n\nVerdubbel de arm en je hebt de helft van de kracht nodig voor hetzelfde moment. Bouten worden aangehaald op een voorgeschreven moment, motoren leveren koppel aan hun as, en een tandwielkast (gearbox) ruilt toerental in voor koppel: langzamer eruit, meer koppel.',
+          ],
+          why: [
+            'Een hefboom vergroot je kracht. Aan het eind van een lange arm duw je minder hard voor hetzelfde draaieffect. Het draaieffect hangt dus af van hoe ver je van het draaipunt duwt, niet alleen van hoe hard.',
+          ],
+          simpler: [
+            'Denk aan een deur. Duw je vlak bij de scharnieren, dan kost het veel kracht. Duw je aan de rand, bij de klink, dan gaat hij makkelijk open. Hoe verder van het draaipunt, hoe minder kracht je nodig hebt.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'balance',
+          title: 'Evenwicht: wat draagt elke steun?',
+          teach: [
+            'Een onderdeel dat niet beweegt, is in evenwicht: al zijn krachten en momenten heffen elkaar op. Met die simpele regel rekenen engineers uit wat elke steun, bout of lager (bearing) draagt.\n\nEen last precies in het midden van een balk op twee steunpunten zet de helft van zijn gewicht op elke steun. Schuif hem dicht naar één steun en die draagt bijna alles. Het totaal blijft gelijk; de verdeling verandert.',
+          ],
+          why: [
+            'Beweegt iets niet, dan duwen en trekken alle krachten precies tegen elkaar in. Wat de last naar beneden duwt, moeten de steunen samen omhoog duwen. Hoe dat over de steunen verdeeld is, volgt uit waar de last ligt.',
+          ],
+          simpler: [
+            'Denk aan een plank die je met een vriend draagt, met een zware emmer erop. Staat de emmer in het midden, dan voel je allebei hetzelfde. Staat hij vlak bij jou, dan voel jij bijna alles en je vriend bijna niets.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'kinds',
+          title: 'Statisch, dynamisch en stoot',
+          teach: [
+            'Belastingen zijn er in soorten, en elke soort heeft een bekend voorbeeld. Een statische belasting is constant, zoals een tank op zijn poten. Een dynamische belasting verandert in de tijd, zoals een persslag of een trillende motor. Een stootbelasting (impact load) is een plotselinge klap: een vallende last, een noodstop.\n\nDynamische en stootbelastingen kunnen een veelvoud van het statische gewicht zijn. Ontwerpers vermenigvuldigen het gewicht met een dynamische factor, vaak tussen 1,1 en 2. Zegt iemand “het weegt maar 200 kg”, vraag dan hoe het belast wordt.',
+          ],
+          why: [
+            'Een last die plotseling komt, krijgt geen tijd om rustig op te bouwen: het onderdeel moet hem in één keer opvangen. Een wisselende last duwt het onderdeel steeds opnieuw. Dezelfde massa kan zo veel harder belasten dan wanneer hij stilstaat.',
+          ],
+          simpler: [
+            'Denk aan een emmer water. Stilhouden gaat rustig. Gaat hij heen en weer schommelen, dan voel je steeds extra trek. Laat je hem een stukje vallen en vang je hem op, dan voel je een klap die veel groter is dan zijn gewicht.',
+          ],
+          pictures: [
+            {
+              id: 'eng.mechanics.forces.loads',
+              alt: 'Tabel met drie soorten belasting en een voorbeeld van elk: statisch, dynamisch en stoot.',
+            },
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'lift',
+          title: 'Hijsmiddelen en de werklast',
+          teach: [
+            'Hijsmiddelen zoals stroppen (slings), sluitingen (shackles: U-beugels met een bout) en takels hebben een werklast (WLL): de maximale last die ze bij normaal gebruik mogen heffen, op een label of ingeslagen in het onderdeel. De breuklast ligt een paar keer hoger, meestal 4 à 7 keer, maar die marge is niet voor jou.\n\nEen veelgemaakte fout: de hoek van de stroppen vergeten: met twee poten die 120° uit elkaar staan, draagt elke poot de volle last. Vraag op de vloer: waar zit het WLL-label, en wie heeft de hoek gecheckt?',
+          ],
+          why: [
+            'Een schuine poot van een strop moet naast omhoog ook zijwaarts trekken. Hoe schuiner de poot staat, hoe harder hij moet trekken om de last te dragen. Daarom draagt elke poot meer dan zijn eigen deel van het gewicht.',
+          ],
+          simpler: [
+            'Denk aan een hangmat tussen bomen. Hang je hem strak, dan trekken de touwen veel harder aan de bomen dan wanneer hij ver doorzakt. Stroppen die wijd uit elkaar staan, worden zo ook zwaarder belast dan de last zelf doet vermoeden.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'motor',
+          title: 'Een motor aan de muur',
+          pictures: [
+            {
+              id: 'eng.mechanics.forces.moment',
+              alt: 'Stroomschema van het voorbeeld: gewicht 490 N, moment bij de muur 196 Nm, en bij 0,8 m uit de muur 392 Nm.',
+            },
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een motor van 50 kg hangt aan een wandconsole, met zijn zwaartepunt 0,4 m van de muur. Gewicht: 50 × 9,81 = 490 N. Het moment bij de muur: 490 N × 0,4 m = 196 Nm, en de bovenste bouten vangen dat op als trek.\n\nIn een nieuw ontwerp schuift de motor naar 0,8 m: het moment verdubbelt naar 392 Nm, met dezelfde motor. Omdat de motor trilt, rekent de engineer er ook nog een factor voor de dynamische belasting bovenop. Het gewicht veranderde niet; de arm en de manier van belasten wel.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een motor van 50 kg hangt aan een wandconsole, met zijn zwaartepunt 0,4 m van de muur. Gewicht: 50 × 9,81 = 490 N. Het moment bij de muur: 490 N × 0,4 m = 196 Nm, en de bovenste bouten vangen dat op als trek.\n\nIn een nieuw ontwerp schuift de motor naar 0,8 m: het moment verdubbelt naar 392 Nm, met dezelfde motor. Omdat de motor trilt, rekent de engineer er ook nog een factor voor de dynamische belasting bovenop. Het gewicht veranderde niet; de arm en de manier van belasten wel.',
-      },
       said: 'Wat engineers zeggen: “Het is maar vijftig kilo, maar hij hangt tachtig centimeter uit de muur en hij trilt. Reken die bouten na.”',
       recall: [
         {
@@ -40,26 +123,75 @@ export default {
           why: '250 × 9,81 = 2.452,5 N.',
         },
         {
-          q: 'Een monteur duwt met 150 N aan het eind van een sleutel van 0,4 m, haaks op de sleutel. Welk moment geeft dat, in Nm?',
-          number: 60,
-          tolerance: 0.5,
-          unit: 'Nm',
-          hint: 'Een moment is de kracht maal de lengte van de arm.',
-          why: 'Moment = kracht × arm = 150 × 0,4 = 60 Nm.',
+          q: 'Een bout moet met 60 Nm worden aangedraaid. De monteur pakt een sleutel die twee keer zo lang is. Wat klopt?',
+          options: [
+            'Het moment op de bout wordt twee keer zo groot',
+            'Hij heeft twee keer zoveel kracht nodig',
+            'Er verandert niets, want het moment hangt niet van de sleutel af',
+            'Hij haalt hetzelfde moment met ongeveer de helft van de kracht',
+          ],
+          answer: 'Hij haalt hetzelfde moment met ongeveer de helft van de kracht',
+          why: 'Moment is kracht maal arm. Met een arm die twee keer zo lang is, is voor hetzelfde moment de helft van de kracht genoeg.',
         },
         {
-          q: 'Een balk ligt op twee steunpunten die 2 m uit elkaar staan. Een last van 6 kN ligt precies in het midden; verwaarloos het eigen gewicht van de balk. Welke kracht draagt elk steunpunt, in kN?',
-          number: 3,
-          tolerance: 0.05,
-          unit: 'kN',
-          hint: 'Met de last precies in het midden dragen beide steunpunten een even groot deel.',
-          why: 'Een last in het midden verdeelt zich gelijk: 6 / 2 = 3 kN per steunpunt.',
+          q: 'Een balk ligt op twee steunpunten. Een zware last ligt vlak bij het linker steunpunt. Wat gebeurt er met de krachten op de steunpunten?',
+          options: [
+            'Het linker steunpunt draagt bijna de hele last, het rechter bijna niets',
+            'Beide steunpunten blijven de helft van de last dragen',
+            'Het rechter steunpunt draagt het meest, want het is verder weg',
+            'Samen dragen ze minder dan de last, want de balk draagt zelf mee',
+          ],
+          answer: 'Het linker steunpunt draagt bijna de hele last, het rechter bijna niets',
+          why: 'Samen moeten de steunen de hele last dragen. Ligt de last vlak bij één steun, dan draagt die bijna alles; het totaal blijft gelijk.',
         },
         {
           q: 'Een pers slaat de hele dag één keer per seconde op een onderdeel. Wat voor belasting is dat voor het persframe?',
           options: ['Statisch', 'Dynamisch', 'Geen belasting', 'Alleen een gewichtsbelasting'],
           answer: 'Dynamisch',
           why: 'De belasting verandert bij elke slag; steeds wisselende belastingen zijn dynamisch.',
+        },
+        {
+          q: 'Een ploeg hijst een machinedeel met een strop met twee poten. Welke vragen horen bij een goede controle vooraf? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Wat is de werklast (WLL) op het label?',
+            'Hoeveel kWh gebruikt de takel per jaar?',
+            'Welke hoek maken de twee poten met elkaar?',
+            'Hoe oud is de verf op de haak?',
+            'Wie heeft het label en de hoek gecontroleerd?',
+            'Hoe zwaar is de last die eraan hangt?',
+          ],
+          answers: [
+            'Wat is de werklast (WLL) op het label?',
+            'Welke hoek maken de twee poten met elkaar?',
+            'Wie heeft het label en de hoek gecontroleerd?',
+            'Hoe zwaar is de last die eraan hangt?',
+          ],
+          why: 'De werklast op het label en de hoek van de poten bepalen wat de stroppen dragen, en iemand moet dat gecontroleerd hebben. Energiegebruik en verf zeggen niets over de draagkracht.',
+        },
+        {
+          q: 'Zet de stappen op volgorde om te beoordelen of een wandconsole een trillende motor aankan.',
+          kind: 'order',
+          items: [
+            'Bereken het gewicht van de motor',
+            'Vermenigvuldig het gewicht met de afstand tot de muur: dat is het moment',
+            'Reken er een dynamische factor voor de trilling bovenop',
+            'Vergelijk het resultaat met wat de bouten en de muur aankunnen',
+          ],
+          why: 'Je begint bij het gewicht, maakt er met de arm een moment van, telt de trilling mee en vergelijkt het resultaat met wat de bevestiging aankan.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke grootheid aan haar eenheid.',
+          kind: 'match',
+          pairs: [
+            ['Massa', 'Kilogram (kg)'],
+            ['Gewicht, een kracht', 'Newton (N)'],
+            ['Moment', 'Newtonmeter (Nm)'],
+            ['Duizend newton', 'Kilonewton (kN)'],
+          ],
+          why: 'Massa meet je in kilogram, een kracht zoals gewicht in newton, een moment in newtonmeter en duizend newton is een kilonewton.',
         },
       ],
       situation: {
@@ -74,12 +206,30 @@ export default {
       },
       sayIt: 'Leg een productieleider in 60 seconden het verschil uit tussen massa, gewicht en moment.',
       terms: [
-        { term: 'Newton', def: 'Eenheid van kracht (N); 100 kg weegt ongeveer 1.000 N, oftewel 1 kN.' },
-        { term: 'Moment', def: 'Draaiende kracht: kracht × arm, in Nm. Bij motoren heet het koppel.' },
-        { term: 'Evenwicht', def: 'Alle krachten en momenten op een onderdeel dat niet beweegt heffen elkaar op; zo reken je uit wat elke steun draagt.' },
-        { term: 'Statische belasting', def: 'Een belasting die constant blijft, zoals een tank op zijn poten.' },
-        { term: 'Dynamische belasting', def: 'Een belasting die in de tijd verandert; kan een veelvoud van het statische gewicht zijn.' },
-        { term: 'Werklast (WLL)', def: 'De maximale last die een hijsmiddel bij normaal gebruik mag dragen, aangegeven op het hijsmiddel.' },
+        {
+          term: 'Newton',
+          def: 'Eenheid van kracht (N); 100 kg weegt ongeveer 1.000 N, oftewel 1 kN.',
+        },
+        {
+          term: 'Moment',
+          def: 'Draaiende kracht: kracht × arm, in Nm. Bij motoren heet het koppel.',
+        },
+        {
+          term: 'Evenwicht',
+          def: 'Alle krachten en momenten op een onderdeel dat niet beweegt heffen elkaar op; zo reken je uit wat elke steun draagt.',
+        },
+        {
+          term: 'Statische belasting',
+          def: 'Een belasting die constant blijft, zoals een tank op zijn poten.',
+        },
+        {
+          term: 'Dynamische belasting',
+          def: 'Een belasting die in de tijd verandert; kan een veelvoud van het statische gewicht zijn.',
+        },
+        {
+          term: 'Werklast (WLL)',
+          def: 'De maximale last die een hijsmiddel bij normaal gebruik mag dragen, aangegeven op het hijsmiddel.',
+        },
       ],
     },
     {
@@ -90,22 +240,98 @@ export default {
       pre: [
         {
           q: 'Twee staven met dezelfde diameter, één van staal en één van aluminium, dragen dezelfde trekkracht. Allebei blijven ze elastisch. Welke rekt het meest uit?',
-          options: ['De aluminium staaf', 'De stalen staaf', 'Allebei precies evenveel', 'Geen van beide: elastisch is geen rek'],
+          options: [
+            'De aluminium staaf',
+            'De stalen staaf',
+            'Allebei precies evenveel',
+            'Geen van beide: elastisch is geen rek',
+          ],
           answer: 'De aluminium staaf',
           why: 'Aluminium is ongeveer een derde zo stijf als staal (E zo’n 70.000 tegen 210.000 MPa).',
         },
       ],
-      teach: [
-        'Spanning is kracht per oppervlak: σ = F / A. Het oppervlak is de doorsnede: het vlak dat je ziet als je het onderdeel recht doorzaagt. Spanning meet je in N/mm², en dat is hetzelfde als MPa (megapascal). Let op: hier gaat het om mechanische spanning, niet om elektrische (voltage). 10 kN trek op een staaf met een doorsnede van 100 mm² geeft 100 MPa.\n\nSpanning, niet kracht, bepaalt of een onderdeel bezwijkt: dezelfde kracht is onschuldig voor een dikke staaf en fataal voor een dunne.',
-        'Rek is hoeveel een onderdeel uitrekt ten opzichte van zijn lengte: ε = ΔL / L, de lengteverandering gedeeld door de oorspronkelijke lengte. Een staaf van 1.000 mm die 0,5 mm langer wordt, heeft een rek van 0,0005.\n\nTot een grens gedragen metalen zich als een veer: trek harder en ze rekken verder uit, laat los en ze veren terug. Dat is het elastische gebied (elastic range).',
-        'In het elastische gebied geldt: spanning = E × rek. E, de elasticiteitsmodulus, is de stijfheid van het materiaal zelf: zo’n 210.000 MPa (210 GPa) voor staal, 70.000 voor aluminium, 2.000 tot 3.000 voor veel kunststoffen.\n\nBij dezelfde spanning rekt aluminium dus drie keer zoveel uit als staal, en kunststof zo’n honderd keer zoveel. E verandert nauwelijks tussen staalsoorten: goedkoop en duur staal hebben bijna dezelfde E.',
-        'Stijfheid en sterkte zijn twee verschillende dingen. Stijfheid is hoe weinig een onderdeel doorbuigt of uitrekt onder belasting; sterkte is hoeveel belasting het aankan voordat het blijvend vervormt of breekt.\n\nHogesterktestaal is veel sterker dan gewoon constructiestaal (mild steel), maar precies even stijf: dezelfde E. Buigt een frame te veel door, dan helpt een sterkere kwaliteit niet; meer materiaal of een betere vorm wel.',
-        'Vorm doet er net zoveel toe als materiaal. De buigstijfheid van een balk groeit met de hoogte tot de derde macht: een balk die twee keer zo hoog is, is acht keer zo stijf. Daarom zijn liggers I-vormig, en wint een buis het van een massieve staaf met hetzelfde gewicht.\n\nIn de praktijk zie je het als een frame dat schudt als de machine draait, of een meetklok (dial gauge) waarvan de naald beweegt als iemand op de tafel leunt. De scherpe vraag: gaat dit over breken, of over bewegen?',
+      parts: [
+        {
+          id: 'sigma',
+          title: 'Spanning: kracht per oppervlak',
+          teach: [
+            'Spanning is kracht per oppervlak: σ = F / A. Het oppervlak is de doorsnede: het vlak dat je ziet als je het onderdeel recht doorzaagt. Spanning meet je in N/mm², en dat is hetzelfde als MPa (megapascal). Let op: hier gaat het om mechanische spanning, niet om elektrische (voltage). 10 kN trek op een staaf met een doorsnede van 100 mm² geeft 100 MPa.\n\nSpanning, niet kracht, bepaalt of een onderdeel bezwijkt: dezelfde kracht is onschuldig voor een dikke staaf en fataal voor een dunne.',
+          ],
+          why: [
+            'Dezelfde kracht verdeelt zich over het oppervlak van de doorsnede. Is dat oppervlak klein, dan draagt elk stukje materiaal veel en bezwijkt het daar. Daarom beslist de kracht per oppervlak, en niet de kracht alleen.',
+          ],
+          simpler: [
+            'Denk aan naaldhakken. Iemand op naaldhakken zakt door een zachte vloer, terwijl een olifant er met brede voeten niet doorheen zakt, hoewel de olifant veel zwaarder is. Dezelfde kracht op een klein vlak is voor het materiaal veel zwaarder dan verdeeld over een groot vlak.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'strain',
+          title: 'Rek en het elastische gebied',
+          teach: [
+            'Rek is hoeveel een onderdeel uitrekt ten opzichte van zijn lengte: ε = ΔL / L, de lengteverandering gedeeld door de oorspronkelijke lengte. Een staaf van 1.000 mm die 0,5 mm langer wordt, heeft een rek van 0,0005.\n\nTot een grens gedragen metalen zich als een veer: trek harder en ze rekken verder uit, laat los en ze veren terug. Dat is het elastische gebied (elastic range).',
+          ],
+          why: [
+            'Metaal bestaat uit atomen die door krachten aan elkaar vastzitten, als bolletjes met veertjes ertussen. Trek je een beetje, dan rekken de veertjes en trekken ze terug als je loslaat. Pas bij te veel gaan de atomen over elkaar schuiven.',
+          ],
+          simpler: [
+            'Denk aan een elastiekje. Trek je er voorzichtig aan, dan veert het terug als je loslaat. Trek je veel te ver, dan blijft het slap of knapt het. Metaal doet hetzelfde, alleen heb je een veel grotere kracht nodig.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'modulus',
+          title: 'E: de stijfheid van het materiaal',
+          teach: [
+            'In het elastische gebied geldt: spanning = E × rek. E, de elasticiteitsmodulus, is de stijfheid van het materiaal zelf: zo’n 210.000 MPa (210 GPa) voor staal, 70.000 voor aluminium, 2.000 tot 3.000 voor veel kunststoffen.\n\nBij dezelfde spanning rekt aluminium dus drie keer zoveel uit als staal, en kunststof zo’n honderd keer zoveel. E verandert nauwelijks tussen staalsoorten: goedkoop en duur staal hebben bijna dezelfde E.',
+          ],
+          why: [
+            'E hangt af van hoe stevig de atomen aan elkaar vastzitten: hoe stijver die binding, hoe minder je ze uit elkaar trekt. Staalsoorten zijn grotendeels ijzer, dus blijft E bijna gelijk, ook als het staal sterker wordt.',
+          ],
+          simpler: [
+            'Denk aan een stalen draad en een rubberen draad van dezelfde dikte. Hang je er hetzelfde gewicht aan, dan rekt de rubberen draad veel verder uit. Het materiaal zelf is slapper. Dat zegt E: hoe stug het materiaal is, los van de vorm.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'stiff',
+          title: 'Stijfheid is niet sterkte',
+          teach: [
+            'Stijfheid en sterkte zijn twee verschillende dingen. Stijfheid is hoe weinig een onderdeel doorbuigt of uitrekt onder belasting; sterkte is hoeveel belasting het aankan voordat het blijvend vervormt of breekt.\n\nHogesterktestaal is veel sterker dan gewoon constructiestaal (mild steel), maar precies even stijf: dezelfde E. Buigt een frame te veel door, dan helpt een sterkere kwaliteit niet; meer materiaal of een betere vorm wel.',
+          ],
+          why: [
+            'Stijfheid gaat over het elastische gebied: hoeveel een onderdeel meebuigt voordat er iets blijvends gebeurt. Sterkte gaat over de grens van dat gebied. Een sterkere kwaliteit schuift die grens op, maar niet de helling, en dus niet de stijfheid.',
+          ],
+          simpler: [
+            'Denk aan een liniaal die over de rand van de tafel steekt. Hij breekt niet, maar buigt wel door onder een gummetje. Een liniaal van sterker materiaal buigt net zo ver door. Zet je hem op zijn kant, dan buigt hij nauwelijks.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'shape',
+          title: 'Vorm telt net zo zwaar',
+          teach: [
+            'Vorm doet er net zoveel toe als materiaal. De buigstijfheid van een balk groeit met de hoogte tot de derde macht: een balk die twee keer zo hoog is, is acht keer zo stijf. Daarom zijn liggers I-vormig, en wint een buis het van een massieve staaf met hetzelfde gewicht.\n\nIn de praktijk zie je het als een frame dat schudt als de machine draait, of een meetklok (dial gauge) waarvan de naald beweegt als iemand op de tafel leunt. De scherpe vraag: gaat dit over breken, of over bewegen?',
+          ],
+          why: [
+            'Bij buigen worden de buitenste lagen het meest uitgerekt of ingedrukt, de middelste nauwelijks. Materiaal ver van het midden doet dus het meeste werk. Daarom is een hoog profiel stijver dan een plat profiel met evenveel staal.',
+          ],
+          simpler: [
+            'Denk aan een stapel papier. Als losse vellen buigen ze vrijwel zonder kracht. Lijm je ze tot een dikke stapel op elkaar, dan voelt hij stug. Dezelfde hoeveelheid materiaal, maar hoger: daar komt de stijfheid vandaan.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'rod',
+          title: 'De trekstang in staal en aluminium',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een stalen trekstang, een stang die alleen op trek wordt belast, van Ø20 mm (20 mm diameter) heeft een doorsnede van 314 mm². Hij draagt 31,4 kN: spanning = 31.400 / 314 = 100 MPa. Rek = 100 / 210.000 = 0,000476. Over zijn lengte van 2.000 mm is dat 0,95 mm uitrekking.\n\nDezelfde stang in aluminium: 100 / 70.000 × 2.000 = 2,86 mm. Allebei zitten ze ruim onder hun vloeigrens, de spanning waarbij ze blijvend zouden gaan verbuigen (uitgaande van constructiestaal en een constructieve aluminiumlegering als 6082), dus allebei zijn ze sterk genoeg.\n\nMaar als de stang een machine uitgelijnd moet houden, beweegt de aluminium versie drie keer zoveel. De vraag was nooit alleen “breekt hij?”, maar ook “hoeveel beweegt hij?”',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een stalen trekstang, een stang die alleen op trek wordt belast, van Ø20 mm (20 mm diameter) heeft een doorsnede van 314 mm². Hij draagt 31,4 kN: spanning = 31.400 / 314 = 100 MPa. Rek = 100 / 210.000 = 0,000476. Over zijn lengte van 2.000 mm is dat 0,95 mm uitrekking.\n\nDezelfde stang in aluminium: 100 / 70.000 × 2.000 = 2,86 mm. Allebei zitten ze ruim onder hun vloeigrens, de spanning waarbij ze blijvend zouden gaan verbuigen (uitgaande van constructiestaal en een constructieve aluminiumlegering als 6082), dus allebei zijn ze sterk genoeg.\n\nMaar als de stang een machine uitgelijnd moet houden, beweegt de aluminium versie drie keer zoveel. De vraag was nooit alleen “breekt hij?”, maar ook “hoeveel beweegt hij?”',
-      },
       said: 'Wat engineers zeggen: “Sterkte is het probleem niet, stijfheid wel. Hogesterktestaal helpt niks; we hebben een hoger profiel nodig.”',
       recall: [
         {
@@ -117,24 +343,80 @@ export default {
           why: '20.000 N / 400 mm² = 50 N/mm² = 50 MPa.',
         },
         {
-          q: 'Een stalen staaf (E = 210.000 MPa) van 3.000 mm lang draagt een spanning van 210 MPa en blijft elastisch. Hoeveel rekt hij uit, in mm?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'mm',
-          hint: 'Rek is spanning gedeeld door E; vermenigvuldig de rek met de lengte.',
-          why: 'Rek = 210 / 210.000 = 0,001; 0,001 × 3.000 mm = 3 mm.',
+          q: 'Een monteur trekt een stalen staaf een stukje uit en laat los: hij veert helemaal terug naar zijn oude lengte. Wat zegt dat?',
+          options: [
+            'De spanning bleef binnen het elastische gebied',
+            'De spanning kwam boven de vloeigrens uit en het staal herstelde zich',
+            'De staaf rekte niet uit, want staal is te stijf om te rekken',
+            'De staaf is stijver geworden door het trekken',
+          ],
+          answer: 'De spanning bleef binnen het elastische gebied',
+          why: 'Terugveren is het kenmerk van het elastische gebied. Boven de vloeigrens blijft een deel van de vervorming zitten, ook als je loslaat.',
         },
         {
           q: 'Een stalen machineframe buigt onder belasting te veel door, maar er breekt niks. Wat helpt?',
-          options: ['Overstappen op hogesterktestaal met dezelfde afmetingen', 'Het profiel hoger maken of verstijvingen toevoegen', 'Het verven tegen corrosieschade aan het frame', 'Alle framebouten een stuk harder aandraaien dan eerst'],
+          options: [
+            'Overstappen op hogesterktestaal met dezelfde afmetingen',
+            'Het profiel hoger maken of verstijvingen toevoegen',
+            'Het verven tegen corrosieschade aan het frame',
+            'Alle framebouten een stuk harder aandraaien dan eerst',
+          ],
           answer: 'Het profiel hoger maken of verstijvingen toevoegen',
           why: 'Alle staalsoorten hebben ongeveer dezelfde E; alleen meer materiaal op de goede plek maakt het stijver.',
         },
         {
           q: 'Een balk wordt twee keer zo hoog gemaakt, met dezelfde breedte en hetzelfde materiaal. Wat gebeurt er met de buigstijfheid?',
-          options: ['Die verdubbelt', 'Die wordt vier keer zo groot', 'Die wordt acht keer zo groot', 'Die blijft gelijk, alleen de breedte telt'],
+          options: [
+            'Die verdubbelt',
+            'Die wordt vier keer zo groot',
+            'Die wordt acht keer zo groot',
+            'Die blijft gelijk, alleen de breedte telt',
+          ],
           answer: 'Die wordt acht keer zo groot',
           why: 'Buigstijfheid groeit met de hoogte tot de derde macht: 2 × 2 × 2 = 8.',
+        },
+        {
+          q: 'Welke uitspraken over E, de elasticiteitsmodulus, kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Staal heeft een hogere E dan aluminium',
+            'Een sterkere staalsoort heeft een veel hogere E',
+            'Bij dezelfde spanning rekt kunststof veel verder uit dan staal',
+            'E zegt hoe stijf het materiaal zelf is',
+            'E is de kracht die een onderdeel kan dragen voor het breekt',
+          ],
+          answers: [
+            'Staal heeft een hogere E dan aluminium',
+            'Bij dezelfde spanning rekt kunststof veel verder uit dan staal',
+            'E zegt hoe stijf het materiaal zelf is',
+          ],
+          why: 'E is de stijfheid van het materiaal: staal is stijver dan aluminium en veel stijver dan kunststof. E verandert nauwelijks tussen staalsoorten, en de draagkracht is een andere eigenschap.',
+        },
+        {
+          q: 'Een aluminium trekstang haalt de sterktecheck ruim. Wat is de beste volgende vraag voordat hij een stalen stang vervangt die een machine uitgelijnd houdt?',
+          kind: 'best',
+          options: [
+            'Is de vloeigrens van de legering hoog genoeg voor deze last?',
+            'Kan de stang dikker, zodat de spanning nog lager wordt?',
+            'Hoeveel rekt de stang uit, nu aluminium ongeveer drie keer zo slap is?',
+            'Heeft aluminium een vermoeiingsgrens, net als staal?',
+          ],
+          answer: 'Hoeveel rekt de stang uit, nu aluminium ongeveer drie keer zo slap is?',
+          close: 'Kan de stang dikker, zodat de spanning nog lager wordt?',
+          why: 'De sterkte is al gecheckt. Wat overblijft is de stijfheid: met een derde van de E rekt de stang drie keer zo ver uit. Een dikkere stang kan helpen, maar dan weet je pas of dat nodig is nadat je de rek kent.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het beschrijft.',
+          kind: 'match',
+          pairs: [
+            ['Sterkte', 'Hoeveel belasting een onderdeel aankan voordat het blijvend vervormt of breekt'],
+            ['Stijfheid', 'Hoe weinig een onderdeel doorbuigt of uitrekt onder belasting'],
+            ['Spanning', 'De kracht per oppervlak van de doorsnede'],
+            ['Rek', 'De uitrekking ten opzichte van de oorspronkelijke lengte'],
+          ],
+          why: 'Sterkte gaat over de grens waarna iets blijvend vervormt of breekt, stijfheid over hoeveel het meebuigt, spanning over kracht per oppervlak en rek over uitrekking ten opzichte van de lengte.',
         },
       ],
       situation: {
@@ -149,12 +431,30 @@ export default {
       },
       sayIt: 'Leg een projectmanager in 60 seconden het verschil uit tussen stijfheid en sterkte.',
       terms: [
-        { term: 'Spanning', def: 'Mechanische spanning: kracht per oppervlak, in N/mm² of MPa.' },
-        { term: 'Doorsnede', def: 'Het vlak dat je ziet als je een onderdeel recht doorzaagt; dat oppervlak draagt de belasting.' },
-        { term: 'Rek', def: 'Uitrekking ten opzichte van de oorspronkelijke lengte: ΔL / L.' },
-        { term: 'Elasticiteitsmodulus', def: 'E: de stijfheid van een materiaal, spanning gedeeld door rek in het elastische gebied; zo’n 210.000 MPa voor staal.' },
-        { term: 'Stijfheid', def: 'Hoe weinig een onderdeel doorbuigt onder belasting; bepaald door de E van het materiaal en de vorm.' },
-        { term: 'Sterkte', def: 'Hoeveel belasting een onderdeel aankan voordat het blijvend vervormt of breekt.' },
+        {
+          term: 'Spanning',
+          def: 'Mechanische spanning: kracht per oppervlak, in N/mm² of MPa.',
+        },
+        {
+          term: 'Doorsnede',
+          def: 'Het vlak dat je ziet als je een onderdeel recht doorzaagt; dat oppervlak draagt de belasting.',
+        },
+        {
+          term: 'Rek',
+          def: 'Uitrekking ten opzichte van de oorspronkelijke lengte: ΔL / L.',
+        },
+        {
+          term: 'Elasticiteitsmodulus',
+          def: 'E: de stijfheid van een materiaal, spanning gedeeld door rek in het elastische gebied; zo’n 210.000 MPa voor staal.',
+        },
+        {
+          term: 'Stijfheid',
+          def: 'Hoe weinig een onderdeel doorbuigt onder belasting; bepaald door de E van het materiaal en de vorm.',
+        },
+        {
+          term: 'Sterkte',
+          def: 'Hoeveel belasting een onderdeel aankan voordat het blijvend vervormt of breekt.',
+        },
       ],
     },
     {
@@ -164,53 +464,164 @@ export default {
       pre: [
         {
           q: 'Een platte stalen strip, 60 mm breed en 20 mm dik, buigt makkelijk als je hem op de platte kant belast, maar nauwelijks als je hem op zijn kant zet. Waarom?',
-          options: ['Op zijn kant is de strip hoger in de lastrichting', 'Op zijn kant is het staal harder omdat het zo gewalst is', 'Op zijn kant verdeelt de last zich over meer steunpunten', 'Het is dezelfde strip, hij voelt alleen stijver'],
+          options: [
+            'Op zijn kant is de strip hoger in de lastrichting',
+            'Op zijn kant is het staal harder omdat het zo gewalst is',
+            'Op zijn kant verdeelt de last zich over meer steunpunten',
+            'Het is dezelfde strip, hij voelt alleen stijver',
+          ],
           answer: 'Op zijn kant is de strip hoger in de lastrichting',
           why: 'Buigsterkte groeit met de hoogte in het kwadraat en stijfheid met de hoogte tot de derde; op zijn kant is de hoogte in de lastrichting 60 mm in plaats van 20 mm.',
         },
       ],
-      teach: [
-        'De meeste machinedelen worden niet gewoon uitgetrokken; ze buigen of wringen. Een buigend moment (bending moment) is het draaiende effect dat een balk buigt: kracht × afstand. Een uitkragende ligger (cantilever, op de vloer vaak console), een balk die aan één kant vastzit en aan de andere kant vrij is, zoals een wandbeugel, heeft het grootste buigend moment bij de wand: 2 kN op 0,5 m geeft 1 kNm.\n\nDaarom scheuren beugels bij de wand of bij de eerste las, niet bij de punt.',
-        'Buigspanning is σ = M / W: het buigend moment gedeeld door het weerstandsmoment W (section modulus), een getal dat zegt hoe goed een doorsnede weerstand biedt tegen buigen. Voor een rechthoek W = b × h² / 6 (b de breedte, h de hoogte in de lastrichting); voor een massieve ronde as W ≈ 0,1 × d³.\n\nReken in N en mm: een moment in Nm × 1.000 geeft Nmm, en Nmm / mm³ geeft MPa. De meeste rekenfouten zijn eenheidsfouten.',
-        'Torsie is wringing: een as die een pomp aandrijft, draagt het koppel van de motor. De schuifspanning (shear stress), de spanning die lagen materiaal langs elkaar probeert te schuiven, is τ = T / Wp, met Wp ≈ 0,2 × d³ voor een massieve as.\n\nOmdat d tot de derde gaat, helpt een iets dikkere as veel: van 40 naar 50 mm halveert de spanning ongeveer. Een vermoeiingsscheur door torsie loopt vaak onder 45° om de as, als een spiraal.',
-        'Doorbuiging (deflection) is hoe ver een balk onder last beweegt. Voor een uitkragende ligger met een last op de punt is δ = F × L³ / (3 × E × I). I is het traagheidsmoment, preciezer het oppervlaktetraagheidsmoment (second moment of area): de weerstand van de doorsnede tegen doorbuigen, b × h³ / 12 voor een rechthoek.\n\nOok de lengte gaat tot de derde: een twee keer zo lange beugel buigt acht keer zo ver door. Een camera-arm of sensorhouder faalt meestal op doorbuiging lang voordat de spanning telt.',
-        'In de praktijk controleert een engineer drie dingen: spanning tegen de vloeigrens met een veiligheidsfactor, doorbuiging tegen wat de functie toelaat (voor uitlijning vaak een fractie van een millimeter), en vermoeiing als de last wisselt.\n\nWat je kunt vragen zonder te rekenen: waar zit het grootste moment, hoe is het profiel gedraaid, en is het onderdeel door de wijziging langer of dunner geworden? Die drie vragen vangen de meeste verrassingen.',
+      parts: [
+        {
+          id: 'moment',
+          title: 'Buigend moment bij de inklemming',
+          teach: [
+            'De meeste machinedelen worden niet gewoon uitgetrokken; ze buigen of wringen. Een buigend moment (bending moment) is het draaiende effect dat een balk buigt: kracht × afstand. Een uitkragende ligger (cantilever, op de vloer vaak console), een balk die aan één kant vastzit en aan de andere kant vrij is, zoals een wandbeugel, heeft het grootste buigend moment bij de wand: 2 kN op 0,5 m geeft 1 kNm.\n\nDaarom scheuren beugels bij de wand of bij de eerste las, niet bij de punt.',
+          ],
+          why: [
+            'Een last aan het vrije eind trekt met een lange arm aan de plek waar de balk vastzit. Die plek vangt al het draaieffect op. Daar is het moment het grootst en daar scheurt hij.',
+          ],
+          simpler: [
+            'Denk aan een wandplank met boeken. Het gewicht hangt aan het uiteinde, maar het zwaarst wordt de plank belast waar hij aan de muur zit. Raakt hij overbelast, dan breekt hij bij de muur, niet bij de boeken.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'section',
+          title: 'Buigspanning en weerstandsmoment',
+          teach: [
+            'Buigspanning is σ = M / W: het buigend moment gedeeld door het weerstandsmoment W (section modulus), een getal dat zegt hoe goed een doorsnede weerstand biedt tegen buigen. Voor een rechthoek W = b × h² / 6 (b de breedte, h de hoogte in de lastrichting); voor een massieve ronde as W ≈ 0,1 × d³.\n\nReken in N en mm: een moment in Nm × 1.000 geeft Nmm, en Nmm / mm³ geeft MPa. De meeste rekenfouten zijn eenheidsfouten.',
+          ],
+          why: [
+            'Bij buigen doen de buitenste vezels het zwaarste werk, de middelste nauwelijks. Een hoge doorsnede brengt materiaal ver van het midden, waar het het meest meedraagt. Daarom telt de hoogte in het kwadraat mee in het weerstandsmoment.',
+          ],
+          simpler: [
+            'Denk aan een stuk karton. Leg je het als open vel tussen stapels boeken, dan zakt het door. Vouw je de randen omhoog tot een soort dak, dan houdt het veel meer vast. Materiaal ver van het midden maakt de doorsnede sterker tegen buigen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'torsion',
+          title: 'Torsie: een as die wringt',
+          teach: [
+            'Torsie is wringing: een as die een pomp aandrijft, draagt het koppel van de motor. De schuifspanning (shear stress), de spanning die lagen materiaal langs elkaar probeert te schuiven, is τ = T / Wp, met Wp ≈ 0,2 × d³ voor een massieve as.\n\nOmdat d tot de derde gaat, helpt een iets dikkere as veel: van 40 naar 50 mm halveert de spanning ongeveer. Een vermoeiingsscheur door torsie loopt vaak onder 45° om de as, als een spiraal.',
+          ],
+          why: [
+            'Bij wringing draait de ene laag van de as ten opzichte van de andere, het meest aan de buitenkant. Een dikkere as heeft meer materiaal verder van het midden, en die effecten vermenigvuldigen. Daarom telt de diameter tot de derde.',
+          ],
+          simpler: [
+            'Denk aan een washandje dat je uitwringt. De stof aan de buitenkant draait het verst mee, die in het midden nauwelijks. Bij een as is dat net zo: de buitenste laag krijgt de meeste spanning, dus een iets dikkere as helpt veel.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'deflect',
+          title: 'Doorbuiging: de lengte telt het zwaarst',
+          teach: [
+            'Doorbuiging (deflection) is hoe ver een balk onder last beweegt. Voor een uitkragende ligger met een last op de punt is δ = F × L³ / (3 × E × I). I is het traagheidsmoment, preciezer het oppervlaktetraagheidsmoment (second moment of area): de weerstand van de doorsnede tegen doorbuigen, b × h³ / 12 voor een rechthoek.\n\nOok de lengte gaat tot de derde: een twee keer zo lange beugel buigt acht keer zo ver door. Een camera-arm of sensorhouder faalt meestal op doorbuiging lang voordat de spanning telt.',
+          ],
+          why: [
+            'Een langere balk heeft een langere hefboom, dus een groter moment. Dat moment buigt elk stukje iets door, en die kleine hoekjes tellen over de hele lengte op. Beide effecten groeien met de lengte, samen tot de derde macht.',
+          ],
+          simpler: [
+            'Denk aan een lange hengel. Houd je hem uitgestoken met een gewicht aan het eind, dan zakt de punt veel verder door dan bij een korte hengel. Een langere uitkraging geeft een veel groter effect dan je zou denken.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'check',
+          title: 'Wat controleert een engineer?',
+          teach: [
+            'In de praktijk controleert een engineer drie dingen: spanning tegen de vloeigrens met een veiligheidsfactor, doorbuiging tegen wat de functie toelaat (voor uitlijning vaak een fractie van een millimeter), en vermoeiing als de last wisselt.\n\nWat je kunt vragen zonder te rekenen: waar zit het grootste moment, hoe is het profiel gedraaid, en is het onderdeel door de wijziging langer of dunner geworden? Die drie vragen vangen de meeste verrassingen.',
+          ],
+          why: [
+            'Een onderdeel kan op drie manieren falen: de spanning komt boven de grens, het buigt te veel door, of een wisselende last laat een scheur groeien. Elke controle vangt één van die manieren, en geen enkele dekt alle andere.',
+          ],
+          simpler: [
+            'Een inspecteur vraagt niet alleen of een brug niet instort. Hij kijkt ook of de brug niet te veel doorzakt en of er na jaren scheurtjes zijn. Elke vraag past bij een eigen soort falen, en alleen samen geven ze het hele beeld.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een stalen beugel van S235, een platte strip van 20 mm breed en 60 mm hoog, steekt 500 mm uit een kolom en draagt 2 kN op de punt. Het moment bij de kolom is 1.000.000 Nmm. Met een weerstandsmoment van 12.000 mm³ is de buigspanning 83 MPa. S235 garandeert bij 20 mm dikte maar 225 MPa vloeigrens: een veiligheidsfactor van 2,7.\n\nBij een ombouw zet een monteur dezelfde strip plat, 60 mm breed en 20 mm hoog, omdat dat beter past. Het weerstandsmoment is dan een derde: 4.000 mm³. De buigspanning komt zo op 250 MPa en de doorbuiging wordt negen keer zo groot.',
+            ask: 'Mag de strip zo blijven zitten, en wat vraag je de monteur?',
+            reveal: 'Nee. Met 250 MPa zit de spanning boven de vloeigrens van 225 MPa: de strip buigt blijvend door. De veiligheidsfactor van 2,7 is nu onder 1 gezakt.\n\nZelfde strip, zelfde last, 90° gedraaid: alleen de hoogte in de lastrichting veranderde. Vraag waarom de strip is gedraaid, wie die wijziging heeft beoordeeld en of hij terug op zijn kant kan. Past dat niet, kies dan een ander profiel met dezelfde hoogte.',
+          },
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een stalen beugel van S235, een platte strip van 20 mm breed en 60 mm hoog, steekt 500 mm uit een kolom en draagt 2 kN op de punt. Het moment bij de kolom: 2.000 N × 500 mm = 1.000.000 Nmm. W = 20 × 60² / 6 = 12.000 mm³, dus σ = 1.000.000 / 12.000 = 83 MPa. S235 garandeert bij 20 mm dikte maar 225 MPa vloeigrens, dus de veiligheidsfactor is 225 / 83 = 2,7 tegen vloeien.\n\nBij een ombouw monteert een monteur dezelfde strip plat, 60 mm breed en 20 mm hoog, omdat dat beter past.',
-        ask: 'Wat is de buigspanning met de strip plat gemonteerd, en wat gebeurt er met de beugel?',
-        reveal: 'W = 60 × 20² / 6 = 4.000 mm³, dus σ = 1.000.000 / 4.000 = 250 MPa: boven de vloeigrens van 225 MPa van deze S235-strip. De beugel buigt blijvend.\n\nDe doorbuiging is nog erger: I daalt van 20 × 60³ / 12 naar 60 × 20³ / 12, een factor 9, dus hij zou al negen keer zo ver doorbuigen voordat hij vloeit. Zelfde strip, zelfde last, 90° gedraaid.',
-      },
       said: 'Wat engineers zeggen: “Het is dezelfde strip, maar je hebt hem op zijn slappe as gezet. Zet hem op zijn kant, anders vouwt hij.”',
       recall: [
         {
-          q: 'Een uitkragende beugel van 0,8 m lang draagt een last van 1,5 kN op het vrije eind. Welk buigend moment geeft dat bij de inklemming, in Nm?',
-          number: 1200,
-          tolerance: 1,
-          unit: 'Nm',
-          hint: 'Reken kN om naar N en vermenigvuldig met de afstand van de last tot de inklemming.',
-          why: '1.500 N × 0,8 m = 1.200 Nm.',
+          q: 'Een uitkragende beugel draagt een last aan het vrije eind. Waar is het buigend moment het grootst?',
+          options: [
+            'Op de helft van de beugel',
+            'Bij het vrije eind, waar de last hangt',
+            'Overal even groot langs de beugel',
+            'Bij de inklemming, waar hij vastzit',
+          ],
+          answer: 'Bij de inklemming, waar hij vastzit',
+          why: 'Het moment is kracht maal de afstand tot de plek die je bekijkt. Die afstand is het grootst bij de inklemming, dus daar is het moment het grootst.',
         },
         {
-          q: 'Een strip van 30 mm breed en 40 mm hoog (in de lastrichting) draagt een buigend moment van 600 Nm. Met W = b × h² / 6: wat is de buigspanning, in MPa?',
-          number: 75,
-          tolerance: 0.5,
-          unit: 'MPa',
-          hint: 'Bereken W in mm³, reken het moment om naar Nmm en deel het moment door W.',
-          why: 'W = 30 × 40² / 6 = 8.000 mm³; 600.000 Nmm / 8.000 mm³ = 75 MPa.',
+          q: 'Een engineer rekent buigspanning uit met σ = M / W. De doorsnede wordt twee keer zo hoog, bij dezelfde breedte en hetzelfde moment. Wat gebeurt er ongeveer met de spanning?',
+          options: [
+            'De buigspanning halveert',
+            'De buigspanning blijft gelijk',
+            'De buigspanning wordt ongeveer een kwart',
+            'De buigspanning wordt ongeveer acht keer zo klein',
+          ],
+          answer: 'De buigspanning wordt ongeveer een kwart',
+          why: 'Het weerstandsmoment van een rechthoek groeit met de hoogte in het kwadraat: twee keer zo hoog geeft vier keer zo groot W, dus ongeveer een kwart van de spanning.',
         },
         {
           q: 'Een massieve as wordt dikker gemaakt, van 40 naar 50 mm diameter, bij hetzelfde koppel. Wat gebeurt er met de schuifspanning door torsie?',
-          options: ['Die daalt zo’n 20%, net als de diameter stijgt', 'Die daalt tot ongeveer een kwart', 'Die blijft gelijk, want het koppel is hetzelfde', 'Die daalt tot ongeveer de helft van wat hij was'],
+          options: [
+            'Die daalt zo’n 20%, net als de diameter stijgt',
+            'Die daalt tot ongeveer een kwart',
+            'Die blijft gelijk, want het koppel is hetzelfde',
+            'Die daalt tot ongeveer de helft van wat hij was',
+          ],
           answer: 'Die daalt tot ongeveer de helft van wat hij was',
           why: 'Wp groeit met d³: (40 / 50)³ = 0,51, dus de spanning halveert ongeveer.',
         },
         {
           q: 'Een sensorarm wordt twee keer zo lang gemaakt, met hetzelfde profiel en dezelfde last op de punt. Wat gebeurt er met de doorbuiging aan de punt?',
-          options: ['Ongeveer acht keer zo groot als eerst', 'Die verdubbelt, net als de lengte', 'Die wordt vier keer zo groot', 'Die blijft gelijk, want de last is gelijk'],
+          options: [
+            'Ongeveer acht keer zo groot als eerst',
+            'Die verdubbelt, net als de lengte',
+            'Die wordt vier keer zo groot',
+            'Die blijft gelijk, want de last is gelijk',
+          ],
           answer: 'Ongeveer acht keer zo groot als eerst',
           why: 'De doorbuiging van een uitkragende ligger groeit met de lengte tot de derde: 2³ = 8.',
+        },
+        {
+          q: 'Welke vragen kun je zonder te rekenen stellen bij een wijziging aan een beugel? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Hoe mooi is de verf op de beugel?',
+            'Waar zit het grootste moment?',
+            'Welk merk bout zit in de beugel?',
+            'Hoe is het profiel gedraaid?',
+          ],
+          answers: ['Waar zit het grootste moment?', 'Hoe is het profiel gedraaid?'],
+          why: 'Het moment en de draairichting van het profiel bepalen samen de spanning en de doorbuiging. Het merk van de bout en de verf doen daar niets aan af.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het beschrijft.',
+          kind: 'match',
+          pairs: [
+            ['Buigend moment', 'Het draaiende effect dat een balk buigt'],
+            ['Weerstandsmoment', 'Hoe goed een doorsnede buigspanning weerstaat'],
+            ['Schuifspanning', 'Lagen materiaal die langs elkaar proberen te schuiven'],
+            ['Doorbuiging', 'Hoe ver een balk onder last beweegt'],
+          ],
+          why: 'Het buigend moment is het draaiende effect, het weerstandsmoment de weerstand van de doorsnede, schuifspanning het schuiven van lagen en doorbuiging de afstand die de balk beweegt.',
         },
       ],
       situation: {
@@ -225,12 +636,30 @@ export default {
       },
       sayIt: 'Leg een teamleider in 60 seconden uit waarom een beugel die langer wordt of plat gedraaid wordt ineens kan buigen of trillen.',
       terms: [
-        { term: 'Buigend moment', def: 'Het draaiende effect dat een balk buigt: kracht × afstand, het grootst bij de inklemming van een uitkragende ligger.' },
-        { term: 'Uitkragende ligger', def: 'Een balk die aan één kant vastzit en aan de andere kant vrij is, zoals een wandbeugel of sensorarm.' },
-        { term: 'Weerstandsmoment', def: 'W: hoe goed een doorsnede weerstand biedt tegen buigspanning; b × h² / 6 voor een rechthoek. Buigspanning = M / W.' },
-        { term: 'Torsie', def: 'Wringing van een as door een koppel; geeft schuifspanning τ = T / Wp.' },
-        { term: 'Doorbuiging', def: 'Hoe ver een balk onder last beweegt; bij een uitkragende ligger groeit die met de lengte tot de derde.' },
-        { term: 'Traagheidsmoment', def: 'I, het oppervlaktetraagheidsmoment: de weerstand van een doorsnede tegen doorbuigen; b × h³ / 12 voor een rechthoek.' },
+        {
+          term: 'Buigend moment',
+          def: 'Het draaiende effect dat een balk buigt: kracht × afstand, het grootst bij de inklemming van een uitkragende ligger.',
+        },
+        {
+          term: 'Uitkragende ligger',
+          def: 'Een balk die aan één kant vastzit en aan de andere kant vrij is, zoals een wandbeugel of sensorarm.',
+        },
+        {
+          term: 'Weerstandsmoment',
+          def: 'W: hoe goed een doorsnede weerstand biedt tegen buigspanning; b × h² / 6 voor een rechthoek. Buigspanning = M / W.',
+        },
+        {
+          term: 'Torsie',
+          def: 'Wringing van een as door een koppel; geeft schuifspanning τ = T / Wp.',
+        },
+        {
+          term: 'Doorbuiging',
+          def: 'Hoe ver een balk onder last beweegt; bij een uitkragende ligger groeit die met de lengte tot de derde.',
+        },
+        {
+          term: 'Traagheidsmoment',
+          def: 'I, het oppervlaktetraagheidsmoment: de weerstand van een doorsnede tegen doorbuigen; b × h³ / 12 voor een rechthoek.',
+        },
       ],
     },
     {
@@ -240,53 +669,169 @@ export default {
       pre: [
         {
           q: 'Een engineer laat een kleurrijke FEM-plot van een frame zien met één rode vlek. Wat zegt die rode vlek op zichzelf?',
-          options: ['Dat het frame op die plek gaat scheuren in bedrijf', 'Dat het staal daar van een lagere kwaliteit is dan elders', 'Weinig, zonder schaal, lasten en opleggingen', 'Dat het frame te grof is gemodelleerd'],
+          options: [
+            'Dat het frame op die plek gaat scheuren in bedrijf',
+            'Dat het staal daar van een lagere kwaliteit is dan elders',
+            'Weinig, zonder schaal, lasten en opleggingen',
+            'Dat het frame te grof is gemodelleerd',
+          ],
           answer: 'Weinig, zonder schaal, lasten en opleggingen',
           why: 'Kleur toont alleen de hoogste waarde van die berekening. Of het ertoe doet, hangt af van de kleurschaal, wat er belast en vastgezet is, en waarmee de spanning vergeleken wordt.',
         },
       ],
-      teach: [
-        'Een FEM-berekening (FEA, finite element analysis) knipt een 3D-model van een onderdeel in duizenden kleine stukjes en berekent in elk de spanning. Het resultaat is een kleurenplot: blauw laag, rood hoog.\n\nDe stukjes samen vormen het mesh. Een grof mesh, met grote elementen, strijkt pieken glad; een fijn mesh op de juiste plekken vangt ze. Een plot is zo goed als zijn invoer: de geometrie, het materiaal, de belastingen en hoe het onderdeel vastzit.',
-        'De plot toont meestal de von Mises-spanning: één getal dat trek, buiging en afschuiving combineert tot een vergelijkingsspanning die je met de vloeigrens kunt vergelijken. Voor buiging plus torsie in een as is σv = √(σ² + 3τ²).\n\n80 MPa buiging plus 40 MPa schuifspanning door torsie geeft dus zo’n 106 MPa, geen 120. Ook de eenheid op de kleurbalk telt: MPa, Pa of psi.',
-        'De randvoorwaarden zijn hoe het model vastgezet en belast is: welke vlakken vastzitten, waar de krachten aangrijpen en hoe groot ze zijn. Een frame dat in het model star aan zijn voeten vastzit, terwijl het in het echt op rubberen dempers staat, geeft een ander antwoord.\n\nDe meeste foute FEM-resultaten komen van de randvoorwaarden, niet van de software. Vraag ernaar, en naar de belastinggevallen (load cases), de combinaties van belastingen die zijn doorgerekend.',
-        'Een singulariteit is een plek waar het model een spanning toont die niet echt is: meestal een volmaakt scherpe binnenhoek of een puntlast. Maak het mesh fijner en de piek blijft klimmen, 300, 450, 700 MPa, zonder te stabiliseren.\n\nEngineers lossen het op door de echte afronding te modelleren, of de spanning op kleine afstand af te lezen. Een piek die stabiliseert bij een fijner mesh is echt; een die blijft klimmen, zit in het model.',
-        'Een goede engineer controleert FEM met een handberekening: een snelle som met σ = F / A of M / W die de juiste orde van grootte moet geven. Zegt de FEM 500 MPa en de handberekening 120, dan klopt er één niet, vaak een eenheid of een last die 1.000 keer te groot is ingevoerd.\n\nAls consultant beoordeel je het mesh niet. Je vraagt: welke belastingen en opleggingen, welke spanning vergeleken met wat, en klopt een handcontrole?',
+      parts: [
+        {
+          id: 'fem',
+          title: 'Wat een FEM-plot is',
+          teach: [
+            'Een FEM-berekening (FEA, finite element analysis) knipt een 3D-model van een onderdeel in duizenden kleine stukjes en berekent in elk de spanning. Het resultaat is een kleurenplot: blauw laag, rood hoog.\n\nDe stukjes samen vormen het mesh. Een grof mesh, met grote elementen, strijkt pieken glad; een fijn mesh op de juiste plekken vangt ze. Een plot is zo goed als zijn invoer: de geometrie, het materiaal, de belastingen en hoe het onderdeel vastzit.',
+          ],
+          why: [
+            'Een computer kan een ingewikkelde vorm niet in één keer doorrekenen. Daarom knipt hij die in blokjes en rekent per blokje, met de vorm, het materiaal en de lasten die jij invoert. Een fout in de invoer zit overal.',
+          ],
+          simpler: [
+            'Denk aan een rekenmachine waar je een som in toetst. Toets je een verkeerd getal in, dan geeft hij toch heel zeker een antwoord. Een FEM-plot is zo: kleurig en overtuigend, maar de uitkomst is alleen zo goed als wat erin is gestopt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'mises',
+          title: 'De von Mises-spanning',
+          teach: [
+            'De plot toont meestal de von Mises-spanning: één getal dat trek, buiging en afschuiving combineert tot een vergelijkingsspanning die je met de vloeigrens kunt vergelijken. Voor buiging plus torsie in een as is σv = √(σ² + 3τ²).\n\n80 MPa buiging plus 40 MPa schuifspanning door torsie geeft dus zo’n 106 MPa, geen 120. Ook de eenheid op de kleurbalk telt: MPa, Pa of psi.',
+          ],
+          why: [
+            'Een stuk materiaal kan tegelijk worden getrokken, gebogen en geschoven. Die spanningen werken in verschillende richtingen en tellen niet gewoon op. Von Mises combineert ze tot één getal dat zegt hoe zwaar het materiaal het in totaal heeft.',
+          ],
+          simpler: [
+            'Denk aan een koffer die tegelijk wordt getrokken, gedraaid en ingedrukt. Elke kracht geeft zijn eigen belasting, maar de koffer voelt ze samen. Von Mises is het ene cijfer dat zegt hoe zwaar de koffer het in totaal heeft.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'bc',
+          title: 'Randvoorwaarden',
+          teach: [
+            'De randvoorwaarden zijn hoe het model vastgezet en belast is: welke vlakken vastzitten, waar de krachten aangrijpen en hoe groot ze zijn. Een frame dat in het model star aan zijn voeten vastzit, terwijl het in het echt op rubberen dempers staat, geeft een ander antwoord.\n\nDe meeste foute FEM-resultaten komen van de randvoorwaarden, niet van de software. Vraag ernaar, en naar de belastinggevallen (load cases), de combinaties van belastingen die zijn doorgerekend.',
+          ],
+          why: [
+            'Hoe een onderdeel zich gedraagt, hangt af van hoe het vastzit. Een stijve oplegging laat niets bewegen, een rubberen blok wel. Het model weet dat alleen als jij het zegt, dus een andere oplegging geeft een ander antwoord.',
+          ],
+          simpler: [
+            'Denk aan een schommelbank. Zit hij vast aan een stevige balk, dan zwiept hij niet, hangt hij aan een elastiek, dan wel. Rekent de computer alsof hij stevig vastzit terwijl hij in het echt aan een elastiek hangt, dan klopt de uitkomst niet.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'singular',
+          title: 'Singulariteit: een valse piek',
+          teach: [
+            'Een singulariteit is een plek waar het model een spanning toont die niet echt is: meestal een volmaakt scherpe binnenhoek of een puntlast. Maak het mesh fijner en de piek blijft klimmen, 300, 450, 700 MPa, zonder te stabiliseren.\n\nEngineers lossen het op door de echte afronding te modelleren, of de spanning op kleine afstand af te lezen. Een piek die stabiliseert bij een fijner mesh is echt; een die blijft klimmen, zit in het model.',
+          ],
+          why: [
+            'In een volmaakt scherpe hoek is de straal nul, en daar loopt de spanning in theorie op naar oneindig. Een fijner mesh komt dichter bij dat punt, dus de waarde blijft stijgen. Echte hoeken hebben altijd een kleine afronding.',
+          ],
+          simpler: [
+            'Denk aan het puntje van een punaise. Hoe scherper het puntje, hoe groter de druk onder de punt. Bij een volmaakt scherpe punt rekent de computer naar eindeloos. Een echt hoekje is altijd een beetje rond, dus de echte druk blijft eindig.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'hand',
+          title: 'De handberekening als controle',
+          teach: [
+            'Een goede engineer controleert FEM met een handberekening: een snelle som met σ = F / A of M / W die de juiste orde van grootte moet geven. Zegt de FEM 500 MPa en de handberekening 120, dan klopt er één niet, vaak een eenheid of een last die 1.000 keer te groot is ingevoerd.\n\nAls consultant beoordeel je het mesh niet. Je vraagt: welke belastingen en opleggingen, welke spanning vergeleken met wat, en klopt een handcontrole?',
+          ],
+          why: [
+            'Een handsom met grove formules trapt niet in een verkeerde eenheid of een instelfout in het model. Komen beide in dezelfde orde van grootte uit, dan is dat goed. Wijken ze ver af, dan klopt er één niet.',
+          ],
+          simpler: [
+            'Denk aan een klusser die de lengte van een plank eerst op het oog schat voordat hij meet. Komt de meting in de buurt van zijn schatting, dan vertrouwt hij hem. Zit er veel verschil tussen, dan klopt er iets niet.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een uitgaande as van een tandwielkast (gearbox), van 42CrMo4 veredeld, heeft een diameter van 60 mm. Op de zwaarst belaste doorsnede is de buigspanning 80 MPa en de schuifspanning door torsie 40 MPa. Samen met von Mises geeft dat zo’n 106 MPa. De materiaalnorm geeft voor deze diameter een minimale vloeigrens van 650 MPa: een statische veiligheidsfactor van ruim 6.\n\nDe FEM-plot toont een rode piek van 410 MPa in de scherpe hoek van een asovergang (shoulder), de stap waar de diameter verandert. In het model is die hoek volmaakt scherp, zonder afronding.',
+            ask: 'Is de as veilig, en hoe lees je de piek van 410 MPa?',
+            reveal: 'Statisch bezwijken is onwaarschijnlijk: 106 MPa tegen een vloeigrens van 650 MPa. De piek zit in een volmaakt scherpe hoek en is waarschijnlijk een singulariteit. Vraag om een berekening met de echte afronding van de tekening.\n\nOmdat de as draait, blijft de echte vraag vermoeiing bij die asovergang, niet vloeien. Vraag dus naar de afronding op de tekening, het aantal lastwisselingen en een handcontrole van de spanning in die hoek.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een uitgaande as van een tandwielkast (gearbox), van 42CrMo4 veredeld, heeft een diameter van 60 mm. Op de zwaarst belaste doorsnede berekent de engineer een buigspanning van 80 MPa en een schuifspanning door torsie van 40 MPa. De materiaalnorm geeft voor deze diameter een minimale vloeigrens van 650 MPa.\n\nDe FEM-plot toont een rode piek van 410 MPa in de scherpe hoek van een asovergang (shoulder), de stap waar de diameter verandert, gemodelleerd zonder afronding.',
-        ask: 'Wat is de von Mises-spanning op de doorsnede, de statische veiligheidsfactor, en hoe lees je de piek van 410 MPa?',
-        reveal: 'σv = √(80² + 3 × 40²) = √11.200 = 106 MPa; 650 / 106 = 6,1 tegen vloeien, dus statisch bezwijken is onwaarschijnlijk.\n\nDe 410 MPa zit in een hoek die volmaakt scherp is gemodelleerd: waarschijnlijk een singulariteit. Vraag om een berekening met de echte afronding van de tekening. Omdat de as draait, blijft de vraag vermoeiing bij die asovergang, niet vloeien.',
-      },
       said: 'Wat engineers zeggen: “Die rode vlek is een singulariteit, het is een scherpe hoek in het model. Zet de echte radius erin en reken opnieuw.”',
       recall: [
         {
-          q: 'Een asdoorsnede krijgt een buigspanning van 60 MPa en een schuifspanning door torsie van 30 MPa. Met σv = √(σ² + 3τ²): wat is de von Mises-spanning, in MPa?',
-          number: 79.4,
-          tolerance: 0.5,
-          unit: 'MPa',
-          hint: 'Kwadrateer de buigspanning, tel er drie keer de gekwadrateerde schuifspanning bij op en neem de wortel.',
-          why: '√(60² + 3 × 30²) = √(3.600 + 2.700) = √6.300 = 79,4 MPa.',
+          q: 'Een as krijgt buiging en torsie tegelijk. Waar gebruikt een engineer de von Mises-spanning voor?',
+          options: [
+            'Voor de som van de buigspanning en de schuifspanning',
+            'Voor één vergelijkingsgetal dat je tegen de vloeigrens houdt',
+            'Voor de spanning waarbij de as vermoeit',
+            'Voor de gemiddelde spanning over de doorsnede',
+          ],
+          answer: 'Voor één vergelijkingsgetal dat je tegen de vloeigrens houdt',
+          why: 'Von Mises combineert trek, buiging en afschuiving tot één getal dat je met de vloeigrens kunt vergelijken. Het is niet de som, want de spanningen werken in verschillende richtingen.',
         },
         {
-          q: 'Een FEM-berekening meldt 520 MPa in een doorsnede van een beugel. Jouw handcontrole: 10 kN op 0,3 m van die doorsnede, met een weerstandsmoment W van 25.000 mm³. Welke buigspanning geeft de handcontrole, in MPa?',
-          number: 120,
-          tolerance: 1,
-          unit: 'MPa',
-          hint: 'Bereken het moment in Nmm uit kracht en afstand en deel door W.',
-          why: 'M = 10.000 N × 300 mm = 3.000.000 Nmm; 3.000.000 / 25.000 = 120 MPa. Een factor vier van de FEM af: controleer de belastingen en eenheden in het model.',
+          q: 'De FEM geeft 520 MPa in een doorsnede, jouw handberekening 120 MPa. Wat doe je?',
+          options: [
+            'De handberekening nemen, want een lager getal is veiliger',
+            'Het gemiddelde van de FEM en de handberekening nemen',
+            'De FEM nemen, want een computer rekent nauwkeuriger dan een handberekening',
+            'Zoeken naar een fout in een van beide: eenheden, lasten of randvoorwaarden',
+          ],
+          answer: 'Zoeken naar een fout in een van beide: eenheden, lasten of randvoorwaarden',
+          why: 'Zo’n groot verschil is geen kwestie van nauwkeurigheid. Een van beide klopt niet, vaak door een eenheid, een last die te groot is ingevoerd of een verkeerde oplegging.',
         },
         {
           q: 'De piekspanning in een scherpe binnenhoek stijgt van 280 naar 410 naar 590 MPa bij elke verfijning van het mesh. Wat is de beste lezing?',
-          options: ['Een singulariteit: zet de echte afronding erin', 'Het onderdeel krijgt echt 590 MPa en vloeit meteen', 'Het fijnste mesh heeft altijd gelijk, dus 590 MPa is de ontwerpwaarde', 'De software is onbetrouwbaar en FEM moet eruit'],
+          options: [
+            'Een singulariteit: zet de echte afronding erin',
+            'Het onderdeel krijgt echt 590 MPa en vloeit meteen',
+            'Het fijnste mesh heeft altijd gelijk, dus 590 MPa is de ontwerpwaarde',
+            'De software is onbetrouwbaar en FEM moet eruit',
+          ],
           answer: 'Een singulariteit: zet de echte afronding erin',
           why: 'Een echte piek stabiliseert bij een fijner mesh; een die blijft klimmen in een scherpe hoek is een artefact van het model.',
         },
         {
           q: 'Je mag vóór een ontwerpreview maar één vraag stellen over een FEM-resultaat. Welke geeft het meeste inzicht?',
-          options: ['Hoeveel elementen had het mesh in totaal?', 'Welk softwarepakket en welke versie is gebruikt?', 'Is de plot in kleur of in grijstinten gemaakt?', 'Welke lasten en opleggingen, vergeleken met wat?'],
+          options: [
+            'Hoeveel elementen had het mesh in totaal?',
+            'Welk softwarepakket en welke versie is gebruikt?',
+            'Is de plot in kleur of in grijstinten gemaakt?',
+            'Welke lasten en opleggingen, vergeleken met wat?',
+          ],
           answer: 'Welke lasten en opleggingen, vergeleken met wat?',
           why: 'De meeste foute resultaten komen van randvoorwaarden en van vergelijken met de verkeerde grens; het aantal elementen of de software zegt op zichzelf weinig.',
+        },
+        {
+          q: 'Zet de stappen op volgorde om een FEM-plot kritisch te lezen.',
+          kind: 'order',
+          items: [
+            'Vraag welke belastingen en opleggingen zijn gebruikt',
+            'Vraag waarmee de spanning wordt vergeleken',
+            'Kijk of een piek stabiliseert bij een fijner mesh',
+            'Laat een handberekening de orde van grootte controleren',
+          ],
+          why: 'Je begint bij de invoer, dan bij de maatstaf, dan bij de pieken, en je sluit af met een onafhankelijke handcontrole.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke dingen kunnen een FEM-resultaat fout maken? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De kleuren in de FEM-plot',
+            'Een last die 1.000 keer te groot is ingevoerd',
+            'Een oplegging die star is in het model, maar rubber in het echt',
+            'De naam van het bestand met de plot',
+            'Een volmaakt scherpe binnenhoek in het model',
+          ],
+          answers: [
+            'Een last die 1.000 keer te groot is ingevoerd',
+            'Een oplegging die star is in het model, maar rubber in het echt',
+            'Een volmaakt scherpe binnenhoek in het model',
+          ],
+          why: 'Verkeerde lasten, verkeerde opleggingen en scherpe hoeken zonder afronding geven een fout resultaat. De kleur of de bestandsnaam veranderen niets aan de berekening.',
         },
       ],
       situation: {
@@ -301,12 +846,30 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit waarom “de FEM is groen” nog geen reden is om een ontwerp vrij te geven.',
       terms: [
-        { term: 'FEM', def: 'Eindige-elementenmethode: een computermodel dat een onderdeel in kleine elementen opdeelt en in elk de spanning berekent.' },
-        { term: 'Mesh', def: 'Het netwerk van kleine elementen in een FEM-model; fijner waar spanningen snel veranderen.' },
-        { term: 'Von Mises-spanning', def: 'Eén vergelijkingsspanning die trek, buiging en afschuiving combineert, om met de vloeigrens te vergelijken.' },
-        { term: 'Randvoorwaarden', def: 'Hoe een FEM-model vastgezet en belast is: vaste vlakken, krachten en waar ze aangrijpen.' },
-        { term: 'Singulariteit', def: 'Een valse spanningspiek in een model, in een volmaakt scherpe hoek of bij een puntlast, die blijft stijgen als het mesh fijner wordt.' },
-        { term: 'Handberekening', def: 'Een snelle som met basisformules, om te controleren of een FEM-resultaat de juiste orde van grootte heeft.' },
+        {
+          term: 'FEM',
+          def: 'Eindige-elementenmethode: een computermodel dat een onderdeel in kleine elementen opdeelt en in elk de spanning berekent.',
+        },
+        {
+          term: 'Mesh',
+          def: 'Het netwerk van kleine elementen in een FEM-model; fijner waar spanningen snel veranderen.',
+        },
+        {
+          term: 'Von Mises-spanning',
+          def: 'Eén vergelijkingsspanning die trek, buiging en afschuiving combineert, om met de vloeigrens te vergelijken.',
+        },
+        {
+          term: 'Randvoorwaarden',
+          def: 'Hoe een FEM-model vastgezet en belast is: vaste vlakken, krachten en waar ze aangrijpen.',
+        },
+        {
+          term: 'Singulariteit',
+          def: 'Een valse spanningspiek in een model, in een volmaakt scherpe hoek of bij een puntlast, die blijft stijgen als het mesh fijner wordt.',
+        },
+        {
+          term: 'Handberekening',
+          def: 'Een snelle som met basisformules, om te controleren of een FEM-resultaat de juiste orde van grootte heeft.',
+        },
       ],
     },
     // Onderwerp: Materiaalsterkte en beproeving
@@ -318,22 +881,16 @@ export default {
       pre: [
         {
           q: 'Een constructiestaal heet S355. Waar staat die 355 voor?',
-          options: ['Het koolstofgehalte, in honderdsten van een procent', 'De maximale gebruikstemperatuur in °C', 'Het jaar waarin de soort genormeerd werd', 'Een minimale vloeigrens van 355 MPa'],
+          options: [
+            'Het koolstofgehalte, in honderdsten van een procent',
+            'De maximale gebruikstemperatuur in °C',
+            'Het jaar waarin de soort genormeerd werd',
+            'Een minimale vloeigrens van 355 MPa',
+          ],
           answer: 'Een minimale vloeigrens van 355 MPa',
           why: 'Europese constructiestaalsoorten dragen hun minimale vloeigrens in de naam.',
         },
       ],
-      teach: [
-        'Bij een trekproef trek je een proefstaaf tot hij breekt en zet je spanning uit tegen rek. Eerst loopt de lijn recht: elastisch, de staaf veert terug als je loslaat.\n\nBij de vloeigrens begint het materiaal blijvend te vervormen. Trek je door, dan stijgt de spanning nog tot het hoogste punt: de treksterkte (UTS). Daarna snoert de staaf in, hij wordt op één plek zichtbaar dunner, en breekt.',
-        'Ontwerpers houden de spanning onder de vloeigrens, want een onderdeel dat blijvend verbuigt, is meestal al kapot. Europese constructiestaalsoorten dragen hun minimale vloeigrens in de naam: S235 vloeit bij 235 MPa of meer, S355 bij 355 MPa, voor plaat tot 16 mm dik; dikkere plaat zit iets lager.\n\nBouten hebben een sterkteklasse (property class, ISO 898-1). Bij 8.8 is het eerste getal × 100 de treksterkte in MPa (800); het tweede getal × 10 de vloeigrens als percentage daarvan (80%), dus 640 MPa: de nominale waarden waarmee je rekent.',
-        'Een taai materiaal rekt flink uit voordat het breekt, en dat geeft een waarschuwing: het buigt, snoert in, zakt door. De meeste staalsoorten, aluminium en koper zijn taai. Een bros materiaal breekt bijna zonder waarschuwing: gietijzer, glas, keramiek, heel hard staal.\n\nKou maakt sommige staalsoorten bros. Daarom staat op materiaalcertificaten een kerfslagproef (impact test): een staafje met een kerf wordt met een slingerhamer stukgeslagen en je meet hoeveel energie het opneemt, bijvoorbeeld minstens 27 J bij −20 °C.',
-        'De veiligheidsfactor is de marge tussen sterkte en de verwachte spanning: vloeigrens gedeeld door de werkspanning, de spanning die het onderdeel bij normaal gebruik krijgt. Gangbare waarden lopen van zo’n 1,5 bij goed bekende statische belastingen tot 3 of meer bij onzekere of dynamische belastingen. Hijsmiddelen gebruiken 4 à 7 tegen breuk, afhankelijk van het type.\n\nEen veiligheidsfactor dekt het onbekende af: spreiding in het materiaal, een belasting die niemand voorzag, een slordige las. Het is geen reservecapaciteit voor extra belasting.',
-        'Bij elke partij staal hoort een materiaalcertificaat, vaak een 3.1-certificaat (EN 10204): de gemeten vloeigrens, treksterkte, rek bij breuk (hoeveel het uitrekt voor het breekt) en kerfslagwaarde van die partij. Vraag erom bij veiligheidskritische onderdelen.\n\nEen veelgemaakte fout: iemand noemt een veiligheidsfactor van 2, maar tegen breuk in plaats van vloeien, of op het statische gewicht terwijl de belasting dynamisch is. Experts discussiëren minder over het getal dan over waar het tegen afgezet is. De scherpe vraag: “Veiligheidsfactor tegen wat, en op welke belasting?”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een console van S235 heeft een werkspanning van 120 MPa. Veiligheidsfactor: 235 / 120 = 1,96, prima bij een rustige belasting. Na een proceswijziging verdubbelt de belasting: 240 MPa, boven de vloeigrens. De console gaat blijvend verbuigen.\n\nOverstappen op S355 geeft 355 / 240 = 1,48: hij houdt het, maar de marge is krap als de belasting trilt, en dan wordt vermoeiing, scheuren door herhaalde belasting, misschien het volgende probleem. Een dikkere console in S235, die de spanning terugbrengt naar 120 MPa, herstelt de oorspronkelijke marge. De vraag is altijd: wat is de spanning nu, en welke marge hebben we nodig voor dit soort belasting?',
-      },
       said: 'Wat engineers zeggen: “Het gaat er niet om of hij breekt. Bij die belasting gaat hij vloeien, en dan is hij hoe dan ook afgekeurd.”',
       recall: [
         {
@@ -360,7 +917,12 @@ export default {
         },
         {
           q: 'Wat markeert de vloeigrens?',
-          options: ['De spanning waarbij het onderdeel uiteindelijk in tweeën breekt', 'De spanning waarbij blijvende vervorming begint', 'De hoogste werkspanning die de ontwerper toestaat', 'De stijfheid van het materiaal in het elastische gebied'],
+          options: [
+            'De spanning waarbij het onderdeel uiteindelijk in tweeën breekt',
+            'De spanning waarbij blijvende vervorming begint',
+            'De hoogste werkspanning die de ontwerper toestaat',
+            'De stijfheid van het materiaal in het elastische gebied',
+          ],
           answer: 'De spanning waarbij blijvende vervorming begint',
           why: 'Onder de vloeigrens veert het materiaal terug; erboven blijft het verbogen.',
         },
@@ -377,13 +939,42 @@ export default {
       },
       sayIt: 'Leg een onderhoudsmonteur in 60 seconden uit wat de vloeigrens en een veiligheidsfactor zijn.',
       terms: [
-        { term: 'Trekproef', def: 'Een proefstaaf uittrekken tot hij breekt en daarbij spanning uitzetten tegen rek.' },
-        { term: 'Vloeigrens', def: 'De spanning waarbij blijvende vervorming begint.' },
-        { term: 'Treksterkte', def: 'UTS: de hoogste spanning die een materiaal haalt voordat het insnoert en breekt.' },
-        { term: 'Taai', def: 'Rekt flink uit voordat het breekt, en geeft zo een waarschuwing; de meeste staalsoorten, aluminium, koper.' },
-        { term: 'Bros', def: 'Breekt bijna zonder waarschuwing; gietijzer, glas, heel hard staal.' },
-        { term: 'Veiligheidsfactor', def: 'Sterkte gedeeld door de werkspanning: de marge voor het onbekende.' },
+        {
+          term: 'Trekproef',
+          def: 'Een proefstaaf uittrekken tot hij breekt en daarbij spanning uitzetten tegen rek.',
+        },
+        {
+          term: 'Vloeigrens',
+          def: 'De spanning waarbij blijvende vervorming begint.',
+        },
+        {
+          term: 'Treksterkte',
+          def: 'UTS: de hoogste spanning die een materiaal haalt voordat het insnoert en breekt.',
+        },
+        {
+          term: 'Taai',
+          def: 'Rekt flink uit voordat het breekt, en geeft zo een waarschuwing; de meeste staalsoorten, aluminium, koper.',
+        },
+        {
+          term: 'Bros',
+          def: 'Breekt bijna zonder waarschuwing; gietijzer, glas, heel hard staal.',
+        },
+        {
+          term: 'Veiligheidsfactor',
+          def: 'Sterkte gedeeld door de werkspanning: de marge voor het onbekende.',
+        },
       ],
+      teach: [
+        'Bij een trekproef trek je een proefstaaf tot hij breekt en zet je spanning uit tegen rek. Eerst loopt de lijn recht: elastisch, de staaf veert terug als je loslaat.\n\nBij de vloeigrens begint het materiaal blijvend te vervormen. Trek je door, dan stijgt de spanning nog tot het hoogste punt: de treksterkte (UTS). Daarna snoert de staaf in, hij wordt op één plek zichtbaar dunner, en breekt.',
+        'Ontwerpers houden de spanning onder de vloeigrens, want een onderdeel dat blijvend verbuigt, is meestal al kapot. Europese constructiestaalsoorten dragen hun minimale vloeigrens in de naam: S235 vloeit bij 235 MPa of meer, S355 bij 355 MPa, voor plaat tot 16 mm dik; dikkere plaat zit iets lager.\n\nBouten hebben een sterkteklasse (property class, ISO 898-1). Bij 8.8 is het eerste getal × 100 de treksterkte in MPa (800); het tweede getal × 10 de vloeigrens als percentage daarvan (80%), dus 640 MPa: de nominale waarden waarmee je rekent.',
+        'Een taai materiaal rekt flink uit voordat het breekt, en dat geeft een waarschuwing: het buigt, snoert in, zakt door. De meeste staalsoorten, aluminium en koper zijn taai. Een bros materiaal breekt bijna zonder waarschuwing: gietijzer, glas, keramiek, heel hard staal.\n\nKou maakt sommige staalsoorten bros. Daarom staat op materiaalcertificaten een kerfslagproef (impact test): een staafje met een kerf wordt met een slingerhamer stukgeslagen en je meet hoeveel energie het opneemt, bijvoorbeeld minstens 27 J bij −20 °C.',
+        'De veiligheidsfactor is de marge tussen sterkte en de verwachte spanning: vloeigrens gedeeld door de werkspanning, de spanning die het onderdeel bij normaal gebruik krijgt. Gangbare waarden lopen van zo’n 1,5 bij goed bekende statische belastingen tot 3 of meer bij onzekere of dynamische belastingen. Hijsmiddelen gebruiken 4 à 7 tegen breuk, afhankelijk van het type.\n\nEen veiligheidsfactor dekt het onbekende af: spreiding in het materiaal, een belasting die niemand voorzag, een slordige las. Het is geen reservecapaciteit voor extra belasting.',
+        'Bij elke partij staal hoort een materiaalcertificaat, vaak een 3.1-certificaat (EN 10204): de gemeten vloeigrens, treksterkte, rek bij breuk (hoeveel het uitrekt voor het breekt) en kerfslagwaarde van die partij. Vraag erom bij veiligheidskritische onderdelen.\n\nEen veelgemaakte fout: iemand noemt een veiligheidsfactor van 2, maar tegen breuk in plaats van vloeien, of op het statische gewicht terwijl de belasting dynamisch is. Experts discussiëren minder over het getal dan over waar het tegen afgezet is. De scherpe vraag: “Veiligheidsfactor tegen wat, en op welke belasting?”',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Een console van S235 heeft een werkspanning van 120 MPa. Veiligheidsfactor: 235 / 120 = 1,96, prima bij een rustige belasting. Na een proceswijziging verdubbelt de belasting: 240 MPa, boven de vloeigrens. De console gaat blijvend verbuigen.\n\nOverstappen op S355 geeft 355 / 240 = 1,48: hij houdt het, maar de marge is krap als de belasting trilt, en dan wordt vermoeiing, scheuren door herhaalde belasting, misschien het volgende probleem. Een dikkere console in S235, die de spanning terugbrengt naar 120 MPa, herstelt de oorspronkelijke marge. De vraag is altijd: wat is de spanning nu, en welke marge hebben we nodig voor dit soort belasting?',
+      },
     },
     {
       id: 'eng.mechanics.testing',
@@ -392,22 +983,16 @@ export default {
       pre: [
         {
           q: 'Aluminium en veel geharde staalsoorten hebben geen duidelijk punt waarop ze gaan vloeien. Welke waarde rapporteert het lab dan?',
-          options: ['Alleen de treksterkte, want vloeien is niet te meten', 'De hardheid, omgerekend naar een vloeiwaarde', 'De spanning op het moment dat de staaf breekt', 'De spanning die 0,2% blijvende rek achterlaat'],
+          options: [
+            'Alleen de treksterkte, want vloeien is niet te meten',
+            'De hardheid, omgerekend naar een vloeiwaarde',
+            'De spanning op het moment dat de staaf breekt',
+            'De spanning die 0,2% blijvende rek achterlaat',
+          ],
           answer: 'De spanning die 0,2% blijvende rek achterlaat',
           why: 'Voor materialen zonder duidelijk vloeipunt gebruikt EN ISO 6892-1 de 0,2%-rekgrens, Rp0,2.',
         },
       ],
-      teach: [
-        'De trekproef gaat volgens EN ISO 6892-1. Een proefstaaf, een bewerkte ronde of platte staaf uit het materiaal, wordt in een trekbank geklemd en met een geregelde snelheid uitgetrokken, terwijl kracht en rek worden vastgelegd.\n\nDe meetlengte is de gemarkeerde lengte waarover de rek wordt gemeten. Bij ronde staven is die meestal proportioneel: 5,65 × √(doorsnede), dus 50 mm voor een proefstaaf van 10 mm diameter.',
-        'Het rapport geeft een paar waarden. Rm, de treksterkte: maximale kracht / oorspronkelijke doorsnede. ReH, de bovenste vloeigrens, voor staal met een duidelijk vloeipunt; anders Rp0,2, de rekgrens: de spanning die 0,2% blijvende rek achterlaat.\n\nA, de rek bij breuk: hoeveel langer de meetlengte na de breuk is, in %. Z, de insnoering (reduction of area) bij de hals. A en Z laten zien hoe vervormbaar (ductiel) de partij is.',
-        'Hardheidsmetingen drukken een indringer in het oppervlak. Brinell (ISO 6506): een hardmetalen kogel van 10 mm, vaak met 3.000 kgf, en je meet de diameter van de indruk; geschreven als HBW. Vickers (ISO 6507): een diamanten piramide, je meet de diagonalen, elke last van piepklein tot groot, geschreven als HV10 voor 10 kgf.\n\nRockwell (ISO 6508): een diamanten kegel voor HRC, de diepte wordt automatisch gemeten. Snel, dus geschikt voor de werkvloer.',
-        'Elke meting heeft zijn plek. Brinell middelt over een grote indruk: goed voor gietstukken en grof materiaal. Vickers met een kleine last meet dunne lagen en de hardingsdiepte (case depth) op een doorgezaagde doorsnede. Rockwell is snel, maar het deel moet dik genoeg zijn, heel grof tien keer de indrukdiepte, met een schone, vlakke plek.\n\nEen ontkoolde huid (decarburised skin), waar het oppervlak in de oven koolstof verloor, meet zacht. Slijp die eerst weg, anders liegt de meting.',
-        'Een hardheidsomrekening vertaalt de ene schaal naar een andere, of naar een geschatte treksterkte, met tabellen uit ISO 18265; voor staal heel grof Rm ≈ 3,4 × HB (in MPa). De norm waarschuwt zelf dat die omrekeningen benaderingen zijn en het minst betrouwbaar voor sterkte.\n\nEen hardheidsmeting is dus een goedkope screening: prima om een zachte partij te vinden, geen vervanging van een trekproef als de sterkte ertoe doet. Een scherpe vraag: “Omgerekend of gemeten?”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een partij S355-plaat wordt beproefd. De ronde proefstaaf heeft een diameter van 10 mm: doorsnede π × 5² = 78,5 mm², meetlengte 5,65 × √78,5 = 50 mm. De kracht bij vloeien is 29,0 kN: 29.000 / 78,5 = 369 MPa, boven het minimum van 355 MPa. De maximale kracht is 41,6 kN: 41.600 / 78,5 = 530 MPa, binnen het bereik van 470 tot 630 MPa voor deze plaat.\n\nNa de breuk liggen de meetstreepjes 61 mm uit elkaar: (61 − 50) / 50 = 22% rek, net genoeg voor het minimum van 22%. Op het certificaat komt deze partij erdoor, zonder veel marge op de rek.',
-      },
       said: 'Wat engineers zeggen: “Is die 260 HB gemeten, of omgerekend uit HRC? Omgerekend is een gok; ik wil een echte trekproef op deze charge.”',
       recall: [
         {
@@ -428,13 +1013,23 @@ export default {
         },
         {
           q: 'Je moet de hardheid controleren van een geharde laag van 0,5 mm diep, op een doorgezaagde, gepolijste doorsnede van een tandwiel. Welke meting past?',
-          options: ['Brinell met een kogel van 10 mm, voor een grote gemiddelde indruk', 'Rockwell C op de buitenkant van de tand', 'Vickers met een kleine last', 'Een vijltest door de operator'],
+          options: [
+            'Brinell met een kogel van 10 mm, voor een grote gemiddelde indruk',
+            'Rockwell C op de buitenkant van de tand',
+            'Vickers met een kleine last',
+            'Een vijltest door de operator',
+          ],
           answer: 'Vickers met een kleine last',
           why: 'Een kleine Vickers-indruk past in een dunne laag en kan in stapjes van het oppervlak naar binnen worden gezet.',
         },
         {
           q: 'Een ingangscontrole meet 200 HB op een stalen staaf, en een tabel rekent dat om naar zo’n 675 MPa treksterkte. Hoe behandel je die 675 MPa?',
-          options: ['Een schatting: bevestig met een trekproef als het moet', 'Als een gemeten waarde, even goed als een trekproef', 'Als de vloeigrens, voor de sterkteberekening', 'Als zinloos: hardheid zegt helemaal niets over sterkte'],
+          options: [
+            'Een schatting: bevestig met een trekproef als het moet',
+            'Als een gemeten waarde, even goed als een trekproef',
+            'Als de vloeigrens, voor de sterkteberekening',
+            'Als zinloos: hardheid zegt helemaal niets over sterkte',
+          ],
           answer: 'Een schatting: bevestig met een trekproef als het moet',
           why: 'Omrekeningen volgens ISO 18265 zijn benaderingen; ze screenen een partij maar vervangen geen trekproef.',
         },
@@ -451,13 +1046,42 @@ export default {
       },
       sayIt: 'Leg een inkoper in 60 seconden uit wat een trekproefrapport je vertelt en waarom een omgerekende hardheid niet hetzelfde is.',
       terms: [
-        { term: 'Proefstaaf', def: 'Een bewerkte staaf uit het materiaal, die bij de trekproef wordt uitgetrokken.' },
-        { term: 'Meetlengte', def: 'De gemarkeerde lengte waarover bij de trekproef de rek wordt gemeten; meestal 5,65 × √(doorsnede).' },
-        { term: 'Rekgrens', def: 'Rp0,2: de spanning die 0,2% blijvende rek achterlaat; gebruikt als er geen duidelijk vloeipunt is.' },
-        { term: 'Rek bij breuk', def: 'A: hoeveel langer de meetlengte na de breuk is, in %; een maat voor vervormbaarheid (ductility).' },
-        { term: 'Vickers', def: 'Hardheidsmeting met een diamanten piramide (HV); kleine lasten kunnen dunne lagen meten.' },
-        { term: 'Hardheidsomrekening', def: 'De ene hardheidsschaal vertalen naar een andere, of naar een geschatte treksterkte, met tabellen uit ISO 18265; een benadering.' },
+        {
+          term: 'Proefstaaf',
+          def: 'Een bewerkte staaf uit het materiaal, die bij de trekproef wordt uitgetrokken.',
+        },
+        {
+          term: 'Meetlengte',
+          def: 'De gemarkeerde lengte waarover bij de trekproef de rek wordt gemeten; meestal 5,65 × √(doorsnede).',
+        },
+        {
+          term: 'Rekgrens',
+          def: 'Rp0,2: de spanning die 0,2% blijvende rek achterlaat; gebruikt als er geen duidelijk vloeipunt is.',
+        },
+        {
+          term: 'Rek bij breuk',
+          def: 'A: hoeveel langer de meetlengte na de breuk is, in %; een maat voor vervormbaarheid (ductility).',
+        },
+        {
+          term: 'Vickers',
+          def: 'Hardheidsmeting met een diamanten piramide (HV); kleine lasten kunnen dunne lagen meten.',
+        },
+        {
+          term: 'Hardheidsomrekening',
+          def: 'De ene hardheidsschaal vertalen naar een andere, of naar een geschatte treksterkte, met tabellen uit ISO 18265; een benadering.',
+        },
       ],
+      teach: [
+        'De trekproef gaat volgens EN ISO 6892-1. Een proefstaaf, een bewerkte ronde of platte staaf uit het materiaal, wordt in een trekbank geklemd en met een geregelde snelheid uitgetrokken, terwijl kracht en rek worden vastgelegd.\n\nDe meetlengte is de gemarkeerde lengte waarover de rek wordt gemeten. Bij ronde staven is die meestal proportioneel: 5,65 × √(doorsnede), dus 50 mm voor een proefstaaf van 10 mm diameter.',
+        'Het rapport geeft een paar waarden. Rm, de treksterkte: maximale kracht / oorspronkelijke doorsnede. ReH, de bovenste vloeigrens, voor staal met een duidelijk vloeipunt; anders Rp0,2, de rekgrens: de spanning die 0,2% blijvende rek achterlaat.\n\nA, de rek bij breuk: hoeveel langer de meetlengte na de breuk is, in %. Z, de insnoering (reduction of area) bij de hals. A en Z laten zien hoe vervormbaar (ductiel) de partij is.',
+        'Hardheidsmetingen drukken een indringer in het oppervlak. Brinell (ISO 6506): een hardmetalen kogel van 10 mm, vaak met 3.000 kgf, en je meet de diameter van de indruk; geschreven als HBW. Vickers (ISO 6507): een diamanten piramide, je meet de diagonalen, elke last van piepklein tot groot, geschreven als HV10 voor 10 kgf.\n\nRockwell (ISO 6508): een diamanten kegel voor HRC, de diepte wordt automatisch gemeten. Snel, dus geschikt voor de werkvloer.',
+        'Elke meting heeft zijn plek. Brinell middelt over een grote indruk: goed voor gietstukken en grof materiaal. Vickers met een kleine last meet dunne lagen en de hardingsdiepte (case depth) op een doorgezaagde doorsnede. Rockwell is snel, maar het deel moet dik genoeg zijn, heel grof tien keer de indrukdiepte, met een schone, vlakke plek.\n\nEen ontkoolde huid (decarburised skin), waar het oppervlak in de oven koolstof verloor, meet zacht. Slijp die eerst weg, anders liegt de meting.',
+        'Een hardheidsomrekening vertaalt de ene schaal naar een andere, of naar een geschatte treksterkte, met tabellen uit ISO 18265; voor staal heel grof Rm ≈ 3,4 × HB (in MPa). De norm waarschuwt zelf dat die omrekeningen benaderingen zijn en het minst betrouwbaar voor sterkte.\n\nEen hardheidsmeting is dus een goedkope screening: prima om een zachte partij te vinden, geen vervanging van een trekproef als de sterkte ertoe doet. Een scherpe vraag: “Omgerekend of gemeten?”',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Een partij S355-plaat wordt beproefd. De ronde proefstaaf heeft een diameter van 10 mm: doorsnede π × 5² = 78,5 mm², meetlengte 5,65 × √78,5 = 50 mm. De kracht bij vloeien is 29,0 kN: 29.000 / 78,5 = 369 MPa, boven het minimum van 355 MPa. De maximale kracht is 41,6 kN: 41.600 / 78,5 = 530 MPa, binnen het bereik van 470 tot 630 MPa voor deze plaat.\n\nNa de breuk liggen de meetstreepjes 61 mm uit elkaar: (61 − 50) / 50 = 22% rek, net genoeg voor het minimum van 22%. Op het certificaat komt deze partij erdoor, zonder veel marge op de rek.',
+      },
     },
     {
       id: 'eng.mechanics.toughness',
@@ -466,24 +1090,16 @@ export default {
       pre: [
         {
           q: 'Twee constructiestaalsoorten heten S355JR en S355J2. Wat is het verschil?',
-          options: ['J2 is kerfslaggetest bij −20 °C, JR bij +20 °C', 'J2 heeft een hogere vloeigrens dan JR, zo’n 10% meer', 'J2 bevat meer chroom, dus het roest minder', 'JR is om te lassen, J2 alleen om te bouten'],
+          options: [
+            'J2 is kerfslaggetest bij −20 °C, JR bij +20 °C',
+            'J2 heeft een hogere vloeigrens dan JR, zo’n 10% meer',
+            'J2 bevat meer chroom, dus het roest minder',
+            'JR is om te lassen, J2 alleen om te bouten',
+          ],
           answer: 'J2 is kerfslaggetest bij −20 °C, JR bij +20 °C',
           why: 'Beide moeten 27 J halen in de kerfslagproef; JR bij +20 °C, J2 bij −20 °C (EN 10025-2). De vloeigrens is gelijk.',
         },
       ],
-      teach: [
-        'Taaiheid is de energie die een materiaal opneemt voordat het breekt, en zijn weerstand tegen een scheur die erdoorheen loopt. Sterkte en taaiheid zijn verschillend: heel hard staal is sterk maar vaak niet taai.\n\nDe kerfslagproef (Charpy test, EN ISO 148-1) meet het. Een staafje van 10 × 10 × 55 mm met een V-kerf van 2 mm wordt door een slingerende hamer gebroken; de opgenomen energie, in joule (J), is de kerfslagwaarde.',
-        'Constructiestaal heeft na het vloeigrensgetal een kwaliteitsklasse: JR betekent minstens 27 J bij +20 °C, J0 bij 0 °C, J2 bij −20 °C, en K2 betekent 40 J bij −20 °C (EN 10025-2).\n\nHet certificaat toont drie staafjes per proef. EN 10025 legt het gemiddelde naast het minimum, en staat toe dat één waarde eronder zakt, maar niet onder 70% van het minimum.',
-        'Gewoon koolstofstaal heeft een taai-brosovergang (ductile-to-brittle transition): boven een bepaalde temperatuur breekt het taai en vezelig, eronder breekt het als glas met weinig energie. De Liberty-schepen uit de Tweede Wereldoorlog, waarvan sommige in koude zeeën scheurden, maakten dit beroemd.\n\nAustenitisch rvs zoals 304 en 316, en aluminium, hebben zo’n overgang niet: ze blijven taai in de kou. Daarom gebruiken cryogene tanks die.',
-        'Brosse breuk wordt waarschijnlijker bij lage temperatuur, dikke doorsneden, snelle belasting zoals een klap, en een scherpe kerf of scheur. Een kraan op een kade buiten in de winter, of een dik gelast frame met een scheur bij een las, heeft ze allemaal.\n\nBreuktaaiheid (fracture toughness), een materiaaleigenschap die vaak als KIc wordt geschreven, zegt hoe grote scheur een onderdeel bij een gegeven spanning verdraagt. Dat telt voor zware, hoog belaste delen; de meeste fabrieksengineers zien het alleen in schaderapporten.',
-        'Waterstofbrosheid (hydrogen embrittlement) is een aparte valkuil. Hogesterktestaal, grofweg boven 1.000 MPa treksterkte zoals bouten 10.9 en 12.9, kan bij beitsen of galvaniseren (electroplating) waterstof opnemen en uren of dagen na het aanhalen scheuren, zonder enige overbelasting.\n\nISO 4042 beschrijft uitstoken (baking) na het galvaniseren; dat verkleint het risico maar haalt het niet weg. Thermisch verzinkte bouten stoppen bij klasse 10.9 (ISO 10684). Waterstofscheuren in lassen behandelt Lassen en verbinden. De scherpe vraag bij gebroken verzinkte bouten: “Welke klasse, welke coating, en is er uitgestookt?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een staalleverancier levert S355J2-plaat voor een transportbrug buiten. Het 3.1-certificaat toont drie kerfslagwaarden (Charpy V) bij −20 °C: 31, 24 en 35 J. De eis voor J2 is een gemiddelde van minstens 27 J; één losse waarde mag lager zijn, maar niet onder 70% van dat minimum.',
-        ask: 'Voldoet deze partij aan J2? Bereken het gemiddelde en de laagste toegestane waarde.',
-        reveal: 'Gemiddelde (31 + 24 + 35) / 3 = 30 J, boven 27 J. De laagste toegestane losse waarde is 0,7 × 27 = 18,9 J, en 24 J zit daarboven. De partij voldoet aan J2.\n\nDe marge is wel klein. Voor een brug buiten in een Nederlandse winter is dat prima; voor een onderdeel dat in de kou klappen krijgt, vraagt een engineer misschien K2 (40 J).',
-      },
       said: 'Wat engineers zeggen: “Het staat buiten en de heftrucks rammen ertegen. Ik wil minstens J2, en geen verzinkte 12.9-bouten op die beugel.”',
       recall: [
         {
@@ -504,13 +1120,23 @@ export default {
         },
         {
           q: 'Welk van deze materialen heeft geen taai-brosovergang en blijft taai in diepe kou?',
-          options: ['Constructiestaal S235JR', 'Grijs gietijzer, zoals voor machinebedden', 'Austenitisch roestvast staal 304', 'Gereedschapsstaal van 60 HRC'],
+          options: [
+            'Constructiestaal S235JR',
+            'Grijs gietijzer, zoals voor machinebedden',
+            'Austenitisch roestvast staal 304',
+            'Gereedschapsstaal van 60 HRC',
+          ],
           answer: 'Austenitisch roestvast staal 304',
           why: 'Austenitisch rvs en aluminium houden hun taaiheid bij lage temperatuur; koolstofstaal en gietijzer verliezen die.',
         },
         {
           q: 'Elektrolytisch verzinkte 12.9-bouten op een persgereedschap scheuren twee dagen na de montage, zonder overbelasting. Wat is de meest waarschijnlijke oorzaak?',
-          options: ['Vermoeiing door de persslagen in twee dagen', 'Een aanhaalmoment dat te laag stond', 'Kruip van het boutstaal bij kamertemperatuur', 'Waterstofbrosheid door het verzinken'],
+          options: [
+            'Vermoeiing door de persslagen in twee dagen',
+            'Een aanhaalmoment dat te laag stond',
+            'Kruip van het boutstaal bij kamertemperatuur',
+            'Waterstofbrosheid door het verzinken',
+          ],
           answer: 'Waterstofbrosheid door het verzinken',
           why: 'Hogesterktebouten kunnen bij het galvaniseren waterstof opnemen en later onder hun eigen voorspanning scheuren; uitstoken na het galvaniseren verkleint dat risico.',
         },
@@ -527,13 +1153,44 @@ export default {
       },
       sayIt: 'Leg een inkoper in 60 seconden uit waarom S355JR en S355J2 even sterk zijn maar niet uitwisselbaar.',
       terms: [
-        { term: 'Taaiheid', def: 'De energie die een materiaal opneemt voordat het breekt; zijn weerstand tegen een doorlopende scheur.' },
-        { term: 'Kerfslagproef', def: 'Slagproef (EN ISO 148-1): een gekerfd staafje wordt door een slinger gebroken en de opgenomen energie, in J, wordt gemeten.' },
-        { term: 'Kerfslagwaarde', def: 'De energie in joule die een kerfslagstaafje opneemt als het breekt.' },
-        { term: 'Taai-brosovergang', def: 'Het temperatuurgebied waarin koolstofstaal overgaat van taaie naar brosse breuk.' },
-        { term: 'Breuktaaiheid', def: 'KIc: hoe grote scheur een materiaal bij een gegeven spanning verdraagt voordat hij doorloopt.' },
-        { term: 'Waterstofbrosheid', def: 'Vertraagde scheurvorming in hogesterktestaal dat waterstof heeft opgenomen, bijvoorbeeld bij galvaniseren.' },
+        {
+          term: 'Taaiheid',
+          def: 'De energie die een materiaal opneemt voordat het breekt; zijn weerstand tegen een doorlopende scheur.',
+        },
+        {
+          term: 'Kerfslagproef',
+          def: 'Slagproef (EN ISO 148-1): een gekerfd staafje wordt door een slinger gebroken en de opgenomen energie, in J, wordt gemeten.',
+        },
+        {
+          term: 'Kerfslagwaarde',
+          def: 'De energie in joule die een kerfslagstaafje opneemt als het breekt.',
+        },
+        {
+          term: 'Taai-brosovergang',
+          def: 'Het temperatuurgebied waarin koolstofstaal overgaat van taaie naar brosse breuk.',
+        },
+        {
+          term: 'Breuktaaiheid',
+          def: 'KIc: hoe grote scheur een materiaal bij een gegeven spanning verdraagt voordat hij doorloopt.',
+        },
+        {
+          term: 'Waterstofbrosheid',
+          def: 'Vertraagde scheurvorming in hogesterktestaal dat waterstof heeft opgenomen, bijvoorbeeld bij galvaniseren.',
+        },
       ],
+      teach: [
+        'Taaiheid is de energie die een materiaal opneemt voordat het breekt, en zijn weerstand tegen een scheur die erdoorheen loopt. Sterkte en taaiheid zijn verschillend: heel hard staal is sterk maar vaak niet taai.\n\nDe kerfslagproef (Charpy test, EN ISO 148-1) meet het. Een staafje van 10 × 10 × 55 mm met een V-kerf van 2 mm wordt door een slingerende hamer gebroken; de opgenomen energie, in joule (J), is de kerfslagwaarde.',
+        'Constructiestaal heeft na het vloeigrensgetal een kwaliteitsklasse: JR betekent minstens 27 J bij +20 °C, J0 bij 0 °C, J2 bij −20 °C, en K2 betekent 40 J bij −20 °C (EN 10025-2).\n\nHet certificaat toont drie staafjes per proef. EN 10025 legt het gemiddelde naast het minimum, en staat toe dat één waarde eronder zakt, maar niet onder 70% van het minimum.',
+        'Gewoon koolstofstaal heeft een taai-brosovergang (ductile-to-brittle transition): boven een bepaalde temperatuur breekt het taai en vezelig, eronder breekt het als glas met weinig energie. De Liberty-schepen uit de Tweede Wereldoorlog, waarvan sommige in koude zeeën scheurden, maakten dit beroemd.\n\nAustenitisch rvs zoals 304 en 316, en aluminium, hebben zo’n overgang niet: ze blijven taai in de kou. Daarom gebruiken cryogene tanks die.',
+        'Brosse breuk wordt waarschijnlijker bij lage temperatuur, dikke doorsneden, snelle belasting zoals een klap, en een scherpe kerf of scheur. Een kraan op een kade buiten in de winter, of een dik gelast frame met een scheur bij een las, heeft ze allemaal.\n\nBreuktaaiheid (fracture toughness), een materiaaleigenschap die vaak als KIc wordt geschreven, zegt hoe grote scheur een onderdeel bij een gegeven spanning verdraagt. Dat telt voor zware, hoog belaste delen; de meeste fabrieksengineers zien het alleen in schaderapporten.',
+        'Waterstofbrosheid (hydrogen embrittlement) is een aparte valkuil. Hogesterktestaal, grofweg boven 1.000 MPa treksterkte zoals bouten 10.9 en 12.9, kan bij beitsen of galvaniseren (electroplating) waterstof opnemen en uren of dagen na het aanhalen scheuren, zonder enige overbelasting.\n\nISO 4042 beschrijft uitstoken (baking) na het galvaniseren; dat verkleint het risico maar haalt het niet weg. Thermisch verzinkte bouten stoppen bij klasse 10.9 (ISO 10684). Waterstofscheuren in lassen behandelt Lassen en verbinden. De scherpe vraag bij gebroken verzinkte bouten: “Welke klasse, welke coating, en is er uitgestookt?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Een staalleverancier levert S355J2-plaat voor een transportbrug buiten. Het 3.1-certificaat toont drie kerfslagwaarden (Charpy V) bij −20 °C: 31, 24 en 35 J. De eis voor J2 is een gemiddelde van minstens 27 J; één losse waarde mag lager zijn, maar niet onder 70% van dat minimum.',
+        ask: 'Voldoet deze partij aan J2? Bereken het gemiddelde en de laagste toegestane waarde.',
+        reveal: 'Gemiddelde (31 + 24 + 35) / 3 = 30 J, boven 27 J. De laagste toegestane losse waarde is 0,7 × 27 = 18,9 J, en 24 J zit daarboven. De partij voldoet aan J2.\n\nDe marge is wel klein. Voor een brug buiten in een Nederlandse winter is dat prima; voor een onderdeel dat in de kou klappen krijgt, vraagt een engineer misschien K2 (40 J).',
+      },
     },
     {
       id: 'eng.mechanics.traceability',
@@ -542,24 +1199,16 @@ export default {
       pre: [
         {
           q: 'Op het eind van een stalen staaf staat een geverfde code als “H 4417852”. Wat is dat?',
-          options: ['Het ordernummer van de klant, voor de expeditie', 'Het gewicht van de staaf in gram, voor het voorraadbeheersysteem', 'Het chargenummer, dat de staaf aan zijn certificaat koppelt', 'De prijscode van de staalhandel'],
+          options: [
+            'Het ordernummer van de klant, voor de expeditie',
+            'Het gewicht van de staaf in gram, voor het voorraadbeheersysteem',
+            'Het chargenummer, dat de staaf aan zijn certificaat koppelt',
+            'De prijscode van de staalhandel',
+          ],
           answer: 'Het chargenummer, dat de staaf aan zijn certificaat koppelt',
           why: 'Het chargenummer identificeert de smelt waar het staal uit kwam; het certificaat geeft de beproeving van die charge.',
         },
       ],
-      teach: [
-        'EN 10204 bepaalt de soorten keuringsdocumenten. Een 2.1 is alleen een verklaring dat het product aan de order voldoet. Een 2.2-testrapport geeft uitslagen van de routinecontroles van de maker, niet per se van jouw partij. Een inspectiecertificaat 3.1 geeft uitslagen van de geleverde partij zelf, getekend door de keurder van de maker, onafhankelijk van de productie. Een 3.2 is ook getekend door een keurder van de koper of een derde partij.\n\nVeiligheidskritische delen vragen meestal 3.1; drukapparatuur en offshore vaak 3.2.',
-        'Het chargenummer (heat number) is de identiteit van de smelt, de partij staal die in de staalfabriek is gegoten. Het staat gestempeld of geverfd op de staaf en gedrukt op het certificaat.\n\nTraceerbaarheid betekent dat je dat nummer kunt volgen van certificaat via zagen, verspanen en montage tot het eindproduct. Elke keer dat een staaf gezaagd wordt, moet het nummer mee naar de stukken; is het weg, dan bewijst het certificaat niets meer over het onderdeel.',
-        'Een certificaat lezen: noemt het de juiste soort, maat en leveringstoestand, bijvoorbeeld 42CrMo4 veredeld, Ø50? Liggen de gemeten vloeigrens, treksterkte, rek en kerfslagwaarden boven de minima van de norm voor die maat? Klopt de chemische samenstelling?\n\nEen certificaat kan ook fout zijn of zelfs vervalst. Lijken getallen te rond, of zijn ze gelijk over verschillende charges, stel dan vragen.',
-        'Een materiaalverwisseling (mix-up) komt vaak voor en is onzichtbaar: C45 en 42CrMo4 zien er hetzelfde uit, net als 304 en 316. PMI (positive material identification) controleert de legering ter plekke, vaak met een handheld XRF-analyser, een pistool dat in seconden de elementen leest.\n\nXRF ziet chroom, nikkel en molybdeen goed, maar lichte elementen zoals koolstof slecht; vonkspectrometrie (OES) kan koolstof meten. XRF onderscheidt dus 304 van 316, maar geen laag- van middelkoolstofstaal.',
-        'Wordt er een verwisseling gevonden, dan volgt de aanpak het chargenummer: elke staaf van die charge in quarantaine, nagaan welke onderdelen er al van gemaakt zijn, en de leverancier om de oorzaak vragen.\n\nExperts discussiëren over de kosten: 100% PMI op binnenkomende staven kost tijd; overslaan kost een terugroepactie. Veel fabrieken doen 100% PMI op rvs en gelegeerd staal voor kritische delen, en steekproeven elders. Een scherpe vraag: “Kun je me het chargenummer op dit onderdeel laten zien, en het certificaat erachter?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een verspaner ontvangt 40 staven 42CrMo4 veredeld, Ø60, voor aandrijfassen. Het 3.1-certificaat toont Rp0,2 760 MPa en Rm 980 MPa; de norm vraagt bij deze maat minstens 650 MPa en 900 tot 1.100 MPa. Een PMI-controle met een handheld XRF op alle 40 staven vindt 3 staven met bijna geen chroom en geen molybdeen.',
-        ask: 'Welk deel van de staven is verdacht, wat zijn het waarschijnlijk, en wat doe je?',
-        reveal: '3 / 40 = 7,5% van de staven. Zonder chroom en molybdeen is het waarschijnlijk gewoon koolstofstaal zoals C45, dat XRF op koolstof niet kan onderscheiden.\n\nZet de hele levering in quarantaine, markeer de 3 staven, kijk of er al assen uit deze levering gezaagd zijn en test die, en vraag de staalhandel hoe de staven verwisseld zijn. Het certificaat klopte voor de charge; de staven waren niet allemaal van die charge.',
-      },
       said: 'Wat engineers zeggen: “Het certificaat is goed, maar drie staven hebben geen chroom. Iemand heeft de stellingen door elkaar gehaald.”',
       recall: [
         {
@@ -572,19 +1221,34 @@ export default {
         },
         {
           q: 'Welk EN 10204-document geeft uitslagen van de geleverde partij zelf, getekend door de keurder van de maker die onafhankelijk is van de productie?',
-          options: ['Inspectiecertificaat 3.1', 'Testrapport 2.2', 'Verklaring van overeenstemming 2.1', 'Een pakbon met de staalsoort erop'],
+          options: [
+            'Inspectiecertificaat 3.1',
+            'Testrapport 2.2',
+            'Verklaring van overeenstemming 2.1',
+            'Een pakbon met de staalsoort erop',
+          ],
           answer: 'Inspectiecertificaat 3.1',
           why: 'Een 3.1 geeft specifieke uitslagen van de partij; een 2.2 niet-specifieke uitslagen, een 2.1 helemaal geen.',
         },
         {
           q: 'Welke verwisseling kan een handheld XRF-analyser niet betrouwbaar vinden?',
-          options: ['304 geleverd in plaats van 316, allebei rvs', 'Messing geleverd in plaats van brons', 'Aluminium geleverd in plaats van rvs, of andersom', 'Een laagkoolstofstaal in plaats van C45'],
+          options: [
+            '304 geleverd in plaats van 316, allebei rvs',
+            'Messing geleverd in plaats van brons',
+            'Aluminium geleverd in plaats van rvs, of andersom',
+            'Een laagkoolstofstaal in plaats van C45',
+          ],
           answer: 'Een laagkoolstofstaal in plaats van C45',
           why: 'XRF leest zwaardere elementen zoals Cr, Ni en Mo goed, maar geen koolstof; C45 en een laagkoolstofstaal verschillen vooral in koolstof.',
         },
         {
           q: 'Een 3.1-certificaat voor 42CrMo4 veredeld, Ø60, toont Rp0,2 = 620 MPa, terwijl de norm bij deze maat minstens 650 MPa vraagt. Wat doe je?',
-          options: ['Accepteren: 620 ligt dicht genoeg bij 650 voor het meeste gebruik', 'Accepteren, maar de bouten iets minder aanhalen', 'De partij blokkeren: hij zakt voor zijn eigen certificaat', 'De hardheid opnieuw meten en die gebruiken'],
+          options: [
+            'Accepteren: 620 ligt dicht genoeg bij 650 voor het meeste gebruik',
+            'Accepteren, maar de bouten iets minder aanhalen',
+            'De partij blokkeren: hij zakt voor zijn eigen certificaat',
+            'De hardheid opnieuw meten en die gebruiken',
+          ],
           answer: 'De partij blokkeren: hij zakt voor zijn eigen certificaat',
           why: 'Het certificaat zelf toont een afwijking; de partij gaat op hold tot engineering en de leverancier beslissen.',
         },
@@ -601,13 +1265,44 @@ export default {
       },
       sayIt: 'Leg een magazijnchef in 60 seconden uit waarom het geverfde nummer op het eind van een staaf ertoe doet.',
       terms: [
-        { term: 'EN 10204', def: 'De norm voor soorten keuringsdocumenten voor metalen producten: 2.1, 2.2, 3.1 en 3.2.' },
-        { term: 'Inspectiecertificaat 3.1', def: 'Document met uitslagen van de geleverde partij, getekend door de keurder van de maker, onafhankelijk van de productie.' },
-        { term: 'Chargenummer', def: 'De identiteit van de smelt waar het staal uit kwam; koppelt een staaf aan zijn certificaat.' },
-        { term: 'Traceerbaarheid', def: 'Materiaal kunnen volgen van zijn certificaat via elke stap tot het eindproduct.' },
-        { term: 'PMI', def: 'Positive material identification: de legering ter plekke controleren, vaak met een handheld XRF-analyser.' },
-        { term: 'Materiaalverwisseling', def: 'Een verkeerde staalsoort geleverd of gebruikt, vaak onzichtbaar omdat de soorten op elkaar lijken.' },
+        {
+          term: 'EN 10204',
+          def: 'De norm voor soorten keuringsdocumenten voor metalen producten: 2.1, 2.2, 3.1 en 3.2.',
+        },
+        {
+          term: 'Inspectiecertificaat 3.1',
+          def: 'Document met uitslagen van de geleverde partij, getekend door de keurder van de maker, onafhankelijk van de productie.',
+        },
+        {
+          term: 'Chargenummer',
+          def: 'De identiteit van de smelt waar het staal uit kwam; koppelt een staaf aan zijn certificaat.',
+        },
+        {
+          term: 'Traceerbaarheid',
+          def: 'Materiaal kunnen volgen van zijn certificaat via elke stap tot het eindproduct.',
+        },
+        {
+          term: 'PMI',
+          def: 'Positive material identification: de legering ter plekke controleren, vaak met een handheld XRF-analyser.',
+        },
+        {
+          term: 'Materiaalverwisseling',
+          def: 'Een verkeerde staalsoort geleverd of gebruikt, vaak onzichtbaar omdat de soorten op elkaar lijken.',
+        },
       ],
+      teach: [
+        'EN 10204 bepaalt de soorten keuringsdocumenten. Een 2.1 is alleen een verklaring dat het product aan de order voldoet. Een 2.2-testrapport geeft uitslagen van de routinecontroles van de maker, niet per se van jouw partij. Een inspectiecertificaat 3.1 geeft uitslagen van de geleverde partij zelf, getekend door de keurder van de maker, onafhankelijk van de productie. Een 3.2 is ook getekend door een keurder van de koper of een derde partij.\n\nVeiligheidskritische delen vragen meestal 3.1; drukapparatuur en offshore vaak 3.2.',
+        'Het chargenummer (heat number) is de identiteit van de smelt, de partij staal die in de staalfabriek is gegoten. Het staat gestempeld of geverfd op de staaf en gedrukt op het certificaat.\n\nTraceerbaarheid betekent dat je dat nummer kunt volgen van certificaat via zagen, verspanen en montage tot het eindproduct. Elke keer dat een staaf gezaagd wordt, moet het nummer mee naar de stukken; is het weg, dan bewijst het certificaat niets meer over het onderdeel.',
+        'Een certificaat lezen: noemt het de juiste soort, maat en leveringstoestand, bijvoorbeeld 42CrMo4 veredeld, Ø50? Liggen de gemeten vloeigrens, treksterkte, rek en kerfslagwaarden boven de minima van de norm voor die maat? Klopt de chemische samenstelling?\n\nEen certificaat kan ook fout zijn of zelfs vervalst. Lijken getallen te rond, of zijn ze gelijk over verschillende charges, stel dan vragen.',
+        'Een materiaalverwisseling (mix-up) komt vaak voor en is onzichtbaar: C45 en 42CrMo4 zien er hetzelfde uit, net als 304 en 316. PMI (positive material identification) controleert de legering ter plekke, vaak met een handheld XRF-analyser, een pistool dat in seconden de elementen leest.\n\nXRF ziet chroom, nikkel en molybdeen goed, maar lichte elementen zoals koolstof slecht; vonkspectrometrie (OES) kan koolstof meten. XRF onderscheidt dus 304 van 316, maar geen laag- van middelkoolstofstaal.',
+        'Wordt er een verwisseling gevonden, dan volgt de aanpak het chargenummer: elke staaf van die charge in quarantaine, nagaan welke onderdelen er al van gemaakt zijn, en de leverancier om de oorzaak vragen.\n\nExperts discussiëren over de kosten: 100% PMI op binnenkomende staven kost tijd; overslaan kost een terugroepactie. Veel fabrieken doen 100% PMI op rvs en gelegeerd staal voor kritische delen, en steekproeven elders. Een scherpe vraag: “Kun je me het chargenummer op dit onderdeel laten zien, en het certificaat erachter?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Een verspaner ontvangt 40 staven 42CrMo4 veredeld, Ø60, voor aandrijfassen. Het 3.1-certificaat toont Rp0,2 760 MPa en Rm 980 MPa; de norm vraagt bij deze maat minstens 650 MPa en 900 tot 1.100 MPa. Een PMI-controle met een handheld XRF op alle 40 staven vindt 3 staven met bijna geen chroom en geen molybdeen.',
+        ask: 'Welk deel van de staven is verdacht, wat zijn het waarschijnlijk, en wat doe je?',
+        reveal: '3 / 40 = 7,5% van de staven. Zonder chroom en molybdeen is het waarschijnlijk gewoon koolstofstaal zoals C45, dat XRF op koolstof niet kan onderscheiden.\n\nZet de hele levering in quarantaine, markeer de 3 staven, kijk of er al assen uit deze levering gezaagd zijn en test die, en vraag de staalhandel hoe de staven verwisseld zijn. Het certificaat klopte voor de charge; de staven waren niet allemaal van die charge.',
+      },
     },
     // Onderwerp: Vermoeiing en breuk
     {
@@ -618,22 +1313,16 @@ export default {
       pre: [
         {
           q: 'Een as breekt na twee jaar in bedrijf. De berekende spanning lag altijd ruim onder de vloeigrens. Wat is het meest waarschijnlijke mechanisme?',
-          options: ['Vermoeiing: miljoenen lastwisselingen lieten een scheur groeien', 'Eén overbelasting die boven de vloeigrens uitkwam', 'Het staal is zacht geworden door de warmte uit het lager ernaast', 'Alleen corrosie van de verflaag'],
+          options: [
+            'Vermoeiing: miljoenen lastwisselingen lieten een scheur groeien',
+            'Eén overbelasting die boven de vloeigrens uitkwam',
+            'Het staal is zacht geworden door de warmte uit het lager ernaast',
+            'Alleen corrosie van de verflaag',
+          ],
           answer: 'Vermoeiing: miljoenen lastwisselingen lieten een scheur groeien',
           why: 'Herhaalde spanning ver onder de vloeigrens kan op den duur toch een scheur laten groeien.',
         },
       ],
-      teach: [
-        'Vermoeiing is volgens veel schattingen de meest voorkomende reden dat machineonderdelen breken: een belasting die miljoenen keren terugkomt, laat een kleine scheur groeien tot het onderdeel knapt, ook al blijft de spanning ruim onder de vloeigrens.\n\nElke herhaling is één lastwisseling: bij een draaiende as die doorbuigt, is één omwenteling één wisseling. Een as op 1.500 toeren per minuut krijgt meer dan 2 miljoen lastwisselingen per dag.',
-        'Een vermoeiingsbreuk heeft een typisch uiterlijk. Rustlijnen, gebogen ringen zoals de lijnen die een golf op het strand achterlaat, waaieren uit vanaf het startpunt van de scheur. De scheur groeit in elke periode van draaien een stukje, en elke stop of lastverandering laat een ring achter.\n\nAan het eind is het overgebleven metaal te klein en breekt het in één keer: een ruwe, korrelige restbreuk. Een kleine restbreuk betekent dat de spanning laag was; de scheur had de tijd om te groeien.',
-        'De Wöhlerkromme zet spanning uit tegen het aantal wisselingen tot breuk: hoe lager de spanning, hoe meer wisselingen een onderdeel overleeft. Veel staalsoorten hebben een vermoeiingsgrens: onder ruwweg de helft van de treksterkte halen gepolijste proefstaven 10 miljoen wisselingen, en rekent men met een oneindige levensduur.\n\nAluminium heeft geen echte grens: het bezwijkt uiteindelijk bij elke herhaalde spanning, dus ontwerpen geven een levensduur in wisselingen. Onderzoekers zien ook staal ver na 10 miljoen wisselingen nog breken; “oneindige levensduur” is een handige benadering, geen natuurwet.',
-        'Scheuren beginnen waar kerfwerking (spanningsconcentratie) optreedt: de vorm laat de spanning daar plaatselijk oplopen. Denk aan scherpe hoeken, gaten, spiebanen (keyways: de sleuf in een as voor een spie, een stalen blokje dat een tandwiel vastzet), schroefdraad, lasovergangen (waar lasmetaal en plaat elkaar raken), krassen en putcorrosie.\n\nEen klein rond gat in een brede plaat verdrievoudigt plaatselijk de spanning. Een ruime afronding waar een as dunner wordt, een glad oppervlak en kogelstralen (shot peening: stralen met staalkogeltjes, wat de huid samendrukt) kunnen de levensduur flink verlengen.',
-        'De echte vermoeiingssterkte ligt veel lager dan de waarde van een gepolijste proefstaaf: ruwe oppervlakken, grotere afmetingen, corrosie en lassen halen er allemaal wat af. Een statische berekening die zegt “sterk genoeg” bewijst dus niks voor een trillend onderdeel.\n\nOp locatie vind je scheuren met penetrant (dye penetrant): een rode vloeistof die in scheuren trekt en ze laat zien op een witte laag. Breekt een onderdeel opnieuw na vervanging door een sterker exemplaar, denk dan aan vermoeiing en vraag naar de wisselingen, de trillingen en de afrondingsstraal.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'De as van een roerwerk (agitator), een menger in een tank, brak in 18 maanden twee keer aan het eind van de spiebaan. Na de eerste breuk kwam er een sterkere staalsoort in; hij brak opnieuw op dezelfde plek. Het breukvlak laat rustlijnen zien die beginnen bij de scherpe hoek van de spiebaan.\n\nTwee dingen komen samen: de vloeistof duwt de roerder, de mengschoepen op de as, steeds naar één kant, dus de as buigt door en elke omwenteling wisselt trek en druk; en de scherpe hoek van de spiebaan concentreert die spanning. Een roerder uit balans laat de as bovendien trillen. De oplossing: een afgeronde spiebaan, een uitlijncontrole en een gebalanceerde roerder. Alleen sterker staal hielp weinig, want hogesterktestaal is vaak juist gevoeliger voor kerven. Hoe vaak zulke storingen terugkomen en wat dat over de installatie zegt, staat in de module Betrouwbaarheid en assetstrategie.',
-      },
       said: 'Wat engineers zeggen: “Kijk die rustlijnen. Hij is begonnen in de hoek van de spiebaan. Sterker staal lost geen scherpe hoek op.”',
       recall: [
         {
@@ -646,19 +1335,34 @@ export default {
         },
         {
           q: 'Wat laat een vermoeiingsbreukvlak meestal zien?',
-          options: ['Een uitgerekte, ingesnoerde breuk met een kom- en kegelvorm, zoals na één overbelasting', 'Rustlijnen die uitwaaieren vanaf een startpunt, met een kleine ruwe restbreuk', 'Een vlakke, glanzende breuk met pijlvormige tekens over het hele vlak', 'Glad, gesmolten metaal langs de rand, zoals na oververhitting'],
+          options: [
+            'Een uitgerekte, ingesnoerde breuk met een kom- en kegelvorm, zoals na één overbelasting',
+            'Rustlijnen die uitwaaieren vanaf een startpunt, met een kleine ruwe restbreuk',
+            'Een vlakke, glanzende breuk met pijlvormige tekens over het hele vlak',
+            'Glad, gesmolten metaal langs de rand, zoals na oververhitting',
+          ],
           answer: 'Rustlijnen die uitwaaieren vanaf een startpunt, met een kleine ruwe restbreuk',
           why: 'De scheur groeit stap voor stap en laat ringen achter, tot de rest in één keer breekt.',
         },
         {
           q: 'Waar op een as begint een vermoeiingsscheur het waarschijnlijkst?',
-          options: ['Midden in een glad, gepolijst stuk', 'In de scherpe hoek van een spiebaan', 'In het hart van de as', 'Op het geverfde oppervlak ver van elke vormverandering'],
+          options: [
+            'Midden in een glad, gepolijst stuk',
+            'In de scherpe hoek van een spiebaan',
+            'In het hart van de as',
+            'Op het geverfde oppervlak ver van elke vormverandering',
+          ],
           answer: 'In de scherpe hoek van een spiebaan',
           why: 'Scherpe vormovergangen concentreren spanning, en daar beginnen scheuren.',
         },
         {
           q: 'Een onderdeel bezwijkt opnieuw door vermoeiing nadat het is vervangen door een sterkere kwaliteit. Wat is de beste volgende stap?',
-          options: ['Een nog sterkere staalsoort nemen en het ontwerp laten zoals het is', 'De kerf en de trilling weghalen: afronding, afwerking, balanceren', 'Het onderdeel verven zodat scheuren niet aan het oppervlak beginnen', 'Het ontwerp houden maar het onderdeel twee keer zo vaak vervangen'],
+          options: [
+            'Een nog sterkere staalsoort nemen en het ontwerp laten zoals het is',
+            'De kerf en de trilling weghalen: afronding, afwerking, balanceren',
+            'Het onderdeel verven zodat scheuren niet aan het oppervlak beginnen',
+            'Het ontwerp houden maar het onderdeel twee keer zo vaak vervangen',
+          ],
           answer: 'De kerf en de trilling weghalen: afronding, afwerking, balanceren',
           why: 'Vermoeiing komt door herhaalde spanning bij een kerf; een van beide wegnemen werkt beter dan een sterker materiaal.',
         },
@@ -675,13 +1379,42 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit wat vermoeiing is, en waarom een sterker onderdeel niet altijd helpt.',
       terms: [
-        { term: 'Vermoeiing', def: 'Bezwijken door een scheur die groeit onder herhaalde belasting, onder de vloeigrens.' },
-        { term: 'Lastwisseling', def: 'Eén herhaling van een wisselende belasting; bij een doorbuigende, draaiende as één omwenteling.' },
-        { term: 'Rustlijnen', def: 'Gebogen ringen op een vermoeiingsbreuk, die uitwaaieren vanaf het startpunt van de scheur.' },
-        { term: 'Wöhlerkromme', def: 'Spanning uitgezet tegen het aantal wisselingen tot breuk (S-N-curve).' },
-        { term: 'Vermoeiingsgrens', def: 'De spanning waaronder veel staalsoorten 10 miljoen wisselingen halen, en men met een oneindige levensduur rekent; aluminium heeft er geen.' },
-        { term: 'Kerfwerking', def: 'Een plaatselijke spanningspiek bij een gat, hoek, spiebaan of lasovergang.' },
+        {
+          term: 'Vermoeiing',
+          def: 'Bezwijken door een scheur die groeit onder herhaalde belasting, onder de vloeigrens.',
+        },
+        {
+          term: 'Lastwisseling',
+          def: 'Eén herhaling van een wisselende belasting; bij een doorbuigende, draaiende as één omwenteling.',
+        },
+        {
+          term: 'Rustlijnen',
+          def: 'Gebogen ringen op een vermoeiingsbreuk, die uitwaaieren vanaf het startpunt van de scheur.',
+        },
+        {
+          term: 'Wöhlerkromme',
+          def: 'Spanning uitgezet tegen het aantal wisselingen tot breuk (S-N-curve).',
+        },
+        {
+          term: 'Vermoeiingsgrens',
+          def: 'De spanning waaronder veel staalsoorten 10 miljoen wisselingen halen, en men met een oneindige levensduur rekent; aluminium heeft er geen.',
+        },
+        {
+          term: 'Kerfwerking',
+          def: 'Een plaatselijke spanningspiek bij een gat, hoek, spiebaan of lasovergang.',
+        },
       ],
+      teach: [
+        'Vermoeiing is volgens veel schattingen de meest voorkomende reden dat machineonderdelen breken: een belasting die miljoenen keren terugkomt, laat een kleine scheur groeien tot het onderdeel knapt, ook al blijft de spanning ruim onder de vloeigrens.\n\nElke herhaling is één lastwisseling: bij een draaiende as die doorbuigt, is één omwenteling één wisseling. Een as op 1.500 toeren per minuut krijgt meer dan 2 miljoen lastwisselingen per dag.',
+        'Een vermoeiingsbreuk heeft een typisch uiterlijk. Rustlijnen, gebogen ringen zoals de lijnen die een golf op het strand achterlaat, waaieren uit vanaf het startpunt van de scheur. De scheur groeit in elke periode van draaien een stukje, en elke stop of lastverandering laat een ring achter.\n\nAan het eind is het overgebleven metaal te klein en breekt het in één keer: een ruwe, korrelige restbreuk. Een kleine restbreuk betekent dat de spanning laag was; de scheur had de tijd om te groeien.',
+        'De Wöhlerkromme zet spanning uit tegen het aantal wisselingen tot breuk: hoe lager de spanning, hoe meer wisselingen een onderdeel overleeft. Veel staalsoorten hebben een vermoeiingsgrens: onder ruwweg de helft van de treksterkte halen gepolijste proefstaven 10 miljoen wisselingen, en rekent men met een oneindige levensduur.\n\nAluminium heeft geen echte grens: het bezwijkt uiteindelijk bij elke herhaalde spanning, dus ontwerpen geven een levensduur in wisselingen. Onderzoekers zien ook staal ver na 10 miljoen wisselingen nog breken; “oneindige levensduur” is een handige benadering, geen natuurwet.',
+        'Scheuren beginnen waar kerfwerking (spanningsconcentratie) optreedt: de vorm laat de spanning daar plaatselijk oplopen. Denk aan scherpe hoeken, gaten, spiebanen (keyways: de sleuf in een as voor een spie, een stalen blokje dat een tandwiel vastzet), schroefdraad, lasovergangen (waar lasmetaal en plaat elkaar raken), krassen en putcorrosie.\n\nEen klein rond gat in een brede plaat verdrievoudigt plaatselijk de spanning. Een ruime afronding waar een as dunner wordt, een glad oppervlak en kogelstralen (shot peening: stralen met staalkogeltjes, wat de huid samendrukt) kunnen de levensduur flink verlengen.',
+        'De echte vermoeiingssterkte ligt veel lager dan de waarde van een gepolijste proefstaaf: ruwe oppervlakken, grotere afmetingen, corrosie en lassen halen er allemaal wat af. Een statische berekening die zegt “sterk genoeg” bewijst dus niks voor een trillend onderdeel.\n\nOp locatie vind je scheuren met penetrant (dye penetrant): een rode vloeistof die in scheuren trekt en ze laat zien op een witte laag. Breekt een onderdeel opnieuw na vervanging door een sterker exemplaar, denk dan aan vermoeiing en vraag naar de wisselingen, de trillingen en de afrondingsstraal.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'De as van een roerwerk (agitator), een menger in een tank, brak in 18 maanden twee keer aan het eind van de spiebaan. Na de eerste breuk kwam er een sterkere staalsoort in; hij brak opnieuw op dezelfde plek. Het breukvlak laat rustlijnen zien die beginnen bij de scherpe hoek van de spiebaan.\n\nTwee dingen komen samen: de vloeistof duwt de roerder, de mengschoepen op de as, steeds naar één kant, dus de as buigt door en elke omwenteling wisselt trek en druk; en de scherpe hoek van de spiebaan concentreert die spanning. Een roerder uit balans laat de as bovendien trillen. De oplossing: een afgeronde spiebaan, een uitlijncontrole en een gebalanceerde roerder. Alleen sterker staal hielp weinig, want hogesterktestaal is vaak juist gevoeliger voor kerven. Hoe vaak zulke storingen terugkomen en wat dat over de installatie zegt, staat in de module Betrouwbaarheid en assetstrategie.',
+      },
     },
     {
       id: 'eng.mechanics.fracture',
@@ -690,22 +1423,16 @@ export default {
       pre: [
         {
           q: 'Een stalen bout is gebroken. Het breukvlak is dof grijs en vezelig, en de bout is vlak naast de breuk zichtbaar dunner. Wat is er waarschijnlijk gebeurd?',
-          options: ['Vermoeiing over vele maanden van trilling en last', 'Brosse breuk in de kou, zonder enige waarschuwing', 'Waterstofbrosheid na het galvaniseren', 'Taaie overbelasting: één keer te zwaar'],
+          options: [
+            'Vermoeiing over vele maanden van trilling en last',
+            'Brosse breuk in de kou, zonder enige waarschuwing',
+            'Waterstofbrosheid na het galvaniseren',
+            'Taaie overbelasting: één keer te zwaar',
+          ],
           answer: 'Taaie overbelasting: één keer te zwaar',
           why: 'Insnoering en een dof, vezelig breukvlak zijn de kenmerken van een taaie overbelastingsbreuk.',
         },
       ],
-      teach: [
-        'Het breukvlak, het vlak van de breuk, vertelt hoe een onderdeel bezweek. Fractografie is de studie ervan, van het blote oog en de loep tot een elektronenmicroscoop in een lab.\n\nDrie basistypen: een overbelastingsbreuk, één last die te hoog was voor het deel; een vermoeiingsbreuk, een scheur die groeide onder herhaalde lasten; en breuk geholpen door de omgeving, zoals corrosie of waterstof. Elk laat zijn eigen sporen achter.',
-        'Een taaie overbelastingsbreuk toont insnoering, het deel werd dunner voordat het brak, en een dof, grijs, vezelig vlak. Een ronde staaf breekt vaak als kom en kegel (cup and cone): de ene helft hol, de andere puntig.\n\nEen brosse overbelastingsbreuk is vlak, vaak glanzend of korrelig, met nauwelijks vervorming. Chevronlijnen, V-vormige richels op het vlak, wijzen terug naar waar de scheur begon, als pijlen.',
-        'Een vermoeiingsbreuk toont rustlijnen die uitwaaieren vanaf het begin, en een ruwe restbreuk waar de rest in één keer brak. De grootte van die restbreuk toont de last: klein betekent een lage nominale spanning en een lange levensduur; groot betekent een hoge spanning.\n\nRatchetlijnen (ratchet marks), kleine trapjes aan de rand tussen meerdere scheurstarts, wijzen op meerdere startpunten: een hoge spanning of een scherpe kerfwerking rondom, zoals een scherpe asovergang.',
-        'Eerste hulp bij een gebroken onderdeel telt meer dan de analyse. Houd beide helften droog en zet ze niet tegen elkaar: dan beschadigen de vlakken. Niet staalborstelen, schoonmaken of oliën. Fotografeer het deel ter plekke voordat het eruit gaat.\n\nNoteer de draaiuren, de last en alles wat ongewoon was voor de breuk, en bewaar een zusterdeel (sister part), een heel onderdeel uit dezelfde partij, om te vergelijken. Een lab kan alleen lezen wat er over is.',
-        'Een schadeonderzoek in een lab voegt meestal een hardheidsmeting toe, een blik door de microscoop op de structuur van het staal, en een chemische analyse, om te zien of materiaal en warmtebehandeling klopten. Reken op dagen tot weken, en kosten vaak in de lage duizenden euro’s.\n\nDe module Betrouwbaarheid en assetstrategie laat zien of storingen toevallig zijn of door slijtage komen. Hier leer je één gebroken deel lezen. De scherpe vraag: “Waar begon de scheur, en waarom daar?”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'De aandrijfas van een transportband brak na 14 maanden. De motor draait 1.450 tpm via een tandwielkast van 25 : 1, dus de as draait 1.450 / 25 = 58 tpm, 24 uur per dag: 58 × 60 × 24 = 83.520 omwentelingen per dag. Over 14 maanden, zo’n 425 dagen, is dat 83.520 × 425 = ongeveer 35 miljoen lastwisselingen.\n\nHet breukvlak toont rustlijnen vanaf één startpunt aan het eind van een spiebaan en een kleine restbreuk, zo’n 15% van de doorsnede. Lezing: één scheurstart, een lage nominale spanning, lang gegroeid. Dat wijst naar de hoek van de spiebaan en een buigbelasting, misschien een slecht uitgelijnde koppeling, niet naar te zwak materiaal.',
-      },
       said: 'Wat engineers zeggen: “Niet aan het breukvlak komen. Beide helften in een zak, foto’s maken, en zoek een zusteras uit dezelfde partij.”',
       recall: [
         {
@@ -718,19 +1445,34 @@ export default {
         },
         {
           q: 'Een vermoeiingsbreuk bij een asovergang toont ratchetlijnen rondom de rand. Waar wijzen die op?',
-          options: ['Veel scheurstarts: een hoge spanning of een scherpe kerf rondom', 'Eén scheurstart, met een heel lage spanning over lange tijd', 'Een brosse overbelasting in de kou, door één enkele klap of stoot', 'Alleen corrosie, zonder wisselende last'],
+          options: [
+            'Veel scheurstarts: een hoge spanning of een scherpe kerf rondom',
+            'Eén scheurstart, met een heel lage spanning over lange tijd',
+            'Een brosse overbelasting in de kou, door één enkele klap of stoot',
+            'Alleen corrosie, zonder wisselende last',
+          ],
           answer: 'Veel scheurstarts: een hoge spanning of een scherpe kerf rondom',
           why: 'Ratchetlijnen scheiden meerdere scheurstarts; veel scheurstarts betekenen dat de spanning aan de rand overal hoog was.',
         },
         {
           q: 'Een as in een tandwielkast is net gebroken. Wat moeten de monteurs eerst met de twee helften doen?',
-          options: ['Ze tegen elkaar zetten om te zien of ze passen', 'Ze eerst schoonborstelen', 'Droog en apart houden, en ze fotograferen', 'Ze oliën tegen roest, tot het lab ze ziet'],
+          options: [
+            'Ze tegen elkaar zetten om te zien of ze passen',
+            'Ze eerst schoonborstelen',
+            'Droog en apart houden, en ze fotograferen',
+            'Ze oliën tegen roest, tot het lab ze ziet',
+          ],
           answer: 'Droog en apart houden, en ze fotograferen',
           why: 'Passen, borstelen of oliën vernielt de fijne sporen die een lab nodig heeft om de breuk te lezen.',
         },
         {
           q: 'Een vlak, korrelig breukvlak op een koud stalen onderdeel toont chevronlijnen. Wat laten die zien?',
-          options: ['Hoeveel lastwisselingen het deel heeft gehad', 'De hardheid van het staal vlak onder het oppervlak', 'De richting waarin de las is gelegd', 'Waar de brosse scheur begon'],
+          options: [
+            'Hoeveel lastwisselingen het deel heeft gehad',
+            'De hardheid van het staal vlak onder het oppervlak',
+            'De richting waarin de las is gelegd',
+            'Waar de brosse scheur begon',
+          ],
           answer: 'Waar de brosse scheur begon',
           why: 'Chevronlijnen zijn V-vormige richels op een brosse breuk die terugwijzen naar het startpunt.',
         },
@@ -747,13 +1489,42 @@ export default {
       },
       sayIt: 'Leg een ploegleider in 60 seconden uit waarom je een gebroken onderdeel nooit schoonmaakt of in elkaar past voordat iemand ernaar gekeken heeft.',
       terms: [
-        { term: 'Breukvlak', def: 'Het vlak van een breuk; de sporen erop laten zien hoe en waar het deel bezweek.' },
-        { term: 'Fractografie', def: 'De studie van breukvlakken, van het blote oog tot de elektronenmicroscoop.' },
-        { term: 'Overbelastingsbreuk', def: 'Een breuk door één last die te hoog was voor het deel; taai met insnoering, of bros en vlak.' },
-        { term: 'Chevronlijnen', def: 'V-vormige richels op een brosse breuk die terugwijzen naar waar de scheur begon.' },
-        { term: 'Ratchetlijnen', def: 'Kleine trapjes aan de rand van een vermoeiingsbreuk tussen meerdere scheurstarts.' },
-        { term: 'Zusterdeel', def: 'Een heel onderdeel uit dezelfde partij, bewaard om met het gebroken deel te vergelijken.' },
+        {
+          term: 'Breukvlak',
+          def: 'Het vlak van een breuk; de sporen erop laten zien hoe en waar het deel bezweek.',
+        },
+        {
+          term: 'Fractografie',
+          def: 'De studie van breukvlakken, van het blote oog tot de elektronenmicroscoop.',
+        },
+        {
+          term: 'Overbelastingsbreuk',
+          def: 'Een breuk door één last die te hoog was voor het deel; taai met insnoering, of bros en vlak.',
+        },
+        {
+          term: 'Chevronlijnen',
+          def: 'V-vormige richels op een brosse breuk die terugwijzen naar waar de scheur begon.',
+        },
+        {
+          term: 'Ratchetlijnen',
+          def: 'Kleine trapjes aan de rand van een vermoeiingsbreuk tussen meerdere scheurstarts.',
+        },
+        {
+          term: 'Zusterdeel',
+          def: 'Een heel onderdeel uit dezelfde partij, bewaard om met het gebroken deel te vergelijken.',
+        },
       ],
+      teach: [
+        'Het breukvlak, het vlak van de breuk, vertelt hoe een onderdeel bezweek. Fractografie is de studie ervan, van het blote oog en de loep tot een elektronenmicroscoop in een lab.\n\nDrie basistypen: een overbelastingsbreuk, één last die te hoog was voor het deel; een vermoeiingsbreuk, een scheur die groeide onder herhaalde lasten; en breuk geholpen door de omgeving, zoals corrosie of waterstof. Elk laat zijn eigen sporen achter.',
+        'Een taaie overbelastingsbreuk toont insnoering, het deel werd dunner voordat het brak, en een dof, grijs, vezelig vlak. Een ronde staaf breekt vaak als kom en kegel (cup and cone): de ene helft hol, de andere puntig.\n\nEen brosse overbelastingsbreuk is vlak, vaak glanzend of korrelig, met nauwelijks vervorming. Chevronlijnen, V-vormige richels op het vlak, wijzen terug naar waar de scheur begon, als pijlen.',
+        'Een vermoeiingsbreuk toont rustlijnen die uitwaaieren vanaf het begin, en een ruwe restbreuk waar de rest in één keer brak. De grootte van die restbreuk toont de last: klein betekent een lage nominale spanning en een lange levensduur; groot betekent een hoge spanning.\n\nRatchetlijnen (ratchet marks), kleine trapjes aan de rand tussen meerdere scheurstarts, wijzen op meerdere startpunten: een hoge spanning of een scherpe kerfwerking rondom, zoals een scherpe asovergang.',
+        'Eerste hulp bij een gebroken onderdeel telt meer dan de analyse. Houd beide helften droog en zet ze niet tegen elkaar: dan beschadigen de vlakken. Niet staalborstelen, schoonmaken of oliën. Fotografeer het deel ter plekke voordat het eruit gaat.\n\nNoteer de draaiuren, de last en alles wat ongewoon was voor de breuk, en bewaar een zusterdeel (sister part), een heel onderdeel uit dezelfde partij, om te vergelijken. Een lab kan alleen lezen wat er over is.',
+        'Een schadeonderzoek in een lab voegt meestal een hardheidsmeting toe, een blik door de microscoop op de structuur van het staal, en een chemische analyse, om te zien of materiaal en warmtebehandeling klopten. Reken op dagen tot weken, en kosten vaak in de lage duizenden euro’s.\n\nDe module Betrouwbaarheid en assetstrategie laat zien of storingen toevallig zijn of door slijtage komen. Hier leer je één gebroken deel lezen. De scherpe vraag: “Waar begon de scheur, en waarom daar?”',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'De aandrijfas van een transportband brak na 14 maanden. De motor draait 1.450 tpm via een tandwielkast van 25 : 1, dus de as draait 1.450 / 25 = 58 tpm, 24 uur per dag: 58 × 60 × 24 = 83.520 omwentelingen per dag. Over 14 maanden, zo’n 425 dagen, is dat 83.520 × 425 = ongeveer 35 miljoen lastwisselingen.\n\nHet breukvlak toont rustlijnen vanaf één startpunt aan het eind van een spiebaan en een kleine restbreuk, zo’n 15% van de doorsnede. Lezing: één scheurstart, een lage nominale spanning, lang gegroeid. Dat wijst naar de hoek van de spiebaan en een buigbelasting, misschien een slecht uitgelijnde koppeling, niet naar te zwak materiaal.',
+      },
     },
     {
       id: 'eng.mechanics.snlife',
@@ -762,24 +1533,16 @@ export default {
       pre: [
         {
           q: 'Een onderdeel trilt met dezelfde spanningsslag als eerst, maar nu komt er een constante trekspanning bovenop. Wat gebeurt er met de vermoeiingslevensduur?',
-          options: ['Die wordt korter', 'Die blijft gelijk, want alleen de slag telt', 'Die wordt langer, want het deel staat strak', 'Die wordt onbeperkt, want de last is rustiger'],
+          options: [
+            'Die wordt korter',
+            'Die blijft gelijk, want alleen de slag telt',
+            'Die wordt langer, want het deel staat strak',
+            'Die wordt onbeperkt, want de last is rustiger',
+          ],
           answer: 'Die wordt korter',
           why: 'Bij niet-gelaste delen verlaagt een trekkende middenspanning de spanningsslag die een deel overleeft (Goodman en vergelijkbare regels).',
         },
       ],
-      teach: [
-        'Een vermoeiingsberekening begint bij de spanningscyclus. De spanningswijdte (stress range) Δσ is het verschil tussen de hoogste en laagste spanning: σmax − σmin. De spanningsamplitude is de helft daarvan, en de middenspanning (mean stress) is het midden: (σmax + σmin) / 2.\n\nEen as die van −100 naar +100 MPa slingert, heeft een wijdte van 200, een amplitude van 100 en een middenspanning van 0. Een bout die van 400 naar 460 gaat, heeft een wijdte van maar 60 maar een hoge middenspanning.',
-        'Bij niet-gelaste delen verlaagt een trekkende middenspanning de amplitude die een deel overleeft; de Goodman-lijn is de klassieke correctie. Een drukkende middenspanning helpt, daarom gaan kogelgestraalde delen en gerolde schroefdraad langer mee.\n\nLassen gedragen zich anders: ze bevatten trekkende restspanningen (residual stresses) tot rond de vloeigrens, dus normen voor lassen gebruiken alleen de spanningswijdte en negeren de middenspanning.',
-        'Op een dubbellogaritmische grafiek is de S-N-curve bijna een rechte lijn: N = Nref × (Sref / S)^m. De helling m zegt hoe gevoelig de levensduur is voor spanning. Voor gelaste staaldetails is m = 3: 20% minder spanning geeft ongeveer twee keer de levensduur. Gladde, verspaande delen hebben een vlakkere curve, een grotere m, dus nog gevoeliger.\n\nDe vermoeiingslevensduur is het aantal lastwisselingen dat een deel bij een spanningsniveau overleeft, afgelezen van die curve.',
-        'Echte delen krijgen een mix van lasten: veel kleine wisselingen en een paar grote. De regel van Miner (Palmgren-Miner) telt de schade op: per niveau aantal wisselingen / wisselingen tot breuk, opgeteld tot D. Bij D = 1 wordt breuk voorspeld.\n\nHet is een grove regel: proeven laten breuken zien ergens tussen ongeveer D = 0,3 en 3, en de volgorde van de lasten telt. Sommige ontwerpers gebruiken D = 0,5 voor de zekerheid; normen gebruiken D = 1 met veiligheidsfactoren op de spanning.',
-        'De vermoeiingsgrens van gepolijste proefstaven gaat voor echte delen omlaag: de Marin-factoren uit Shigley verlagen hem voor oppervlakteruwheid, grootte, belastingsoort, temperatuur en betrouwbaarheid. Een verspaand oppervlak verliest meestal 15 tot 30%, meer bij sterker staal; een ruw gesmeed oppervlak soms meer dan de helft.\n\nEen vermoeiingsberekening heeft dus grote onzekerheid: een factor twee in levensduur is normaal. Engineers discussiëren minder over de formule dan over het lastspectrum (load spectrum). De scherpe vraag: “Waar komen de lastgegevens vandaan: gemeten of aangenomen?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een machinedeel volgt de S-N-lijn N = 2.000.000 × (80 / Δσ)³; neem aan dat de helling overal gelijk is. Per jaar krijgt het 200.000 wisselingen met een spanningswijdte van 120 MPa (starts en stops) en 1.000.000 wisselingen bij 80 MPa (normaal draaien).',
-        ask: 'Wat is de Miner-schade per jaar, en de verwachte levensduur in jaren?',
-        reveal: 'Bij 120 MPa: N = 2.000.000 × (80 / 120)³ = 592.593 wisselingen; schade 200.000 / 592.593 = 0,34. Bij 80 MPa: N = 2.000.000; schade 1.000.000 / 2.000.000 = 0,50. D per jaar = 0,84, dus de levensduur is ongeveer 1 / 0,84 = 1,2 jaar.\n\nDe paar starts en stops doen 40% van de schade. Minder stops of een zachtere start levert meer levensduur op dan een sterker materiaal.',
-      },
       said: 'Wat engineers zeggen: “De normale last is onschuldig. Het zijn de starts en stops: vijftig per dag op vol koppel vreten het grootste deel van de levensduur op.”',
       recall: [
         {
@@ -800,13 +1563,23 @@ export default {
         },
         {
           q: 'De spanning in een punt slingert tussen 50 en 150 MPa. Wat zijn de spanningsamplitude en de middenspanning?',
-          options: ['Amplitude 100 MPa, middenspanning 50 MPa', 'Amplitude 150 MPa, middenspanning 100 MPa', 'Amplitude 50 MPa, middenspanning 100 MPa', 'Amplitude 100 MPa, middenspanning 100 MPa'],
+          options: [
+            'Amplitude 100 MPa, middenspanning 50 MPa',
+            'Amplitude 150 MPa, middenspanning 100 MPa',
+            'Amplitude 50 MPa, middenspanning 100 MPa',
+            'Amplitude 100 MPa, middenspanning 100 MPa',
+          ],
           answer: 'Amplitude 50 MPa, middenspanning 100 MPa',
           why: 'Wijdte 150 − 50 = 100, amplitude de helft = 50; middenspanning (150 + 50) / 2 = 100 MPa.',
         },
         {
           q: 'Een Miner-berekening geeft D = 1 aan het eind van de geplande levensduur. Wat betekent dat?',
-          options: ['Voorspelde breuk, met veel spreiding in het echt', 'Het deel houdt gegarandeerd precies de geplande levensduur', 'Het deel heeft nog niets van zijn levensduur verbruikt', 'De spanning ligt precies op de vermoeiingsgrens van het deel'],
+          options: [
+            'Voorspelde breuk, met veel spreiding in het echt',
+            'Het deel houdt gegarandeerd precies de geplande levensduur',
+            'Het deel heeft nog niets van zijn levensduur verbruikt',
+            'De spanning ligt precies op de vermoeiingsgrens van het deel',
+          ],
           answer: 'Voorspelde breuk, met veel spreiding in het echt',
           why: 'De regel van Miner is een benadering; breuken in proeven liggen grofweg tussen D = 0,3 en 3.',
         },
@@ -823,12 +1596,40 @@ export default {
       },
       sayIt: 'Leg een operations manager in 60 seconden uit waarom een vermoeiingslevensduur van “22 jaar” geen belofte is.',
       terms: [
-        { term: 'Spanningswijdte', def: 'Δσ: het verschil tussen de hoogste en laagste spanning in een lastwisseling.' },
-        { term: 'Spanningsamplitude', def: 'De helft van de spanningswijdte: hoe ver de spanning vanuit het midden uitslaat.' },
-        { term: 'Middenspanning', def: 'Het midden van de spanningscyclus; een trekkende middenspanning verlaagt de vermoeiingssterkte van niet-gelaste delen.' },
-        { term: 'Vermoeiingslevensduur', def: 'Het aantal lastwisselingen dat een deel bij een gegeven spanningsniveau overleeft.' },
-        { term: 'Regel van Miner', def: 'Telt vermoeiingsschade op over lastniveaus: de som van wisselingen / wisselingen tot breuk; breuk voorspeld bij D = 1.' },
+        {
+          term: 'Spanningswijdte',
+          def: 'Δσ: het verschil tussen de hoogste en laagste spanning in een lastwisseling.',
+        },
+        {
+          term: 'Spanningsamplitude',
+          def: 'De helft van de spanningswijdte: hoe ver de spanning vanuit het midden uitslaat.',
+        },
+        {
+          term: 'Middenspanning',
+          def: 'Het midden van de spanningscyclus; een trekkende middenspanning verlaagt de vermoeiingssterkte van niet-gelaste delen.',
+        },
+        {
+          term: 'Vermoeiingslevensduur',
+          def: 'Het aantal lastwisselingen dat een deel bij een gegeven spanningsniveau overleeft.',
+        },
+        {
+          term: 'Regel van Miner',
+          def: 'Telt vermoeiingsschade op over lastniveaus: de som van wisselingen / wisselingen tot breuk; breuk voorspeld bij D = 1.',
+        },
       ],
+      teach: [
+        'Een vermoeiingsberekening begint bij de spanningscyclus. De spanningswijdte (stress range) Δσ is het verschil tussen de hoogste en laagste spanning: σmax − σmin. De spanningsamplitude is de helft daarvan, en de middenspanning (mean stress) is het midden: (σmax + σmin) / 2.\n\nEen as die van −100 naar +100 MPa slingert, heeft een wijdte van 200, een amplitude van 100 en een middenspanning van 0. Een bout die van 400 naar 460 gaat, heeft een wijdte van maar 60 maar een hoge middenspanning.',
+        'Bij niet-gelaste delen verlaagt een trekkende middenspanning de amplitude die een deel overleeft; de Goodman-lijn is de klassieke correctie. Een drukkende middenspanning helpt, daarom gaan kogelgestraalde delen en gerolde schroefdraad langer mee.\n\nLassen gedragen zich anders: ze bevatten trekkende restspanningen (residual stresses) tot rond de vloeigrens, dus normen voor lassen gebruiken alleen de spanningswijdte en negeren de middenspanning.',
+        'Op een dubbellogaritmische grafiek is de S-N-curve bijna een rechte lijn: N = Nref × (Sref / S)^m. De helling m zegt hoe gevoelig de levensduur is voor spanning. Voor gelaste staaldetails is m = 3: 20% minder spanning geeft ongeveer twee keer de levensduur. Gladde, verspaande delen hebben een vlakkere curve, een grotere m, dus nog gevoeliger.\n\nDe vermoeiingslevensduur is het aantal lastwisselingen dat een deel bij een spanningsniveau overleeft, afgelezen van die curve.',
+        'Echte delen krijgen een mix van lasten: veel kleine wisselingen en een paar grote. De regel van Miner (Palmgren-Miner) telt de schade op: per niveau aantal wisselingen / wisselingen tot breuk, opgeteld tot D. Bij D = 1 wordt breuk voorspeld.\n\nHet is een grove regel: proeven laten breuken zien ergens tussen ongeveer D = 0,3 en 3, en de volgorde van de lasten telt. Sommige ontwerpers gebruiken D = 0,5 voor de zekerheid; normen gebruiken D = 1 met veiligheidsfactoren op de spanning.',
+        'De vermoeiingsgrens van gepolijste proefstaven gaat voor echte delen omlaag: de Marin-factoren uit Shigley verlagen hem voor oppervlakteruwheid, grootte, belastingsoort, temperatuur en betrouwbaarheid. Een verspaand oppervlak verliest meestal 15 tot 30%, meer bij sterker staal; een ruw gesmeed oppervlak soms meer dan de helft.\n\nEen vermoeiingsberekening heeft dus grote onzekerheid: een factor twee in levensduur is normaal. Engineers discussiëren minder over de formule dan over het lastspectrum (load spectrum). De scherpe vraag: “Waar komen de lastgegevens vandaan: gemeten of aangenomen?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Een machinedeel volgt de S-N-lijn N = 2.000.000 × (80 / Δσ)³; neem aan dat de helling overal gelijk is. Per jaar krijgt het 200.000 wisselingen met een spanningswijdte van 120 MPa (starts en stops) en 1.000.000 wisselingen bij 80 MPa (normaal draaien).',
+        ask: 'Wat is de Miner-schade per jaar, en de verwachte levensduur in jaren?',
+        reveal: 'Bij 120 MPa: N = 2.000.000 × (80 / 120)³ = 592.593 wisselingen; schade 200.000 / 592.593 = 0,34. Bij 80 MPa: N = 2.000.000; schade 1.000.000 / 2.000.000 = 0,50. D per jaar = 0,84, dus de levensduur is ongeveer 1 / 0,84 = 1,2 jaar.\n\nDe paar starts en stops doen 40% van de schade. Minder stops of een zachtere start levert meer levensduur op dan een sterker materiaal.',
+      },
     },
     {
       id: 'eng.mechanics.weldfatigue',
@@ -837,24 +1638,16 @@ export default {
       pre: [
         {
           q: 'Waarom begint op een trillend frame een vermoeiingsscheur bijna altijd bij een las en niet in de plaat ernaast?',
-          options: ['Lasmetaal is altijd zachter dan de plaat', 'Lassen zijn slechter geverfd en roesten', 'De las is het dunste deel van het frame', 'De lasteen is een kerf, met restspanning'],
+          options: [
+            'Lasmetaal is altijd zachter dan de plaat',
+            'Lassen zijn slechter geverfd en roesten',
+            'De las is het dunste deel van het frame',
+            'De lasteen is een kerf, met restspanning',
+          ],
           answer: 'De lasteen is een kerf, met restspanning',
           why: 'De lasteen is een scherpe vormovergang, de las laat trekkende restspanning achter, en kleine fouten zijn kant-en-klare scheurstarts.',
         },
       ],
-      teach: [
-        'Lassen zijn de zwakke plekken van een constructie bij vermoeiing. De lasteen (weld toe), waar lasmetaal en plaat elkaar raken, is een kerf; lassen laat restspanning achter, spanning die bij het afkoelen is ingevroren, vaak tot rond de vloeigrens; en kleine fouten werken als kant-en-klare scheuren.\n\nGelaste details worden dus alleen op spanningswijdte ontworpen, met S-N-curves uit normen zoals EN 1993-1-9 (Eurocode 3) of de IIW-aanbevelingen van het International Institute of Welding.',
-        'Elk type las krijgt een detailcategorie, ook geschreven als FAT: de spanningswijdte in MPa die hij 2 miljoen wisselingen overleeft. Een vlak geslepen stompe las is misschien FAT 100 of meer, een met hoeklassen opgelast hulpstuk 71 of 80, een slecht detail 36.\n\nMet helling 3 is de levensduur = 2 miljoen × (FAT / Δσ)³. Een beter detail wint van sterker staal: gelaste details hebben in S235 ongeveer dezelfde vermoeiingssterkte als in S690.',
-        'Echte normen voegen meer toe: een vlakkere helling of een afkapgrens bij lage spanningswijdtes, partiële veiligheidsfactoren, en een diktecorrectie voor dikke plaat. De constante helling van 3 is een vereenvoudiging voor een eerste blik.\n\nVoor ingewikkelde vormen waar geen categorie past, gebruiken engineers de hot-spotspanning (hot-spot stress): de spanning bij de lasteen, op een vaste manier afgelezen uit FEM of rekstrookjes (strain gauges), vergeleken met een hot-spot-S-N-curve.',
-        'Een nabehandeling van de las (post-weld treatment) kan de vermoeiingssterkte van een bestaande lasteen verhogen: gladslijpen, TIG-nasmelten (TIG dressing: de teen opnieuw omsmelten), of hameren en HFMI (high-frequency mechanical impact), die drukspanning achterlaten. Het IIW staat daarvoor onder voorwaarden een hogere FAT-waarde toe; het vraagt een procedure en inspectie.\n\nGoedkoper is meestal het ontwerp: houd lassen uit zones met hoge spanning, laat opgelaste hulpstukken niet eindigen op een flens die op trek staat, en geef overgangen een geleidelijke vorm.',
-        'Gelaste frames die trillen hebben een inspectieplan nodig: waar scheuren het eerst komen, hoe vaak je kijkt, en met welke methode. Visueel en penetrant vinden oppervlaktescheuren; de module Lassen en verbinden legt de NDO-methoden (NDT) uit.\n\nEen scheur die wordt uitgeslepen en dichtgelast zonder het detail of de spanning te veranderen, komt meestal terug, vaak sneller. De scherpe vraag: “Welke detailcategorie is dit, wat is de spanningswijdte, en wie controleert het?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Het frame van een trilzeef (vibrating screen) heeft een met hoeklassen bevestigde beugel, detailcategorie 71. Rekstrookjes meten een spanningswijdte van 60 MPa, en de zeef maakt zo’n 3 miljoen wisselingen per jaar. Neem aan: levensduur = 2.000.000 × (FAT / Δσ)³ met één helling.\n\nDe leverancier stelt voor het frame in S690 te maken. De engineer stelt in plaats daarvan een herontworpen beugel voor met een gladde, geslepen overgang, detailcategorie 90, plus een verstijving die de spanningswijdte naar 45 MPa brengt.',
-        ask: 'Wat is de levensduur nu, met S690, en met het herontwerp van de engineer?',
-        reveal: 'Nu: 2.000.000 × (71 / 60)³ = 3,3 miljoen wisselingen, ongeveer 1,1 jaar. S690 verandert bijna niets: de vermoeiingssterkte van een gelast detail hangt nauwelijks af van de staalsoort, dus nog steeds zo’n 1,1 jaar.\n\nHerontwerp: 2.000.000 × (90 / 45)³ = 16 miljoen wisselingen, ongeveer 5,3 jaar; met de vlakkere helling van de norm bij lage spanningswijdtes nog langer. Een beter detail en een lagere spanningswijdte vermenigvuldigen de levensduur; sterker staal niet.',
-      },
       said: 'Wat engineers zeggen: “S690 helpt een hoeklas niet bij vermoeiing. Verander het detail of breng de spanningswijdte omlaag.”',
       recall: [
         {
@@ -867,13 +1660,23 @@ export default {
         },
         {
           q: 'Een met hoeklassen gelast frame scheurt door vermoeiing. De leverancier stelt hetzelfde ontwerp voor in S690 in plaats van S355. Wat doet dat voor de vermoeiing bij de lassen?',
-          options: ['Weinig of niets, bij gelaste details', 'Het verdubbelt de levensduur, net als de vloeigrens', 'Het haalt de restspanning van het lassen weg', 'Het maakt de lassen ongevoelig voor scheuren'],
+          options: [
+            'Weinig of niets, bij gelaste details',
+            'Het verdubbelt de levensduur, net als de vloeigrens',
+            'Het haalt de restspanning van het lassen weg',
+            'Het maakt de lassen ongevoelig voor scheuren',
+          ],
           answer: 'Weinig of niets, bij gelaste details',
           why: 'De kerf van de lasteen en de restspanningen bepalen het; normen geven dezelfde detailcategorie voor alle constructiestaalsoorten.',
         },
         {
           q: 'Welke behandeling verhoogt de vermoeiingssterkte van een bestaande lasteen?',
-          options: ['De las verven met een dikke laag', 'Er een extra laslaag bovenop leggen', 'De teen gladslijpen, of HFMI-hameren', 'De las roodgloeiend maken en in water afkoelen'],
+          options: [
+            'De las verven met een dikke laag',
+            'Er een extra laslaag bovenop leggen',
+            'De teen gladslijpen, of HFMI-hameren',
+            'De las roodgloeiend maken en in water afkoelen',
+          ],
           answer: 'De teen gladslijpen, of HFMI-hameren',
           why: 'Slijpen haalt de kerf en fouten weg; hameren brengt drukspanning aan. Beide erkent het IIW, onder voorwaarden.',
         },
@@ -898,12 +1701,40 @@ export default {
       },
       sayIt: 'Leg een fabrieksmanager in 60 seconden uit waarom een vermoeiingsscheur dichtlassen, of sterker staal kopen, hem niet tegenhoudt.',
       terms: [
-        { term: 'Restspanning', def: 'Spanning die door lassen of andere processen in een deel is ingevroren, zonder belasting van buiten.' },
-        { term: 'Detailcategorie', def: 'FAT: de spanningswijdte in MPa die een lasdetail 2 miljoen wisselingen overleeft in een vermoeiingsnorm.' },
-        { term: 'EN 1993-1-9', def: 'Het Eurocode-deel voor vermoeiing van staalconstructies, met detailcategorieën en S-N-curves.' },
-        { term: 'Hot-spotspanning', def: 'De spanning bij een lasteen, op een vaste manier afgelezen uit FEM of rekstrookjes, voor ingewikkelde vormen.' },
-        { term: 'Nabehandeling van de las', def: 'Een lasteen slijpen, TIG-overgloeien of hameren om de vermoeiingssterkte te verhogen.' },
+        {
+          term: 'Restspanning',
+          def: 'Spanning die door lassen of andere processen in een deel is ingevroren, zonder belasting van buiten.',
+        },
+        {
+          term: 'Detailcategorie',
+          def: 'FAT: de spanningswijdte in MPa die een lasdetail 2 miljoen wisselingen overleeft in een vermoeiingsnorm.',
+        },
+        {
+          term: 'EN 1993-1-9',
+          def: 'Het Eurocode-deel voor vermoeiing van staalconstructies, met detailcategorieën en S-N-curves.',
+        },
+        {
+          term: 'Hot-spotspanning',
+          def: 'De spanning bij een lasteen, op een vaste manier afgelezen uit FEM of rekstrookjes, voor ingewikkelde vormen.',
+        },
+        {
+          term: 'Nabehandeling van de las',
+          def: 'Een lasteen slijpen, TIG-overgloeien of hameren om de vermoeiingssterkte te verhogen.',
+        },
       ],
+      teach: [
+        'Lassen zijn de zwakke plekken van een constructie bij vermoeiing. De lasteen (weld toe), waar lasmetaal en plaat elkaar raken, is een kerf; lassen laat restspanning achter, spanning die bij het afkoelen is ingevroren, vaak tot rond de vloeigrens; en kleine fouten werken als kant-en-klare scheuren.\n\nGelaste details worden dus alleen op spanningswijdte ontworpen, met S-N-curves uit normen zoals EN 1993-1-9 (Eurocode 3) of de IIW-aanbevelingen van het International Institute of Welding.',
+        'Elk type las krijgt een detailcategorie, ook geschreven als FAT: de spanningswijdte in MPa die hij 2 miljoen wisselingen overleeft. Een vlak geslepen stompe las is misschien FAT 100 of meer, een met hoeklassen opgelast hulpstuk 71 of 80, een slecht detail 36.\n\nMet helling 3 is de levensduur = 2 miljoen × (FAT / Δσ)³. Een beter detail wint van sterker staal: gelaste details hebben in S235 ongeveer dezelfde vermoeiingssterkte als in S690.',
+        'Echte normen voegen meer toe: een vlakkere helling of een afkapgrens bij lage spanningswijdtes, partiële veiligheidsfactoren, en een diktecorrectie voor dikke plaat. De constante helling van 3 is een vereenvoudiging voor een eerste blik.\n\nVoor ingewikkelde vormen waar geen categorie past, gebruiken engineers de hot-spotspanning (hot-spot stress): de spanning bij de lasteen, op een vaste manier afgelezen uit FEM of rekstrookjes (strain gauges), vergeleken met een hot-spot-S-N-curve.',
+        'Een nabehandeling van de las (post-weld treatment) kan de vermoeiingssterkte van een bestaande lasteen verhogen: gladslijpen, TIG-nasmelten (TIG dressing: de teen opnieuw omsmelten), of hameren en HFMI (high-frequency mechanical impact), die drukspanning achterlaten. Het IIW staat daarvoor onder voorwaarden een hogere FAT-waarde toe; het vraagt een procedure en inspectie.\n\nGoedkoper is meestal het ontwerp: houd lassen uit zones met hoge spanning, laat opgelaste hulpstukken niet eindigen op een flens die op trek staat, en geef overgangen een geleidelijke vorm.',
+        'Gelaste frames die trillen hebben een inspectieplan nodig: waar scheuren het eerst komen, hoe vaak je kijkt, en met welke methode. Visueel en penetrant vinden oppervlaktescheuren; de module Lassen en verbinden legt de NDO-methoden (NDT) uit.\n\nEen scheur die wordt uitgeslepen en dichtgelast zonder het detail of de spanning te veranderen, komt meestal terug, vaak sneller. De scherpe vraag: “Welke detailcategorie is dit, wat is de spanningswijdte, en wie controleert het?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Het frame van een trilzeef (vibrating screen) heeft een met hoeklassen bevestigde beugel, detailcategorie 71. Rekstrookjes meten een spanningswijdte van 60 MPa, en de zeef maakt zo’n 3 miljoen wisselingen per jaar. Neem aan: levensduur = 2.000.000 × (FAT / Δσ)³ met één helling.\n\nDe leverancier stelt voor het frame in S690 te maken. De engineer stelt in plaats daarvan een herontworpen beugel voor met een gladde, geslepen overgang, detailcategorie 90, plus een verstijving die de spanningswijdte naar 45 MPa brengt.',
+        ask: 'Wat is de levensduur nu, met S690, en met het herontwerp van de engineer?',
+        reveal: 'Nu: 2.000.000 × (71 / 60)³ = 3,3 miljoen wisselingen, ongeveer 1,1 jaar. S690 verandert bijna niets: de vermoeiingssterkte van een gelast detail hangt nauwelijks af van de staalsoort, dus nog steeds zo’n 1,1 jaar.\n\nHerontwerp: 2.000.000 × (90 / 45)³ = 16 miljoen wisselingen, ongeveer 5,3 jaar; met de vlakkere helling van de norm bij lage spanningswijdtes nog langer. Een beter detail en een lagere spanningswijdte vermenigvuldigen de levensduur; sterker staal niet.',
+      },
     },
     // Onderwerp: Warmtebehandeling en materiaalkeuze
     {
@@ -918,17 +1749,6 @@ export default {
           why: 'Aluminium (2.700 kg/m³) heeft ongeveer een derde van de dichtheid van staal (7.850 kg/m³).',
         },
       ],
-      teach: [
-        'Koolstofstaal is het werkpaard: ijzer met een beetje koolstof, sterk, stijf, goedkoop en lasbaar, met een dichtheid (density, massa per volume) van zo’n 7.850 kg/m³. Meer koolstof betekent harder en sterker, maar lastiger te lassen.\n\nHet roest, dus het wordt geverfd, verzinkt (met een zinklaag) of geolied. Constructiestaal zoals S235 en S355 gaat in frames; middelkoolstof- en gelegeerd staal zoals C45 of 42CrMo4 in assen en tandwielen.',
-        'Roestvast staal (rvs) bevat minstens zo’n 10,5% chroom, dat een dun, onzichtbaar oxidelaagje vormt dat het beschermt. 304 (1.4301 in de Europese nummering) is de gangbare soort; 316 (1.4401) bevat ook molybdeen en kan beter tegen chloriden: zout en veel reinigings- en desinfectiemiddelen. Daarom schrijven voedings- en farmafabrieken vaak 316 voor.\n\nRvs is duurder, lastiger te verspanen en kan toch corroderen: als putcorrosie (pitting, kleine diepe gaatjes) of in spleten, smalle kieren waar het oxidelaagje zich niet herstelt.',
-        'Aluminium weegt ongeveer een derde van staal (2.700 kg/m³) en is ongeveer een derde zo stijf. Legeringen als 6082 of 7075 kunnen in sterkte tippen aan gewoon constructiestaal. Het verspaant snel en roest niet.\n\nMaar het heeft geen vermoeiingsgrens, verliest sterkte naast lassen, en wordt aangetast door sterk alkalische reinigers zoals natronloog (caustic soda). Het oxidelaagje beschermt in neutrale omstandigheden, niet in sterke loog.',
-        'Gietijzer is ijzer met veel koolstof, in een vorm gegoten. Het is goedkoop, laat zich in complexe vormen gieten en dempt trillingen goed, dus het zit in machinebedden en pomphuizen, maar grijs gietijzer is bros.\n\nKunststoffen als PA (nylon), POM (acetaal) en PE-UHMW (polyetheen met ultrahoog moleculegewicht) worden gebruikt voor slijtstrips en geleidingen: licht en stil, maar veel minder stijf dan metaal. Onder een constante belasting vertonen ze kruip: ze blijven weken of maanden langzaam vervormen. Warmte versnelt dat.',
-        'Galvanische corrosie: zet twee verschillende metalen in een natte omgeving tegen elkaar en ze vormen een batterij. Het minder edele metaal, dat makkelijker elektronen afstaat, corrodeert snel: aluminium of zink tegen rvs bijvoorbeeld.\n\nOp locatie zie je wit poeder rond rvs-bouten in een aluminium frame. De oplossing is de stroomkring onderbreken: isolerende ringen en bussen, kit, of het droog houden. De scherpe vraag: welke metalen raken elkaar hier, en wordt het nat?',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een voedingsklant kiest het framemateriaal voor een nieuwe machine die dagelijks nat wordt gereinigd met gechloreerd schuim en soms met natronloog. Geverfd koolstofstaal: verfschilfers kunnen in het product komen, niet acceptabel in de productzone. Aluminium: licht, maar loog tast het aan.\n\nRvs 304: gangbaar, maar chloriden in het schuim kunnen op den duur putcorrosie geven. Rvs 316: beter tegen chloriden, maar merkbaar duurder dan 304 (het verschil beweegt mee met de nikkel- en molybdeenprijs). De engineer kiest 316 in de spatzone en 304 voor de delen die ver van het product zitten. Voor de kunststof geleiders en slijtstrips legt de module Spuitgieten uit hoe kunststoffen zich gedragen.',
-      },
       said: 'Wat engineers zeggen: “Met elke dag gechloreerd schuim krijg je putjes in 304 in de spatzone. Daar 316 voorschrijven, eronder is 304 prima.”',
       recall: [
         {
@@ -941,7 +1761,12 @@ export default {
         },
         {
           q: 'Waarom schrijven voedingsfabrieken vaak rvs 316 voor in plaats van 304?',
-          options: ['316 is goedkoper, en makkelijker te krijgen in plaat, staf en buis', 'Het molybdeen erin weerstaat chloriden uit zout en reiniger beter', '316 is magnetisch, dus een metaaldetector vindt de deeltjes', '316 last veel makkelijker dan elke andere roestvaste soort op de markt'],
+          options: [
+            '316 is goedkoper, en makkelijker te krijgen in plaat, staf en buis',
+            'Het molybdeen erin weerstaat chloriden uit zout en reiniger beter',
+            '316 is magnetisch, dus een metaaldetector vindt de deeltjes',
+            '316 last veel makkelijker dan elke andere roestvaste soort op de markt',
+          ],
           answer: 'Het molybdeen erin weerstaat chloriden uit zout en reiniger beter',
           why: 'Chloriden veroorzaken putcorrosie; molybdeen verbetert de weerstand daartegen.',
         },
@@ -953,7 +1778,12 @@ export default {
         },
         {
           q: 'Rvs-bouten houden buiten een aluminium frame bij elkaar. Na een jaar is het aluminium rond de bouten flink gecorrodeerd. Waarom?',
-          options: ['De bouten zaten te strak en hebben het aluminium eromheen geplet', 'Galvanische corrosie: nat contact met rvs tast het aluminium aan', 'Aluminium corrodeert buiten toch al zo snel, met of zonder bouten', 'De rvs-bouten zijn gaan roesten en de roest vrat in het frame'],
+          options: [
+            'De bouten zaten te strak en hebben het aluminium eromheen geplet',
+            'Galvanische corrosie: nat contact met rvs tast het aluminium aan',
+            'Aluminium corrodeert buiten toch al zo snel, met of zonder bouten',
+            'De rvs-bouten zijn gaan roesten en de roest vrat in het frame',
+          ],
           answer: 'Galvanische corrosie: nat contact met rvs tast het aluminium aan',
           why: 'Twee verschillende metalen plus vocht vormen een cel; het minst edele metaal corrodeert.',
         },
@@ -970,13 +1800,42 @@ export default {
       },
       sayIt: 'Leg een inkoper in 60 seconden uit waarom “neem gewoon aluminium, dat is lichter” geen simpele wissel is.',
       terms: [
-        { term: 'Koolstofstaal', def: 'IJzer met een beetje koolstof: sterk, stijf, goedkoop en lasbaar, maar het roest.' },
-        { term: 'Roestvast staal (rvs)', def: 'Staal met minstens zo’n 10,5% chroom; 316 bevat molybdeen voor bestendigheid tegen chloriden.' },
-        { term: 'Aluminium', def: 'Een derde van het gewicht en een derde van de stijfheid van staal; geen vermoeiingsgrens, aangetast door loog.' },
-        { term: 'Gietijzer', def: 'IJzer met veel koolstof, in vorm gegoten; dempt trillingen goed, maar grijs gietijzer is bros.' },
-        { term: 'Kruip', def: 'Langzame vervorming onder een constante belasting, vooral bij kunststoffen en hoge temperaturen.' },
-        { term: 'Galvanische corrosie', def: 'Snelle corrosie van het minst edele metaal als twee verschillende metalen elkaar in een natte omgeving raken.' },
+        {
+          term: 'Koolstofstaal',
+          def: 'IJzer met een beetje koolstof: sterk, stijf, goedkoop en lasbaar, maar het roest.',
+        },
+        {
+          term: 'Roestvast staal (rvs)',
+          def: 'Staal met minstens zo’n 10,5% chroom; 316 bevat molybdeen voor bestendigheid tegen chloriden.',
+        },
+        {
+          term: 'Aluminium',
+          def: 'Een derde van het gewicht en een derde van de stijfheid van staal; geen vermoeiingsgrens, aangetast door loog.',
+        },
+        {
+          term: 'Gietijzer',
+          def: 'IJzer met veel koolstof, in vorm gegoten; dempt trillingen goed, maar grijs gietijzer is bros.',
+        },
+        {
+          term: 'Kruip',
+          def: 'Langzame vervorming onder een constante belasting, vooral bij kunststoffen en hoge temperaturen.',
+        },
+        {
+          term: 'Galvanische corrosie',
+          def: 'Snelle corrosie van het minst edele metaal als twee verschillende metalen elkaar in een natte omgeving raken.',
+        },
       ],
+      teach: [
+        'Koolstofstaal is het werkpaard: ijzer met een beetje koolstof, sterk, stijf, goedkoop en lasbaar, met een dichtheid (density, massa per volume) van zo’n 7.850 kg/m³. Meer koolstof betekent harder en sterker, maar lastiger te lassen.\n\nHet roest, dus het wordt geverfd, verzinkt (met een zinklaag) of geolied. Constructiestaal zoals S235 en S355 gaat in frames; middelkoolstof- en gelegeerd staal zoals C45 of 42CrMo4 in assen en tandwielen.',
+        'Roestvast staal (rvs) bevat minstens zo’n 10,5% chroom, dat een dun, onzichtbaar oxidelaagje vormt dat het beschermt. 304 (1.4301 in de Europese nummering) is de gangbare soort; 316 (1.4401) bevat ook molybdeen en kan beter tegen chloriden: zout en veel reinigings- en desinfectiemiddelen. Daarom schrijven voedings- en farmafabrieken vaak 316 voor.\n\nRvs is duurder, lastiger te verspanen en kan toch corroderen: als putcorrosie (pitting, kleine diepe gaatjes) of in spleten, smalle kieren waar het oxidelaagje zich niet herstelt.',
+        'Aluminium weegt ongeveer een derde van staal (2.700 kg/m³) en is ongeveer een derde zo stijf. Legeringen als 6082 of 7075 kunnen in sterkte tippen aan gewoon constructiestaal. Het verspaant snel en roest niet.\n\nMaar het heeft geen vermoeiingsgrens, verliest sterkte naast lassen, en wordt aangetast door sterk alkalische reinigers zoals natronloog (caustic soda). Het oxidelaagje beschermt in neutrale omstandigheden, niet in sterke loog.',
+        'Gietijzer is ijzer met veel koolstof, in een vorm gegoten. Het is goedkoop, laat zich in complexe vormen gieten en dempt trillingen goed, dus het zit in machinebedden en pomphuizen, maar grijs gietijzer is bros.\n\nKunststoffen als PA (nylon), POM (acetaal) en PE-UHMW (polyetheen met ultrahoog moleculegewicht) worden gebruikt voor slijtstrips en geleidingen: licht en stil, maar veel minder stijf dan metaal. Onder een constante belasting vertonen ze kruip: ze blijven weken of maanden langzaam vervormen. Warmte versnelt dat.',
+        'Galvanische corrosie: zet twee verschillende metalen in een natte omgeving tegen elkaar en ze vormen een batterij. Het minder edele metaal, dat makkelijker elektronen afstaat, corrodeert snel: aluminium of zink tegen rvs bijvoorbeeld.\n\nOp locatie zie je wit poeder rond rvs-bouten in een aluminium frame. De oplossing is de stroomkring onderbreken: isolerende ringen en bussen, kit, of het droog houden. De scherpe vraag: welke metalen raken elkaar hier, en wordt het nat?',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Een voedingsklant kiest het framemateriaal voor een nieuwe machine die dagelijks nat wordt gereinigd met gechloreerd schuim en soms met natronloog. Geverfd koolstofstaal: verfschilfers kunnen in het product komen, niet acceptabel in de productzone. Aluminium: licht, maar loog tast het aan.\n\nRvs 304: gangbaar, maar chloriden in het schuim kunnen op den duur putcorrosie geven. Rvs 316: beter tegen chloriden, maar merkbaar duurder dan 304 (het verschil beweegt mee met de nikkel- en molybdeenprijs). De engineer kiest 316 in de spatzone en 304 voor de delen die ver van het product zitten. Voor de kunststof geleiders en slijtstrips legt de module Spuitgieten uit hoe kunststoffen zich gedragen.',
+      },
     },
     {
       id: 'eng.mechanics.heattreat',
@@ -986,22 +1845,16 @@ export default {
       pre: [
         {
           q: 'Een as van koolstofstaal met een middelhoog koolstofgehalte wordt roodgloeiend verhit en dan in water afgeschrikt. Wat gebeurt er?',
-          options: ['Hij wordt zacht en makkelijk te verspanen', 'Er verandert niks; alleen langzaam afkoelen telt', 'Hij wordt roestvast aan het oppervlak', 'Hij wordt heel hard en bros'],
+          options: [
+            'Hij wordt zacht en makkelijk te verspanen',
+            'Er verandert niks; alleen langzaam afkoelen telt',
+            'Hij wordt roestvast aan het oppervlak',
+            'Hij wordt heel hard en bros',
+          ],
           answer: 'Hij wordt heel hard en bros',
           why: 'Snel afkoelen vanaf de hardingstemperatuur legt een harde, brosse structuur vast; daarna moet hij worden ontlaten.',
         },
       ],
-      teach: [
-        'Hardheid is de weerstand van een materiaal tegen indrukken. Een hardheidsmeter drukt een harde kogel, diamant of kegel in het oppervlak en meet de indruk. Drie gangbare schalen: Brinell (HB) voor zachter staal en gietwerk, Vickers (HV) voor elk materiaal en dunne lagen, Rockwell C (HRC) voor gehard staal.\n\nGewoon constructiestaal zit rond 120 HB; gehard gereedschapsstaal op 60 HRC of meer. Hardheid loopt op met sterkte en slijtvastheid, en de meting is snel en goedkoop, dus een veelgebruikte ingangscontrole.',
-        'Staal met genoeg koolstof, ruwweg 0,3% of meer, kun je harden. Verhit het tot grofweg 800 à 900 °C, tot de inwendige structuur verandert, en koel het dan heel snel af. Dat snelle afkoelen heet afschrikken: het onderdeel in water, olie of een polymeeroplossing dompelen. Het staal wordt heel hard, maar ook bros.\n\nAfschrikken geeft ook vervorming (distortion) en soms hardingsscheuren, vooral bij scherpe hoeken en plotselinge diktesprongen.',
-        'Daarna volgt ontlaten: opnieuw verwarmen tot meestal 150 à 650 °C, waarmee je wat hardheid inlevert voor taaiheid (toughness), het vermogen een klap op te vangen zonder te scheuren. Laag ontlaten houdt het hard (gereedschap); hoog ontlaten maakt het taai (assen).\n\nHarden en ontlaten samen geven assen, tandwielen en gereedschappen hun eigenschappen; harden met hoog ontlaten heet veredelen. Een afgeschrikt onderdeel dat nooit ontlaten wordt, kan vanzelf scheuren, soms dagen later.',
-        'Gloeien doet het omgekeerde: verhitten en dan langzaam afkoelen maakt staal zacht en makkelijk te verspanen of te vervormen. Spanningsarmgloeien is een mildere behandeling, voor staal meestal rond 550 à 650 °C, die inwendige spanningen weghaalt na lassen of voorbewerken, zodat onderdelen later niet trekken (krom gaan). De module Lassen en verbinden legt uit wat lashitte met het staal doet.\n\nJe ziet dat het nodig was als een gelast frame na het verspanen beweegt: de spanningen die het lassen erin heeft gezet, komen vrij als er materiaal weggaat.',
-        'Oppervlakteharden geeft een harde huid op een taaie kern: inzetharden (koolstof in het oppervlak brengen bij zo’n 900 °C, dan afschrikken), nitreren (stikstof in het oppervlak bij zo’n 500 °C, weinig vervorming) en inductieharden (alleen het oppervlak verhitten met een elektrische spoel, dan afschrikken). Tandwielen en lagerzittingen worden zo behandeld.\n\nEen tekeningnotitie als “58–62 HRC, hardingsdiepte 0,8–1,2 mm” is een eis om te controleren, geen versiering. De scherpe vraag aan een leverancier: “Laat me het hardheidsverloop en de ovenregistratie van deze partij zien.”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Tandwielen van een nieuwe leverancier slijten binnen een paar weken. Op de tekening staat “ingezet en gehard, 58–62 HRC, hardingsdiepte 0,8–1,2 mm”. De ingangscontrole meet 48 HRC aan het oppervlak.\n\nMogelijke oorzaken: het inzetten is overgeslagen of te kort geweest, het oppervlak heeft in de oven koolstof verloren, of het afschrikken ging te langzaam. Acties: de voorraad blokkeren, één tandwiel doorzagen en het hardheidsverloop in HV van het oppervlak naar binnen meten om de echte hardingsdiepte te zien, en de leverancier om de ovenregistratie en het warmtebehandelingscertificaat van die partij vragen.',
-      },
       said: 'Wat engineers zeggen: “Op tekening 58 tot 62 HRC, wij meten 48. Met 48 is dat tandwiel gewoon zacht; dat gaat nooit lang mee. Zaag er eentje door en check de hardingsdiepte.”',
       recall: [
         {
@@ -1012,19 +1865,34 @@ export default {
         },
         {
           q: 'Waarom wordt staal na het afschrikken ontlaten?',
-          options: ['Om het nog harder te maken, want afschrikken alleen laat het zacht', 'Om taaiheid terug te winnen, want afgeschrikt staal is te bros', 'Om de walshuid van het oppervlak te halen voor het verven', 'Om het oppervlak roestvast te maken zodat het buiten niet roest'],
+          options: [
+            'Om het nog harder te maken, want afschrikken alleen laat het zacht',
+            'Om taaiheid terug te winnen, want afgeschrikt staal is te bros',
+            'Om de walshuid van het oppervlak te halen voor het verven',
+            'Om het oppervlak roestvast te maken zodat het buiten niet roest',
+          ],
           answer: 'Om taaiheid terug te winnen, want afgeschrikt staal is te bros',
           why: 'Ontlaten ruilt wat hardheid in voor taaiheid.',
         },
         {
           q: 'Een gelast stalen frame trekt krom nadat het is verspaand. Welke stap vóór het verspanen had dat het waarschijnlijkst voorkomen?',
-          options: ['Het frame verven voor het verspanen', 'Spanningsarmgloeien na het lassen', 'Het frame afschrikken in koud water', 'Een hardheidsmeting op elk van de lassen'],
+          options: [
+            'Het frame verven voor het verspanen',
+            'Spanningsarmgloeien na het lassen',
+            'Het frame afschrikken in koud water',
+            'Een hardheidsmeting op elk van de lassen',
+          ],
           answer: 'Spanningsarmgloeien na het lassen',
           why: 'Lassen laat inwendige spanningen achter; verspanen laat ze los en het onderdeel trekt. Spanningsarmgloeien haalt ze eerst weg.',
         },
         {
           q: 'Welke behandeling geeft een hard oppervlak op een taaie kern?',
-          options: ['Gloeien: verwarmen en langzaam afkoelen zodat het hele deel zacht wordt', 'Oppervlakteharden, zoals inzetharden of inductieharden', 'Spanningsarmgloeien rond 600 °C na lassen of verspanen', 'Verzinken: het deel in een bad met gesmolten zink dompelen'],
+          options: [
+            'Gloeien: verwarmen en langzaam afkoelen zodat het hele deel zacht wordt',
+            'Oppervlakteharden, zoals inzetharden of inductieharden',
+            'Spanningsarmgloeien rond 600 °C na lassen of verspanen',
+            'Verzinken: het deel in een bad met gesmolten zink dompelen',
+          ],
           answer: 'Oppervlakteharden, zoals inzetharden of inductieharden',
           why: 'Oppervlakteharden hardt alleen de buitenlaag, de kern blijft taai.',
         },
@@ -1041,13 +1909,42 @@ export default {
       },
       sayIt: 'Leg een inkoper in 60 seconden uit wat harden en ontlaten doen, en waarom een warmtebehandeling op een tekening ertoe doet.',
       terms: [
-        { term: 'Hardheid', def: 'Weerstand tegen indrukken, gemeten op de schaal van Brinell (HB), Vickers (HV) of Rockwell C (HRC).' },
-        { term: 'Afschrikken', def: 'Heet staal heel snel afkoelen in water, olie of polymeer om het te harden; daarna is het hard maar bros.' },
-        { term: 'Ontlaten', def: 'Afgeschrikt staal opnieuw verwarmen tot 150–650 °C om wat hardheid in te ruilen voor taaiheid.' },
-        { term: 'Gloeien', def: 'Staal verhitten en langzaam laten afkoelen om het zacht en makkelijk bewerkbaar te maken.' },
-        { term: 'Spanningsarmgloeien', def: 'Een milde warmtebehandeling die inwendige spanningen weghaalt na lassen of voorbewerken.' },
-        { term: 'Oppervlakteharden', def: 'Alleen de buitenlaag harden: inzetharden, nitreren of inductieharden.' },
+        {
+          term: 'Hardheid',
+          def: 'Weerstand tegen indrukken, gemeten op de schaal van Brinell (HB), Vickers (HV) of Rockwell C (HRC).',
+        },
+        {
+          term: 'Afschrikken',
+          def: 'Heet staal heel snel afkoelen in water, olie of polymeer om het te harden; daarna is het hard maar bros.',
+        },
+        {
+          term: 'Ontlaten',
+          def: 'Afgeschrikt staal opnieuw verwarmen tot 150–650 °C om wat hardheid in te ruilen voor taaiheid.',
+        },
+        {
+          term: 'Gloeien',
+          def: 'Staal verhitten en langzaam laten afkoelen om het zacht en makkelijk bewerkbaar te maken.',
+        },
+        {
+          term: 'Spanningsarmgloeien',
+          def: 'Een milde warmtebehandeling die inwendige spanningen weghaalt na lassen of voorbewerken.',
+        },
+        {
+          term: 'Oppervlakteharden',
+          def: 'Alleen de buitenlaag harden: inzetharden, nitreren of inductieharden.',
+        },
       ],
+      teach: [
+        'Hardheid is de weerstand van een materiaal tegen indrukken. Een hardheidsmeter drukt een harde kogel, diamant of kegel in het oppervlak en meet de indruk. Drie gangbare schalen: Brinell (HB) voor zachter staal en gietwerk, Vickers (HV) voor elk materiaal en dunne lagen, Rockwell C (HRC) voor gehard staal.\n\nGewoon constructiestaal zit rond 120 HB; gehard gereedschapsstaal op 60 HRC of meer. Hardheid loopt op met sterkte en slijtvastheid, en de meting is snel en goedkoop, dus een veelgebruikte ingangscontrole.',
+        'Staal met genoeg koolstof, ruwweg 0,3% of meer, kun je harden. Verhit het tot grofweg 800 à 900 °C, tot de inwendige structuur verandert, en koel het dan heel snel af. Dat snelle afkoelen heet afschrikken: het onderdeel in water, olie of een polymeeroplossing dompelen. Het staal wordt heel hard, maar ook bros.\n\nAfschrikken geeft ook vervorming (distortion) en soms hardingsscheuren, vooral bij scherpe hoeken en plotselinge diktesprongen.',
+        'Daarna volgt ontlaten: opnieuw verwarmen tot meestal 150 à 650 °C, waarmee je wat hardheid inlevert voor taaiheid (toughness), het vermogen een klap op te vangen zonder te scheuren. Laag ontlaten houdt het hard (gereedschap); hoog ontlaten maakt het taai (assen).\n\nHarden en ontlaten samen geven assen, tandwielen en gereedschappen hun eigenschappen; harden met hoog ontlaten heet veredelen. Een afgeschrikt onderdeel dat nooit ontlaten wordt, kan vanzelf scheuren, soms dagen later.',
+        'Gloeien doet het omgekeerde: verhitten en dan langzaam afkoelen maakt staal zacht en makkelijk te verspanen of te vervormen. Spanningsarmgloeien is een mildere behandeling, voor staal meestal rond 550 à 650 °C, die inwendige spanningen weghaalt na lassen of voorbewerken, zodat onderdelen later niet trekken (krom gaan). De module Lassen en verbinden legt uit wat lashitte met het staal doet.\n\nJe ziet dat het nodig was als een gelast frame na het verspanen beweegt: de spanningen die het lassen erin heeft gezet, komen vrij als er materiaal weggaat.',
+        'Oppervlakteharden geeft een harde huid op een taaie kern: inzetharden (koolstof in het oppervlak brengen bij zo’n 900 °C, dan afschrikken), nitreren (stikstof in het oppervlak bij zo’n 500 °C, weinig vervorming) en inductieharden (alleen het oppervlak verhitten met een elektrische spoel, dan afschrikken). Tandwielen en lagerzittingen worden zo behandeld.\n\nEen tekeningnotitie als “58–62 HRC, hardingsdiepte 0,8–1,2 mm” is een eis om te controleren, geen versiering. De scherpe vraag aan een leverancier: “Laat me het hardheidsverloop en de ovenregistratie van deze partij zien.”',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Tandwielen van een nieuwe leverancier slijten binnen een paar weken. Op de tekening staat “ingezet en gehard, 58–62 HRC, hardingsdiepte 0,8–1,2 mm”. De ingangscontrole meet 48 HRC aan het oppervlak.\n\nMogelijke oorzaken: het inzetten is overgeslagen of te kort geweest, het oppervlak heeft in de oven koolstof verloren, of het afschrikken ging te langzaam. Acties: de voorraad blokkeren, één tandwiel doorzagen en het hardheidsverloop in HV van het oppervlak naar binnen meten om de echte hardingsdiepte te zien, en de leverancier om de ovenregistratie en het warmtebehandelingscertificaat van die partij vragen.',
+      },
     },
     {
       id: 'eng.mechanics.designation',
@@ -1056,24 +1953,16 @@ export default {
       pre: [
         {
           q: 'Een tekening vraagt om S355J2+N. Wat zegt de “+N”?',
-          options: ['Dat het staal stikstof bevat', 'Dat het vernikkeld moet zijn', 'De leveringstoestand: normaalgegloeid', 'Dat het een nieuwe soort is, van na 2019'],
+          options: [
+            'Dat het staal stikstof bevat',
+            'Dat het vernikkeld moet zijn',
+            'De leveringstoestand: normaalgegloeid',
+            'Dat het een nieuwe soort is, van na 2019',
+          ],
           answer: 'De leveringstoestand: normaalgegloeid',
           why: 'Na het plusteken komt de leveringstoestand; N betekent normaalgegloeid, een warmtebehandeling die een gelijkmatige, fijne structuur geeft.',
         },
       ],
-      teach: [
-        'EN 10027-1 legt vast hoe Europese staalnamen zijn opgebouwd. Staal dat naar gebruik heet, begint met een letter: S constructiestaal, E machinestaal, P voor drukapparatuur. Het getal is de minimale vloeigrens in MPa voor de dunste producten: S355, P265.\n\nDaarna volgt de kwaliteitsklasse (quality grade): JR, J0, J2 of K2 voor de kerfslagproef. Na een plusteken komt de leveringstoestand (delivery condition), hoe het staal geleverd wordt: +N normaalgegloeid, +AR walsruw, +QT veredeld (gehard en ontlaten).',
-        'Staal dat naar samenstelling heet, vertelt wat erin zit. Ongelegeerd: C45 is koolstofstaal met 0,45% koolstof. Laaggelegeerd: 42CrMo4 heeft 0,42% koolstof; de 4 hoort bij chroom, gedeeld door een factor 4: zo’n 1% chroom, plus wat molybdeen. De factor is 4 voor Cr, Ni, Mn en Si, 10 voor Mo, V en Cu, 100 voor P, S en N.\n\nHooggelegeerd begint met X: X5CrNi18-10 heeft 0,05% koolstof, 18% chroom, 10% nikkel, gewoon in procenten.',
-        'EN 10027-2 geeft elk staal een materiaalnummer: 1.0577 voor S355J2, 1.7225 voor 42CrMo4, 1.4301 voor X5CrNi18-10, dat de Amerikanen 304 noemen. Het nummer is kort, eenduidig en makkelijk te zoeken in een voorraadsysteem.\n\nAmerikaanse namen zoals AISI 4140 of 316L hoor je veel op de vloer. 4140 ligt dicht bij 42CrMo4, maar dichtbij is niet gelijk: samenstellingsgrenzen en beproevingseisen verschillen.',
-        'Aluminium heeft een eigen systeem: EN AW-6082 is een kneedlegering (AW) uit de 6000-serie, aluminium met magnesium en silicium. De toestandsaanduiding erachter zegt hoe het behandeld is: O gegloeid en zacht, T6 oplosgegloeid en kunstmatig verouderd, de sterke toestand.\n\nLassen maakt T6 plaatselijk kapot: naast de las kan de legering een groot deel van haar sterkte verliezen. De module Lassen en verbinden legt de warmte-beïnvloede zone (HAZ) uit.',
-        'Naam, nummer en toestand horen bij elkaar. 42CrMo4 gegloeid en 42CrMo4+QT zijn hetzelfde staal, maar het eerste is zacht om te verspanen en het tweede heeft grofweg anderhalf keer de vloeigrens, of meer.\n\nEen veelgemaakte fout: op de order staat alleen “42CrMo4”, en de staalhandel levert wat er in de stelling ligt. En S355 haalt 355 MPa alleen tot 16 mm dik; bij 16 tot 40 mm is het minimum 345. De scherpe vraag: “Soort, toestand en maat: staan ze alle drie op de order?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Op een tekening voor een aandrijfas staat: “42CrMo4+QT (1.7225), Ø80”. Om kosten en levertijd te besparen, biedt een staalhandel “AISI 4140, gegloeid, Ø80” uit voorraad aan. Voor deze maat geeft de norm 42CrMo4+QT een treksterkte van 900 tot 1.100 MPa.',
-        ask: 'Wat betekent elk deel van de naam op de tekening, en wat is er mis met het aanbod?',
-        reveal: '42: 0,42% koolstof; Cr met 4 / 4 = zo’n 1% chroom; Mo: molybdeen; +QT: veredeld; 1.7225: het materiaalnummer.\n\nHet aanbod komt qua samenstelling dichtbij, maar gegloeid betekent zacht: onder de 900 MPa waarvoor de as is ontworpen, met een veel lagere vloeigrens. Of de werkplaats laat het harden en ontlaten met een certificaat, of hij bestelt 42CrMo4+QT. Engineering keurt elke vervanging schriftelijk goed.',
-      },
       said: 'Wat engineers zeggen: “4140 gegloeid is geen 42CrMo4 veredeld. Zelfde familie, een stuk slapper. Naar de harderij ermee, of niet gebruiken.”',
       recall: [
         {
@@ -1094,13 +1983,23 @@ export default {
         },
         {
           q: 'Wat betekent “+QT” achter een staalnaam?',
-          options: ['Veredeld: gehard en ontlaten', 'Kwaliteit getest door een derde partij', 'Snel draaibaar, een automatenstaal', 'Kwarthard, een toestand zoals bij aluminium'],
+          options: [
+            'Veredeld: gehard en ontlaten',
+            'Kwaliteit getest door een derde partij',
+            'Snel draaibaar, een automatenstaal',
+            'Kwarthard, een toestand zoals bij aluminium',
+          ],
           answer: 'Veredeld: gehard en ontlaten',
           why: 'QT (quenched and tempered) is de leveringstoestand veredeld: gehard en daarna ontlaten voor taaiheid.',
         },
         {
           q: 'Wat vertelt de naam X2CrNiMo17-12-2 je?',
-          options: ['Een laaggelegeerd staal met 2% koolstof, 17% nikkel en wat chroom', 'Een gereedschapsstaal om mee te snijden, gehard tot 17 HRC', 'Een aluminiumlegering uit de 2000-serie', 'Een roestvast staal: 17% chroom, 12% nikkel, 2% molybdeen'],
+          options: [
+            'Een laaggelegeerd staal met 2% koolstof, 17% nikkel en wat chroom',
+            'Een gereedschapsstaal om mee te snijden, gehard tot 17 HRC',
+            'Een aluminiumlegering uit de 2000-serie',
+            'Een roestvast staal: 17% chroom, 12% nikkel, 2% molybdeen',
+          ],
           answer: 'Een roestvast staal: 17% chroom, 12% nikkel, 2% molybdeen',
           why: 'X staat voor hooggelegeerd staal met gewone procenten; de 2 vooraan is 0,02% koolstof. Het is 1.4404, bekend als 316L.',
         },
@@ -1117,12 +2016,40 @@ export default {
       },
       sayIt: 'Leg een inkoper in 60 seconden uit hoe je een staalnaam als S355J2+N of 42CrMo4+QT leest.',
       terms: [
-        { term: 'EN 10027', def: 'De Europese norm voor staalnamen (deel 1) en materiaalnummers (deel 2).' },
-        { term: 'Kwaliteitsklasse', def: 'De letters na het vloeigrensgetal van constructiestaal, zoals JR of J2, die de kerfslagproef vastleggen.' },
-        { term: 'Leveringstoestand', def: 'Hoe het staal geleverd wordt, na een plusteken: +N normaalgegloeid, +AR walsruw, +QT veredeld.' },
-        { term: 'Materiaalnummer', def: 'Het EN 10027-2-nummer van een staal, zoals 1.7225 voor 42CrMo4.' },
-        { term: 'Toestandsaanduiding', def: 'De letters na een aluminiumlegering, zoals O of T6, die zeggen hoe ze behandeld is.' },
+        {
+          term: 'EN 10027',
+          def: 'De Europese norm voor staalnamen (deel 1) en materiaalnummers (deel 2).',
+        },
+        {
+          term: 'Kwaliteitsklasse',
+          def: 'De letters na het vloeigrensgetal van constructiestaal, zoals JR of J2, die de kerfslagproef vastleggen.',
+        },
+        {
+          term: 'Leveringstoestand',
+          def: 'Hoe het staal geleverd wordt, na een plusteken: +N normaalgegloeid, +AR walsruw, +QT veredeld.',
+        },
+        {
+          term: 'Materiaalnummer',
+          def: 'Het EN 10027-2-nummer van een staal, zoals 1.7225 voor 42CrMo4.',
+        },
+        {
+          term: 'Toestandsaanduiding',
+          def: 'De letters na een aluminiumlegering, zoals O of T6, die zeggen hoe ze behandeld is.',
+        },
       ],
+      teach: [
+        'EN 10027-1 legt vast hoe Europese staalnamen zijn opgebouwd. Staal dat naar gebruik heet, begint met een letter: S constructiestaal, E machinestaal, P voor drukapparatuur. Het getal is de minimale vloeigrens in MPa voor de dunste producten: S355, P265.\n\nDaarna volgt de kwaliteitsklasse (quality grade): JR, J0, J2 of K2 voor de kerfslagproef. Na een plusteken komt de leveringstoestand (delivery condition), hoe het staal geleverd wordt: +N normaalgegloeid, +AR walsruw, +QT veredeld (gehard en ontlaten).',
+        'Staal dat naar samenstelling heet, vertelt wat erin zit. Ongelegeerd: C45 is koolstofstaal met 0,45% koolstof. Laaggelegeerd: 42CrMo4 heeft 0,42% koolstof; de 4 hoort bij chroom, gedeeld door een factor 4: zo’n 1% chroom, plus wat molybdeen. De factor is 4 voor Cr, Ni, Mn en Si, 10 voor Mo, V en Cu, 100 voor P, S en N.\n\nHooggelegeerd begint met X: X5CrNi18-10 heeft 0,05% koolstof, 18% chroom, 10% nikkel, gewoon in procenten.',
+        'EN 10027-2 geeft elk staal een materiaalnummer: 1.0577 voor S355J2, 1.7225 voor 42CrMo4, 1.4301 voor X5CrNi18-10, dat de Amerikanen 304 noemen. Het nummer is kort, eenduidig en makkelijk te zoeken in een voorraadsysteem.\n\nAmerikaanse namen zoals AISI 4140 of 316L hoor je veel op de vloer. 4140 ligt dicht bij 42CrMo4, maar dichtbij is niet gelijk: samenstellingsgrenzen en beproevingseisen verschillen.',
+        'Aluminium heeft een eigen systeem: EN AW-6082 is een kneedlegering (AW) uit de 6000-serie, aluminium met magnesium en silicium. De toestandsaanduiding erachter zegt hoe het behandeld is: O gegloeid en zacht, T6 oplosgegloeid en kunstmatig verouderd, de sterke toestand.\n\nLassen maakt T6 plaatselijk kapot: naast de las kan de legering een groot deel van haar sterkte verliezen. De module Lassen en verbinden legt de warmte-beïnvloede zone (HAZ) uit.',
+        'Naam, nummer en toestand horen bij elkaar. 42CrMo4 gegloeid en 42CrMo4+QT zijn hetzelfde staal, maar het eerste is zacht om te verspanen en het tweede heeft grofweg anderhalf keer de vloeigrens, of meer.\n\nEen veelgemaakte fout: op de order staat alleen “42CrMo4”, en de staalhandel levert wat er in de stelling ligt. En S355 haalt 355 MPa alleen tot 16 mm dik; bij 16 tot 40 mm is het minimum 345. De scherpe vraag: “Soort, toestand en maat: staan ze alle drie op de order?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Op een tekening voor een aandrijfas staat: “42CrMo4+QT (1.7225), Ø80”. Om kosten en levertijd te besparen, biedt een staalhandel “AISI 4140, gegloeid, Ø80” uit voorraad aan. Voor deze maat geeft de norm 42CrMo4+QT een treksterkte van 900 tot 1.100 MPa.',
+        ask: 'Wat betekent elk deel van de naam op de tekening, en wat is er mis met het aanbod?',
+        reveal: '42: 0,42% koolstof; Cr met 4 / 4 = zo’n 1% chroom; Mo: molybdeen; +QT: veredeld; 1.7225: het materiaalnummer.\n\nHet aanbod komt qua samenstelling dichtbij, maar gegloeid betekent zacht: onder de 900 MPa waarvoor de as is ontworpen, met een veel lagere vloeigrens. Of de werkplaats laat het harden en ontlaten met een certificaat, of hij bestelt 42CrMo4+QT. Engineering keurt elke vervanging schriftelijk goed.',
+      },
     },
     {
       id: 'eng.mechanics.selection',
@@ -1131,24 +2058,16 @@ export default {
       pre: [
         {
           q: 'Aluminium kost per kg een paar keer zoveel als constructiestaal. Kan een aluminium onderdeel toch de goedkopere keuze zijn?',
-          options: ['Ja, per stuk: minder massa, sneller verspanen', 'Nee: de prijs per kg beslist uiteindelijk altijd', 'Alleen als het gelast wordt in plaats van verspaand', 'Alleen voor onderdelen onder 100 gram'],
+          options: [
+            'Ja, per stuk: minder massa, sneller verspanen',
+            'Nee: de prijs per kg beslist uiteindelijk altijd',
+            'Alleen als het gelast wordt in plaats van verspaand',
+            'Alleen voor onderdelen onder 100 gram',
+          ],
           answer: 'Ja, per stuk: minder massa, sneller verspanen',
           why: 'Aluminium weegt zo’n derde van staal en verspaant veel sneller, dus de kosten per stuk kunnen lager uitvallen.',
         },
       ],
-      teach: [
-        'Materiaalkeuze begint bij de functie: sterkte, stijfheid, slijtage, corrosie, temperatuur, gewicht. Dan het proces: kan het in jouw werkplaats verspaand, gelast, omgevormd en warmtebehandeld worden? Dan de levering: standaardmaten, levertijd, meer dan één bron. Dan de kosten per stuk, niet per kg.\n\nDe methode van Michael Ashby, uit zijn boek over materiaalkeuze, rangschikt materialen op zulke combinaties, bijvoorbeeld sterkte per kg of stijfheid per euro.',
-        'Specifieke stijfheid (specific stiffness), E gedeeld door dichtheid, is bijna gelijk voor staal, aluminium en titaan: zo’n 26 GPa per 1.000 kg/m³. Voor een trekstaaf geeft aluminium dus geen gewichtswinst bij gelijke stijfheid.\n\nBij buigen wel: stijfheid groeit met de dikte tot de derde, dus een aluminium plaat die zo’n 44% dikker is, evenaart staal bij ongeveer de helft van het gewicht. Vorm en belastingsgeval beslissen, niet het materiaal alleen.',
-        'Verspaanbaarheid is hoe makkelijk een materiaal snijdt: standtijd (tool life), snelheid, spanen. Automatenstaal (free-cutting steel) met toegevoegd zwavel, zoals 11SMnPb30, snijdt snel maar last slecht. Rvs 303 verspaant beter dan 304, maar is minder corrosiebestendig en niet bedoeld om te lassen.\n\nLasbaarheid is hoe makkelijk een staal zonder scheuren last; die daalt met koolstof- en legeringsgehalte. De module Lassen en verbinden legt het koolstofequivalent uit dat engineers daarvoor gebruiken.',
-        'Materiaalvervanging (substitution), het ene materiaal ruilen voor een ander in een bestaand onderdeel, is geliefd in kostenbesparingsprojecten. Controleer alle functies, niet alleen sterkte: stijfheid, vermoeiing, corrosie, temperatuur, slijtage, en de processen erna zoals warmtebehandeling, lasmethode en coating.\n\nEen equivalente soort uit een andere norm, zoals AISI 4140 voor 42CrMo4, ligt dichtbij maar is zelden gelijk. Behandel elke vervanging als een ontwerpwijziging.',
-        'In de automotive en andere gereguleerde sectoren moet de klant een materiaalwijziging goedkeuren, vaak via een nieuwe PPAP-indiening (production part approval process); de module Kwaliteit: de basis legt PPAP uit. Elders gaat het via engineering change control, met een proef waar een eigenschap kritisch is.\n\nExperts discussiëren over hoeveel testen genoeg is. Een degelijk minimum: vergelijk de datasheets per functie, doe de kritische proef, en leg de beslissing vast. De scherpe vraag: “Welke functies hebben we gecontroleerd, en wie heeft getekend?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een verspaande beugel is gemaakt van S355: 2,4 kg, staal à € 1,50 per kg, verspanen 12 minuten tegen een machine-uurtarief van € 80. Het voorstel: dezelfde vorm in aluminium EN AW-6082-T6. Die weegt 2,4 × 2.700 / 7.850 = 0,83 kg, à € 5,00 per kg, en verspaant in 6 minuten.',
-        ask: 'Wat kost elke versie per stuk, en wat moet je controleren voor de overstap?',
-        reveal: 'Staal: 2,4 × 1,50 = € 3,60 materiaal + 12 / 60 × 80 = € 16,00 verspanen = € 19,60. Aluminium: 0,83 × 5,00 = € 4,15 + 6 / 60 × 80 = € 8,00 = € 12,15. Aluminium is zo’n € 7,45 per stuk goedkoper.\n\nMaar het is bij dezelfde vorm een derde zo stijf, heeft geen vermoeiingsgrens, en moet geïsoleerd worden van rvs-bouten. Controleer doorbuiging, de lastwisselingen en corrosie, en keur het goed als ontwerpwijziging.',
-      },
       said: 'Wat engineers zeggen: “Goedkoper per stuk, prima. Laat me nu de doorbuiging en de vermoeiingscheck zien voordat het op de machine gaat.”',
       recall: [
         {
@@ -1169,13 +2088,23 @@ export default {
         },
         {
           q: 'Om sneller te verspanen stelt iemand rvs 303 voor in plaats van 316, voor delen in een natte reinigingszone die aan het frame gelast worden. Wat is het antwoord?',
-          options: ['Ja: 303 is hetzelfde staal, net goedkoper', 'Ja, als ze gepolijst worden', 'Alleen als de lassen geverfd worden', 'Nee: 303 roest sneller en last slechter'],
+          options: [
+            'Ja: 303 is hetzelfde staal, net goedkoper',
+            'Ja, als ze gepolijst worden',
+            'Alleen als de lassen geverfd worden',
+            'Nee: 303 roest sneller en last slechter',
+          ],
           answer: 'Nee: 303 roest sneller en last slechter',
           why: 'Het toegevoegde zwavel waardoor 303 goed snijdt, verlaagt de corrosiebestendigheid en de lasbaarheid.',
         },
         {
           q: 'Een kostenbesparingsteam wil een as omzetten van 42CrMo4+QT naar een goedkopere equivalente soort uit een andere norm. Hoe moet de wijziging lopen?',
-          options: ['De inkoper beslist, want de soorten zijn volgens de tabel equivalent', 'Productie probeert het eerst op één machine en beslist dan', 'Als ontwerpwijziging: functies checken, testen, goedkeuren', 'Er is niets nodig zolang de hardheid maar overeenkomt'],
+          options: [
+            'De inkoper beslist, want de soorten zijn volgens de tabel equivalent',
+            'Productie probeert het eerst op één machine en beslist dan',
+            'Als ontwerpwijziging: functies checken, testen, goedkeuren',
+            'Er is niets nodig zolang de hardheid maar overeenkomt',
+          ],
           answer: 'Als ontwerpwijziging: functies checken, testen, goedkeuren',
           why: 'Equivalente soorten liggen dichtbij, niet gelijk; een vervanging vraagt een review door engineering, proeven op kritische eigenschappen en goedkeuring door de klant waar dat moet.',
         },
@@ -1192,13 +2121,44 @@ export default {
       },
       sayIt: 'Leg een kostenbesparingsteam in 60 seconden uit wat je moet controleren voordat je een materiaal vervangt.',
       terms: [
-        { term: 'Specifieke stijfheid', def: 'E gedeeld door dichtheid; ongeveer gelijk voor staal, aluminium en titaan.' },
-        { term: 'Verspaanbaarheid', def: 'Hoe makkelijk een materiaal snijdt: standtijd, snelheid en spaanvorm.' },
-        { term: 'Lasbaarheid', def: 'Hoe makkelijk een materiaal zonder scheuren last; die daalt met koolstof- en legeringsgehalte.' },
-        { term: 'Materiaalvervanging', def: 'Het ene materiaal ruilen voor een ander in een bestaand onderdeel; behandeld als ontwerpwijziging.' },
-        { term: 'Equivalente soort', def: 'Een soort uit een andere norm met vergelijkbare eigenschappen, zoals AISI 4140 voor 42CrMo4; dichtbij maar zelden gelijk.' },
-        { term: 'PPAP', def: 'Production part approval process: de automotive-procedure om klantgoedkeuring te krijgen voor een nieuw of gewijzigd onderdeel.' },
+        {
+          term: 'Specifieke stijfheid',
+          def: 'E gedeeld door dichtheid; ongeveer gelijk voor staal, aluminium en titaan.',
+        },
+        {
+          term: 'Verspaanbaarheid',
+          def: 'Hoe makkelijk een materiaal snijdt: standtijd, snelheid en spaanvorm.',
+        },
+        {
+          term: 'Lasbaarheid',
+          def: 'Hoe makkelijk een materiaal zonder scheuren last; die daalt met koolstof- en legeringsgehalte.',
+        },
+        {
+          term: 'Materiaalvervanging',
+          def: 'Het ene materiaal ruilen voor een ander in een bestaand onderdeel; behandeld als ontwerpwijziging.',
+        },
+        {
+          term: 'Equivalente soort',
+          def: 'Een soort uit een andere norm met vergelijkbare eigenschappen, zoals AISI 4140 voor 42CrMo4; dichtbij maar zelden gelijk.',
+        },
+        {
+          term: 'PPAP',
+          def: 'Production part approval process: de automotive-procedure om klantgoedkeuring te krijgen voor een nieuw of gewijzigd onderdeel.',
+        },
       ],
+      teach: [
+        'Materiaalkeuze begint bij de functie: sterkte, stijfheid, slijtage, corrosie, temperatuur, gewicht. Dan het proces: kan het in jouw werkplaats verspaand, gelast, omgevormd en warmtebehandeld worden? Dan de levering: standaardmaten, levertijd, meer dan één bron. Dan de kosten per stuk, niet per kg.\n\nDe methode van Michael Ashby, uit zijn boek over materiaalkeuze, rangschikt materialen op zulke combinaties, bijvoorbeeld sterkte per kg of stijfheid per euro.',
+        'Specifieke stijfheid (specific stiffness), E gedeeld door dichtheid, is bijna gelijk voor staal, aluminium en titaan: zo’n 26 GPa per 1.000 kg/m³. Voor een trekstaaf geeft aluminium dus geen gewichtswinst bij gelijke stijfheid.\n\nBij buigen wel: stijfheid groeit met de dikte tot de derde, dus een aluminium plaat die zo’n 44% dikker is, evenaart staal bij ongeveer de helft van het gewicht. Vorm en belastingsgeval beslissen, niet het materiaal alleen.',
+        'Verspaanbaarheid is hoe makkelijk een materiaal snijdt: standtijd (tool life), snelheid, spanen. Automatenstaal (free-cutting steel) met toegevoegd zwavel, zoals 11SMnPb30, snijdt snel maar last slecht. Rvs 303 verspaant beter dan 304, maar is minder corrosiebestendig en niet bedoeld om te lassen.\n\nLasbaarheid is hoe makkelijk een staal zonder scheuren last; die daalt met koolstof- en legeringsgehalte. De module Lassen en verbinden legt het koolstofequivalent uit dat engineers daarvoor gebruiken.',
+        'Materiaalvervanging (substitution), het ene materiaal ruilen voor een ander in een bestaand onderdeel, is geliefd in kostenbesparingsprojecten. Controleer alle functies, niet alleen sterkte: stijfheid, vermoeiing, corrosie, temperatuur, slijtage, en de processen erna zoals warmtebehandeling, lasmethode en coating.\n\nEen equivalente soort uit een andere norm, zoals AISI 4140 voor 42CrMo4, ligt dichtbij maar is zelden gelijk. Behandel elke vervanging als een ontwerpwijziging.',
+        'In de automotive en andere gereguleerde sectoren moet de klant een materiaalwijziging goedkeuren, vaak via een nieuwe PPAP-indiening (production part approval process); de module Kwaliteit: de basis legt PPAP uit. Elders gaat het via engineering change control, met een proef waar een eigenschap kritisch is.\n\nExperts discussiëren over hoeveel testen genoeg is. Een degelijk minimum: vergelijk de datasheets per functie, doe de kritische proef, en leg de beslissing vast. De scherpe vraag: “Welke functies hebben we gecontroleerd, en wie heeft getekend?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Een verspaande beugel is gemaakt van S355: 2,4 kg, staal à € 1,50 per kg, verspanen 12 minuten tegen een machine-uurtarief van € 80. Het voorstel: dezelfde vorm in aluminium EN AW-6082-T6. Die weegt 2,4 × 2.700 / 7.850 = 0,83 kg, à € 5,00 per kg, en verspaant in 6 minuten.',
+        ask: 'Wat kost elke versie per stuk, en wat moet je controleren voor de overstap?',
+        reveal: 'Staal: 2,4 × 1,50 = € 3,60 materiaal + 12 / 60 × 80 = € 16,00 verspanen = € 19,60. Aluminium: 0,83 × 5,00 = € 4,15 + 6 / 60 × 80 = € 8,00 = € 12,15. Aluminium is zo’n € 7,45 per stuk goedkoper.\n\nMaar het is bij dezelfde vorm een derde zo stijf, heeft geen vermoeiingsgrens, en moet geïsoleerd worden van rvs-bouten. Controleer doorbuiging, de lastwisselingen en corrosie, en keur het goed als ontwerpwijziging.',
+      },
     },
   ],
 };

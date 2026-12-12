@@ -36,6 +36,9 @@
     "eng.gridplanning.loadflow#r1": "173 A current sum (3 MVA / (1.73 x 10 kV)), now: how much of a common MV cable's rating a 3 MVA connection at 10 kV takes (a good half of 250 to 300 A)",
     "eng.gridplanning.storage#r1": "200 kWh energy sum (50 kW x 4 hours), now: what a four-hour evening peak asks of a battery (enough MWh, not only enough MW)",
     "eng.gridplanning.investment#r0": "2033 minus 8 years = 2025 start-year sum, now: how the latest start year follows (count back from the ready date with the lead time)",
-    "eng.gridplanning.execution#r0": "8 x 3 x 45 = 1,080 jobs sum, now: what sets how many jobs a preparation team finishes per year (people, jobs per week and working weeks, less rework)"
+    "eng.gridplanning.execution#r0": "8 x 3 x 45 = 1,080 jobs sum, now: what sets how many jobs a preparation team finishes per year (people, jobs per week and working weeks, less rework)",
+    "eng.mechanics.forces#r1": "60 Nm moment sum (150 N x 0.4 m), now: what a wrench twice as long does for the same moment (about half the force)",
+    "eng.mechanics.forces#r2": "3 kN support sum (6 kN / 2), now: how a load close to one support shifts the support forces (that support carries almost all of it)",
+    "eng.mechanics.stress#r1": "3 mm elongation sum (210 MPa / 210,000 x 3,000 mm), now: what it tells you when a steel bar springs back to its old length after loading (the stress stayed in the elastic range)"
   }
 }
