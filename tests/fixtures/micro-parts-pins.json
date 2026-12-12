@@ -1258,6 +1258,99 @@
       "change",
       "questions",
       "example"
+    ],
+    "pm.analyse.funnel": [
+      "phase",
+      "funnel",
+      "fishbone",
+      "whys"
+    ],
+    "pm.analyse.choose": [
+      "notes",
+      "matrix",
+      "depth",
+      "timebox"
+    ],
+    "pm.analyse.delivery": [
+      "light",
+      "risks",
+      "fitgap",
+      "gate"
+    ],
+    "pm.analyse.outside": [
+      "system",
+      "several",
+      "outside",
+      "accept"
+    ],
+    "pm.analyse.pareto": [
+      "chart",
+      "build",
+      "vital",
+      "knee"
+    ],
+    "pm.analyse.split": [
+      "categories",
+      "build",
+      "stratify"
+    ],
+    "pm.analyse.weighted": [
+      "unit",
+      "weigh",
+      "second",
+      "flat"
+    ],
+    "pm.analyse.rescope": [
+      "narrow",
+      "goal",
+      "people",
+      "flat"
+    ],
+    "pm.analyse.hypothesis": [
+      "hypothesis",
+      "two",
+      "proof",
+      "lists"
+    ],
+    "pm.analyse.evidence": [
+      "compare",
+      "scatter",
+      "median",
+      "shift"
+    ],
+    "pm.analyse.traps": [
+      "third",
+      "onoff",
+      "pvalue",
+      "expert"
+    ],
+    "pm.analyse.tollgate": [
+      "burden",
+      "trial",
+      "uncertainty",
+      "hippo"
+    ],
+    "pm.analyse.valueadd": [
+      "classes",
+      "calc",
+      "care"
+    ],
+    "pm.analyse.waiting": [
+      "mostly",
+      "rank",
+      "batch",
+      "cap"
+    ],
+    "pm.analyse.constraint": [
+      "find",
+      "kingman",
+      "lift",
+      "expert"
+    ],
+    "pm.analyse.future": [
+      "local",
+      "space",
+      "case"
     ]
   }
 }

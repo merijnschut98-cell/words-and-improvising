@@ -30,7 +30,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.funnel",
-        "quote": "Onderin staan de aangetoonde oorzaken: daarvan heb je laten zien dat het effect de oorzaak volgt."
+        "quote": "Onderin de aangetoonde oorzaken: daarvan heb je laten zien dat het effect de oorzaak volgt."
       },
       "kind": "match",
       "q": "Verbind elke stap van de trechter met zijn omschrijving.",
@@ -60,7 +60,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.funnel",
-        "quote": "Het visgraatdiagram (Ishikawa) zet het probleem in de kop en de mogelijke oorzaken op graten per categorie."
+        "quote": "Het probleem staat in de kop van een vis, de mogelijke oorzaken staan op graten, per categorie."
       },
       "q": "Welk gereedschap ordent mogelijke oorzaken per categorie rond het probleem?",
       "options": [
@@ -78,7 +78,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.choose",
-        "quote": "Vermenigvuldig score en gewicht en tel op per kandidaat."
+        "quote": "Vermenigvuldig score en gewicht, en tel op per kandidaat."
       },
       "q": "Twee uitkomsten scoren de kandidaat-oorzaken van late leveringen: leverbetrouwbaarheid (gewicht 6) en kosten van herwerk (gewicht 2). “Late ophaling” scoort 7 en 2, “fout adres” scoort 4 en 9. Welke kandidaat staat bovenaan?",
       "options": [
@@ -96,7 +96,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.choose",
-        "quote": "Groepeer dubbelingen en haal weg wat geen oorzaak is, zoals een oplossing in vermomming (“twee mensen erbij”)."
+        "quote": "Groepeer eerst de dubbelingen en haal weg wat geen oorzaak is, zoals een oplossing in vermomming (“twee mensen erbij”)."
       },
       "kind": "order",
       "q": "Zet de stappen van 30 notities naar een keuze in de goede volgorde.",
@@ -114,7 +114,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.choose",
-        "quote": "Snelle fix: als de oorzaak duidelijk is en de oplossing goedkoop en omkeerbaar, doe je haar en meet je."
+        "quote": "Is de oorzaak duidelijk en de oplossing goedkoop en omkeerbaar, dan doe je een snelle fix (quick fix) en meet je of het werkt."
       },
       "q": "Een kwartaaloverzicht gaat naar de klant met een verkeerde datumkolom. Niemand heeft er schade van, de oorzaak is bekend en de fix is een kleine, omkeerbare wijziging in het sjabloon. Wat kies je?",
       "options": [
@@ -132,7 +132,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.delivery",
-        "quote": "In DMAIC blijft Analyse licht en krijgt een andere vraag: niet “waarom faalt het proces”, maar “wat kan ons beletten op te leveren, en waar past de nieuwe oplossing niet op het proces dat ze moet dragen”."
+        "quote": "Niet “waarom faalt het proces?”, maar “wat kan ons beletten op te leveren, en waar past de nieuwe oplossing niet op het werk dat ze moet dragen?”."
       },
       "kind": "best",
       "q": "Een productielijn verhuist over acht weken naar een nieuwe hal. De fabrieksdirecteur wil Analyse overslaan. Wat is het beste antwoord?",
@@ -152,7 +152,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.delivery",
-        "quote": "Fit-gap: de nieuwe oplossing tegen de eisen en het huidige proces uit Measure: past, past na een aanpassing, of past niet."
+        "quote": "Bij fit-gap leg je de nieuwe oplossing naast de eisen en het huidige proces uit Measure."
       },
       "kind": "all",
       "q": "Welke dingen analyseer je bij een opleverproject, zoals een systeemovergang of verhuizing? Kies alle juiste.",
@@ -176,7 +176,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.outside",
-        "quote": "Just culture (Dekker) vraagt wat de fout waarschijnlijk maakte: een onduidelijk formulier, tijdsdruk, een scherm dat een veld verbergt."
+        "quote": "Just culture (Dekker) vraagt iets anders: wat maakte de fout waarschijnlijk?"
       },
       "q": "Een retour wordt in het rapport toegeschreven aan “vergissing van de planner”. Wat is volgens just culture de goede vervolgvraag?",
       "options": [
@@ -194,7 +194,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.outside",
-        "quote": "Ga eerst met het bewijs naar de eigenaar, onder vier ogen, met een vraag: “van wie is dit getal?” Dan naar de sponsor vóór de fasepoort, met de oorzaak en haar omvang, wat binnen de scope valt en opties met de kosten van elk: de scope wijzigen, de eigenaar vragen te handelen, of de grens accepteren."
+        "quote": "Ga eerst met het bewijs naar de eigenaar, onder vier ogen, met de vraag: “van wie is dit getal?”."
       },
       "kind": "best",
       "q": "Een aangetoonde oorzaak ligt in het beleid van een collega-manager van je sponsor. Wat is de beste eerste stap?",
@@ -214,7 +214,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.pareto",
-        "quote": "De staven geven het aantal per categorie; de lijn geeft het opgetelde percentage van links naar rechts, op een rechteras van 0 tot 100%."
+        "quote": "De lijn geeft het opgetelde percentage, van links naar rechts."
       },
       "kind": "gap",
       "q": "Vul het ontbrekende woord in.",
@@ -237,7 +237,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.pareto",
-        "quote": "Juran noemde de weinige categorieën die het meeste verlies veroorzaken “de vitale weinigen”, en de rest de triviale velen."
+        "quote": "Juran noemde de weinige categorieën die het meeste verlies veroorzaken “de vitale weinigen” (the vital few) en de rest de triviale velen."
       },
       "kind": "match",
       "q": "Verbind elk begrip van de pareto met zijn betekenis.",
@@ -268,7 +268,7 @@ export default {
       "variant": "pm.analyse.pareto#r0",
       "source": {
         "lesson": "pm.analyse.pareto",
-        "quote": "Na twee staven zit de lijn op 61%, na drie op 76%: daar buigt ze af, want de volgende staven voegen minder dan 12 procentpunt toe."
+        "quote": "Hier staat de lijn na twee staven op 61% en na drie op 76%, daarna voegt een staaf minder dan 12 procentpunt toe."
       },
       "q": "Een pareto van 80 klachten: de eerste twee staven, late levering en beschadigde goederen, hebben samen 56 klachten. Waar staat de opgetelde lijn na de tweede staaf, in procent?",
       "number": 70,
@@ -317,7 +317,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.split",
-        "quote": "Heb je vrije tekst, lees dan een steekproef van 30 records en bouw de categorieën uit wat je ziet; laat een tweede persoon tien records indelen om te controleren dat het eens is."
+        "quote": "Laat een tweede persoon tien records indelen om te controleren dat jullie het eens zijn."
       },
       "q": "Je bouwde zes categorieën voor een pareto uit een steekproef van 30 records met vrije tekst. Een tweede persoon deelt tien records in en zet er vier in een andere categorie dan jij. Wat doe je nu?",
       "options": [
@@ -335,7 +335,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.weighted",
-        "quote": "Een gewogen pareto vermenigvuldigt het aantal met het gemiddelde gewicht per geval (dagen, euro’s)."
+        "quote": "Een gewogen pareto vermenigvuldigt het aantal met het gemiddelde gewicht per geval, in dagen of euro’s."
       },
       "kind": "best",
       "q": "De sponsor wil minder herwerk in de uren van het team. Een pareto op aantal zet “verkeerd tarief” bovenaan, een op verloren uren “ontbrekende locatiegegevens”. Wat is de beste keuze?",
@@ -355,7 +355,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.weighted",
-        "quote": "Een “overig”-staaf boven de 10% verbergt categorieën: lees de records, benoem de terugkerende en tel opnieuw."
+        "quote": "Is de “overig”-staaf groter dan 10%, dan verbergt hij categorieën: lees de records, benoem wat terugkomt en tel opnieuw."
       },
       "kind": "all",
       "q": "Welke signalen laten je aan een pareto twijfelen? Kies alle juiste.",
@@ -397,7 +397,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.rescope",
-        "quote": "Een vlakke pareto, zonder vitale weinigen, wijst op het systeem: het proces als geheel, niet op een fout op een plek."
+        "quote": "wijst op het systeem: het proces als geheel, niet op een fout op één plek."
       },
       "q": "Na Analyse zijn zes staven 14 tot 20% en is geen knik te zien. Wat adviseer je de sponsor?",
       "options": [
@@ -415,7 +415,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.hypothesis",
-        "quote": "In DMAIC is een oorzaak in Analyse een hypothese zolang data haar niet steunen."
+        "quote": "In DMAIC is zo’n oorzaak in Analyse een hypothese: een uitspraak die je kunt toetsen, geen uitkomst."
       },
       "kind": "gap",
       "q": "Vul het ontbrekende woord in.",
@@ -438,7 +438,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.hypothesis",
-        "quote": "Houd drie lijsten bij: feiten (gemeten, met bron), theorieën (hypothesen met hun toets) en open vragen (nog onbekend)."
+        "quote": "Houd drie lijsten bij, op de muur of in het verslag."
       },
       "kind": "match",
       "q": "Verbind elke uitspraak met de lijst waar ze hoort.",
@@ -464,7 +464,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.hypothesis",
-        "quote": "Teams halen ze door elkaar: een theorie die driemaal in een vergadering is herhaald, begint op een feit te lijken."
+        "quote": "een theorie die driemaal in een vergadering wordt herhaald, begint op een feit te lijken."
       },
       "q": "Een collega zegt voor de derde keer in de vergadering dat de formulieren de oorzaak zijn. Wat is het gevaar?",
       "options": [
@@ -500,7 +500,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.evidence",
-        "quote": "Neem de mediaan van de nulmeting, bijvoorbeeld 12 weken met 9, 7, 8, 10, 6, 8, 9, 7, 11, 8, 9 en 7 te late aanvragen."
+        "quote": "De mediaan is het middelste getal als je ze op volgorde zet."
       },
       "kind": "order",
       "q": "Zet de stappen van een voor-en-na op een run chart in de goede volgorde.",
@@ -518,7 +518,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.evidence",
-        "quote": "Stijgt de wolk van linksonder naar rechtsboven en ligt ze dicht rond een lijn, dan is er een sterk positief verband."
+        "quote": "Stijgt de wolk van linksonder naar rechtsboven en ligt ze dicht rond een lijn, dan is er een sterk positief verband"
       },
       "q": "Een spreidingsdiagram van 15 diensten zet de overuren af tegen het aantal fouten. De stippen stijgen van linksonder naar rechtsboven, maar in een brede wolk. Wat lees je?",
       "options": [
@@ -556,7 +556,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.traps",
-        "quote": "Twee dingen kunnen samen stijgen doordat een derde factor ze beide duwt: in drukke weken zijn er meer onvolledige formulieren én een langere wachttijd, allebei door het volume."
+        "quote": "Niet per se: een derde factor, de drukte, kan beide laten stijgen."
       },
       "q": "Het aantal klachten en het aantal aanvragen stijgen samen. Een collega zegt dat meer aanvragen dus meer klachten veroorzaken. Welke vraag helpt het meest?",
       "options": [
@@ -592,7 +592,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.tollgate",
-        "quote": "Zeg wat je weet (gemeten, met bron), hoe zeker je bent (“de rij verklaart de wachttijd in acht van tien weken”), wat je niet weet en wat je van mening zou doen veranderen."
+        "quote": "Zeg wat je weet (gemeten, met bron), hoe zeker je bent, wat je niet weet en wat je van mening zou doen veranderen."
       },
       "q": "Een proef met het nieuwe intakeformulier liep in één regio en de retouren daalden in alle zes weken. Welke formulering is bij de fasepoort het best?",
       "options": [
@@ -659,7 +659,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.valueadd",
-        "quote": "Deel ook door de doorlooptijd: dat is meestal een klein getal."
+        "quote": "Deel ook door de doorlooptijd: dat aandeel van de tijd heet flow efficiency (stroomrendement), en op kantoor is het vaak maar een paar procent."
       },
       "q": "Een intake heeft vier stappen van 10, 5, 20 en 15 minuten werk, en de doorlooptijd is twee werkdagen. Alleen de stap van 20 minuten voegt waarde toe voor de klant. Welke uitspraak klopt?",
       "options": [
@@ -695,7 +695,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.waiting",
-        "quote": "Zet de wachttijden per stap op een rij en rangschik ze, zoals in een pareto: 28,8 uur voor ontwerp, 16 uur voor de controle, en de overige vier samen 23,7 uur."
+        "quote": "Zet de wachttijden per stap op een rij en rangschik ze van groot naar klein"
       },
       "kind": "order",
       "q": "Zet de stappen om te onderzoeken waar het werk wacht in de goede volgorde.",
@@ -749,7 +749,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.constraint",
-        "quote": "Hem verhogen, met de vijf focusstappen van Goldratt: vind hem, benut hem, richt de rest erop in, vergroot hem, begin opnieuw (zie De vijf focusstappen en drum-buffer-rope in Capaciteit en flow)."
+        "quote": "Hem verhogen, met de vijf focusstappen van Goldratt: vind hem, benut hem, richt de rest erop in, vergroot hem, begin opnieuw."
       },
       "kind": "all",
       "q": "Welke maatregelen verlichten een bottleneck in een proces met mensen? Kies alle juiste.",

@@ -30,7 +30,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.funnel",
-        "quote": "At the narrow bottom are the verified causes: for these you showed that the effect follows the cause."
+        "quote": "At the bottom are the verified causes: for these you showed that the effect follows the cause."
       },
       "kind": "match",
       "q": "Match each step of the funnel to its description.",
@@ -60,7 +60,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.funnel",
-        "quote": "The fishbone (Ishikawa) diagram puts the problem at the head and the possible causes on bones by category."
+        "quote": "The problem sits in the head of a fish, the possible causes sit on bones, by category."
       },
       "q": "Which tool arranges possible causes by category around the problem?",
       "options": [
@@ -96,7 +96,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.choose",
-        "quote": "Group the duplicates and remove what is not a cause, such as a solution in disguise (“two more people”)."
+        "quote": "First group the duplicates and remove what is not a cause, such as a solution in disguise (“two more people”)."
       },
       "kind": "order",
       "q": "Put the steps from 30 notes to a choice in the right order.",
@@ -114,7 +114,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.choose",
-        "quote": "Quick fix: when the cause is clear and the fix cheap and reversible, do it and measure."
+        "quote": "If the cause is clear and the fix cheap and reversible, you do a quick fix and measure whether it works."
       },
       "q": "A quarterly overview goes to the customer with a wrong date column. Nobody is harmed by it, the cause is known and the fix is a small, reversible change in the template. What do you choose?",
       "options": [
@@ -132,7 +132,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.delivery",
-        "quote": "In DMAIC, Analyse stays light and gets a different question: not “why does the process fail”, but “what can stop us from delivering, and where does the new solution not fit the process it must carry”."
+        "quote": "Not “why does the process fail?”, but “what can stop us from delivering, and where does the new solution not fit the work it must carry?”."
       },
       "kind": "best",
       "q": "A production line moves to a new hall in eight weeks. The plant manager wants to skip Analyse. What is the best answer?",
@@ -152,7 +152,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.delivery",
-        "quote": "Fit-gap: the new solution against the requirements and the current process from Measure: fits, fits after a change, or does not fit."
+        "quote": "In a fit-gap you lay the new solution next to the requirements and the current process from Measure."
       },
       "kind": "all",
       "q": "Which things do you analyse in a delivery project? Tick all that apply.",
@@ -176,7 +176,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.outside",
-        "quote": "Just culture (Dekker) asks what made the error likely: an unclear form, time pressure, a screen that hides a field."
+        "quote": "Just culture (Dekker) asks something else: what made the error likely?"
       },
       "q": "A return is attributed in the report to “planner’s slip”. According to just culture, what is the right follow-up question?",
       "options": [
@@ -194,7 +194,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.outside",
-        "quote": "Take the evidence to the owner first, in private, with a question: “whose number is this?” Then to the sponsor before the tollgate, with the cause and its size, what lies inside the scope and options with the cost of each: change the scope, ask the owner to act, or accept the limit."
+        "quote": "Take the evidence to the owner first, in private, with a question: “whose number is this?”."
       },
       "kind": "best",
       "q": "A verified cause lies in the policy of a manager who is a peer of your sponsor. What is the best first step?",
@@ -214,7 +214,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.pareto",
-        "quote": "The bars give the count per category; the line gives the cumulative percentage from left to right, on a right-hand axis from 0 to 100%."
+        "quote": "The line gives the cumulative percentage, from left to right."
       },
       "kind": "gap",
       "q": "Fill in the missing word.",
@@ -237,7 +237,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.pareto",
-        "quote": "Juran called the few categories that cause most of the loss “the vital few”, and the rest the trivial many."
+        "quote": "Juran called the few categories that cause most of the loss “the vital few” and the rest the trivial many."
       },
       "kind": "match",
       "q": "Match each pareto term to its meaning.",
@@ -268,7 +268,7 @@ export default {
       "variant": "pm.analyse.pareto#r0",
       "source": {
         "lesson": "pm.analyse.pareto",
-        "quote": "After two bars the line is at 61%, after three at 76%: it bends there, because the next bars each add less than 12 percentage points."
+        "quote": "Here the line is at 61% after two bars and at 76% after three, after that a bar adds less than 12 percentage points."
       },
       "q": "A pareto of 80 complaints: the first two bars, late delivery and damaged goods, hold 56 complaints together. Where does the cumulative line stand after the second bar, in percent?",
       "number": 70,
@@ -317,7 +317,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.split",
-        "quote": "If you have free text, read a sample of 30 records and build the categories from what you see; let a second person classify ten records to check they agree."
+        "quote": "Let a second person classify ten records to check that you agree."
       },
       "q": "You built six categories for a pareto from a sample of 30 free-text records. A second person classifies ten records and puts four of them in another category than you did. What do you do next?",
       "options": [
@@ -335,7 +335,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.weighted",
-        "quote": "A weighted pareto multiplies the count by the average weight per case (days, euros)."
+        "quote": "A weighted pareto multiplies the count by the average weight per case, in days or euros."
       },
       "kind": "best",
       "q": "The sponsor wants less rework in the hours of the team. A pareto by count puts “wrong tariff” at the top, one by lost hours “missing site data”. What is the best choice?",
@@ -355,7 +355,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.weighted",
-        "quote": "An “other” bar above 10% hides categories: read the records, name the recurring ones and count again."
+        "quote": "If the “other” bar is above 10%, it hides categories: read the records, name what recurs and count again."
       },
       "kind": "all",
       "q": "Which signals make you doubt a pareto? Tick all that apply.",
@@ -397,7 +397,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.rescope",
-        "quote": "A flat pareto, with no vital few, points at the system: the process as a whole, not a fault in one place."
+        "quote": "points at the system: the process as a whole, not at a fault in one place."
       },
       "q": "After Analyse six bars are 14 to 20% and no bend is visible. What do you advise the sponsor?",
       "options": [
@@ -415,7 +415,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.hypothesis",
-        "quote": "In DMAIC a cause in Analyse is a hypothesis for as long as data do not back it."
+        "quote": "In DMAIC, such a cause in Analyse is a hypothesis: a statement you can test, not an outcome."
       },
       "kind": "gap",
       "q": "Fill in the missing word.",
@@ -438,7 +438,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.hypothesis",
-        "quote": "Keep three lists: facts (measured, with source), theories (hypotheses with their test) and open questions (not yet known)."
+        "quote": "Keep three lists, on the wall or in the report."
       },
       "kind": "match",
       "q": "Match each statement to the list where it belongs.",
@@ -464,7 +464,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.hypothesis",
-        "quote": "Teams mix them up: a theory repeated three times in a meeting starts to look like a fact."
+        "quote": "a theory repeated three times in a meeting starts to look like a fact."
       },
       "q": "A colleague says for the third time in the meeting that the forms are the cause. What is the danger?",
       "options": [
@@ -500,7 +500,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.evidence",
-        "quote": "Take the median of the baseline, for instance 12 weeks with 9, 7, 8, 10, 6, 8, 9, 7, 11, 8, 9 and 7 late requests."
+        "quote": "The median is the middle number when you put them in order."
       },
       "kind": "order",
       "q": "Put the steps of a before-and-after on a run chart in the right order.",
@@ -518,7 +518,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.evidence",
-        "quote": "If the cloud rises from bottom left to top right and lies close around a line, there is a strong positive relation."
+        "quote": "If the cloud rises from bottom left to top right and lies close around a line, there is a strong positive relation"
       },
       "q": "A scatter plot of 15 shifts shows the overtime hours against the number of errors. The dots rise from bottom left to top right, but in a wide cloud. What do you read?",
       "options": [
@@ -536,7 +536,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.traps",
-        "quote": "The strongest test is switching the cause on and off, with a prediction beforehand."
+        "quote": "The strongest test is to switch the cause on and off, with a prediction beforehand."
       },
       "kind": "best",
       "q": "A new intake form was switched on for three weeks, off for one and on again, with the prediction that returns would fall. Returns went from 20% to 12%, back to 19% in the week off and to 11% again, at equal volume. The form is cheap to change. What is the best conclusion?",
@@ -556,7 +556,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.traps",
-        "quote": "Two things can rise together because a third factor pushes both: in busy weeks there are more incomplete forms and a longer wait, both because of volume."
+        "quote": "Not necessarily: a third factor, the busyness, can push both up."
       },
       "q": "The number of complaints and the number of requests rise together. A colleague says that more requests therefore cause more complaints. Which question helps most?",
       "options": [
@@ -592,7 +592,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.tollgate",
-        "quote": "Say what you know (measured, with source), how sure you are (“the queue explains the wait in eight of ten weeks”), what you do not know and what would change your mind."
+        "quote": "Say what you know (measured, with source), how sure you are, what you do not know and what would change your mind."
       },
       "q": "A pilot of the new intake form ran in one region only, and the returns fell in all six weeks. At the tollgate, which phrasing is best?",
       "options": [
@@ -659,7 +659,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.valueadd",
-        "quote": "Also divide by the lead time: that is usually a small number."
+        "quote": "Divide by the lead time too: that share of the time is called flow efficiency, and in offices it is often only a few percent."
       },
       "q": "An intake has four steps of 10, 5, 20 and 15 minutes of work, and its lead time is two working days. Only the step of 20 minutes adds value for the customer. Which statement is right?",
       "options": [
@@ -695,7 +695,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.waiting",
-        "quote": "Put the waits per step in a row and rank them, as in a pareto: 28.8 hours before design, 16 hours before the check, and the other four together 23.7 hours."
+        "quote": "Put the waits per step in a row and rank them from large to small"
       },
       "kind": "order",
       "q": "Put the steps for finding where the work waits in the right order.",
@@ -749,7 +749,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.constraint",
-        "quote": "Lift it, with Goldratt’s five focusing steps: find it, exploit it, subordinate the rest to it, elevate it, start again (see The five focusing steps and drum-buffer-rope in Capacity and flow)."
+        "quote": "Lift it, with Goldratt’s five focusing steps: find it, exploit it, subordinate the rest to it, elevate it, start again."
       },
       "kind": "all",
       "q": "Which measures relieve a constraint in a process run by people? Tick all that apply.",
