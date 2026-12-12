@@ -84,7 +84,7 @@ export default {
           ],
           simpler: [
             'Think of a crossing where someone takes the wrong turn every week. You do not ask who drives badly, you look at the signs. If many people do the same wrong thing, something is explained badly.',
-            'Think of a restaurant that only checks whether guests smile on the way out. That says nothing about whether they come back. Whether it was really good, you see in who books again a month later.',
+            'Think of a cinema that only checks whether visitors smile on the way out. That says nothing about whether they come back. Whether it was really good, you only see from who buys a ticket again later.',
           ],
           example: {
             kind: 'worked',
@@ -236,7 +236,7 @@ export default {
           title: 'Standard first, then improve',
           teach: [
             'Standardised work is not the same as a work instruction. The work instruction teaches a new employee how a task is done, with key points. Standardised work lets the supervisor see at a glance whether the work runs as planned.\n\nWrite it with the people who do the work and measure it on the floor: what a consultant writes behind a desk, nobody uses after a week.',
-            'Three shifts that each work their own way cannot tell whether a change is an improvement. That is why Lean people say: where there is no standard, there can be no kaizen, which is improving step by step. The saying is often credited to Taiichi Ohno, the man behind the Toyota production system, although no source in his own work is known.',
+            'Three shifts that each work their own way cannot tell whether a change is an improvement. That is why Lean people say: where there is no standard, there can be no kaizen, which is improving step by step. The saying is often credited to Taiichi Ohno, the man behind the Toyota production system, although it is not established that he said it.',
           ],
           why: [
             'A work instruction is written for someone learning a task. Standardised work is written for whoever steers the work: it puts plan and practice side by side.',
@@ -244,7 +244,7 @@ export default {
           ],
           simpler: [
             'Think of a textbook and a timetable. The textbook teaches a pupil the subject. The timetable lets the head teacher see at a glance whether all lessons run as planned.',
-            'Think of losing weight without scales. Without a first weigh-in you cannot say after a month whether the diet works. The standard is that first weigh-in for your work.',
+            'Think of losing weight without scales. Without a weigh-in at the start you cannot say later whether the diet works. The standard is that weigh-in at the start for your work.',
           ],
           ask: ['r2', 'r3'],
         },
@@ -257,7 +257,7 @@ export default {
           ],
           why: [
             'Customer demand sets how much time you have per piece: takt is that demand converted into seconds. A round with a breakdown shows what can go wrong, not what the task normally costs.',
-            'If a station takes longer per piece than the customer asks, it falls further behind, however hard anyone works. A fixed order removes the variation of other mistakes and walking routes.',
+            'If a station takes longer per piece than the customer asks, it falls further behind, however hard anyone works. A fixed order removes variation: the same steps, the same walking route, the same quality.',
           ],
           simpler: [
             'Think of a baker who must have a set number of loaves ready before the morning rush. From that follows how much time there is per loaf. What they really manage, they measure on a normal morning, not on the day the oven broke down.',
@@ -405,7 +405,7 @@ export default {
             'That HR keeps a more current version that the team leader works with',
           ],
           answer: 'That the team leader does not plan staffing and training with the matrix',
-          why: 'A matrix that is used daily changes often, certainly after people leave. An old date almost always means a wall decoration; a version in HR that nobody on the floor sees steers nothing.',
+          why: 'A matrix that is used daily changes often, certainly after people leave. An old date usually points to a wall decoration; a version in HR that nobody on the floor sees steers nothing.',
         },
       ],
       parts: [
@@ -478,7 +478,7 @@ export default {
             'Whoever is best at the hardest station gets put there again and again, because that is safest in the short term. So nobody else gets the chance to learn it and the dependency grows.',
           ],
           simpler: [
-            'Think of a sports team that wants a reserve goalkeeper. Writing it down does not do it. Someone must train on goal every week under a coach’s eye, and the schedule must plan that in.',
+            'Think of a library that wants a stand-in for the front desk. Writing it down does not do it. Someone has to shadow weekly under a colleague’s eye, and the schedule has to plan that in.',
             'Think of a cook who cooks all the difficult dishes because they do it best. Nobody else learns them, and when they are sick the kitchen closes.',
           ],
           example: {
@@ -565,7 +565,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'At a metalworking company the production manager wants you to “quickly make a skills matrix” for a customer audit next month. He wants a neat overview in Excel. The team leaders know nothing about it yet.',
+        scene: 'At a metalworking company the production manager wants you to “quickly make a skills matrix” for a customer audit next month. They want a neat overview in Excel. The team leaders know nothing about it yet.',
         ask: 'What do you propose?',
         model: '“I can make an overview for the audit, but then we have a document. What I’d like: each team leader fills in the matrix with their people at the team board, on what they see, not on courses. Then you see where you’re exposed, for example stations with only one person. We make a training timetable for that. The auditor then sees a matrix that is really used.”',
         rubric: [
@@ -628,7 +628,7 @@ export default {
             'SDCA holds on to what PDCA has won. Whoever does SDCA seriously also sees where the standard pinches, and that is the input for the next PDCA.',
           ],
           simpler: [
-            'Think of a garden you have just laid out. Without upkeep the weeds come back. An improvement without maintenance is like a garden you only tidy once.',
+            'Think of a garden you have just laid out. Without upkeep the weeds grow back. An improvement without upkeep is like a garden you tidy and then leave to itself.',
             'Think of a mountain climber. Every step up is fixed with a piton, otherwise they slide back on the next step. PDCA is the step up, SDCA the piton.',
           ],
           ask: ['r0'],
@@ -662,7 +662,7 @@ export default {
             'A long approval round teaches people that proposals achieve nothing, so they stop or do it in secret. Big changes can affect quality or safety, so they need a second pair of eyes.',
           ],
           simpler: [
-            'Think of a new house rule in a family. First you try it for a week, then everyone has a say, then the new rule goes on the fridge and the old list comes down. Otherwise two rules apply at once.',
+            'Think of a new house rule in a family. First you try it for a few days, then everyone has their say, then the new rule goes on the fridge and the old list comes down. Otherwise two rules apply at the same time.',
             'Think of a suggestion box where nothing ever happens. After a while everyone stops writing notes. An empty box does not mean all is well, but that nobody believes it makes a difference.',
           ],
           example: {
@@ -807,7 +807,7 @@ export default {
             'On a busy shift you reach for what is fastest and what your boss expects. An old way that is still within reach then beats a new one that takes effort.',
           ],
           simpler: [
-            'Think of separating waste at home. Everyone knows how it works. Still the whole family throws everything in one bin as soon as the new bins stand far away and nobody sees.',
+            'Think of separating waste at home. Everyone knows how it works. Still the whole family throws everything in the same bin as soon as the new bins are far away and nobody is watching.',
             'Think of a new cycle route past the station. As long as the old, shorter road stays open, people in a hurry take that. Only when the old road is closed does everyone use the new one.',
           ],
           ask: ['r1', 'r2'],
@@ -834,7 +834,7 @@ export default {
             'Use ADKAR as a diagnosis, not as a slide. Not aware: they have to hear it from their boss. No desire: find out what they lose. No knowledge: explain. No ability: practice on the job. No reinforcement: someone has to ask about it every week.',
           ],
           why: [
-            'According to the model a person moves in a fixed order from knowing to wanting, being able and keeping it up. Skipping a step does not work: whoever does not want it gains nothing from practice.',
+            'The model assumes an order: first knowing, then wanting, being able and keeping it up. Whoever does not want it gains nothing from practice. Whether people always move through it this way is not proven.',
             'Each step has its own cause and so its own fix. Practice helps someone who wants to but cannot, and does not help someone who does not want to.',
           ],
           simpler: [
@@ -1061,10 +1061,10 @@ export default {
           ],
           why: [
             'Whoever talks away a real loss loses trust, because the other person knows what they are losing. A label like troublemaker also changes how everyone reads that person, including their valid points.',
-            'People only notice that something is changing when they risk losing something. The objection is then about that loss, not about the change itself.',
+            'People resist mostly what they risk losing: status, habits, certainty. The objection is then about that loss, not about the change itself.',
           ],
           simpler: [
-            'Think of a doctor who brings bad news. If they pretend it is not so bad, you notice and stop trusting them. If they say honestly what it is and what can be done, you keep listening.',
+            'Think of a garage owner who has to report an expensive repair. If they play it down, you notice and stop trusting them. If they say honestly what it is and what can be done, you keep listening.',
             'Think of someone watching their regular café close. They are not against new cafés, they miss their own corner and the conversations there. The pain is in what they lose, not in the new.',
           ],
           example: {
@@ -1212,7 +1212,7 @@ export default {
           ],
           simpler: [
             'Think of a school introducing a new timetable. Teachers, pupils and parents each have different questions. One letter to everyone with the same text answers the question that matters to nobody.',
-            'Think of a street where a fire engine stands outside without explanation. The stories go round within the hour. A neighbour who says straight away what is going on and what is still unclear keeps the story to themselves.',
+            'Think of a street where workers suddenly dig up the road without explanation. The stories spread fast. A neighbour who immediately says what is going on and what is still unclear keeps the story small.',
           ],
           ask: ['r0', 'r1', 'c1'],
         },
@@ -1237,7 +1237,7 @@ export default {
           id: 'repeat',
           title: 'Repeat and check',
           teach: [
-            'Repeat. One message in one meeting is not communication. A town hall, one big meeting for all staff, is good for the why, but people need to hear it several times, in several ways: the board, the shift start, a one-on-one. Kotter (1995) estimated from experience that leaders under-communicate their vision by a factor of ten.',
+            'Repeat. One message in one meeting is not communication. A town hall, one big meeting for all staff, is good for the why, but people need to hear it several times, in several ways: the board, the shift start, a one-on-one. Kotter (1995) estimated from experience that leaders often under-communicate their vision by a factor of ten or more.',
             'Check if it landed: ask a few people what they understood. When you don’t know an answer, say so and say when you’ll know.\n\nA common failure: the cascade that stops halfway. The managers were briefed, but half never told their teams. A week later, ask each manager the sharp question: “Which of your people have you told, and what did they ask?”',
           ],
           why: [
@@ -1245,7 +1245,7 @@ export default {
             'A sent message says nothing about what arrived in someone’s head. Only asking what someone understood shows where it went wrong, even if the cascade stalled halfway.',
           ],
           simpler: [
-            'Think of an advert you see once. The next day you no longer know what was sold. Only when it passes by on TV, on the radio and in the street do you remember it.',
+            'Think of an advert that goes past while you are busy on your phone. The next day you do not remember what was sold. Only when it shows up on TV, on the radio and in the street do you remember it.',
             'Think of a teacher who asks after the explanation: “who can say in their own words what I just said?” It is not what was explained that counts, but what reached the pupil.',
           ],
           example: {
@@ -1395,7 +1395,7 @@ export default {
             'If someone shows it in real work, you know they can do it. A presentation only shows that they know what they should do.',
           ],
           simpler: [
-            'Think of a football club. The coach decides the line-up every day. A journalist writing about the club decides nothing. An owner must be the coach, not the journalist.',
+            'Think of a market trader who sets up the stall every morning and sees what does not sell. An accountant who reports on the stall afterwards cannot adjust anything. An owner must be the trader, not the accountant.',
             'Think of a plumber you hire. You do not ask for their diploma, you let them fix the tap and see whether it leaks. That shows what they can really do.',
           ],
           ask: ['r0', 'c0'],
@@ -1413,7 +1413,7 @@ export default {
           ],
           simpler: [
             'Think of a new cashier. First they watch a colleague check out customers, then they do it themselves with that colleague beside them, then they stand at the till alone.',
-            'Think of a chore chart hung in the spare room. Nobody goes there. Hang it in the kitchen, where everyone passes, and it gets used.',
+            'Think of a shopping list that you hang in the storeroom. Nobody goes there. Hang it on the fridge, where everyone passes, and it gets used.',
           ],
           pictures: [
             {
@@ -1435,8 +1435,8 @@ export default {
             'In the first weeks after the start most goes wrong and people are still unsure. Extra help with an end date absorbs that without the project hanging around forever.',
           ],
           simpler: [
-            'Think of a parent who is given the school library with no hours to be there. However much they want to, the books stay on the shelf. Only when the school frees up time does the library open.',
-            'Think of the first weeks in a new house. The builder still comes by after completion for small defects, and after a while that stops. That is how help after the start should be: temporary and with an end.',
+            'Think of a volunteer who is given the running of the community centre with no hours to be there. However much they want to, the door stays shut. Only when the council frees up time does the centre open.',
+            'Think of a new washing machine. The installer stays reachable for first questions for a while and then is no longer part of the house. That is how help after the start should be: temporary and with an end.',
           ],
           example: {
             kind: 'faded',
@@ -1580,7 +1580,7 @@ export default {
           ],
           simpler: [
             'Think of a freshly tidied house. As long as the whole family watches it, it stays neat. After a few months things lie around everywhere again.',
-            'Think of colleagues with a good resolution: fruit every Friday. In the first weeks everyone remembers. Only when birthdays and busy periods arrive does it disappear.',
+            'Think of colleagues with a good resolution: a fixed fruit day. At the start everyone pays attention. Only when birthdays and busy periods arrive does it disappear.',
           ],
           ask: ['r0'],
         },
@@ -1589,14 +1589,14 @@ export default {
           title: 'Short checks, often',
           teach: [
             'Short, regular checks keep it alive. The line manager checks a few things every week on the floor: is the board up to date, is the checklist used, are the actions done.\n\nCar makers formalised this as the layered process audit: short checks by several layers of management, team leaders daily, managers weekly, the plant manager monthly. In DMAIC this is what the last phase, Control, stands for.',
-            'The owner holds a KPI review with the team every month: the trend, the reasons behind the misses, the actions. Look at the trend, not one week; a single bad week is noise.\n\nCheck early whether a second person can run it. A common failure: the new way depended on one enthusiastic person, and when she moves jobs it collapses.',
+            'The owner holds a KPI review with the team every month: the trend, the reasons behind the misses, the actions. Look at the trend, not one week; a single bad week is noise.\n\nCheck early whether a second person can run it. A common failure: the new way depended on one enthusiastic person, and when they move jobs it collapses.',
           ],
           why: [
             'Sliding back happens in small steps. A small check each week catches a step before it becomes a habit, while one big audit a year only comes when it has been off for a long time.',
             'One week fluctuates by chance. Only over several weeks do you see whether it is really going the wrong way. If the work hangs on one person, the result hangs on their job.',
           ],
           simpler: [
-            'Think of brushing your teeth. A little every day prevents cavities. One big clean a year at the dentist only removes what is already broken.',
+            'Think of brushing your teeth. A little regularly prevents cavities. One big clean a year at the dentist only removes what is already damaged.',
             'Think of a family where only one parent can cook. If they are ill, everyone eats bread. A second cook makes the household less vulnerable.',
           ],
           ask: ['r3', 'c0'],
@@ -1613,7 +1613,7 @@ export default {
             'Whoever does the work daily knows the cause and has to carry the solution. If you take over, the owner learns nothing and depends on you again next time.',
           ],
           simpler: [
-            'Think of a car’s service appointments that you book when you buy it: after one year, after two. You do not wait until it is stuck on the verge.',
+            'Think of the servicing of a car, which you put in the diary when you buy it. You do not wait until the engine gives out and the car is stranded on the verge, because then you are too late.',
             'Think of a parent who keeps doing a child’s homework. The child learns nothing and asks for help again next time. Looking together at where it went wrong and letting the child choose works better.',
           ],
           example: {
@@ -1756,7 +1756,7 @@ export default {
           id: 'time',
           title: 'How much time goes in?',
           teach: [
-            'How much time goes to standard work? A rough split often quoted from Mann’s book: a team leader spends about 80% of their shift on standard work, a supervisor about 50%, a value stream manager around 25%. A value stream manager leads a whole product stream, from raw material to customer. The higher the layer, the more time for improving and planning.\n\nThese are guide figures, quoted a little differently by different sources, not a norm.',
+            'How much time goes to standard work? Guide figures often linked to Mann’s book, though not every source gives them this way: a team leader spends about 80% of their shift on standard work, a supervisor about 50%, a value stream manager around 25%. A value stream manager leads a whole product stream, from raw material to customer. The higher the layer, the more time for improving and planning.\n\nThese are guide figures, quoted a little differently by different sources, not a norm.',
           ],
           why: [
             'The higher someone sits, the less their work consists of fixed, repeated tasks and the more of improving and planning. That is why the share of standard work falls per layer.',
@@ -1779,7 +1779,7 @@ export default {
           ],
           simpler: [
             'Think of a farmer who checks their fields every morning. They see for themselves which fence hangs crooked and ask the farmhand what is holding them up. A report from behind a desk would have missed it.',
-            'Think of exercising at three fixed moments a week. That works. A schedule of fifteen workouts, of which you try to catch up five at the weekend, nobody keeps.',
+            'Think of a music student with a practice schedule. Three fixed exercises that really happen build a habit. A schedule of fifteen that they try to catch up on all at once on Saturday, nobody manages.',
           ],
           example: {
             kind: 'worked',
@@ -1942,7 +1942,7 @@ export default {
           ],
           simpler: [
             'Think of a hotline for broken street lights. You report it and you want to hear when it is fixed. If you never hear anything back, you will not report the next lamp.',
-            'Think of waste collection in a district. If the council only hears at the end of the year that a street was skipped, it has been smelling for months. A report the next morning solves it.',
+            'Think of a shopping centre with a broken escalator. If the manager only hears about it from a report afterwards, visitors have been walking around it for a long time. A call the next morning fixes it.',
           ],
           ask: ['r2'],
         },
@@ -1956,7 +1956,7 @@ export default {
             'A meeting in which everyone reads out their figures is a report, not a decision. Every extra layer adds a handover in which a problem can get stuck, so more layers means more delay.',
           ],
           simpler: [
-            'Think of a family in which each member first retells the whole day before anything is decided. It takes an hour and afterwards nobody knows who will do what. A short round on only what went wrong works better.',
+            'Think of a family in which each member retells everything before anything is decided. It drags on and afterwards nobody knows who is doing what. A short round on only what went wrong works better.',
           ],
           example: {
             kind: 'faded',
@@ -2040,7 +2040,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'At a grid operator, the company behind the regional power network, the field operations manager wants to bring in tiered meetings for the field crews, with four layers. The crews start at 7:00 at different depots. He asks you to design it.',
+        scene: 'At a grid operator, the company behind the regional power network, the field operations manager wants to bring in tiered meetings for the field crews, with four layers. The crews start at 7:00 at different depots. They ask you to design it.',
         ask: 'What do you ask first, and what do you propose?',
         model: 'I would first ask which problems now stay unsolved and who can solve them. Then I would propose starting with two or three layers, not four: the crew briefly at 7:00 at the van or board, the team leaders at 8:30 with planning present, and the manager at 9:15. With an escalation rule and the agreement that every answer is back with the crew the next morning.',
         rubric: [
@@ -2102,7 +2102,7 @@ export default {
             'A question you can answer yes or no by looking is judged the same by every auditor. And what has gone wrong before or is risky is most worth continuing to check.',
           ],
           simpler: [
-            'Think of a neighbourhood watch and a mayor. The watch walks the same streets every evening and looks at locks and lights. The mayor now and then looks more widely at the whole district.',
+            'Think of a neighbourhood watch and a mayor. The watch walks the same streets again and again and checks locks and lights. The mayor looks more broadly at the whole district now and then.',
             'Think of a car inspection: do the brake lights work? Yes or no. Every inspector answers such a question the same way, and it is about something that goes wrong if it is not right.',
           ],
           ask: ['r0', 'r1'],
@@ -2120,7 +2120,7 @@ export default {
           ],
           simpler: [
             'Think of a shop assistant who sees a leaking bottle on the shelf. They take it away at once and wipe the floor. Only afterwards do they report it to purchasing.',
-            'Think of a fire inspection. That the inspector came says something, what they found says more. If the same extinguisher is missing every time, it is not the resident but the building.',
+            'Think of a caretaker who checks the smoke detectors in a block of flats. That they checked says something, what they found says more. If the same type of detector is flat again and again, it is not the residents but the type.',
           ],
           ask: ['r2'],
         },
@@ -2136,8 +2136,8 @@ export default {
             'A league table turns the audit into an assessment, and then filling in kindly is the smartest move. If you look at resolved findings, you reward finding and fixing.',
           ],
           simpler: [
-            'Think of a fire drill that is always on Tuesday at ten. Everyone knows, walks out calmly and nobody watches the route any more. Only when the drill surprises do you see where it pinches.',
-            'Think of a school that ranks classes by report grades. Teachers start making the grades look better. If you look instead at what pupils have learned to do, it pays to really help.',
+            'Think of a traffic check that is always at the same spot at the same time. Everyone knows, slows down briefly and then drives on. Only when the check is a surprise do you see where it goes wrong.',
+            'Think of a call centre that ranks agents by the score of their calls. Agents start making the scores look better. If you look at what customers actually got solved instead, it pays to really help.',
           ],
           example: {
             kind: 'faded',
@@ -2279,7 +2279,7 @@ export default {
           ],
           simpler: [
             'Think of new running shoes you get as a present. The present alone doesn’t make you fitter. Only when you go running every week do you notice a difference. The shoes are what you got, the running is what you do differently.',
-            'Think of a gardener with new raised beds and seeds. They have been delivered, but nothing grows. Only when the gardener waters and weeds every week does anything change, and the harvest they weigh is the measurable result.',
+            'Think of a canteen that puts a new, healthier range in the fridge. It is there, but as long as nobody takes it, nothing changes. Only when people buy it does anything change, and the sales the canteen counts are the measurable result.',
           ],
           pictures: [{ id: 'pm.land.benefits.chain', alt: 'Chain from output via outcome to benefit, with an example at each step.' }],
           ask: ['r1', 'c0'],
@@ -2289,14 +2289,14 @@ export default {
           title: 'Baseline and owner',
           teach: [
             'Every benefit needs a baseline, the level before the project, and an agreed way and moment of measuring. Without a starting point every claim is an opinion. Benefits usually come after go-live and grow slowly: a new changeover method is still awkward in week one; only after a few months do you see the full gain.',
-            'The benefit owner is the person in the line responsible for the benefit coming in. Usually the sponsor, the one who commissioned the project, or the manager of the process, never the consultant. You will be gone; the benefit must stay. Record per benefit: what it is, how you measure it, the baseline, the target, when you expect it and who owns it. One line per benefit in a table is enough.',
+            'The benefit owner is the person in the line responsible for the benefit coming in. Usually the sponsor, the one who commissioned the project, or the manager of the process, not the consultant. You will be gone; the benefit must stay. Record per benefit: what it is, how you measure it, the baseline, the target, when you expect it and who owns it. One line per benefit in a table is enough.',
           ],
           why: [
             'Without a starting point you cannot show a difference, and a starting point rebuilt afterwards leans on people with a stake in it. That is why you fix the measurement before the project changes the process.',
             'Benefits come in once the project team has left. Someone who stays and runs the process has to steer them, otherwise nobody is responsible when the benefit falls short.',
           ],
           simpler: [
-            'Think of someone who wants to lose weight. If they don’t note their weight before they begin, they can only say later that they feel lighter. Only with the number from the first day can they show what the eating and exercise did.',
+            'Think of someone who wants to lower their energy bill. Without writing down the meter reading before they start, they can only say later that it feels cheaper. Only with the reading from the starting day can you show what the measure did.',
             'Think of a builder who lays a roof and then leaves. The resident, not the builder, notices whether the roof keeps leaking and chases it up. In the same way a benefit belongs to someone who stays.',
           ],
           ask: ['r2', 'r3'],
@@ -2313,8 +2313,8 @@ export default {
             'What cannot be caught in euros, such as safety, then falls outside the weighing. A number named up front forces the sponsor to say what they actually want to achieve.',
           ],
           simpler: [
-            'Think of moving house. All attention goes to the removal van and the last box. Whether you really live better after half a year, nobody asks any more, and whatever happens to look better gets credited to the move.',
-            'Think of a baker who only counts turnover. What customers think of the bread is harder to count and drops out of sight. Whoever says up front which number shows success looks more honestly.',
+            'Think of a street party. All attention goes to the evening itself. Whether the street has really become closer afterwards, nobody asks, and whatever happens to look better gets credited to the party.',
+            'Think of a hairdresser who only counts how many customers pass through the chair. Whether customers are satisfied is harder to count and drops out of view. Whoever says up front which number shows success looks more honestly.',
           ],
           example: {
             kind: 'worked',
@@ -2427,7 +2427,7 @@ export default {
       title: 'Hard and soft savings',
       pre: [
         {
-          q: 'After a SMED project a press can run 6 hours more per week, but there is no extra demand now. What is that gain financially?',
+          q: 'After a project to change over faster, a press can run 6 hours more per week, but there is no extra demand now. What is that gain financially?',
           options: [
             'A hard saving, because the changeover time really is shorter',
             'An extra cost, because the project has cost money and hours',
@@ -2451,7 +2451,7 @@ export default {
             'You don’t spend money you otherwise would have spent, or time frees up that earns nothing yet. The costs that were already there don’t fall, so the controller sees nothing of it.',
           ],
           simpler: [
-            'Think of a family that cancels a subscription. Every month less leaves the bank account, and you can see it. That is something quite different from a cupboard full of things you rarely use.',
+            'Think of a family that cancels a subscription. Less leaves the bank account, and you can see it. That is something quite different from a cupboard full of things you hardly use.',
             'Think of a house with an empty guest room. You save nothing as long as you do nothing with it. Only when you rent the room out does money come in. And a room you don’t have to build keeps money in your pocket.',
           ],
           pictures: [
@@ -2474,7 +2474,7 @@ export default {
             'The controller knows the books and the assumptions, and the steering group trusts a number that has been checked. A number the finance side has approved does not need defending.',
           ],
           simpler: [
-            'Think of a wedding budget where the treasurer checks every item. A discount that applies only once you don’t count every year. And a discount from June counts for only half of this year. That gives you an honest number.',
+            'Think of a wedding budget where the treasurer checks every item. A one-off discount you do not count every year. And a discount that only starts halfway through the year counts for part of this year. That gives you an honest figure.',
             'Think of counting the till at the end of the day. What the manager notes down can be disputed. What the cashier has counted and signed stays standing.',
           ],
           ask: ['r2'],
@@ -2483,13 +2483,13 @@ export default {
           id: 'people',
           title: 'Freed people, no layoffs',
           teach: [
-            'A Lean principle belongs here: improving must not lead to layoffs of the people who improve. Many Lean authors, including James Womack and Daniel Jones in Lean Thinking (1996), advise promising that up front. Whoever loses their job through kaizen, improving step by step, never joins in again. So you deploy freed people on growth, on vacancies that arise anyway, or in an improvement team. The money comes through growth or natural turnover, not layoffs.',
+            'A Lean principle belongs here: improving must not lead to layoffs of the people who improve. Many Lean authors, including James Womack and Daniel Jones in Lean Thinking (1996), advise promising that up front. Whoever loses their job through kaizen, improving step by step, rarely joins in again. So you deploy freed people on growth, on vacancies that arise anyway, or in an improvement team. The money comes through growth or natural turnover, not layoffs.',
           ],
           why: [
             'Whoever loses their job by improving sees improving as a danger and keeps their ideas to themselves. Without the people on the floor, improving stops.',
           ],
           simpler: [
-            'Think of a works fire brigade that uses water sparingly. If every firefighter were dismissed after a successful job, nobody would put out fires quickly any more. Give the people who have time left a new task instead.',
+            'Think of a cleaning crew that comes up with a smarter way of working, so the building is clean faster. If part of the crew is let go because of it, no more ideas come. Give the people with spare time a new task instead.',
           ],
           ask: ['r3'],
         },
@@ -2503,7 +2503,7 @@ export default {
             'An hourly rate turns free time into money that has not been earned yet. As long as the costs don’t fall, the number is wrong, and a wrong number costs you trust in the rest.',
           ],
           simpler: [
-            'Think of someone who says they can save an hour a day on commuting and that it is worth money. Nothing more is on their account. Only when they use that hour for extra jobs does anything change.',
+            'Think of someone who says that a faster route to work gives them spare time and that this is worth money. Nothing on their bank account has changed. Only when they use that time for extra jobs does anything change.',
           ],
           example: {
             kind: 'worked',
@@ -2636,15 +2636,15 @@ export default {
           title: 'Four questions afterwards',
           teach: [
             'A project nearly reaches its goal and the client is satisfied. Still, looking at what could have been better is hansei, Japanese for reflection. It is honestly looking at what you yourself could have done better, even when it went well. In The Toyota Way (2004) Jeffrey Liker describes it as a core of a learning organisation, next to kaizen. At Toyota it is often said that “no problem” is itself a problem.',
-            'A practical form is the after-action review, developed by the US Army. Four questions, worded a little differently from guide to guide: What was supposed to happen? What actually happened? Why was there a difference? What do we keep and what do we do differently? Many guides based on army practice advise spending most of the time on the last question: often 50%. The first two questions get 25% together, the third also 25%.',
+            'A practical form is the after-action review, developed by the US Army. Four questions, worded a little differently from guide to guide: What was supposed to happen? What actually happened? Why was there a difference? What do we keep and what do we do differently? A rule of thumb from guides based on army practice, not a fixed norm: spend most of the time on the last question, often 50%. The first two questions get 25% together, the third also 25%.',
           ],
           why: [
             'Whoever investigates nothing after a success doesn’t learn why it went well, and misses the small problems that were there anyway. That is why reflection belongs with a good result too.',
             'The gap between plan and reality shows where you can learn, but only the last question changes anything. That is why it gets the most time.',
           ],
           simpler: [
-            'Think of a football team that wins but still watches the match back afterwards. Even in a won match things went wrong that an opponent could use. Whoever doesn’t look doesn’t notice.',
-            'Think of a chef who goes through the evening after dinner service. What was on the menu, what really went out, why doesn’t that match, and what do we do differently tomorrow? Most of the time goes to that last one.',
+            'Think of a rowing crew that wins a race but still looks back at the times afterwards. Even in a won race things went wrong that the opponent can still use. Whoever does not look, does not notice.',
+            'Think of a captain who goes through the logbook after a crossing. What was the route, what was actually sailed, why does it not match, and what do we do differently next trip? Most of the time goes to that last one.',
           ],
           pictures: [{ id: 'pm.land.hansei.review', alt: 'The four questions of an after-action review, in order.' }],
           ask: ['r0', 'c0'],
@@ -2659,7 +2659,7 @@ export default {
             'Reflection belongs with Check and Act: seeing what the plan delivered and what you change because of it. On a separate sheet it comes loose from the story and is no longer read.',
           ],
           simpler: [
-            'Think of a recipe book with notes. If you write at the bottom of the recipe what should be different next time, it is there when you cook again. On a loose note you lose it.',
+            'Think of a travel guide where you write at the bottom of each page what you would do differently next time. That way it is there when you travel again. On a loose note you lose it.',
           ],
           ask: ['r2'],
         },
@@ -2673,7 +2673,7 @@ export default {
             'Straight after an event memory is fresh and the people who were there know what really happened. A short meeting on the floor makes looking back a habit of the line.',
           ],
           simpler: [
-            'Think of a gym where you chat with your trainer after every set. The story of the exercise is still clear. If you wait a year, nobody remembers how that one set went.',
+            'Think of a photographer who looks through the pictures with their assistant straight after the shoot. Everything is still fresh. If they wait until the shoot is long behind them, nobody remembers why that one picture failed.',
           ],
           ask: ['r3'],
         },
@@ -2689,8 +2689,8 @@ export default {
             'Whoever only discusses failures learns only after damage, and a success holds just as much to learn. A question about what you would do differently yourself makes the subject safe.',
           ],
           simpler: [
-            'Think of New Year’s resolutions. Without a place in your diary and someone who holds you to them, they are forgotten by mid-January. An agreement with a date stays standing.',
-            'Think of a cleaner who says something went wrong at a previous firm. Only when everyone, the boss included, says what they themselves would do differently does the rest dare to be honest too.',
+            'Think of New Year’s resolutions. Without a place in your diary and someone who holds you to them, they are soon forgotten. An appointment with a date stays.',
+            'Think of a meeting in which the boss is the first to say what they would have done differently. After that the rest dare to be honest too. If only the others may say what went wrong, everyone goes quiet.',
           ],
           example: {
             kind: 'faded',
@@ -2712,12 +2712,12 @@ export default {
         {
           q: 'After a project the review produces four proposals. Which learning point is the most usable?',
           options: [
-            '“Replacements go into the training timetable; owner: the team leader”',
+            '“The measuring sheet goes in as the first line of the changeover checklist; owner: the team leader”',
             '“Communication with the shop floor must really be a lot better next time”',
             '“We must involve the people in the change a lot earlier on”',
             '“Everyone must feel a stronger ownership of the result itself”',
           ],
-          answer: '“Replacements go into the training timetable; owner: the team leader”',
+          answer: '“The measuring sheet goes in as the first line of the changeover checklist; owner: the team leader”',
           why: 'Concrete, doable and with an owner. The other three are true, but too vague to change anything in the standard, the checklist or the timetable.',
         },
         {
@@ -2827,8 +2827,8 @@ export default {
             'Each line has different machines, products and people. Whoever only copies the execution misses what doesn’t fit their own line, and whoever understands the thinking can adapt it.',
           ],
           simpler: [
-            'Think of a baker who learns a loaf from a colleague in another city. They could go and watch how that baker handles the dough, rather than send over a recipe. At home they adapt it to their own oven.',
-            'Think of a friend who shows you a good recipe. You take over not only the list of ingredients, but also why they let the sauce simmer so long. Then you can make it work on your own stove.',
+            'Think of a painter who learns a technique from a colleague in another city. They go and watch how that colleague applies the paint instead of reading a description. At home they adapt it to their own walls.',
+            'Think of a friend who shows you how they water their plants. You do not just copy the watering, but also why they give the cactus so little. Then you can make it work with your own plants.',
           ],
           ask: ['r0', 'r3', 'c0'],
         },
@@ -2851,15 +2851,15 @@ export default {
           title: 'Ready for roll-out?',
           teach: [
             'Check each line’s roll-out readiness: is there a local owner, is there a baseline, are the differences from the model line known, and has time been freed for training? If one of the four is missing, better to wait a month. Plan the roll-out in waves, one or two lines at a time. What the first wave learns makes the next one faster.',
-            'What often goes wrong: management wants speed and rolls out everywhere at once, with a project team that demonstrates it everywhere. Six months later it only runs on the model line. Experts argue about pace. Some say a fast roll-out builds momentum; others, as Jim Womack describes at Toyota, say yokoten looks slow but sticks better because each line learns it itself. Sharp question for each new line: “What do you do differently from the model line, and why?”',
+            'What often goes wrong: management wants speed and rolls out everywhere at once, with a project team that demonstrates it everywhere. Six months later it only runs on the model line. Experts argue about pace. Some say a fast roll-out builds momentum; others say yokoten looks slow but sticks better because each line learns it itself. Sharp question for each new line: “What do you do differently from the model line, and why?”',
           ],
           why: [
             'Without a local owner, baseline and time nobody knows whether it works on the new line or who steers it. Each wave learns what the next needs to know, so the next goes faster.',
             'A project team that is everywhere cannot stay everywhere, and afterwards the line falls back. Only what a line has learned itself stays standing without the roll-out.',
           ],
           simpler: [
-            'Think of a removals firm that has to empty several houses. If nobody at the new house knows where everything goes, the boxes stay in the hall. Better one house at a time and learn what went wrong.',
-            'Think of a teacher who wants to demonstrate the new lesson to five classes at once. Once they are gone, no class does it itself. If each class works it out for itself, it sticks longer.',
+            'Think of a fibre-optic roll-out through several districts. If nobody in a district knows where the cables should go, the trenches stay open. Better one district at a time, learning what went wrong.',
+            'Think of a guide who wants to walk through the museum with all groups at the same time. Once they leave, no group knows the way. Let each group discover the route themselves, and they remember it longer.',
           ],
           example: {
             kind: 'faded',

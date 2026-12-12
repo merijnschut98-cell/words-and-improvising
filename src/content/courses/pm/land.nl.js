@@ -84,7 +84,7 @@ export default {
           ],
           simpler: [
             'Denk aan een kruispunt waar elke week iemand fout rijdt. Je vraagt niet wie er slecht kan autorijden, je kijkt naar de borden. Doen veel mensen hetzelfde fout, dan is er iets slecht uitgelegd.',
-            'Denk aan een restaurant dat alleen kijkt of gasten glimlachen bij het weggaan. Dat zegt niets over of ze terugkomen. Of het echt goed was, zie je pas aan wie een maand later weer reserveert.',
+            'Denk aan een bioscoop die alleen kijkt of bezoekers lachen bij het weggaan. Dat zegt niets over of ze terugkomen. Of het echt goed was, zie je pas aan wie later opnieuw een kaartje koopt.',
           ],
           example: {
             kind: 'worked',
@@ -239,7 +239,7 @@ export default {
           title: 'Eerst een standaard, dan verbeteren',
           teach: [
             'Standaardwerk is niet hetzelfde als een werkinstructie. De werkinstructie leert een nieuwe medewerker hoe een taak moet, met kernpunten. Standaardwerk laat de leidinggevende in één oogopslag zien of het werk volgens plan loopt.\n\nSchrijf het met de mensen die het werk doen en meet het op de vloer: wat een consultant achter een bureau schrijft, gebruikt na een week niemand meer.',
-            'Drie ploegen die elk op hun eigen manier werken, kunnen niet zien of een verandering een verbetering is. Daarom zeggen Lean-mensen: waar geen standaard is, kan geen kaizen zijn, dat is stap voor stap verbeteren. De uitspraak wordt vaak toegeschreven aan Taiichi Ohno, de bedenker van het Toyota-productiesysteem, al is er geen bron in zijn eigen werk bekend.',
+            'Drie ploegen die elk op hun eigen manier werken, kunnen niet zien of een verandering een verbetering is. Daarom zeggen Lean-mensen: waar geen standaard is, kan geen kaizen zijn, dat is stap voor stap verbeteren. De uitspraak wordt vaak toegeschreven aan Taiichi Ohno, de bedenker van het Toyota-productiesysteem, al is niet vastgesteld dat hij het zo zei.',
           ],
           why: [
             'Een werkinstructie is geschreven voor wie een taak leert. Standaardwerk is geschreven voor wie het werk stuurt: het zet plan en praktijk naast elkaar.',
@@ -247,7 +247,7 @@ export default {
           ],
           simpler: [
             'Denk aan een lesboek en een rooster. Het lesboek leert een leerling het vak. Het rooster laat de schoolleider in één blik zien of alle lessen lopen zoals gepland.',
-            'Denk aan afvallen zonder weegschaal. Zonder eerste weging kun je na een maand niet zeggen of het dieet werkt. De standaard is die eerste weging voor je werk.',
+            'Denk aan afvallen zonder weegschaal. Zonder weging aan het begin kun je later niet zeggen of het dieet werkt. De standaard is die weging aan het begin voor je werk.',
           ],
           ask: ['r2', 'r3'],
         },
@@ -260,7 +260,7 @@ export default {
           ],
           why: [
             'De klantvraag bepaalt hoeveel tijd je per stuk hebt: de takt is die vraag omgerekend naar seconden. Een rondje met storing laat zien wat mis kan gaan, niet wat de taak normaal kost.',
-            'Doet een station er per stuk langer over dan de klant vraagt, dan loopt het steeds verder achter, hoe hard iemand ook werkt. Een vaste volgorde haalt de variatie weg van andere fouten en looproutes.',
+            'Doet een station er per stuk langer over dan de klant vraagt, dan loopt het steeds verder achter, hoe hard iemand ook werkt. Een vaste volgorde haalt variatie weg: dezelfde stappen, dezelfde looproute, dezelfde kwaliteit.',
           ],
           simpler: [
             'Denk aan een bakker die voor de ochtendspits een vast aantal broden klaar moet hebben. Daaruit volgt hoeveel tijd hij per brood heeft. Wat hij echt haalt, meet hij op een gewone ochtend, niet op de dag dat de oven stuk was.',
@@ -411,7 +411,7 @@ export default {
             'Dat HR een actuelere versie bijhoudt waar de teamleider mee werkt',
           ],
           answer: 'Dat de teamleider bezetting en training niet met de matrix plant',
-          why: 'Een matrix die dagelijks gebruikt wordt, verandert vaak, zeker na vertrek van mensen. Een oude datum betekent bijna altijd een muurversiering; een versie in HR die niemand op de vloer ziet, stuurt niets.',
+          why: 'Een matrix die dagelijks gebruikt wordt, verandert vaak, zeker na vertrek van mensen. Een oude datum wijst meestal op een muurversiering; een versie in HR die niemand op de vloer ziet, stuurt niets.',
         },
       ],
       parts: [
@@ -484,7 +484,7 @@ export default {
             'Wie het lastigste station het best kan, wordt er steeds weer neergezet, want dat is op korte termijn het veiligst. Zo krijgt niemand anders de kans het te leren en groeit de afhankelijkheid.',
           ],
           simpler: [
-            'Denk aan een sportteam dat een reservekeeper wil. Dat lukt niet door het op te schrijven. Iemand moet wekelijks op het doel trainen onder de ogen van een trainer, en het schema moet dat inplannen.',
+            'Denk aan een bibliotheek die een invalkracht voor de balie wil. Dat lukt niet door het op te schrijven. Iemand moet wekelijks meelopen onder de ogen van een collega, en het rooster moet dat inplannen.',
             'Denk aan een kok die alle moeilijke gerechten kookt omdat hij ze het best kan. Niemand anders leert ze, en als hij ziek is, gaat de keuken dicht.',
           ],
           example: {
@@ -634,7 +634,7 @@ export default {
             'SDCA houdt vast wat PDCA heeft gewonnen. Wie SDCA serieus doet, ziet bovendien waar de standaard knelt, en dat is de input voor de volgende PDCA.',
           ],
           simpler: [
-            'Denk aan een tuin die je net hebt aangelegd. Zonder onderhoud groeit het onkruid terug. Een verbetering zonder onderhoud is als een tuin die je maar één keer opruimt.',
+            'Denk aan een tuin die je net hebt aangelegd. Zonder onderhoud groeit het onkruid terug. Een verbetering zonder onderhoud is als een tuin die je opruimt en daarna aan zijn lot overlaat.',
             'Denk aan een bergbeklimmer. Elke stap omhoog zet hij vast met een haak, anders glijdt hij bij de volgende stap terug. PDCA is de stap omhoog, SDCA de haak.',
           ],
           ask: ['r0'],
@@ -668,7 +668,7 @@ export default {
             'Een lange goedkeuringsronde leert mensen dat voorstellen toch niets opleveren, dus ze stoppen of doen het stiekem. Grote wijzigingen kunnen kwaliteit of veiligheid raken, dus daar is een tweede paar ogen nodig.',
           ],
           simpler: [
-            'Denk aan een nieuwe huisregel in een gezin. Eerst probeer je hem een weekje, dan praat iedereen mee, dan hangt de nieuwe regel op de koelkast en gaat de oude lijst weg. Anders gelden er twee regels tegelijk.',
+            'Denk aan een nieuwe huisregel in een gezin. Eerst probeer je hem een paar dagen, dan praat iedereen mee, dan hangt de nieuwe regel op de koelkast en gaat de oude lijst weg. Anders gelden er twee regels tegelijk.',
             'Denk aan een ideeënbus waar nooit iets mee gebeurt. Na een tijd stopt iedereen met briefjes schrijven. Een lege bus betekent niet dat alles goed gaat, maar dat niemand nog gelooft dat het uitmaakt.',
           ],
           example: {
@@ -813,7 +813,7 @@ export default {
             'Op een drukke dienst grijp je naar wat het snelst gaat en wat je baas verwacht. Een oude manier die nog bereikbaar is, wint dan van een nieuwe die moeite kost.',
           ],
           simpler: [
-            'Denk aan afval scheiden thuis. Iedereen weet hoe het moet. Toch gooit het hele gezin alles in één bak zodra de nieuwe bakken ver weg staan en niemand het ziet.',
+            'Denk aan afval scheiden thuis. Iedereen weet hoe het moet. Toch gooit het hele gezin alles in dezelfde bak zodra de nieuwe bakken ver weg staan en niemand het ziet.',
             'Denk aan een nieuwe fietsroute langs het station. Zolang de oude, kortere weg open blijft, nemen mensen die als ze haast hebben. Pas als de oude weg dicht is, gebruikt iedereen de nieuwe.',
           ],
           ask: ['r1', 'r2'],
@@ -840,7 +840,7 @@ export default {
             'Gebruik ADKAR als diagnose, niet als slide. Niet bewust: ze moeten het van hun baas horen. Geen zin: zoek uit wat ze kwijtraken. Geen kennis: uitleggen. Kunnen het niet: oefenen op de werkplek. Geen bekrachtiging: iemand moet er elke week naar vragen.',
           ],
           why: [
-            'Volgens het model gaat een persoon in vaste volgorde van weten naar willen, kunnen en volhouden. Een stap overslaan werkt niet: wie het niet wil, heeft niets aan oefenen.',
+            'Het model gaat uit van een volgorde: eerst weten, dan willen, kunnen en volhouden. Wie het niet wil, heeft niets aan oefenen. Of mensen dit altijd zo doorlopen, is niet bewezen.',
             'Elke stap heeft een eigen oorzaak en dus een eigen oplossing. Oefenen helpt iemand die wil maar niet kan, en helpt niet bij iemand die niet wil.',
           ],
           simpler: [
@@ -1067,10 +1067,10 @@ export default {
           ],
           why: [
             'Wie een echt verlies wegpraat, kost zichzelf vertrouwen, want de ander weet zelf wat hij kwijtraakt. Een label als dwarsligger verandert bovendien hoe iedereen die persoon leest, ook zijn terechte punten.',
-            'Mensen merken pas dat iets verandert als ze iets dreigen te verliezen. Het bezwaar gaat dan over dat verlies, niet over de verandering zelf.',
+            'Mensen verzetten zich vooral tegen wat ze dreigen kwijt te raken: status, gewoonten, zekerheid. Het bezwaar gaat dan over dat verlies, niet over de verandering zelf.',
           ],
           simpler: [
-            'Denk aan een arts die slecht nieuws brengt. Doet hij alsof het meevalt, dan merk je dat en vertrouw je hem niet meer. Zegt hij eerlijk wat het is en wat eraan te doen valt, dan blijf je luisteren.',
+            'Denk aan een garagehouder die een dure reparatie moet melden. Doet hij alsof het meevalt, dan merk je dat en vertrouw je hem niet meer. Zegt hij eerlijk wat het is en wat eraan te doen valt, dan blijf je luisteren.',
             'Denk aan iemand die zijn vertrouwde café ziet sluiten. Hij is niet tegen nieuwe cafés, hij mist zijn eigen hoek en de gesprekken daar. De pijn zit in wat hij kwijt is, niet in het nieuwe.',
           ],
           example: {
@@ -1214,7 +1214,7 @@ export default {
           ],
           simpler: [
             'Denk aan een school die een nieuw rooster invoert. Docenten, leerlingen en ouders hebben elk andere vragen. Een brief aan iedereen met dezelfde tekst beantwoordt voor niemand de vraag die telt.',
-            'Denk aan een buurt waar een brandweerauto zonder uitleg voor de deur staat. De verhalen gaan binnen een uur rond. Een buurman die meteen zegt wat er aan de hand is en wat nog onduidelijk is, houdt het verhaal bij zich.',
+            'Denk aan een buurt waar plotseling wegwerkers de straat openbreken zonder uitleg. De verhalen gaan snel rond. Een buurman die meteen zegt wat er aan de hand is en wat nog onduidelijk is, houdt het verhaal klein.',
           ],
           ask: ['r0', 'r1', 'c1'],
         },
@@ -1223,7 +1223,7 @@ export default {
           title: 'Wie vertelt wat',
           teach: [
             'De middenmanager, de ploegleider of teamleider tussen het topmanagement en de vloer, is het belangrijkste kanaal. De plantmanager kan het waarom uitleggen. De ploegleider is degene aan wie mensen vragen “wat betekent dit voor mijn maandag?”',
-            'Rust middenmanagers eerst toe: hun eigen vragen beantwoord, drie kernboodschappen die ze in eigen woorden kunnen zeggen, en een korte lijst met te verwachten vragen en antwoorden.\n\nProsci, het adviesbureau achter het verandermodel ADKAR, meldt in zijn eigen enquêtes steeds dezelfde verdeling: medewerkers willen de zakelijke reden van het topmanagement horen, en wat het voor hun eigen werk betekent van hun directe leidinggevende.',
+            'Rust middenmanagers eerst toe: hun eigen vragen beantwoord, drie kernboodschappen die ze in eigen woorden kunnen zeggen, en een korte lijst met te verwachten vragen en antwoorden.\n\nProsci, het adviesbureau achter het verandermodel ADKAR, meldt in zijn eigen enquêtes dezelfde verdeling: medewerkers willen de zakelijke reden van het topmanagement horen, en wat het voor hun eigen werk betekent van hun directe leidinggevende.',
           ],
           why: [
             'Mensen vertrouwen degene die ze elke dag zien en die hun werk kent. De top zit te ver weg om te weten wat een verandering voor jouw maandag betekent.',
@@ -1239,7 +1239,7 @@ export default {
           id: 'repeat',
           title: 'Herhalen en nagaan',
           teach: [
-            'Herhaal. Eén boodschap in één overleg is geen communicatie. Een town hall, één grote bijeenkomst voor al het personeel, is goed voor het waarom, maar mensen moeten het een paar keer horen, op een paar manieren: het bord, de ploegstart, een één-op-ééngesprek. Kotter (1995) schatte uit ervaring dat leiders hun visie tien keer te weinig communiceren.',
+            'Herhaal. Eén boodschap in één overleg is geen communicatie. Een town hall, één grote bijeenkomst voor al het personeel, is goed voor het waarom, maar mensen moeten het een paar keer horen, op een paar manieren: het bord, de ploegstart, een één-op-ééngesprek. Kotter (1995) schatte uit ervaring dat leiders hun visie vaak minstens tien keer te weinig communiceren.',
             'Check of het geland is: vraag een paar mensen wat ze begrepen hebben. Weet je een antwoord niet, zeg dat dan en zeg wanneer je het wel weet.\n\nWat vaak misgaat: de cascade die halverwege stopt. De leidinggevenden zijn bijgepraat, maar de helft vertelde het nooit aan het team. Stel elke leidinggevende een week later de scherpe vraag: “Wie van je mensen heb je het verteld, en wat vroegen ze?”',
           ],
           why: [
@@ -1247,7 +1247,7 @@ export default {
             'Een verstuurd bericht zegt niets over wat er in een hoofd is aangekomen. Alleen vragen wat iemand begrepen heeft laat zien waar het misging, ook als de cascade halverwege stokte.',
           ],
           simpler: [
-            'Denk aan een reclame die je één keer ziet. Je weet de volgende dag niet meer wat er werd verkocht. Pas als hij op tv, op de radio en op straat langskomt, onthoud je hem.',
+            'Denk aan een reclame die langskomt terwijl je met je telefoon bezig bent. Je weet de volgende dag niet meer wat er werd verkocht. Pas als hij op tv, op de radio en op straat langskomt, onthoud je hem.',
             'Denk aan een docent die na de uitleg vraagt: “wie kan in eigen woorden zeggen wat ik net zei?” Niet wat is uitgelegd telt, maar wat bij de leerling is aangekomen.',
           ],
           example: {
@@ -1397,7 +1397,7 @@ export default {
             'Laat iemand het in het echte werk zien, dan weet je dat hij het kan. Een presentatie toont alleen dat hij weet wat hij zou moeten doen.',
           ],
           simpler: [
-            'Denk aan een voetbalclub. De trainer bepaalt dagelijks de opstelling. Een journalist die over de club schrijft, bepaalt niets. Een eigenaar moet de trainer zijn, geen journalist.',
+            'Denk aan een marktkoopman die elke ochtend zijn kraam inricht en ziet wat niet verkoopt. Een boekhouder die achteraf over de kraam rapporteert, kan niets bijsturen. Een eigenaar moet de koopman zijn, geen boekhouder.',
             'Denk aan een loodgieter die je inhuurt. Je vraagt niet naar zijn diploma, je laat hem de kraan repareren en kijkt of het lekt. Zo blijkt wat hij echt kan.',
           ],
           ask: ['r0', 'c0'],
@@ -1415,7 +1415,7 @@ export default {
           ],
           simpler: [
             'Denk aan een nieuwe caissière. Eerst kijkt ze hoe een collega afrekent, dan rekent ze zelf af met die collega ernaast, dan staat ze alleen aan de kassa.',
-            'Denk aan een klusrooster dat je in de logeerkamer hangt. Niemand komt daar. Hang je het in de keuken, waar iedereen langskomt, dan wordt het gebruikt.',
+            'Denk aan een boodschappenlijst die je in de berging ophangt. Niemand komt daar. Hang je hem op de koelkast, waar iedereen langskomt, dan wordt hij gebruikt.',
           ],
           pictures: [
             {
@@ -1437,8 +1437,8 @@ export default {
             'In de eerste weken na de start gaat het meeste mis en zijn mensen nog onzeker. Extra hulp met een einddatum vangt dat op zonder dat het project eindeloos blijft hangen.',
           ],
           simpler: [
-            'Denk aan een ouder die de schoolbibliotheek krijgt zonder uren om er te zijn. Hoe graag ze ook wil, de boeken blijven staan. Pas als de school tijd vrijmaakt, gaat de bibliotheek open.',
-            'Denk aan de eerste weken in een nieuw huis. De aannemer komt na de oplevering nog langs voor kleine mankementen, en na een tijd stopt dat. Zo hoort hulp na de start te zijn: tijdelijk en met een einde.',
+            'Denk aan een vrijwilliger die het beheer van het buurthuis krijgt zonder uren om er te zijn. Hoe graag ze ook wil, de deur blijft dicht. Pas als de gemeente tijd vrijmaakt, gaat het buurthuis open.',
+            'Denk aan een nieuwe wasmachine. De installateur blijft even bereikbaar voor beginvragen en hoort daarna niet meer bij het huis. Zo hoort hulp na de start te zijn: tijdelijk en met een einde.',
           ],
           example: {
             kind: 'faded',
@@ -1586,7 +1586,7 @@ export default {
           ],
           simpler: [
             'Denk aan een net opgeruimd huis. Zolang het hele gezin erop let, blijft het netjes. Na een paar maanden liggen de spullen weer overal.',
-            'Denk aan collega’s met een goed voornemen: elke vrijdag fruit. De eerste weken let iedereen erop. Pas als de verjaardagen en de drukte komen, verdwijnt het.',
+            'Denk aan collega’s met een goed voornemen: een vaste fruitdag. In het begin let iedereen erop. Pas als de verjaardagen en de drukte komen, verdwijnt het.',
           ],
           ask: ['r0'],
         },
@@ -1602,7 +1602,7 @@ export default {
             'Eén week schommelt toevallig. Pas over meerdere weken zie je of het echt de verkeerde kant op gaat. Hangt het werk aan één persoon, dan hangt de uitkomst aan haar baan.',
           ],
           simpler: [
-            'Denk aan tandenpoetsen. Elke dag even voorkomt gaatjes. Eén grote schoonmaak per jaar bij de tandarts haalt alleen weg wat al kapot is.',
+            'Denk aan tandenpoetsen. Regelmatig even voorkomt gaatjes. Eén grote schoonmaak per jaar bij de tandarts haalt alleen weg wat al kapot is.',
             'Denk aan een gezin waarin maar één ouder kan koken. Is die ziek, dan eet iedereen brood. Een tweede kok maakt het huishouden minder kwetsbaar.',
           ],
           ask: ['r3', 'c0'],
@@ -1619,7 +1619,7 @@ export default {
             'Wie het werk dagelijks doet, kent de oorzaak en moet de oplossing dragen. Neem je het over, dan leert de eigenaar niets en is hij de volgende keer weer afhankelijk van jou.',
           ],
           simpler: [
-            'Denk aan de onderhoudsbeurt van een auto die je bij aankoop al inplant: na een jaar, na twee jaar. Je wacht niet tot hij in de berm staat.',
+            'Denk aan de onderhoudsbeurten van een auto, die je bij aankoop al in de agenda zet. Je wacht niet tot de motor het begeeft en hij in de berm staat, want dan ben je te laat.',
             'Denk aan een ouder die het huiswerk van een kind steeds zelf maakt. Het kind leert niets en vraagt de volgende keer weer hulp. Samen zoeken waar het misging en het kind laten kiezen, werkt beter.',
           ],
           example: {
@@ -1772,7 +1772,7 @@ export default {
           id: 'time',
           title: 'Hoeveel tijd gaat erin?',
           teach: [
-            'Hoeveel tijd gaat naar standaardwerk? Een grove verdeling die vaak uit het boek van Mann wordt geciteerd: een teamleider besteedt ongeveer 80% van zijn dienst aan standaardwerk, een afdelingsleider ongeveer 50%, een value stream manager rond 25%. Een value stream manager leidt een hele productstroom, van grondstof tot klant. Hoe hoger de laag, hoe meer tijd voor verbeteren en plannen.\n\nDat zijn richtgetallen, die bronnen net iets verschillend citeren, geen norm.',
+            'Hoeveel tijd gaat naar standaardwerk? Richtgetallen die vaak aan het boek van Mann worden gekoppeld, al geeft niet elke bron ze zo: een teamleider besteedt ongeveer 80% van zijn dienst aan standaardwerk, een afdelingsleider ongeveer 50%, een value stream manager rond 25%. Een value stream manager leidt een hele productstroom, van grondstof tot klant. Hoe hoger de laag, hoe meer tijd voor verbeteren en plannen.\n\nDat zijn richtgetallen, die bronnen net iets verschillend citeren, geen norm.',
           ],
           why: [
             'Hoe hoger iemand zit, hoe minder zijn werk uit vaste, herhaalde taken bestaat en hoe meer uit verbeteren en plannen. Daarom daalt het aandeel standaardwerk per laag.',
@@ -1795,7 +1795,7 @@ export default {
           ],
           simpler: [
             'Denk aan een boer die elke ochtend zijn weilanden controleert. Hij ziet zelf welk hek scheef hangt en vraagt de knecht wat hem tegenhoudt. Een rapport vanachter het bureau had dat gemist.',
-            'Denk aan sporten met drie vaste momenten per week. Dat lukt. Een schema van vijftien trainingen, waarvan je er in het weekend vijf wilt inhalen, haalt niemand.',
+            'Denk aan een muziekstudent met een oefenschema. Drie vaste oefeningen die echt gebeuren, bouwen een gewoonte op. Een schema van vijftien oefeningen, dat hij op zaterdag allemaal tegelijk wil inhalen, haalt niemand.',
           ],
           example: {
             kind: 'worked',
@@ -1964,7 +1964,7 @@ export default {
           ],
           simpler: [
             'Denk aan een meldpunt voor kapotte straatlampen. Je meldt het en je wilt horen wanneer het is opgelost. Hoor je nooit iets terug, dan meld je de volgende lamp niet meer.',
-            'Denk aan het ophalen van afval in een wijk. Hoort de gemeente pas aan het eind van het jaar dat een straat is overgeslagen, dan stinkt het al maanden. Een melding de volgende ochtend lost het op.',
+            'Denk aan een winkelcentrum met een kapotte roltrap. Hoort de beheerder dat pas uit een overzicht achteraf, dan lopen bezoekers er al lang omheen. Een melding de volgende ochtend lost het op.',
           ],
           ask: ['r2'],
         },
@@ -1978,7 +1978,7 @@ export default {
             'Een overleg waarin iedereen zijn cijfers voorleest, is een rapportage en geen besluit. Elke extra laag voegt een overdracht toe waarin een probleem kan blijven hangen, dus meer lagen betekent meer vertraging.',
           ],
           simpler: [
-            'Denk aan een gezin waarin elk lid eerst de hele dag navertelt voordat er iets wordt besloten. Het duurt een uur en niemand weet daarna wie wat gaat doen. Een korte rondvraag over alleen wat misging, werkt beter.',
+            'Denk aan een gezin waarin elk lid eerst alles navertelt voordat er iets wordt besloten. Het duurt eindeloos en niemand weet daarna wie wat gaat doen. Een korte rondvraag over alleen wat misging, werkt beter.',
           ],
           example: {
             kind: 'faded',
@@ -2121,7 +2121,7 @@ export default {
             'Een vraag die je met kijken met ja of nee kunt beantwoorden, beoordeelt iedere auditor hetzelfde. En wat al eens misging of riskant is, is het meest waard om te blijven checken.',
           ],
           simpler: [
-            'Denk aan een buurtwacht en een burgemeester. De wacht loopt elke avond dezelfde straten en let op sloten en licht. De burgemeester kijkt af en toe breder naar de hele wijk.',
+            'Denk aan een buurtwacht en een burgemeester. De wacht loopt steeds dezelfde straten en let op sloten en licht. De burgemeester kijkt af en toe breder naar de hele wijk.',
             'Denk aan de keuring van een auto: branden de remlichten? Ja of nee. Zo’n vraag beantwoordt iedere keurmeester hetzelfde, en ze gaat over iets wat misgaat als het niet klopt.',
           ],
           ask: ['r0', 'r1'],
@@ -2139,7 +2139,7 @@ export default {
           ],
           simpler: [
             'Denk aan een winkelmedewerker die een lekkende fles in het schap ziet. Die haalt hij direct weg en hij veegt de vloer. Pas daarna meldt hij het bij de inkoop.',
-            'Denk aan een brandweerinspectie. Dat de inspecteur er was, zegt iets, wat hij vond zegt meer. Mist telkens dezelfde blusser, dan ligt het niet aan de bewoner maar aan het gebouw.',
+            'Denk aan een conciërge die in een flat de rookmelders controleert. Dat hij ze controleerde zegt iets, wat hij vond zegt meer. Is steeds hetzelfde type melder leeg, dan ligt het niet aan de bewoners maar aan het type.',
           ],
           ask: ['r2'],
         },
@@ -2155,8 +2155,8 @@ export default {
             'Een ranglijst maakt van de audit een beoordeling, en dan is gunstig invullen de slimste zet. Kijk je naar opgeloste bevindingen, dan beloon je juist het vinden en oplossen.',
           ],
           simpler: [
-            'Denk aan een brandoefening die altijd op dinsdag om tien uur is. Iedereen weet het, loopt rustig naar buiten en niemand let nog op de route. Pas als de oefening verrast, merk je waar het knelt.',
-            'Denk aan een school die klassen rangschikt op rapportcijfers. Docenten gaan de cijfers mooier maken. Kijk je liever naar wat leerlingen zijn gaan kunnen, dan loont het om echt te helpen.',
+            'Denk aan een verkeerscontrole die altijd op dezelfde plek en hetzelfde tijdstip staat. Iedereen weet het, remt even af en rijdt daarna weer door. Pas als de controle verrast, merk je waar het misgaat.',
+            'Denk aan een callcenter dat medewerkers rangschikt op de score van hun gesprekken. Medewerkers gaan de scores mooier maken. Kijk je liever naar wat klanten echt opgelost kregen, dan loont het om echt te helpen.',
           ],
           example: {
             kind: 'faded',
@@ -2298,7 +2298,7 @@ export default {
           ],
           simpler: [
             'Denk aan nieuwe hardloopschoenen die je cadeau krijgt. Het cadeau zelf maakt je nog niet fitter. Pas als je er elke week mee gaat lopen, merk je verschil. De schoenen zijn wat je kreeg, het lopen is wat je anders doet.',
-            'Denk aan een tuinier met nieuwe moestuinbakken en zaadjes. Die zijn geleverd, maar er groeit niets. Pas als hij elke week water geeft en wiedt, verandert er iets, en de oogst die hij weegt is het meetbare resultaat.',
+            'Denk aan een kantine die een nieuw, gezonder aanbod in de koelkast zet. Het staat er, maar zolang niemand het pakt, verandert er niets. Pas als mensen het kopen, verandert er iets, en de omzet die de kantine telt is het meetbare resultaat.',
           ],
           pictures: [{ id: 'pm.land.benefits.chain', alt: 'Keten van output via uitkomst naar baat, met een voorbeeld bij elke stap.' }],
           ask: ['r1', 'c0'],
@@ -2308,14 +2308,14 @@ export default {
           title: 'Nulmeting en eigenaar',
           teach: [
             'Elke baat heeft een nulmeting (baseline) nodig, de stand van voor het project, en een afgesproken manier en moment van meten. Zonder vertrekpunt is elke claim een mening. Baten komen meestal na de livegang en groeien langzaam: een nieuwe omstelmethode is in week één nog onwennig, pas na een paar maanden zie je de volle winst.',
-            'De baateigenaar (benefit owner) is degene in de lijn die verantwoordelijk is dat de baat binnenkomt. Meestal de sponsor, de opdrachtgever, of de manager van het proces, nooit de consultant. Jij bent straks weg; de baat moet blijven. Leg per baat vast: wat het is, hoe je het meet, de nulmeting, het doel, wanneer je het verwacht en wie de eigenaar is. Eén regel per baat in een tabel is genoeg.',
+            'De baateigenaar (benefit owner) is degene in de lijn die verantwoordelijk is dat de baat binnenkomt. Meestal de sponsor, de opdrachtgever, of de manager van het proces, niet de consultant. Jij bent straks weg; de baat moet blijven. Leg per baat vast: wat het is, hoe je het meet, de nulmeting, het doel, wanneer je het verwacht en wie de eigenaar is. Eén regel per baat in een tabel is genoeg.',
           ],
           why: [
             'Zonder vertrekpunt kun je geen verschil aantonen, en een achteraf gereconstrueerd vertrekpunt leunt op mensen met belang erbij. Daarom leg je de meting vast voordat het project het proces verandert.',
             'Baten komen binnen als het projectteam al weg is. Iemand die blijft en het proces stuurt moet erop sturen, anders is niemand verantwoordelijk als de baat achterblijft.',
           ],
           simpler: [
-            'Denk aan iemand die wil afvallen. Wie zijn gewicht niet noteert voor hij begint, kan later alleen zeggen dat hij zich lichter voelt. Pas met het getal van de eerste dag kun je laten zien wat het eten en bewegen deed.',
+            'Denk aan iemand die zijn energierekening wil verlagen. Wie de meterstand niet opschrijft voor hij begint, kan later alleen zeggen dat het zuiniger voelt. Pas met de stand van de startdag kun je laten zien wat de maatregel deed.',
             'Denk aan een aannemer die een dak legt en daarna vertrekt. De bewoner, niet de aannemer, merkt of het dak blijft lekken en gaat erachteraan. Zo hoort ook een baat bij iemand die blijft.',
           ],
           ask: ['r2', 'r3'],
@@ -2332,8 +2332,8 @@ export default {
             'Wat niet in euro’s te vangen is, zoals veiligheid, valt dan buiten de afweging. Een vooraf genoemd getal dwingt de sponsor te zeggen wat die eigenlijk wil bereiken.',
           ],
           simpler: [
-            'Denk aan een verhuizing. Alle aandacht gaat naar de verhuiswagen en de laatste doos. Of je na een halfjaar echt prettiger woont, vraagt niemand meer, en wat toevallig beter lijkt wordt aan de verhuizing toegeschreven.',
-            'Denk aan een bakker die alleen omzet telt. Wat klanten van het brood vinden is lastiger te tellen en verdwijnt dan uit beeld. Wie vooraf zegt aan welk getal hij succes herkent, kijkt eerlijker.',
+            'Denk aan een buurtfeest. Alle aandacht gaat naar de avond zelf. Of de buurt er later echt hechter van is geworden, vraagt niemand meer, en wat toevallig beter lijkt wordt aan het feest toegeschreven.',
+            'Denk aan een kapper die alleen telt hoeveel klanten er door de stoel gaan. Of klanten tevreden zijn, is lastiger te tellen en verdwijnt dan uit beeld. Wie vooraf zegt aan welk getal hij succes herkent, kijkt eerlijker.',
           ],
           example: {
             kind: 'worked',
@@ -2445,7 +2445,7 @@ export default {
       title: 'Harde en zachte besparingen',
       pre: [
         {
-          q: 'Na een SMED-project kan een pers 6 uur per week meer draaien, maar er is nu geen extra vraag. Wat is die winst financieel?',
+          q: 'Na een project om sneller om te stellen kan een pers 6 uur per week meer draaien, maar er is nu geen extra vraag. Wat is die winst financieel?',
           options: [
             'Een harde besparing, want de omsteltijd is echt korter geworden',
             'Een extra kostenpost, want het project heeft geld en uren gekost',
@@ -2469,7 +2469,7 @@ export default {
             'Je geeft geld niet uit dat je anders wel had uitgegeven, of er komt tijd vrij die nog niets oplevert. De kosten die er al waren dalen niet, dus de controller ziet er niets van.',
           ],
           simpler: [
-            'Denk aan een gezin dat stopt met een abonnement. Elke maand staat er minder af op de bankrekening, en dat zie je. Dat is iets heel anders dan een kast vol spullen waar je weinig mee doet.',
+            'Denk aan een gezin dat stopt met een abonnement. Er staat minder af op de bankrekening, en dat zie je. Dat is iets heel anders dan een kast vol spullen waar je weinig mee doet.',
             'Denk aan een huis met een lege logeerkamer. Je bespaart niets zolang je er niets mee doet. Pas als je de kamer verhuurt, komt er geld binnen. En een kamer die je niet hoeft aan te bouwen, houdt geld in je zak.',
           ],
           pictures: [
@@ -2492,7 +2492,7 @@ export default {
             'De controller kent de boeken en de aannames, en de stuurgroep gelooft wie dat getal al heeft gecontroleerd. Een getal dat de financiële kant heeft goedgekeurd, hoeft niet verdedigd te worden.',
           ],
           simpler: [
-            'Denk aan een bruiloftsbudget waarbij de penningmeester elke post nakijkt. Een korting die maar één keer geldt, tel je niet elk jaar mee. En een korting vanaf juni telt dit jaar maar half. Zo krijg je een eerlijk getal.',
+            'Denk aan een bruiloftsbudget waarbij de penningmeester elke post nakijkt. Een eenmalige korting tel je niet elk jaar mee. En een korting die pas halverwege het jaar ingaat, geldt dit jaar voor een deel. Zo krijg je een eerlijk getal.',
             'Denk aan een kassa-opname aan het eind van de dag. Wat de bedrijfsleider zelf noteert, kan iemand betwisten. Wat de kassier heeft geteld en getekend, blijft staan.',
           ],
           ask: ['r2'],
@@ -2501,13 +2501,13 @@ export default {
           id: 'people',
           title: 'Vrije mensen, geen ontslag',
           teach: [
-            'Een Lean-principe hoort hier: verbeteren mag niet leiden tot ontslag van de mensen die verbeteren. Veel Lean-auteurs, onder wie James Womack en Daniel Jones in Lean Thinking (1996), raden aan dat vooraf te beloven. Wie zijn baan kwijtraakt door kaizen, stap voor stap verbeteren, doet nooit meer mee. Vrijgespeelde mensen zet je dus in op groei, op vacatures die toch ontstaan, of in een verbeterteam. Het geld komt via groei of natuurlijk verloop, niet via ontslag.',
+            'Een Lean-principe hoort hier: verbeteren mag niet leiden tot ontslag van de mensen die verbeteren. Veel Lean-auteurs, onder wie James Womack en Daniel Jones in Lean Thinking (1996), raden aan dat vooraf te beloven. Wie zijn baan kwijtraakt door kaizen, stap voor stap verbeteren, doet daarna zelden meer mee. Vrijgespeelde mensen zet je dus in op groei, op vacatures die toch ontstaan, of in een verbeterteam. Het geld komt via groei of natuurlijk verloop, niet via ontslag.',
           ],
           why: [
             'Wie door verbeteren zijn baan verliest, ziet verbeteren als gevaar en houdt zijn ideeën voor zich. Zonder de mensen op de vloer stopt het verbeteren.',
           ],
           simpler: [
-            'Denk aan een bedrijfsbrandweer die spaarzaam met water omgaat. Wordt elke brandweerman na een succesvolle blus ontslagen, dan blust niemand meer snel. Geef de mensen die tijd overhebben liever een nieuwe taak.',
+            'Denk aan een schoonmaakploeg die een slimmere werkwijze verzint, waardoor het gebouw sneller schoon is. Wordt een deel van de ploeg daarom ontslagen, dan komt er geen idee meer. Geef de mensen die tijd overhebben liever een nieuwe taak.',
           ],
           ask: ['r3'],
         },
@@ -2521,7 +2521,7 @@ export default {
             'Een uurtarief rekent vrije tijd om in geld dat nog niet is verdiend. Zolang de kosten niet dalen, klopt het getal niet, en een getal dat niet klopt, kost je het vertrouwen in de rest.',
           ],
           simpler: [
-            'Denk aan iemand die zegt dat hij elke dag een uur kan sparen op het forenzen en dat dat geld waard is. Op zijn rekening staat niets meer. Pas als hij in dat uur extra klussen doet, verandert er iets.',
+            'Denk aan iemand die zegt dat hij door een snellere route naar zijn werk tijd overhoudt en dat dat geld waard is. Op zijn rekening staat niets meer. Pas als hij in die tijd extra klussen doet, verandert er iets.',
           ],
           example: {
             kind: 'worked',
@@ -2657,15 +2657,15 @@ export default {
           title: 'Vier vragen na afloop',
           teach: [
             'Een project haalt bijna zijn doel en de klant is tevreden. Toch kijken naar wat beter kon: dat is hansei, Japans voor reflectie. Het is eerlijk kijken naar wat je zelf beter had kunnen doen, ook als het goed ging. In The Toyota Way (2004) beschrijft Jeffrey Liker het als een kern van een lerende organisatie, naast kaizen. Bij Toyota wordt vaak gezegd dat “geen problemen” zelf een probleem is.',
-            'Een praktische vorm is de after-action review, ontwikkeld door het Amerikaanse leger. Vier vragen, per handleiding net iets anders verwoord: Wat moest er gebeuren? Wat gebeurde er echt? Waarom was er verschil? Wat houden we vast en wat doen we anders? Veel handleidingen op basis van de legerpraktijk raden aan het grootste deel van de tijd aan de laatste vraag te besteden: vaak 50%. De eerste twee vragen krijgen samen 25%, de derde ook 25%.',
+            'Een praktische vorm is de after-action review, ontwikkeld door het Amerikaanse leger. Vier vragen, per handleiding net iets anders verwoord: Wat moest er gebeuren? Wat gebeurde er echt? Waarom was er verschil? Wat houden we vast en wat doen we anders? Een vuistregel uit handleidingen op basis van de legerpraktijk, geen vaste norm: besteed het grootste deel van de tijd aan de laatste vraag, vaak 50%. De eerste twee vragen krijgen samen 25%, de derde ook 25%.',
           ],
           why: [
             'Wie na een succes niets onderzoekt, leert niet waarom het goed ging, en ziet de kleine problemen niet die er toch waren. Daarom hoort reflectie ook bij een goed resultaat.',
             'Het verschil tussen plan en werkelijkheid laat zien waar je iets kunt leren, maar pas de laatste vraag verandert iets. Daarom krijgt die de meeste tijd.',
           ],
           simpler: [
-            'Denk aan een voetbalploeg die wint, maar na afloop toch de wedstrijd terugkijkt. Ook in een gewonnen wedstrijd gingen er dingen mis die de tegenstander nog kan gebruiken. Wie niet kijkt, merkt het niet.',
-            'Denk aan een kok die na het diner de avond doorloopt. Wat stond er op de kaart, wat is er echt uitgegaan, waarom klopt dat niet, en wat doen we morgen anders? Het meeste tijd gaat naar dat laatste.',
+            'Denk aan een roeiploeg die een race wint, maar na afloop toch de tijden terugkijkt. Ook in een gewonnen race gingen er dingen mis die de tegenstander nog kan gebruiken. Wie niet kijkt, merkt het niet.',
+            'Denk aan een kapitein die na een overtocht het logboek doorloopt. Wat was de route, wat is er echt gevaren, waarom klopt dat niet, en wat doen we de volgende reis anders? Het meeste tijd gaat naar dat laatste.',
           ],
           pictures: [{ id: 'pm.land.hansei.review', alt: 'De vier vragen van een after-action review in volgorde.' }],
           ask: ['r0', 'c0'],
@@ -2680,7 +2680,7 @@ export default {
             'Reflectie hoort bij Check en Act: kijken wat het plan opleverde en wat je daarmee verandert. Staat ze op een apart blad, dan raakt ze los van het verhaal en wordt ze niet meer gelezen.',
           ],
           simpler: [
-            'Denk aan een receptenboek met aantekeningen. Schrijf je onderaan het recept wat de volgende keer anders moet, dan staat het er als je weer gaat koken. Op een los briefje raak je het kwijt.',
+            'Denk aan een reisgids waarin je onderaan elke pagina schrijft wat je de volgende keer anders zou doen. Zo staat het er als je weer op reis gaat. Op een los briefje raak je het kwijt.',
           ],
           ask: ['r2'],
         },
@@ -2694,7 +2694,7 @@ export default {
             'Direct na een gebeurtenis is het geheugen vers en weten de mensen die erbij waren wat er echt gebeurde. Een kort overleg op de vloer maakt van terugkijken een gewoonte van de lijn.',
           ],
           simpler: [
-            'Denk aan een sportschool waar je na elke serie even bijpraat met je trainer. Het verhaal van de oefening is dan nog helder. Wacht je een jaar, dan weet niemand meer hoe die ene serie ging.',
+            'Denk aan een fotograaf die direct na de opnames de foto’s bekijkt met zijn assistent. Alles is nog vers. Wacht hij tot de opnames lang achter hem liggen, dan weet niemand meer waarom dat ene beeld mislukte.',
           ],
           ask: ['r3'],
         },
@@ -2710,8 +2710,8 @@ export default {
             'Wie alleen mislukkingen bespreekt, leert pas na schade, en een succes bevat even veel te leren. Zo’n vraag naar wat je zelf anders zou doen, maakt het onderwerp veilig.',
           ],
           simpler: [
-            'Denk aan goede voornemens op een oudejaarsavond. Zonder plek in je agenda en iemand die je erop aanspreekt, zijn ze half januari vergeten. Een afspraak met een datum blijft staan.',
-            'Denk aan een schoonmaker die zegt dat er iets mis was bij een vorig bedrijf. Pas als iedereen, ook de chef, vertelt wat zijzelf anders zouden doen, durft de rest ook eerlijk te zijn.',
+            'Denk aan goede voornemens op een oudejaarsavond. Zonder plek in je agenda en iemand die je erop aanspreekt, zijn ze snel weer vergeten. Een afspraak met een datum blijft staan.',
+            'Denk aan een vergadering waarin de chef als eerste vertelt wat hij zelf anders had willen doen. Daarna durft de rest ook eerlijk te zijn. Mogen alleen de anderen vertellen wat er misging, dan zwijgt iedereen.',
           ],
           example: {
             kind: 'faded',
@@ -2733,12 +2733,12 @@ export default {
         {
           q: 'Na een project levert de review vier voorstellen op. Welk leerpunt is het bruikbaarst?',
           options: [
-            '“Vervangers komen in het trainingsrooster; eigenaar: de teamleider”',
+            '“Het meetblad komt als eerste regel in de omstelchecklist; eigenaar: de teamleider”',
             '“De communicatie met de werkvloer moet de volgende keer echt beter”',
             '“We moeten de mensen eerder bij de verandering betrekken”',
             '“Iedereen moet zich meer eigenaar voelen van het resultaat”',
           ],
-          answer: '“Vervangers komen in het trainingsrooster; eigenaar: de teamleider”',
+          answer: '“Het meetblad komt als eerste regel in de omstelchecklist; eigenaar: de teamleider”',
           why: 'Concreet, uitvoerbaar en met een eigenaar. De andere drie zijn waar, maar te vaag om iets aan de standaard, de checklist of het rooster te veranderen.',
         },
         {
@@ -2847,8 +2847,8 @@ export default {
             'Elke lijn heeft andere machines, producten en mensen. Wie alleen de uitvoering kopieert, mist wat bij de eigen lijn niet past, en wie het denken begrijpt kan het aanpassen.',
           ],
           simpler: [
-            'Denk aan een bakker die een brood leert van een collega uit een andere stad. Hij zou kunnen gaan kijken hoe die het deeg behandelt, in plaats van een recept op te sturen. Thuis past hij het aan zijn eigen oven aan.',
-            'Denk aan een vriend die je een goed recept laat zien. Je neemt niet alleen de lijst met ingrediënten over, maar ook waarom hij de saus zo lang laat inkoken. Dan kun je het met jouw fornuis laten werken.',
+            'Denk aan een schilder die een techniek leert van een collega in een andere stad. Hij gaat kijken hoe die de verf aanbrengt, in plaats van een beschrijving te lezen. Thuis past hij het aan zijn eigen muren aan.',
+            'Denk aan een vriend die je laat zien hoe hij zijn planten water geeft. Je neemt niet alleen het gieten over, maar ook waarom hij de cactus zo weinig geeft. Dan kun je het met jouw eigen planten laten werken.',
           ],
           ask: ['r0', 'r3', 'c0'],
         },
@@ -2871,15 +2871,15 @@ export default {
           title: 'Klaar voor de uitrol?',
           teach: [
             'Check per lijn de uitrolgereedheid (roll-out readiness): is er een lokale eigenaar, is er een nulmeting, zijn de verschillen met de modellijn bekend, en is er tijd vrijgemaakt voor training? Mist een van die vier, dan wacht je liever een maand. Plan de uitrol in golven, één of twee lijnen tegelijk. Wat de eerste golf leert, maakt de volgende sneller.',
-            'Wat vaak misgaat: de directie wil snelheid en rolt alles tegelijk uit, met een projectteam dat het overal voordoet. Na een halfjaar draait het alleen nog op de modellijn. Experts twisten over het tempo. Sommigen zeggen dat snel uitrollen momentum geeft; anderen, zoals Jim Womack bij Toyota beschrijft, dat yokoten langzaam lijkt maar beter blijft hangen omdat elke lijn het zelf leert. Scherpe vraag aan elke nieuwe lijn: “Wat doen jullie anders dan de modellijn, en waarom?”',
+            'Wat vaak misgaat: de directie wil snelheid en rolt alles tegelijk uit, met een projectteam dat het overal voordoet. Na een halfjaar draait het alleen nog op de modellijn. Experts twisten over het tempo. Sommigen zeggen dat snel uitrollen momentum geeft; anderen dat yokoten langzaam lijkt maar beter blijft hangen omdat elke lijn het zelf leert. Scherpe vraag aan elke nieuwe lijn: “Wat doen jullie anders dan de modellijn, en waarom?”',
           ],
           why: [
             'Zonder lokale eigenaar, nulmeting en tijd weet niemand of het op de nieuwe lijn werkt of wie erop stuurt. Elke golf leert wat de volgende moet weten, dus gaat de volgende sneller.',
             'Een projectteam dat overal aanwezig is, kan niet overal blijven, en daarna valt de lijn terug. Alleen wat een lijn zelf geleerd heeft, blijft zonder de uitrol staan.',
           ],
           simpler: [
-            'Denk aan een verhuisbedrijf dat meerdere huizen moet legen. Is er niemand bij het nieuwe huis die weet waar alles heen moet, dan blijven de dozen in de gang staan. Beter één huis tegelijk en leren wat fout ging.',
-            'Denk aan een leraar die vijf klassen tegelijk het nieuwe lesje wil voordoen. Is hij weg, dan doet geen klas het zelf. Als elke klas het zelf uitzoekt, blijft het langer hangen.',
+            'Denk aan een glasvezelaanleg door meerdere wijken. Is er in een wijk niemand die weet waar de kabels moeten komen, dan blijven de sleuven open staan. Beter wijk voor wijk en leren wat er fout ging.',
+            'Denk aan een gids die tegelijk met alle groepen door het museum wil lopen. Is hij weg, dan weet geen groep de weg. Laat je elke groep zelf de route ontdekken, dan onthouden ze die langer.',
           ],
           example: {
             kind: 'faded',
