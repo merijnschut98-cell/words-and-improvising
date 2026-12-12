@@ -1,0 +1,209 @@
+WEBVTT
+
+1
+00:00:00.831 --> 00:00:05.173
+A lathe makes shafts, the bench measures them and the rack sorts them by size.
+
+2
+00:00:05.926 --> 00:00:07.064
+No two are the same.
+
+3
+00:00:07.775 --> 00:00:11.640
+This is how you describe that difference, and how to deal with it sensibly.
+
+4
+00:00:12.935 --> 00:00:17.068
+No two parts are the same, not even from the same machine a minute apart.
+
+5
+00:00:17.872 --> 00:00:20.925
+Each measured shaft drops into the lane of its size.
+
+6
+00:00:21.706 --> 00:00:24.655
+Engineers describe that variation with two numbers.
+
+7
+00:00:25.672 --> 00:00:27.727
+The mean says where the process sits.
+
+8
+00:00:28.437 --> 00:00:32.446
+For these 25 shafts it is 20.003.
+
+9
+00:00:33.384 --> 00:00:37.843
+The standard deviation, sigma, is the typical distance of a shaft from the mean.
+
+10
+00:00:38.515 --> 00:00:41.568
+Here that is 0.008 millimetres.
+
+11
+00:00:42.341 --> 00:00:45.116
+A small sigma means the shafts lie close together.
+
+12
+00:00:45.851 --> 00:00:48.312
+With a large sigma they lie all over the place.
+
+13
+00:00:49.399 --> 00:00:52.847
+Many measurements follow a normal distribution, the bell shape.
+
+14
+00:00:53.557 --> 00:00:57.609
+Most parts lie around the mean and fewer and fewer further away.
+
+15
+00:00:58.341 --> 00:01:01.151
+Then 68 percent falls within one sigma,
+
+16
+00:01:01.336 --> 00:01:05.783
+95 percent within two and 99.7 percent within three.
+
+17
+00:01:06.711 --> 00:01:10.507
+For these shafts nearly everything lies well within the spec limits.
+
+18
+00:01:11.561 --> 00:01:13.105
+Another size does the same.
+
+19
+00:01:13.770 --> 00:01:18.844
+With a mean of 10.00 millimetres and a sigma of 0.01,
+
+20
+00:01:19.064 --> 00:01:22.233
+nearly everything lies within three hundredths of the mean.
+
+21
+00:01:23.200 --> 00:01:25.371
+Real data is not always a neat bell.
+
+22
+00:01:26.074 --> 00:01:27.374
+Tool wear gives a slope.
+
+23
+00:01:28.093 --> 00:01:30.392
+Two machines mixed together give two bumps.
+
+24
+00:01:31.762 --> 00:01:35.779
+Spread from a common cause comes from many small sources that are always there.
+
+25
+00:01:36.467 --> 00:01:40.949
+The material, the temperature, the play in the spindle and how the operator does it.
+
+26
+00:01:41.782 --> 00:01:44.162
+That gives a stable, predictable spread.
+
+27
+00:01:44.890 --> 00:01:49.113
+For these shafts that is exactly what you see, so keep your hands off the machine.
+
+28
+00:01:50.090 --> 00:01:52.969
+You only bring that spread down by changing the system.
+
+29
+00:01:53.652 --> 00:01:56.438
+A better machine, another fixture or another method.
+
+30
+00:01:57.179 --> 00:01:58.944
+That is a decision for management.
+
+31
+00:02:00.028 --> 00:02:02.547
+A special cause comes from a specific event.
+
+32
+00:02:03.334 --> 00:02:05.563
+A broken tool, a new coil of steel,
+
+33
+00:02:05.668 --> 00:02:08.652
+a cold machine on Monday morning or a new operator.
+
+34
+00:02:09.377 --> 00:02:13.162
+You see a jump, a trend or an outlier, one point far from the rest.
+
+35
+00:02:13.888 --> 00:02:16.095
+You look for it, fix it and prevent it.
+
+36
+00:02:17.184 --> 00:02:19.250
+According to quality pioneer W.
+
+37
+00:02:20.049 --> 00:02:24.821
+Edwards Deming, over 90 percent of the problems sit in the system, not in people.
+
+38
+00:02:25.836 --> 00:02:29.191
+On Monday at six the average of the first 10 shafts is high,
+
+39
+00:02:29.377 --> 00:02:31.107
+and at seven it is normal again.
+
+40
+00:02:31.769 --> 00:02:33.545
+That jump is a special cause.
+
+41
+00:02:34.632 --> 00:02:38.905
+The machine is cold after the weekend, and the sizes shift while it warms up.
+
+42
+00:02:39.621 --> 00:02:44.126
+The fix is a warm-up program of 20 minutes, not turning the offsets every hour.
+
+43
+00:02:45.435 --> 00:02:49.162
+An operator who means well adjusts the offset after every shaft.
+
+44
+00:02:49.889 --> 00:02:52.559
+That is the correction value in the machine program.
+
+45
+00:02:53.202 --> 00:02:56.174
+He corrects by the deviation of the last shaft.
+
+46
+00:02:57.218 --> 00:02:59.563
+That is called tampering, chasing noise.
+
+47
+00:03:00.345 --> 00:03:05.349
+Each deviation is mostly chance, so correcting for it adds a second noise on top.
+
+48
+00:03:06.377 --> 00:03:07.584
+The stacks get wider.
+
+49
+00:03:08.312 --> 00:03:10.622
+The spread grows by about 40 percent.
+
+50
+00:03:11.681 --> 00:03:14.038
+So ask first whether something has changed,
+
+51
+00:03:14.212 --> 00:03:16.755
+or whether this is just how wide the process is.
+
+52
+00:03:17.499 --> 00:03:20.701
+Treating common spread as a special cause makes it worse.

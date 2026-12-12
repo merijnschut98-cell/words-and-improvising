@@ -2007,6 +2007,87 @@
         ],
         "vtt": "src/content/courses/films/eng.lines.oee_auto.en.vtt"
       }
+    },
+    "eng.maintenance.condition": {
+      "poster": "src/content/courses/films/eng.maintenance.condition.jpg",
+      "nl": {
+        "dur": 196.9,
+        "bytes": 3015037,
+        "scenes": [
+          0,
+          7.56,
+          37.01,
+          60.63,
+          91.7,
+          125.93,
+          160.15
+        ],
+        "vtt": "src/content/courses/films/eng.maintenance.condition.nl.vtt"
+      },
+      "en": {
+        "dur": 216.5,
+        "bytes": 3241655,
+        "scenes": [
+          0,
+          9.19,
+          42.96,
+          69.76,
+          102.35,
+          136.84,
+          175.53
+        ],
+        "vtt": "src/content/courses/films/eng.maintenance.condition.en.vtt"
+      }
+    },
+    "eng.quality.variation": {
+      "poster": "src/content/courses/films/eng.quality.variation.jpg",
+      "nl": {
+        "dur": 195.1,
+        "bytes": 3612603,
+        "scenes": [
+          0,
+          11.36,
+          84,
+          157.32
+        ],
+        "vtt": "src/content/courses/films/eng.quality.variation.nl.vtt"
+      },
+      "en": {
+        "dur": 202.4,
+        "bytes": 3634754,
+        "scenes": [
+          0,
+          12.5,
+          91.33,
+          165
+        ],
+        "vtt": "src/content/courses/films/eng.quality.variation.en.vtt"
+      }
+    },
+    "eng.quality.capability": {
+      "poster": "src/content/courses/films/eng.quality.capability.jpg",
+      "nl": {
+        "dur": 199.7,
+        "bytes": 3940546,
+        "scenes": [
+          0,
+          10.98,
+          56.03,
+          133.42
+        ],
+        "vtt": "src/content/courses/films/eng.quality.capability.nl.vtt"
+      },
+      "en": {
+        "dur": 208.4,
+        "bytes": 4023600,
+        "scenes": [
+          0,
+          11.33,
+          58.1,
+          139.61
+        ],
+        "vtt": "src/content/courses/films/eng.quality.capability.en.vtt"
+      }
     }
   }
 }
