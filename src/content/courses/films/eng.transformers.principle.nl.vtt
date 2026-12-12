@@ -1,0 +1,337 @@
+WEBVTT
+
+1
+00:00:00.813 --> 00:00:04.215
+Dit is de transformator van een netstation, het hart van het station.
+
+2
+00:00:05.213 --> 00:00:07.906
+Achter komt de middenspanning binnen, 10 kilovolt.
+
+3
+00:00:08.640 --> 00:00:13.354
+Voor gaat laagspanning eruit, 400 volt, naar de kabels van een paar straten.
+
+4
+00:00:14.315 --> 00:00:16.405
+Hij zet de ene wisselspanning om in een andere.
+
+5
+00:00:17.108 --> 00:00:20.220
+Anders dan een motor heeft hij geen draaiveld: er draait niets.
+
+6
+00:00:20.876 --> 00:00:21.614
+Hoe werkt dat?
+
+7
+00:00:22.313 --> 00:00:23.451
+We tillen hem uit zijn tank.
+
+8
+00:00:24.738 --> 00:00:28.256
+In het midden een ijzeren kern van dunne plaatjes staal, met drie benen,
+
+9
+00:00:28.558 --> 00:00:29.371
+één per fase.
+
+10
+00:00:30.078 --> 00:00:34.873
+Om elk been zitten twee spoelen van draad, de wikkelingen, van koper of aluminium.
+
+11
+00:00:35.568 --> 00:00:37.507
+Meestal zit de wikkeling voor laagspanning
+
+12
+00:00:37.565 --> 00:00:39.306
+binnen en die voor middenspanning eromheen.
+
+13
+00:00:40.281 --> 00:00:43.683
+Wisselstroom in de eerste wikkeling maakt een magnetisch veld in de kern.
+
+14
+00:00:44.377 --> 00:00:47.385
+De stroom wisselt steeds van richting, dus het veld ook.
+
+15
+00:00:48.367 --> 00:00:51.420
+Een wisselend veld wekt een spanning op in elke spoel om de kern,
+
+16
+00:00:51.699 --> 00:00:52.953
+dus ook in de tweede wikkeling.
+
+17
+00:00:53.642 --> 00:00:56.812
+Zo gaat het vermogen over, zonder dat de wikkelingen elkaar raken.
+
+18
+00:00:58.111 --> 00:01:00.642
+Elke winding krijgt van het veld evenveel spanning.
+
+19
+00:01:01.345 --> 00:01:04.526
+Veel windingen geven dus veel spanning, weinig windingen weinig.
+
+20
+00:01:05.230 --> 00:01:07.831
+Het aantal windingen van de ene wikkeling gedeeld door
+
+21
+00:01:07.877 --> 00:01:09.781
+dat van de andere heet de wikkelverhouding (turns ratio).
+
+22
+00:01:10.784 --> 00:01:12.398
+Die bepaalt de spanningsverhouding.
+
+23
+00:01:13.108 --> 00:01:16.823
+Van 10 kilovolt naar 400 volt is 25 keer omlaag.
+
+24
+00:01:17.842 --> 00:01:19.398
+Het vermogen blijft bijna gelijk.
+
+25
+00:01:20.125 --> 00:01:24.989
+Gaat de spanning 25 keer omlaag, dan gaat de stroom 25 keer omhoog.
+
+26
+00:01:25.659 --> 00:01:29.718
+Daarom heeft de laagspanning dikke koperen staven, en de middenspanning dunne draad.
+
+27
+00:01:30.965 --> 00:01:34.158
+Het vermogen staat in kilovoltampère: spanning maal stroom.
+
+28
+00:01:35.162 --> 00:01:40.201
+Een netstation heeft meestal 250, 400 of 630 kilovoltampère.
+
+29
+00:01:40.913 --> 00:01:45.777
+Een transformator in een onderstation, van 150 kilovolt naar 10 of 20,
+
+30
+00:01:46.056 --> 00:01:48.215
+is meestal tientallen megavoltampère.
+
+31
+00:01:49.161 --> 00:01:50.689
+Dezelfde regel geldt hier:
+
+32
+00:01:51.107 --> 00:01:54.253
+bij gelijk vermogen betekent een lage spanning een grote stroom.
+
+33
+00:01:55.241 --> 00:02:00.361
+Deze 400 kilovoltampère is aan de laagspanning zo’n 577 ampère,
+
+34
+00:02:00.744 --> 00:02:02.880
+en aan de middenspanning maar 23.
+
+35
+00:02:03.561 --> 00:02:05.322
+Daarom zijn de laagspanningskabels dik.
+
+36
+00:02:06.637 --> 00:02:08.842
+De verliezen zijn klein, maar stoppen nooit.
+
+37
+00:02:09.569 --> 00:02:11.543
+Nullastverliezen (no-load losses) gaan verloren in de kern,
+
+38
+00:02:11.786 --> 00:02:15.257
+zodra de transformator onder spanning staat: dag en nacht,
+
+39
+00:02:15.536 --> 00:02:17.208
+ook als niemand stroom gebruikt.
+
+40
+00:02:18.202 --> 00:02:19.188
+Belastingverliezen (load losses)
+
+41
+00:02:19.212 --> 00:02:22.567
+gaan verloren in de wikkelingen en groeien met het kwadraat van de belasting.
+
+42
+00:02:23.565 --> 00:02:25.121
+Bij halve last is het dus een kwart.
+
+43
+00:02:25.826 --> 00:02:31.515
+Een nieuwe van 630 kilovoltampère mag hoogstens 0,54 kilowatt verliezen bij nullast.
+
+44
+00:02:32.206 --> 00:02:34.087
+Bij vollast is het 4,6.
+
+45
+00:02:35.075 --> 00:02:37.559
+Een rendement van zo’n 99 procent.
+
+46
+00:02:38.257 --> 00:02:40.219
+Maar over duizenden stations telt het op,
+
+47
+00:02:40.429 --> 00:02:42.786
+dus Europese regels begrenzen die verliezen.
+
+48
+00:02:44.061 --> 00:02:46.697
+In de tank staan kern en wikkelingen onder minerale olie.
+
+49
+00:02:47.404 --> 00:02:49.598
+Die isoleert, en voert de warmte af.
+
+50
+00:02:50.605 --> 00:02:54.076
+Warme olie stijgt op, koelt af in de koelribben en zakt weer.
+
+51
+00:02:54.720 --> 00:02:56.729
+Die koelklasse heet ONAN.
+
+52
+00:02:57.679 --> 00:03:02.268
+Olie en lucht stromen vanzelf: geen pompen, geen ventilatoren.
+
+53
+00:03:03.230 --> 00:03:05.343
+Ter plaatse hoor je een brom van 100 hertz,
+
+54
+00:03:05.529 --> 00:03:06.852
+twee keer de netfrequentie:
+
+55
+00:03:07.177 --> 00:03:10.254
+de kern verandert elke halve periode heel licht van vorm.
+
+56
+00:03:11.533 --> 00:03:16.293
+Op het typeplaatje staan het vermogen, de spanningen, de koelklasse en een code,
+
+57
+00:03:16.572 --> 00:03:17.605
+hier Dyn5.
+
+58
+00:03:18.588 --> 00:03:23.813
+D betekent: de spoelen van 10 kilovolt staan in driehoek, elk tussen twee fasen.
+
+59
+00:03:24.791 --> 00:03:28.622
+y en n betekenen: de spoelen van 400 volt staan in ster,
+
+60
+00:03:28.982 --> 00:03:30.921
+elk van een fase naar een gezamenlijke nul.
+
+61
+00:03:31.556 --> 00:03:34.018
+Over elke spoel staat dan 230 volt.
+
+62
+00:03:35.062 --> 00:03:39.543
+Per spoel is de wikkelverhouding dus zo’n 43, en niet 25.
+
+63
+00:03:40.887 --> 00:03:43.174
+Op het deksel zit de knop van de aftakschakelaar (tap changer).
+
+64
+00:03:43.852 --> 00:03:47.265
+Die kiest een aftakking, een extra aansluitpunt op de wikkeling,
+
+65
+00:03:47.636 --> 00:03:49.656
+en verandert zo de verhouding een klein beetje.
+
+66
+00:03:50.609 --> 00:03:54.239
+De stappen zijn meestal 2,5 procent, vaak over vijf standen.
+
+67
+00:03:54.919 --> 00:03:58.599
+In een netstation mag dat alleen als de transformator spanningsloos is.
+
+68
+00:03:59.586 --> 00:04:01.699
+Een onderstation heeft een regelschakelaar (on-load tap changer).
+
+69
+00:04:02.373 --> 00:04:05.578
+Die regelt de middenspanning automatisch, onder belasting.
+
+70
+00:04:06.560 --> 00:04:09.764
+Typische fouten: een aftakking die jaren verkeerd staat,
+
+71
+00:04:10.101 --> 00:04:13.050
+oververhitting door overbelasting, en vocht in de olie.
+
+72
+00:04:14.341 --> 00:04:15.061
+Een voorbeeld.
+
+73
+00:04:15.794 --> 00:04:20.206
+Een netstation van 400 kilovoltampère, in een straat vol zonnepanelen.
+
+74
+00:04:20.869 --> 00:04:24.886
+Op zonnige dagen is de spanning aan het eind van de kabels 252 volt.
+
+75
+00:04:25.927 --> 00:04:30.861
+Dat is vlak bij de grens van 253 volt, 10 procent boven de 230.
+
+76
+00:04:31.626 --> 00:04:36.548
+Omvormers, die de gelijkstroom van de panelen omzetten in wisselstroom, vallen uit.
+
+77
+00:04:37.239 --> 00:04:39.491
+De aftakschakelaar staat in de middenstand.
+
+78
+00:04:40.500 --> 00:04:45.677
+De netbeheerder zet hem één stap lager, 2,5 procent: zo’n 6 volt minder,
+
+79
+00:04:45.991 --> 00:04:49.195
+naar rond de 246 volt aan het eind van de kabels.
+
+80
+00:04:50.167 --> 00:04:53.383
+Daarvoor moet de transformator een paar minuten spanningsloos.
+
+81
+00:04:54.064 --> 00:04:57.164
+Alle klanten op het station krijgen een geplande korte onderbreking,
+
+82
+00:04:57.419 --> 00:04:58.336
+en vooraf een brief.
+
+83
+00:04:59.309 --> 00:05:01.863
+Vraag daarom altijd: op welke stand staat hij,
+
+84
+00:05:02.142 --> 00:05:03.988
+en wanneer is dat voor het laatst gecontroleerd?
