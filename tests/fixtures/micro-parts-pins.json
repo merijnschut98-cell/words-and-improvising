@@ -1313,6 +1313,33 @@
       "cheapest",
       "baseline",
       "scope"
+    ],
+    "pm.plan.estimate": [
+      "range",
+      "fallacy",
+      "effort",
+      "buffer",
+      "people"
+    ],
+    "pm.plan.techniques": [
+      "fast",
+      "bottomup",
+      "outside",
+      "mix"
+    ],
+    "pm.plan.spread": [
+      "sigma",
+      "variance",
+      "confidence",
+      "weak",
+      "enough"
+    ],
+    "pm.plan.chain": [
+      "chain",
+      "buffer",
+      "feeding",
+      "fever",
+      "critics"
     ]
   }
 }

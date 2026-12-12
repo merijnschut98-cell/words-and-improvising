@@ -2059,17 +2059,112 @@ export default {
           why: 'Mensen zien het werk soepel lopen en vergeten het wachten op anderen en hun gewone werk; daardoor duurt het meestal merkbaar langer dan geschat.',
         },
       ],
-      teach: [
-        'Geef een bandbreedte (range), geen punt. “Zes tot tien weken” is eerlijker dan “acht weken”, en laat zien waar de onzekerheid zit.\n\nEen driepuntsschatting vraagt om optimistisch (O), meest waarschijnlijk (M) en pessimistisch (P). Het PERT-gemiddelde (Program Evaluation and Review Technique), uit het Polaris-programma van de Amerikaanse marine in 1958, is (O + 4M + P) / 6. Voor O = 4, M = 6, P = 14 dagen geeft dat 7 dagen, meer dan de “meest waarschijnlijke” 6, omdat er veel meer mis kan gaan dan meezitten.',
-        'De planning fallacy is de neiging om tijd te onderschatten door uit te gaan van het beste geval. Kahneman en Tversky gaven het in 1979 een naam. In een onderzoek van Buehler, Griffin en Ross uit 1994 dachten studenten hun scriptie in zo’n 34 dagen af te hebben; gemiddeld duurde het 56.\n\nMensen zien het werk soepel lopen, vergeten het wachten op anderen en hun gewone baan. Een remedie: vraag hoe lang vergelijkbare klussen echt duurden, niet hoe lang deze zou moeten duren.',
-        'Inspanning (effort) is het aantal uren werk; doorlooptijd (duration) is de kalendertijd tot het af is. Bij klanten zit daar het grote gat: een ploegleider zit “in het project” maar heeft misschien 20% van zijn week vrij.\n\nVraag: “Hoeveel uur per week kun je hier echt aan besteden?” Reken dan om: 16 uur inspanning bij 4 uur per week is een doorlooptijd van vier weken. Tel vakanties en piekseizoen op bij de doorlooptijd, niet bij de inspanning.',
-        'Een buffer is reservetijd voor wat misgaat. Zet niet stiekem in elke taak wat extra; die ruimte wordt toch opgemaakt. De wet van Parkinson (1955): werk dijt uit tot de beschikbare tijd vol is. Goldratt (1997) noemde pas vlak voor de deadline beginnen het “studentensyndroom”.\n\nZet één zichtbare buffer aan het eind van het project of voor een harde mijlpaal (milestone, een vaste datum die ertoe doet), en kijk hoe snel die opraakt. Een buffer die na een kwart van het project half op is, is een vroeg signaal.',
-        'De mensenkant. Als een engineer bij de klant zegt “twee weken”, ga dan niet in discussie. Vraag: “Wat is het beste geval? En wat zou het langer kunnen maken?” Dan geeft hij de bandbreedte zelf.\n\nMoet jij iets schatten wat je niet weet, zeg dat en geef een bandbreedte plus wat hem kleiner maakt: “Vier tot acht weken. Na de datacheck in week 2 kan ik het scherper zeggen.” Experts verschillen over bandbreedtes aan een directie; de meesten geven de bandbreedte plus de datum waar ze voor tekenen.',
+      parts: [
+        {
+          id: 'range',
+          title: 'Een bandbreedte, geen punt',
+          teach: [
+            'Een onderhoudsengineer zegt: “Die data-analyse kost drie dagen.” Eén getal klinkt zeker, maar dat is het niet. Geef een bandbreedte (range), geen punt: “zes tot tien weken” is eerlijker dan “acht weken”, en laat zien waar de onzekerheid zit.',
+            'Een driepuntsschatting vraagt drie getallen: optimistisch (O, alles zit mee), meest waarschijnlijk (M, een gewone gang van zaken) en pessimistisch (P, het zit tegen). Het PERT-gemiddelde (Program Evaluation and Review Technique), uit 1958, is (O + 4M + P) / 6. Voor O = 4, M = 6, P = 14 dagen geeft dat 7 dagen, meer dan de “meest waarschijnlijke” 6, omdat er veel meer mis kan gaan dan meezitten.',
+          ],
+          why: [
+            'Een punt verbergt hoe breed de onzekerheid is. Twee mensen die allebei “acht weken” zeggen, kunnen er heel anders over denken: de een zeker, de ander hopend. Een bandbreedte maakt dat verschil zichtbaar.',
+            'Het pessimistische geval ligt verder van het gewone dan het optimistische: een taak kan niet minder dan niets kosten, maar wel veel langer duren. Die verre P trekt het gemiddelde omhoog.',
+          ],
+          simpler: [
+            'Denk aan een reistijd: “een uur” klinkt zeker, maar met files kan het twee uur zijn. “Een tot twee uur” zegt eerlijk dat je het niet precies weet.',
+            'Denk aan de weg naar je werk: op een goede dag ben je er snel, meestal iets later, op een dag met een ongeluk veel later. Dat late geval trekt je gemiddelde omhoog; de snelle dag kan nooit veel sneller zijn.',
+          ],
+          ask: [
+            'r0',
+            'c0',
+          ],
+        },
+        {
+          id: 'fallacy',
+          title: 'Waarom we te laag schatten',
+          teach: [
+            'In een onderzoek van Buehler, Griffin en Ross uit 1994 dachten studenten hun scriptie in zo’n 34 dagen af te hebben; gemiddeld duurde het 56. Kahneman en Tversky gaven die neiging in 1979 een naam: de planning fallacy, tijd onderschatten door uit te gaan van het beste geval.',
+            'Mensen zien het werk soepel lopen, vergeten het wachten op anderen en hun gewone baan. Een remedie: vraag hoe lang vergelijkbare klussen echt duurden, niet hoe lang deze zou moeten duren.',
+          ],
+          why: [
+            'Bij het schatten stel je je het werk voor als een soepel verhaal. Wachten, storingen en andere taken horen niet in dat verhaal, dus ze ontbreken in je schatting.',
+            'Hoe vergelijkbare klussen echt verliepen, bevat alle tegenvallers al: ze zijn gebeurd. Je eigen plan bevat ze nog niet, omdat je ze niet kunt voorzien.',
+          ],
+          simpler: [
+            'Denk aan hoe lang je over een bezoek aan een vriend denkt te doen: je telt alleen de rit, niet het zoeken naar een parkeerplek en het koffiedrinken. Zo vergeet een schatting wat rond het werk gebeurt.',
+            'Denk aan een kok die zegt hoe lang het diner duurt. Kijkt hij naar zijn recept, dan noemt hij een korte tijd. Kijkt hij naar de laatste keren dat hij het maakte, dan noemt hij een langere en eerlijkere.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'effort',
+          title: 'Uren zijn geen weken',
+          teach: [
+            'Inspanning (effort) is het aantal uren werk; doorlooptijd (duration) is de kalendertijd tot het af is. Bij klanten zit daar het grote gat: een ploegleider zit “in het project” maar heeft misschien 20% van zijn week vrij.',
+            'Vraag: “Hoeveel uur per week kun je hier echt aan besteden?” Reken dan om: 16 uur inspanning bij 4 uur per week is een doorlooptijd van vier weken. Tel vakanties en piekseizoen op bij de doorlooptijd, niet bij de inspanning.',
+          ],
+          why: [
+            'Een uur werk wordt pas een uur kalendertijd als iemand er de hele dag voor vrij is. Heeft hij maar een deel van zijn week, dan spreid je hetzelfde werk over meer weken.',
+            'Een vakantie voegt geen uren werk toe, maar haalt wel weken uit de kalender. Daarom hoort ze bij de doorlooptijd: de uren van het werk zelf veranderen niet.',
+          ],
+          simpler: [
+            'Denk aan een muur schilderen die een dag werk is. Als je alleen op zaterdagmiddag tijd hebt, duurt het weken, ook al is het werk zelf maar een dag.',
+            'Denk aan een bakkerij die twee weken dichtgaat: er hoeft niet meer brood gebakken te worden, maar de bestelling is wel twee weken later klaar.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je plant een data-analyse van storingen bij een verpakkingsbedrijf. De onderhoudsengineer zegt: “Drie dagen.” Je vraagt naar het beste en slechtste geval.\n\nBest: 2 dagen, als de export werkt. Slechtst: 10 dagen, want het onderhoudssysteem is gemigreerd (alle data is naar een nieuw systeem overgezet) en de oude data is misschien rommelig.\n\nDriepunts: (2 + 4 × 3 + 10) / 6 = 4 dagen werk. Hij kan er naast zijn gewone werk één dag per week aan besteden, dus de doorlooptijd is ongeveer 4 weken, geen 3 dagen. Je zet “data-analyse: 2 tot 10 weken, waarschijnlijk zo’n 4” in de planning en vertelt de sponsor, de manager die het project betaalt, dat je na de eerste export weet aan welke kant het uitkomt.',
+          },
+          ask: [
+            'r1',
+            'r5',
+            'c1',
+          ],
+        },
+        {
+          id: 'buffer',
+          title: 'Eén zichtbare buffer',
+          teach: [
+            'Een buffer is reservetijd voor wat misgaat. Zet niet stiekem in elke taak wat extra; die ruimte wordt toch opgemaakt. De wet van Parkinson (1955): werk dijt uit tot de beschikbare tijd vol is. Goldratt (1997), een bedrijfskundige, noemde pas vlak voor de deadline beginnen het “studentensyndroom”.',
+            'Zet één zichtbare buffer aan het eind van het project of voor een harde mijlpaal (milestone, een vaste datum die ertoe doet), en kijk hoe snel die opraakt. Een buffer die na een kwart van het project half op is, is een vroeg signaal.',
+          ],
+          why: [
+            'Wie meer tijd heeft dan nodig, gebruikt die ook: hij begint later of werkt rustiger. Een verborgen marge in elke taak verdwijnt dus in het werk, ook als het eerder af had gekund.',
+            'Een buffer die iedereen ziet, kun je afmeten aan de voortgang. Raakt hij sneller op dan het werk vordert, dan weet je vroeg dat het project achterloopt, terwijl er nog tijd is om bij te sturen.',
+          ],
+          simpler: [
+            'Denk aan een student met een deadline over drie weken: hij begint in de laatste week, want de ruimte lijkt er. De tijd die je vooraf extra geeft, wordt verbruikt.',
+            'Denk aan een brandstofmeter in een auto: je ziet hoe snel de tank leegloopt. Loopt hij sneller leeg dan je rijdt, dan weet je dat vóór hij leeg is en kun je bijtanken.',
+          ],
+          ask: [
+            'r2',
+            'r6',
+          ],
+        },
+        {
+          id: 'people',
+          title: 'Zo vraag je naar een schatting',
+          teach: [
+            'De mensenkant. Als een engineer bij de klant zegt “twee weken”, ga dan niet in discussie. Vraag: “Wat is het beste geval? En wat zou het langer kunnen maken?” Dan geeft hij de bandbreedte zelf.',
+            'Moet jij iets schatten wat je niet weet, zeg dat en geef een bandbreedte plus wat hem kleiner maakt: “Vier tot acht weken. Na de datacheck in week 2 kan ik het scherper zeggen.” Experts verschillen over bandbreedtes aan een directie; de meesten geven de bandbreedte plus de datum waarvoor ze tekenen.',
+          ],
+          why: [
+            'Wie tegengesproken wordt, verdedigt zijn getal. Wie naar zijn beste en slechtste geval wordt gevraagd, denkt zelf na over wat misgaat en komt zo vanzelf bij een eerlijker getal.',
+            'Een bandbreedte met een datum waarop ze smaller wordt, is eerlijk over wat je niet weet en laat zien hoe je het gaat weten. Zo kan een directie plannen zonder dat jij schijnzekerheid belooft.',
+          ],
+          simpler: [
+            'Denk aan een monteur die zegt: “dat is zo gepiept”. Zeg je niet dat dat niet kan, maar vraag je: “en als er een onderdeel ontbreekt?”, dan noemt hij zelf de lange variant.',
+            'Denk aan een weerbericht dat zegt: “tussen twee en acht graden, morgen weten we meer”. Je weet wat je aantrekt en wanneer je opnieuw kijkt.',
+          ],
+          ask: [
+            'r3',
+            'r7',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Je plant een data-analyse van storingen bij een verpakkingsbedrijf. De onderhoudsengineer zegt: “Drie dagen.” Je vraagt naar het beste en slechtste geval.\n\nBest: 2 dagen, als de export werkt. Slechtst: 10 dagen, want het onderhoudssysteem is gemigreerd (alle data is naar een nieuw systeem overgezet) en de oude data is misschien rommelig.\n\nDriepunts: (2 + 4 × 3 + 10) / 6 = 4 dagen werk. Hij kan er naast zijn gewone werk één dag per week aan besteden, dus de doorlooptijd is ongeveer 4 weken, geen 3 dagen. Je zet “data-analyse: 2 tot 10 weken, waarschijnlijk zo’n 4” in de planning en vertelt de sponsor dat je na de eerste export weet aan welke kant het uitkomt.',
-      },
       said: 'Wat je hoort in projecten: “Dat is hooguit twee dagen werk. Doe ik volgende week wel even.”',
       recall: [
         {
@@ -2109,6 +2204,92 @@ export default {
           ],
           answer: '“Vier tot acht weken; na de datacheck in week 2 weet ik meer”',
           why: 'Een bandbreedte plus het moment waarop je hem kleiner maakt is eerlijk en bruikbaar. Eén getal wekt schijnzekerheid, “ik weet het niet” geeft de sponsor niets, en het vorige project is geen schatting van dit werk.',
+        },
+        {
+          q: 'Studenten dachten hun scriptie in 34 dagen af te hebben; gemiddeld duurde het 56. Wat verklaart dat het best?',
+          options: [
+            'Studenten kunnen slechter plannen dan ervaren projectleiders',
+            'Ze gingen uit van het beste geval en vergaten het wachten en hun gewone werk',
+            'De scriptie bleek moeilijker dan gedacht, dus geen schatting kon kloppen',
+            'Hun begeleider gaf hen te weinig tijd en aandacht',
+          ],
+          answer: 'Ze gingen uit van het beste geval en vergaten het wachten en hun gewone werk',
+          why: 'Dit is de planning fallacy: je ziet het werk soepel lopen en vergeet wachten en andere taken. Het geldt ook voor ervaren mensen; het gaat om hoe je schat, niet om wie schat.',
+        },
+        {
+          q: 'Koppel elke situatie aan wat je ermee doet.',
+          kind: 'match',
+          pairs: [
+            [
+              '16 uur werk, 4 uur per week beschikbaar',
+              'Een doorlooptijd van vier weken',
+            ],
+            [
+              'Een vakantie in de periode van het werk',
+              'Tel je bij de doorlooptijd op, niet bij de inspanning',
+            ],
+            [
+              'Een ploegleider zit in het project maar heeft 20% van zijn week vrij',
+              'Je rekent met zijn echte uren per week',
+            ],
+            [
+              'Een engineer zegt “twee weken”',
+              'Je vraagt naar het beste geval en wat het kan verlengen',
+            ],
+          ],
+          why: 'Inspanning deel je door de uren per week om de doorlooptijd te krijgen; vakanties vallen onder de doorlooptijd. En bij “twee weken” vraag je door naar de bandbreedte.',
+        },
+        {
+          q: 'Een teamlid bespreekt buffers met jou. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Reserve die in de taken zit, wordt meestal opgemaakt',
+            'Een buffer telt niet mee in de doorlooptijd',
+            'Eén zichtbare buffer aan het eind kun je volgen',
+            'Een buffer die na een kwart van het project half op is, is een vroeg signaal',
+            'Een taak krijgt het best 20% extra tijd voor de zekerheid',
+          ],
+          answers: [
+            'Reserve die in de taken zit, wordt meestal opgemaakt',
+            'Eén zichtbare buffer aan het eind kun je volgen',
+            'Een buffer die na een kwart van het project half op is, is een vroeg signaal',
+          ],
+          why: 'Verborgen reserve verdwijnt in het werk, een zichtbare buffer kun je volgen, en een buffer die te snel opraakt waarschuwt vroeg. Een buffer telt wel mee in de doorlooptijd.',
+        },
+        {
+          q: 'De sponsor vraagt hoe lang een taak duurt. Zet in de goede volgorde wat je doet.',
+          kind: 'order',
+          items: [
+            'Vraag de eigenaar naar het beste en het slechtste geval',
+            'Reken het gemiddelde met de drie punten uit',
+            'Vraag hoeveel uur per week hij echt kan besteden en reken om naar kalenderweken',
+            'Noem een bandbreedte, plus wanneer je hem kleiner maakt',
+          ],
+          why: 'Eerst de drie punten, dan het gemiddelde in uren, dan de omrekening naar kalenderweken, en pas dan noem je de bandbreedte aan de sponsor.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je schat een taak met drie punten: optimistisch 3 dagen, meest waarschijnlijk 4, pessimistisch 11. Wat is het PERT-gemiddelde in dagen?',
+          options: [
+            '4 dagen',
+            '5 dagen',
+            '6 dagen',
+            '7 dagen',
+          ],
+          answer: '5 dagen',
+          why: '(3 + 4 × 4 + 11) / 6 = 30 / 6 = 5 dagen. Meer dan de meest waarschijnlijke 4, omdat het pessimistische geval verder weg ligt.',
+        },
+        {
+          q: 'Een analist moet 30 uur werk doen en heeft 10 uur per week voor het project. Hoeveel weken doorlooptijd, zonder vakanties?',
+          options: [
+            '2 weken',
+            '3 weken',
+            '4 weken',
+            '6 weken',
+          ],
+          answer: '3 weken',
+          why: 'Doorlooptijd is inspanning gedeeld door de uren per week: 30 / 10 = 3 weken. Vakanties komen daar nog bij.',
         },
       ],
       situation: {
@@ -2178,17 +2359,91 @@ export default {
           why: 'Analoog schatten is snel en goed bruikbaar aan het begin, mits het eerdere project echt lijkt en je weet hoe lang het echt duurde. Bottom-up kan pas als de opdeling er is, en een normgetal per werkpakket vraagt die opdeling ook.',
         },
       ],
-      teach: [
-        'Er zijn drie gangbare manieren om te schatten, van snel en grof naar traag en nauwkeurig. De eerste is analoog schatten (analogous estimating): je vergelijkt met een eerder, vergelijkbaar project. “De vorige 5S-uitrol in een hal van deze grootte kostte acht weken.”\n\nDat is snel en goed bruikbaar aan het begin. Het werkt alleen als het vorige project echt lijkt, en als iemand weet hoe lang het echt duurde, niet hoe lang het gepland was.',
-        'Parametrisch schatten (parametric estimating): een normgetal maal een aantal. “Een waardestroomworkshop kost per productfamilie ongeveer 3 dagen voorbereiding; we hebben 4 families, dus zo’n 12 dagen.”\n\nDat is zo goed als het normgetal. Vraag waar het vandaan komt, en of het werk evenredig groeit: tien keer zoveel werkplekken is niet altijd tien keer zoveel werk, want de eerste is duurder en de laatste gaat sneller.',
-        'Bottom-up schatten: elk werkpakket uit de WBS laten schatten door wie het doet, en optellen. Het is het nauwkeurigst, maar kost tijd en kan pas als de opdeling er is.\n\nValkuil: iedereen stopt stilletjes reserve in zijn eigen pakket, en opgeteld wordt het project te zwaar. Of iedereen schat het beste geval en vergeet het wachten tussen pakketten, en dan wordt het te licht. Vraag daarom per pakket een bandbreedte.',
-        'Kahneman en Lovallo (1993) beschreven het verschil tussen binnen- en buitenperspectief. Het binnenperspectief (inside view) redeneert vanuit het plan en zijn stappen. Het buitenperspectief (outside view) vraagt: hoe liep het bij vergelijkbare projecten?\n\nBent Flyvbjerg werkte dat uit tot een methode, beschreven in een artikel uit 2006: kies een referentieklasse (reference class), een groep vergelijkbare afgeronde projecten, kijk hoeveel die uitliepen, en zet je eigen schatting in die verdeling. De module Projecten leiden buiten je vakgebied gebruikt dat om de schatting van een expert te toetsen.',
-        'Experts verschillen over welke methode wint. Bottom-up voelt grondig, maar mist vaak het wachten tussen pakketten. Analoog voelt grof, maar heeft het echte verloop al in zich.\n\nEen gangbare aanpak: twee methodes naast elkaar, en het verschil bespreken. Scherpe vraag aan een team dat bottom-up schat: “Als we de laatste drie vergelijkbare projecten ernaast leggen, komen we dan in de buurt?”',
+      parts: [
+        {
+          id: 'fast',
+          title: 'Vergelijken en normgetallen',
+          teach: [
+            'Er zijn drie gangbare manieren om te schatten, van snel en grof naar traag en nauwkeurig. De eerste is analoog schatten (analogous estimating): je vergelijkt met een eerder, vergelijkbaar project. “De vorige 5S-uitrol in een hal van deze grootte kostte acht weken.” 5S is een methode om werkplekken op te ruimen en te ordenen. Het werkt alleen als het vorige project echt lijkt, en als iemand weet hoe lang het echt duurde, niet hoe lang het gepland was.',
+            'Parametrisch schatten (parametric estimating): een normgetal maal een aantal. “Een waardestroomworkshop kost per productfamilie ongeveer 3 dagen voorbereiding; we hebben 4 families, dus zo’n 12 dagen.” Dat is zo goed als het normgetal. Vraag waar het vandaan komt, en of het werk evenredig groeit: tien keer zoveel werkplekken is niet altijd tien keer zoveel werk, want de eerste is duurder en de laatste gaat sneller.',
+          ],
+          why: [
+            'Een eerder project laat zien wat er echt gebeurde, tegenvallers inbegrepen, zonder dat je het werk eerst helemaal hoeft uit te splitsen. Daardoor is het snel, maar alleen zo goed als de vergelijking.',
+            'Een normgetal vat veel eerdere ervaring samen in één getal. Maar de norm geldt voor de situatie waarin hij is bepaald; groeit het werk anders, dan schuift de schatting mee fout.',
+          ],
+          simpler: [
+            'Denk aan de vraag hoe lang je over een wandeling doet. Je zegt: “net als vorige keer, ongeveer twee uur”. Snel en handig, maar alleen als de route echt lijkt en je weet hoe lang het toen écht duurde.',
+            'Denk aan een bakker die zegt: “per taart drie eieren”. Voor tien taarten rekent hij dertig eieren. Dat klopt tot de taarten anders worden, of tot hij partijen tegelijk bakt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je schat de inspanning voor een 5S-uitrol over 15 werkplekclusters bij een kunststofverwerker.\n\nParametrisch: de teamleider gebruikt een normgetal van 2 dagen begeleiding per cluster, dus 15 × 2 = 30 dagen.\n\nAnaloog: bij de zusterfabriek kostte dezelfde uitrol over 10 clusters in werkelijkheid 25 dagen, dus 2,5 dag per cluster; voor 15 clusters is dat 37,5 dagen.\n\nHet verschil is 7,5 dagen. Je vraagt waar het zat bij de zusterfabriek: “De audits na de uitrol stonden niet in de norm.” Je zet 30 tot 38 dagen in de planning en voegt een werkpakket “audits na uitrol” toe.',
+          },
+          ask: [
+            'r0',
+            'r3',
+          ],
+        },
+        {
+          id: 'bottomup',
+          title: 'Bottom-up: alles optellen',
+          teach: [
+            'Bottom-up schatten: elk werkpakket uit de werkopdeling (de boom van resultaten naar kleine stukken werk) laten schatten door wie het doet, en optellen. Het is het nauwkeurigst, maar kost tijd en kan pas als de opdeling er is.',
+            'Valkuil: iedereen stopt stilletjes reserve in zijn eigen pakket, en opgeteld wordt het project te zwaar. Of iedereen schat het beste geval en vergeet het wachten tussen pakketten, en dan wordt het te licht. Vraag daarom per pakket een bandbreedte.',
+          ],
+          why: [
+            'Wie het werk doet, weet het best hoe lang elke stap kost. Door alle stappen apart te schatten kom je geen onderdeel tegen dat je vergeten was, maar het kost wel de tijd van veel mensen.',
+            'Elk pakket afzonderlijk schatten mist wat tússen de pakketten gebeurt, zoals wachten op een ander. Iedereen die zich afschermt met reserve laat de som tegelijk te groot uitvallen.',
+          ],
+          simpler: [
+            'Denk aan een verbouwing waarbij de aannemer elk klusje apart prijst en optelt. Dat is nauwkeurig, maar het kost veel rekenwerk en het werkt pas als de tekening klaar is.',
+            'Denk aan vijf vrienden die elk voor zichzelf de reistijd schatten en daarna alles optellen. De een rekent veilig, de ander vergeet de file. Samen krijg je een getal dat niet klopt.',
+          ],
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'outside',
+          title: 'Het buitenperspectief',
+          teach: [
+            'Kahneman en Lovallo (1993) beschreven het verschil tussen binnen- en buitenperspectief. Het binnenperspectief (inside view) redeneert vanuit het plan en zijn stappen. Het buitenperspectief (outside view) vraagt: hoe liep het bij vergelijkbare projecten?',
+            'Bent Flyvbjerg werkte dat uit tot een methode, beschreven in een artikel uit 2006: kies een referentieklasse (reference class), een groep vergelijkbare afgeronde projecten, kijk hoeveel die uitliepen, en zet je eigen schatting in die verdeling. Zo toets je ook de schatting van een expert.',
+          ],
+          why: [
+            'Vanuit het plan zie je alleen de stappen die je kent, en die lopen in je hoofd altijd goed. Vergelijkbare projecten bevatten ook de tegenvallers waar niemand aan dacht.',
+            'Eén eerder project kan een uitzondering zijn. Een groep geeft een spreiding: je ziet wat gewoon is en wat extreem, en kunt je eigen schatting daar eerlijk in plaatsen.',
+          ],
+          simpler: [
+            'Denk aan een huis verbouwen. Van binnenuit denk je: “een maand”. Vraag je drie buren die hetzelfde deden, dan blijkt het vaak twee. De buren hebben de tegenvallers al meegemaakt.',
+            'Denk aan een weerman die niet alleen naar de lucht van vandaag kijkt, maar ook naar hoe het in het verleden bij zulke lucht ging. Hij stelt zijn voorspelling bij aan wat echt gebeurde.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'mix',
+          title: 'Twee methodes naast elkaar',
+          teach: [
+            'Experts verschillen over welke methode wint. Bottom-up voelt grondig, maar mist vaak het wachten tussen pakketten. Analoog voelt grof, maar heeft het echte verloop al in zich.',
+            'Een gangbare aanpak: twee methodes naast elkaar, en het verschil bespreken. Scherpe vraag aan een team dat bottom-up schat: “Als we de laatste drie vergelijkbare projecten ernaast leggen, komen we dan in de buurt?”',
+          ],
+          why: [
+            'Elke methode heeft een eigen blinde vlek: de ene mist wat tussen pakketten gebeurt, de andere de bijzonderheden van dit project. Een verschil tussen de twee wijst naar die blinde vlek.',
+            'Een gesprek over het verschil dwingt het team de aanname te noemen waar de ene som op rust, en dat levert vaak het ontbrekende werkpakket op.',
+          ],
+          simpler: [
+            'Denk aan twee navigatie-apps die een andere aankomsttijd geven. Je neemt niet blindelings de ene; je kijkt waarom ze verschillen, bijvoorbeeld een file of een omleiding.',
+            'Denk aan twee mensen die dezelfde kamer opmeten en een ander getal vinden. Pas als ze samen kijken, ontdekken ze dat de een de nis meetelde en de ander niet.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Je schat de inspanning voor een 5S-uitrol (een methode om werkplekken op te ruimen en te ordenen) over 15 werkplekclusters bij een kunststofverwerker.\n\nParametrisch: de teamleider gebruikt een normgetal van 2 dagen begeleiding per cluster, dus 15 × 2 = 30 dagen.\n\nAnaloog: bij de zusterfabriek kostte dezelfde uitrol over 10 clusters in werkelijkheid 25 dagen, dus 2,5 dag per cluster; voor 15 clusters is dat 37,5 dagen.\n\nHet verschil is 7,5 dagen. Je vraagt waar het zat bij de zusterfabriek: “De audits na de uitrol stonden niet in de norm.” Je zet 30 tot 38 dagen in de planning en voegt een werkpakket “audits na uitrol” toe.',
-      },
       said: 'Wat je hoort in projecten: “Dat hebben we vorig jaar ook gedaan, dat was in zes weken klaar.” Was het dat echt?',
       recall: [
         {
@@ -2223,11 +2478,53 @@ export default {
         },
         {
           q: 'Een eerdere uitrol over 8 clusters kostte in werkelijkheid 20 dagen (gepland was 15). Hoeveel dagen schat je analoog voor 12 vergelijkbare clusters, als het werk evenredig groeit?',
-          number: 30,
-          tolerance: 0.1,
-          unit: 'dagen',
+          options: [
+            '22,5 dagen',
+            '30 dagen',
+            '18 dagen',
+            '40 dagen',
+          ],
+          answer: '30 dagen',
           why: 'Analoog gebruik je wat het echt kostte: 20 / 8 = 2,5 dag per cluster, dus 12 × 2,5 = 30 dagen. Het geplande getal (15) is niet de maatstaf.',
-          hint: 'Reken met de werkelijke uren van het vorige project, niet met de planning.',
+        },
+        {
+          q: 'Welke fouten zitten vaak in een bottom-up schatting? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Iedereen stopt stilletjes reserve in zijn eigen pakket',
+            'De schatting is te grof omdat hij snel klaar is',
+            'Het wachten tussen pakketten wordt vergeten',
+            'Pakketten zonder eigenaar worden niet geschat',
+            'Iedereen schat het beste geval',
+          ],
+          answers: [
+            'Iedereen stopt stilletjes reserve in zijn eigen pakket',
+            'Het wachten tussen pakketten wordt vergeten',
+            'Iedereen schat het beste geval',
+          ],
+          why: 'Bottom-up is traag en nauwkeurig, niet grof. Het gaat mis door verborgen reserve per pakket, door het beste geval en door het vergeten van het wachten tussen pakketten.',
+        },
+        {
+          q: 'Zet de stappen van de referentieklasse-methode in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Kies een groep vergelijkbare afgeronde projecten',
+            'Kijk hoeveel die projecten uitliepen',
+            'Zet je eigen schatting in die verdeling',
+            'Plan met de uitloop die daarbij past',
+          ],
+          why: 'Eerst bepaal je met welke projecten je vergelijkt, dan hoeveel die uitliepen, dan plaats je je eigen schatting daarin en pas daarna plan je met de uitloop.',
+        },
+        {
+          q: 'Je team schat bottom-up 60 dagen voor een uitrol. De laatste drie vergelijkbare uitrollen kostten 85, 90 en 95 dagen. Wat is de beste volgende stap?',
+          options: [
+            'De bottom-up schatting houden, want het team kent dit project het best',
+            'Het verschil bespreken en zoeken welk werk of welk wachten in de som ontbreekt',
+            'De bottom-up schatting wegen met het gemiddelde van de drie eerdere uitrollen',
+            'De schatting verhogen naar 90 dagen en niet verder zoeken',
+          ],
+          answer: 'Het verschil bespreken en zoeken welk werk of welk wachten in de som ontbreekt',
+          why: 'Het verschil wijst op een blinde vlek van de som: vaak een vergeten pakket of het wachten tussen pakketten. Gewoon bijtellen of middelen zoekt de oorzaak niet.',
         },
       ],
       situation: {
@@ -2293,28 +2590,109 @@ export default {
           why: '(15 − 3) / 6 = 2 dagen. De meest waarschijnlijke waarde doet niet mee, en delen door 3 of 2 is niet de PERT-afspraak.',
         },
       ],
-      teach: [
-        'Een driepuntsschatting geeft ook een maat voor de onzekerheid. In PERT is de standaarddeviatie (standard deviation, de gebruikelijke spreiding rond het gemiddelde) van één activiteit (P − O) / 6. Voor O = 4, M = 6 en P = 16 dagen is dat (16 − 4) / 6 = 2 dagen.\n\nDie deling door 6 is een afspraak uit de PERT-methode van 1958, gebaseerd op een aangenomen verdeling, geen meting.',
-        'Over een keten tel je niet de spreidingen op, maar de varianties. De variantie (variance) is de standaarddeviatie in het kwadraat. Drie activiteiten op het kritieke pad met elk een standaarddeviatie van 2 dagen: varianties 4 + 4 + 4 = 12, en de wortel daarvan is ongeveer 3,5 dagen.\n\nDat is minder dan 2 + 2 + 2 = 6, omdat niet alles tegelijk tegenzit. Dat geldt alleen als de activiteiten onafhankelijk zijn.',
-        'Met een gemiddelde en een spreiding kun je een zekerheidsniveau (confidence level) noemen. Neem je aan dat de projectduur ongeveer normaal verdeeld is, dan heb je op het gemiddelde zo’n 50% kans, en op gemiddelde plus één standaarddeviatie ongeveer 84%.\n\nVeel organisaties plannen op P80: de datum die je in ongeveer 80% van de gevallen haalt. Een P50-datum mis je net zo vaak als je hem haalt.',
-        'De zwakke plek: activiteiten zijn vaak niet onafhankelijk. Is de leverancier laat, dan is hij vaak overal laat; is de data slecht, dan raakt dat elke analyse. Dan is de echte spreiding groter dan de formule zegt.\n\nEen monte-carlosimulatie (Monte Carlo simulation) laat de computer de planning duizenden keren doorrekenen met willekeurige duren binnen elke bandbreedte. Je ziet hoe vaak je een datum haalt, ook met parallelle ketens die samenkomen. De module Agile en Scrum doet hetzelfde met de doorzet (throughput) van een team.',
-        'Experts verschillen over hoeveel rekenwerk zinvol is. Voor een verbeterproject van vier maanden is een volledige simulatie vaak overdreven; een driepuntsschatting op het kritieke pad met een P80 is genoeg. Bij grote projecten eisen opdrachtgevers soms een simulatie.\n\nEen datum zonder zekerheid zegt weinig. Scherpe vraag als iemand een datum noemt: “Hoeveel procent kans geef je die datum?”',
+      parts: [
+        {
+          id: 'sigma',
+          title: 'Spreiding per activiteit',
+          teach: [
+            'Een driepuntsschatting (optimistisch O, meest waarschijnlijk M, pessimistisch P) geeft ook een maat voor de onzekerheid. In PERT, een planningsmethode uit 1958, is de standaarddeviatie (standard deviation, de gebruikelijke spreiding rond het gemiddelde) van één activiteit (P − O) / 6. Voor O = 4, M = 6 en P = 16 dagen is dat (16 − 4) / 6 = 2 dagen.\n\nDie deling door 6 is een afspraak uit de PERT-methode van 1958, gebaseerd op een aangenomen verdeling, geen meting.',
+          ],
+          why: [
+            'Hoe verder pessimistisch en optimistisch uit elkaar liggen, hoe minder zeker de schatting. Het verschil door zes delen vertaalt die afstand naar één getal waarmee je verder kunt rekenen.',
+          ],
+          simpler: [
+            'Denk aan twee mensen die hun reistijd schatten: de een zegt “ongeveer drie kwartier”, de ander “tussen een half uur en anderhalf uur”. De tweede is veel onzekerder. De standaarddeviatie is simpelweg één getal dat die breedte uitdrukt.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'variance',
+          title: 'Over een keten: varianties',
+          teach: [
+            'Over een keten tel je niet de spreidingen op, maar de varianties. De variantie (variance) is de standaarddeviatie in het kwadraat. Drie activiteiten op het kritieke pad met elk een standaarddeviatie van 2 dagen: varianties 4 + 4 + 4 = 12, en de wortel daarvan is ongeveer 3,5 dagen.\n\nDat is minder dan 2 + 2 + 2 = 6, omdat niet alles tegelijk tegenzit. Dat geldt alleen als de activiteiten onafhankelijk zijn.',
+          ],
+          why: [
+            'Als de ene activiteit uitloopt, valt een andere vaak mee. Daardoor heffen tegenvallers en meevallers elkaar deels op, en groeit de totale spreiding trager dan de som van de delen.',
+          ],
+          simpler: [
+            'Denk aan het gooien van drie dobbelstenen. Dat alle drie een zes gooien gebeurt zelden; meestal vallen hoge en lage worpen tegen elkaar weg. Zo is de totale schommeling kleiner dan drie keer die van één steen.',
+          ],
+          ask: [
+            'r1',
+            'r2',
+          ],
+        },
+        {
+          id: 'confidence',
+          title: 'Een datum met zekerheid',
+          teach: [
+            'Met een gemiddelde en een spreiding kun je een zekerheidsniveau (confidence level) noemen. Neem je aan dat de projectduur ongeveer normaal verdeeld is, dan heb je op het gemiddelde zo’n 50% kans, en op gemiddelde plus één standaarddeviatie ongeveer 84%.\n\nVeel organisaties plannen op P80: de datum die je in ongeveer 80% van de gevallen haalt. Een P50-datum mis je net zo vaak als je hem haalt.',
+          ],
+          why: [
+            'Een datum zonder kans zegt niet hoeveel ruimte erin zit. Door te kiezen op welk kansniveau je plant, besluit je bewust hoeveel risico op uitloop je neemt.',
+          ],
+          simpler: [
+            'Denk aan het weerbericht: “morgen 50% kans op regen” of “80% kans”. Je neemt een paraplu pas bij een hoge kans. Zo kies je bij een datum ook hoeveel kans op halen je wilt hebben.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een kunststofverwerker voert een nieuwe planningsmethode in. Het kritieke pad heeft drie activiteiten, in weken (O, M, P): nulmeting 2, 5, 14; ontwerp en test 4, 7, 10; uitrol 1, 4, 13. Neem aan dat ze onafhankelijk zijn. De directeur vraagt: “Wanneer is het klaar, en hoe zeker ben je?”',
+            ask: 'Wat zijn het verwachte totaal en de standaarddeviatie van het pad, en welke duur geef je met ongeveer 84% zekerheid?',
+            reveal: 'Verwacht: (2 + 20 + 14) / 6 = 6, (4 + 28 + 10) / 6 = 7, (1 + 16 + 13) / 6 = 5; samen 18 weken. Standaarddeviaties: 12 / 6 = 2, 6 / 6 = 1, 12 / 6 = 2. Varianties 4 + 1 + 4 = 9, wortel 3 weken.\n\nMet ongeveer 84% zekerheid: 18 + 3 = 21 weken; P80 ligt rond 20,5. Je zegt: “Verwacht 18 weken; 21 weken durf ik toe te zeggen, zolang nulmeting en uitrol niet door dezelfde oorzaak uitlopen.”',
+          },
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
+        {
+          id: 'weak',
+          title: 'De zwakke plek en simulatie',
+          teach: [
+            'De zwakke plek: activiteiten zijn vaak niet onafhankelijk. Is de leverancier laat, dan is hij vaak overal laat; is de data slecht, dan raakt dat elke analyse. Dan is de echte spreiding groter dan de formule zegt.\n\nEen monte-carlosimulatie (Monte Carlo simulation) laat de computer de planning duizenden keren doorrekenen met willekeurige duren binnen elke bandbreedte. Je ziet hoe vaak je een datum haalt, ook met parallelle ketens die samenkomen.',
+          ],
+          why: [
+            'De regel dat varianties optellen gaat uit van losse activiteiten. Hangen ze aan dezelfde oorzaak, dan lopen ze samen uit en valt er niets tegen elkaar weg.',
+          ],
+          simpler: [
+            'Denk aan vijf auto’s die samen naar hetzelfde festival rijden. Als de enige toegangsweg vastloopt, staan ze allemaal in de file. Hun reistijden vallen niet tegen elkaar weg, ze lopen samen uit.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
+        {
+          id: 'enough',
+          title: 'Hoeveel rekenwerk is genoeg?',
+          teach: [
+            'Experts verschillen over hoeveel rekenwerk zinvol is. Voor een verbeterproject van vier maanden is een volledige simulatie vaak overdreven; een driepuntsschatting op het kritieke pad met een P80 is genoeg. Bij grote projecten eisen opdrachtgevers soms een simulatie.\n\nEen datum zonder zekerheid zegt weinig. Scherpe vraag als iemand een datum noemt: “Hoeveel procent kans geef je die datum?”',
+          ],
+          why: [
+            'Rekenwerk kost tijd en suggereert nauwkeurigheid. Het loont pas als de beslissing erdoor beter wordt, en bij een kleiner project verandert een simulatie zelden de uitkomst.',
+          ],
+          simpler: [
+            'Denk aan een boodschappenlijstje. Voor een weekmenu schrijf je de dingen op en klaar; voor een bruiloft met tweehonderd gasten reken je veel nauwkeuriger. Hoeveel je uitrekent, hangt af van wat er op het spel staat.',
+          ],
+          ask: [
+            'r7',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een kunststofverwerker voert een nieuwe planningsmethode in. Het kritieke pad heeft drie activiteiten, in weken (O, M, P): nulmeting 2, 5, 14; ontwerp en test 4, 7, 10; uitrol 1, 4, 13. Neem aan dat ze onafhankelijk zijn. De directeur vraagt: “Wanneer is het klaar, en hoe zeker ben je?”',
-        ask: 'Wat zijn het verwachte totaal en de standaarddeviatie van het pad, en welke duur noem je met ongeveer 84% zekerheid?',
-        reveal: 'Verwacht: (2 + 20 + 14) / 6 = 6, (4 + 28 + 10) / 6 = 7, (1 + 16 + 13) / 6 = 5; samen 18 weken. Standaarddeviaties: 12 / 6 = 2, 6 / 6 = 1, 12 / 6 = 2. Varianties 4 + 1 + 4 = 9, wortel 3 weken.\n\nMet ongeveer 84% zekerheid: 18 + 3 = 21 weken; P80 ligt rond 20,5. Je zegt: “Verwacht 18 weken; 21 weken durf ik toe te zeggen, zolang nulmeting en uitrol niet door dezelfde oorzaak uitlopen.”',
-      },
       said: 'Wat je hoort in projecten: “Achttien weken. Hoe zeker? Nou ja, gewoon, achttien weken.”',
       recall: [
         {
-          q: 'Je schat een datamigratie: optimistisch 6 dagen, meest waarschijnlijk 9, pessimistisch 24. Hoeveel dagen is de standaarddeviatie volgens PERT, (P − O) / 6?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'dagen',
-          why: '(24 − 6) / 6 = 18 / 6 = 3 dagen.',
-          hint: 'Trek O af van P en deel door 6; M doet niet mee.',
+          q: 'Een activiteit heeft O = 4, M = 6 en P = 16 dagen. Wat is de standaarddeviatie volgens PERT, (P − O) / 6?',
+          options: [
+            '2 dagen',
+            '12 dagen',
+            '1,7 dagen',
+            '6 dagen',
+          ],
+          answer: '2 dagen',
+          why: '(16 − 4) / 6 = 12 / 6 = 2 dagen. Het gemiddelde M speelt in deze formule geen rol.',
         },
         {
           q: 'Twee onafhankelijke activiteiten op het kritieke pad hebben een standaarddeviatie van 3 en 4 weken. Wat is de standaarddeviatie van het pad samen, in weken?',
@@ -2345,6 +2723,68 @@ export default {
           ],
           answer: 'In ongeveer 80% van de gevallen is het project uiterlijk dan klaar',
           why: 'P80 is de datum die je in ongeveer 80% van de gevallen haalt. Een P50-datum mis je net zo vaak als je hem haalt.',
+        },
+        {
+          q: 'Waarom deel je het verschil tussen P en O door 6 om de standaarddeviatie te krijgen?',
+          options: [
+            'Het is een afspraak uit PERT, gebaseerd op een aangenomen verdeling, geen meting',
+            'Zes is het gemiddeld aantal activiteiten op een kritiek pad',
+            'Zo krijg je het verschil tussen P en M',
+            'Het totaal van drie schattingen is zes keer de standaarddeviatie',
+          ],
+          answer: 'Het is een afspraak uit PERT, gebaseerd op een aangenomen verdeling, geen meting',
+          why: 'De zes komt uit een aanname over de vorm van de verdeling. Daarom is de uitkomst een richtlijn, geen gemeten waarde.',
+        },
+        {
+          q: 'Koppel elke term aan de goede uitleg.',
+          kind: 'match',
+          pairs: [
+            [
+              'P50',
+              'Je haalt de datum even vaak als je hem mist',
+            ],
+            [
+              'P80',
+              'Je haalt de datum in ongeveer vier van de vijf gevallen',
+            ],
+            [
+              'Standaarddeviatie',
+              'Gebruikelijke spreiding rond het gemiddelde',
+            ],
+            [
+              'Variantie',
+              'De standaarddeviatie in het kwadraat',
+            ],
+          ],
+          why: 'P50 en P80 zijn kansen op halen van een datum; standaarddeviatie en variantie zijn maten voor spreiding, de tweede is het kwadraat van de eerste.',
+        },
+        {
+          q: 'Drie activiteiten op een pad zijn afhankelijk van dezelfde leverancier. Wat is waar? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De activiteiten heffen elkaars tegenvallers vanzelf op',
+            'De echte spreiding is groter dan de optelsom van varianties zegt',
+            'Een tegenvaller bij de leverancier raakt de activiteiten tegelijk',
+            'Een monte-carlosimulatie met losse duren lost dit op',
+            'Varianties optellen geeft een te rooskleurig beeld',
+          ],
+          answers: [
+            'De echte spreiding is groter dan de optelsom van varianties zegt',
+            'Een tegenvaller bij de leverancier raakt de activiteiten tegelijk',
+            'Varianties optellen geeft een te rooskleurig beeld',
+          ],
+          why: 'Een gedeelde oorzaak laat activiteiten samen uitlopen, dus er valt niets tegen elkaar weg. Optellen van varianties onderschat dan de uitloop, en losse duren in een simulatie herstellen dat niet.',
+        },
+        {
+          q: 'Een collega noemt voor een verbeterproject van vier maanden alleen een datum, zonder kans. Wat doe je het best?',
+          options: [
+            'Vragen welke kans hij die datum geeft en een P80 laten noemen',
+            'Eisen dat er eerst een volledige simulatie komt',
+            'De datum accepteren, want een kans is bij kleine projecten overbodig',
+            'De datum met twee weken verlengen zonder toelichting',
+          ],
+          answer: 'Vragen welke kans hij die datum geeft en een P80 laten noemen',
+          why: 'Een datum zonder kans zegt weinig; bij een klein project volstaat een driepuntsschatting met P80 en is een simulatie overdreven.',
         },
       ],
       situation: {
@@ -2410,19 +2850,105 @@ export default {
           why: 'Verborgen reserve wordt opgemaakt: de wet van Parkinson en het studentensyndroom. Daarom haal je de reserve uit de taken en zet je hem als één buffer aan het eind. Een gedeelde oorzaak verklaart samen uitlopen, niet dat geen enkele taak eerder klaar is.',
         },
       ],
-      teach: [
-        'Eliyahu Goldratt beschreef in Critical Chain (1997) een andere manier om met buffers te werken. De kritieke keten (critical chain) is de langste keten van afhankelijk werk, rekening houdend met de afhankelijkheden én met mensen of machines die maar één ding tegelijk kunnen.\n\nHet verschil met het kritieke pad: als twee taken dezelfde specialist nodig hebben, horen ze in dezelfde keten, ook als ze inhoudelijk los van elkaar staan.',
-        'Zijn idee: haal de verborgen reserve uit elke taak. Schat elke taak op een duur die je ongeveer de helft van de keren haalt, en zet de weggehaalde reserve gebundeld aan het eind als projectbuffer. Een veelgebruikte vuistregel is de helft van de weggehaalde tijd; anderen gebruiken een derde, of rekenen hem uit.\n\nGebundelde reserve kan kleiner zijn dan losse reserves samen, om dezelfde reden als bij varianties: niet alles loopt tegelijk uit.',
-        'Waar een zijketen in de kritieke keten uitkomt, zet je een aanvoerbuffer (feeding buffer). Die vangt vertraging in de zijketen op, zodat de kritieke keten niet hoeft te wachten.\n\nTaken worden niet afgerekend op hun eigen datum; mensen geven het werk door zodra het klaar is, als een estafettestokje. Dat bestrijdt de wet van Parkinson en het studentensyndroom uit de eerste les over schatten.',
-        'Je stuurt met een koortsgrafiek (fever chart): op de ene as hoeveel procent van de kritieke keten af is, op de andere hoeveel procent van de projectbuffer op is. Groen, oranje en rood zeggen of je niets doet, een plan maakt of ingrijpt.\n\nEen buffer die sneller opraakt dan het werk vordert, is het signaal. Daarnaast houden veel organisaties een managementreserve (management reserve) apart voor onvoorziene zaken, buiten de projectleider om.',
-        'Experts verschillen over de kritieke keten. Aanhangers melden kortere doorlooptijden; critici zeggen dat krappe schattingen mensen onder druk zetten en dat de vuistregels voor de buffergrootte weinig onderbouwd zijn.\n\nOok zonder de hele methode kun je het hart gebruiken: één zichtbare buffer en een grafiek van verbruik tegen voortgang. Scherpe vraag in elke stuurgroep: “Hoeveel buffer is er op, en hoeveel van het werk is af?”',
+      parts: [
+        {
+          id: 'chain',
+          title: 'De kritieke keten',
+          teach: [
+            'Eliyahu Goldratt beschreef in Critical Chain (1997) een andere manier om met buffers te werken. De kritieke keten (critical chain) is de langste keten van afhankelijk werk, rekening houdend met de afhankelijkheden én met mensen of machines die maar één ding tegelijk kunnen.\n\nHet verschil met het kritieke pad: als twee taken dezelfde specialist nodig hebben, horen ze in dezelfde keten, ook als ze inhoudelijk los van elkaar staan.',
+          ],
+          why: [
+            'Eén specialist kan niet op twee plekken tegelijk werken. Staan twee taken parallel getekend maar hebben ze dezelfde persoon nodig, dan schuift de tweede op en wordt het werk langer dan het pad zegt.',
+          ],
+          simpler: [
+            'Denk aan twee klussen in huis die allebei de loodgieter nodig hebben. Op papier kunnen ze tegelijk, maar hij staat maar op één plek. De ene wacht dus op de andere, en jullie klus duurt langer.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'buffer',
+          title: 'Eén gedeelde projectbuffer',
+          teach: [
+            'Zijn idee: haal de verborgen reserve uit elke taak. Schat elke taak op een duur die je ongeveer de helft van de keren haalt, en zet de weggehaalde reserve gebundeld aan het eind als projectbuffer. Een veelgebruikte vuistregel is de helft van de weggehaalde tijd; anderen gebruiken een derde, of rekenen hem uit.',
+            'Gebundelde reserve kan kleiner zijn dan losse reserves samen, om dezelfde reden als bij varianties: niet alles loopt tegelijk uit. Een tegenvaller in de ene taak wordt opgevangen door de gedeelde buffer, terwijl een meevaller elders hem niet leegmaakt.',
+          ],
+          why: [
+            'Reserve in elke taak wordt opgemaakt: wie weet dat er marge is, begint later of werkt langzamer. Haal je die weg en bundel je haar, dan gaat er niets verloren aan taken die toch al vroeg klaar waren.',
+            'Een gedeelde buffer wordt alleen gebruikt waar een taak echt uitloopt. Zo dekt een kleinere totale reserve toch dezelfde onzekerheid.',
+          ],
+          simpler: [
+            'Denk aan vijf huisgenoten die elk een eigen reservepot van tien euro houden. Samen is dat vijftig, maar meestal heeft er maar één per maand pech. Eén gezamenlijke pot van twintig dekt hetzelfde.',
+            'Denk aan een verzekering: duizend mensen leggen samen een pot bij elkaar. Niet iedereen heeft schade, dus de pot hoeft veel kleiner te zijn dan alles wat ze elk apart zouden sparen.',
+          ],
+          ask: [
+            'r0',
+            'r6',
+          ],
+        },
+        {
+          id: 'feeding',
+          title: 'Aanvoerbuffer en estafette',
+          teach: [
+            'Waar een zijketen in de kritieke keten uitkomt, zet je een aanvoerbuffer (feeding buffer). Die vangt vertraging in de zijketen op, zodat de kritieke keten niet hoeft te wachten.',
+            'Taken worden niet afgerekend op hun eigen datum; mensen geven het werk door zodra het klaar is, als een estafettestokje. Dat bestrijdt twee oude gewoontes: de wet van Parkinson (werk neemt de tijd in beslag die ervoor is) en het studentensyndroom (pas beginnen vlak voor de deadline).',
+          ],
+          why: [
+            'Een zijketen die te laat is, laat de kritieke keten stilstaan. De aanvoerbuffer beschermt de keten op het punt waar vertraging het meeste schade doet.',
+            'Als een taak pas op zijn eigen datum wordt beoordeeld, is er geen reden om eerder klaar te zijn. Direct doorgeven laat winst in tijd bij de volgende taak terechtkomen.',
+          ],
+          simpler: [
+            'Denk aan een sluis met een zijkanaal. Komt het water uit het zijkanaal te laat, dan staat het schip te wachten. Een klein bassin bij de samenkomst vangt dat op, zodat het schip door kan varen.',
+            'Denk aan een estafette. Rent de eerste loper sneller, dan wint het team alleen tijd als hij de stok meteen overdraagt. Wacht hij op de afgesproken tijd, dan is de winst weg.',
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'fever',
+          title: 'Sturen met de koortsgrafiek',
+          teach: [
+            'Je stuurt met een koortsgrafiek (fever chart): op de ene as hoeveel procent van de kritieke keten af is, op de andere hoeveel procent van de projectbuffer op is. Groen, oranje en rood zeggen of je niets doet, een plan maakt of ingrijpt.',
+            'Een buffer die sneller opraakt dan het werk vordert, is het signaal. Daarnaast houden veel organisaties een managementreserve (management reserve) apart voor onvoorziene zaken, buiten de projectleider om.',
+          ],
+          why: [
+            'Verbruik van de buffer alleen zegt niets: pas naast de voortgang zie je of het sneller gaat dan het werk vordert. Zo zie je een probleem terwijl je er nog iets aan kunt doen.',
+            'De managementreserve is bedoeld voor risico’s van buiten het project. Hij staat daarom bij de sponsor, zodat de projectbuffer niet stilletjes aangevuld wordt.',
+          ],
+          simpler: [
+            'Denk aan je benzinemeter en de afgelegde route. Is de tank al halfvol terwijl je pas een kwart gereden hebt, dan weet je dat je moet bijsturen, ver voordat hij leeg is.',
+            'Denk aan de kluis van het gezin: de kleine reservepot is van jullie, maar de grote spaarpot beheren de ouders. Zo raakt niemand per ongeluk de grote reserve kwijt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een netbeheerder plan je een keten van vier taken die allemaal dezelfde specialist nodig hebben, de senior werkvoorbereider. De oorspronkelijke schattingen, met ieders eigen reserve: 10, 8, 6 en 12 weken. Op een duur die je ongeveer de helft van de keren haalt: 6, 5, 4 en 7 weken. Je gebruikt de vuistregel van de helft van de weggehaalde tijd.',
+            ask: 'Hoe lang zijn de keten en de projectbuffer, en wat zeg je als na de helft van de keten 5 weken buffer op is?',
+            reveal: 'Oorspronkelijk 36 weken. De keten is 6 + 5 + 4 + 7 = 22 weken; weggehaald 14 weken, buffer 7 weken, samen 29 weken: 7 weken korter dan 36.\n\nNa de helft van de keten is 5 van de 7 weken buffer op, ruim 70%, tegen 50% voortgang. In een gebruikelijke koortsgrafiek is dat rood: je zoekt nu een oplossing, bijvoorbeeld een tweede werkvoorbereider voor de laatste taak, in plaats van te wachten tot de buffer op is.',
+          },
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'critics',
+          title: 'Wat critici zeggen',
+          teach: [
+            'Experts verschillen over de kritieke keten. Aanhangers melden kortere doorlooptijden; critici zeggen dat krappe schattingen mensen onder druk zetten en dat de vuistregels voor de buffergrootte weinig onderbouwd zijn.\n\nOok zonder de hele methode kun je het hart gebruiken: één zichtbare buffer en een grafiek van verbruik tegen voortgang. Scherpe vraag in elke stuurgroep: “Hoeveel buffer is er op, en hoeveel van het werk is af?”',
+          ],
+          why: [
+            'Een schatting die je maar half de keren haalt, voelt voor mensen als falen. En een buffergrootte uit een vuistregel is niet getoetst, dus je kunt het idee gebruiken zonder de cijfers blind te volgen.',
+          ],
+          simpler: [
+            'Denk aan een dieet. Het kernidee, minder eten dan je verbruikt, werkt voor veel mensen. Maar de exacte caloriegetallen van een boek zijn niet voor iedereen juist. Gebruik het idee, controleer de getallen.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een netbeheerder plan je een keten van vier taken die allemaal dezelfde specialist nodig hebben, de senior werkvoorbereider. De oorspronkelijke schattingen, met ieders eigen reserve: 10, 8, 6 en 12 weken. Op een duur die je ongeveer de helft van de keren haalt: 6, 5, 4 en 7 weken. Je gebruikt de vuistregel van de helft van de weggehaalde tijd.',
-        ask: 'Hoe lang zijn de keten en de projectbuffer, en wat zeg je als na de helft van de keten 5 weken buffer op is?',
-        reveal: 'Oorspronkelijk 36 weken. De keten is 6 + 5 + 4 + 7 = 22 weken; weggehaald 14 weken, buffer 7 weken, samen 29 weken: 7 weken korter dan 36.\n\nNa de helft van de keten is 5 van de 7 weken buffer op, ruim 70%, tegen 50% voortgang. In een gebruikelijke koortsgrafiek is dat rood: je zoekt nu een oplossing, bijvoorbeeld een tweede werkvoorbereider voor de laatste taak, in plaats van te wachten tot de buffer op is.',
-      },
       said: 'Wat je hoort in projecten: “We hebben overal een beetje marge ingebouwd, dus het komt wel goed.”',
       recall: [
         {
@@ -2465,6 +2991,45 @@ export default {
           ],
           answer: 'In dezelfde keten, want één specialist kan niet beide tegelijk',
           why: 'De kritieke keten houdt rekening met gedeelde mensen en machines: taken die dezelfde specialist nodig hebben, horen in dezelfde keten, ook als ze inhoudelijk los staan.',
+        },
+        {
+          q: 'Een collega zegt: “De kritieke keten is gewoon het kritieke pad onder een andere naam.” Wat is hier het best tegenin te brengen?',
+          options: [
+            'De keten houdt ook rekening met gedeelde mensen en machines, en werkt met één gedeelde buffer',
+            'De keten bevat de taken die inhoudelijk van elkaar afhankelijk zijn',
+            'De keten laat de buffers weg en rekent met de pessimistische schatting',
+            'De keten is korter omdat ze de snelle taken telt',
+          ],
+          answer: 'De keten houdt ook rekening met gedeelde mensen en machines, en werkt met één gedeelde buffer',
+          why: 'Het pad kijkt naar afhankelijkheden tussen taken; de keten voegt de beperking toe dat een specialist of machine maar één ding tegelijk kan, en bundelt de reserve.',
+        },
+        {
+          q: 'Welke uitspraken over de kritieke keten kloppen volgens Goldratt? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Taken zonder eigen reserve worden op een duur geschat die je ongeveer half de keren haalt',
+            'Taken krijgen voortaan een strakke einddatum waarop ze worden beoordeeld',
+            'Een zijketen krijgt een aanvoerbuffer waar ze in de keten uitkomt',
+            'Mensen geven werk direct door als het klaar is',
+            'De projectbuffer wordt per taak verdeeld zodat iedereen marge heeft',
+          ],
+          answers: [
+            'Taken zonder eigen reserve worden op een duur geschat die je ongeveer half de keren haalt',
+            'Een zijketen krijgt een aanvoerbuffer waar ze in de keten uitkomt',
+            'Mensen geven werk direct door als het klaar is',
+          ],
+          why: 'De taken worden krap geschat, de zijketen krijgt een aanvoerbuffer en het werk gaat direct door. Beoordelen op een eigen taakdatum en de buffer per taak verdelen zijn juist wat de methode wegneemt.',
+        },
+        {
+          q: 'Zet de stappen om een kritieke keten met buffers op te zetten in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Schat elke taak op een duur die je half de keren haalt',
+            'Tel de weggehaalde reserve bij elkaar',
+            'Zet een projectbuffer aan het eind van de keten',
+            'Plaats aanvoerbuffers waar zijketens binnenkomen',
+          ],
+          why: 'Eerst haal je de reserve uit de taken, dan bundel je haar tot een projectbuffer aan het eind, en daarna bescherm je de plekken waar zijketens binnenkomen.',
         },
       ],
       situation: {

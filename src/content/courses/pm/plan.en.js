@@ -2059,17 +2059,112 @@ export default {
           why: 'People picture the work going smoothly and forget waiting for others and their normal job; so it usually takes noticeably longer than estimated.',
         },
       ],
-      teach: [
-        'Give a range, not a point. “Six to ten weeks” is more honest than “eight weeks”, and it shows where the uncertainty is.\n\nA three-point estimate asks for optimistic (O), most likely (M) and pessimistic (P). The PERT average (Program Evaluation and Review Technique), from the US Navy’s Polaris programme in 1958, is (O + 4M + P) / 6. For O = 4, M = 6, P = 14 days that gives 7 days, more than the “most likely” 6, because things can go much more wrong than right.',
-        'The planning fallacy is the habit of underestimating time by picturing the best case. Kahneman and Tversky named it in 1979. In a 1994 study by Buehler, Griffin and Ross, students expected to finish their thesis in about 34 days; on average it took 56.\n\nPeople picture the work going smoothly, forget waiting for others, and forget their normal job. A cure: ask how long similar jobs actually took last time, not how long this one should take.',
-        'Effort is the hours of work; duration is the calendar time until it’s done. At clients this is the big gap: a shift lead is “on the project” but has maybe 20% of his week free.\n\nAsk: “How many hours a week can you really spend on this?” Then convert: 16 hours of effort at 4 hours a week is a duration of four weeks. Add holidays and peak season to that, not to the effort.',
-        'A buffer is spare time kept for what goes wrong. Don’t pad every task secretly; people then use the padding anyway. Parkinson’s law (1955): work expands to fill the time available. Goldratt (1997) called starting only near the deadline “student syndrome”.\n\nPut one visible buffer at the end of the project or before a hard milestone (a fixed date that matters), and watch how fast it gets used. A buffer half gone at a quarter of the project is an early warning.',
-        'The people side. When a client engineer says “two weeks”, don’t argue. Ask: “What’s the best case? And what could make it take longer?” He’ll give you the range himself.\n\nWhen you have to estimate something you don’t know, say so and give a range with what would narrow it: “Four to eight weeks. After the data check in week 2 I can tell you more precisely.” Experts differ on showing ranges to boards; most give the range plus the date they’ll commit to.',
+      parts: [
+        {
+          id: 'range',
+          title: 'A range, not a point',
+          teach: [
+            'A maintenance engineer says: “That data analysis takes three days.” One figure sounds certain, but it is not. Give a range, not a point: “six to ten weeks” is more honest than “eight weeks”, and shows where the uncertainty is.',
+            'A three-point estimate asks for three figures: optimistic (O, everything goes well), most likely (M, an ordinary course of events) and pessimistic (P, things go against you). The PERT average (Program Evaluation and Review Technique), from 1958, is (O + 4M + P) / 6. For O = 4, M = 6, P = 14 days that gives 7 days, more than the “most likely” 6, because far more can go wrong than right.',
+          ],
+          why: [
+            'A point hides how wide the uncertainty is. Two people who both say “eight weeks” may think very differently: one sure, the other hoping. A range makes that difference visible.',
+            'The pessimistic case lies further from the ordinary than the optimistic one: a task cannot cost less than nothing, but it can take much longer. That distant P pulls the average up.',
+          ],
+          simpler: [
+            'Think of a travel time: “an hour” sounds certain, but with traffic it can be two. “One to two hours” honestly says you do not know exactly.',
+            'Think of the road to work: on a good day you are there fast, usually a little later, on a day with an accident much later. That late case pulls your average up; the fast day can never be much faster.',
+          ],
+          ask: [
+            'r0',
+            'c0',
+          ],
+        },
+        {
+          id: 'fallacy',
+          title: 'Why we estimate too low',
+          teach: [
+            'In a 1994 study by Buehler, Griffin and Ross, students thought they would finish their thesis in about 34 days; on average it took 56. Kahneman and Tversky gave that tendency a name in 1979: the planning fallacy, underestimating time by assuming the best case.',
+            'People picture the work running smoothly and forget waiting for others and their ordinary job. A remedy: ask how long comparable jobs really took, not how long this one should take.',
+          ],
+          why: [
+            'When estimating you picture the work as a smooth story. Waiting, breakdowns and other tasks are not part of that story, so they are missing from your estimate.',
+            'How comparable jobs really went already contains all the setbacks: they happened. Your own plan does not contain them yet, because you cannot foresee them.',
+          ],
+          simpler: [
+            'Think of how long you expect a visit to a friend to take: you count only the drive, not finding a parking space and drinking coffee. An estimate forgets in the same way what happens around the work.',
+            'Think of a cook saying how long dinner takes. If they look at their recipe, they name a short time. If they look at the last times they made it, they name a longer and more honest one.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'effort',
+          title: 'Hours are not weeks',
+          teach: [
+            'Effort is the hours of work; duration is the calendar time until it’s done. With clients that is where the big gap is: a shift leader is “in the project” but may have only 20% of their week free.',
+            'Ask: “How many hours a week can you really spend on this?” Then convert: 16 hours of effort at 4 hours a week is a duration of four weeks. Add holidays and peak season to the duration, not to the effort.',
+          ],
+          why: [
+            'An hour of work only becomes an hour of calendar time if someone is free for it all day. If they have only part of their week, you spread the same work over more weeks.',
+            'A holiday adds no hours of work, but it does take weeks out of the calendar. That is why it belongs to the duration: the hours of the work itself do not change.',
+          ],
+          simpler: [
+            'Think of painting a wall that is one day’s work. If you only have time on Saturday afternoons, it takes weeks, even though the work itself is only a day.',
+            'Think of a bakery that closes for two weeks: no more bread has to be baked, but the order is ready two weeks later.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'You plan a data analysis of breakdowns at a packaging company. The maintenance engineer says: “Three days.” You ask for the best and worst case.\n\nBest: 2 days, if the export works. Worst: 10 days, because the maintenance system was migrated (all data moved to a new system) and the old data may be messy.\n\nThree-point: (2 + 4 × 3 + 10) / 6 = 4 days of work. Next to his normal work he can spend one day a week on it, so the duration is about 4 weeks, not 3 days. You put “data analysis: 2 to 10 weeks, probably about 4” in the plan and tell the sponsor, the manager who pays for the project, that after the first export you will know which side it lands on.',
+          },
+          ask: [
+            'r1',
+            'r5',
+            'c1',
+          ],
+        },
+        {
+          id: 'buffer',
+          title: 'One visible buffer',
+          teach: [
+            'A buffer is reserve time for what goes wrong. Do not quietly add something extra to every task; that room gets used up anyway. Parkinson’s law (1955): work expands until the available time is full. Goldratt (1997), a business thinker, called starting only just before the deadline the “student syndrome”.',
+            'Put one visible buffer at the end of the project or before a hard milestone (a fixed date that matters), and watch how fast it runs down. A buffer that is half gone after a quarter of the project is an early signal.',
+          ],
+          why: [
+            'Whoever has more time than needed uses it: they start later or work more calmly. A hidden margin in every task therefore disappears into the work, even if it could have been done earlier.',
+            'A buffer everyone can see can be measured against progress. If it runs down faster than the work advances, you know early that the project is behind, while there is still time to steer.',
+          ],
+          simpler: [
+            'Think of a student with a deadline in three weeks: they start in the last week, because the room seems to be there. The time you give extra up front gets used.',
+            'Think of a fuel gauge in a car: you see how fast the tank empties. If it empties faster than you drive, you know before it is empty and can refuel.',
+          ],
+          ask: [
+            'r2',
+            'r6',
+          ],
+        },
+        {
+          id: 'people',
+          title: 'How to ask for an estimate',
+          teach: [
+            'The people side. If an engineer at the client says “two weeks”, do not argue. Ask: “What’s the best case? And what could make it take longer?” Then they give the range themselves.',
+            'If you have to estimate something you do not know, say so and give a range plus what narrows it: “Four to eight weeks. After the data check in week 2 I can be sharper.” Experts differ on ranges for a board; most give the range plus the date they will sign for.',
+          ],
+          why: [
+            'Someone who is contradicted defends their number. Someone asked for their best and worst case thinks about what goes wrong and so arrives at a more honest number by themselves.',
+            'A range with a date on which it narrows is honest about what you do not know and shows how you will find out. That way a board can plan without you promising false certainty.',
+          ],
+          simpler: [
+            'Think of a mechanic who says: “that’s done in no time”. If you do not say it cannot be, but ask: “and if a part is missing?”, they name the long variant themselves.',
+            'Think of a weather forecast that says: “between two and eight degrees, we will know more tomorrow”. You know what to wear and when to look again.',
+          ],
+          ask: [
+            'r3',
+            'r7',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'You plan a data analysis of breakdowns at a packaging plant. The maintenance engineer says: “Three days.” You ask for the best and worst case.\n\nBest: 2 days, if the data export works. Worst: 10 days, because the maintenance system has had a migration (a move of all data to a new system) and the old data may be messy.\n\nThree-point: (2 + 4 × 3 + 10) / 6 = 4 days of effort. He can spend one day a week on it next to his normal work, so the duration is about 4 weeks, not 3 days. You put “data analysis: 2 to 10 weeks, most likely about 4” in the plan and tell the sponsor that after the first export you’ll know which end it is.',
-      },
       said: 'What you hear in projects: “That’s two days of work, tops. I’ll do it next week.”',
       recall: [
         {
@@ -2109,6 +2204,92 @@ export default {
           ],
           answer: '“Four to eight weeks; after the data check in week 2 I’ll know more”',
           why: 'A range plus the moment you narrow it is honest and usable. One number creates false certainty, “I don’t know” gives the sponsor nothing, and the previous project isn’t an estimate of this work.',
+        },
+        {
+          q: 'Students thought they would finish their thesis in 34 days; on average it took 56. What explains it best?',
+          options: [
+            'Students are worse at planning than experienced project managers',
+            'They assumed the best case and forgot the waiting and their ordinary work',
+            'The thesis turned out harder than thought, so no estimate could have been right',
+            'Their supervisor gave them too little time and attention',
+          ],
+          answer: 'They assumed the best case and forgot the waiting and their ordinary work',
+          why: 'This is the planning fallacy: you picture the work running smoothly and forget waiting and other tasks. It applies to experienced people too; it is about how you estimate, not who does.',
+        },
+        {
+          q: 'Match each situation to what you do with it.',
+          kind: 'match',
+          pairs: [
+            [
+              '16 hours of work, 4 hours a week available',
+              'A duration of four weeks',
+            ],
+            [
+              'A holiday in the period of the work',
+              'You add it to the duration, not to the effort',
+            ],
+            [
+              'A shift leader is in the project but has 20% of their week free',
+              'You calculate with their real hours per week',
+            ],
+            [
+              'An engineer says “two weeks”',
+              'You ask for the best case and what could lengthen it',
+            ],
+          ],
+          why: 'You divide effort by the hours per week to get the duration; holidays fall under the duration. And with “two weeks” you ask on for the range.',
+        },
+        {
+          q: 'A team member discusses buffers with you. Which statements are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Reserve that sits in the tasks is usually used up',
+            'A buffer does not count towards the duration',
+            'One visible buffer at the end can be followed',
+            'A buffer that is half gone after a quarter of the project is an early signal',
+            'A task is best given 20% extra time for safety',
+          ],
+          answers: [
+            'Reserve that sits in the tasks is usually used up',
+            'One visible buffer at the end can be followed',
+            'A buffer that is half gone after a quarter of the project is an early signal',
+          ],
+          why: 'Hidden reserve disappears into the work, a visible buffer can be followed, and a buffer that runs down too fast warns early. A buffer does count towards the duration.',
+        },
+        {
+          q: 'The sponsor asks how long a task takes. Put what you do in the right order.',
+          kind: 'order',
+          items: [
+            'Ask the owner for the best and worst case',
+            'Work out the average from the three points',
+            'Ask how many hours a week they can really spend and convert to calendar weeks',
+            'Give a range, plus when you will narrow it',
+          ],
+          why: 'First the three points, then the average in hours, then the conversion to calendar weeks, and only then do you give the range to the sponsor.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You estimate a task with three points: optimistic 3 days, most likely 4, pessimistic 11. What is the PERT average in days?',
+          options: [
+            '4 days',
+            '5 days',
+            '6 days',
+            '7 days',
+          ],
+          answer: '5 days',
+          why: '(3 + 4 × 4 + 11) / 6 = 30 / 6 = 5 days. More than the most likely 4, because the pessimistic case lies further away.',
+        },
+        {
+          q: 'An analyst has 30 hours of work to do and has 10 hours a week for the project. How many weeks of duration, without holidays?',
+          options: [
+            '2 weeks',
+            '3 weeks',
+            '4 weeks',
+            '6 weeks',
+          ],
+          answer: '3 weeks',
+          why: 'Duration is effort divided by the hours per week: 30 / 10 = 3 weeks. Holidays come on top.',
         },
       ],
       situation: {
@@ -2178,17 +2359,91 @@ export default {
           why: 'Analogous estimating is quick and useful at the start, provided the earlier project really is similar and you know how long it actually took. Bottom-up only works once the breakdown exists, and a norm figure per work package needs that breakdown too.',
         },
       ],
-      teach: [
-        'There are three common ways to estimate, from quick and rough to slow and accurate. The first is analogous estimating: you compare with an earlier, similar project. “The last 5S roll-out in a hall this size took eight weeks.”\n\nIt’s quick and useful at the start. It only works if the earlier project really is similar, and if someone knows how long it actually took, not how long it was planned to take.',
-        'Parametric estimating: a norm figure times a quantity. “A value stream workshop takes about 3 days of preparation per product family; we have 4 families, so about 12 days.”\n\nIt is as good as the norm figure. Ask where it comes from, and whether the work grows in proportion: ten times as many workstations isn’t always ten times the work, because the first is more expensive and the last goes faster.',
-        'Bottom-up estimating: have each work package from the WBS estimated by whoever does it, and add them up. It is the most accurate, but takes time and only works once the breakdown exists.\n\nThe trap: everyone quietly puts some reserve in their own package, and the total makes the project too heavy. Or everyone estimates the best case and forgets the waiting between packages, and it comes out too light. So ask for a range per package.',
-        'Kahneman and Lovallo (1993) described the difference between the inside and the outside view. The inside view reasons from the plan and its steps. The outside view asks: how did comparable projects go?\n\nBent Flyvbjerg turned this into a method, described in a 2006 article: choose a reference class, a group of comparable finished projects, look at how much they overran, and place your own estimate in that spread. The module Leading projects outside your field uses it to check an expert’s estimate.',
-        'Experts disagree on which method wins. Bottom-up feels thorough, but often misses the waiting between packages. Analogous feels rough, but already contains the real course of events.\n\nA common approach: two methods side by side, and discuss the difference. A sharp question for a team estimating bottom-up: “If we put the last three comparable projects next to this, do we come close?”',
+      parts: [
+        {
+          id: 'fast',
+          title: 'Comparing and norm figures',
+          teach: [
+            'There are three common ways to estimate, from quick and rough to slow and accurate. The first is analogous estimating: you compare with an earlier, similar project. “The last 5S rollout in a hall of this size took eight weeks.” 5S is a method for tidying and organising workplaces. It only works if the earlier project really resembles this one, and if someone knows how long it really took, not how long it was planned to take.',
+            'Parametric estimating: a norm figure times a quantity. “A value stream workshop costs about 3 days of preparation per product family; we have 4 families, so about 12 days.” That is only as good as the norm figure. Ask where it comes from, and whether the work grows in proportion: ten times as many workplaces is not always ten times the work, because the first is more expensive and the last goes faster.',
+          ],
+          why: [
+            'An earlier project shows what really happened, setbacks included, without having to break the work down first. That makes it quick, but only as good as the comparison.',
+            'A norm figure sums up a lot of earlier experience in one figure. But the norm holds for the situation in which it was set; if the work grows differently, the estimate goes wrong with it.',
+          ],
+          simpler: [
+            'Think of the question of how long a walk takes. You say: “same as last time, about two hours”. Quick and handy, but only if the route really is similar and you know how long it really took then.',
+            'Think of a baker who says: “three eggs per cake”. For ten cakes they work out thirty eggs. That holds until the cakes change, or until they bake in batches.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'You estimate the effort for a 5S rollout across 15 workplace clusters at a plastics processor.\n\nParametric: the team leader uses a norm of 2 days of coaching per cluster, so 15 × 2 = 30 days.\n\nAnalogous: at the sister plant the same rollout across 10 clusters really took 25 days, so 2.5 days per cluster; for 15 clusters that is 37.5 days.\n\nThe difference is 7.5 days. You ask where it was at the sister plant: “The audits after the rollout were not in the norm.” You put 30 to 38 days in the plan and add a work package “audits after rollout”.',
+          },
+          ask: [
+            'r0',
+            'r3',
+          ],
+        },
+        {
+          id: 'bottomup',
+          title: 'Bottom-up: adding it all up',
+          teach: [
+            'Bottom-up estimating: have each work package from the breakdown (the tree from deliverables to small pieces of work) estimated by whoever does it, and add up. It is the most accurate, but takes time and can only be done once the breakdown exists.',
+            'Pitfall: everyone quietly puts reserve into their own package, and added up the project becomes too heavy. Or everyone estimates the best case and forgets the waiting between packages, and then it becomes too light. So ask for a range per package.',
+          ],
+          why: [
+            'Whoever does the work knows best how long each step takes. Estimating all steps separately means you miss no part, but it does cost the time of many people.',
+            'Estimating each package separately misses what happens between the packages, such as waiting for someone else. Everyone covering themselves with reserve makes the sum too big at the same time.',
+          ],
+          simpler: [
+            'Think of a renovation where the builder prices each little job separately and adds them up. That is accurate, but it takes a lot of calculation and only works once the drawing is done.',
+            'Think of five friends who each estimate their own travel time and then add everything up. One is cautious, another forgets the traffic jam. Together you get a figure that is not right.',
+          ],
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'outside',
+          title: 'The outside view',
+          teach: [
+            'Kahneman and Lovallo (1993) described the difference between the inside and the outside view. The inside view reasons from the plan and its steps. The outside view asks: how did it go on comparable projects?',
+            'Bent Flyvbjerg worked that out into a method, described in a 2006 article: pick a reference class, a group of comparable finished projects, look at how much they overran, and place your own estimate in that distribution. That is also how you test an expert’s estimate.',
+          ],
+          why: [
+            'From inside the plan you only see the steps you know, and in your head they always go well. Comparable projects also contain the setbacks nobody thought of.',
+            'One earlier project can be an exception. A group gives a spread: you see what is common and what is extreme, and can place your own estimate in it honestly.',
+          ],
+          simpler: [
+            'Think of renovating a house. From the inside you think: “a month”. If you ask three neighbours who did the same, it often turns out to be two. The neighbours have already lived through the setbacks.',
+            'Think of a weather forecaster who looks not only at today’s sky but also at what happened in the past under such skies. They adjust their forecast to what really happened.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'mix',
+          title: 'Two methods side by side',
+          teach: [
+            'Experts differ on which method wins. Bottom-up feels thorough, but often misses the waiting between packages. Analogous feels rough, but already contains the real course of events.',
+            'A common approach: two methods side by side, and discussing the difference. A sharp question to a team that estimates bottom-up: “If we put the last three comparable projects next to it, do we come close?”',
+          ],
+          why: [
+            'Each method has its own blind spot: one misses what happens between packages, the other the particulars of this project. A difference between the two points to that blind spot.',
+            'A conversation about the difference forces the team to name the assumption one sum rests on, and that often produces the missing work package.',
+          ],
+          simpler: [
+            'Think of two navigation apps that give a different arrival time. You do not blindly take one; you look at why they differ, for example a traffic jam or a diversion.',
+            'Think of two people measuring the same room and getting a different figure. Only when they look together do they find that one counted the alcove and the other did not.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'You estimate the effort for a 5S roll-out (a method for clearing and organising workplaces) across 15 workstation clusters at a plastics processor.\n\nParametric: the team lead uses a norm of 2 days of coaching per cluster, so 15 × 2 = 30 days.\n\nAnalogous: at the sister plant the same roll-out across 10 clusters actually took 25 days, so 2.5 days per cluster; for 15 clusters that is 37.5 days.\n\nThe difference is 7.5 days. You ask where it went at the sister plant: “The audits after the roll-out weren’t in the norm.” You put 30 to 38 days in the schedule and add a work package “audits after roll-out”.',
-      },
       said: 'What you hear in projects: “We did that last year too, it was done in six weeks.” Was it, really?',
       recall: [
         {
@@ -2222,12 +2477,54 @@ export default {
           why: 'The outside view looks at how comparable projects actually went: you place the estimate in the reference class. Working his plan out step by step again is exactly the inside view, and a three-point estimate from him is still his own plan.',
         },
         {
-          q: 'An earlier roll-out across 8 clusters actually took 20 days (planned was 15). How many days do you estimate analogously for 12 comparable clusters, if the work grows in proportion?',
-          number: 30,
-          tolerance: 0.1,
-          unit: 'days',
-          why: 'Analogous uses what it actually cost: 20 / 8 = 2.5 days per cluster, so 12 × 2.5 = 30 days. The planned figure (15) is not the yardstick.',
-          hint: 'Use the actual effort of the earlier project, not its plan.',
+          q: 'An earlier rollout across 8 clusters really took 20 days (15 had been planned). How many days do you estimate analogously for 12 comparable clusters, if the work grows in proportion?',
+          options: [
+            '22.5 days',
+            '30 days',
+            '18 days',
+            '40 days',
+          ],
+          answer: '30 days',
+          why: 'Analogous means using what it really cost: 20 / 8 = 2.5 days per cluster, so 12 × 2.5 = 30 days. The planned figure (15) is not the yardstick.',
+        },
+        {
+          q: 'Which mistakes are often in a bottom-up estimate? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Everyone quietly puts reserve into their own package',
+            'The estimate is too rough because it is done quickly',
+            'The waiting between packages is forgotten',
+            'Packages without an owner are not estimated',
+            'Everyone estimates the best case',
+          ],
+          answers: [
+            'Everyone quietly puts reserve into their own package',
+            'The waiting between packages is forgotten',
+            'Everyone estimates the best case',
+          ],
+          why: 'Bottom-up is slow and accurate, not rough. It goes wrong through hidden reserve per package, through the best case and through forgetting the waiting between packages.',
+        },
+        {
+          q: 'Put the steps of the reference class method in the right order.',
+          kind: 'order',
+          items: [
+            'Pick a group of comparable finished projects',
+            'Look at how much those projects overran',
+            'Place your own estimate in that distribution',
+            'Plan with the overrun that fits',
+          ],
+          why: 'First you decide which projects to compare with, then how much they overran, then you place your own estimate in it and only then do you plan with the overrun.',
+        },
+        {
+          q: 'Your team estimates 60 days bottom-up for a rollout. The last three comparable rollouts took 85, 90 and 95 days. What is the best next step?',
+          options: [
+            'Keep the bottom-up estimate, because the team knows this project best',
+            'Discuss the difference and look for what work or waiting is missing from the sum',
+            'Average the bottom-up estimate with the three earlier rollouts',
+            'Raise the estimate to 90 days and stop searching',
+          ],
+          answer: 'Discuss the difference and look for what work or waiting is missing from the sum',
+          why: 'The difference points to a blind spot in the sum: often a forgotten package or the waiting between packages. Simply adding or averaging does not look for the cause.',
         },
       ],
       situation: {
@@ -2293,28 +2590,109 @@ export default {
           why: '(15 − 3) / 6 = 2 days. The most likely value doesn’t take part, and dividing by 3 or 2 is not the PERT convention.',
         },
       ],
-      teach: [
-        'A three-point estimate also gives a measure of uncertainty. In PERT the standard deviation (the usual spread around the average) of one activity is (P − O) / 6. For O = 4, M = 6 and P = 16 days that is (16 − 4) / 6 = 2 days.\n\nThat division by 6 is a convention from the 1958 PERT method, based on an assumed distribution, not a measurement.',
-        'Along a chain you don’t add the spreads, you add the variances. The variance is the standard deviation squared. Three activities on the critical path, each with a standard deviation of 2 days: variances 4 + 4 + 4 = 12, and the square root of that is about 3.5 days.\n\nThat is less than 2 + 2 + 2 = 6, because not everything goes wrong at once. It only holds if the activities are independent.',
-        'With an average and a spread you can state a confidence level. If you assume the project duration is roughly normally distributed, you have about a 50% chance at the average, and about 84% at the average plus one standard deviation.\n\nMany organisations plan at P80: the date you meet in about 80% of cases. A P50 date you miss as often as you meet it.',
-        'The weak spot: activities are often not independent. If the supplier is late, they are often late everywhere; if the data is poor, it hits every analysis. Then the real spread is larger than the formula says.\n\nA Monte Carlo simulation has the computer run the schedule thousands of times with random durations within each range. You see how often you meet a date, including where parallel chains merge. The module Agile and Scrum does the same with a team’s throughput.',
-        'Experts disagree on how much calculation makes sense. For a four-month improvement project a full simulation is often overkill; a three-point estimate on the critical path with a P80 is enough. On large projects clients sometimes require a simulation.\n\nA date without a confidence says little. A sharp question when someone names a date: “What percentage chance do you give that date?”',
+      parts: [
+        {
+          id: 'sigma',
+          title: 'Spread per activity',
+          teach: [
+            'A three-point estimate (optimistic O, most likely M, pessimistic P) also gives a measure of the uncertainty. In PERT, a planning method from 1958, the standard deviation (the usual spread around the average) of one activity is (P − O) / 6. For O = 4, M = 6 and P = 16 days that is (16 − 4) / 6 = 2 days.\n\nThat division by 6 is a convention from the PERT method of 1958, based on an assumed distribution, not a measurement.',
+          ],
+          why: [
+            'The further apart the pessimistic and optimistic figures lie, the less certain the estimate. Dividing the difference by six turns that distance into one figure you can keep calculating with.',
+          ],
+          simpler: [
+            'Think of two people estimating their travel time: one says “about three quarters of an hour”, the other “between half an hour and an hour and a half”. The second is much less certain. The standard deviation is simply one figure that expresses that width.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'variance',
+          title: 'Along a chain: variances',
+          teach: [
+            'Along a chain you don’t add the spreads, you add the variances. The variance is the standard deviation squared. Three activities on the critical path, each with a standard deviation of 2 days: variances 4 + 4 + 4 = 12, and the square root of that is about 3.5 days.\n\nThat is less than 2 + 2 + 2 = 6, because not everything goes wrong at once. It only holds if the activities are independent.',
+          ],
+          why: [
+            'When one activity overruns, another often turns out better. Setbacks and windfalls therefore partly cancel each other, and the total spread grows more slowly than the sum of the parts.',
+          ],
+          simpler: [
+            'Think of throwing three dice. All three showing a six rarely happens; usually high and low throws cancel each other out. So the total swing is smaller than three times that of one die.',
+          ],
+          ask: [
+            'r1',
+            'r2',
+          ],
+        },
+        {
+          id: 'confidence',
+          title: 'A date with a confidence',
+          teach: [
+            'With an average and a spread you can state a confidence level. If you assume the project duration is roughly normally distributed, you have about a 50% chance at the average, and about 84% at the average plus one standard deviation.\n\nMany organisations plan at P80: the date you meet in about 80% of cases. A P50 date you miss as often as you meet it.',
+          ],
+          why: [
+            'A date without a probability does not say how much room is in it. By choosing the probability level you plan at, you decide consciously how much risk of overrun you take.',
+          ],
+          simpler: [
+            'Think of the weather forecast: “50% chance of rain tomorrow” or “80%”. You only take an umbrella at a high chance. In the same way you choose how big a chance of making it you want for a date.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A plastics processor introduces a new planning method. The critical path has three activities, in weeks (O, M, P): baseline 2, 5, 14; design and test 4, 7, 10; roll-out 1, 4, 13. Assume they are independent. The director asks: “When will it be done, and how sure are you?”',
+            ask: 'What are the expected total and the standard deviation of the path, and which duration do you give with about 84% confidence?',
+            reveal: 'Expected: (2 + 20 + 14) / 6 = 6, (4 + 28 + 10) / 6 = 7, (1 + 16 + 13) / 6 = 5; together 18 weeks. Standard deviations: 12 / 6 = 2, 6 / 6 = 1, 12 / 6 = 2. Variances 4 + 1 + 4 = 9, square root 3 weeks.\n\nWith about 84% confidence: 18 + 3 = 21 weeks; P80 is around 20.5. You say: “Expected 18 weeks; I’m prepared to commit to 21, as long as the baseline and roll-out don’t overrun for the same reason.”',
+          },
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
+        {
+          id: 'weak',
+          title: 'The weak spot and simulation',
+          teach: [
+            'The weak spot: activities are often not independent. If the supplier is late, they are often late everywhere; if the data is poor, it hits every analysis. Then the real spread is larger than the formula says.\n\nA Monte Carlo simulation has the computer run the schedule thousands of times with random durations within each range. You see how often you meet a date, including where parallel chains merge.',
+          ],
+          why: [
+            'The rule that variances add up assumes separate activities. If they hang on the same cause, they overrun together and nothing cancels out.',
+          ],
+          simpler: [
+            'Think of five cars driving to the same festival. If the only access road jams, they are all stuck. Their travel times do not cancel each other out, they overrun together.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
+        {
+          id: 'enough',
+          title: 'How much calculation is enough?',
+          teach: [
+            'Experts disagree on how much calculation makes sense. For a four-month improvement project a full simulation is often overkill; a three-point estimate on the critical path with a P80 is enough. On large projects clients sometimes require a simulation.\n\nA date without a confidence says little. A sharp question when someone names a date: “What percentage chance do you give that date?”',
+          ],
+          why: [
+            'Calculation costs time and suggests accuracy. It only pays off when it improves the decision, and on a smaller project a simulation rarely changes the outcome.',
+          ],
+          simpler: [
+            'Think of a shopping list. For a week’s menu you jot things down and that is it; for a wedding with two hundred guests you calculate far more carefully. How much you work out depends on what is at stake.',
+          ],
+          ask: [
+            'r7',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A plastics processor introduces a new planning method. The critical path has three activities, in weeks (O, M, P): baseline 2, 5, 14; design and test 4, 7, 10; roll-out 1, 4, 13. Assume they are independent. The director asks: “When will it be done, and how sure are you?”',
-        ask: 'What are the expected total and the standard deviation of the path, and which duration do you give with about 84% confidence?',
-        reveal: 'Expected: (2 + 20 + 14) / 6 = 6, (4 + 28 + 10) / 6 = 7, (1 + 16 + 13) / 6 = 5; together 18 weeks. Standard deviations: 12 / 6 = 2, 6 / 6 = 1, 12 / 6 = 2. Variances 4 + 1 + 4 = 9, square root 3 weeks.\n\nWith about 84% confidence: 18 + 3 = 21 weeks; P80 is around 20.5. You say: “Expected 18 weeks; I’m prepared to commit to 21, as long as the baseline and roll-out don’t overrun for the same reason.”',
-      },
       said: 'What you hear in projects: “Eighteen weeks. How sure? Well, just, eighteen weeks.”',
       recall: [
         {
-          q: 'You estimate a data migration: optimistic 6 days, most likely 9, pessimistic 24. How many days is the standard deviation according to PERT, (P − O) / 6?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'days',
-          why: '(24 − 6) / 6 = 18 / 6 = 3 days.',
-          hint: 'Subtract O from P and divide by 6; M doesn’t take part.',
+          q: 'An activity has O = 4, M = 6 and P = 16 days. What is the standard deviation according to PERT, (P − O) / 6?',
+          options: [
+            '2 days',
+            '12 days',
+            '1.7 days',
+            '6 days',
+          ],
+          answer: '2 days',
+          why: '(16 − 4) / 6 = 12 / 6 = 2 days. The most likely figure M plays no part in this formula.',
         },
         {
           q: 'Two independent activities on the critical path have a standard deviation of 3 and 4 weeks. What is the standard deviation of the path together, in weeks?',
@@ -2345,6 +2723,68 @@ export default {
           ],
           answer: 'In about 80% of cases the project is finished by then at the latest',
           why: 'P80 is the date you meet in about 80% of cases. A P50 date you miss as often as you meet it.',
+        },
+        {
+          q: 'Why do you divide the difference between P and O by 6 to get the standard deviation?',
+          options: [
+            'It is a PERT convention, based on an assumed distribution, not a measurement',
+            'Six is the average number of activities on a critical path',
+            'That way you get the difference between P and M',
+            'The total of three estimates is six times the standard deviation',
+          ],
+          answer: 'It is a PERT convention, based on an assumed distribution, not a measurement',
+          why: 'The six comes from an assumption about the shape of the distribution. So the result is a guideline, not a measured value.',
+        },
+        {
+          q: 'Match each term to the right explanation.',
+          kind: 'match',
+          pairs: [
+            [
+              'P50',
+              'You meet the date as often as you miss it',
+            ],
+            [
+              'P80',
+              'You meet the date in about four of five cases',
+            ],
+            [
+              'Standard deviation',
+              'Usual spread around the average',
+            ],
+            [
+              'Variance',
+              'The standard deviation squared',
+            ],
+          ],
+          why: 'P50 and P80 are chances of meeting a date; standard deviation and variance are measures of spread, the second being the square of the first.',
+        },
+        {
+          q: 'Three activities on a path depend on the same supplier. What is true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The activities cancel out one another’s setbacks on their own',
+            'The real spread is larger than the sum of variances says',
+            'A setback at the supplier hits the activities at the same time',
+            'A Monte Carlo simulation with separate durations fixes this',
+            'Adding variances gives too rosy a picture',
+          ],
+          answers: [
+            'The real spread is larger than the sum of variances says',
+            'A setback at the supplier hits the activities at the same time',
+            'Adding variances gives too rosy a picture',
+          ],
+          why: 'A shared cause makes activities overrun together, so nothing cancels. Adding variances then underestimates the overrun, and separate durations in a simulation do not repair that.',
+        },
+        {
+          q: 'A colleague gives only a date for a four-month improvement project, with no probability. What do you do best?',
+          options: [
+            'Ask what chance they give that date and have them state a P80',
+            'Demand that a full simulation comes first',
+            'Accept the date, because a probability is superfluous on small projects',
+            'Extend the date by two weeks without explanation',
+          ],
+          answer: 'Ask what chance they give that date and have them state a P80',
+          why: 'A date without a probability says little; on a small project a three-point estimate with a P80 suffices and a simulation is overkill.',
         },
       ],
       situation: {
@@ -2410,19 +2850,105 @@ export default {
           why: 'Hidden reserve gets used up: Parkinson’s law and student syndrome. That’s why you take the reserve out of the tasks and put it at the end as one buffer. A shared cause explains slipping together, not that no task finishes early.',
         },
       ],
-      teach: [
-        'In Critical Chain (1997) Eliyahu Goldratt described a different way to work with buffers. The critical chain is the longest chain of dependent work, taking into account the dependencies and also people or machines that can only do one thing at a time.\n\nThe difference from the critical path: if two tasks need the same specialist, they belong to the same chain, even if their content is unrelated.',
-        'His idea: take the hidden reserve out of every task. Estimate each task at a duration you meet about half the time, and put the removed reserve together at the end as a project buffer. A widely used rule of thumb is half of the time removed; others use a third, or calculate it.\n\nPooled reserve can be smaller than separate reserves together, for the same reason as with variances: not everything overruns at once.',
-        'Where a side chain joins the critical chain, you place a feeding buffer. It absorbs delays in the side chain, so the critical chain doesn’t have to wait.\n\nTasks aren’t judged on their own dates; people hand the work on as soon as it’s done, like a relay baton. That counters Parkinson’s law and student syndrome from the first lesson on estimating.',
-        'You steer with a fever chart: on one axis the percentage of the critical chain that is done, on the other the percentage of the project buffer used. Green, amber and red tell you to do nothing, make a plan or act.\n\nA buffer that runs out faster than the work progresses is the signal. Many organisations also keep a management reserve apart for the unforeseen, outside the project manager’s control.',
-        'Experts disagree about critical chain. Supporters report shorter lead times; critics say tight estimates put people under pressure and that the rules of thumb for buffer size have little evidence behind them.\n\nEven without the full method you can use its heart: one visible buffer and a chart of use against progress. A sharp question in every steering group: “How much buffer is used, and how much of the work is done?”',
+      parts: [
+        {
+          id: 'chain',
+          title: 'The critical chain',
+          teach: [
+            'Eliyahu Goldratt described in Critical Chain (1997) a different way of working with buffers. The critical chain is the longest chain of dependent work, taking into account the dependencies and also people or machines that can do only one thing at a time.\n\nThe difference with the critical path: if two tasks need the same specialist, they belong in the same chain, even if they are unrelated in content.',
+          ],
+          why: [
+            'One specialist cannot work in two places at once. If two tasks are drawn in parallel but need the same person, the second slides back and the work takes longer than the path says.',
+          ],
+          simpler: [
+            'Think of two jobs in a house that both need the plumber. On paper they can happen together, but he can only be in one place. So one waits for the other, and your job takes longer.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'buffer',
+          title: 'One shared project buffer',
+          teach: [
+            'His idea: remove the hidden reserve from every task. Estimate each task at a duration you meet about half the time, and put the removed reserve together at the end as a project buffer. A common rule of thumb is half of the time removed; others use a third, or calculate it.',
+            'Pooled reserve can be smaller than separate reserves together, for the same reason as with variances: not everything overruns at once. A setback in one task is absorbed by the shared buffer, while a windfall elsewhere does not drain it.',
+          ],
+          why: [
+            'Reserve in every task gets used up: whoever knows there is slack starts later or works slower. If you remove it and pool it, nothing is lost on tasks that were finished early anyway.',
+            'A shared buffer is only used where a task really overruns. So a smaller total reserve still covers the same uncertainty.',
+          ],
+          simpler: [
+            'Think of five housemates who each keep their own emergency pot of ten euros. Together that is fifty, but usually only one has bad luck in a month. One shared pot of twenty covers the same.',
+            'Think of insurance: a thousand people put money into a pot together. Not everyone has damage, so the pot can be much smaller than everything they would each save separately.',
+          ],
+          ask: [
+            'r0',
+            'r6',
+          ],
+        },
+        {
+          id: 'feeding',
+          title: 'Feeding buffer and relay',
+          teach: [
+            'Where a side chain joins the critical chain, you place a feeding buffer. It absorbs delays in the side chain, so the critical chain doesn’t have to wait.',
+            'Tasks aren’t judged on their own dates; people hand the work on as soon as it’s done, like a relay baton. That counters two old habits: Parkinson’s law (work fills the time that is available) and student syndrome (starting only just before the deadline).',
+          ],
+          why: [
+            'A side chain that is late makes the critical chain stand still. The feeding buffer protects the chain at the point where delay does the most damage.',
+            'If a task is only judged on its own date, there is no reason to finish earlier. Handing on at once lets time gained reach the next task.',
+          ],
+          simpler: [
+            'Think of a lock with a side canal. If the water from the side canal arrives late, the ship has to wait. A small basin where they meet absorbs that, so the ship can keep sailing.',
+            'Think of a relay race. If the first runner runs faster, the team only gains time if they hand over the baton at once. If they wait for the agreed time, the gain is gone.',
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'fever',
+          title: 'Steering with the fever chart',
+          teach: [
+            'You steer with a fever chart: on one axis the percentage of the critical chain that is done, on the other the percentage of the project buffer used. Green, amber and red tell you to do nothing, make a plan or act.',
+            'A buffer that runs out faster than the work progresses is the signal. Many organisations also keep a management reserve apart for the unforeseen, outside the project manager’s control.',
+          ],
+          why: [
+            'Buffer use alone says nothing: only next to progress do you see whether it goes faster than the work advances. That way you see a problem while you can still do something about it.',
+            'The management reserve is meant for risks from outside the project. It therefore sits with the sponsor, so the project buffer is not quietly topped up.',
+          ],
+          simpler: [
+            'Think of your fuel gauge and the route driven. If the tank is already half empty when you have driven only a quarter, you know you must adjust, long before it is empty.',
+            'Think of a family’s savings: the small emergency pot is yours, but the parents manage the big savings pot. That way nobody loses the big reserve by accident.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a grid operator you plan a chain of four tasks that all need the same specialist, the senior work planner. The original estimates, each with its own reserve: 10, 8, 6 and 12 weeks. At a duration you meet about half the time: 6, 5, 4 and 7 weeks. You use the rule of thumb of half of the time removed.',
+            ask: 'How long are the chain and the project buffer, and what do you say if 5 weeks of buffer are used when the chain is half done?',
+            reveal: 'Originally 36 weeks. The chain is 6 + 5 + 4 + 7 = 22 weeks; 14 weeks removed, buffer 7 weeks, together 29 weeks: 7 weeks shorter than 36.\n\nWith the chain half done, 5 of the 7 weeks of buffer are used, over 70%, against 50% progress. On a typical fever chart that is red: you look for a fix now, such as a second work planner for the last task, instead of waiting until the buffer is gone.',
+          },
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'critics',
+          title: 'What critics say',
+          teach: [
+            'Experts disagree about critical chain. Supporters report shorter lead times; critics say tight estimates put people under pressure and that the rules of thumb for buffer size have little evidence behind them.\n\nEven without the full method you can use its heart: one visible buffer and a chart of use against progress. A sharp question in every steering group: “How much buffer is used, and how much of the work is done?”',
+          ],
+          why: [
+            'An estimate you only meet half the time feels like failing to people. And a buffer size from a rule of thumb has not been tested, so you can use the idea without blindly following the figures.',
+          ],
+          simpler: [
+            'Think of a diet. The core idea, eat less than you burn, works for many people. But the exact calorie figures from a book are not right for everyone. Use the idea, check the numbers.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a grid operator you plan a chain of four tasks that all need the same specialist, the senior work planner. The original estimates, each with its own reserve: 10, 8, 6 and 12 weeks. At a duration you meet about half the time: 6, 5, 4 and 7 weeks. You use the rule of thumb of half of the time removed.',
-        ask: 'How long are the chain and the project buffer, and what do you say if 5 weeks of buffer are used when the chain is half done?',
-        reveal: 'Originally 36 weeks. The chain is 6 + 5 + 4 + 7 = 22 weeks; 14 weeks removed, buffer 7 weeks, together 29 weeks: 7 weeks shorter than 36.\n\nWith the chain half done, 5 of the 7 weeks of buffer are used, over 70%, against 50% progress. On a typical fever chart that is red: you look for a fix now, such as a second work planner for the last task, instead of waiting until the buffer is gone.',
-      },
       said: 'What you hear in projects: “We’ve built in a bit of margin everywhere, so it’ll be fine.”',
       recall: [
         {
@@ -2465,6 +2991,45 @@ export default {
           ],
           answer: 'In the same chain, because one specialist can’t do both at once',
           why: 'The critical chain takes shared people and machines into account: tasks that need the same specialist belong in the same chain, even if they are unrelated in content.',
+        },
+        {
+          q: 'A colleague says: “The critical chain is just the critical path under another name.” What is the best counter?',
+          options: [
+            'The chain also takes shared people and machines into account, and works with one shared buffer',
+            'The chain contains the tasks that depend on one another in content',
+            'The chain drops the buffers and calculates with the pessimistic estimate',
+            'The chain is shorter because it counts the quick tasks',
+          ],
+          answer: 'The chain also takes shared people and machines into account, and works with one shared buffer',
+          why: 'The path looks at dependencies between tasks; the chain adds the limit that a specialist or machine can do only one thing at a time, and pools the reserve.',
+        },
+        {
+          q: 'Which statements about the critical chain are right according to Goldratt? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Tasks without their own reserve are estimated at a duration you meet about half the time',
+            'Tasks now get a tight end date on which they are judged',
+            'A side chain gets a feeding buffer where it joins the chain',
+            'People hand work on directly when it is done',
+            'The project buffer is divided over the tasks so that the tasks keep some slack',
+          ],
+          answers: [
+            'Tasks without their own reserve are estimated at a duration you meet about half the time',
+            'A side chain gets a feeding buffer where it joins the chain',
+            'People hand work on directly when it is done',
+          ],
+          why: 'Tasks are estimated tightly, the side chain gets a feeding buffer and work is handed on at once. Judging on a task’s own date and dividing the buffer over tasks are exactly what the method removes.',
+        },
+        {
+          q: 'Put the steps for setting up a critical chain with buffers in the right order.',
+          kind: 'order',
+          items: [
+            'Estimate each task at a duration you meet half the time',
+            'Add up the reserve that was removed',
+            'Put a project buffer at the end of the chain',
+            'Place feeding buffers where side chains come in',
+          ],
+          why: 'First you take the reserve out of the tasks, then you pool it into a project buffer at the end, and after that you protect the places where side chains come in.',
         },
       ],
       situation: {
