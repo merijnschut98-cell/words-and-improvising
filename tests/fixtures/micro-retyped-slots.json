@@ -39,6 +39,7 @@
     "eng.gridplanning.execution#r0": "8 x 3 x 45 = 1,080 jobs sum, now: what sets how many jobs a preparation team finishes per year (people, jobs per week and working weeks, less rework)",
     "eng.mechanics.forces#r1": "60 Nm moment sum (150 N x 0.4 m), now: what a wrench twice as long does for the same moment (about half the force)",
     "eng.mechanics.forces#r2": "3 kN support sum (6 kN / 2), now: how a load close to one support shifts the support forces (that support carries almost all of it)",
-    "eng.mechanics.stress#r1": "3 mm elongation sum (210 MPa / 210,000 x 3,000 mm), now: what it tells you when a steel bar springs back to its old length after loading (the stress stayed in the elastic range)"
+    "eng.mechanics.stress#r1": "3 mm elongation sum (210 MPa / 210,000 x 3,000 mm), now: what it tells you when a steel bar springs back to its old length after loading (the stress stayed in the elastic range)",
+    "eng.mechanics.strength#r1": "900 MPa bolt yield sum (class 10.9: 10 x 100 x 90%), now: what swapping a 10.9 bolt for an 8.8 bolt lowers (the tensile strength and the yield strength)"
   }
 }

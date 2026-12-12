@@ -886,6 +886,88 @@ export default {
           why: 'European structural steels carry their minimum yield strength in the name.',
         },
       ],
+      parts: [
+        {
+          id: 'curve',
+          title: 'The tensile test: the curve',
+          teach: [
+            'A tensile test pulls a sample bar until it breaks and plots stress against strain. At first the line is straight: elastic, the sample springs back when you let go.\n\nAt the yield strength the material starts to deform permanently. Pull on and the stress still rises, to the highest point: the tensile strength (UTS, ultimate tensile strength). Then the bar necks, gets visibly thinner in one spot, and breaks.',
+          ],
+          why: [
+            'At first the atomic bonds stretch elastically. Above yield, layers of atoms slide past each other and the deformation stays. Only after the highest point does the bar neck at one spot, and it breaks there.',
+          ],
+          simpler: [
+            'Think of the handle of a plastic bag that you stretch. Early on it springs back when you let go. Pull harder and it stays longer and gets thinner in a single spot, until it snaps.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'names',
+          title: 'The number in the name',
+          teach: [
+            'Designers keep stresses below yield, because a permanently bent part has usually failed. European structural steels carry their minimum yield in their name: S235 yields at 235 MPa or more, S355 at 355 MPa, for plate up to 16 mm thick; thicker plate is slightly lower.\n\nBolts carry a property class (ISO 898-1). In 8.8, the first number × 100 is the tensile strength in MPa (800); the second number × 10 is the yield as a percentage of it (80%), so 640 MPa: nominal values, used in calculations.',
+          ],
+          why: [
+            'A designer must know the yield strength to know how far the material may be loaded. So the number sits in the name or class, where you read it off a label. It is a guaranteed minimum, not a measurement.',
+          ],
+          simpler: [
+            'Think of the washing instruction in a jumper. The number is there so you do not have to ask how hot you may wash it. A steel name gives, in the same way, the limit the material can take.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'ductile',
+          title: 'Ductile or brittle',
+          teach: [
+            'A ductile material stretches a lot before it breaks, which gives a warning: it bends, necks, sags. Most steels, aluminium and copper are ductile. A brittle material breaks with little warning: cast iron, glass, ceramics, very hard steels.\n\nCold makes some steels brittle. That is why steel certificates show an impact test: a notched bar is broken by a swinging hammer and the energy it absorbs is measured, for example at least 27 J at −20 °C.',
+          ],
+          why: [
+            'A ductile metal lets layers of atoms slide past each other and so absorbs a lot of energy before it breaks. A brittle material cannot do that and cracks in one go. Cold makes that sliding harder in some steels.',
+          ],
+          simpler: [
+            'Think of a biscuit and a piece of chewing gum. The biscuit snaps without warning; you stretch the gum a long way before it tears. The biscuit is brittle, the gum ductile. A ductile material warns before it fails.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'safety',
+          title: 'The safety factor',
+          teach: [
+            'The safety factor is the margin between strength and the expected stress: yield divided by working stress, the stress the part sees in normal use. Typical values run from about 1.5 for well-known static loads to 3 or more for uncertain or dynamic loads. Lifting gear uses 4 to 7 against breaking, depending on type.\n\nA safety factor covers unknowns: scatter in the material, a load nobody foresaw, a sloppy weld. It is not spare capacity for extra load.',
+          ],
+          why: [
+            'Nobody knows the real stress exactly. The load can turn out higher, the material can be weaker and a weld can be sloppy. The safety factor is the margin that absorbs such uncertainties, not a reserve for extra load.',
+          ],
+          simpler: [
+            'Think of a lift with a sign for the maximum weight. The cable can carry far more than the sign says. That difference is the margin for unexpected things, like a heavy suitcase or a bad spot in the cable.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'cert',
+          title: 'The material certificate',
+          teach: [
+            'Each batch of steel should come with a material certificate, often a 3.1 certificate (EN 10204): the measured yield, tensile strength, elongation (stretch at break) and impact energy of that batch. Ask for it on safety-critical parts.\n\nA common failure: someone quotes a safety factor of 2, but against breaking instead of yield, or on the static weight while the load is dynamic. Experts argue less about the number than about what it is measured against. The sharp question: “Safety factor against what, and on which load?”',
+          ],
+          why: [
+            'Steel from one melt has the same composition and properties, but another melt can differ. The certificate is therefore valid for that one heat. To know what your part can do, you must know the properties of that heat.',
+          ],
+          simpler: [
+            'Think of the label on a bottle of wine: it says which harvest and which vineyard it comes from. A certificate says the same about steel: which batch it comes from and what that batch can do. Without a label you do not know.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'console',
+          title: 'A console loaded twice as hard',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'A bracket of S235 sees a working stress of 120 MPa. Safety factor: 235 / 120 = 1.96, fine for a steady load. After a process change the load doubles: 240 MPa, above yield. The bracket will bend permanently.\n\nSwitching to S355 gives 355 / 240 = 1.48: it holds, but the margin is thin if the load vibrates, and fatigue, cracking from repeated loading, may become the next problem. A thicker bracket in S235, bringing the stress back to 120 MPa, restores the original margin. The question is always: what is the stress now, and what margin do we need for this kind of load?',
+          },
+          ask: ['r5'],
+        },
+      ],
       said: 'What engineers say: “It’s not about whether it breaks. At that load it yields, and then it’s scrap anyway.”',
       recall: [
         {
@@ -897,12 +979,15 @@ export default {
           why: '355 / 142 = 2.5.',
         },
         {
-          q: 'A bolt has grade 10.9. Using the rule (first number × 100 = tensile strength in MPa; second number × 10 = yield as a percentage of tensile), what is its yield strength, in MPa?',
-          number: 900,
-          tolerance: 1,
-          unit: 'MPa',
-          hint: 'Find the tensile strength from the first number, then take the percentage the second number gives.',
-          why: 'Tensile 10 × 100 = 1,000 MPa; yield 90% of that = 900 MPa.',
+          q: 'A fitter replaces a class 10.9 bolt with a class 8.8 bolt, “because it was in the drawer”. What goes down?',
+          options: [
+            'The size of the bolt',
+            'The tensile strength, but not the yield strength',
+            'The yield strength, but not the tensile strength',
+            'The tensile strength and the yield strength',
+          ],
+          answer: 'The tensile strength and the yield strength',
+          why: 'The first number of the class gives the tensile strength and the second the yield strength as a share of it. With 8.8 both are lower than with 10.9.',
         },
         {
           q: 'Which of these materials breaks with the least warning?',
@@ -920,6 +1005,50 @@ export default {
           ],
           answer: 'The stress at which permanent deformation starts',
           why: 'Below yield the material springs back; above it, it stays bent.',
+        },
+        {
+          q: 'What is on a 3.1 certificate for a batch of steel? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The sales price of the delivered batch',
+            'The measured yield strength of that batch',
+            'The elongation at fracture',
+            'The measured tensile strength of that batch',
+            'The impact energy',
+          ],
+          answers: [
+            'The measured yield strength of that batch',
+            'The elongation at fracture',
+            'The measured tensile strength of that batch',
+            'The impact energy',
+          ],
+          why: 'A 3.1 certificate gives the measured values of the delivered batch: yield strength, tensile strength, elongation at fracture and impact energy. A sales price does not belong on it.',
+        },
+        {
+          q: 'The load on an S235 console doubles, and the new stress is above the yield strength. What is the best reaction?',
+          kind: 'best',
+          options: [
+            'Switch straight to S355, because it has a higher yield strength',
+            'First work out the new stress and see what margin this load needs',
+            'Leave the console, because it has held so far',
+            'Tighten the bolts of the console harder',
+          ],
+          answer: 'First work out the new stress and see what margin this load needs',
+          close: 'Switch straight to S355, because it has a higher yield strength',
+          why: 'The question is always what the stress is now and what margin this kind of load needs. Switching to S355 may be part of the answer, but without that question you do not know whether the margin is enough.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Yield strength', 'The stress at which permanent deformation begins'],
+            ['Tensile strength', 'The highest stress before the bar necks and breaks'],
+            ['Ductile', 'Stretches a long way before it breaks'],
+            ['Brittle', 'Breaks almost without warning'],
+          ],
+          why: 'Yield strength is where permanent deformation begins, tensile strength the highest stress, a ductile material stretches before it breaks and a brittle one breaks almost without warning.',
         },
       ],
       situation: {
@@ -959,17 +1088,6 @@ export default {
           def: 'Strength divided by the working stress: the margin for unknowns.',
         },
       ],
-      teach: [
-        'A tensile test pulls a sample bar until it breaks and plots stress against strain. At first the line is straight: elastic, the sample springs back when you let go.\n\nAt the yield strength the material starts to deform permanently. Pull on and the stress still rises, to the highest point: the tensile strength (UTS, ultimate tensile strength). Then the bar necks, gets visibly thinner in one spot, and breaks.',
-        'Designers keep stresses below yield, because a permanently bent part has usually failed. European structural steels carry their minimum yield in their name: S235 yields at 235 MPa or more, S355 at 355 MPa, for plate up to 16 mm thick; thicker plate is slightly lower.\n\nBolts carry a property class (ISO 898-1). In 8.8, the first number × 100 is the tensile strength in MPa (800); the second number × 10 is the yield as a percentage of it (80%), so 640 MPa: nominal values, used in calculations.',
-        'A ductile material stretches a lot before it breaks, which gives a warning: it bends, necks, sags. Most steels, aluminium and copper are ductile. A brittle material breaks with little warning: cast iron, glass, ceramics, very hard steels.\n\nCold makes some steels brittle. That is why steel certificates show an impact test: a notched bar is broken by a swinging hammer and the energy it absorbs is measured, for example at least 27 J at −20 °C.',
-        'The safety factor is the margin between strength and the expected stress: yield divided by working stress, the stress the part sees in normal use. Typical values run from about 1.5 for well-known static loads to 3 or more for uncertain or dynamic loads. Lifting gear uses 4 to 7 against breaking, depending on type.\n\nA safety factor covers unknowns: scatter in the material, a load nobody foresaw, a sloppy weld. It is not spare capacity for extra load.',
-        'Each batch of steel should come with a material certificate, often a 3.1 certificate (EN 10204): the measured yield, tensile strength, elongation (stretch at break) and impact energy of that batch. Ask for it on safety-critical parts.\n\nA common failure: someone quotes a safety factor of 2, but against breaking instead of yield, or on the static weight while the load is dynamic. Experts argue less about the number than about what it is measured against. The sharp question: “Safety factor against what, and on which load?”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A bracket of S235 sees a working stress of 120 MPa. Safety factor: 235 / 120 = 1.96, fine for a steady load. After a process change the load doubles: 240 MPa, above yield. The bracket will bend permanently.\n\nSwitching to S355 gives 355 / 240 = 1.48: it holds, but the margin is thin if the load vibrates, and fatigue, cracking from repeated loading, may become the next problem. A thicker bracket in S235, bringing the stress back to 120 MPa, restores the original margin. The question is always: what is the stress now, and what margin do we need for this kind of load?',
-      },
     },
     {
       id: 'eng.mechanics.testing',
@@ -988,23 +1106,105 @@ export default {
           why: 'For materials without a distinct yield point, EN ISO 6892-1 uses the 0.2% proof strength, Rp0.2.',
         },
       ],
+      parts: [
+        {
+          id: 'setup',
+          title: 'How a tensile test works',
+          teach: [
+            'The tensile test is done to EN ISO 6892-1. A test specimen, a machined round or flat bar cut from the material, is clamped in a test machine and pulled at a controlled rate while force and stretch are recorded.\n\nThe gauge length is the marked length over which stretch is measured. For round bars it is usually proportional: 5.65 × √(cross-section), so 50 mm for a 10 mm diameter specimen.',
+          ],
+          why: [
+            'A bar that is pulled slowly and evenly shows what the material itself does. The standard prescribes shape and speed, so two labs get the same result and your batch can be compared with another.',
+          ],
+          simpler: [
+            'Think of a test drive for a car: always the same route and the same speed, so the results can be compared. A tensile test does that with steel: a standard bar, pulled in a standard way, so every lab measures the same.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'report',
+          title: 'What the report says',
+          teach: [
+            'The report gives a few values. Rm, the tensile strength: maximum force / original cross-section. ReH, the upper yield strength, for steels with a clear yield point; otherwise Rp0.2, the 0.2% proof strength: the stress that leaves 0.2% permanent stretch.\n\nA, the elongation after fracture: how much longer the gauge length is after the break, in %. Z, the reduction of area at the neck. A and Z show how ductile the batch is.',
+          ],
+          why: [
+            'More than one number follows from a single curve. The highest force gives the tensile strength, the point where it deforms permanently gives the yield strength, and how much longer the bar gets says how deformable it is.',
+          ],
+          simpler: [
+            'Think of a school report with several subjects. A curve gives more figures: the highest force, the point where it deforms permanently and how much the bar stretches. Each figure says something different about the same bar.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A batch of S355 plate is tested. The round specimen has a diameter of 10 mm: cross-section π × 5² = 78.5 mm², gauge length 5.65 × √78.5 = 50 mm. The force at yield is 29.0 kN: 29,000 / 78.5 = 369 MPa, above the 355 MPa minimum. The maximum force is 41.6 kN: 41,600 / 78.5 = 530 MPa, inside the 470 to 630 MPa range for this plate.\n\nAfter the break the gauge marks are 61 mm apart: (61 − 50) / 50 = 22% elongation, which just meets the 22% minimum. On the certificate this batch passes, without much margin on ductility.',
+          },
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'hardness',
+          title: 'Measuring hardness with an indent',
+          teach: [
+            'Hardness tests press an indenter into the surface. Brinell (ISO 6506): a 10 mm carbide ball, often with a 3,000 kgf load, and the dent diameter is measured; written as HBW. Vickers (ISO 6507): a diamond pyramid, the diagonals are measured, any load from tiny to large, written as HV10 for 10 kgf.\n\nRockwell (ISO 6508): a diamond cone for HRC, the depth is measured automatically. Fast, so it suits the shop floor.',
+          ],
+          why: [
+            'Hard material resists being pressed in. The indenter therefore leaves a smaller dent, or sinks less deep. That is how you measure hardness without breaking a bar, in seconds.',
+          ],
+          simpler: [
+            'Think of your thumb in a tub of soft ice cream and in a frozen block. In the soft ice cream you make a deep hole, in the hard block only a shallow dent. Hardness testers do that with an indenter and measure the dent.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'place',
+          title: 'Which test where',
+          teach: [
+            'Each test has its place. Brinell averages over a large dent: good for castings and coarse material. Vickers with a small load can measure thin layers and case depth on a cut section. Rockwell is quick but needs a part thick enough, very roughly ten times the dent depth, and a clean, flat spot.\n\nA decarburised skin, where the surface lost carbon in the furnace, reads soft. Grind it off first, or the test lies.',
+          ],
+          why: [
+            'An indent must fit what you measure. A big ball averages over a coarse casting, a small pyramid fits in a thin layer. A soft surface, like a decarburised skin, gives a low value that says nothing about the core.',
+          ],
+          simpler: [
+            'Think of taking the temperature of a pan of soup. A large thermometer in the middle of the pan averages, a single spot at the top can mislead. In the same way a large indent suits coarse material and a tiny indent a thin layer.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'convert',
+          title: 'Converting hardness to strength',
+          teach: [
+            'A hardness conversion translates one scale into another, or into an estimated tensile strength, with tables in ISO 18265; for steels, very roughly Rm ≈ 3.4 × HB (in MPa). The standard itself warns that these conversions are approximate and least reliable for strength.\n\nSo a hardness test is a cheap screening check: fine to spot a soft batch, not a replacement for a tensile test when the strength matters. A sharp question: “Converted or measured?”',
+          ],
+          why: [
+            'Hardness and strength are related, but not by one fixed formula. A conversion is an average over many tests, and your batch can differ a lot from it. So a converted value stays an estimate.',
+          ],
+          simpler: [
+            'Think of a shoe size that you guess from someone’s height. It is usually about right, but some people have bigger or smaller feet than average. A converted strength is such a guess: for your batch it can be off.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+      ],
       said: 'What engineers say: “Is that 260 HB measured, or converted from HRC? Converted is a guess; I want a proper tensile test on this heat.”',
       recall: [
         {
-          q: 'A tensile specimen has an original cross-section of 50 mm². The maximum force in the test is 26 kN. What is the tensile strength Rm, in MPa?',
-          number: 520,
-          tolerance: 1,
-          unit: 'MPa',
-          hint: 'Divide the maximum force in N by the original cross-section in mm².',
-          why: '26,000 N / 50 mm² = 520 MPa.',
+          q: 'A tensile test report says “Rm = 520 MPa”. What is Rm?',
+          options: [
+            'The stress at which the material starts to yield',
+            'The tensile strength: the maximum force divided by the original cross-section',
+            'The elongation at fracture, in percent',
+            'The hardness, converted to MPa',
+          ],
+          answer: 'The tensile strength: the maximum force divided by the original cross-section',
+          why: 'Rm is the tensile strength: the highest force in the test divided by the original cross-section. The yield strength is called ReH or Rp0.2.',
         },
         {
-          q: 'A specimen has a gauge length of 50 mm. After fracture the two halves are fitted together and the gauge marks are 63 mm apart. What is the elongation after fracture A, in %?',
-          number: 26,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Take the extra length after fracture as a share of the original gauge length.',
-          why: '(63 − 50) / 50 = 0.26 = 26%.',
+          q: 'Which figure in a tensile test report says how much longer the test bar became before it broke?',
+          options: [
+            'Rm, the tensile strength',
+            'ReH, the upper yield strength',
+            'A, the elongation at fracture',
+            'Rp0.2, the proof stress',
+          ],
+          answer: 'A, the elongation at fracture',
+          why: 'A is the elongation at fracture: how much longer the gauge length is after the break, in percent. Rm, ReH and Rp0.2 are stresses, not stretch.',
         },
         {
           q: 'You need to check the hardness of a 0.5 mm deep hardened layer on a cut, polished cross-section of a gear. Which test fits?',
@@ -1027,6 +1227,48 @@ export default {
           ],
           answer: 'An estimate: confirm with a tensile test if needed',
           why: 'ISO 18265 conversions are approximate; they screen a batch but don’t replace a tensile test.',
+        },
+        {
+          q: 'What belongs to a tensile test according to EN ISO 6892-1? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A swinging hammer breaks the bar',
+            'Force and elongation are recorded',
+            'The bar is pulled at a controlled speed',
+            'The bar is first heated red-hot',
+            'A machined test bar is clamped in a testing machine',
+          ],
+          answers: [
+            'Force and elongation are recorded',
+            'The bar is pulled at a controlled speed',
+            'A machined test bar is clamped in a testing machine',
+          ],
+          why: 'A machined bar goes in a testing machine and is pulled at a controlled speed while force and elongation are recorded. The swinging hammer belongs to the impact test.',
+        },
+        {
+          q: 'Match each hardness test to its feature.',
+          kind: 'match',
+          pairs: [
+            ['Brinell (HBW)', 'A big carbide ball; you measure the diameter of the dent'],
+            ['Vickers (HV)', 'A diamond pyramid; you measure the diagonals, any load'],
+            ['Rockwell (HRC)', 'A diamond cone; the depth is measured automatically'],
+          ],
+          why: 'Brinell uses a big ball and measures the diameter of the dent, Vickers a diamond pyramid whose diagonals you measure, and Rockwell a diamond cone whose depth is measured automatically.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A supplier gives a tensile strength that was converted from a hardness test. What is the best reaction when the strength matters?',
+          kind: 'best',
+          options: [
+            'Accept the figure, because hardness and strength are the same thing',
+            'Ask whether the conversion is confirmed by a tensile test on this batch',
+            'Accept the figure, because hardness is more accurate than a tensile test',
+            'Ask which hardness tester was used',
+          ],
+          answer: 'Ask whether the conversion is confirmed by a tensile test on this batch',
+          close: 'Ask which hardness tester was used',
+          why: 'A conversion is an estimate. When the strength matters, you ask for a measured tensile test. The make of the tester says little about that.',
         },
       ],
       situation: {
@@ -1066,17 +1308,6 @@ export default {
           def: 'Translating one hardness scale into another, or into an estimated tensile strength, with ISO 18265 tables; approximate.',
         },
       ],
-      teach: [
-        'The tensile test is done to EN ISO 6892-1. A test specimen, a machined round or flat bar cut from the material, is clamped in a test machine and pulled at a controlled rate while force and stretch are recorded.\n\nThe gauge length is the marked length over which stretch is measured. For round bars it is usually proportional: 5.65 × √(cross-section), so 50 mm for a 10 mm diameter specimen.',
-        'The report gives a few values. Rm, the tensile strength: maximum force / original cross-section. ReH, the upper yield strength, for steels with a clear yield point; otherwise Rp0.2, the 0.2% proof strength: the stress that leaves 0.2% permanent stretch.\n\nA, the elongation after fracture: how much longer the gauge length is after the break, in %. Z, the reduction of area at the neck. A and Z show how ductile the batch is.',
-        'Hardness tests press an indenter into the surface. Brinell (ISO 6506): a 10 mm carbide ball, often with a 3,000 kgf load, and the dent diameter is measured; written as HBW. Vickers (ISO 6507): a diamond pyramid, the diagonals are measured, any load from tiny to large, written as HV10 for 10 kgf.\n\nRockwell (ISO 6508): a diamond cone for HRC, the depth is measured automatically. Fast, so it suits the shop floor.',
-        'Each test has its place. Brinell averages over a large dent: good for castings and coarse material. Vickers with a small load can measure thin layers and case depth on a cut section. Rockwell is quick but needs a part thick enough, very roughly ten times the dent depth, and a clean, flat spot.\n\nA decarburised skin, where the surface lost carbon in the furnace, reads soft. Grind it off first, or the test lies.',
-        'A hardness conversion translates one scale into another, or into an estimated tensile strength, with tables in ISO 18265; for steels, very roughly Rm ≈ 3.4 × HB (in MPa). The standard itself warns that these conversions are approximate and least reliable for strength.\n\nSo a hardness test is a cheap screening check: fine to spot a soft batch, not a replacement for a tensile test when the strength matters. A sharp question: “Converted or measured?”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A batch of S355 plate is tested. The round specimen has a diameter of 10 mm: cross-section π × 5² = 78.5 mm², gauge length 5.65 × √78.5 = 50 mm. The force at yield is 29.0 kN: 29,000 / 78.5 = 369 MPa, above the 355 MPa minimum. The maximum force is 41.6 kN: 41,600 / 78.5 = 530 MPa, inside the 470 to 630 MPa range for this plate.\n\nAfter the break the gauge marks are 61 mm apart: (61 − 50) / 50 = 22% elongation, which just meets the 22% minimum. On the certificate this batch passes, without much margin on ductility.',
-      },
     },
     {
       id: 'eng.mechanics.toughness',
@@ -1095,23 +1326,107 @@ export default {
           why: 'Both need 27 J in the Charpy test; JR at +20 °C, J2 at −20 °C (EN 10025-2). The yield strength is the same.',
         },
       ],
+      parts: [
+        {
+          id: 'charpy',
+          title: 'Toughness and the impact test',
+          teach: [
+            'Toughness is the energy a material absorbs before it breaks, and its resistance to a crack running through it. Strength and toughness are different: very hard steel is strong but often not tough.\n\nThe Charpy test (EN ISO 148-1) measures it. A 10 × 10 × 55 mm bar with a 2 mm V-shaped notch is broken by a swinging pendulum; the energy it absorbs, in joules (J), is the impact energy.',
+          ],
+          why: [
+            'A crack runs on when there is enough energy to keep tearing new material. Tough material uses a lot of energy on deformation around the crack tip, brittle material hardly any. The impact test measures that difference with one blow.',
+          ],
+          simpler: [
+            'Think of a glass and a plastic cup that you drop. The glass shatters at once; the cup dents and stays whole. Toughness is how much of a blow a material absorbs before it breaks.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'grades',
+          title: 'JR, J0, J2 and K2',
+          teach: [
+            'Structural steels carry a quality grade after the yield number: JR means at least 27 J at +20 °C, J0 at 0 °C, J2 at −20 °C, and K2 means 40 J at −20 °C (EN 10025-2).\n\nThe certificate shows three specimens per test. EN 10025 takes the average against the minimum, and lets one value fall below it, but not below 70% of the minimum.',
+          ],
+          why: [
+            'Steel gets more brittle in the cold, so the test is done at a fixed temperature to compare grades. Each grade fixes a temperature and a minimum. The letters say something about cold and blows, not strength.',
+          ],
+          simpler: [
+            'Think of a coat for a cold winter: you choose it for the lowest temperature you walk outside in. The letters after the steel name are such a coat label: the steel is tested at a certain cold.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A steel supplier delivers S355J2 plate for an outdoor transport bridge. The 3.1 certificate shows three impact values (Charpy V) at −20 °C: 31, 24 and 35 J. The average is 30 J, above the 27 J that J2 requires. The lowest single value is 24 J. The lower limit for a single value is 70% of 27 J, about 19 J.',
+            ask: 'Does the batch meet J2, and is that enough for this bridge?',
+            reveal: 'Yes, the batch passes: the average is above the minimum and no single value drops below the lower limit. The margin is small though, 3 J on the average.\n\nFor an outdoor bridge in a Dutch winter J2 is fine. If a part takes blows in the cold, ask for K2 (40 J) and ask who has fixed the lowest service temperature.',
+          },
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'transition',
+          title: 'The ductile-to-brittle transition',
+          teach: [
+            'Ordinary carbon steels have a ductile-to-brittle transition: above a certain temperature they break tough and fibrous, below it they break like glass with little energy. The Liberty ships of the Second World War, some of which cracked in cold seas, made this famous.\n\nAustenitic stainless steels such as 304 and 316, and aluminium, have no such transition: they stay tough in the cold. That is why cryogenic tanks use them.',
+          ],
+          why: [
+            'In carbon steel, layers of atoms slide less easily in the cold. When warm they slide and the steel deforms in a ductile way; when cold it breaks instead. Austenitic stainless steel and aluminium keep sliding.',
+          ],
+          simpler: [
+            'Think of chocolate. From the fridge it breaks into sharp pieces, at room temperature it still bends. Carbon steel behaves like that: in the cold it breaks suddenly. Stainless steel stays tough in the cold.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'risk',
+          title: 'When brittle fracture threatens',
+          teach: [
+            'Brittle fracture becomes more likely with low temperature, thick sections, fast loading such as an impact, and a sharp notch or crack. A crane on an outdoor quay in winter, or a thick welded frame with a crack at a weld, has all of them.\n\nFracture toughness, a material property often written KIc, says how large a crack a part tolerates at a given stress. It matters for heavy, high-stress parts; most plant engineers meet it only in failure reports.',
+          ],
+          why: [
+            'Brittle fracture needs a sharp spot where stress gathers, and a fast blow where the material has no time to deform. In thick material the middle cannot give way sideways. Cold makes it worse.',
+          ],
+          simpler: [
+            'Think of a sheet of ice on a ditch. A calm footstep holds, but a hard blow on a single spot splits it, especially if there is already a crack in it.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'hydrogen',
+          title: 'Hydrogen embrittlement',
+          teach: [
+            'Hydrogen embrittlement is a separate trap. High-strength steels, roughly above 1,000 MPa tensile strength such as 10.9 and 12.9 bolts, can absorb hydrogen during pickling or electroplating and crack hours or days after they are tightened, without any overload.\n\nISO 4042 describes baking after plating, which lowers the risk but does not remove it; hot-dip galvanised bolts stop at class 10.9 (ISO 10684). Hydrogen cracks in welds are covered in Welding and joining. The sharp question for broken plated bolts: “Which class, which coating, and was it baked?”',
+          ],
+          why: [
+            'Hydrogen is so small that it creeps between the atoms of the steel. Under stress it gathers at the weak spots and makes the steel brittle, sometimes only after hours. Stronger steel is under more stress and so more sensitive.',
+          ],
+          simpler: [
+            'Think of a wooden crate that has absorbed moisture and only warps and cracks after days. Hydrogen creeps into hard steel in the same way during plating. Only later, under the tension of the bolt, a crack starts.',
+          ],
+          ask: ['r3'],
+        },
+      ],
       said: 'What engineers say: “It’s outside and it gets knocked by forklifts. I want J2 at least, and no plated 12.9 bolts on that bracket.”',
       recall: [
         {
-          q: 'Three Charpy specimens absorb 40, 30 and 32 J. What is the average impact energy, in J?',
-          number: 34,
-          tolerance: 0.5,
-          unit: 'J',
-          hint: 'Add the three impact energies and divide by the number of specimens.',
-          why: '(40 + 30 + 32) / 3 = 102 / 3 = 34 J.',
+          q: 'Three impact values have an average of 30 J. For J2 the average must be at least 27 J. How do you read that?',
+          options: [
+            'The average is too low, so the batch fails',
+            'The average passes, the single values get checked too',
+            'The lowest single value counts, the average does not',
+            'The average does not matter for J2',
+          ],
+          answer: 'The average passes, the single values get checked too',
+          why: 'For J2 the average of the three bars must meet the minimum, and one single value may be lower, but not under 70% of the minimum.',
         },
         {
-          q: 'For a J2 grade the average must be at least 27 J, and one single value may be lower, but not below 70% of that minimum. What is the lowest single value allowed, in J?',
-          number: 18.9,
-          tolerance: 0.1,
-          unit: 'J',
-          hint: 'Take seventy percent of the required average energy.',
-          why: '0.7 × 27 = 18.9 J.',
+          q: 'A supplier offers plate in J2 or in K2 for a bridge in the cold. In what way do those two grades differ?',
+          options: [
+            'K2 requires more impact energy at the same temperature',
+            'K2 is meant for a higher temperature than J2',
+            'K2 and J2 differ in strength, not in toughness',
+            'K2 and J2 are the same toughness class',
+          ],
+          answer: 'K2 requires more impact energy at the same temperature',
+          why: 'J2 and K2 are both tested at −20 °C, but K2 requires more energy (40 J against 27 J). The difference is in toughness, not strength.',
         },
         {
           q: 'Which of these materials shows no ductile-to-brittle transition and stays tough in deep cold?',
@@ -1134,6 +1449,47 @@ export default {
           ],
           answer: 'Hydrogen embrittlement from the plating',
           why: 'High-strength bolts can take up hydrogen during plating and crack later under their own preload; baking after plating reduces the risk.',
+        },
+        {
+          q: 'Which statements about toughness and the impact test are true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Strong and tough mean the same thing',
+            'A notched bar is broken by a swinging pendulum',
+            'The impact energy tells you how hard the steel is',
+            'Very hard steel is often strong, but not tough',
+            'The absorbed energy is measured in joules',
+          ],
+          answers: [
+            'A notched bar is broken by a swinging pendulum',
+            'Very hard steel is often strong, but not tough',
+            'The absorbed energy is measured in joules',
+          ],
+          why: 'The test breaks a notched bar with a pendulum and measures the absorbed energy in joules. Strength and toughness are different, and hardness is another measurement.',
+        },
+        {
+          q: 'Which combination of material, thickness, temperature and load makes a brittle fracture most likely?',
+          options: [
+            'Carbon steel, thick section, frost, a blow and a sharp crack',
+            'Austenitic stainless steel, thin plate, frost and a calm load',
+            'Carbon steel, thin plate, summer weather and a calm load',
+            'Aluminium, thick section, frost and a blow on the sharp crack',
+          ],
+          answer: 'Carbon steel, thick section, frost, a blow and a sharp crack',
+          why: 'Brittle fracture needs carbon steel below the transition temperature, a thick section, a fast blow and a sharp notch. Stainless steel and aluminium stay tough in the cold.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each steel grade to its impact requirement.',
+          kind: 'match',
+          pairs: [
+            ['JR', 'At least 27 J at +20 °C'],
+            ['J0', 'At least 27 J at 0 °C'],
+            ['J2', 'At least 27 J at −20 °C'],
+            ['K2', 'At least 40 J at −20 °C'],
+          ],
+          why: 'JR, J0 and J2 ask for 27 J at ever lower temperatures (+20, 0 and −20 °C), and K2 asks for 40 J at −20 °C.',
         },
       ],
       situation: {
@@ -1173,19 +1529,6 @@ export default {
           def: 'Delayed cracking of high-strength steel that took up hydrogen, for example during plating.',
         },
       ],
-      teach: [
-        'Toughness is the energy a material absorbs before it breaks, and its resistance to a crack running through it. Strength and toughness are different: very hard steel is strong but often not tough.\n\nThe Charpy test (EN ISO 148-1) measures it. A 10 × 10 × 55 mm bar with a 2 mm V-shaped notch is broken by a swinging pendulum; the energy it absorbs, in joules (J), is the impact energy.',
-        'Structural steels carry a quality grade after the yield number: JR means at least 27 J at +20 °C, J0 at 0 °C, J2 at −20 °C, and K2 means 40 J at −20 °C (EN 10025-2).\n\nThe certificate shows three specimens per test. EN 10025 takes the average against the minimum, and lets one value fall below it, but not below 70% of the minimum.',
-        'Ordinary carbon steels have a ductile-to-brittle transition: above a certain temperature they break tough and fibrous, below it they break like glass with little energy. The Liberty ships of the Second World War, some of which cracked in cold seas, made this famous.\n\nAustenitic stainless steels such as 304 and 316, and aluminium, have no such transition: they stay tough in the cold. That is why cryogenic tanks use them.',
-        'Brittle fracture becomes more likely with low temperature, thick sections, fast loading such as an impact, and a sharp notch or crack. A crane on an outdoor quay in winter, or a thick welded frame with a crack at a weld, has all of them.\n\nFracture toughness, a material property often written KIc, says how large a crack a part tolerates at a given stress. It matters for heavy, high-stress parts; most plant engineers meet it only in failure reports.',
-        'Hydrogen embrittlement is a separate trap. High-strength steels, roughly above 1,000 MPa tensile strength such as 10.9 and 12.9 bolts, can absorb hydrogen during pickling or electroplating and crack hours or days after they are tightened, without any overload.\n\nISO 4042 describes baking after plating, which lowers the risk but does not remove it; hot-dip galvanised bolts stop at class 10.9 (ISO 10684). Hydrogen cracks in welds are covered in Welding and joining. The sharp question for broken plated bolts: “Which class, which coating, and was it baked?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A structural steel supplier delivers S355J2 plate for an outdoor conveyor bridge. The 3.1 certificate shows three Charpy V-notch results at −20 °C: 31, 24 and 35 J. The requirement for J2 is an average of at least 27 J; one single value may be lower, but not below 70% of that minimum.',
-        ask: 'Does this batch meet J2? Work out the average and the lowest value allowed.',
-        reveal: 'Average (31 + 24 + 35) / 3 = 30 J, above 27 J. The lowest allowed single value is 0.7 × 27 = 18.9 J, and 24 J is above it. The batch meets J2.\n\nThe margin is small, though. For a bridge outdoors in a Dutch winter that is fine; for a part that sees impact loads in the cold, an engineer might ask for K2 (40 J) instead.',
-      },
     },
     {
       id: 'eng.mechanics.traceability',
@@ -1202,6 +1545,84 @@ export default {
           ],
           answer: 'The heat number, linking the bar to its certificate',
           why: 'The heat number identifies the melt the steel came from; the certificate gives the tests for that heat.',
+        },
+      ],
+      parts: [
+        {
+          id: 'docs',
+          title: 'Types of certificates',
+          teach: [
+            'EN 10204 defines the types of inspection documents. A 2.1 is only a declaration that the product meets the order. A 2.2 test report gives results of the maker’s routine tests, not necessarily from your batch. An inspection certificate 3.1 gives test results of the actual delivered batch, signed by the maker’s inspector, independent of production. A 3.2 is also signed by an inspector of the buyer or a third party.\n\nSafety-critical parts usually ask for 3.1; pressure equipment and offshore often 3.2.',
+          ],
+          why: [
+            'The more a document proves, the more parties sign for it. A 2.1 is a promise from the maker, a 3.1 shows results from your batch signed by the maker’s inspector, and a 3.2 adds an independent inspector.',
+          ],
+          simpler: [
+            'Think of a warranty card with a bicycle. A stamp from the shop says little, a mechanic’s report on your own bike says more. Certificates work like that: the more signatures on your own batch, the more proof.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'heat',
+          title: 'The heat number',
+          teach: [
+            'The heat number is the identity of the melt, the batch of steel cast at the mill. It is stamped or painted on the bar and printed on the certificate.\n\nTraceability means you can follow that number from the certificate through cutting, machining and assembly to the finished part. Each time a bar is cut, the number must move to the pieces; once it is lost, the certificate no longer proves anything about the part.',
+          ],
+          why: [
+            'Each melt has its own composition and properties. The number is the only link between the metal in your hand and the test on paper. If it is lost when sawing, the certificate proves nothing about that piece.',
+          ],
+          simpler: [
+            'Think of a vehicle registration: the number plate ties the car to its papers. Take the plate off, and nobody knows which papers belong to the car. The number must stay on each piece in the same way.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'read',
+          title: 'Reading a certificate',
+          teach: [
+            'Reading a certificate: does it name the right grade, dimension and delivery condition, for example 42CrMo4 quenched and tempered, Ø50? Are the measured yield, tensile strength, elongation and impact values above the minimums of the standard for that size? Does the chemistry fit?\n\nA certificate can also be wrong or even forged. If numbers look too round, or identical across heats, ask questions.',
+          ],
+          why: [
+            'A certificate only means something if it matches what you ordered. You compare grade, size and condition with the order, and the measured values with the minima. Too round or identical figures suggest a copy or error.',
+          ],
+          simpler: [
+            'Think of a till receipt that you check before leaving the shop. Is everything on it that you bought, are the amounts right? You check a certificate the same way: does it say what you ordered, and do the figures meet the requirements?',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'mixup',
+          title: 'Mix-ups and PMI',
+          teach: [
+            'A material mix-up is common and invisible: C45 and 42CrMo4 look the same, so do 304 and 316. PMI (positive material identification) checks the alloy on the spot, often with a handheld XRF analyser, a gun that reads the elements in seconds.\n\nXRF sees chromium, nickel and molybdenum well, but light elements such as carbon poorly; spark spectrometry (OES) can measure carbon. So XRF tells 304 from 316, but not a low-carbon steel from a medium-carbon one.',
+          ],
+          why: [
+            'Some steel grades look identical but differ in alloy. An XRF gun measures the elements by exciting them with X-rays. It reads heavy elements well, but carbon is so light that its signal is missing.',
+          ],
+          simpler: [
+            'Think of sugar and salt in identical jars. You cannot see the difference until you taste. A PMI measurement is that taste for steel: it reads the alloy on the spot, but does not taste every ingredient equally well.',
+          ],
+          ask: ['r2', 'r0'],
+        },
+        {
+          id: 'action',
+          title: 'What to do after a mix-up',
+          teach: [
+            'When a mix-up is found, the response follows the heat number: quarantine every bar of that heat, check which parts were already made from it, and ask the supplier for root cause.\n\nExperts argue about cost: 100% PMI on incoming bar costs time; skipping it costs a recall. Many plants do 100% PMI on stainless and alloy steel for critical parts, and sample checks elsewhere. A sharp question: “Can you show me the heat number on this part, and the certificate behind it?”',
+          ],
+          why: [
+            'A single mix-up means more bars may match the certificate but not the heat. So you follow the heat number: you hold the heat, find what has already been made from it, and have the supplier find the cause.',
+          ],
+          simpler: [
+            'Think of a food recall: a wrong batch and everything with the same batch code leaves the shelf. With steel you do the same: the whole heat on hold, and check what has already been made from it.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A machinist receives 40 bars of 42CrMo4 quenched and tempered, Ø60, for drive shafts. The 3.1 certificate shows Rp0.2 760 MPa and Rm 980 MPa; the standard requires at least 650 MPa and 900 to 1,100 MPa at this size, so the values are fine. A PMI check with a handheld XRF on all 40 bars finds 3 bars with almost no chromium and no molybdenum. That is 7.5% of the bars.',
+            ask: 'What are those three bars probably, and what do you do with the delivery?',
+            reveal: 'Without chromium and molybdenum it is probably plain carbon steel such as C45, which XRF cannot tell apart on carbon.\n\nPut the whole delivery in quarantine, mark the three bars, check whether shafts have already been sawn from this delivery and test them, and ask the steel dealer how the bars were mixed up. The certificate was right for the heat; the bars were not all from that heat.',
+          },
+          ask: ['r5', 'c0'],
         },
       ],
       said: 'What engineers say: “The cert is fine, but three bars don’t have any chrome in them. Somebody mixed the racks.”',
@@ -1247,6 +1668,49 @@ export default {
           answer: 'Hold the batch: it fails its own certificate',
           why: 'The certificate itself shows non-conformity; the batch goes on hold until engineering and the supplier decide.',
         },
+        {
+          q: 'What belongs to good traceability of steel? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The certificate mentions the customer’s order number, not the heat number',
+            'The number is stamped or painted on the part',
+            'After sawing the number may disappear, the certificate stays valid',
+            'The certificate is linked to the heat number in the order file',
+            'The number can be followed from certificate to end product',
+          ],
+          answers: [
+            'The number is stamped or painted on the part',
+            'The certificate is linked to the heat number in the order file',
+            'The number can be followed from certificate to end product',
+          ],
+          why: 'Traceability means the heat number is on the part and can be followed from certificate to end product. If it is lost when sawing, the certificate proves nothing any more.',
+        },
+        {
+          q: 'A mix-up has been found. Put the steps in the right order.',
+          kind: 'order',
+          items: [
+            'Look up the heat number of the bar',
+            'Put the bars of that heat in quarantine',
+            'Find out which parts have already been made from it',
+            'Ask the supplier for the cause',
+          ],
+          why: 'You start with the heat number, then hold the heat, find what has already been made from it and have the supplier find the cause.',
+        },
+      ],
+      practice: [
+        {
+          q: 'For a hook block that failed, nobody can find out which heat the steel came from. What is the best improvement of the process?',
+          kind: 'best',
+          options: [
+            'Add an extra inspector at the proof load',
+            'Proof load the hooks more often',
+            'Put the heat number on the pieces when sawing',
+            'Let the supplier keep the certificate',
+          ],
+          answer: 'Put the heat number on the pieces when sawing',
+          close: 'Add an extra inspector at the proof load',
+          why: 'The number was lost at sawing. You fix it where it went wrong: a standard step that carries the number to each piece.',
+        },
       ],
       situation: {
         scene: 'At a manufacturer of lifting equipment, a hook block failed a proof load test. During the investigation, nobody can find which heat of steel the hook was made from: the bar ends were cut off and thrown away.',
@@ -1285,19 +1749,6 @@ export default {
           def: 'A wrong grade delivered or used, often invisible because the steels look alike.',
         },
       ],
-      teach: [
-        'EN 10204 defines the types of inspection documents. A 2.1 is only a declaration that the product meets the order. A 2.2 test report gives results of the maker’s routine tests, not necessarily from your batch. An inspection certificate 3.1 gives test results of the actual delivered batch, signed by the maker’s inspector, independent of production. A 3.2 is also signed by an inspector of the buyer or a third party.\n\nSafety-critical parts usually ask for 3.1; pressure equipment and offshore often 3.2.',
-        'The heat number is the identity of the melt, the batch of steel cast at the mill. It is stamped or painted on the bar and printed on the certificate.\n\nTraceability means you can follow that number from the certificate through cutting, machining and assembly to the finished part. Each time a bar is cut, the number must move to the pieces; once it is lost, the certificate no longer proves anything about the part.',
-        'Reading a certificate: does it name the right grade, dimension and delivery condition, for example 42CrMo4 quenched and tempered, Ø50? Are the measured yield, tensile strength, elongation and impact values above the minimums of the standard for that size? Does the chemistry fit?\n\nA certificate can also be wrong or even forged. If numbers look too round, or identical across heats, ask questions.',
-        'A material mix-up is common and invisible: C45 and 42CrMo4 look the same, so do 304 and 316. PMI (positive material identification) checks the alloy on the spot, often with a handheld XRF analyser, a gun that reads the elements in seconds.\n\nXRF sees chromium, nickel and molybdenum well, but light elements such as carbon poorly; spark spectrometry (OES) can measure carbon. So XRF tells 304 from 316, but not a low-carbon steel from a medium-carbon one.',
-        'When a mix-up is found, the response follows the heat number: quarantine every bar of that heat, check which parts were already made from it, and ask the supplier for root cause.\n\nExperts argue about cost: 100% PMI on incoming bar costs time; skipping it costs a recall. Many plants do 100% PMI on stainless and alloy steel for critical parts, and sample checks elsewhere. A sharp question: “Can you show me the heat number on this part, and the certificate behind it?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A machine shop receives 40 bars of 42CrMo4 quenched and tempered, Ø60, for drive shafts. The 3.1 certificate shows Rp0.2 760 MPa and Rm 980 MPa; the standard asks for at least 650 MPa and 900 to 1,100 MPa at this size. A PMI check with a handheld XRF on all 40 bars finds 3 bars with almost no chromium and no molybdenum.',
-        ask: 'What share of the bars is suspect, what are they probably, and what do you do?',
-        reveal: '3 / 40 = 7.5% of the bars. Without chromium and molybdenum they are probably a plain carbon steel such as C45, which XRF cannot tell apart on carbon.\n\nQuarantine the whole delivery, mark the 3 bars, check whether shafts were already cut from this delivery and test them, and ask the stockholder how the bars got mixed. The certificate was right for the heat; the bars were not all from that heat.',
-      },
     },
     // Topic: Fatigue and failure
     {

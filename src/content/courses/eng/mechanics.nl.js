@@ -891,6 +891,88 @@ export default {
           why: 'Europese constructiestaalsoorten dragen hun minimale vloeigrens in de naam.',
         },
       ],
+      parts: [
+        {
+          id: 'curve',
+          title: 'De trekproef: de curve',
+          teach: [
+            'Bij een trekproef trek je een proefstaaf tot hij breekt en zet je spanning uit tegen rek. Eerst loopt de lijn recht: elastisch, de staaf veert terug als je loslaat.\n\nBij de vloeigrens begint het materiaal blijvend te vervormen. Trek je door, dan stijgt de spanning nog tot het hoogste punt: de treksterkte (UTS). Daarna snoert de staaf in, hij wordt op één plek zichtbaar dunner, en breekt.',
+          ],
+          why: [
+            'Eerst rekken de atoomverbindingen elastisch. Boven de vloeigrens schuiven lagen atomen over elkaar en blijft de vervorming. Pas na het hoogste punt snoert de staaf in op één plek, en daar breekt hij.',
+          ],
+          simpler: [
+            'Denk aan het hengsel van een plastic tas dat je uitrekt. Eerst veert het terug als je loslaat. Trek je harder, dan blijft het langer en wordt het op één plek dunner, tot het knapt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'names',
+          title: 'Het getal in de naam',
+          teach: [
+            'Ontwerpers houden de spanning onder de vloeigrens, want een onderdeel dat blijvend verbuigt, is meestal al kapot. Europese constructiestaalsoorten dragen hun minimale vloeigrens in de naam: S235 vloeit bij 235 MPa of meer, S355 bij 355 MPa, voor plaat tot 16 mm dik; dikkere plaat zit iets lager.\n\nBouten hebben een sterkteklasse (property class, ISO 898-1). Bij 8.8 is het eerste getal × 100 de treksterkte in MPa (800); het tweede getal × 10 de vloeigrens als percentage daarvan (80%), dus 640 MPa: de nominale waarden waarmee je rekent.',
+          ],
+          why: [
+            'Een bouwer moet de vloeigrens kennen om te weten tot waar hij het materiaal mag belasten. Daarom staat dat getal in de naam of klasse, zodat je het van een label leest. Het is een gegarandeerd minimum, geen meting.',
+          ],
+          simpler: [
+            'Denk aan het wasvoorschrift in een trui. Het getal staat erin zodat je niet hoeft na te vragen hoe heet je hem mag wassen. De staalnaam geeft op dezelfde manier de grens waar het materiaal tegen kan.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'ductile',
+          title: 'Taai of bros',
+          teach: [
+            'Een taai materiaal rekt flink uit voordat het breekt, en dat geeft een waarschuwing: het buigt, snoert in, zakt door. De meeste staalsoorten, aluminium en koper zijn taai. Een bros materiaal breekt bijna zonder waarschuwing: gietijzer, glas, keramiek, heel hard staal.\n\nKou maakt sommige staalsoorten bros. Daarom staat op materiaalcertificaten een kerfslagproef (impact test): een staafje met een kerf wordt met een slingerhamer stukgeslagen en je meet hoeveel energie het opneemt, bijvoorbeeld minstens 27 J bij −20 °C.',
+          ],
+          why: [
+            'Een taai metaal laat lagen atomen langs elkaar schuiven en neemt zo veel energie op voordat het breekt. Een bros materiaal kan dat niet en scheurt in één keer. Kou maakt dat schuiven in sommige staalsoorten moeilijker.',
+          ],
+          simpler: [
+            'Denk aan een koekje en een stuk kauwgom. Het koekje breekt zonder waarschuwing; de kauwgom rek je eerst flink uit voordat hij scheurt. Het koekje is bros, de kauwgom taai. Een taai materiaal waarschuwt voordat het faalt.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'safety',
+          title: 'De veiligheidsfactor',
+          teach: [
+            'De veiligheidsfactor is de marge tussen sterkte en de verwachte spanning: vloeigrens gedeeld door de werkspanning, de spanning die het onderdeel bij normaal gebruik krijgt. Gangbare waarden lopen van zo’n 1,5 bij goed bekende statische belastingen tot 3 of meer bij onzekere of dynamische belastingen. Hijsmiddelen gebruiken 4 à 7 tegen breuk, afhankelijk van het type.\n\nEen veiligheidsfactor dekt het onbekende af: spreiding in het materiaal, een belasting die niemand voorzag, een slordige las. Het is geen reservecapaciteit voor extra belasting.',
+          ],
+          why: [
+            'Niemand kent de echte spanning precies. De belasting kan hoger uitvallen, het materiaal kan zwakker zijn en een las kan slordig zijn. De veiligheidsfactor is de marge die zulke onzekerheden opvangt, geen reserve voor extra last.',
+          ],
+          simpler: [
+            'Denk aan een lift met een bord voor het maximale gewicht. De kabel kan veel meer dan dat bord zegt. Dat verschil is de marge voor onverwachte dingen, zoals een zware koffer of een slechte plek in de kabel.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'cert',
+          title: 'Het materiaalcertificaat',
+          teach: [
+            'Bij elke partij staal hoort een materiaalcertificaat, vaak een 3.1-certificaat (EN 10204): de gemeten vloeigrens, treksterkte, rek bij breuk (hoeveel het uitrekt voor het breekt) en kerfslagwaarde van die partij. Vraag erom bij veiligheidskritische onderdelen.\n\nEen veelgemaakte fout: iemand noemt een veiligheidsfactor van 2, maar tegen breuk in plaats van vloeien, of op het statische gewicht terwijl de belasting dynamisch is. Experts discussiëren minder over het getal dan over waar het tegen afgezet is. De scherpe vraag: “Veiligheidsfactor tegen wat, en op welke belasting?”',
+          ],
+          why: [
+            'Staal uit één smelt heeft dezelfde samenstelling en eigenschappen, maar een andere smelt kan afwijken. Het certificaat geldt dus voor die ene charge. Wie weet wat zijn onderdeel kan, moet de eigenschappen van díe charge kennen.',
+          ],
+          simpler: [
+            'Denk aan het etiket op een fles wijn: het zegt van welke oogst en welke wijngaard hij komt. Een certificaat zegt hetzelfde over staal: van welke partij het komt en wat die partij kan. Zonder etiket weet je dat niet.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'console',
+          title: 'Een console die dubbel belast wordt',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een console van S235 heeft een werkspanning van 120 MPa. Veiligheidsfactor: 235 / 120 = 1,96, prima bij een rustige belasting. Na een proceswijziging verdubbelt de belasting: 240 MPa, boven de vloeigrens. De console gaat blijvend verbuigen.\n\nOverstappen op S355 geeft 355 / 240 = 1,48: hij houdt het, maar de marge is krap als de belasting trilt, en dan wordt vermoeiing, scheuren door herhaalde belasting, misschien het volgende probleem. Een dikkere console in S235, die de spanning terugbrengt naar 120 MPa, herstelt de oorspronkelijke marge. De vraag is altijd: wat is de spanning nu, en welke marge hebben we nodig voor dit soort belasting?',
+          },
+          ask: ['r5'],
+        },
+      ],
       said: 'Wat engineers zeggen: “Het gaat er niet om of hij breekt. Bij die belasting gaat hij vloeien, en dan is hij hoe dan ook afgekeurd.”',
       recall: [
         {
@@ -902,12 +984,15 @@ export default {
           why: '355 / 142 = 2,5.',
         },
         {
-          q: 'Een bout heeft klasse 10.9. Met de regel (eerste getal × 100 = treksterkte in MPa; tweede getal × 10 = vloeigrens als percentage van de treksterkte): wat is de vloeigrens, in MPa?',
-          number: 900,
-          tolerance: 1,
-          unit: 'MPa',
-          hint: 'Haal de treksterkte uit het eerste getal en neem dan het percentage dat het tweede getal geeft.',
-          why: 'Treksterkte 10 × 100 = 1.000 MPa; vloeigrens 90% daarvan = 900 MPa.',
+          q: 'Een monteur vervangt een bout van klasse 10.9 door een bout van klasse 8.8, “want die lag in de la”. Wat gaat daarmee omlaag?',
+          options: [
+            'De afmeting van de bout',
+            'De treksterkte, maar niet de vloeigrens',
+            'De vloeigrens, maar niet de treksterkte',
+            'De treksterkte en de vloeigrens',
+          ],
+          answer: 'De treksterkte en de vloeigrens',
+          why: 'Het eerste getal van de klasse geeft de treksterkte en het tweede de vloeigrens als deel daarvan. Met 8.8 zijn beide lager dan met 10.9.',
         },
         {
           q: 'Welk van deze materialen breekt met de minste waarschuwing?',
@@ -925,6 +1010,50 @@ export default {
           ],
           answer: 'De spanning waarbij blijvende vervorming begint',
           why: 'Onder de vloeigrens veert het materiaal terug; erboven blijft het verbogen.',
+        },
+        {
+          q: 'Wat staat er op een 3.1-certificaat van een partij staal? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De verkoopprijs van de geleverde partij',
+            'De gemeten vloeigrens van die partij',
+            'De rek bij breuk',
+            'De gemeten treksterkte van die partij',
+            'De kerfslagwaarde',
+          ],
+          answers: [
+            'De gemeten vloeigrens van die partij',
+            'De rek bij breuk',
+            'De gemeten treksterkte van die partij',
+            'De kerfslagwaarde',
+          ],
+          why: 'Een 3.1-certificaat geeft de gemeten waarden van de geleverde partij: vloeigrens, treksterkte, rek bij breuk en kerfslagwaarde. Een verkoopprijs hoort er niet op.',
+        },
+        {
+          q: 'De belasting op een console van S235 verdubbelt, en de nieuwe spanning ligt boven de vloeigrens. Wat is de beste reactie?',
+          kind: 'best',
+          options: [
+            'Direct overstappen op S355, want die heeft een hogere vloeigrens',
+            'Eerst de nieuwe spanning bepalen en kijken welke marge deze belasting nodig heeft',
+            'De console laten zitten, want hij heeft het tot nu toe gehouden',
+            'De bouten van de console harder aanhalen',
+          ],
+          answer: 'Eerst de nieuwe spanning bepalen en kijken welke marge deze belasting nodig heeft',
+          close: 'Direct overstappen op S355, want die heeft een hogere vloeigrens',
+          why: 'De vraag is altijd wat de spanning nu is en welke marge dit soort belasting vraagt. Overstappen op S355 kan een deel van de oplossing zijn, maar zonder die vraag weet je niet of de marge genoeg is.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Vloeigrens', 'De spanning waarbij blijvende vervorming begint'],
+            ['Treksterkte', 'De hoogste spanning voordat de staaf insnoert en breekt'],
+            ['Taai', 'Rekt flink uit voordat het breekt'],
+            ['Bros', 'Breekt bijna zonder waarschuwing'],
+          ],
+          why: 'De vloeigrens is waar blijvende vervorming begint, de treksterkte de hoogste spanning, een taai materiaal rekt voor het breekt en een bros materiaal breekt bijna zonder waarschuwing.',
         },
       ],
       situation: {
@@ -964,17 +1093,6 @@ export default {
           def: 'Sterkte gedeeld door de werkspanning: de marge voor het onbekende.',
         },
       ],
-      teach: [
-        'Bij een trekproef trek je een proefstaaf tot hij breekt en zet je spanning uit tegen rek. Eerst loopt de lijn recht: elastisch, de staaf veert terug als je loslaat.\n\nBij de vloeigrens begint het materiaal blijvend te vervormen. Trek je door, dan stijgt de spanning nog tot het hoogste punt: de treksterkte (UTS). Daarna snoert de staaf in, hij wordt op één plek zichtbaar dunner, en breekt.',
-        'Ontwerpers houden de spanning onder de vloeigrens, want een onderdeel dat blijvend verbuigt, is meestal al kapot. Europese constructiestaalsoorten dragen hun minimale vloeigrens in de naam: S235 vloeit bij 235 MPa of meer, S355 bij 355 MPa, voor plaat tot 16 mm dik; dikkere plaat zit iets lager.\n\nBouten hebben een sterkteklasse (property class, ISO 898-1). Bij 8.8 is het eerste getal × 100 de treksterkte in MPa (800); het tweede getal × 10 de vloeigrens als percentage daarvan (80%), dus 640 MPa: de nominale waarden waarmee je rekent.',
-        'Een taai materiaal rekt flink uit voordat het breekt, en dat geeft een waarschuwing: het buigt, snoert in, zakt door. De meeste staalsoorten, aluminium en koper zijn taai. Een bros materiaal breekt bijna zonder waarschuwing: gietijzer, glas, keramiek, heel hard staal.\n\nKou maakt sommige staalsoorten bros. Daarom staat op materiaalcertificaten een kerfslagproef (impact test): een staafje met een kerf wordt met een slingerhamer stukgeslagen en je meet hoeveel energie het opneemt, bijvoorbeeld minstens 27 J bij −20 °C.',
-        'De veiligheidsfactor is de marge tussen sterkte en de verwachte spanning: vloeigrens gedeeld door de werkspanning, de spanning die het onderdeel bij normaal gebruik krijgt. Gangbare waarden lopen van zo’n 1,5 bij goed bekende statische belastingen tot 3 of meer bij onzekere of dynamische belastingen. Hijsmiddelen gebruiken 4 à 7 tegen breuk, afhankelijk van het type.\n\nEen veiligheidsfactor dekt het onbekende af: spreiding in het materiaal, een belasting die niemand voorzag, een slordige las. Het is geen reservecapaciteit voor extra belasting.',
-        'Bij elke partij staal hoort een materiaalcertificaat, vaak een 3.1-certificaat (EN 10204): de gemeten vloeigrens, treksterkte, rek bij breuk (hoeveel het uitrekt voor het breekt) en kerfslagwaarde van die partij. Vraag erom bij veiligheidskritische onderdelen.\n\nEen veelgemaakte fout: iemand noemt een veiligheidsfactor van 2, maar tegen breuk in plaats van vloeien, of op het statische gewicht terwijl de belasting dynamisch is. Experts discussiëren minder over het getal dan over waar het tegen afgezet is. De scherpe vraag: “Veiligheidsfactor tegen wat, en op welke belasting?”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een console van S235 heeft een werkspanning van 120 MPa. Veiligheidsfactor: 235 / 120 = 1,96, prima bij een rustige belasting. Na een proceswijziging verdubbelt de belasting: 240 MPa, boven de vloeigrens. De console gaat blijvend verbuigen.\n\nOverstappen op S355 geeft 355 / 240 = 1,48: hij houdt het, maar de marge is krap als de belasting trilt, en dan wordt vermoeiing, scheuren door herhaalde belasting, misschien het volgende probleem. Een dikkere console in S235, die de spanning terugbrengt naar 120 MPa, herstelt de oorspronkelijke marge. De vraag is altijd: wat is de spanning nu, en welke marge hebben we nodig voor dit soort belasting?',
-      },
     },
     {
       id: 'eng.mechanics.testing',
@@ -993,23 +1111,105 @@ export default {
           why: 'Voor materialen zonder duidelijk vloeipunt gebruikt EN ISO 6892-1 de 0,2%-rekgrens, Rp0,2.',
         },
       ],
+      parts: [
+        {
+          id: 'setup',
+          title: 'Hoe een trekproef werkt',
+          teach: [
+            'De trekproef gaat volgens EN ISO 6892-1. Een proefstaaf, een bewerkte ronde of platte staaf uit het materiaal, wordt in een trekbank geklemd en met een geregelde snelheid uitgetrokken, terwijl kracht en rek worden vastgelegd.\n\nDe meetlengte is de gemarkeerde lengte waarover de rek wordt gemeten. Bij ronde staven is die meestal proportioneel: 5,65 × √(doorsnede), dus 50 mm voor een proefstaaf van 10 mm diameter.',
+          ],
+          why: [
+            'Een staaf die langzaam en gelijkmatig wordt uitgetrokken, laat zien wat het materiaal zelf doet. De norm schrijft vorm en snelheid daarom voor, zodat twee labs dezelfde uitkomst krijgen en jouw partij met een andere vergeleken kan worden.',
+          ],
+          simpler: [
+            'Denk aan een proefrit voor een auto: altijd dezelfde route en dezelfde snelheid, zodat uitkomsten vergelijkbaar zijn. Een trekproef doet dat met staal: een genormeerde staaf, op een genormeerde manier uitgetrokken, zodat elk lab hetzelfde meet.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'report',
+          title: 'Wat het rapport zegt',
+          teach: [
+            'Het rapport geeft een paar waarden. Rm, de treksterkte: maximale kracht / oorspronkelijke doorsnede. ReH, de bovenste vloeigrens, voor staal met een duidelijk vloeipunt; anders Rp0,2, de rekgrens: de spanning die 0,2% blijvende rek achterlaat.\n\nA, de rek bij breuk: hoeveel langer de meetlengte na de breuk is, in %. Z, de insnoering (reduction of area) bij de hals. A en Z laten zien hoe vervormbaar (ductiel) de partij is.',
+          ],
+          why: [
+            'Uit één curve volgt meer dan één getal. De hoogste kracht geeft de treksterkte, het punt waar het blijvend vervormt geeft de vloeigrens, en hoeveel langer de staaf wordt, zegt hoe vervormbaar hij is.',
+          ],
+          simpler: [
+            'Denk aan een rapportcijfer met meerdere vakken. Een curve geeft meer cijfers: de hoogste kracht, het punt waar het blijvend vervormt en hoeveel de staaf rekt. Elk getal zegt iets anders over dezelfde staaf.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een partij S355-plaat wordt beproefd. De ronde proefstaaf heeft een diameter van 10 mm: doorsnede π × 5² = 78,5 mm², meetlengte 5,65 × √78,5 = 50 mm. De kracht bij vloeien is 29,0 kN: 29.000 / 78,5 = 369 MPa, boven het minimum van 355 MPa. De maximale kracht is 41,6 kN: 41.600 / 78,5 = 530 MPa, binnen het bereik van 470 tot 630 MPa voor deze plaat.\n\nNa de breuk liggen de meetstreepjes 61 mm uit elkaar: (61 − 50) / 50 = 22% rek, net genoeg voor het minimum van 22%. Op het certificaat komt deze partij erdoor, zonder veel marge op de rek.',
+          },
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'hardness',
+          title: 'Hardheid meten met een indruk',
+          teach: [
+            'Hardheidsmetingen drukken een indringer in het oppervlak. Brinell (ISO 6506): een hardmetalen kogel van 10 mm, vaak met 3.000 kgf, en je meet de diameter van de indruk; geschreven als HBW. Vickers (ISO 6507): een diamanten piramide, je meet de diagonalen, elke last van piepklein tot groot, geschreven als HV10 voor 10 kgf.\n\nRockwell (ISO 6508): een diamanten kegel voor HRC, de diepte wordt automatisch gemeten. Snel, dus geschikt voor de werkvloer.',
+          ],
+          why: [
+            'Hard materiaal laat zich moeilijk indrukken. De indringer laat dus een kleinere indruk achter, of zakt minder diep. Zo meet je hardheid zonder een staaf te breken, in seconden.',
+          ],
+          simpler: [
+            'Denk aan je duim in een bol zacht ijs en in een bevroren blok. In het zachte ijs maak je een diepe kuil, in het harde blok een ondiepe. Hardheidsmeters doen dat met een indringer en meten de indruk.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'place',
+          title: 'Welke meting waar',
+          teach: [
+            'Elke meting heeft zijn plek. Brinell middelt over een grote indruk: goed voor gietstukken en grof materiaal. Vickers met een kleine last meet dunne lagen en de hardingsdiepte (case depth) op een doorgezaagde doorsnede. Rockwell is snel, maar het deel moet dik genoeg zijn, heel grof tien keer de indrukdiepte, met een schone, vlakke plek.\n\nEen ontkoolde huid (decarburised skin), waar het oppervlak in de oven koolstof verloor, meet zacht. Slijp die eerst weg, anders liegt de meting.',
+          ],
+          why: [
+            'Een indruk moet passen bij wat je meet. Een grote kogel middelt over een gietstuk, een kleine piramide past in een dunne laag. Een zachte huid geeft een lage waarde die niets over de kern zegt.',
+          ],
+          simpler: [
+            'Denk aan het meten van de temperatuur in een pan soep. Een grote thermometer midden in de pan middelt, één stipje bovenin kan misleiden. Zo past een grote indruk bij grof materiaal en een kleine bij een dunne laag.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'convert',
+          title: 'Hardheid omrekenen naar sterkte',
+          teach: [
+            'Een hardheidsomrekening vertaalt de ene schaal naar een andere, of naar een geschatte treksterkte, met tabellen uit ISO 18265; voor staal heel grof Rm ≈ 3,4 × HB (in MPa). De norm waarschuwt zelf dat die omrekeningen benaderingen zijn en het minst betrouwbaar voor sterkte.\n\nEen hardheidsmeting is dus een goedkope screening: prima om een zachte partij te vinden, geen vervanging van een trekproef als de sterkte ertoe doet. Een scherpe vraag: “Omgerekend of gemeten?”',
+          ],
+          why: [
+            'Hardheid en sterkte hangen samen, maar niet met één vaste formule. Een omrekening is een gemiddelde over veel proeven, en jouw partij kan daar flink van afwijken. Daarom blijft een omgerekende waarde een schatting.',
+          ],
+          simpler: [
+            'Denk aan een schoenmaat die je schat uit iemands lengte. Meestal klopt het ongeveer, maar sommige mensen hebben grotere of kleinere voeten dan gemiddeld. Een omgerekende sterkte is zo’n schatting: voor jouw partij kan hij ernaast zitten.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+      ],
       said: 'Wat engineers zeggen: “Is die 260 HB gemeten, of omgerekend uit HRC? Omgerekend is een gok; ik wil een echte trekproef op deze charge.”',
       recall: [
         {
-          q: 'Een trekstaaf heeft een oorspronkelijke doorsnede van 50 mm². De maximale kracht in de proef is 26 kN. Wat is de treksterkte Rm, in MPa?',
-          number: 520,
-          tolerance: 1,
-          unit: 'MPa',
-          hint: 'Deel de maximale kracht in N door de oorspronkelijke doorsnede in mm².',
-          why: '26.000 N / 50 mm² = 520 MPa.',
+          q: 'In een trekproefrapport staat “Rm = 520 MPa”. Wat is Rm?',
+          options: [
+            'De spanning waarbij het materiaal begint te vloeien',
+            'De treksterkte: de maximale kracht gedeeld door de oorspronkelijke doorsnede',
+            'De rek bij breuk, in procenten',
+            'De hardheid, omgerekend naar MPa',
+          ],
+          answer: 'De treksterkte: de maximale kracht gedeeld door de oorspronkelijke doorsnede',
+          why: 'Rm is de treksterkte: de hoogste kracht uit de proef gedeeld door de oorspronkelijke doorsnede. De vloeigrens heet ReH of Rp0,2.',
         },
         {
-          q: 'Een proefstaaf heeft een meetlengte van 50 mm. Na de breuk worden de twee helften tegen elkaar gezet en liggen de meetstreepjes 63 mm uit elkaar. Wat is de rek bij breuk A, in %?',
-          number: 26,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Neem de extra lengte na de breuk als deel van de oorspronkelijke meetlengte.',
-          why: '(63 − 50) / 50 = 0,26 = 26%.',
+          q: 'Welk getal in een trekproefrapport zegt hoeveel langer de proefstaaf is geworden voordat hij brak?',
+          options: [
+            'Rm, de treksterkte',
+            'ReH, de bovenste vloeigrens',
+            'A, de rek bij breuk',
+            'Rp0,2, de rekgrens',
+          ],
+          answer: 'A, de rek bij breuk',
+          why: 'A is de rek bij breuk: hoeveel langer de meetlengte na de breuk is, in procenten. Rm, ReH en Rp0,2 zijn spanningen, geen uitrekking.',
         },
         {
           q: 'Je moet de hardheid controleren van een geharde laag van 0,5 mm diep, op een doorgezaagde, gepolijste doorsnede van een tandwiel. Welke meting past?',
@@ -1032,6 +1232,48 @@ export default {
           ],
           answer: 'Een schatting: bevestig met een trekproef als het moet',
           why: 'Omrekeningen volgens ISO 18265 zijn benaderingen; ze screenen een partij maar vervangen geen trekproef.',
+        },
+        {
+          q: 'Wat hoort bij een trekproef volgens EN ISO 6892-1? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een slingerhamer breekt de staaf',
+            'Kracht en rek worden vastgelegd',
+            'De staaf wordt met een geregelde snelheid uitgetrokken',
+            'De staaf wordt eerst roodgloeiend gemaakt',
+            'Een bewerkte proefstaaf wordt in een trekbank geklemd',
+          ],
+          answers: [
+            'Kracht en rek worden vastgelegd',
+            'De staaf wordt met een geregelde snelheid uitgetrokken',
+            'Een bewerkte proefstaaf wordt in een trekbank geklemd',
+          ],
+          why: 'Een bewerkte staaf gaat in een trekbank en wordt met een geregelde snelheid uitgetrokken, terwijl kracht en rek worden vastgelegd. De slingerhamer hoort bij de kerfslagproef.',
+        },
+        {
+          q: 'Koppel elke hardheidsmeting aan zijn kenmerk.',
+          kind: 'match',
+          pairs: [
+            ['Brinell (HBW)', 'Een grote hardmetalen kogel; je meet de diameter van de indruk'],
+            ['Vickers (HV)', 'Een diamanten piramide; je meet de diagonalen, elke last'],
+            ['Rockwell (HRC)', 'Een diamanten kegel; de diepte wordt automatisch gemeten'],
+          ],
+          why: 'Brinell gebruikt een grote kogel en meet de diameter van de indruk, Vickers een diamanten piramide waarvan je de diagonalen meet, en Rockwell een diamanten kegel waarvan de diepte automatisch wordt gemeten.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een leverancier geeft een treksterkte die uit een hardheidsmeting is omgerekend. Wat is de beste reactie als de sterkte ertoe doet?',
+          kind: 'best',
+          options: [
+            'Het getal accepteren, want hardheid en sterkte zijn hetzelfde',
+            'Vragen of de omrekening is bevestigd met een trekproef op deze partij',
+            'Het getal accepteren, want hardheid is nauwkeuriger dan een trekproef',
+            'Vragen welke hardheidsmeter gebruikt is',
+          ],
+          answer: 'Vragen of de omrekening is bevestigd met een trekproef op deze partij',
+          close: 'Vragen welke hardheidsmeter gebruikt is',
+          why: 'Een omrekening is een schatting. Als de sterkte ertoe doet, vraag je een gemeten trekproef. Het merk van de meter zegt daar weinig over.',
         },
       ],
       situation: {
@@ -1071,17 +1313,6 @@ export default {
           def: 'De ene hardheidsschaal vertalen naar een andere, of naar een geschatte treksterkte, met tabellen uit ISO 18265; een benadering.',
         },
       ],
-      teach: [
-        'De trekproef gaat volgens EN ISO 6892-1. Een proefstaaf, een bewerkte ronde of platte staaf uit het materiaal, wordt in een trekbank geklemd en met een geregelde snelheid uitgetrokken, terwijl kracht en rek worden vastgelegd.\n\nDe meetlengte is de gemarkeerde lengte waarover de rek wordt gemeten. Bij ronde staven is die meestal proportioneel: 5,65 × √(doorsnede), dus 50 mm voor een proefstaaf van 10 mm diameter.',
-        'Het rapport geeft een paar waarden. Rm, de treksterkte: maximale kracht / oorspronkelijke doorsnede. ReH, de bovenste vloeigrens, voor staal met een duidelijk vloeipunt; anders Rp0,2, de rekgrens: de spanning die 0,2% blijvende rek achterlaat.\n\nA, de rek bij breuk: hoeveel langer de meetlengte na de breuk is, in %. Z, de insnoering (reduction of area) bij de hals. A en Z laten zien hoe vervormbaar (ductiel) de partij is.',
-        'Hardheidsmetingen drukken een indringer in het oppervlak. Brinell (ISO 6506): een hardmetalen kogel van 10 mm, vaak met 3.000 kgf, en je meet de diameter van de indruk; geschreven als HBW. Vickers (ISO 6507): een diamanten piramide, je meet de diagonalen, elke last van piepklein tot groot, geschreven als HV10 voor 10 kgf.\n\nRockwell (ISO 6508): een diamanten kegel voor HRC, de diepte wordt automatisch gemeten. Snel, dus geschikt voor de werkvloer.',
-        'Elke meting heeft zijn plek. Brinell middelt over een grote indruk: goed voor gietstukken en grof materiaal. Vickers met een kleine last meet dunne lagen en de hardingsdiepte (case depth) op een doorgezaagde doorsnede. Rockwell is snel, maar het deel moet dik genoeg zijn, heel grof tien keer de indrukdiepte, met een schone, vlakke plek.\n\nEen ontkoolde huid (decarburised skin), waar het oppervlak in de oven koolstof verloor, meet zacht. Slijp die eerst weg, anders liegt de meting.',
-        'Een hardheidsomrekening vertaalt de ene schaal naar een andere, of naar een geschatte treksterkte, met tabellen uit ISO 18265; voor staal heel grof Rm ≈ 3,4 × HB (in MPa). De norm waarschuwt zelf dat die omrekeningen benaderingen zijn en het minst betrouwbaar voor sterkte.\n\nEen hardheidsmeting is dus een goedkope screening: prima om een zachte partij te vinden, geen vervanging van een trekproef als de sterkte ertoe doet. Een scherpe vraag: “Omgerekend of gemeten?”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een partij S355-plaat wordt beproefd. De ronde proefstaaf heeft een diameter van 10 mm: doorsnede π × 5² = 78,5 mm², meetlengte 5,65 × √78,5 = 50 mm. De kracht bij vloeien is 29,0 kN: 29.000 / 78,5 = 369 MPa, boven het minimum van 355 MPa. De maximale kracht is 41,6 kN: 41.600 / 78,5 = 530 MPa, binnen het bereik van 470 tot 630 MPa voor deze plaat.\n\nNa de breuk liggen de meetstreepjes 61 mm uit elkaar: (61 − 50) / 50 = 22% rek, net genoeg voor het minimum van 22%. Op het certificaat komt deze partij erdoor, zonder veel marge op de rek.',
-      },
     },
     {
       id: 'eng.mechanics.toughness',
@@ -1100,23 +1331,107 @@ export default {
           why: 'Beide moeten 27 J halen in de kerfslagproef; JR bij +20 °C, J2 bij −20 °C (EN 10025-2). De vloeigrens is gelijk.',
         },
       ],
+      parts: [
+        {
+          id: 'charpy',
+          title: 'Taaiheid en de kerfslagproef',
+          teach: [
+            'Taaiheid is de energie die een materiaal opneemt voordat het breekt, en zijn weerstand tegen een scheur die erdoorheen loopt. Sterkte en taaiheid zijn verschillend: heel hard staal is sterk maar vaak niet taai.\n\nDe kerfslagproef (Charpy test, EN ISO 148-1) meet het. Een staafje van 10 × 10 × 55 mm met een V-kerf van 2 mm wordt door een slingerende hamer gebroken; de opgenomen energie, in joule (J), is de kerfslagwaarde.',
+          ],
+          why: [
+            'Een scheur loopt door als er genoeg energie is om steeds nieuw materiaal te scheuren. Taai materiaal verbruikt veel energie aan vervorming rond de scheurpunt, bros materiaal nauwelijks. De kerfslagproef meet dat verschil met één klap.',
+          ],
+          simpler: [
+            'Denk aan een glas en een plastic beker die je laat vallen. Het glas breekt meteen in stukken; de beker deukt en blijft heel. Taaiheid is hoeveel klap een materiaal opvangt voordat het breekt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'grades',
+          title: 'JR, J0, J2 en K2',
+          teach: [
+            'Constructiestaal heeft na het vloeigrensgetal een kwaliteitsklasse: JR betekent minstens 27 J bij +20 °C, J0 bij 0 °C, J2 bij −20 °C, en K2 betekent 40 J bij −20 °C (EN 10025-2).\n\nHet certificaat toont drie staafjes per proef. EN 10025 legt het gemiddelde naast het minimum, en staat toe dat één waarde eronder zakt, maar niet onder 70% van het minimum.',
+          ],
+          why: [
+            'Staal wordt brosser in de kou, dus de proef gebeurt bij een vaste temperatuur om klassen te vergelijken. Elke klasse legt een temperatuur en een minimum vast. De letters zeggen dus iets over kou en klappen, niet over sterkte.',
+          ],
+          simpler: [
+            'Denk aan een jas voor een koude winter: je kiest hem op de laagste temperatuur waarin je buiten loopt. De letters achter de staalnaam zijn zo’n jaslabel: het staal is getest bij een bepaalde kou.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een staalleverancier levert S355J2-plaat voor een transportbrug buiten. Het 3.1-certificaat toont drie kerfslagwaarden (Charpy V) bij −20 °C: 31, 24 en 35 J. Het gemiddelde is 30 J, boven de 27 J die J2 vraagt. De laagste losse waarde is 24 J. De ondergrens voor een losse waarde is 70% van 27 J, ongeveer 19 J.',
+            ask: 'Voldoet de partij aan J2, en is dat genoeg voor deze brug?',
+            reveal: 'Ja, de partij voldoet: het gemiddelde zit boven het minimum en geen losse waarde zakt onder de ondergrens. De marge is wel klein, 3 J op het gemiddelde.\n\nVoor een brug buiten in een Nederlandse winter is J2 prima. Krijgt een onderdeel in de kou klappen, vraag dan om K2 (40 J) en vraag wie de laagste gebruikstemperatuur heeft vastgelegd.',
+          },
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'transition',
+          title: 'De taai-brosovergang',
+          teach: [
+            'Gewoon koolstofstaal heeft een taai-brosovergang (ductile-to-brittle transition): boven een bepaalde temperatuur breekt het taai en vezelig, eronder breekt het als glas met weinig energie. De Liberty-schepen uit de Tweede Wereldoorlog, waarvan sommige in koude zeeën scheurden, maakten dit beroemd.\n\nAustenitisch rvs zoals 304 en 316, en aluminium, hebben zo’n overgang niet: ze blijven taai in de kou. Daarom gebruiken cryogene tanks die.',
+          ],
+          why: [
+            'In koolstofstaal schuiven lagen atomen in de kou minder makkelijk langs elkaar. Bij warmte schuiven ze en vervormt het staal taai; bij kou breekt het in plaats van te schuiven. Austenitisch rvs en aluminium blijven schuiven.',
+          ],
+          simpler: [
+            'Denk aan chocolade. Uit de koelkast breekt het in scherpe stukken, op kamertemperatuur buigt het eerst nog. Koolstofstaal gedraagt zich zo: in de kou breekt het plotseling. Rvs blijft in de kou taai.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'risk',
+          title: 'Wanneer brosse breuk dreigt',
+          teach: [
+            'Brosse breuk wordt waarschijnlijker bij lage temperatuur, dikke doorsneden, snelle belasting zoals een klap, en een scherpe kerf of scheur. Een kraan op een kade buiten in de winter, of een dik gelast frame met een scheur bij een las, heeft ze allemaal.\n\nBreuktaaiheid (fracture toughness), een materiaaleigenschap die vaak als KIc wordt geschreven, zegt hoe grote scheur een onderdeel bij een gegeven spanning verdraagt. Dat telt voor zware, hoog belaste delen; de meeste fabrieksengineers zien het alleen in schaderapporten.',
+          ],
+          why: [
+            'Brosse breuk heeft een scherpe plek nodig waar de spanning zich verzamelt, en een snelle klap waarbij het materiaal geen tijd heeft om te vervormen. In dik materiaal kan het midden niet opzij uitwijken. Kou maakt het erger.',
+          ],
+          simpler: [
+            'Denk aan een ijsplaat op een sloot. Een rustige voet houdt hem, maar een harde klap op één plek laat hem splijten, zeker als er al een barst in zit.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'hydrogen',
+          title: 'Waterstofbrosheid',
+          teach: [
+            'Waterstofbrosheid (hydrogen embrittlement) is een aparte valkuil. Hogesterktestaal, grofweg boven 1.000 MPa treksterkte zoals bouten 10.9 en 12.9, kan bij beitsen of galvaniseren (electroplating) waterstof opnemen en uren of dagen na het aanhalen scheuren, zonder enige overbelasting.\n\nISO 4042 beschrijft uitstoken (baking) na het galvaniseren; dat verkleint het risico maar haalt het niet weg. Thermisch verzinkte bouten stoppen bij klasse 10.9 (ISO 10684). Waterstofscheuren in lassen behandelt Lassen en verbinden. De scherpe vraag bij gebroken verzinkte bouten: “Welke klasse, welke coating, en is er uitgestookt?”',
+          ],
+          why: [
+            'Waterstof is zo klein dat het tussen de atomen van het staal kruipt. Bij spanning verzamelt het zich op zwakke plekken en maakt het staal bros, soms pas na uren. Sterker staal staat onder meer spanning.',
+          ],
+          simpler: [
+            'Denk aan een houten kist die vocht heeft opgenomen en pas na dagen kromtrekt en scheurt. Waterstof sluipt zo in hard staal bij het galvaniseren. Pas later, onder de spanning van de bout, begint een scheur.',
+          ],
+          ask: ['r3'],
+        },
+      ],
       said: 'Wat engineers zeggen: “Het staat buiten en de heftrucks rammen ertegen. Ik wil minstens J2, en geen verzinkte 12.9-bouten op die beugel.”',
       recall: [
         {
-          q: 'Drie kerfslagstaafjes nemen 40, 30 en 32 J op. Wat is de gemiddelde kerfslagwaarde, in J?',
-          number: 34,
-          tolerance: 0.5,
-          unit: 'J',
-          hint: 'Tel de drie kerfslagwaarden op en deel door het aantal staafjes.',
-          why: '(40 + 30 + 32) / 3 = 102 / 3 = 34 J.',
+          q: 'Drie kerfslagwaarden hebben een gemiddelde van 30 J. Voor J2 moet het gemiddelde minstens 27 J zijn. Hoe lees je dat?',
+          options: [
+            'Het gemiddelde is te laag; de partij valt af',
+            'Het gemiddelde haalt het minimum, de losse waarden worden apart getoetst',
+            'De laagste losse waarde telt, het gemiddelde niet',
+            'Het gemiddelde is voor J2 niet van belang',
+          ],
+          answer: 'Het gemiddelde haalt het minimum, de losse waarden worden apart getoetst',
+          why: 'Bij J2 moet het gemiddelde van de drie staafjes het minimum halen, en mag één losse waarde lager zijn, maar niet onder 70% van het minimum.',
         },
         {
-          q: 'Voor een J2-kwaliteit moet het gemiddelde minstens 27 J zijn, en één losse waarde mag lager zijn, maar niet onder 70% van dat minimum. Wat is de laagste toegestane losse waarde, in J?',
-          number: 18.9,
-          tolerance: 0.1,
-          unit: 'J',
-          hint: 'Neem zeventig procent van de vereiste gemiddelde energie.',
-          why: '0,7 × 27 = 18,9 J.',
+          q: 'Een leverancier biedt plaat in J2 of in K2 aan voor een brug in de kou. Waarin verschillen die twee klassen?',
+          options: [
+            'K2 vraagt meer kerfslagenergie bij dezelfde temperatuur',
+            'K2 is bestemd voor een hogere temperatuur dan J2',
+            'K2 en J2 verschillen in sterkte, niet in taaiheid',
+            'K2 en J2 vragen dezelfde energie in de kerfslagproef',
+          ],
+          answer: 'K2 vraagt meer kerfslagenergie bij dezelfde temperatuur',
+          why: 'J2 en K2 worden beide bij −20 °C getest, maar K2 vraagt meer energie (40 J tegen 27 J). Het verschil zit dus in taaiheid, niet in sterkte.',
         },
         {
           q: 'Welk van deze materialen heeft geen taai-brosovergang en blijft taai in diepe kou?',
@@ -1139,6 +1454,47 @@ export default {
           ],
           answer: 'Waterstofbrosheid door het verzinken',
           why: 'Hogesterktebouten kunnen bij het galvaniseren waterstof opnemen en later onder hun eigen voorspanning scheuren; uitstoken na het galvaniseren verkleint dat risico.',
+        },
+        {
+          q: 'Welke uitspraken over taaiheid en de kerfslagproef kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Sterk en taai betekenen hetzelfde',
+            'Een gekerfd staafje wordt door een slinger gebroken',
+            'De kerfslagwaarde zegt hoe hard het staal is',
+            'Heel hard staal is vaak sterk, maar niet taai',
+            'De opgenomen energie wordt in joule gemeten',
+          ],
+          answers: [
+            'Een gekerfd staafje wordt door een slinger gebroken',
+            'Heel hard staal is vaak sterk, maar niet taai',
+            'De opgenomen energie wordt in joule gemeten',
+          ],
+          why: 'De proef breekt een gekerfd staafje met een slingerhamer en meet de opgenomen energie in joule. Sterkte en taaiheid zijn verschillend, en hardheid is een andere meting.',
+        },
+        {
+          q: 'Welke combinatie van materiaal, dikte, temperatuur en belasting maakt een brosse breuk het waarschijnlijkst?',
+          options: [
+            'Koolstofstaal, dikke doorsnede, vorst, een klap en een scherpe scheur',
+            'Austenitisch rvs, dunne plaat, vorst en een rustige last',
+            'Koolstofstaal, dunne plaat, zomerweer en een rustige last',
+            'Aluminium, dikke doorsnede, vorst en een klap op de scherpe scheur',
+          ],
+          answer: 'Koolstofstaal, dikke doorsnede, vorst, een klap en een scherpe scheur',
+          why: 'Brosse breuk vraagt koolstofstaal onder de overgangstemperatuur, een dikke doorsnede, een snelle klap en een scherpe kerf. Rvs en aluminium blijven in de kou taai.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke staalklasse aan zijn kerfslageis.',
+          kind: 'match',
+          pairs: [
+            ['JR', 'Minstens 27 J bij +20 °C'],
+            ['J0', 'Minstens 27 J bij 0 °C'],
+            ['J2', 'Minstens 27 J bij −20 °C'],
+            ['K2', 'Minstens 40 J bij −20 °C'],
+          ],
+          why: 'JR, J0 en J2 vragen 27 J bij steeds lagere temperatuur (+20, 0 en −20 °C), en K2 vraagt 40 J bij −20 °C.',
         },
       ],
       situation: {
@@ -1178,19 +1534,6 @@ export default {
           def: 'Vertraagde scheurvorming in hogesterktestaal dat waterstof heeft opgenomen, bijvoorbeeld bij galvaniseren.',
         },
       ],
-      teach: [
-        'Taaiheid is de energie die een materiaal opneemt voordat het breekt, en zijn weerstand tegen een scheur die erdoorheen loopt. Sterkte en taaiheid zijn verschillend: heel hard staal is sterk maar vaak niet taai.\n\nDe kerfslagproef (Charpy test, EN ISO 148-1) meet het. Een staafje van 10 × 10 × 55 mm met een V-kerf van 2 mm wordt door een slingerende hamer gebroken; de opgenomen energie, in joule (J), is de kerfslagwaarde.',
-        'Constructiestaal heeft na het vloeigrensgetal een kwaliteitsklasse: JR betekent minstens 27 J bij +20 °C, J0 bij 0 °C, J2 bij −20 °C, en K2 betekent 40 J bij −20 °C (EN 10025-2).\n\nHet certificaat toont drie staafjes per proef. EN 10025 legt het gemiddelde naast het minimum, en staat toe dat één waarde eronder zakt, maar niet onder 70% van het minimum.',
-        'Gewoon koolstofstaal heeft een taai-brosovergang (ductile-to-brittle transition): boven een bepaalde temperatuur breekt het taai en vezelig, eronder breekt het als glas met weinig energie. De Liberty-schepen uit de Tweede Wereldoorlog, waarvan sommige in koude zeeën scheurden, maakten dit beroemd.\n\nAustenitisch rvs zoals 304 en 316, en aluminium, hebben zo’n overgang niet: ze blijven taai in de kou. Daarom gebruiken cryogene tanks die.',
-        'Brosse breuk wordt waarschijnlijker bij lage temperatuur, dikke doorsneden, snelle belasting zoals een klap, en een scherpe kerf of scheur. Een kraan op een kade buiten in de winter, of een dik gelast frame met een scheur bij een las, heeft ze allemaal.\n\nBreuktaaiheid (fracture toughness), een materiaaleigenschap die vaak als KIc wordt geschreven, zegt hoe grote scheur een onderdeel bij een gegeven spanning verdraagt. Dat telt voor zware, hoog belaste delen; de meeste fabrieksengineers zien het alleen in schaderapporten.',
-        'Waterstofbrosheid (hydrogen embrittlement) is een aparte valkuil. Hogesterktestaal, grofweg boven 1.000 MPa treksterkte zoals bouten 10.9 en 12.9, kan bij beitsen of galvaniseren (electroplating) waterstof opnemen en uren of dagen na het aanhalen scheuren, zonder enige overbelasting.\n\nISO 4042 beschrijft uitstoken (baking) na het galvaniseren; dat verkleint het risico maar haalt het niet weg. Thermisch verzinkte bouten stoppen bij klasse 10.9 (ISO 10684). Waterstofscheuren in lassen behandelt Lassen en verbinden. De scherpe vraag bij gebroken verzinkte bouten: “Welke klasse, welke coating, en is er uitgestookt?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een staalleverancier levert S355J2-plaat voor een transportbrug buiten. Het 3.1-certificaat toont drie kerfslagwaarden (Charpy V) bij −20 °C: 31, 24 en 35 J. De eis voor J2 is een gemiddelde van minstens 27 J; één losse waarde mag lager zijn, maar niet onder 70% van dat minimum.',
-        ask: 'Voldoet deze partij aan J2? Bereken het gemiddelde en de laagste toegestane waarde.',
-        reveal: 'Gemiddelde (31 + 24 + 35) / 3 = 30 J, boven 27 J. De laagste toegestane losse waarde is 0,7 × 27 = 18,9 J, en 24 J zit daarboven. De partij voldoet aan J2.\n\nDe marge is wel klein. Voor een brug buiten in een Nederlandse winter is dat prima; voor een onderdeel dat in de kou klappen krijgt, vraagt een engineer misschien K2 (40 J).',
-      },
     },
     {
       id: 'eng.mechanics.traceability',
@@ -1207,6 +1550,84 @@ export default {
           ],
           answer: 'Het chargenummer, dat de staaf aan zijn certificaat koppelt',
           why: 'Het chargenummer identificeert de smelt waar het staal uit kwam; het certificaat geeft de beproeving van die charge.',
+        },
+      ],
+      parts: [
+        {
+          id: 'docs',
+          title: 'Soorten certificaten',
+          teach: [
+            'EN 10204 bepaalt de soorten keuringsdocumenten. Een 2.1 is alleen een verklaring dat het product aan de order voldoet. Een 2.2-testrapport geeft uitslagen van de routinecontroles van de maker, niet per se van jouw partij. Een inspectiecertificaat 3.1 geeft uitslagen van de geleverde partij zelf, getekend door de keurder van de maker, onafhankelijk van de productie. Een 3.2 is ook getekend door een keurder van de koper of een derde partij.\n\nVeiligheidskritische delen vragen meestal 3.1; drukapparatuur en offshore vaak 3.2.',
+          ],
+          why: [
+            'Hoe meer een document bewijst, hoe meer partijen ervoor tekenen. Een 2.1 is een belofte van de maker, een 3.1 toont uitslagen van jouw partij, getekend door de keurder van de maker, en een 3.2 voegt een onafhankelijke keurder toe.',
+          ],
+          simpler: [
+            'Denk aan een garantiebewijs bij een fiets. Een stempel van de winkel zegt weinig, een rapport van de monteur over jouw fiets zegt meer. Zo gaat het met certificaten: hoe meer handtekeningen over jouw partij, hoe meer bewijs.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'heat',
+          title: 'Het chargenummer',
+          teach: [
+            'Het chargenummer (heat number) is de identiteit van de smelt, de partij staal die in de staalfabriek is gegoten. Het staat gestempeld of geverfd op de staaf en gedrukt op het certificaat.\n\nTraceerbaarheid betekent dat je dat nummer kunt volgen van certificaat via zagen, verspanen en montage tot het eindproduct. Elke keer dat een staaf gezaagd wordt, moet het nummer mee naar de stukken; is het weg, dan bewijst het certificaat niets meer over het onderdeel.',
+          ],
+          why: [
+            'Elke smelt heeft haar eigen samenstelling en eigenschappen. Het nummer is de enige schakel tussen het metaal in je hand en de beproeving op papier. Valt het weg bij het zagen, dan bewijst het certificaat niets meer over dat stuk.',
+          ],
+          simpler: [
+            'Denk aan een kentekenbewijs: het kenteken verbindt de auto aan zijn papieren. Haal je het kenteken eraf, dan weet niemand meer bij welke papieren de auto hoort. Zo hoort het nummer op elk stuk te blijven.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'read',
+          title: 'Een certificaat lezen',
+          teach: [
+            'Een certificaat lezen: noemt het de juiste soort, maat en leveringstoestand, bijvoorbeeld 42CrMo4 veredeld, Ø50? Liggen de gemeten vloeigrens, treksterkte, rek en kerfslagwaarden boven de minima van de norm voor die maat? Klopt de chemische samenstelling?\n\nEen certificaat kan ook fout zijn of zelfs vervalst. Lijken getallen te rond, of zijn ze gelijk over verschillende charges, stel dan vragen.',
+          ],
+          why: [
+            'Een certificaat is alleen zinvol als het klopt met wat je bestelde. Je vergelijkt soort, maat en toestand met de bestelling, en de gemeten waarden met de minima. Te ronde of gelijke getallen wijzen op een kopie of fout.',
+          ],
+          simpler: [
+            'Denk aan een kassabon die je naloopt voor je de winkel verlaat. Staat alles erop wat je kocht, kloppen de bedragen? Zo loop je een certificaat na: staat er wat je bestelde, en halen de getallen de eisen?',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'mixup',
+          title: 'Verwisseling en PMI',
+          teach: [
+            'Een materiaalverwisseling (mix-up) komt vaak voor en is onzichtbaar: C45 en 42CrMo4 zien er hetzelfde uit, net als 304 en 316. PMI (positive material identification) controleert de legering ter plekke, vaak met een handheld XRF-analyser, een pistool dat in seconden de elementen leest.\n\nXRF ziet chroom, nikkel en molybdeen goed, maar lichte elementen zoals koolstof slecht; vonkspectrometrie (OES) kan koolstof meten. XRF onderscheidt dus 304 van 316, maar geen laag- van middelkoolstofstaal.',
+          ],
+          why: [
+            'Sommige staalsoorten lijken op het oog identiek maar verschillen in legering. Een XRF-pistool meet de elementen door ze met röntgen aan te slaan. Zware elementen geeft het goed, maar koolstof is zo licht dat het signaal ontbreekt.',
+          ],
+          simpler: [
+            'Denk aan suiker en zout in gelijke potten. Je ziet het verschil niet, tot je proeft. Een PMI-meting is die proefhap voor staal: ze leest de legering ter plekke, maar proeft niet alle ingrediënten even goed.',
+          ],
+          ask: ['r2', 'r0'],
+        },
+        {
+          id: 'action',
+          title: 'Wat doe je bij een verwisseling',
+          teach: [
+            'Wordt er een verwisseling gevonden, dan volgt de aanpak het chargenummer: elke staaf van die charge in quarantaine, nagaan welke onderdelen er al van gemaakt zijn, en de leverancier om de oorzaak vragen.\n\nExperts discussiëren over de kosten: 100% PMI op binnenkomende staven kost tijd; overslaan kost een terugroepactie. Veel fabrieken doen 100% PMI op rvs en gelegeerd staal voor kritische delen, en steekproeven elders. Een scherpe vraag: “Kun je me het chargenummer op dit onderdeel laten zien, en het certificaat erachter?”',
+          ],
+          why: [
+            'Eén verwisseling betekent dat meer staven kunnen kloppen met het certificaat, maar niet met de charge. Daarom volg je het chargenummer: je zet de charge vast, zoekt wat er al van gemaakt is en laat de leverancier de oorzaak uitzoeken.',
+          ],
+          simpler: [
+            'Denk aan een terugroepactie van voedsel: één verkeerde partij en alles met hetzelfde batchnummer gaat van de plank. Bij staal doe je hetzelfde: de hele charge vast, en nagaan wat er al van gemaakt is.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een verspaner ontvangt 40 staven 42CrMo4 veredeld, Ø60, voor aandrijfassen. Het 3.1-certificaat toont Rp0,2 760 MPa en Rm 980 MPa; de norm vraagt bij deze maat minstens 650 MPa en 900 tot 1.100 MPa, dus de waarden kloppen. Een PMI-controle met een handheld XRF op alle 40 staven vindt 3 staven met bijna geen chroom en geen molybdeen. Dat is 7,5% van de staven.',
+            ask: 'Wat zijn die drie staven waarschijnlijk, en wat doe je met de levering?',
+            reveal: 'Zonder chroom en molybdeen is het waarschijnlijk gewoon koolstofstaal zoals C45, dat XRF op koolstof niet kan onderscheiden.\n\nZet de hele levering in quarantaine, markeer de drie staven, kijk of er al assen uit deze levering gezaagd zijn en test die, en vraag de staalhandel hoe de staven verwisseld zijn. Het certificaat klopte voor de charge; de staven waren niet allemaal van die charge.',
+          },
+          ask: ['r5', 'c0'],
         },
       ],
       said: 'Wat engineers zeggen: “Het certificaat is goed, maar drie staven hebben geen chroom. Iemand heeft de stellingen door elkaar gehaald.”',
@@ -1252,6 +1673,49 @@ export default {
           answer: 'De partij blokkeren: hij zakt voor zijn eigen certificaat',
           why: 'Het certificaat zelf toont een afwijking; de partij gaat op hold tot engineering en de leverancier beslissen.',
         },
+        {
+          q: 'Wat hoort bij goede traceerbaarheid van staal? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het certificaat noemt het ordernummer van de klant, niet het chargenummer',
+            'Het nummer staat gestempeld of geverfd op het onderdeel',
+            'Na het zagen mag het nummer wegvallen, het certificaat blijft geldig',
+            'Het certificaat is gekoppeld aan het chargenummer in het orderdossier',
+            'Het nummer is te volgen van certificaat tot eindproduct',
+          ],
+          answers: [
+            'Het nummer staat gestempeld of geverfd op het onderdeel',
+            'Het certificaat is gekoppeld aan het chargenummer in het orderdossier',
+            'Het nummer is te volgen van certificaat tot eindproduct',
+          ],
+          why: 'Traceerbaarheid betekent dat het chargenummer op het onderdeel staat en te volgen is van certificaat tot eindproduct. Valt het weg bij het zagen, dan bewijst het certificaat niets meer.',
+        },
+        {
+          q: 'Er is een verwisseling gevonden. Zet de stappen in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Het chargenummer van de staaf opzoeken',
+            'De staven van die charge in quarantaine zetten',
+            'Nagaan welke onderdelen er al van gemaakt zijn',
+            'De leverancier om de oorzaak vragen',
+          ],
+          why: 'Je begint bij het chargenummer, zet dan de charge vast, zoekt wat er al van gemaakt is en laat de leverancier de oorzaak uitzoeken.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Bij een haakblok dat faalde is niet meer te vinden uit welke charge het staal kwam. Wat is de beste verbetering van het proces?',
+          kind: 'best',
+          options: [
+            'Een extra keurder bij de proefbelasting inzetten',
+            'De haken vaker laten proefbelasten',
+            'Het chargenummer bij het zagen op de stukken zetten',
+            'Het certificaat bij de leverancier laten bewaren',
+          ],
+          answer: 'Het chargenummer bij het zagen op de stukken zetten',
+          close: 'Een extra keurder bij de proefbelasting inzetten',
+          why: 'Het nummer ging verloren bij het zagen. Je lost het op waar het misging: een vaste stap die het nummer meeneemt naar elk stuk.',
+        },
       ],
       situation: {
         scene: 'Bij een maker van hijsmiddelen faalde een haakblok bij een proefbelasting. Tijdens het onderzoek kan niemand vinden uit welke charge staal de haak gemaakt is: de staafeinden zijn afgezaagd en weggegooid.',
@@ -1290,19 +1754,6 @@ export default {
           def: 'Een verkeerde staalsoort geleverd of gebruikt, vaak onzichtbaar omdat de soorten op elkaar lijken.',
         },
       ],
-      teach: [
-        'EN 10204 bepaalt de soorten keuringsdocumenten. Een 2.1 is alleen een verklaring dat het product aan de order voldoet. Een 2.2-testrapport geeft uitslagen van de routinecontroles van de maker, niet per se van jouw partij. Een inspectiecertificaat 3.1 geeft uitslagen van de geleverde partij zelf, getekend door de keurder van de maker, onafhankelijk van de productie. Een 3.2 is ook getekend door een keurder van de koper of een derde partij.\n\nVeiligheidskritische delen vragen meestal 3.1; drukapparatuur en offshore vaak 3.2.',
-        'Het chargenummer (heat number) is de identiteit van de smelt, de partij staal die in de staalfabriek is gegoten. Het staat gestempeld of geverfd op de staaf en gedrukt op het certificaat.\n\nTraceerbaarheid betekent dat je dat nummer kunt volgen van certificaat via zagen, verspanen en montage tot het eindproduct. Elke keer dat een staaf gezaagd wordt, moet het nummer mee naar de stukken; is het weg, dan bewijst het certificaat niets meer over het onderdeel.',
-        'Een certificaat lezen: noemt het de juiste soort, maat en leveringstoestand, bijvoorbeeld 42CrMo4 veredeld, Ø50? Liggen de gemeten vloeigrens, treksterkte, rek en kerfslagwaarden boven de minima van de norm voor die maat? Klopt de chemische samenstelling?\n\nEen certificaat kan ook fout zijn of zelfs vervalst. Lijken getallen te rond, of zijn ze gelijk over verschillende charges, stel dan vragen.',
-        'Een materiaalverwisseling (mix-up) komt vaak voor en is onzichtbaar: C45 en 42CrMo4 zien er hetzelfde uit, net als 304 en 316. PMI (positive material identification) controleert de legering ter plekke, vaak met een handheld XRF-analyser, een pistool dat in seconden de elementen leest.\n\nXRF ziet chroom, nikkel en molybdeen goed, maar lichte elementen zoals koolstof slecht; vonkspectrometrie (OES) kan koolstof meten. XRF onderscheidt dus 304 van 316, maar geen laag- van middelkoolstofstaal.',
-        'Wordt er een verwisseling gevonden, dan volgt de aanpak het chargenummer: elke staaf van die charge in quarantaine, nagaan welke onderdelen er al van gemaakt zijn, en de leverancier om de oorzaak vragen.\n\nExperts discussiëren over de kosten: 100% PMI op binnenkomende staven kost tijd; overslaan kost een terugroepactie. Veel fabrieken doen 100% PMI op rvs en gelegeerd staal voor kritische delen, en steekproeven elders. Een scherpe vraag: “Kun je me het chargenummer op dit onderdeel laten zien, en het certificaat erachter?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een verspaner ontvangt 40 staven 42CrMo4 veredeld, Ø60, voor aandrijfassen. Het 3.1-certificaat toont Rp0,2 760 MPa en Rm 980 MPa; de norm vraagt bij deze maat minstens 650 MPa en 900 tot 1.100 MPa. Een PMI-controle met een handheld XRF op alle 40 staven vindt 3 staven met bijna geen chroom en geen molybdeen.',
-        ask: 'Welk deel van de staven is verdacht, wat zijn het waarschijnlijk, en wat doe je?',
-        reveal: '3 / 40 = 7,5% van de staven. Zonder chroom en molybdeen is het waarschijnlijk gewoon koolstofstaal zoals C45, dat XRF op koolstof niet kan onderscheiden.\n\nZet de hele levering in quarantaine, markeer de 3 staven, kijk of er al assen uit deze levering gezaagd zijn en test die, en vraag de staalhandel hoe de staven verwisseld zijn. Het certificaat klopte voor de charge; de staven waren niet allemaal van die charge.',
-      },
     },
     // Onderwerp: Vermoeiing en breuk
     {
