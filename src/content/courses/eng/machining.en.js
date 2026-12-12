@@ -113,10 +113,10 @@ export default {
           why: 'On a lathe the part spins and the cutting tool moves along it. In milling it is the other way round.',
         },
         {
-          q: 'A turned part takes ten minutes of machining, but then sits for days at a heat treater and in transport. The customer wants it sooner. Where do you look for gains first?',
-          options: ['In a faster tool and a higher cutting speed on the lathe', 'In the hardening, transport and waiting, because that is where the lead time sits', 'In grinding the first piece on the lathe', 'In a shorter cycle time of the machining itself'],
-          answer: 'In the hardening, transport and waiting, because that is where the lead time sits',
-          why: 'Machining time and lead time are not the same thing. If nearly all the calendar time sits in hardening, transport and waiting, faster machines win very little.',
+          q: 'A shaft drawing asks only for ±0.1 mm on its main diameter, and has no bearing seat. A colleague wants it ground to be safe. What do you say?',
+          options: ['Grinding is more accurate, so the safe choice is to grind the whole shaft', 'Grinding is only possible on shafts that have been hardened first', 'Turning already holds that tolerance, so grinding only adds time and cost', 'Grinding is quicker than turning, so it saves machine time'],
+          answer: 'Turning already holds that tolerance, so grinding only adds time and cost',
+          why: 'Turning holds about ±0.02 mm, far inside ±0.1. Grinding is slow and needs its own machine, so it is used only where the drawing demands it.',
         },
       ],
       practice: [
@@ -259,13 +259,13 @@ export default {
         },
         {
           q: 'Which cutting parameter affects tool wear the most?',
-          options: ['Depth of cut', 'Cutting speed', 'Feed', 'Coolant colour'],
+          options: ['Depth of cut', 'Cutting speed', 'Feed', 'Length of the cut'],
           answer: 'Cutting speed',
           why: 'Speed drives the heat at the edge, and heat drives wear.',
         },
         {
           q: 'What happens to the surface finish when you raise the feed?',
-          options: ['It gets smoother', 'Nothing changes', 'It gets rougher', 'It depends only on the speed'],
+          options: ['It gets smoother', 'Nothing changes', 'It gets rougher', 'It depends on the speed, nothing else'],
           answer: 'It gets rougher',
           why: 'A bigger feed leaves wider, deeper tool marks.',
         },
@@ -276,10 +276,10 @@ export default {
           why: 'Without knowing who chose the values and when they were last tested, you cannot compare them with the catalogue. The other questions say nothing about the values themselves.',
         },
         {
-          q: 'On a lathe the inserts are used up every day. The planner wants shorter cycles. What is the most sensible proposal?',
-          options: ['Raise the cutting speed, because cutting faster finishes sooner', 'More feed on roughing and leave the cutting speed alone', 'More feed on the finishing pass, because most of the time goes there', 'Buy a more expensive insert and leave the values alone'],
-          answer: 'More feed on roughing and leave the cutting speed alone',
-          why: 'Speed costs the most tool life, so the inserts would be used up even faster. More feed on roughing takes time off the cycle without losing much tool life.',
+          q: 'Why do shops often take a separate finishing pass after the roughing passes?',
+          options: ['One pass cannot reach the right size, because the tool has to cool down in between', 'Roughing takes off most of the metal quickly; a gentler pass then gives the size and surface', 'A finishing pass at a higher feed gives a smoother surface than roughing does', 'The first pass cuts to the right size, and the second cleans the chips off'],
+          answer: 'Roughing takes off most of the metal quickly; a gentler pass then gives the size and surface',
+          why: 'Roughing runs hard to remove metal fast and leaves a rough surface. A separate gentler pass at a low feed then gives the final size and surface without that load on the part.',
         },
       ],
       practice: [
@@ -410,21 +410,21 @@ export default {
         },
         {
           q: 'A Ø20 shaft sticks 160 mm out of the chuck. What does it need by the rule of thumb?',
-          options: ['Nothing, that is short enough', 'The tailstock, and at this length a steady rest as well', 'Just more clamping force in the chuck', 'A higher cutting speed'],
-          answer: 'The tailstock, and at this length a steady rest as well',
+          options: ['Nothing, that is short enough', 'The tailstock, and a steady rest too', 'Just more clamping force in the chuck', 'A higher cutting speed'],
+          answer: 'The tailstock, and a steady rest too',
           why: '160 / 20 = 8 × D: above the roughly 3 × D for the tailstock, and above the roughly 6 × D where a steady rest is added.',
         },
         {
           q: 'While finish turning, long chip strings wrap around the part. What do you try first?',
-          options: ['Cut the cutting speed sharply', 'More coolant', 'A finishing chip breaker, or a bit more depth of cut or feed', 'A larger nose radius'],
-          answer: 'A finishing chip breaker, or a bit more depth of cut or feed',
+          options: ['Lower the cutting speed a lot, so the chips get shorter', 'Flood the cut with much more coolant to wash the strings away', 'A finishing chip breaker, or slightly more depth of cut or feed', 'A larger nose radius, so the chip curls more'],
+          answer: 'A finishing chip breaker, or slightly more depth of cut or feed',
           why: 'Long chips mean you are below the working window of the chip breaker. A larger nose radius makes it worse.',
         },
         {
-          q: 'A shaft is slender and sticks out far. The surface has to be smoother and the setting is just too rough. What do you choose?',
-          options: ['A much bigger corner radius on the shaft, because that makes the grooves shallower', 'A greater depth of cut, because that supports the part', 'A smaller feed, because a bigger corner radius pushes harder and causes chatter on a slender shaft', 'A higher cutting speed, because that makes the grooves finer'],
-          answer: 'A smaller feed, because a bigger corner radius pushes harder and causes chatter on a slender shaft',
-          why: 'On a slender shaft a bigger corner radius presses harder on the part and so risks vibration. Less feed makes the surface smoother without that risk.',
+          q: 'A shop calculates a theoretical Ra of 1.0 µm for a finishing cut, then measures 1.8 µm on the part. What is the most sensible reaction?',
+          options: ['The formula is wrong, so nobody should use it', 'Normal: the formula assumes a sharp insert and a rigid setup', 'The measuring device must be wrong, because real Ra cannot be above the theory', 'The feed must have been set at double the programmed value'],
+          answer: 'Normal: the formula assumes a sharp insert and a rigid setup',
+          why: 'The formula gives the best case: a sharp insert in a rigid setup. Wear and vibration push the real value up, in practice to about twice the theory.',
         },
       ],
       practice: [
@@ -474,8 +474,8 @@ export default {
       pre: [
         {
           q: 'A flange is turned on a lathe today, and then gets its bolt holes on a milling machine. What is the biggest gain if one machine does both?',
-          options: ['The machine is cheaper', 'No second setup: less waiting, fewer changeovers, and the holes sit exactly right relative to the turned features', 'You no longer need a CNC program', 'The tools last longer'],
-          answer: 'No second setup: less waiting, fewer changeovers, and the holes sit exactly right relative to the turned features',
+          options: ['A lower hour rate, because one machine is simpler', 'One setup: less waiting, and the holes sit true to the turned part', 'No CNC program is needed for the second operation', 'The tools last longer when they stay in one machine'],
+          answer: 'One setup: less waiting, and the holes sit true to the turned part',
           why: 'Every time a part is clamped again it costs time and shifts a little. In one setup everything stays on the same reference.',
         },
       ],
@@ -553,14 +553,14 @@ export default {
       recall: [
         {
           q: 'What makes a turn-mill centre different from a plain CNC lathe?',
-          options: ['The part stands still and the tool spins around', 'It needs no main spindle for the turning', 'The turret holds driven tools: cutters and drills with their own motor', 'It can make threads, but nothing else'],
-          answer: 'The turret holds driven tools: cutters and drills with their own motor',
+          options: ['The part stands still and the tool spins around it', 'The main spindle turns much faster than on a plain lathe', 'The turret holds driven tools: cutters and drills with a motor', 'It has a second turret that works faster than a plain lathe'],
+          answer: 'The turret holds driven tools: cutters and drills with a motor',
           why: 'The turret carries tools with their own motor. That lets the machine mill and drill while the part stays in the spindle.',
         },
         {
           q: 'What does the C-axis do on a turn-mill centre?',
-          options: ['It moves the tool up and down', 'It sets the main spindle at a controlled angle, so driven tools can drill and mill all around', 'It changes the tool', 'It pushes the bar forward'],
-          answer: 'It sets the main spindle at a controlled angle, so driven tools can drill and mill all around',
+          options: ['It moves the tool sideways above the centre line', 'It stops the spindle at a set angle for driven tools', 'It pushes the bar forward into the spindle', 'It clamps the part in the spindle'],
+          answer: 'It stops the spindle at a set angle for driven tools',
           why: 'Without a C-axis the spindle only spins freely. With one you can stop it at an angle and put holes or flats at fixed places around the part.',
         },
         {
@@ -576,10 +576,10 @@ export default {
           why: 'The higher hourly rate can only be judged against what the second clamping costs now in waiting and scrap. The other questions are not about the cost of the hand-over.',
         },
         {
-          q: 'A turn-mill centre runs half of its hours unmanned. How does that change the comparison with two machines?',
-          options: ['Nothing, the hourly rate stays the same', 'It gets more expensive per piece, because unmanned is risky', 'The scrap goes down, but the cost per hour does not', 'The cost per hour goes down, because there is no operator in the rate then'],
-          answer: 'The cost per hour goes down, because there is no operator in the rate then',
-          why: 'Unmanned hours have no operator in the rate, so the average cost per hour goes down. That can let a more expensive machine win after all.',
+          q: 'A part must also be machined on its back side, without anyone turning it round by hand. What does the machine need?',
+          options: ['A C-axis, because it turns the part round', 'A bigger turret with more driven tools', 'A sub-spindle that takes over the part', 'A bar feeder that pushes the bar forward'],
+          answer: 'A sub-spindle that takes over the part',
+          why: 'A sub-spindle takes the part over from the main spindle, so the back side is machined without anyone turning it round. A C-axis only stops the spindle at an angle.',
         },
       ],
       practice: [
@@ -630,8 +630,8 @@ export default {
       pre: [
         {
           q: 'What makes a machining centre different from a plain milling machine?',
-          options: ['It can only make round parts', 'It is CNC-controlled and changes its own tools from a magazine', 'The part spins instead of the tool', 'It has no spindle'],
-          answer: 'It is CNC-controlled and changes its own tools from a magazine',
+          options: ['It is smaller and cheaper, made for light work', 'It is CNC-controlled and swaps its own tools from a magazine', 'The part spins while the tool stays in place', 'It has no spindle, because the table does the cutting'],
+          answer: 'It is CNC-controlled and swaps its own tools from a magazine',
           why: 'A machining centre is a CNC milling machine with an automatic tool changer. So one program can face, mill pockets, drill and tap without anyone stepping in.',
         },
       ],
@@ -709,7 +709,7 @@ export default {
         },
         {
           q: 'What does the Z-axis do on a vertical machining centre?',
-          options: ['Table left-right', 'Table front-back', 'Spindle up and down', 'Rotate the magazine'],
+          options: ['Table left-right', 'Table front-back', 'Spindle up and down', 'Turns the part round'],
           answer: 'Spindle up and down',
           why: 'X and Y usually move the table; Z moves the spindle, and so the tool, up and down.',
         },
@@ -721,8 +721,8 @@ export default {
         },
         {
           q: 'A customer demands a sharp inside corner in a milled pocket. Even the smallest cutter that fits has a radius. What is the most sensible reaction?',
-          options: ['Say it can be done with a bigger cutter if you just mill slower', 'Make the pocket on a lathe first', 'Ask whether a small radius is allowed, since a sharp corner needs a tiny, slow cutter or spark erosion', 'Leave the corner out of the drawing and just mill it'],
-          answer: 'Ask whether a small radius is allowed, since a sharp corner needs a tiny, slow cutter or spark erosion',
+          options: ['Say it can be done with a bigger cutter if you mill slower', 'Use a face mill instead, because it cuts sharp corners', 'Ask if a small radius is allowed; a sharp corner needs spark erosion', 'Skip the corner on the drawing and just mill the pocket'],
+          answer: 'Ask if a small radius is allowed; a sharp corner needs spark erosion',
           why: 'A round cutter always leaves a radius. If the customer wants it sharper, that costs a smaller, slower cutter or spark erosion, so first ask whether a radius is allowed.',
         },
       ],
@@ -839,7 +839,7 @@ export default {
       recall: [
         {
           q: 'What determines the table feed in milling?',
-          options: ['The diameter of the cutter', 'Depth of cut, width of cut and coolant', 'The material and the colour of the coating', 'The feed per tooth, the number of teeth and the spindle speed'],
+          options: ['The diameter of the cutter and the depth of the cut', 'The depth of cut, the width of cut and the coolant flow', 'The material, the coating and the length of the cutter', 'The feed per tooth, the number of teeth and the spindle speed'],
           answer: 'The feed per tooth, the number of teeth and the spindle speed',
           why: 'Each tooth takes a bite per revolution. The table feed follows from the thickness of that bite, the number of teeth and how often the cutter turns.',
         },
@@ -851,19 +851,19 @@ export default {
         },
         {
           q: 'An operator doubles a cutter’s spindle speed but leaves the table feed F the same. What happens to the feed per tooth?',
-          options: ['It doubles', 'It stays the same', 'It halves: the edge starts to rub', 'It goes to zero'],
-          answer: 'It halves: the edge starts to rub',
+          options: ['It doubles, so the chip gets thicker', 'It stays the same, since the table feed stays', 'It halves, so the edge starts to rub', 'It drops to a quarter of what it was'],
+          answer: 'It halves, so the edge starts to rub',
           why: 'fz = vf / (z × n). Twice the speed at the same vf gives half the feed per tooth.',
         },
         {
           q: 'Why do engineers work with feed per tooth, and not just with the F in the program?',
-          options: ['Because fz is the chip thickness per edge, and that decides whether the edge cuts well', 'Because the control has no F', 'Because fz is always 0.1 mm', 'Because it does not affect cycle time'],
-          answer: 'Because fz is the chip thickness per edge, and that decides whether the edge cuts well',
+          options: ['Because fz is the chip thickness per edge, which decides whether it cuts well', 'Because the F in the program is the same on any machine', 'Because fz is a fixed number for any cutter and material', 'Because a table feed in mm/min does not affect the cycle time'],
+          answer: 'Because fz is the chip thickness per edge, which decides whether it cuts well',
           why: 'F depends on speed and number of teeth; fz is what the edge actually feels, and what the supplier specifies.',
         },
         {
           q: 'A programmer doubles the table feed to save time and leaves the spindle speed alone. What happens to the feed per tooth?',
-          options: ['It halves, the cutter scrapes', 'It stays the same, because the spindle speed has not changed', 'It doubles, and a chip that is too thick can break the cutting edge', 'That depends on the diameter of the cutter'],
+          options: ['It halves, so the cutter starts to scrape', 'It stays the same, because the spindle speed has not changed', 'It doubles, and a chip that is too thick can break the cutting edge', 'That depends on the diameter of the cutter'],
           answer: 'It doubles, and a chip that is too thick can break the cutting edge',
           why: 'The feed per tooth is the table feed divided by the number of teeth times the spindle speed. Double the table feed at the same speed is double the feed per tooth, and that can be too much for the cutting edge.',
         },
@@ -931,7 +931,7 @@ export default {
             'In climb milling the tooth starts thick, where it cuts at once. In conventional milling it first rubs over the surface before it bites, and that gives heat and wear.',
           ],
           simpler: [
-            'Think of cutting paper. The scissors take the paper straight away at full thickness and cut. Slide the paper along the blade beforehand and it only rubs. Climb milling bites thick straight away, conventional milling rubs at the start.',
+            'Think of cutting a tomato. Press the sharp knife straight down on the skin and it bites at once; drag it flat over the skin first and it only slides and squashes until it catches. Climb milling bites thick straight away, conventional milling rubs first.',
           ],
           ask: ['r1', 'r3', 'c0'],
         },
@@ -989,27 +989,27 @@ export default {
         },
         {
           q: 'What marks climb milling?',
-          options: ['The tooth starts at zero chip thickness and ends thick', 'The tooth starts thick and ends thin', 'The cutter does not spin', 'It only works on a lathe'],
+          options: ['The tooth starts at zero chip thickness and ends thick', 'The tooth starts thick and ends thin', 'The cutter does not spin', 'It works on a lathe, not on a mill'],
           answer: 'The tooth starts thick and ends thin',
           why: 'Climb: thick in, thin out. That means less rubbing on entry, less heat and a better surface.',
         },
         {
           q: 'Why does trochoidal milling use a small width of cut?',
-          options: ['To make the program shorter', 'Because the machine cannot handle a large width of cut', 'To save coolant', 'So heat and force stay low and you can use the full cutting length at high feed'],
-          answer: 'So heat and force stay low and you can use the full cutting length at high feed',
+          options: ['To keep the program shorter and the machine simpler', 'Because the machine cannot handle a larger width of cut', 'To save coolant and make the chips easier to collect', 'Heat and force stay low, so the whole edge can cut at high feed'],
+          answer: 'Heat and force stay low, so the whole edge can cut at high feed',
           why: 'Each tooth cuts only briefly, so it cools between bites. That lets you cut deep and fast.',
         },
         {
           q: 'When do you still choose conventional milling on purpose?',
-          options: ['On an older machine with play in the table drive', 'Always in aluminium', 'For every finishing pass', 'Never, it is forbidden'],
+          options: ['On an older machine with play in the table drive', 'In aluminium, because the chips are soft', 'On a finishing pass, because it gives a finer surface', 'On a modern CNC machine, because it is stiffer'],
           answer: 'On an older machine with play in the table drive',
           why: 'Climb milling pulls the table forward; with play in the drive it can jerk. Modern CNC machines have almost no such play.',
         },
         {
-          q: 'For a trochoidal path with a small width of cut, a programmer copies the feed per tooth straight from the catalogue. The cutter scrapes and wears fast. What is the cause?',
-          options: ['The program is too short for this path', 'The cutter turns the wrong way round', 'The machine has too little power for the cut', 'The real chip is thinner than the feed per tooth, because of chip thinning'],
-          answer: 'The real chip is thinner than the feed per tooth, because of chip thinning',
-          why: 'With a small width of cut the real chip is thinner than the feed per tooth. Without a correction the cutter scrapes; the other causes do not fit this picture.',
+          q: 'A supplier says trochoidal milling is twice as fast, because the table feed in the program doubles. Which number do you ask for to check that?',
+          options: ['The number of teeth and the diameter of the cutter', 'The length of the program in lines of code', 'The metal removed per minute, in cm³ per minute', 'The top speed of the machine’s axes'],
+          answer: 'The metal removed per minute, in cm³ per minute',
+          why: 'On a narrow path the cutter takes only a thin strip, so a higher table feed does not have to mean more metal. The volume per minute combines depth, width and feed, so it shows whether the new approach really removes more.',
         },
       ],
       practice: [
@@ -1059,8 +1059,8 @@ export default {
       pre: [
         {
           q: 'A block must be machined on five sides. On a three-axis machine the cutter only reaches the top. How many times must the block be re-clamped at least?',
-          options: ['Not once', 'Once', 'Four times: each side must face up once', 'Twenty times'],
-          answer: 'Four times: each side must face up once',
+          options: ['Not once', 'Once', 'Four times', 'Twice'],
+          answer: 'Four times',
           why: 'Five sides, and each setup reaches one of them: the first setup plus four re-clamps.',
         },
       ],
@@ -1127,14 +1127,14 @@ export default {
       recall: [
         {
           q: 'A housing goes from four clampings to one. Where is the gain mainly?',
-          options: ['In a higher cutting speed of the cutter itself', 'In less re-clamping, and less chance of position errors between sides', 'In cheaper clamping on a three-axis machine', 'In a smaller spindle that needs less power'],
-          answer: 'In less re-clamping, and less chance of position errors between sides',
+          options: ['A higher cutting speed of the cutter itself', 'Fewer re-clampings and fewer position errors between sides', 'Cheaper clamping than on a three-axis machine', 'A smaller spindle that needs less power'],
+          answer: 'Fewer re-clampings and fewer position errors between sides',
           why: 'Each clamping that goes saves set-up time and handling per piece, and removes a chance of a position error between features on different sides.',
         },
         {
           q: 'What does 3+2 machining mean?',
-          options: ['Three machines and two operators', 'All five axes move at once', 'The part tilts to a fixed angle, and then you mill with X, Y and Z', 'Three tools and two setups'],
-          answer: 'The part tilts to a fixed angle, and then you mill with X, Y and Z',
+          options: ['Three tools that cut in two passes', 'The five axes move at the same time while cutting', 'The part tilts to a fixed angle, then you mill with X, Y and Z', 'Three setups on a machine with two spindles'],
+          answer: 'The part tilts to a fixed angle, then you mill with X, Y and Z',
           why: 'Two rotary axes set the angle, three linear axes mill. The rotary axes stay locked while milling.',
         },
         {
@@ -1145,14 +1145,14 @@ export default {
         },
         {
           q: 'Why do dimensions between two sides get more accurate when the part stays in one setup?',
-          options: ['Because the machine is faster', 'Because the tool is sharper', 'Because the cooling is better', 'Because every re-clamp adds a small position error'],
+          options: ['Because the machine cuts faster in one setup', 'Because the tool stays sharper in one setup', 'Because the cooling reaches every side better', 'Because every re-clamp adds a small position error'],
           answer: 'Because every re-clamp adds a small position error',
           why: 'In one setup all features share the same zero point; with re-clamping every small shift adds up.',
         },
         {
           q: 'A company bought a five-axis machine but runs almost everything as 3+2. Which question do you ask?',
-          options: ['How many clampings do we save, and do we actually use simultaneous motion?', 'Why do we not run everything simultaneously?', 'Should we not sell the machine?', 'Which operator likes the machine most?'],
-          answer: 'How many clampings do we save, and do we actually use simultaneous motion?',
+          options: ['How many clampings do we save, and do we use simultaneous motion?', 'Why do we not simply run everything simultaneously?', 'Which supplier offers the cheapest five-axis machine today?', 'Which operator can programme the most complicated parts?'],
+          answer: 'How many clampings do we save, and do we use simultaneous motion?',
           why: 'The good question puts the gain from fewer clampings next to the real use of simultaneous motion. The other questions assume an outcome or are not about costs and benefits.',
         },
       ],
@@ -1218,7 +1218,7 @@ export default {
             'Two cutting edges on the tip cut together in a cone shape, and the spirals carry the chips out. That makes the drill a complete tool for a round hole.',
           ],
           simpler: [
-            'Think of a corkscrew. The turning spiral screws into the cork and brings the bored material up along the grooves. A twist drill works like this, with cutting edges at the tip.',
+            'Think of a water screw, the spiral that lifts water out of a ditch. The turning spiral carries the water upwards along its grooves. A twist drill carries chips out along its grooves in the same way, while the cutting edges at the tip do the cutting.',
           ],
           ask: ['r2'],
         },
@@ -1285,8 +1285,8 @@ export default {
         },
         {
           q: 'Why do you use a centre drill or spot drill before drilling?',
-          options: ['To make the hole deeper', 'So the twist drill does not wander when it starts cutting', 'To save coolant', 'Because the drill would otherwise get too hot'],
-          answer: 'So the twist drill does not wander when it starts cutting',
+          options: ['To make the hole a little deeper', 'So the twist drill does not wander at the start', 'To use less coolant on the first pass', 'Because the drill would otherwise get too hot'],
+          answer: 'So the twist drill does not wander at the start',
           why: 'The dimple gives the drill’s tip a place straight away, so it does not slide sideways.',
         },
         {
@@ -1296,15 +1296,15 @@ export default {
           why: '118° is the common point for ordinary HSS drills: a good balance between tool life and stable drilling.',
         },
         {
-          q: 'On a drawing, an Ø10 hole has a tolerance of 0 to +0.015 mm. Is drilling alone enough?',
-          options: ['Yes, an Ø10 drill makes exactly Ø10', 'Yes, as long as you drill slowly', 'No, such a hole must always be ground', 'No, a drilled hole is too inaccurate; a second operation follows, such as reaming'],
-          answer: 'No, a drilled hole is too inaccurate; a second operation follows, such as reaming',
-          why: 'A drilled hole comes out a few hundredths oversize, more than the whole 0.015 mm tolerance.',
+          q: 'On a drawing, an Ø10 hole has a tolerance of 0 to +0.015 mm. Is a plain drill alone enough?',
+          options: ['Yes, an Ø10 drill makes a hole of Ø10', 'Yes, if the drill is sharp and the speed is right', 'No, such a hole needs a bigger drill and a slower feed', 'No: the hole comes out too rough, so a reamer or similar follows'],
+          answer: 'No: the hole comes out too rough, so a reamer or similar follows',
+          why: 'A drilled hole comes out a few hundredths to a tenth oversize, more than the whole 0.015 mm tolerance.',
         },
         {
           q: 'One order has just a few holes, another thousands. Why does an expensive carbide drill pay off sooner on the big order?',
-          options: ['Because carbide drills much more accurately than HSS', 'The time saved per hole adds up over many holes against the higher price of the drill', 'Because HSS is no longer allowed on big orders', 'Because carbide needs no centre drill or spot drill'],
-          answer: 'The time saved per hole adds up over many holes against the higher price of the drill',
+          options: ['Because carbide drills much more accurately than HSS', 'The time saved per hole adds up, against a higher drill price', 'Because HSS drills cannot be used above a certain batch size', 'Because carbide needs no centre drill or spot drill'],
+          answer: 'The time saved per hole adds up, against a higher drill price',
           why: 'A carbide drill is expensive but drills much faster. With a few holes you do not earn the price back, with thousands you do.',
         },
       ],
@@ -1356,8 +1356,8 @@ export default {
       pre: [
         {
           q: 'A drawing says “Ø10 H7” next to a hole. What does H7 mean?',
-          options: ['The hole must be 7 mm deep', 'The hardness of the material', 'A tolerance class: the hole may be between 10.000 and 10.015 mm', 'Seven holes of Ø10'],
-          answer: 'A tolerance class: the hole may be between 10.000 and 10.015 mm',
+          options: ['The hole must be 7 mm deep, with a small margin', 'The hardness class of the material around the hole', 'A tolerance class: the hole may measure 10.000 to 10.015 mm', 'A pattern of seven holes of Ø10'],
+          answer: 'A tolerance class: the hole may measure 10.000 to 10.015 mm',
           why: 'H7 is a tolerance class from the ISO 286 standard. At Ø10 it means: no smaller than 10.000 and no larger than 10.015 mm.',
         },
       ],
@@ -1446,21 +1446,21 @@ export default {
         },
         {
           q: 'How do you make an Ø40 H7 fitted hole for a bearing in a housing?',
-          options: ['With a tap', 'Pre-drill and bore it with an adjustable boring head', 'With an Ø40 twist drill', 'With a centre drill'],
+          options: ['With a tap, because it cuts a precise hole', 'Pre-drill and bore it with an adjustable boring head', 'With an Ø40 twist drill at a low speed', 'With a spot drill and a good coolant flow'],
           answer: 'Pre-drill and bore it with an adjustable boring head',
           why: 'A big drill is too inaccurate for 0.025 mm. A boring head opens up the hole with a finely adjustable edge.',
         },
         {
           q: 'What is a fit?',
-          options: ['A kind of drill', 'The depth of a hole', 'The combination of hole and shaft tolerances, which decides whether the part slides or stays put', 'A measuring instrument'],
-          answer: 'The combination of hole and shaft tolerances, which decides whether the part slides or stays put',
+          options: ['The tolerance of the hole alone, such as H7', 'The range of sizes one drill can make', 'Hole and shaft tolerances together: they decide slide or press', 'The clamping of a part for drilling'],
+          answer: 'Hole and shaft tolerances together: they decide slide or press',
           why: 'H7/g6 slides, H7/p6 has to be pressed in. The two codes together make the fit.',
         },
         {
-          q: 'An H7 hole of Ø20 has to be made. Why do you drill slightly under Ø20?',
-          options: ['Because a Ø20 drill does not fit in the magazine', 'Because the hole would otherwise end up too small', 'Because the drill would otherwise get too hot', 'Because the reamer then takes off the last 0.1 to 0.3 mm on the diameter'],
-          answer: 'Because the reamer then takes off the last 0.1 to 0.3 mm on the diameter',
-          why: 'A drill makes the hole a few hundredths too big. Drill slightly under and the reamer takes off the last tenths, so the hole comes out right on size.',
+          q: 'A pin has to slide freely into a hole and come out again easily. Which fit do you choose?',
+          options: ['An interference fit, such as H7/p6', 'A fit tighter than H7/p6, to be safe', 'Any fit will do, because the reamer sets the size', 'A clearance fit, such as H7/g6'],
+          answer: 'A clearance fit, such as H7/g6',
+          why: 'A clearance fit leaves the pin a little smaller than the hole, so it slides. An interference fit makes the pin slightly thicker than the hole, so it must be pressed in and then stays put.',
         },
       ],
       practice: [
@@ -1511,8 +1511,8 @@ export default {
       pre: [
         {
           q: 'Why is a hole 20 mm deep at Ø2 much harder than a hole 20 mm deep at Ø20?',
-          options: ['Because thin drills are more expensive', 'Because the machine has to slow down', 'Because the coolant is thinner', 'Because the thin hole is 10 times as deep as its diameter, and the chips can hardly get out'],
-          answer: 'Because the thin hole is 10 times as deep as its diameter, and the chips can hardly get out',
+          options: ['Because thin drills cost more and the machine must slow down', 'Because the coolant is thinner in small holes', 'Because the spindle has to turn slower for thin drills', 'The thin hole is ten times as deep as wide, so chips cannot escape'],
+          answer: 'The thin hole is ten times as deep as wide, so chips cannot escape',
           why: '20 / 2 = 10 × D against 20 / 20 = 1 × D. The ratio of depth to diameter decides, not the depth itself.',
         },
       ],
@@ -1541,7 +1541,7 @@ export default {
             'Retracting takes the drill out of the hole, so the chips can fall out of the flutes. Through-spindle coolant instead pushes them out under pressure, without the drill having to stop.',
           ],
           simpler: [
-            'Think of a spade in a deep hole in the garden. Each time the spade is full, you lift it out to empty the earth, and that takes time. With a suction hose that sucks the earth away straight away, you do not have to stop.',
+            'Think of a mop. After every stretch you stop to rinse it, and that costs time. A mop that cleans itself while you keep going saves all the stopping. Pecking is the stop-and-rinse; coolant through the spindle keeps rinsing as you go.',
           ],
           ask: ['r0', 'r2', 'c0'],
         },
@@ -1584,20 +1584,20 @@ export default {
           why: 'During every retraction the drill does not cut. A deep hole needs many pecks, and all that standing still adds up.',
         },
         {
-          q: 'Which number decides the approach for a deep hole?',
-          options: ['Depth divided by diameter (L/D)', 'The diameter alone', 'The hardness of the drill', 'The number of holes per part'],
-          answer: 'Depth divided by diameter (L/D)',
-          why: 'At a high L/D the chips can no longer get out. That is why suppliers talk in “× D”.',
+          q: 'A hole is 4 × D deep. What does an ordinary twist drill usually need?',
+          options: ['Nothing special: it goes through in one go', 'A gun drill, because 4 × D is already deep-hole drilling', 'Pecking in small steps, because chips jam from 2 × D', 'A reamer first, to open the hole before drilling'],
+          answer: 'Nothing special: it goes through in one go',
+          why: 'Up to about 3 to 5 × D the flutes can still carry the chips out, so an ordinary twist drill goes through in one go. Beyond that the chips jam, which is where pecking and coolant come in.',
         },
         {
           q: 'What is the main job of through-spindle coolant in deep drilling?',
-          options: ['Keeping the part clean for measuring', 'Preventing rust', 'Cooling the tip and flushing the chips out of the hole', 'Raising the spindle speed'],
+          options: ['Keeping the machine table clean after the cut', 'Letting the drill run at a higher cutting speed', 'Cooling the tip and flushing the chips out of the hole', 'Lowering the load on the spindle bearings'],
           answer: 'Cooling the tip and flushing the chips out of the hole',
           why: 'The pressure pushes the fluid all the way to the tip and the chips out along the flutes.',
         },
         {
           q: 'A hole must be 40 × D deep and very straight. What do you think of?',
-          options: ['A longer twist drill without pecking', 'A gun drill with high-pressure coolant', 'A centre drill', 'A reamer'],
+          options: ['A longer twist drill without pecking', 'A gun drill with high-pressure coolant', 'A carbide twist drill with extra feed', 'A centre drill followed by a reamer'],
           answer: 'A gun drill with high-pressure coolant',
           why: '40 × D is beyond what most twist drills reach; a gun drill is made for very deep, straight holes.',
         },
@@ -1727,9 +1727,9 @@ export default {
           title: 'A pump cover',
           example: {
             kind: 'faded',
-            text: 'A pump cover has four bolt holes with position Ø0.1 relative to A, B and C. The CMM measures hole 3 at dx = 0.024 mm and dy = 0.032 mm.\n\nIn the morning all holes were within a position of 0.03. In the afternoon they all shift the same way.',
-            ask: 'What is the position of hole 3, how much of the tolerance is that, and what does the pattern tell you?',
-            reveal: '√(0.024² + 0.032²) = √(0.000576 + 0.001024) = √0.0016 = 0.04 mm from the exact place; position 2 × 0.04 = 0.08. Still good, but 80% of the tolerance is used up.\n\nAll holes shifting the same way over the day point to heat: the machine grows as it warms up. Ask whether a warm-up program runs, whether the machine compensates for heat, and whether a probing cycle, the machine touching the part with a probe, can correct the zero point in between.',
+            text: 'A pump cover has four bolt holes with position Ø0.1 relative to A, B and C. The CMM reports that hole 3 lies 0.04 mm from the exact place: a distance, not yet a position.\n\nIn the morning all holes were within a position of 0.03. In the afternoon they all shift the same way.',
+            ask: 'Is hole 3 still good, how much of the tolerance is used, and what does the pattern tell you?',
+            reveal: 'The position is twice the distance: 2 × 0.04 = 0.08 mm. Still good, but 80% of the tolerance is used up.\n\nAll holes shifting the same way over the day point to heat: the machine grows as it warms up. Ask whether a warm-up program runs, whether the machine compensates for heat, and whether a probing cycle, the machine touching the part with a probe, can correct the zero point in between.',
           },
           ask: ['r5'],
         },
@@ -1744,8 +1744,8 @@ export default {
         },
         {
           q: 'What does a position tolerance of Ø0.1 mean?',
-          options: ['The hole may be 0.1 mm larger', 'The hole may be 0.1 mm deeper', 'The axis of the hole must lie inside a cylinder of Ø0.1 around the exact place', 'The hole may shift 0.1 mm in every direction'],
-          answer: 'The axis of the hole must lie inside a cylinder of Ø0.1 around the exact place',
+          options: ['The hole may be 0.1 mm larger than its nominal size', 'The hole may be 0.1 mm deeper than the drawing says', 'The hole axis must lie within a Ø0.1 cylinder around the exact place', 'The hole may shift 0.1 mm in any direction'],
+          answer: 'The hole axis must lie within a Ø0.1 cylinder around the exact place',
           why: 'The tolerance is a diameter: the centre may lie at most 0.05 mm from the exact place, in any direction.',
         },
         {
@@ -1755,15 +1755,15 @@ export default {
           why: 'A slow, equal shift of all holes fits heat; a worn drill rather gives size and surface problems.',
         },
         {
-          q: 'A CMM report gives a distance of 0.06 mm from the exact place, against a position tolerance of Ø0.1. Good or bad?',
-          options: ['Good, 0.06 is less than 0.1', 'Good, position does not count for bolt holes', 'You cannot tell without the size', 'Bad: as a diameter that is 0.12, more than 0.1'],
-          answer: 'Bad: as a diameter that is 0.12, more than 0.1',
-          why: 'The position is 2 × the distance: 2 × 0.06 = 0.12, outside Ø0.1.',
+          q: 'A CMM report gives a distance of 0.07 mm from the exact place, against a position tolerance of Ø0.1. Good or bad?',
+          options: ['Good, 0.07 mm is below the 0.1 tolerance', 'Good, position does not count for bolt holes', 'You cannot tell without knowing the hole size', 'Bad: as a diameter that is 0.14, more than 0.1'],
+          answer: 'Bad: as a diameter that is 0.14, more than 0.1',
+          why: 'The position is 2 × the distance: 2 × 0.07 = 0.14, outside Ø0.1.',
         },
         {
           q: 'A hole sits just outside the position tolerance. Which question gives the manager the most?',
-          options: ['Who last sharpened the drill for this hole?', 'Why is the position tolerance not simply much bigger?', 'What does a new CMM with a better probe cost?', 'How much of the tolerance do we use, and do the holes move with the heat?'],
-          answer: 'How much of the tolerance do we use, and do the holes move with the heat?',
+          options: ['Who last sharpened the drill for this hole, and when?', 'Why is the position tolerance not simply much bigger?', 'What does a new CMM with a better probe cost?', 'How much of the tolerance do we use, and do the holes move with heat?'],
+          answer: 'How much of the tolerance do we use, and do the holes move with heat?',
           why: 'That question points to the room in the process and to heat as a cause. The other questions look for someone to blame or for another tolerance, but do not tackle the cause.',
         },
         {
@@ -1815,8 +1815,8 @@ export default {
       pre: [
         {
           q: 'After a setup (changing a machine over to a new job), why does the setter, the person who prepares the machine, measure the first part before the batch runs?',
-          options: ['It’s only a customer requirement', 'To warm up the machine', 'To train the operator', 'Because one wrong setting, tool or program line can scrap the whole batch'],
-          answer: 'Because one wrong setting, tool or program line can scrap the whole batch',
+          options: ['It is mostly a customer requirement and not a real need', 'To check that the machine has enough coolant for the batch', 'To let the operator learn the program on the first part', 'One wrong setting, tool or program line can scrap the whole batch'],
+          answer: 'One wrong setting, tool or program line can scrap the whole batch',
           why: 'A machine repeats exactly what it was told. One wrong number in a setup repeats on every part until someone checks.',
         },
       ],
@@ -1894,10 +1894,10 @@ export default {
       said: 'What engineers say: “First-off is good, release the batch. But double-check the tool length on T5 next time, that’s the second typo this month.”',
       recall: [
         {
-          q: 'Why do you measure the first piece in full before the series runs?',
-          options: ['Because the customer wants to assess the first piece', 'Because a new program often contains errors in the control', 'Because an error repeats on every part, so you lose at most one part', 'To warm up the machine before the series'],
-          answer: 'Because an error repeats on every part, so you lose at most one part',
-          why: 'A wrong setting or offset carries through to every part. If you find it at part 1, the damage is one part instead of the whole series.',
+          q: 'In the middle of a batch a setter changes a worn tool for a new one of the same type. What does a careful shop do with the next part?',
+          options: ['Nothing special, as the tool is the same type', 'Measure the last part of the batch', 'Measure it in full before the batch carries on', 'Reset the work offset G54 and start again'],
+          answer: 'Measure it in full before the batch carries on',
+          why: 'A new tool can sit a little differently, and its length is entered by hand. After every tool change the first part is measured in full, so an error costs one part instead of the rest of the batch.',
         },
         {
           q: 'What does G54 tell the machine?',
@@ -1918,16 +1918,16 @@ export default {
           why: 'Offsets are measured and typed in by hand at every setup; proven programs are usually right.',
         },
         {
-          q: 'A setter corrects a program on the control, but does not change the CAM file. What probably happens at the next repeat order?',
-          options: ['The old error comes back, because the program comes from CAM again', 'Nothing, the control remembers the fix and the next order is fine', 'The control gives an alarm because the versions are not the same', 'The spindle runs faster because the program gets shorter'],
-          answer: 'The old error comes back, because the program comes from CAM again',
-          why: 'The fix was only in the machine. If the program is loaded again from the CAM file, it is gone.',
+          q: 'A manager asks how to judge the crash risk of a program before it runs on the machine. Which question tells most?',
+          options: ['Who wrote the program, and how long have they been programming?', 'How many lines of code does the program have?', 'Is it proven: has it run before without problems, and where is the master?', 'Which control brand will run the program?'],
+          answer: 'Is it proven: has it run before without problems, and where is the master?',
+          why: 'A program that has run before without problems has already been tested on the machine, and one master version keeps old errors from coming back. Length, author and control brand say little about the risk.',
         },
         {
-          q: 'A setter types the length of a new tool a few millimetres too short in an offset. What does the machine do?',
-          options: ['It reports an error straight away', 'It corrects that itself on the first cut', 'It stops before the part', 'It thinks the tool is shorter and goes too deep'],
-          answer: 'It thinks the tool is shorter and goes too deep',
-          why: 'The machine trusts the typed length. If it is too short, the tool goes down too far.',
+          q: 'A setter types the length of a new tool a few millimetres too long in an offset. What does the machine do?',
+          options: ['It reports an error as soon as the tool starts to move', 'It measures the tool on the first cut and corrects itself', 'It goes too deep and crashes into the part', 'It thinks the tool is longer and stops short of the part'],
+          answer: 'It thinks the tool is longer and stops short of the part',
+          why: 'The machine trusts the typed length. If it is too long, the control stops the spindle too high, so the tool cuts air or only skims the part.',
         },
       ],
       practice: [
@@ -1978,7 +1978,7 @@ export default {
       pre: [
         {
           q: 'Line N60 of a program says G01 Z-3 F150. Line N70 only says Y40. How does the tool move on line N70?',
-          options: ['As a rapid move, because no G-code is given', 'As a straight cut at feed, because G01 stays active', 'It does not move at all', 'The control stops with an alarm'],
+          options: ['As a rapid move, because no G-code is given', 'As a straight cut at feed, because G01 stays active', 'It does not move', 'The control stops with an alarm'],
           answer: 'As a straight cut at feed, because G01 stays active',
           why: 'G01 stays active until another motion code replaces it. A line with only coordinates repeats the last motion.',
         },
@@ -2036,7 +2036,7 @@ export default {
             'The tool does not guard itself. A rapid into the material therefore goes on at full speed, unless the setter sees on the first run that the distance-to-go is wrong and presses stop.',
           ],
           simpler: [
-            'Think of a traveller reading the route to a hotel on a map. At every turn they ask where they are now and where they are going. A setter reads a program in the same way.',
+            'Think of someone building flat-pack furniture. First check the parts list, then the first steps for each part, and take extra care at the steps where one wrong move splits the wood. A setter reads a new program the same way.',
           ],
           ask: ['r3', 'c1'],
         },
@@ -2060,10 +2060,10 @@ export default {
           why: 'F is the feed, in mm/min on a milling machine. The speed has the letter S and the tool the letter T.',
         },
         {
-          q: 'What does it mean that G01 is modal?',
-          options: ['It only works in manual mode', 'It stays active on the following lines until another motion code replaces it', 'It must be repeated on every line', 'It is only used on lathes'],
-          answer: 'It stays active on the following lines until another motion code replaces it',
-          why: 'Modal codes stay active; a line with only coordinates repeats the last motion.',
+          q: 'Earlier the program set G90 and G01. Now a line says G00 X50. Which of the two does it replace?',
+          options: ['G90 only, because G00 is about positions', 'G01 only: it is in the same motion group, G90 stays active', 'Both: G00 starts with a clean sheet', 'Neither: a G00 only counts for the one line'],
+          answer: 'G01 only: it is in the same motion group, G90 stays active',
+          why: 'G00 and G01 are both motion codes, so the new one replaces the old. G90 belongs to another group (the kind of coordinates) and stays active until G91 replaces it.',
         },
         {
           q: 'The control is in G91 (incremental). A line says X20. What happens?',
@@ -2078,16 +2078,16 @@ export default {
           why: 'G00 is a rapid move: if it ends inside the material, the tool goes in at full speed.',
         },
         {
-          q: 'Which code makes a block with only a Z value after a G00 cut at feed again?',
-          options: ['M03', 'G01', 'M30', 'G90'],
-          answer: 'G01',
-          why: 'G01 is the straight cut at feed and replaces the modal rapid G00. M-codes only switch parts and G90 is about the kind of coordinates.',
+          q: 'A program sets F300 on one line. Three lines later a G01 move has no F in it. At which feed does it cut?',
+          options: ['At rapid speed, because the line carries no feed word', 'At a feed the control picks from the tool table', 'At F300, because the feed stays set until it is changed', 'It does not move: a G01 without F gives an alarm'],
+          answer: 'At F300, because the feed stays set until it is changed',
+          why: 'F is modal like G01: once set it stays active until another F replaces it. A line without F therefore keeps cutting at F300.',
         },
         {
-          q: 'A program goes with G00 to Z-3 while the part lies at Z0. What is the result?',
-          options: ['The tool goes into the material at full speed', 'The machine cuts at feed down to the wanted depth', 'Nothing, because a rapid does not cut into material', 'The control gives an alarm and stops before the cut'],
-          answer: 'The tool goes into the material at full speed',
-          why: 'G00 moves as fast as the machine can and has no feed. If it ends in the material, the tool crashes into it at full speed.',
+          q: 'A line says G03 X20 Y60 R20. Compared with G02 and the same numbers, what changes?',
+          options: ['The arc runs anticlockwise instead of clockwise', 'The arc turns into a straight cut at the same feed', 'The arc is cut at rapid instead of at feed', 'The arc is machined from the other side of the part'],
+          answer: 'The arc runs anticlockwise instead of clockwise',
+          why: 'G02 cuts an arc clockwise and G03 anticlockwise, with the same end point and radius. Only the direction of travel differs.',
         },
       ],
       practice: [
@@ -2137,8 +2137,8 @@ export default {
       pre: [
         {
           q: 'A setter measures a new 10 mm end mill at 9.98 mm. Where does he enter that, so the program can stay the same?',
-          options: ['He changes every coordinate in the program', 'In the radius offset of that tool, so the control shifts the path', 'He asks the programmer for a new program', 'Nowhere, 0.02 mm never matters'],
-          answer: 'In the radius offset of that tool, so the control shifts the path',
+          options: ['He changes the coordinates in the program', 'In the radius offset of that tool, so the path shifts', 'He asks the programmer to rewrite the program', 'Nowhere: 0.02 mm is too little to matter'],
+          answer: 'In the radius offset of that tool, so the path shifts',
           why: 'The program describes the part; the tables describe the tool. The control combines them.',
         },
       ],
@@ -2228,14 +2228,14 @@ export default {
         },
         {
           q: 'Tool 5 is in the spindle, but the program calls G43 H3: the length of a tool 40 mm shorter. What happens?',
-          options: ['Nothing, the control checks it', 'The tool stops 40 mm above the part and cuts air', 'The tool goes 40 mm deeper than programmed: a crash', 'Only the spindle speed changes'],
+          options: ['Nothing, the control checks it', 'The tool stops 40 mm above the part and cuts air', 'The tool goes 40 mm deeper than programmed: a crash', 'Just the spindle speed changes'],
           answer: 'The tool goes 40 mm deeper than programmed: a crash',
           why: 'The control thinks the tool is 40 mm shorter, so it moves the spindle 40 mm further down.',
         },
         {
           q: 'Why does the programmer use cutter radius compensation (G41/G42) instead of programming the tool centre?',
-          options: ['It makes the spindle faster', 'The same program makes the right size when a tool’s real radius differs from its nominal size', 'It prevents chatter', 'The customer requires it'],
-          answer: 'The same program makes the right size when a tool’s real radius differs from its nominal size',
+          options: ['It lets the tool cut at a higher feed', 'One program stays right when the real tool radius differs', 'It stops the tool from vibrating in the corners', 'The control cannot move a path without it'],
+          answer: 'One program stays right when the real tool radius differs',
           why: 'The setter enters the real radius; the control shifts the path. No new program needed.',
         },
         {
@@ -2245,10 +2245,10 @@ export default {
           why: 'A typed number is a chance of a typing error. A device that measures the length and sends it on removes that chance.',
         },
         {
-          q: 'A cell keeps crashing because of the wrong workpiece zero, while the lengths already arrive electronically. Which step fits best?',
-          options: ['Plan more setup hours', 'Have the zero point measured by a probe in the spindle', 'Buy a heavier spindle', 'Adjust the wear offsets more often'],
-          answer: 'Have the zero point measured by a probe in the spindle',
-          why: 'The probe touches the part and sets G54 itself, so nothing is retyped. The other steps do not touch the cause.',
+          q: 'A new tool is put into the magazine in the middle of a batch. Which step catches a wrong length before the first cut?',
+          options: ['A touch probe sets the work offset G54 again', 'The first part is measured after the batch', 'A tool setter in the machine checks the length after the change', 'The cutter radius compensation is switched on'],
+          answer: 'A tool setter in the machine checks the length after the change',
+          why: 'A tool setter in the machine measures the tool after every change and updates the length by itself, so nothing is typed. A probe on the work offset or the radius offset says nothing about tool length.',
         },
       ],
       practice: [
@@ -2268,7 +2268,7 @@ export default {
           kind: 'all',
           options: ['A wrongly typed tool length', 'A wrong H number', 'A program with short line numbers', 'A tool with a sharp cutting edge', 'The wrong zero point active'],
           answers: ['A wrongly typed tool length', 'A wrong H number', 'The wrong zero point active'],
-          why: 'A wrong number in the table and a wrong zero point make the tool end up in the wrong place. Coating and chip thickness do not cause a crash.',
+          why: 'A wrong number in the table and a wrong zero point make the tool end up in the wrong place. Short line numbers and a sharp cutting edge do not move the tool anywhere.',
         },
       ],
       situation: {
@@ -2297,9 +2297,9 @@ export default {
       title: 'CAM, simulation and prove-out',
       pre: [
         {
-          q: 'A new part takes 6 hours of CAM programming in the office and 3 hours of careful first running on the machine. Which hours usually cost the most?',
-          options: ['The CAM hours, because programmers earn more', 'The machine hours, because the machine and the setter both stop producing', 'Both cost the same', 'Neither, programming is overhead'],
-          answer: 'The machine hours, because the machine and the setter both stop producing',
+          q: 'A new part takes 6 hours of CAM programming in the office and 3 hours of careful first running on the machine. Which kind of hour usually costs more per hour?',
+          options: ['An hour of CAM: programmers cost more than machines', 'An hour on the machine: it carries the machine rate plus the setter', 'They cost the same, as both are paid work', 'Neither: programming hours are overhead'],
+          answer: 'An hour on the machine: it carries the machine rate plus the setter',
           why: 'An hour on the machine costs the machine rate plus the setter, and the machine makes nothing else in that hour.',
         },
       ],
@@ -2383,19 +2383,19 @@ export default {
         },
         {
           q: 'What does a post-processor do?',
-          options: ['It measures the first part', 'It translates the CAM toolpath into the G-code of one specific machine and control', 'It simulates the machine', 'It stores the tool lengths'],
-          answer: 'It translates the CAM toolpath into the G-code of one specific machine and control',
+          options: ['It measures the first part on the machine', 'It translates the CAM toolpath into the G-code of one machine', 'It checks the program for collisions with the fixture', 'It stores the tool lengths of the machine'],
+          answer: 'It translates the CAM toolpath into the G-code of one machine',
           why: 'Each control speaks its own dialect; the post turns one toolpath into that machine’s code.',
         },
         {
           q: 'The simulation showed no collision, but the machine hit a clamp. What is the most likely cause?',
-          options: ['The control is broken', 'The fixture or clamp model in the simulation does not match reality', 'The feed was too high', 'The coolant was off'],
-          answer: 'The fixture or clamp model in the simulation does not match reality',
+          options: ['The control made a mistake while reading the program', 'The fixture or clamp in the simulation does not match reality', 'The feed in the program was set too high', 'The coolant was switched off during the move'],
+          answer: 'The fixture or clamp in the simulation does not match reality',
           why: 'A simulation checks against its models; a wrong model gives a false all-clear.',
         },
         {
           q: 'A setter fixes a program at the control, and the fix never goes back into CAM. What happens at the next repeat order?',
-          options: ['Nothing, the control remembers', 'The CAM program is posted again and the old error returns', 'The post-processor corrects it', 'The simulation catches it automatically'],
+          options: ['Nothing, the control remembers the fix', 'The CAM program is posted again and the old error returns', 'The post-processor corrects it by itself', 'The simulation catches it before the next run'],
           answer: 'The CAM program is posted again and the old error returns',
           why: 'The master is in CAM; an edit only at the machine is lost at the next post.',
         },
@@ -2458,8 +2458,8 @@ export default {
       pre: [
         {
           q: 'Why do most CNC shops cut with carbide tools rather than tool steel (HSS)?',
-          options: ['Carbide is cheaper to buy', 'Carbide stays hard when hot, so it can cut about three to four times faster', 'Carbide is easier to sharpen', 'HSS is no longer allowed'],
-          answer: 'Carbide stays hard when hot, so it can cut about three to four times faster',
+          options: ['Carbide is cheaper to buy and lasts longer in storage', 'Carbide stays hard when hot, so it cuts about three to four times faster', 'Carbide is easier to sharpen on the shop floor', 'HSS is too soft to cut any steel'],
+          answer: 'Carbide stays hard when hot, so it cuts about three to four times faster',
           why: 'In mild steel an HSS drill runs at about 20 to 30 m/min, a solid carbide drill at about 80 to 120 m/min.',
         },
       ],
@@ -2543,8 +2543,8 @@ export default {
       recall: [
         {
           q: 'Why does a setter turn a worn insert to the next edge instead of regrinding it?',
-          options: ['Grinding is forbidden by the builder of the lathe', 'Each edge is a fresh cutting edge in the same place, so the size stays the same', 'It is cheaper than buying a new insert for the machine', 'The customer wants a new cutting edge on the first part'],
-          answer: 'Each edge is a fresh cutting edge in the same place, so the size stays the same',
+          options: ['Regrinding needs a grinding machine next to every lathe', 'Each edge is a fresh cutting edge in the same place, so the size stays', 'Turning the insert saves the setter from reading the tool number', 'A ground insert has a different thickness and fits no holder'],
+          answer: 'Each edge is a fresh cutting edge in the same place, so the size stays',
           why: 'By turning, a fresh cutting edge ends up in the same place in the holder, so the size does not change and the setter does not have to correct anything.',
         },
         {
@@ -2561,12 +2561,12 @@ export default {
         },
         {
           q: 'Why are HSS tools still used for small drills and taps?',
-          options: ['They cut faster than carbide', 'They are tough and cheap, and less likely to snap', 'They never wear', 'They need no coolant'],
+          options: ['They hold their hardness better when hot', 'They are tough and cheap, and less likely to snap', 'They wear much more slowly than carbide', 'They fit a drill chuck, which carbide cannot'],
           answer: 'They are tough and cheap, and less likely to snap',
           why: 'Carbide is brittle; a thin carbide tap or drill snaps more easily when something goes wrong.',
         },
         {
-          q: 'A setter has to turn stainless steel and finds only boxes with a P grade in the cupboard. What does the setter do?',
+          q: 'A setter has to turn a whole batch of stainless steel and finds only boxes with a P grade in the cupboard. What does the setter do?',
           options: ['He uses the P grade, the insert is carbide anyway', 'He sets the cutting speed higher for the stainless steel', 'He takes an HSS insert for the tool', 'He looks for a box with a grade for stainless steel'],
           answer: 'He looks for a box with a grade for stainless steel',
           why: 'A P grade does work in stainless steel but wears fast. The grade has to match the material group, so you look for an insert for stainless steel.',
@@ -2621,9 +2621,9 @@ export default {
       pre: [
         {
           q: 'On a typical CNC-machined part, which costs more: the cutting tools that get used up, or the machine time?',
-          options: ['The cutting tools, by far', 'Machine time, by far', 'Always about equal', 'The coolant'],
+          options: ['The cutting tools, by far', 'Machine time, by far', 'About equal', 'The coolant'],
           answer: 'Machine time, by far',
-          why: 'Cutting tools are often only around 3% of the part cost; machine time is typically ten times that or more.',
+          why: 'Cutting tools are often only around 3% of the part cost; machine time is many times that.',
         },
       ],
       parts: [
@@ -2713,7 +2713,7 @@ export default {
         },
         {
           q: 'Why do shops preset tools, measuring them outside the machine?',
-          options: ['It makes the tools last longer', 'The machine keeps cutting while tools are measured elsewhere', 'Customers require it', 'It replaces the first-off check'],
+          options: ['It makes the tools wear more slowly in the cut', 'The machine keeps cutting while tools are measured elsewhere', 'Customers require tools to be measured outside the machine', 'It replaces the first-off check on the first part'],
           answer: 'The machine keeps cutting while tools are measured elsewhere',
           why: 'Measuring in the machine is lost spindle time; a presetter moves that work outside.',
         },
@@ -2724,10 +2724,10 @@ export default {
           why: 'Too lean an emulsion lubricates and protects too little.',
         },
         {
-          q: 'An operator wants to stretch the tool life of a cheap insert to save carbide. What do you weigh against each other?',
-          options: ['The price of the coolant against the price of the insert', 'The colour of the coating against the colour of the chips', 'The saving on the insert against the chance of breakage, scrap and downtime', 'The speed of the operator against the spindle speed'],
-          answer: 'The saving on the insert against the chance of breakage, scrap and downtime',
-          why: 'A stretched cutting edge breaks more often. A breakage costs scrap and machine time, and that is usually far more than the insert you save.',
+          q: 'An operator says the tool-life limit is too low, because the inserts still look fine at the limit. Which question helps most?',
+          options: ['How was the limit set, and how often does an edge break before it?', 'Which insert supplier has the longest list of grades?', 'Can the operator skip the counter on busy days?', 'Is the coolant tank big enough for a longer tool life?'],
+          answer: 'How was the limit set, and how often does an edge break before it?',
+          why: 'A limit balances wasted edge life against the risk of a breakage. Knowing how it was set, and how often an edge breaks first, shows whether it can move.',
         },
       ],
       practice: [
@@ -2850,9 +2850,9 @@ export default {
           title: 'A turning operation',
           example: {
             kind: 'faded',
-            text: 'A turning operation runs at a cutting speed of 200 m/min (the speed of the material past the edge) with a carbide insert. Tool life is 15 minutes of cutting per edge. Each part needs 0.5 minutes of cutting: 30 parts per edge. Assume n = 0.25 from the supplier’s data.\n\nThe planner wants shorter cycles and proposes 220 m/min, 10 % faster.',
-            ask: 'What tool life, and how many parts per edge, do you expect at 220 m/min?',
-            reveal: 'T2 = 15 × (200 / 220)⁴ = 15 × 0.683 = 10.2 minutes. Cutting time per part drops to 0.5 × 200 / 220 = 0.45 minutes. Parts per edge: 10.2 / 0.45 = 22.5, so about 22 instead of 30.\n\nSo 10 % more speed costs a quarter of the parts per edge. Whether that pays depends on edge cost and change time against machine time: the next level works that out.',
+            text: 'A turning operation runs at 200 m/min with a carbide insert. Tool life is 15 minutes of cutting per edge and each part needs 0.5 minutes of cutting, so one edge makes 30 parts. The supplier’s data gives n = 0.25.\n\nThe planner wants shorter cycles and proposes 220 m/min, 10 % faster. At that speed the tool life falls to about 10 minutes and the cutting time per part to about 0.45 minutes: about 22 parts per edge.',
+            ask: 'Does the 10 % extra speed pay off? What do you compare before deciding?',
+            reveal: 'Each part is about 10 % faster, but one edge makes about a quarter fewer parts, so you change edges more often. It only pays if the saved machine time is worth more than the extra edges and the extra stops. Compare edge cost and change time with machine time: the next level works that out.',
           },
           ask: ['r4'],
         },
@@ -2879,14 +2879,14 @@ export default {
         },
         {
           q: 'A machine runs unmanned at night. What prevents a stop when an edge reaches its limit at 2 a.m.?',
-          options: ['A bigger coolant tank', 'A sister tool in the magazine that takes over when the counter runs out', 'A lower spindle speed for all tools', 'A longer program'],
+          options: ['A bigger coolant tank for the night shift', 'A sister tool in the magazine that takes over when the counter runs out', 'A lower spindle speed for the tools in the program', 'A longer program that cuts the same part twice'],
           answer: 'A sister tool in the magazine that takes over when the counter runs out',
           why: 'The control switches to the spare by itself; nobody has to be there.',
         },
         {
           q: 'The planner wants shorter cycles and raises the speed a little. What is the effect on tool changes?',
-          options: ['Fewer cutting edges have to be changed', 'The changes stay the same, because speed does not matter', 'The cutting edges last longer, because they cut faster', 'You change more often per part, and whether that pays depends on the change costs'],
-          answer: 'You change more often per part, and whether that pays depends on the change costs',
+          options: ['Fewer edge changes are needed, since a part is done sooner', 'The number of changes stays the same, since speed does not matter here', 'Edges last longer, because they cut faster and finish sooner', 'More changes per part; whether it pays depends on the change costs'],
+          answer: 'More changes per part; whether it pays depends on the change costs',
           why: 'Tool life drops faster than cutting time. So you change more often, and the gain in machine time has to outweigh change and tool costs.',
         },
       ],
@@ -2936,8 +2936,8 @@ export default {
       pre: [
         {
           q: 'Cutting tools are often only about 3 % of a machined part’s cost. Does that mean tool choice hardly matters for cost?',
-          options: ['Yes, 3 % is noise', 'No: the tool sets the cutting speed and the stops, and those drive the machine time', 'Yes, unless the tool breaks', 'No, because tools are really 30 % of the cost'],
-          answer: 'No: the tool sets the cutting speed and the stops, and those drive the machine time',
+          options: ['Yes, 3 % is too small to bother about', 'No: the tool sets speed and stops, and those drive machine time', 'Yes, unless a tool breaks during the job', 'No, because tools are really 30 % of the cost'],
+          answer: 'No: the tool sets speed and stops, and those drive machine time',
           why: 'Machine time is the large share of part cost, and the tool decides how fast and how long the machine can cut.',
         },
       ],
@@ -2998,9 +2998,9 @@ export default {
           title: 'A sister tool',
           example: {
             kind: 'faded',
-            text: 'The insert from the tool-life lesson: Taylor exponent n = 0.25, and 200 m/min gives 15 minutes of tool life, so C = 200 × 15 to the power 0.25 = 394. Changing an edge takes the operator 2 minutes; an edge costs €4; the machine costs €90 an hour, €1.50 a minute. These are the shop’s figures, stated as assumptions.\n\nFirst step: edge cost in machine minutes: €4 / €1.50 = 2.67 minutes. Add the change time: 2 + 2.67 = 4.67 minutes.',
-            ask: 'What is the economic tool life, and roughly which cutting speed gives it? (V = C divided by the fourth root of T.)',
-            reveal: 'T = 3 × 4.67 = 14 minutes. Speed: 394 / 1.93 = 204 m/min, so today’s 200 m/min is about right.\n\nWith a sister tool, the stop for a change drops to 0.3 minutes: T = 3 × (0.3 + 2.67) = 8.9 minutes, V = 394 / 1.73 = 228 m/min. Faster only becomes cheaper once changing is cheap.',
+            text: 'The insert from the tool-life lesson cuts at 200 m/min and lasts 15 minutes per edge. Changing an edge takes the operator 2 minutes, an edge costs €4, and the machine costs €90 an hour. These are the shop’s figures, stated as assumptions.\n\nWorked out with the economic-life formula, the cheapest tool life is about 14 minutes, at about 204 m/min, so today’s speed is about right. With a sister tool the stop for a change drops to about 0.3 minutes: the cheapest tool life becomes about 9 minutes, at about 228 m/min.',
+            ask: 'Why does a sister tool move the cheapest cutting speed up, and what does that tell you about when to run faster?',
+            reveal: 'A change now costs almost no machine time, so using an edge up sooner is cheap. A shorter tool life then pays, and the lowest total cost sits at a higher speed. Faster only becomes cheaper once changing is cheap.',
           },
           ask: ['r4'],
         },
@@ -3009,33 +3009,33 @@ export default {
       recall: [
         {
           q: 'Why does the total cost per part have a minimum at a certain cutting speed?',
-          options: ['Because the machine cannot go beyond that speed in practice', 'Because the part then gets too hot to measure', 'Because faster cutting reduces the machine time, but raises changes and tooling', 'Because the coolant is then used up in the tank'],
-          answer: 'Because faster cutting reduces the machine time, but raises changes and tooling',
+          options: ['Because the machine cannot go beyond that speed in practice', 'Because the part then gets too hot to measure afterwards', 'Because faster cutting cuts machine time but raises changes and tooling', 'Because the coolant is then used up faster in the tank'],
+          answer: 'Because faster cutting cuts machine time but raises changes and tooling',
           why: 'One part falls with speed, the other two rise. The sum therefore has a lowest point, the economic cutting speed.',
         },
         {
           q: 'Why does a shorter change time allow a higher economic cutting speed?',
-          options: ['Because the coolant works better', 'Because each change costs less, so using edges up faster becomes cheaper', 'Because the spindle gets more power', 'Because the inserts get harder'],
-          answer: 'Because each change costs less, so using edges up faster becomes cheaper',
+          options: ['Because the coolant works better when changes are quick', 'Because each change costs less, so using edges up faster gets cheaper', 'Because the spindle gets more power after a quick change', 'Because the inserts get harder when changes are quick'],
+          answer: 'Because each change costs less, so using edges up faster gets cheaper',
           why: 'The change time is part of the cost of every edge; make it smaller and a shorter tool life pays.',
         },
         {
           q: 'An expensive solid carbide end mill replaces a cheap one. What happens to its economic tool life?',
-          options: ['It gets longer, so you run it slower', 'It gets shorter, so you run it faster', 'It stays the same', 'It no longer matters'],
+          options: ['It gets longer, so you run it slower', 'It gets shorter, so you run it faster', 'It stays the same, since price does not matter', 'It no longer matters, since the tool is now so good'],
           answer: 'It gets longer, so you run it slower',
-          why: 'A higher edge cost raises the bracket in the formula, so the cheapest tool life gets longer.',
+          why: 'A costly edge is only worth its price if it cuts for longer, so the cheapest tool life gets longer.',
         },
         {
           q: 'What does tool standardisation mainly bring?',
-          options: ['Higher cutting speeds on every job', 'Fewer items, bigger volumes, fewer changes between jobs and proven cutting data', 'Longer tool life per edge', 'No more need for presetting'],
-          answer: 'Fewer items, bigger volumes, fewer changes between jobs and proven cutting data',
+          options: ['Higher cutting speeds for the whole shop', 'Fewer items, fewer changes between jobs and proven cutting data', 'Longer tool life for an edge in the cut', 'No more need for presetting the tools'],
+          answer: 'Fewer items, fewer changes between jobs and proven cutting data',
           why: 'The gain is in stock, purchasing, setups and knowledge, not in the cut itself.',
         },
         {
-          q: 'An operator introduces a sister tool, so that a change hardly costs any time. What happens to the economic cutting speed?',
-          options: ['It gets higher, because a shorter tool life is now cheaper', 'It gets lower, because changing is now dearer', 'It stays the same, because the change costs do not count', 'It disappears, because tool life no longer matters'],
-          answer: 'It gets higher, because a shorter tool life is now cheaper',
-          why: 'Cheaper changing makes a shorter tool life pay off. So you can cut faster and still keep the lowest total.',
+          q: 'The calculated economic speed is 200 m/min. The planner runs 190 instead, to be safe. How much does the total cost per part change?',
+          options: ['Hardly at all: the cost curve is flat near its lowest point', 'By about 5 %, in proportion to the speed', 'Sharply, because tool life depends so strongly on speed', 'It falls, since a slower speed saves tooling'],
+          answer: 'Hardly at all: the cost curve is flat near its lowest point',
+          why: 'Near the lowest point the total cost changes very little with speed, so a slightly safer speed costs almost nothing.',
         },
       ],
       practice: [
@@ -3181,8 +3181,8 @@ export default {
         },
         {
           q: 'Why does a zero-point pallet make the changeover much shorter?',
-          options: ['The machine runs faster with a pallet', 'The machine measures the part itself on the pallet', 'The part is already clamped outside the machine and returns to the same place', 'The fixture is lighter than an ordinary vice'],
-          answer: 'The part is already clamped outside the machine and returns to the same place',
+          options: ['The machine runs at a higher speed while a pallet is on it', 'The machine measures the part by itself once the pallet is on', 'The part is clamped outside the machine and returns to the same place', 'The fixture is lighter than a vice, so it can be lifted quicker'],
+          answer: 'The part is clamped outside the machine and returns to the same place',
           why: 'The clamping and aligning happen elsewhere, while the machine cuts. In the machine the pallet is only set down in a known place.',
         },
         {
@@ -3199,15 +3199,15 @@ export default {
         },
         {
           q: 'A bar of round material has to be held on a lathe. What fits best?',
-          options: ['A vice with two jaws', 'A chuck with jaws that close around the bar', 'A fixture for a square part', 'A torque wrench'],
+          options: ['A vice with two jaws on a milling table', 'A chuck with jaws that close around the bar', 'A fixture made for a square block', 'A torque wrench on the spindle'],
           answer: 'A chuck with jaws that close around the bar',
           why: 'A chuck closes all around a round part, and the lathe turns it along. A vice is for blocks on a milling machine.',
         },
         {
-          q: 'A thin-walled housing measures round in the machine and oval after release. What do you improve first?',
-          options: ['Lower the cutting speed of the tool', 'Make the program shorter for the housing', 'Take a new tool with a sharper cutting edge', 'Clamp on a thick part and tighten less hard'],
-          answer: 'Clamp on a thick part and tighten less hard',
-          why: 'The oval shape comes from the clamping force on the thin wall. Another clamp point or a torque wrench tackles the cause, the other steps do not.',
+          q: 'A cast housing sits on four fixed pads and rocks a little. What happens if you simply tighten the clamps?',
+          options: ['The housing sits flat and the part gets better', 'The clamps bend the housing, and it springs back after release', 'The pads wear down and the problem fixes itself', 'The cutting speed has to be raised to make up for it'],
+          answer: 'The clamps bend the housing, and it springs back after release',
+          why: 'The clamps pull the rocking housing down onto the pads and bend it. Once released it springs back, so the machined size is off.',
         },
       ],
       practice: [
@@ -3257,7 +3257,7 @@ export default {
       pre: [
         {
           q: 'A bore (an accurate hole) has a tolerance of ±0.005 mm. What do you measure it with?',
-          options: ['A steel ruler', 'A caliper', 'A tape measure', 'A bore gauge or air gauge'],
+          options: ['A steel ruler with fine marks', 'A caliper with a digital display', 'A tape measure', 'A bore gauge or air gauge'],
           answer: 'A bore gauge or air gauge',
           why: 'A caliper, the sliding measuring tool, is good to about ±0.02 to 0.03 mm in practice. This needs a dedicated hole gauge: a bore gauge with small measuring pins, or an air gauge that measures by air flow.',
         },
@@ -3338,7 +3338,7 @@ export default {
           title: 'A warm shaft',
           example: {
             kind: 'worked',
-            text: 'A shaft Ø30 h6, a standard size class: it must measure between 29.987 and 30.000 mm. The operator measures it with a micrometer straight from the machine, at 35 °C: 29.990, within tolerance.\n\nAt 20 °C, 15 °C cooler, it shrinks by 30 × 0.0115 × 15 / 1,000 = 0.005 mm, to 29.985: out of tolerance. The customer measures at 20 °C and rejects the batch.\n\nFix: measure after the part has cooled in a set place for 15 minutes, or set the gauge with a master part (a reference part of known size) at the same temperature.',
+            text: 'A shaft Ø30 h6, a standard size class: it must measure between 29.987 and 30.000 mm. The operator measures it with a micrometer straight from the machine, at 35 °C: 29.990, within tolerance.\n\nAt 20 °C, 15 °C cooler, it shrinks by about 0.005 mm, to 29.985: out of tolerance. The customer measures at 20 °C and rejects the batch.\n\nFix: measure after the part has cooled in a set place for 15 minutes, or set the gauge with a master part (a reference part of known size) at the same temperature.',
           },
           ask: ['r5'],
         },
@@ -3353,8 +3353,8 @@ export default {
         },
         {
           q: 'A turned part shows a regular wavy pattern of chatter marks. What is the most likely cause?',
-          options: ['Vibration from a tool sticking out too far, or a thin wall', 'Wrong material grade', 'Too much coolant', 'A wrong drawing revision'],
-          answer: 'Vibration from a tool sticking out too far, or a thin wall',
+          options: ['Vibration from too much tool overhang or a thin wall', 'The wrong material grade was loaded into the machine', 'Too much coolant flowing over the tool', 'An old drawing revision in the program'],
+          answer: 'Vibration from too much tool overhang or a thin wall',
           why: 'Chatter is a vibration problem: stiffness of tool and part, and speed.',
         },
         {
@@ -3365,21 +3365,21 @@ export default {
         },
         {
           q: 'What does a lower Ra value mean?',
-          options: ['A rougher surface', 'A smoother surface', 'A harder surface', 'A larger diameter'],
+          options: ['A rougher surface', 'A smoother surface', 'A harder surface', 'A tighter tolerance'],
           answer: 'A smoother surface',
           why: 'Ra is average roughness: lower is smoother.',
         },
         {
           q: 'A hole in a series has to be checked quickly by an operator without numbers. What do you use?',
-          options: ['A steel ruler from the operator', 'A tape measure from the toolbox', 'A CMM for any part', 'A go/no-go gauge'],
+          options: ['A micrometer for outside sizes', 'A bore gauge with a display and a number to read', 'A CMM in the measuring room', 'A go/no-go gauge'],
           answer: 'A go/no-go gauge',
-          why: 'A gauge gives good or bad without reading off: quick and hard to get wrong. A ruler and tape measure are far too coarse, a CMM is too slow for part after part.',
+          why: 'A gauge gives good or bad without reading off: quick and hard to get wrong. A micrometer and a bore gauge give numbers to read, and a CMM is too slow for part after part.',
         },
         {
-          q: 'A shaft measures within tolerance at 35 °C, but the customer rejects it at 20 °C. What is the first solution?',
-          options: ['Let it cool on a fixed place before measuring', 'Buy another micrometer for the shaft', 'Make the tolerance of the shaft wider', 'Measure the shaft again straight away in the machine'],
-          answer: 'Let it cool on a fixed place before measuring',
-          why: 'The shaft shrinks while cooling and then falls outside the tolerance. Measuring at the same temperature as the customer removes the difference.',
+          q: 'The shop warms up by 10 °C. Which grows more, an aluminium block or a steel block of the same size?',
+          options: ['The aluminium block, since aluminium expands about twice as much', 'The steel block, since steel is the heavier metal', 'Both grow the same, since they have the same size', 'Neither grows, since heat changes just the surface'],
+          answer: 'The aluminium block, since aluminium expands about twice as much',
+          why: 'For each degree, aluminium expands about twice as much as steel. The same temperature change therefore moves an aluminium part’s size about twice as far.',
         },
       ],
       practice: [
@@ -3430,7 +3430,7 @@ export default {
       pre: [
         {
           q: 'A tolerance is ±0.02 mm, a band of 0.04 mm. By the usual rule, which instrument reads fine enough?',
-          options: ['A caliper reading 0.01 mm', 'A micrometer reading 0.001 mm', 'A steel ruler', 'Any of them'],
+          options: ['A caliper reading 0.01 mm', 'A micrometer reading 0.001 mm', 'A steel ruler with fine marks', 'A tape measure with a lock'],
           answer: 'A micrometer reading 0.001 mm',
           why: 'The step it shows should be at most a tenth of the band: 0.004 mm. A caliper’s 0.01 is too coarse.',
         },
@@ -3446,7 +3446,7 @@ export default {
             'Resolution only says how finely the display reads, not how close the reading is to the real value. An instrument can therefore show finely and still give a different number at every measurement.',
           ],
           simpler: [
-            'Think of bathroom scales that can read to the gram, but give another number every time you step on them. The reading is fine, the weighing is not reliable.',
+            'Think of a camera with very many pixels in a shaking hand. The picture holds fine detail, but every shot comes out a little different. The detail is fine, the result is not reliable.',
           ],
           ask: ['r3'],
         },
@@ -3485,7 +3485,7 @@ export default {
             'Why the process engineer cares: a measuring system that uses 30 % of the tolerance leaves 70 % for the process. Good parts get rejected, bad parts get through, and capability numbers (the quality module explains Cpk) lose their meaning.\n\nBefore anyone argues about a process, check the measuring. Ask: when was the last gauge R&R on this feature, what was the result, and was it repeatability or reproducibility?',
           ],
           why: [
-            'An unreliable measuring system changes the outcome: good parts look bad and bad parts look good. Everything that follows, from capability to deciding whether the process has to change, then rests on numbers that are not right.',
+            'Every reading is the real size plus a measuring error. When the error is large, good parts read out of tolerance and bad parts read within it, so any capability figure computed from the readings is wrong too.',
           ],
           simpler: [
             'Think of a smoke alarm that often beeps without a fire and sometimes stays silent when there is. You no longer believe it, so every signal becomes unreliable. A poor measuring system does that to every measurement.',
@@ -3497,9 +3497,9 @@ export default {
           title: 'A shaft with GRR',
           example: {
             kind: 'faded',
-            text: 'A shaft of Ø20 ±0.02 mm: a tolerance band of 0.04 mm. A gauge R&R study with a digital micrometer, 10 parts × 3 operators × 3 repeats, gives a standard deviation of the measuring system of 0.0015 mm.\n\nFirst step: 6 × 0.0015 = 0.009 mm of spread from the measuring alone.',
-            ask: 'What is the %GRR against the tolerance, and is this micrometer acceptable for this feature?',
-            reveal: '0.009 / 0.04 = 22.5 %: conditionally acceptable. Usable for a non-critical diameter, not for a fit or safety feature.\n\nOptions: a stand that holds the micrometer and the part, an air gauge (it measures with air pressure) for this diameter, or one agreed method for all three operators if reproducibility is the bigger part. With a tolerance of ±0.05 (band 0.1) the same system would give 9 %: good.',
+            text: 'A shaft of Ø20 ±0.02 mm: a tolerance band of 0.04 mm. A gauge R&R study with a digital micrometer, 10 parts × 3 operators × 3 repeats, shows that the measuring system alone spreads about 0.009 mm. That is 22.5 % of the band.',
+            ask: 'Is this micrometer acceptable for this feature, and what would you do about it?',
+            reveal: 'At 22.5 % it is conditionally acceptable. Usable for a non-critical diameter, not for a fit or safety feature.\n\nOptions: a stand that holds the micrometer and the part, an air gauge (it measures with air pressure) for this diameter, or one agreed method for all three operators if reproducibility is the bigger part. With a tolerance of ±0.05 (band 0.1) the same system would give 9 %: good.',
           },
           ask: ['r5'],
         },
@@ -3514,8 +3514,8 @@ export default {
         },
         {
           q: 'A gauge R&R comes out at 35 % of the tolerance. What do you conclude?',
-          options: ['Good', 'Conditionally acceptable', 'Not acceptable: fix the measuring before judging the process', 'The process is out of control'],
-          answer: 'Not acceptable: fix the measuring before judging the process',
+          options: ['Good, since it is below 50 %', 'Conditionally acceptable, for non-critical features', 'Not acceptable: fix the measuring first', 'The process is out of control and must stop'],
+          answer: 'Not acceptable: fix the measuring first',
           why: 'Above 30 % the measuring system is not acceptable by the usual MSA rule.',
         },
         {
@@ -3525,10 +3525,10 @@ export default {
           why: 'Differences between people are reproducibility; each person’s own scatter is repeatability.',
         },
         {
-          q: 'By the 10 % rule, what resolution do you need for a tolerance band of 0.02 mm?',
-          options: ['0.01 mm', '0.002 mm or finer', '0.02 mm', '0.1 mm'],
-          answer: '0.002 mm or finer',
-          why: 'A tenth of 0.02 mm is 0.002 mm.',
+          q: 'A micrometer shows 0.001 mm, yet three measurements of the same part differ by 0.01 mm. What is going on?',
+          options: ['The micrometer shows more digits than it needs', 'The reading is fine, but the measuring system scatters', 'The tolerance is too wide for the instrument', 'The part itself keeps changing size'],
+          answer: 'The reading is fine, but the measuring system scatters',
+          why: 'Resolution is only the size of the smallest step on the display. The scatter between repeated measurements is another thing, and a gauge R&R shows it.',
         },
         {
           q: 'A department wants to improve a deviating process, but the gauge R&R on the dimension was done long ago. What is the wisest first step?',
@@ -3538,8 +3538,8 @@ export default {
         },
         {
           q: 'A supplier reports a GRR of 22 % on a safety dimension. What do you advise?',
-          options: ['Not good enough for this dimension: improve the measuring system', 'Fine, below 30 % the measuring system is good', 'Fine, the resolution is fine enough', 'Make the tolerance of the safety dimension wider'],
-          answer: 'Not good enough for this dimension: improve the measuring system',
+          options: ['Only conditionally acceptable: improve it for a safety dimension', 'Fine, below 30 % the measuring system is good', 'Fine, the resolution is fine enough for the tolerance', 'Make the tolerance of the safety dimension wider'],
+          answer: 'Only conditionally acceptable: improve it for a safety dimension',
           why: 'At 22 % the system is conditionally acceptable, and a safety dimension asks for a stricter standard. So improve the measuring first.',
         },
       ],
@@ -3590,7 +3590,7 @@ export default {
       pre: [
         {
           q: 'A CNC mill makes good parts all afternoon, but the first parts on Monday morning are 0.02 mm off. What is the most likely cause?',
-          options: ['The Monday operator', 'The machine is still cold and grows as it warms up', 'The material batch', 'The program'],
+          options: ['The operator on Monday', 'The machine is still cold and grows as it warms up', 'The material batch of Monday', 'The program version of Monday'],
           answer: 'The machine is still cold and grows as it warms up',
           why: 'Spindle, screws and frame expand as they warm up; positions move until the machine is at a stable temperature.',
         },
@@ -3657,9 +3657,9 @@ export default {
           title: 'A bore through the day',
           example: {
             kind: 'faded',
-            text: 'A bore of Ø25 ±0.015 mm. Measured process: standard deviation 0.003 mm. In the morning the average is 25.000: Cpk = 0.015 / (3 × 0.003) = 1.67. By the afternoon heat and wear have moved the average to 25.006, with the same spread.\n\nFirst step: the distance to the nearest limit is 25.015 − 25.006 = 0.009 mm.',
-            ask: 'What is the afternoon Cpk? And what does in-machine probing give that keeps the average within 0.001 mm of nominal?',
-            reveal: 'Afternoon: 0.009 / 0.009 = 1.0, below the 1.33 a series customer asks. With probing: (0.015 − 0.001) / 0.009 = 1.56, all day.\n\nThe spread did not change; only the centring did. So the fix is not a better machine but keeping the average in place: warm-up, probing, wear offsets. If the spread were the problem, probing would not help.',
+            text: 'A bore of Ø25 ±0.015 mm with a small spread. In the morning the average sits on nominal and Cpk is 1.67. By the afternoon heat and wear have moved the average towards a limit, with the same spread, and Cpk has fallen to 1.0. With in-machine probing that keeps the average within 0.001 mm of nominal, Cpk would stay around 1.56 all day.',
+            ask: 'The customer asks for 1.33. What does the afternoon value tell you, and what do you fix: the spread or the average?',
+            reveal: 'The afternoon 1.0 is below the 1.33 a series customer asks. The spread did not change; only the centring did. So the fix is not a better machine but keeping the average in place: warm-up, probing, wear offsets. If the spread were the problem, probing would not help.',
           },
           ask: ['r5'],
         },
@@ -3668,33 +3668,33 @@ export default {
       recall: [
         {
           q: 'A customer demands a Cpk of at least 1.33 for a series. What does that say about the position of the process mean?',
-          options: ['The process makes about 1.33 % scrap', 'The scatter is 1.33 times as wide as the tolerance band', 'The mean lies at least four standard deviations from the nearest limit', 'The tolerance is 1.33 mm wide on the drawing'],
-          answer: 'The mean lies at least four standard deviations from the nearest limit',
+          options: ['The process makes about 1.33 % scrap', 'The scatter is 1.33 times as wide as the band', 'The mean lies at least four standard deviations from a limit', 'The tolerance is 1.33 mm wide on the drawing'],
+          answer: 'The mean lies at least four standard deviations from a limit',
           why: 'Cpk 1.33 is the distance to the nearest limit divided by three standard deviations. So the distance is four standard deviations.',
         },
         {
           q: 'Cpk falls from 1.6 in the morning to 1.0 in the afternoon, while the spread stays the same. What changed?',
-          options: ['The measuring system', 'The process average drifted, from heat or wear', 'The tolerance', 'The number of operators'],
+          options: ['The measuring system', 'The process average drifted, from heat or wear', 'The tolerance on the drawing', 'The number of operators on the shift'],
           answer: 'The process average drifted, from heat or wear',
           why: 'Same spread, lower Cpk: the average has moved towards a limit.',
         },
         {
           q: 'What does in-machine probing do in a closed loop?',
-          options: ['It replaces the first-off check for good', 'It measures a feature in the machine and lets the control correct the wear offset', 'It cools the spindle', 'It sets the cutting speed'],
-          answer: 'It measures a feature in the machine and lets the control correct the wear offset',
+          options: ['It replaces the first-off check for good', 'It measures a feature in the machine and adjusts the wear offset', 'It cools the spindle during the cut', 'It sets the cutting speed for the tool'],
+          answer: 'It measures a feature in the machine and adjusts the wear offset',
           why: 'Measure, correct, cut: the average is pulled back before parts go out of tolerance.',
         },
         {
-          q: 'Why run a warm-up cycle before production after a cold weekend?',
-          options: ['To clean the coolant', 'To bring the machine to a stable temperature so positions stop moving', 'To test the program', 'To charge the probe'],
-          answer: 'To bring the machine to a stable temperature so positions stop moving',
-          why: 'Most thermal growth happens while the machine warms up; after that, positions are stable.',
+          q: 'A machine starts cold on Monday morning. What does a warm-up cycle do before the first part?',
+          options: ['It cleans the coolant before the first part', 'It runs spindle and axes up in steps until the machine settles', 'It tests the program for collisions', 'It charges the probe for the first measurement'],
+          answer: 'It runs spindle and axes up in steps until the machine settles',
+          why: 'Running spindle and axes up in steps heats the machine evenly, so most of the growth is over before the first good part.',
         },
         {
-          q: 'Why do you lose position accuracy in the first hours after a cold weekend?',
-          options: ['The cutting edge has not yet worn after the weekend', 'The customer measures the positions on another machine', 'The operator is still tired after the weekend', 'The machine is still growing while it warms up'],
-          answer: 'The machine is still growing while it warms up',
-          why: 'Steel expands as long as the machine is getting warm. Only when the temperature is stable do the positions stay in place.',
+          q: 'A shop keeps its temperature stable all day. Why does that help the accuracy of the parts?',
+          options: ['It keeps the coolant from foaming in the tank', 'Machine and part do not grow and shrink with the air', 'It makes the cutting edges wear more slowly', 'It lets the cutting tools run at a higher speed'],
+          answer: 'Machine and part do not grow and shrink with the air',
+          why: 'Machine and part change size with every degree of room temperature. A steady room keeps both in place.',
         },
         {
           q: 'A process has the same scatter in the morning and in the afternoon, but the Cpk is lower in the afternoon. What helps most?',

@@ -44,12 +44,11 @@
   },
   "eng.reliability": {},
   "eng.machining": {
-    "length": 67,
-    "offtopic": 80,
-    "absolute": 36,
+    "length": 9,
+    "offtopic": 61,
     "definition": 18,
-    "shortstem": 26,
-    "echo": 5
+    "shortstem": 24,
+    "echo": 4
   },
   "eng.joining": {
     "length": 66,
