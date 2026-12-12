@@ -48,6 +48,12 @@
     "eng.machining.cnc#r0": "4,172 euro scrap sum (149 x 28), now: why the first piece is measured in full before the series runs (an error repeats on every part, so one scrapped piece is the most you lose)",
     "eng.machining.tools#r0": "0.08 euro per piece sum (16 / 4 / 50), now: what the control does at the tool-life limit (call the sister tool or stop for a change)",
     "eng.machining.fixtures#r1": "8.67 hours sum (65 min x 8 changeovers), now: why a zero-point system and pallet shorten the changeover (the part is clamped outside the machine and returns to the same place)",
-    "eng.machining.quality#r0": "0.115 mm sum (0.5 m x 0.023 x 10 C), now: what a warm part measures like compared with 20 C and why you let it cool first (it is bigger when warm, and aluminium more than steel)"
+    "eng.machining.quality#r0": "0.115 mm sum (0.5 m x 0.023 x 10 C), now: what a warm part measures like compared with 20 C and why you let it cool first (it is bigger when warm, and aluminium more than steel)",
+    "eng.process.variables#r1": "13,200 kg/h mass flow sum (12 m3/h x 1,100 kg/m3), now: what you need besides the volume flow to know a mass flow (the density)",
+    "eng.process.mass#r0": "416.7 kg/h dryer sum (500 kg/h at 20% water, 4% water out), now: which quantity to follow to find the dried-powder flow (the solids, which pass through untouched)",
+    "eng.process.energy#r0": "35 kWh sum (500 kg x 4.2 x 60 degrees / 3,600), now: what happens to the heating energy when the mass doubles at the same temperature rise (it doubles: Q = m x cp x dT)",
+    "eng.process.energy#r1": "240 kW heater power sum (3 kg/s x 4.0 x 20 degrees), now: what happens to the heater power when the flow rises by half at the same temperature rise (it rises by half: power follows the mass flow)",
+    "eng.process.batch#r0": "36,000 kg/day sum (24 h / 4 h cycle x 6,000 kg), now: what happens to the daily output when a lab wait is added to every cycle (it falls: capacity is batch size over cycle time)",
+    "eng.process.batch#r1": "14.3% output gain sum (cleaning from 60 to 30 minutes in a 240-minute cycle), now: what speeds up the cycle without touching the reaction (a faster lab test or an inline measurement)"
   }
 }

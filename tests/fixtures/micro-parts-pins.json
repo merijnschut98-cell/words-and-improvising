@@ -2214,6 +2214,101 @@
       "cpk",
       "loop",
       "bore"
+    ],
+    "eng.process.types": [
+      "bricks",
+      "batch",
+      "continuous",
+      "residence"
+    ],
+    "eng.process.diagrams": [
+      "three",
+      "streams",
+      "asbuilt",
+      "value"
+    ],
+    "eng.process.buffers": [
+      "rules",
+      "swing",
+      "level",
+      "time"
+    ],
+    "eng.process.continuous": [
+      "choice",
+      "interface",
+      "campaign",
+      "trace"
+    ],
+    "eng.process.variables": [
+      "pressure",
+      "massflow",
+      "meters",
+      "leveltemp"
+    ],
+    "eng.process.loops": [
+      "loop",
+      "deadtime",
+      "manual"
+    ],
+    "eng.process.strategies": [
+      "cascade",
+      "ratio",
+      "split",
+      "fail"
+    ],
+    "eng.process.variability": [
+      "squeeze",
+      "giveaway",
+      "base",
+      "shift"
+    ],
+    "eng.process.mass": [
+      "balance",
+      "yield",
+      "volume",
+      "close"
+    ],
+    "eng.process.energy": [
+      "sensible",
+      "latent",
+      "power",
+      "evap"
+    ],
+    "eng.process.blending": [
+      "mix",
+      "recycle",
+      "purge",
+      "rework"
+    ],
+    "eng.process.pinch": [
+      "sankey",
+      "target",
+      "rules",
+      "batch"
+    ],
+    "eng.process.batch": [
+      "cycle",
+      "levers",
+      "bottleneck",
+      "reports"
+    ],
+    "eng.process.scaleup": [
+      "cube",
+      "heat",
+      "mixing",
+      "stirrer"
+    ],
+    "eng.process.scheduling": [
+      "week",
+      "volume",
+      "order",
+      "plan"
+    ],
+    "eng.process.debottleneck": [
+      "profile",
+      "options",
+      "utilities",
+      "proven"
     ]
   }
 }
