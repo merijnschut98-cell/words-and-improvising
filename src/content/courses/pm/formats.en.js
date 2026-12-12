@@ -1046,13 +1046,6 @@ export default {
     {
       id: 'pm.formats.workshop',
       gist: 'A workshop has one goal, delivers a visible outcome and brings in the right people; you design it with goal, outcome, participants and agenda.',
-      pictures: [
-        {
-          id: 'pm.formats.workshop.arc',
-          after: 2,
-          alt: 'The arc of every session in four steps: open, diverge, converge and close, each with what happens then.',
-        },
-      ],
       title: 'What a workshop is',
       pre: [
         {
@@ -1067,16 +1060,103 @@ export default {
           why: 'A session starts from the output and the people who can make it. Length, format and chair follow from that; whoever starts with the format chooses without knowing what for.',
         },
       ],
-      teach: [
-        'A workshop differs from a meeting on three points. It has one purpose, it delivers a visible output you can photograph, and it brings in the people who hold the knowledge. If nothing visible is there afterwards, it was a meeting.\n\nOutputs are for example a list of problems, a map of a process (the brown paper session in the next lesson), a plan or a chosen order. In DMAIC a workshop fits in every phase.',
-        'You design a session with four questions. Purpose: why now, and what changes through the session? Output: what is there at the end? Participants: who has the knowledge or has to accept it later? Agenda: blocks with minutes.\n\nAnswer them in that order. Whoever starts with the agenda picks formats without knowing what for.',
-        'Every session has the same arc. Open: purpose, rules and a short check-in. Diverge: collect widely without judging. Converge: order, choose and work out. Close: who does what by when, and a closing round.\n\nThe retrospective has the same arc in five phases; it is in Designing a retrospective in Close and is not repeated here.',
-        'Three roles. The facilitator leads the process and does not steer the content. The outcome owner is whoever will use the result and decide about it; they are present at the opening and the close. The scribe writes visibly and photographs the result.\n\nOne person can combine the roles of facilitator and scribe in a small group. Facilitator and owner are never the same person.',
+      parts: [
+        {
+          id: 'three',
+          title: 'Three traits of a workshop',
+          teach: [
+            'A workshop differs from a meeting on three points. It has one purpose, it delivers a visible output you can photograph, and it brings in the people who hold the knowledge. If nothing visible is there afterwards, it was a meeting.\n\nOutputs are for example a list of problems, a map of a process, a plan or a chosen order.',
+          ],
+          why: [
+            'One purpose keeps attention on one question. A visible output forces the group to finish something. And whoever holds the knowledge can make something that is right; without them, something comes out that practice later passes by.',
+          ],
+          simpler: [
+            'Think of a neighbourhood job: you want to build a bench, you ask the neighbours who can carpenter, and after the afternoon there is a bench you can touch. Everybody can see something happened.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'design',
+          title: 'Four questions for the design',
+          teach: [
+            'You design a session with four questions. Purpose: why now, and what changes through the session? Output: what is there at the end? Participants: who has the knowledge or has to accept it later? Agenda: blocks with minutes.\n\nAnswer them in that order. Whoever starts with the agenda picks formats without knowing what for.',
+          ],
+          why: [
+            'The questions build on each other. The purpose decides the output, the output decides who is needed, and only then do you know how much time is needed for what. Reverse the order and you fill time without a reason.',
+          ],
+          simpler: [
+            'Think of planning a trip. You know where you want to go, then who is coming, and only then do you book the transport. Book the train before anything else and you may travel to the wrong place.',
+          ],
+          ask: [
+            'r0',
+            'c0',
+          ],
+        },
+        {
+          id: 'arc',
+          title: 'The arc of every session',
+          teach: [
+            'Every session has the same arc. Open: purpose, rules and a short check-in. Diverge: collect widely without judging. Converge: order, choose and work out. Close: who does what by when, and a closing round.',
+          ],
+          why: [
+            'A group cannot think widely and choose at the same time: judging slows new ideas. So wide collecting comes first and choosing after, with opening and closing around it to frame it.',
+          ],
+          simpler: [
+            'Think of cooking for guests. First you put all the ingredients on the counter without choosing. Then you decide what goes in the dish. At the end you lay the table and tell everyone who does what.',
+          ],
+          pictures: [
+            {
+              id: 'pm.formats.workshop.arc',
+              alt: 'The arc of every session in four steps: open, diverge, converge and close, each with what happens then.',
+            },
+          ],
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'roles',
+          title: 'Three roles in the room',
+          teach: [
+            'Three roles. The facilitator leads the process and does not steer the content. The outcome owner is whoever will use the result and decide about it; they are present at the opening and the close. The scribe writes visibly and photographs the result.',
+            'One person can combine the roles of facilitator and scribe in a small group. Facilitator and owner are never the same person.',
+          ],
+          why: [
+            'Whoever leads the process and whoever uses the result want different things: one wants progress, the other a usable answer. Separating the roles keeps the process fair and the result usable.',
+            'Leading and writing down can be done by one person if the group is small. But whoever leads and decides can bend the process towards their own answer, so those two roles stay apart.',
+          ],
+          simpler: [
+            'Think of a band rehearsal. The drummer keeps everyone in time but does not choose which song it will be. The band leader decides that, and somebody records the rehearsal so the ideas are not lost.',
+            'Think of a small café where one employee makes coffee and also takes payment. That works fine. But the owner who also lets guests vote on the menu naturally gets their own way.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'agenda',
+          title: 'The agenda with minutes',
+          teach: [
+            'You make the agenda last: blocks with minutes that together add up to the length of the session. Add them up and do not forget the break. Leave room for closing, because that is where you agree owners and dates.',
+          ],
+          why: [
+            'Closing is the block that goes first when diverging runs over. Without time for owners and dates the output disappears, so you plan the closing in beforehand.',
+          ],
+          simpler: [
+            'Think of planning a day out with the last train home. You work backwards: first the journey back, then what is left for the outing. That way you avoid missing the train.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A two-hour workshop at a grid operator about a new weekly routine for work preparation.\n\nPurpose: agree a routine for planning the week. Output: one page with the steps and an owner per step. Participants: six, four planners, the team lead and someone from the field. Outcome owner: the team lead.\n\nAgenda: 10 minutes opening (purpose, rules, check-in); 35 minutes diverge (what does a good planning week need, silent writing); 5 minutes break; 40 minutes converge (cluster, choose and order steps); 15 minutes close (an owner per step, agree the first week); 15 minutes closing round. Together 120 minutes.',
+          },
+          ask: [
+            'r2',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A two-hour workshop at a grid operator about a new weekly routine for work preparation.\n\nPurpose: agree a routine for planning the week. Output: one page with the steps and an owner per step. Participants: six, four planners, the team lead and someone from the field. Outcome owner: the team lead.\n\nAgenda: 10 minutes opening (purpose, rules, check-in); 35 minutes diverge (what does a good planning week need, silent writing); 5 minutes break; 40 minutes converge (cluster, choose and order steps); 20 minutes close (an owner per step, agree the first week); 10 minutes closing round. Together 120 minutes.',
-      },
       said: 'What you hear in projects: “We will hold a session. What exactly, we will see then.”',
       recall: [
         {
@@ -1119,6 +1199,59 @@ export default {
           ],
           answer: 'Diverge: collecting widely without judging',
           why: 'Collecting widely without judging is diverging; it widens the supply. Only afterwards come ordering and choosing (converging), and closing with owners and dates.',
+        },
+        {
+          q: 'Match each part of the arc with what happens then.',
+          kind: 'match',
+          pairs: [
+            [
+              'Open',
+              'Purpose, rules and a short check-in',
+            ],
+            [
+              'Diverge',
+              'Collect widely without judging',
+            ],
+            [
+              'Converge',
+              'Order, choose and work out',
+            ],
+            [
+              'Close',
+              'Who does what by when',
+            ],
+          ],
+          why: 'The arc runs from opening through wide collecting and choosing to agreements. Each part has its own job.',
+        },
+        {
+          q: 'Which three traits belong to a workshop? Select all that apply.',
+          kind: 'all',
+          options: [
+            'It is about sharing the week’s progress',
+            'It delivers a visible output you can photograph',
+            'It brings in the people who hold the knowledge',
+            'It ends with an agenda for the next meeting',
+            'It has one purpose',
+          ],
+          answers: [
+            'It delivers a visible output you can photograph',
+            'It brings in the people who hold the knowledge',
+            'It has one purpose',
+          ],
+          why: 'A visible output, the people with the knowledge and one purpose are the three traits. Sharing progress is a meeting, and the length says nothing.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A colleague starts designing a session with the agenda: which format in which block. What do you say?',
+          options: [
+            'Start with the room; the rest will fit in somehow',
+            'Start with the participants; they set the purpose themselves',
+            'Start with the purpose and the output; the agenda follows from them',
+            'Start with the agenda, that is the most practical',
+          ],
+          answer: 'Start with the purpose and the output; the agenda follows from them',
+          why: 'Purpose and output decide who is needed and what belongs on the agenda. Starting with the agenda picks formats without knowing what for.',
         },
       ],
       situation: {
@@ -1184,16 +1317,104 @@ export default {
           why: 'One per role covers the whole process, including the handovers, without the group becoming too big. Managers or just the planners miss roles; inviting everyone makes the group too big for one wall.',
         },
       ],
-      teach: [
-        'A brown paper is a long sheet of paper, three to five metres, on the wall. The group draws the process from left to right with sticky notes. First the current situation (as-is), only later the desired situation (to-be). It is a common way of working; there is no single standard.\n\nFix the start and end of the process beforehand, for example with the boundaries from Drawing boundaries with SIPOC in Intake. In Measure you draw the current situation of the process this way.',
-        'Preparation. Invite one person per role, six to twelve people together, including the one who receives the work and the one who hands it over. Provide three to five metres of paper, sticky notes in agreed colours, markers and tape, and an empty wall. Reserve three hours.\n\nExplain: we draw how it really goes, not how the procedure says it should.',
-        'Walk the process from left to right. One colour for steps, another for problems and questions. Give each role its own swim lane: a row per department or role, one under the other. Mark every handover and every waiting time, because that is where the loss often sits.\n\nLet the group talk and stick the steps themselves; you guard the process and the order.',
-        'Validate with the group by walking the whole map once more from left to right: is it right, is something missing? Photograph the map. Redraw it clean the next day and send it round; the desired situation follows in a second session.\n\nIf you need figures on lead time and stock, value stream mapping is the next step: see Value stream mapping in the module Engineering problem solving in Engineering.',
+      parts: [
+        {
+          id: 'what',
+          title: 'A brown paper',
+          teach: [
+            'A brown paper is a long sheet of paper, three to five metres, on the wall. The group draws the process from left to right with sticky notes. First the current situation (as-is), only later the desired situation (to-be). It is a common way of working; there is no single standard.',
+          ],
+          why: [
+            'Nobody knows the whole process, only their own part. Only when all the parts are on the wall do you see the whole. And you design the desired situation after, otherwise you improve a process you do not yet know.',
+          ],
+          simpler: [
+            'Think of a city map on the wall with stickers. Only when everyone has put their own neighbourhood on it do you see how the streets connect. After that you can think about a faster route.',
+          ],
+          ask: [
+            'r5',
+            'c0',
+          ],
+        },
+        {
+          id: 'bounds',
+          title: 'Fixing the start and the end',
+          teach: [
+            'A process runs on into another process in real life. So you fix beforehand where it begins and ends. Fix the start and end of the process beforehand, for example with the boundaries from Drawing boundaries with SIPOC in Intake. SIPOC is a table that shows what goes into and out of the process.',
+          ],
+          why: [
+            'Without fixed boundaries each participant follows their own boundary. One sticks steps from the process before, another from the process after, and the map becomes endless.',
+          ],
+          simpler: [
+            'Think of drawing a forest on paper without agreeing where the forest ends. One draws the meadow as well, another the village. Only with a boundary does everyone know what belongs on it.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
+        {
+          id: 'prep',
+          title: 'The preparation',
+          teach: [
+            'Invite one person per role, six to twelve people together, including the one who receives the work and the one who hands it over. Provide three to five metres of paper, sticky notes in agreed colours, markers and tape, and an empty wall. Reserve three hours.',
+            'Explain: we draw how it really goes, not how the procedure says it should.',
+          ],
+          why: [
+            'Each role knows only its own step. Only when all roles are there does the map match reality; if a role is missing, a blank gap remains. Above twelve people not everyone can reach the wall any more.',
+            'People describe the procedure by habit, because it sounds good. If you say beforehand that you want to see reality, they get room to show what really happens.',
+          ],
+          simpler: [
+            'Think of a group laying a long party table together: somebody from the kitchen, somebody from the hall, somebody from the bar. If one of them is missing, the glasses or the cutlery are missing.',
+            'Think of a photographer who says: do not smile, just do what you normally do. Then you see how someone really looks instead of how they are supposed to stand.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'draw',
+          title: 'Drawing the process',
+          teach: [
+            'Walk the process from left to right. One colour for steps, another for problems and questions. Give each role its own swim lane: a row per department or role, one under the other. Let the group talk and stick the steps themselves; you guard the process and the order.',
+            'Mark every handover and every waiting time, because that is where the loss often sits. A handover is the moment work passes from one role to another. A waiting time is the time the work lies still until somebody picks it up.',
+          ],
+          why: [
+            'With a lane per role you see at once where the work crosses the border between two people. Colours separate what happens from what goes wrong, so problems do not disappear between the steps.',
+            'At a handover the receiver does not know everything the sender knows, and the work lies still until someone picks it up. That is where errors and waiting arise, while the step itself takes little time.',
+          ],
+          simpler: [
+            'Think of a swimming pool with lanes: everyone swims in their own lane, so you see at a glance who is where. Put down a buoy in another colour and you notice at once where it is messy.',
+            'Think of a relay race: the baton changes hands, and at the change time is lost or the baton drops. The runners themselves run fine. Whoever wants to be faster looks at the change.',
+          ],
+          ask: [
+            'r0',
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'validate',
+          title: 'Checking and recording',
+          teach: [
+            'Validate with the group by walking the whole map once more from left to right: is it right, is something missing? Photograph the map.',
+            'Redraw the map clean the next day and send it round; the desired situation follows in a second session. If you need figures on lead time and stock, a value stream analysis comes next: a map with measured numbers per step.',
+          ],
+          why: [
+            'Whoever sees their own step often notices that someone else describes a step differently. A second walk-through shows those differences while everyone is still there.',
+            'The map on the wall is messy and stays in the room. A clean, shared version turns the session into a source people outside the room can read too, and you design the desired situation with a fresh eye.',
+          ],
+          simpler: [
+            'Think of a writer who lets the editors read a proof before the book goes to the printer. Everyone reads it from front to back, and suddenly an error or a gap stands out.',
+            'Think of a notepad full of notes after a discussion. Only when you type them up and send them round can the colleague who was not there carry on with them too.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A brown paper session at a grid operator about the work preparation for fault repair. Ten people: four planners, two technicians, a work preparer, a buyer, the team lead and someone from customer service. Four metres of paper, yellow notes for steps, pink for problems.\n\nA 180-minute agenda: 15 opening, 15 boundaries and rules, 70 sticking steps, 10 break, 30 problems and questions, 25 validating, 15 closing.\n\nResult: 23 steps, 7 handovers and 4 places where the work waits for a signature. You redraw it clean the next day, send it round and plan the session on the desired situation.',
+          },
+          ask: [
+            'r1',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A brown paper session at a grid operator about the work preparation for fault repair. Ten people: four planners, two technicians, a work preparer, a buyer, the team lead and someone from customer service. Four metres of paper, yellow notes for steps, pink for problems.\n\nA 180-minute agenda: 15 opening, 15 boundaries and rules, 70 sticking steps, 10 break, 30 problems and questions, 25 validating, 15 closing.\n\nResult: 23 steps, 7 handovers and 4 places where the work waits for a signature. You redraw it clean the next day, send it round and plan the session on the desired situation.',
-      },
       said: 'What you hear in projects: “It never goes like that in practice. This is how it is in the procedure.”',
       recall: [
         {
@@ -1236,6 +1457,70 @@ export default {
           ],
           answer: 'Six to twelve, with one person per role',
           why: 'Six to twelve fits around one wall and covers the roles in the process. With three or four you miss roles; with fifteen or more the group falls apart.',
+        },
+        {
+          q: 'Match each brown-paper term with what it means.',
+          kind: 'match',
+          pairs: [
+            [
+              'Swim lane',
+              'A row on the map per department or role',
+            ],
+            [
+              'Handover',
+              'The moment work passes from one role to another',
+            ],
+            [
+              'Waiting time',
+              'The time the work lies still until somebody picks it up',
+            ],
+            [
+              'As-is',
+              'How the process really runs now',
+            ],
+          ],
+          why: 'The swim lane separates the roles, a handover is the border between two roles, a waiting time is standstill and the as-is is reality.',
+        },
+        {
+          q: 'Which statements about a brown-paper session are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'You draw how it goes now first, the desired situation follows later',
+            'You start with the ideal situation, so the group is motivated',
+            'There is no fixed standard for this way of working',
+            'The group draws the process from left to right',
+            'The facilitator sticks the steps to keep the pace high',
+          ],
+          answers: [
+            'You draw how it goes now first, the desired situation follows later',
+            'There is no fixed standard for this way of working',
+            'The group draws the process from left to right',
+          ],
+          why: 'The current situation first, no fixed standard and left to right are right. The group sticks the steps itself; you guard the process.',
+        },
+        {
+          q: 'During a brown-paper session everyone draws a different starting step, and the map runs on into the process before. What should you have done beforehand?',
+          options: [
+            'Fixed the start and the end of the process',
+            'Ordered more sticky notes in different colours',
+            'Asked a second facilitator to watch the pace',
+            'Had the desired situation drawn first',
+          ],
+          answer: 'Fixed the start and the end of the process',
+          why: 'Without fixed boundaries everyone follows their own boundary. You fix the start and the end beforehand, for example with SIPOC.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A participant wants to stick the ideal situation on the wall straight away, because the current one is not good anyway. What do you say?',
+          options: [
+            'Go ahead, then the group can start on it right away',
+            'We draw both at the same time on two walls to save time',
+            'First we draw how it really goes; the desired situation follows in a second session',
+            'We skip the current situation, it is known well enough',
+          ],
+          answer: 'First we draw how it really goes; the desired situation follows in a second session',
+          why: 'Only when the current situation hangs on the wall do you see what there is to improve. Both at once or skipping builds on a process nobody knows completely.',
         },
       ],
       situation: {
@@ -1305,18 +1590,90 @@ export default {
           why: 'One wall holds six to twelve people; a bigger group falls into subgroups or silence, and travel time adds to it. Paper length and redrawing are no bottleneck.',
         },
       ],
-      teach: [
-        'A session is a series of trade-offs. Group size: six to twelve works around one wall; more people means subgroups or two sessions. Duration: keep one block to about three hours; two short sessions beat one of six hours. Pre-work: a short task beforehand, for example each person’s own steps on notes, saves time in the room but not everyone does it.',
-        'Room, remote or hybrid? A remote session runs on an online whiteboard with a timer and voting, for example Miro or Mural (no recommendation), in blocks of at most 90 minutes. You need someone to operate the tool. Hybrid follows the rule from The meeting system of one project: everyone on their own screen.\n\nThe sponsor in the room shows importance and speeds up decisions; outside it people speak more freely. Let the sponsor open and come back for the close.',
-        'The two-role problem: you are facilitator and a content expert, and then steer without noticing it. Solve it by letting someone else facilitate, or by saying aloud when you step out of the role to add content. Do not use it to push your own answer through.\n\nFor a root-cause session the approach is in Facilitating a root-cause session in the module Engineering problem solving in Engineering.',
-        'You choose the session format for the situation. Brown paper does not fit too many people, a process of five steps, a group that can only meet online, or sensitive data about people. Use an online board, a conversation or anonymous figures instead.\n\nDo two people describe a different process? Do not choose who is right. Put both versions on the map in two colours, ask how often each occurs and go and look on the floor if needed.',
+      parts: [
+        {
+          id: 'size',
+          title: 'Group size, duration and pre-work',
+          teach: [
+            'A session is a series of trade-offs. Group size: six to twelve works around one wall; more people means subgroups or two sessions. Duration: keep one block to about three hours; two short sessions beat one of six hours. You count the cost in person-hours: participants times hours.',
+            'Pre-work: a short task beforehand, for example each person’s own steps on notes, saves time in the room but not everyone does it.',
+          ],
+          why: [
+            'Around a wall everyone can reach the paper and hear each other. In a larger group some stop joining in. After about three hours concentration drains, and work left then no longer gets good.',
+            'What everyone can do alone does not need the room. But pre-work that not everyone does gives an unequal start, so do not count on it blindly in your plan.',
+          ],
+          simpler: [
+            'Think of a board game: at an ordinary table everyone joins in, with a far too big group some stay quiet. And after a whole day of playing everyone is tired, two shorter evenings work better.',
+            'Think of a class that reads a text at home before the lesson. In the lesson the teacher can start the discussion straight away. But if part of the class has not read it, something still has to be explained.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'remote',
+          title: 'Room, online or hybrid',
+          teach: [
+            'A remote session runs on an online whiteboard with a timer and voting, for example Miro or Mural (no recommendation), in blocks of at most 90 minutes. You need someone to operate the tool. In a hybrid session everyone sits on their own screen.',
+            'The sponsor in the room shows importance and speeds up decisions; outside it people speak more freely. Let the sponsor open and come back for the close.',
+          ],
+          why: [
+            'Behind a screen attention fades faster than in a room, and operating a tool itself takes attention. Short blocks and a separate operator keep the session moving.',
+            'A sponsor who is present shows it matters and can decide at once. But people stay quiet about what the boss does not want to hear, so their presence dampens honesty.',
+          ],
+          simpler: [
+            'Think of an online lesson that lasts a whole day: after a while everyone looks away. A short lesson with a helper who shares the screen and watches the chat keeps the group with you.',
+            'Think of a school trip where the head teacher says a few words and then leaves. The children know it matters, and then talk more freely without them listening in.',
+          ],
+          ask: [
+            'r1',
+            'c0',
+          ],
+        },
+        {
+          id: 'tworole',
+          title: 'Facilitator and expert at once',
+          teach: [
+            'The two-role problem: you are facilitator and a content expert, and then steer without noticing it. Solve it by letting someone else facilitate, or by saying aloud when you step out of the role to add content. Do not use it to push your own answer through.',
+          ],
+          why: [
+            'Whoever knows a lot has an opinion and lets it slip through in questions and order. The group then follows an expert sooner than their own idea. Saying it aloud makes visible when you speak as an expert.',
+          ],
+          simpler: [
+            'Think of a guide who also wants to choose where the walk goes. They steer the group to their favourite path without anyone seeing. If they say: now I am walking along as an ordinary hiker, everyone knows where they stand.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'format',
+          title: 'The right session format',
+          teach: [
+            'You choose the session format for the situation. Brown paper does not fit too many people, a process of five steps, a group that can only meet online, or sensitive data about people. Use an online board, a conversation or anonymous figures instead.',
+            'Do two people describe a different process? Do not choose who is right. Put both versions on the map in two colours, ask how often each occurs and go and look on the floor if needed.',
+          ],
+          why: [
+            'A brown paper works thanks to the wall, the sticky notes and a group of the right size. If one of those conditions is missing, the tool does not work and you pick another.',
+            'Whoever chooses makes the loser invisible and the map poorer. Showing both versions and counting how often each occurs lets reality decide, not the highest or loudest voice.',
+          ],
+          simpler: [
+            'Think of a handyman who does not use a hammer for every job. For a small screw they take the screwdriver. If the tool does not fit the work, something breaks.',
+            'Think of two neighbours who each name a different route to the station. You do not choose who is right: you see how many people take each route, and walk along yourself if needed.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A process for planning maintenance is carried out by 18 people at three sites, six per site. The sponsor wants “a session in which we capture and improve the process”. Travel time between sites is two hours. One of the sites works in shifts. You are also an expert on the system in which the maintenance is recorded.',
+            ask: 'Choose group size, format, number of sessions and roles. What do you do with yourself as an expert?',
+            reveal: 'Not one big session. Three local brown paper sessions of six people at each site, at a time that suits the shifts, three hours each. Then one online session of 90 minutes with two or three representatives per site to lay the three maps side by side on an online board and discuss the differences.\n\nRoles: someone from each site as scribe; you facilitate the online session and let the team leads run the local sessions after a short instruction, so you do not steer your own answer. The sponsor opens the online session and returns for the close.',
+          },
+          ask: [
+            'r3',
+            'r4',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A process for planning maintenance is carried out by 18 people at three sites, six per site. The sponsor wants “a session in which we capture and improve the process”. Travel time between sites is two hours. One of the sites works in shifts. You are also an expert on the system in which the maintenance is recorded.',
-        ask: 'Choose group size, format, number of sessions and roles. What do you do with yourself as an expert?',
-        reveal: 'Not one big session. Three local brown paper sessions of six people at each site, at a time that suits the shifts, three hours each. Then one online session of 90 minutes with two or three representatives per site to lay the three maps side by side on an online board and discuss the differences.\n\nRoles: someone from each site as scribe; you facilitate the online session and let the team leads run the local sessions after a short instruction, so you do not steer your own answer. The sponsor opens the online session and returns for the close.',
-      },
       said: 'What you hear in projects: “Then we just hold one big session with everyone.”',
       recall: [
         {
@@ -1359,6 +1716,59 @@ export default {
           ],
           answer: 'You put both versions on the map and ask how often each occurs',
           why: 'Making both versions visible shows where the difference lies, without anyone losing face. If you pick a winner yourself, you decide on content you do not know.',
+        },
+        {
+          q: 'You are considering a brown paper for a group. When does that format not fit? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The sponsor wants to open the session',
+            'Far more people are coming than fit around a wall',
+            'The process has just five steps',
+            'The process has seven roles',
+            'The group works remotely and meets online',
+          ],
+          answers: [
+            'Far more people are coming than fit around a wall',
+            'The process has just five steps',
+            'The group works remotely and meets online',
+          ],
+          why: 'Too many people, a very short process and a group that works online do not fit a brown paper. A sponsor who opens or seven roles are no objection.',
+        },
+        {
+          q: 'Match each situation with the choice you make as designer.',
+          kind: 'match',
+          pairs: [
+            [
+              'A group of fourteen people',
+              'Subgroups or two sessions',
+            ],
+            [
+              'A session that would last six hours',
+              'Two short sessions',
+            ],
+            [
+              'Participants in three countries',
+              'An online session on a digital board',
+            ],
+            [
+              'You are also the expert',
+              'Let someone else facilitate',
+            ],
+          ],
+          why: 'Each situation has a trade-off: split groups that are too big, divide sessions that are too long, take scattered participants online and let someone else facilitate when you are the expert.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You are planning a four-hour online session for ten people on a digital board. What is best to do?',
+          options: [
+            'Run it in one block with a short break',
+            'Do the session yourself and operate the tool too',
+            'Cut it down to two blocks without a break',
+            'Split it into blocks of at most 90 minutes and ask someone to operate the tool',
+          ],
+          answer: 'Split it into blocks of at most 90 minutes and ask someone to operate the tool',
+          why: 'Online you work in blocks of at most 90 minutes, with someone operating the tool. One long block or doing everything yourself lets attention drop.',
         },
       ],
       situation: {
@@ -1420,19 +1830,100 @@ export default {
           why: 'Without knowing what is open you cannot tell whether there is anything to facilitate. If everything is fixed, you call it a presentation; saying no is possible, but only after that question.',
         },
       ],
-      teach: [
-        'Facilitating begins before the session, with a contract. Agree with the sponsor what the session is about; that is called contracting the outcome: what is fixed, what is open, what happens to the output and who decides. Put it on one page. If everything is fixed, it is not a workshop but a presentation, and you call it that.',
-        'Neutrality means you lead the process and do not steer the answer. You can break it with a leading question, a sticky note of your own, or the order in which you let people speak. If you have a stake, say so or hand the session over.',
-        'The IAF competencies of the International Association of Facilitators name six areas: creating collaborative client relationships, planning appropriate group processes, creating and sustaining a participatory environment, guiding the group to appropriate and useful outcomes, building and maintaining professional knowledge, and modelling a positive professional attitude. Use them as a checklist for your own practice.',
-        'An honest description of a process makes teams vulnerable: handovers, waiting times and detours quickly point at people. Weigh who pays for the honesty. Create psychological safety with rules: it is about the process, not about people, no names go in the output, and it is agreed beforehand who sees the paper afterwards. How to build safety is in Building psychological safety in Leading people.',
-        'Who owns the output afterwards? An output without an owner dies. Name the owner beforehand and agree when they come back with an answer.\n\nWhen do you bring in an outside facilitator? When you are part of the problem yourself, when you know the content too well to stay neutral, or when the hierarchy or the tension (a reorganisation, a conflict) is too high. An outsider is then safer for everybody.',
+      parts: [
+        {
+          id: 'contract',
+          title: 'First a contract',
+          teach: [
+            'Facilitating begins before the session, with a contract. Agree with the sponsor what the session is about; that is called contracting the outcome: what is fixed, what is open, what happens to the output and who decides. Put it on one page. If everything is fixed, it is not a workshop but a presentation, and you call it that.',
+          ],
+          why: [
+            'A group that thinks it takes part in deciding while everything is already fixed feels cheated and drops out. Agreeing beforehand what is open gives the sponsor and the group the same expectation.',
+          ],
+          simpler: [
+            'Think of a group of friends for whom you book the holiday. If the destination is already fixed, say so. If they may still choose between hotels, ask that, and write down who finally decides.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'neutral',
+          title: 'Staying neutral',
+          teach: [
+            'Neutrality means you lead the process and do not steer the answer. You can break it with a leading question, a sticky note of your own, or the order in which you let people speak. If you have a stake, say so or hand the session over.',
+          ],
+          why: [
+            'A group reads every signal from the leader. A question with a preference in it or the order of speakers gives the answer away, and then the group follows you instead of its own idea.',
+          ],
+          simpler: [
+            'Think of a quizmaster who looks at the right answer a moment too long during a question. The contestants notice and choose that answer. The game is no longer fair, without anyone saying so.',
+          ],
+          ask: [
+            'r1',
+            'c0',
+          ],
+        },
+        {
+          id: 'iaf',
+          title: 'A frame for your craft',
+          teach: [
+            'The IAF competencies of the International Association of Facilitators name six areas: creating collaborative client relationships, planning appropriate group processes, creating and sustaining a participatory environment, guiding the group to appropriate and useful outcomes, building and maintaining professional knowledge, and modelling a positive professional attitude. Use them as a checklist for your own practice.',
+          ],
+          why: [
+            'A craft needs a shared description to measure your work against. The six areas make visible what a good facilitator does, even if nobody is watching.',
+          ],
+          simpler: [
+            'Think of a driving instructor with a list of what you must be able to do: merge, park, brake. You check yourself against such a list, even when the examiner is not sitting next to you.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'safety',
+          title: 'Safety for an honest map',
+          teach: [
+            'An honest description of a process makes teams vulnerable: handovers, waiting times and detours quickly point at people. Weigh who pays for the honesty. Create psychological safety: the feeling that you may take a risk without being punished. You do that with rules: it is about the process, not about people, no names go in the output, and it is agreed beforehand who sees the paper afterwards.',
+          ],
+          why: [
+            'Whoever fears that a mistake will stick to their name would rather leave it out. Rules that keep people off the map remove that fear, and then the real process comes onto the table.',
+          ],
+          simpler: [
+            'Think of a class where nobody dares to say what goes wrong because the names will go in the report. If you say beforehand that it is about the class and not about who, suddenly a lot comes out.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
+        {
+          id: 'owner',
+          title: 'Who owns the output',
+          teach: [
+            'Who owns the output afterwards? An output without an owner dies. Name the owner beforehand and agree when they come back with an answer.',
+            'When do you bring in an outside facilitator? When you are part of the problem yourself, when you know the content too well to stay neutral, or when the hierarchy or the tension (a reorganisation, a conflict) is too high. An outsider is then safer for everybody.',
+          ],
+          why: [
+            'An output is only finished when somebody does something with it. Without an owner nobody is responsible, and every idea fades in the rush of work.',
+            'Whoever is part of the problem or knows the content too well cannot stay neutral, however well meant. An outsider has no stake and is trusted more easily.',
+          ],
+          simpler: [
+            'Think of a plant you leave with your neighbours over the holiday. Without a clear agreement on who waters it, it stands dry in the sun after a week.',
+            'Think of a quarrel between neighbours in which you have a stake yourself. However honest you are, they do not trust you. An outsider without a stake can judge the quarrel.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A sponsor at a manufacturer asks you to lead a workshop that “confirms the new organisation chart”. Management has already fixed the chart. Twenty-five employees are invited. The sponsor says: “It is mainly meant to give the feeling that they were part of it.”',
+            ask: 'What do you agree before you say yes?',
+            reveal: 'Ask what is still open. The chart is fixed; so you call it that. What can be open is the introduction: the transition, the split of tasks in the teams, what people need. Proposal: a session on “how do we introduce the new structure”, with an output and an owner, instead of a workshop that confirms.\n\nRecord what happens to the output, who decides and when the sponsor reports back. If the sponsor insists that only confirmation is wanted, you offer an information meeting and refuse the name workshop. That way you avoid consultation theatre: asking people for opinions while the outcome is already fixed.',
+          },
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A sponsor at a manufacturer asks you to lead a workshop that “confirms the new organisation chart”. Management has already fixed the chart. Twenty-five employees are invited. The sponsor says: “It is mainly meant to give the feeling that they were part of it.”',
-        ask: 'What do you agree before you say yes?',
-        reveal: 'Ask what is still open. The chart is fixed; so you call it that. What can be open is the introduction: the transition, the split of tasks in the teams, what people need. Proposal: a session on “how do we introduce the new structure”, with an output and an owner, instead of a workshop that confirms.\n\nRecord what happens to the output, who decides and when the sponsor reports back. If the sponsor insists that only confirmation is wanted, you offer an information meeting and refuse the name workshop: you guard against consultation theatre, see Legitimacy and consultation theatre.',
-      },
       said: 'What you hear in projects: “Just run a session, support will follow by itself.”',
       recall: [
         {
@@ -1480,6 +1971,70 @@ export default {
           ],
           answer: 'The six competency areas of the IAF, as a checklist for your own practice',
           why: 'The IAF is the professional association of facilitators and its six competency areas are meant as a checklist for your own practice. The contract governs the session itself, Edmondson is about teams and the roles about who does what in one session; none of the three tests your own craft.',
+        },
+        {
+          q: 'Match each situation with what you do as a facilitator.',
+          kind: 'match',
+          pairs: [
+            [
+              'Everything is already fixed',
+              'You call it a presentation',
+            ],
+            [
+              'You have a preference for an option yourself',
+              'You say so aloud or hand the session over',
+            ],
+            [
+              'You are part of the problem',
+              'You bring in an outside facilitator',
+            ],
+            [
+              'The map quickly points at people',
+              'You agree rules for safety',
+            ],
+          ],
+          why: 'Each situation has its own answer: fixed outcomes are a presentation, a stake is declared, being part of the problem needs an outsider and vulnerability needs rules.',
+        },
+        {
+          q: 'You agree the contract for a session with the sponsor. What do you fix? Select all that apply.',
+          kind: 'all',
+          options: [
+            'What is fixed and what is open',
+            'Which sticky notes the group uses',
+            'What happens to the output',
+            'Who decides',
+            'How many people the sponsor invites to the session',
+          ],
+          answers: [
+            'What is fixed and what is open',
+            'What happens to the output',
+            'Who decides',
+          ],
+          why: 'The contract fixes what is fixed and what is open, what happens to the output and who decides. Sticky notes and numbers invited are execution.',
+        },
+        {
+          q: 'You are going to describe a process with a team where mistakes quickly stick to names. What do you agree beforehand?',
+          options: [
+            'Participants name their own mistakes aloud in the group',
+            'The manager decides afterwards who did which step wrong',
+            'The paper stays on the wall for anyone who walks past',
+            'It is about the process, no names go in the output and it is clear beforehand who sees the paper',
+          ],
+          answer: 'It is about the process, no names go in the output and it is clear beforehand who sees the paper',
+          why: 'You build psychological safety with rules: process instead of people, no names in the output and agreements beforehand on who sees the paper. The other options make it less safe.',
+        },
+      ],
+      practice: [
+        {
+          q: 'In the middle of a session you say: “I think option B is the strongest, what do you think?” What goes wrong here?',
+          options: [
+            'You ask too few people for their opinion on option B',
+            'You steer the answer, because the group follows the leader instead of its own idea',
+            'You give the group too little time to think about option B',
+            'You make the session longer than the agenda allows',
+          ],
+          answer: 'You steer the answer, because the group follows the leader instead of its own idea',
+          why: 'A question with your preference in it gives the answer away. Staying neutral means leading the process without steering the answer.',
         },
       ],
       situation: {

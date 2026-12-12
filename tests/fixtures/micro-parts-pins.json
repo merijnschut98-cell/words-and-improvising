@@ -1670,6 +1670,33 @@
       "load",
       "audit",
       "chair"
+    ],
+    "pm.formats.workshop": [
+      "three",
+      "design",
+      "arc",
+      "roles",
+      "agenda"
+    ],
+    "pm.formats.brownpaper": [
+      "what",
+      "bounds",
+      "prep",
+      "draw",
+      "validate"
+    ],
+    "pm.formats.design": [
+      "size",
+      "remote",
+      "tworole",
+      "format"
+    ],
+    "pm.formats.facilitation": [
+      "contract",
+      "neutral",
+      "iaf",
+      "safety",
+      "owner"
     ]
   }
 }

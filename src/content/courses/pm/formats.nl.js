@@ -1046,13 +1046,6 @@ export default {
     {
       id: 'pm.formats.workshop',
       gist: 'Een werksessie heeft één doel, levert een zichtbare uitkomst op en haalt de juiste mensen erbij; je ontwerpt haar met doel, uitkomst, deelnemers en agenda.',
-      pictures: [
-        {
-          id: 'pm.formats.workshop.arc',
-          after: 2,
-          alt: 'De boog van elke sessie in vier stappen: openen, divergeren, convergeren en afsluiten, elk met wat er dan gebeurt.',
-        },
-      ],
       title: 'Wat een werksessie is',
       pre: [
         {
@@ -1067,16 +1060,103 @@ export default {
           why: 'Een sessie begint bij de uitkomst en de mensen die haar kunnen maken. Duur, werkvorm en voorzitter volgen daaruit; wie met de werkvorm begint, kiest zonder te weten waarvoor.',
         },
       ],
-      teach: [
-        'Een werksessie (workshop) verschilt van een overleg op drie punten. Ze heeft één doel, ze levert een zichtbare uitkomst op die je kunt fotograferen, en ze haalt de mensen erbij die de kennis hebben. Ligt er na afloop niets zichtbaars, dan was het een overleg.\n\nUitkomsten zijn bijvoorbeeld een lijst met problemen, een kaart van een proces (de brown-papersessie in de volgende les), een plan of een gekozen volgorde. In DMAIC past een werksessie in elke fase.',
-        'Een sessie ontwerp je met vier vragen. Doel: waarom nu, en wat verandert er door de sessie? Uitkomst: wat ligt er aan het eind? Deelnemers: wie heeft de kennis of moet het straks accepteren? Agenda: blokken met minuten.\n\nBeantwoord ze in die volgorde. Wie met de agenda begint, kiest werkvormen zonder te weten waarvoor.',
-        'Elke sessie heeft dezelfde boog. Openen: doel, regels en een korte check-in. Divergeren (diverge): breed verzamelen zonder te oordelen. Convergeren (converge): ordenen, kiezen en uitwerken. Afsluiten: wie doet wat voor wanneer, en een slotronde.\n\nDe terugblik heeft dezelfde boog in vijf fasen; die staat in Een terugblik ontwerpen in Afsluiten en wordt hier niet herhaald.',
-        'Drie rollen. De facilitator leidt het proces en stuurt niet op de inhoud. De eigenaar van de uitkomst (outcome owner) is wie de uitkomst straks gebruikt en erover beslist; die is bij de opening en het slot aanwezig. De scribent (scribe) schrijft zichtbaar op en fotografeert het resultaat.\n\nEén persoon kan de rollen van facilitator en scribent combineren bij een kleine groep. Facilitator en eigenaar zijn nooit dezelfde persoon.',
+      parts: [
+        {
+          id: 'three',
+          title: 'Drie kenmerken van een werksessie',
+          teach: [
+            'Een werksessie (workshop) verschilt van een overleg op drie punten. Ze heeft één doel, ze levert een zichtbare uitkomst op die je kunt fotograferen, en ze haalt de mensen erbij die de kennis hebben. Ligt er na afloop niets zichtbaars, dan was het een overleg.\n\nUitkomsten zijn bijvoorbeeld een lijst met problemen, een kaart van een proces, een plan of een gekozen volgorde.',
+          ],
+          why: [
+            'Eén doel houdt de aandacht bij één vraag. Een zichtbare uitkomst dwingt de groep iets af te maken. En wie de kennis heeft, kan iets maken dat klopt; zonder hen komt er iets uit waar de praktijk later aan voorbijgaat.',
+          ],
+          simpler: [
+            'Denk aan een buurtklus: je wilt een bankje bouwen, je vraagt de buren die kunnen timmeren, en na de middag staat er een bankje dat je kunt aanraken. Iedereen kan zien dat er iets is gebeurd.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'design',
+          title: 'Vier vragen voor het ontwerp',
+          teach: [
+            'Een sessie ontwerp je met vier vragen. Doel: waarom nu, en wat verandert er door de sessie? Uitkomst: wat ligt er aan het eind? Deelnemers: wie heeft de kennis of moet het straks accepteren? Agenda: blokken met minuten.\n\nBeantwoord ze in die volgorde. Wie met de agenda begint, kiest werkvormen zonder te weten waarvoor.',
+          ],
+          why: [
+            'De vragen sluiten op elkaar aan. Het doel bepaalt de uitkomst, de uitkomst bepaalt wie nodig is, en pas dan weet je hoeveel tijd waarvoor nodig is. Draai je de volgorde om, dan vul je tijd zonder reden.',
+          ],
+          simpler: [
+            'Denk aan een reis plannen. Eerst weet je waar je heen wilt, dan wie er meegaat, en pas dan boek je het vervoer. Boek je eerst de trein, dan reis je misschien naar de verkeerde plek.',
+          ],
+          ask: [
+            'r0',
+            'c0',
+          ],
+        },
+        {
+          id: 'arc',
+          title: 'De boog van elke sessie',
+          teach: [
+            'Elke sessie heeft dezelfde boog. Openen: doel, regels en een korte check-in. Divergeren (diverge): breed verzamelen zonder te oordelen. Convergeren (converge): ordenen, kiezen en uitwerken. Afsluiten: wie doet wat voor wanneer, en een slotronde.',
+          ],
+          why: [
+            'Een groep kan niet tegelijk breed denken en kiezen: oordelen remt nieuwe ideeën. Daarom komt eerst breed verzamelen en dan pas kiezen, met openen en afsluiten eromheen om het te omlijsten.',
+          ],
+          simpler: [
+            'Denk aan koken voor gasten. Eerst leg je alle ingrediënten op het aanrecht zonder te kiezen. Dan bepaal je wat in het gerecht gaat. Aan het eind dek je de tafel en vertel je wie wat doet.',
+          ],
+          pictures: [
+            {
+              id: 'pm.formats.workshop.arc',
+              alt: 'De boog van elke sessie in vier stappen: openen, divergeren, convergeren en afsluiten, elk met wat er dan gebeurt.',
+            },
+          ],
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'roles',
+          title: 'Drie rollen in de zaal',
+          teach: [
+            'Drie rollen. De facilitator leidt het proces en stuurt niet op de inhoud. De eigenaar van de uitkomst (outcome owner) is wie de uitkomst straks gebruikt en erover beslist; die is bij de opening en het slot aanwezig. De scribent (scribe) schrijft zichtbaar op en fotografeert het resultaat.',
+            'Eén persoon kan de rollen van facilitator en scribent combineren bij een kleine groep. Facilitator en eigenaar zijn nooit dezelfde persoon.',
+          ],
+          why: [
+            'Wie het proces leidt en wie het resultaat gebruikt, willen iets anders: de een wil vooruitgang, de ander een bruikbaar antwoord. Door de rollen te scheiden blijft het proces eerlijk en de uitkomst bruikbaar.',
+            'Leiden en opschrijven kan één persoon aan als de groep klein is. Maar wie leidt én beslist, kan het proces naar zijn eigen antwoord buigen, dus die twee rollen blijven gescheiden.',
+          ],
+          simpler: [
+            'Denk aan een bandrepetitie. De drummer houdt iedereen in de maat, maar kiest niet welk nummer het wordt. De bandleider beslist dat, en iemand neemt de repetitie op zodat de ideeën niet verloren gaan.',
+            'Denk aan een klein café waar een medewerker koffie zet en ook afrekent. Dat gaat goed. Maar de eigenaar die ook de gasten laat stemmen op de menukaart, krijgt vanzelf zijn zin.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'agenda',
+          title: 'De agenda met minuten',
+          teach: [
+            'De agenda maak je als laatste: blokken met minuten die samen de lengte van de sessie vormen. Tel ze op en vergeet de pauze niet. Laat ruimte voor afsluiten, want daar spreek je eigenaren en data af.',
+          ],
+          why: [
+            'Afsluiten is het blok dat het eerst sneuvelt als divergeren uitloopt. Zonder tijd voor eigenaren en data verdwijnt de uitkomst, dus je rekent het afsluiten vooraf in.',
+          ],
+          simpler: [
+            'Denk aan een dagje uit plannen met de laatste trein terug. Je rekent van achteren: eerst de terugreis, dan wat er overblijft voor het uitje. Zo voorkom je dat je de trein mist.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een werksessie van twee uur bij een netbeheerder over een nieuwe weekroutine voor de werkvoorbereiding.\n\nDoel: een routine afspreken voor de planning van de week. Uitkomst: één pagina met de stappen en per stap een eigenaar. Deelnemers: zes, vier planners, de teamleider en iemand uit het veld. Eigenaar van de uitkomst: de teamleider.\n\nAgenda: 10 minuten openen (doel, regels, check-in); 35 minuten divergeren (wat heeft een goede planningsweek nodig, stil schrijven); 5 minuten pauze; 40 minuten convergeren (clusteren, stappen kiezen en ordenen); 15 minuten afsluiten (een eigenaar per stap, de eerste week afspreken); 15 minuten slotronde. Samen 120 minuten.',
+          },
+          ask: [
+            'r2',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een werksessie van twee uur bij een netbeheerder over een nieuwe weekroutine voor de werkvoorbereiding.\n\nDoel: een routine afspreken voor de planning van de week. Uitkomst: één pagina met de stappen en per stap een eigenaar. Deelnemers: zes, vier planners, de teamleider en iemand uit het veld. Eigenaar van de uitkomst: de teamleider.\n\nAgenda: 10 minuten openen (doel, regels, check-in); 35 minuten divergeren (wat heeft een goede planningsweek nodig, stil schrijven); 5 minuten pauze; 40 minuten convergeren (clusteren, stappen kiezen en ordenen); 20 minuten afsluiten (een eigenaar per stap, de eerste week afspreken); 10 minuten slotronde. Samen 120 minuten.',
-      },
       said: 'Wat je hoort in projecten: “We houden een sessie. Wat precies, dat zien we dan wel.”',
       recall: [
         {
@@ -1119,6 +1199,59 @@ export default {
           ],
           answer: 'Divergeren: breed verzamelen, zonder meteen te oordelen',
           why: 'Breed verzamelen zonder te oordelen is divergeren; het vergroot het aanbod. Pas daarna ordenen en kiezen (convergeren), en afsluiten met eigenaren en data.',
+        },
+        {
+          q: 'Koppel elk deel van de boog aan wat er dan gebeurt.',
+          kind: 'match',
+          pairs: [
+            [
+              'Openen',
+              'Doel, regels en een korte check-in',
+            ],
+            [
+              'Divergeren',
+              'Breed verzamelen zonder te oordelen',
+            ],
+            [
+              'Convergeren',
+              'Ordenen, kiezen en uitwerken',
+            ],
+            [
+              'Afsluiten',
+              'Wie doet wat voor wanneer',
+            ],
+          ],
+          why: 'De boog loopt van openen via breed verzamelen en kiezen naar afspraken maken. Elk deel heeft een eigen taak.',
+        },
+        {
+          q: 'Welke drie kenmerken horen bij een werksessie? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Ze draait om het delen van de voortgang van de week',
+            'Ze levert een zichtbare uitkomst op die je kunt fotograferen',
+            'Ze haalt de mensen erbij die de kennis hebben',
+            'Ze eindigt met een agenda voor het volgende overleg',
+            'Ze heeft één doel',
+          ],
+          answers: [
+            'Ze levert een zichtbare uitkomst op die je kunt fotograferen',
+            'Ze haalt de mensen erbij die de kennis hebben',
+            'Ze heeft één doel',
+          ],
+          why: 'Een zichtbare uitkomst, de mensen met de kennis en één doel zijn de drie kenmerken. Voortgang delen is een overleg, en de duur zegt niets.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een collega begint het ontwerp van een sessie met de agenda: welke werkvorm in welk blok. Wat zeg je?',
+          options: [
+            'Begin bij de zaal; de rest past daar wel in',
+            'Begin bij de deelnemers; het doel stellen ze zelf',
+            'Begin bij het doel en de uitkomst; de agenda volgt daaruit',
+            'Begin bij de agenda, dat is het meest praktisch',
+          ],
+          answer: 'Begin bij het doel en de uitkomst; de agenda volgt daaruit',
+          why: 'Doel en uitkomst bepalen wie nodig is en wat er op de agenda hoort. Met de agenda beginnen kiest werkvormen zonder te weten waarvoor.',
         },
       ],
       situation: {
@@ -1184,16 +1317,104 @@ export default {
           why: 'Eén per rol dekt het hele proces, ook de overdrachten, zonder dat de groep te groot wordt. Managers en alleen de planners missen rollen; iedereen uitnodigen maakt de groep te groot voor één muur.',
         },
       ],
-      teach: [
-        'Een brown paper is een lang vel papier van drie tot vijf meter op de muur. De groep tekent met geeltjes het proces van links naar rechts. Eerst de huidige situatie (as-is), later pas de gewenste situatie (to-be). Het is een gangbare werkwijze; er bestaat geen enkele norm voor.\n\nBepaal vooraf het begin en het eind van het proces, bijvoorbeeld met de grenzen uit Grenzen trekken met SIPOC in Intake. In Measure teken je zo de huidige situatie van het proces.',
-        'Voorbereiding. Nodig één persoon per rol uit, bij elkaar zes tot twaalf mensen, ook degene die het werk krijgt en wie het overdraagt. Zorg voor drie tot vijf meter papier, geeltjes in afgesproken kleuren, stiften en tape, en een lege muur. Reserveer drie uur.\n\nLeg uit: we tekenen hoe het nu echt gaat, niet hoe het volgens de procedure hoort.',
-        'Loop het proces van links naar rechts. Eén kleur voor stappen, een andere voor problemen en vragen. Geef elke rol een eigen zwembaan (swim lane): een rij per afdeling of rol, onder elkaar. Markeer elke overdracht (handover) en elke wachttijd (waiting time), want daar zit vaak het verlies.\n\nLaat de groep praten en de stappen zelf plakken; jij bewaakt het proces en de volgorde.',
-        'Valideer met de groep door de hele kaart nog een keer van links naar rechts te lopen: klopt het, mist er iets? Fotografeer de kaart. Teken haar de volgende dag schoon en stuur haar rond; de gewenste situatie volgt in een tweede sessie.\n\nHeb je cijfers nodig over doorlooptijd en voorraden, dan is de waardestroomanalyse de volgende stap: zie Waardestroomanalyse (VSM) in de module Technisch probleemoplossen in Engineering.',
+      parts: [
+        {
+          id: 'what',
+          title: 'Een brown paper',
+          teach: [
+            'Een brown paper is een lang vel papier van drie tot vijf meter op de muur. De groep tekent met geeltjes het proces van links naar rechts. Eerst de huidige situatie (as-is), later pas de gewenste situatie (to-be). Het is een gangbare werkwijze; er bestaat geen enkele norm voor.',
+          ],
+          why: [
+            'Niemand kent het hele proces, iedereen alleen zijn eigen stuk. Pas als alle stukken op de muur hangen, zie je het geheel. En de gewenste situatie ontwerp je daarna, anders verbeter je een proces dat je nog niet kent.',
+          ],
+          simpler: [
+            'Denk aan een plattegrond van een stad op de muur met stickers. Pas als iedereen zijn eigen buurt erop heeft gezet, zie je hoe de straten samenhangen. Daarna kun je nadenken over een snellere route.',
+          ],
+          ask: [
+            'r5',
+            'c0',
+          ],
+        },
+        {
+          id: 'bounds',
+          title: 'Begin en eind vastleggen',
+          teach: [
+            'Een proces loopt in het echt door in een ander proces. Daarom leg je vooraf vast waar het begint en eindigt. Bepaal vooraf het begin en het eind van het proces, bijvoorbeeld met de grenzen uit Grenzen trekken met SIPOC in Intake. SIPOC is een tabel die laat zien wat er het proces in- en uitgaat.',
+          ],
+          why: [
+            'Zonder vaste grenzen volgt iedere deelnemer zijn eigen grens. De een plakt stappen van het proces ervoor, de ander van het proces erna, en de kaart wordt eindeloos.',
+          ],
+          simpler: [
+            'Denk aan een bos op papier tekenen zonder af te spreken waar het bos ophoudt. De een tekent de weide erbij, de ander het dorp. Pas met een grens weet iedereen wat erop hoort.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
+        {
+          id: 'prep',
+          title: 'De voorbereiding',
+          teach: [
+            'Nodig één persoon per rol uit, bij elkaar zes tot twaalf mensen, ook degene die het werk krijgt en wie het overdraagt. Zorg voor drie tot vijf meter papier, geeltjes in afgesproken kleuren, stiften en tape, en een lege muur. Reserveer drie uur.',
+            'Leg uit: we tekenen hoe het nu echt gaat, niet hoe het volgens de procedure hoort.',
+          ],
+          why: [
+            'Elke rol kent alleen zijn eigen stap. Alleen als alle rollen er zijn, sluit de kaart aan op de werkelijkheid; mist een rol, dan blijft er een wit gat. Boven twaalf mensen bereikt niet iedereen meer de muur.',
+            'Mensen beschrijven uit gewoonte de procedure, omdat die goed klinkt. Zeg je vooraf dat je de werkelijkheid wilt zien, dan krijgen ze de ruimte om te laten zien wat er echt gebeurt.',
+          ],
+          simpler: [
+            'Denk aan een groep die samen een lange feesttafel dekt: iemand van de keuken, iemand van de zaal, iemand van de bar. Mist een van hen, dan ontbreken de glazen of het bestek.',
+            'Denk aan een fotograaf die zegt: lach niet, doe gewoon zoals je normaal doet. Dan zie je hoe iemand er echt uitziet in plaats van hoe hij erbij hoort te staan.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'draw',
+          title: 'Het proces tekenen',
+          teach: [
+            'Loop het proces van links naar rechts. Eén kleur voor stappen, een andere voor problemen en vragen. Geef elke rol een eigen zwembaan (swim lane): een rij per afdeling of rol, onder elkaar. Laat de groep praten en de stappen zelf plakken; jij bewaakt het proces en de volgorde.',
+            'Markeer elke overdracht (handover) en elke wachttijd (waiting time), want daar zit vaak het verlies. Een overdracht is het moment waarop werk van de ene rol naar de andere gaat. Een wachttijd is de tijd dat het werk stilligt tot iemand het oppakt.',
+          ],
+          why: [
+            'Met een eigen baan per rol zie je meteen waar het werk de grens tussen twee mensen oversteekt. Kleuren scheiden wat er gebeurt van wat er misgaat, zodat problemen niet tussen de stappen verdwijnen.',
+            'Bij een overdracht weet de ontvanger niet alles wat de afzender weet, en het werk ligt stil tot iemand het oppakt. Daar ontstaan fouten en wachttijd, terwijl de stap zelf weinig tijd kost.',
+          ],
+          simpler: [
+            'Denk aan een zwembad met banen: iedereen zwemt in een eigen baan, dus je ziet in één oogopslag wie waar is. Zet je een boei in een andere kleur neer, dan valt meteen op waar het rommelig is.',
+            'Denk aan een estafette: het stokje wisselt van hand, en bij de wissel gaat tijd verloren of valt het stokje. De lopers zelf rennen prima. Wie sneller wil, kijkt naar de wissel.',
+          ],
+          ask: [
+            'r0',
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'validate',
+          title: 'Controleren en vastleggen',
+          teach: [
+            'Valideer met de groep door de hele kaart nog een keer van links naar rechts te lopen: klopt het, mist er iets? Fotografeer de kaart.',
+            'Teken de kaart de volgende dag schoon en stuur haar rond; de gewenste situatie volgt in een tweede sessie. Heb je cijfers nodig over doorlooptijd en voorraden, dan komt daarna een waardestroomanalyse: een kaart met meetgetallen per stap.',
+          ],
+          why: [
+            'Wie zijn eigen stap ziet, merkt vaak dat een ander een stap anders beschrijft. Een tweede doorloop laat die verschillen zien zolang iedereen er nog is.',
+            'De kaart op de muur is rommelig en blijft in de zaal. Een schone, gedeelde versie maakt van de sessie een bron die ook mensen buiten de zaal kunnen lezen, en je ontwerpt de gewenste situatie met een frisse blik.',
+          ],
+          simpler: [
+            'Denk aan een schrijver die een proefdruk door de redactie laat lezen voor het boek naar de drukker gaat. Iedereen leest het van voor naar achter, en opeens valt een fout of een gat op.',
+            'Denk aan een kladblok vol aantekeningen na een bespreking. Pas als je ze overtypt en rondstuurt, kan ook de collega die er niet bij was ermee verder.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een brown-papersessie bij een netbeheerder over de werkvoorbereiding van storingsherstel. Tien mensen: vier planners, twee monteurs, een werkvoorbereider, een inkoper, de teamleider en iemand van de klantenservice. Vier meter papier, gele geeltjes voor stappen, roze voor problemen.\n\nAgenda van 180 minuten: 15 openen, 15 grenzen en regels, 70 stappen plakken, 10 pauze, 30 problemen en vragen, 25 valideren, 15 afsluiten.\n\nResultaat: 23 stappen, 7 overdrachten en 4 plekken waar het werk wacht op een handtekening. Je tekent het de volgende dag schoon, stuurt het rond, en plant de sessie over de gewenste situatie.',
+          },
+          ask: [
+            'r1',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een brown-papersessie bij een netbeheerder over de werkvoorbereiding van storingsherstel. Tien mensen: vier planners, twee monteurs, een werkvoorbereider, een inkoper, de teamleider en iemand van de klantenservice. Vier meter papier, gele geeltjes voor stappen, roze voor problemen.\n\nAgenda van 180 minuten: 15 openen, 15 grenzen en regels, 70 stappen plakken, 10 pauze, 30 problemen en vragen, 25 valideren, 15 afsluiten.\n\nResultaat: 23 stappen, 7 overdrachten en 4 plekken waar het werk wacht op een handtekening. Je tekent het de volgende dag schoon, stuurt het rond, en plant de sessie over de gewenste situatie.',
-      },
       said: 'Wat je hoort in projecten: “Zo gaat het nooit in de praktijk. Dit is hoe het in de procedure staat.”',
       recall: [
         {
@@ -1236,6 +1457,70 @@ export default {
           ],
           answer: 'Zes tot twaalf mensen, met per rol één persoon erbij',
           why: 'Zes tot twaalf past rond één muur en dekt de rollen in het proces. Met drie of vier mis je rollen, met vijftien of meer valt de groep uit elkaar.',
+        },
+        {
+          q: 'Koppel elk begrip van de brown paper aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            [
+              'Zwembaan',
+              'Een rij op de kaart per afdeling of rol',
+            ],
+            [
+              'Overdracht',
+              'Het moment waarop werk van de ene rol naar de andere gaat',
+            ],
+            [
+              'Wachttijd',
+              'De tijd dat het werk stilligt tot iemand het oppakt',
+            ],
+            [
+              'Huidige situatie',
+              'Hoe het proces nu echt verloopt',
+            ],
+          ],
+          why: 'De zwembaan scheidt de rollen, een overdracht is de grens tussen twee rollen, een wachttijd is stilstand en de huidige situatie is de werkelijkheid.',
+        },
+        {
+          q: 'Welke uitspraken over een brown-papersessie kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Je tekent eerst hoe het nu gaat, de gewenste situatie volgt later',
+            'Je begint met de ideale situatie, zodat de groep gemotiveerd is',
+            'Er bestaat geen vaste norm voor deze werkwijze',
+            'De groep tekent het proces van links naar rechts',
+            'De facilitator plakt de stappen om het tempo hoog te houden',
+          ],
+          answers: [
+            'Je tekent eerst hoe het nu gaat, de gewenste situatie volgt later',
+            'Er bestaat geen vaste norm voor deze werkwijze',
+            'De groep tekent het proces van links naar rechts',
+          ],
+          why: 'Eerst de huidige situatie, geen vaste norm en van links naar rechts kloppen. De groep plakt de stappen zelf; jij bewaakt het proces.',
+        },
+        {
+          q: 'Tijdens een brown-papersessie tekent iedereen een andere beginstap, en de kaart loopt door in het proces ervoor. Wat had je vooraf moeten doen?',
+          options: [
+            'Het begin en het eind van het proces vastleggen',
+            'Meer geeltjes in verschillende kleuren bestellen',
+            'Een tweede facilitator vragen die het tempo bewaakt',
+            'De gewenste situatie als eerste laten tekenen',
+          ],
+          answer: 'Het begin en het eind van het proces vastleggen',
+          why: 'Zonder vaste grenzen volgt iedereen zijn eigen grens. Het begin en het eind leg je vooraf vast, bijvoorbeeld met SIPOC.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een deelnemer wil meteen de ideale situatie op de muur plakken, want de huidige is toch niet goed. Wat zeg je?',
+          options: [
+            'Plak maar, dan kan de groep daar meteen mee aan de slag',
+            'We tekenen beide tegelijk op twee muren om tijd te winnen',
+            'Eerst tekenen we hoe het nu echt gaat; de gewenste situatie volgt in een tweede sessie',
+            'We slaan de huidige situatie over, want die is bekend genoeg',
+          ],
+          answer: 'Eerst tekenen we hoe het nu echt gaat; de gewenste situatie volgt in een tweede sessie',
+          why: 'Pas als de huidige situatie op de muur hangt, zie je wat er te verbeteren valt. Beide tegelijk of overslaan bouwt op een proces dat nog niemand compleet kent.',
         },
       ],
       situation: {
@@ -1305,18 +1590,90 @@ export default {
           why: 'Eén muur trekt zes tot twaalf mensen; een grotere groep valt in subgroepen of in stilte, en de reistijd komt erbij. Papierlengte en schoontekenen zijn geen knelpunt.',
         },
       ],
-      teach: [
-        'Een sessie is een reeks afwegingen. Groepsgrootte: zes tot twaalf werkt rond één muur; meer mensen betekent subgroepen of twee sessies. Duur: houd één blok tot ongeveer drie uur; beter twee korte sessies dan één van zes uur. Voorwerk (pre-work): een korte taak vooraf, bijvoorbeeld elk de eigen stappen op geeltjes, scheelt tijd in de zaal maar wordt niet door iedereen gedaan.',
-        'Zaal, online of hybride? Een online sessie (remote session) draait op een digitaal whiteboard met timer en stemmen, bijvoorbeeld Miro of Mural (geen aanbeveling), in blokken van hooguit 90 minuten. Je hebt dan iemand nodig die de tool bedient. Hybride gaat volgens de regel uit Het overlegsysteem van één project: iedereen op een eigen scherm.\n\nDe sponsor in de zaal toont belang en versnelt besluiten; erbuiten praten mensen vrijer. Laat de sponsor openen en bij het slot terugkomen.',
-        'Het tweerollenprobleem (two-role problem): je bent facilitator én inhoudelijk deskundige, en stuurt dan zonder het te merken. Los het op door iemand anders te laten faciliteren, of door hardop te zeggen wanneer je even uit de rol stapt om inhoud in te brengen. Gebruik het niet om je eigen antwoord door te drukken.\n\nVoor een grondoorzaaksessie staat de aanpak in Een grondoorzaaksessie begeleiden in de module Technisch probleemoplossen in Engineering.',
-        'Het sessieformat (session format) kies je voor de situatie. Brown paper past niet bij te veel mensen, een proces van vijf stappen, een groep die alleen online kan, of gevoelige gegevens over personen. Gebruik dan een digitaal bord, een gesprek of anonieme cijfers.\n\nBeschrijven twee mensen een ander proces? Kies niet wie gelijk heeft. Zet beide versies op de kaart in twee kleuren, vraag hoe vaak elke voorkomt en ga zo nodig kijken op de vloer.',
+      parts: [
+        {
+          id: 'size',
+          title: 'Groepsgrootte, duur en voorwerk',
+          teach: [
+            'Een sessie is een reeks afwegingen. Groepsgrootte: zes tot twaalf werkt rond één muur; meer mensen betekent subgroepen of twee sessies. Duur: houd één blok tot ongeveer drie uur; beter twee korte sessies dan één van zes uur. De kosten reken je in persoonsuren: deelnemers maal uren.',
+            'Voorwerk (pre-work): een korte taak vooraf, bijvoorbeeld elk de eigen stappen op geeltjes, scheelt tijd in de zaal maar wordt niet door iedereen gedaan.',
+          ],
+          why: [
+            'Rond een muur bereikt iedereen het papier en hoort iedereen elkaar. Bij een grotere groep praten sommigen niet meer mee. Na ongeveer drie uur loopt de concentratie leeg, en werk dat dan blijft liggen, wordt niet meer goed.',
+            'Wat iedereen alleen kan, hoeft niet in de zaal. Maar voorwerk dat niet iedereen doet, geeft een ongelijk startpunt, dus reken er in je planning niet blind op.',
+          ],
+          simpler: [
+            'Denk aan een gezelschapsspel: aan een gewone tafel doet iedereen mee, bij een veel te grote groep zwijgen sommigen. En na een hele dag spelen is iedereen moe, twee kortere avonden werken beter.',
+            'Denk aan een klas die thuis een tekst leest voor de les. In de les kan de docent meteen beginnen met de discussie. Maar leest een deel van de klas niet, dan moet er toch iets worden uitgelegd.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'remote',
+          title: 'Zaal, online of hybride',
+          teach: [
+            'Een online sessie (remote session) draait op een digitaal whiteboard met timer en stemmen, bijvoorbeeld Miro of Mural (geen aanbeveling), in blokken van hooguit 90 minuten. Je hebt dan iemand nodig die de tool bedient. Bij een hybride sessie zit iedereen op een eigen scherm.',
+            'De sponsor in de zaal toont belang en versnelt besluiten; erbuiten praten mensen vrijer. Laat de sponsor openen en bij het slot terugkomen.',
+          ],
+          why: [
+            'Achter een scherm verslapt de aandacht sneller dan in een zaal, en een tool bedienen vraagt zelf aandacht. Korte blokken en een aparte bediener houden de sessie op gang.',
+            'Een sponsor die aanwezig is, laat zien dat het ertoe doet en kan meteen beslissen. Maar mensen zwijgen over wat de baas niet wil horen, dus zijn aanwezigheid dempt de eerlijkheid.',
+          ],
+          simpler: [
+            'Denk aan een online les van een hele dag: na een tijdje kijkt iedereen weg. Een korte les met een hulpje dat het scherm deelt en de chat bijhoudt, houdt de groep erbij.',
+            'Denk aan een schoolreisje waarbij de directeur eerst een woord zegt en dan weggaat. De kinderen weten dat het ertoe doet, en praten daarna vrijer zonder dat hij meeluistert.',
+          ],
+          ask: [
+            'r1',
+            'c0',
+          ],
+        },
+        {
+          id: 'tworole',
+          title: 'Facilitator en deskundige tegelijk',
+          teach: [
+            'Het tweerollenprobleem (two-role problem): je bent facilitator én inhoudelijk deskundige, en stuurt dan zonder het te merken. Los het op door iemand anders te laten faciliteren, of door hardop te zeggen wanneer je even uit de rol stapt om inhoud in te brengen. Gebruik het niet om je eigen antwoord door te drukken.',
+          ],
+          why: [
+            'Wie veel weet, heeft een mening en laat die ongemerkt doorklinken in vragen en volgorde. De groep volgt een deskundige dan eerder dan het eigen idee. Hardop benoemen maakt zichtbaar wanneer je als deskundige spreekt.',
+          ],
+          simpler: [
+            'Denk aan een gids die ook zelf wil kiezen waar de wandeling heen gaat. Hij stuurt de groep naar zijn favoriete pad zonder dat iemand het ziet. Zegt hij: nu loop ik even als gewone wandelaar mee, dan weet iedereen waar hij staat.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'format',
+          title: 'Het juiste sessieformat',
+          teach: [
+            'Het sessieformat (session format) kies je voor de situatie. Brown paper past niet bij te veel mensen, een proces van vijf stappen, een groep die alleen online kan, of gevoelige gegevens over personen. Gebruik dan een digitaal bord, een gesprek of anonieme cijfers.',
+            'Beschrijven twee mensen een ander proces? Kies niet wie gelijk heeft. Zet beide versies op de kaart in twee kleuren, vraag hoe vaak elke voorkomt en ga zo nodig kijken op de vloer.',
+          ],
+          why: [
+            'Een brown paper werkt dankzij de muur, de geeltjes en een groep van het juiste formaat. Ontbreekt een van die voorwaarden, dan werkt het middel niet en kies je een ander.',
+            'Wie kiest, maakt de verliezer onzichtbaar en de kaart armer. Beide versies tonen en tellen hoe vaak ze voorkomen laat de werkelijkheid beslissen, niet de hoogste of de luidste stem.',
+          ],
+          simpler: [
+            'Denk aan een klusser die niet elke klus met een hamer doet. Voor een kleine schroef pakt hij de schroevendraaier. Past het gereedschap niet bij het werk, dan gaat er iets stuk.',
+            'Denk aan twee buren die elk een andere route naar het station noemen. Je kiest niet wie gelijk heeft: je kijkt hoeveel mensen elke route nemen, en loopt zo nodig zelf mee.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een proces voor het plannen van onderhoud wordt uitgevoerd door 18 mensen op drie vestigingen, zes per vestiging. De sponsor wil “een sessie waarin we het proces vastleggen en verbeteren”. Reistijd tussen de vestigingen is twee uur. Een van de vestigingen werkt in ploegen. Je bent zelf ook deskundige over het systeem waarin het onderhoud wordt vastgelegd.',
+            ask: 'Kies groepsgrootte, vorm, aantal sessies en rollen. Wat doe je met jezelf als deskundige?',
+            reveal: 'Niet één grote sessie. Drie lokale brown-papersessies van zes mensen op de eigen vestiging, op een tijdstip dat bij de ploegen past, elk drie uur. Daarna één online sessie van 90 minuten met twee of drie vertegenwoordigers per vestiging om de drie kaarten op een digitaal bord naast elkaar te leggen en de verschillen te bespreken.\n\nRollen: iemand van elke vestiging scribent; jij faciliteert de online sessie en laat de lokale sessies door de teamleiders leiden na een korte instructie, zodat je niet je eigen antwoord stuurt. De sponsor opent de online sessie en komt voor het slot terug.',
+          },
+          ask: [
+            'r3',
+            'r4',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een proces voor het plannen van onderhoud wordt uitgevoerd door 18 mensen op drie vestigingen, zes per vestiging. De sponsor wil “een sessie waarin we het proces vastleggen en verbeteren”. Reistijd tussen de vestigingen is twee uur. Een van de vestigingen werkt in ploegen. Je bent zelf ook deskundige over het systeem waarin het onderhoud wordt vastgelegd.',
-        ask: 'Kies groepsgrootte, vorm, aantal sessies en rollen. Wat doe je met jezelf als deskundige?',
-        reveal: 'Niet één grote sessie. Drie lokale brown-papersessies van zes mensen op de eigen vestiging, op een tijdstip dat bij de ploegen past, elk drie uur. Daarna één online sessie van 90 minuten met twee of drie vertegenwoordigers per vestiging om de drie kaarten op een digitaal bord naast elkaar te leggen en de verschillen te bespreken.\n\nRollen: iemand van elke vestiging scribent; jij faciliteert de online sessie en laat de lokale sessies door de teamleiders leiden na een korte instructie, zodat je niet je eigen antwoord stuurt. De sponsor opent de online sessie en komt voor het slot terug.',
-      },
       said: 'Wat je hoort in projecten: “Dan houden we gewoon één grote sessie met iedereen.”',
       recall: [
         {
@@ -1359,6 +1716,59 @@ export default {
           ],
           answer: 'Je zet beide versies op de kaart en vraagt hoe vaak elke voorkomt',
           why: 'Beide versies zichtbaar maken laat zien waar het verschil zit, zonder dat iemand gezichtsverlies lijdt. Kies je zelf een winnaar, dan beslis je over inhoud die jij niet kent.',
+        },
+        {
+          q: 'Je overweegt een brown paper voor een groep. Wanneer past dat format niet? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De sponsor wil de sessie openen',
+            'Er komen veel meer mensen dan rond een muur passen',
+            'Het proces heeft vijf stappen',
+            'Het proces heeft zeven rollen',
+            'De groep werkt op afstand en komt online samen',
+          ],
+          answers: [
+            'Er komen veel meer mensen dan rond een muur passen',
+            'Het proces heeft vijf stappen',
+            'De groep werkt op afstand en komt online samen',
+          ],
+          why: 'Te veel mensen, een heel kort proces en een groep die online werkt passen niet bij een brown paper. Een sponsor die opent of zeven rollen zijn geen bezwaar.',
+        },
+        {
+          q: 'Koppel elke situatie aan de keuze die je als ontwerper maakt.',
+          kind: 'match',
+          pairs: [
+            [
+              'Een groep van veertien mensen',
+              'Subgroepen of twee sessies',
+            ],
+            [
+              'Een sessie die zes uur zou duren',
+              'Twee korte sessies',
+            ],
+            [
+              'Deelnemers in drie landen',
+              'Een online sessie op een digitaal bord',
+            ],
+            [
+              'Jij bent ook de deskundige',
+              'Iemand anders laten faciliteren',
+            ],
+          ],
+          why: 'Elke situatie heeft een afweging: te grote groepen splits je, te lange sessies verdeel je, verspreide deelnemers gaan online en de deskundige geeft het faciliteren uit handen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je plant een online sessie van vier uur voor tien mensen op een digitaal bord. Wat doe je het best?',
+          options: [
+            'Je laat hem in één blok lopen met een korte pauze',
+            'Je doet de sessie zelf en bedient ook de tool',
+            'Je kort hem in tot twee blokken zonder pauze',
+            'Je verdeelt hem in blokken van hooguit 90 minuten en vraagt iemand de tool te bedienen',
+          ],
+          answer: 'Je verdeelt hem in blokken van hooguit 90 minuten en vraagt iemand de tool te bedienen',
+          why: 'Online werk je in blokken van hooguit 90 minuten, met iemand die de tool bedient. Eén lang blok of alles zelf doen laat aandacht wegvallen.',
         },
       ],
       situation: {
@@ -1420,19 +1830,100 @@ export default {
           why: 'Zonder te weten wat open is, weet je niet of er iets te faciliteren valt. Staat alles vast, dan noem je het een presentatie; nee zeggen kan, maar pas na die vraag.',
         },
       ],
-      teach: [
-        'Faciliteren begint voor de sessie met een contract. Spreek met de sponsor af waar de sessie over gaat; dat heet uitkomst contracteren (contracting the outcome): wat staat vast, wat is open, wat gebeurt er met de uitkomst en wie beslist. Leg het op een pagina vast. Staat alles vast, dan is het geen werksessie maar een presentatie, en noem je het zo.',
-        'Neutraliteit (neutrality) betekent dat je het proces leidt en het antwoord niet stuurt. Je kunt dat breken met een sturende vraag, een eigen geeltje, of de volgorde waarin je mensen aan het woord laat. Heb je een belang, zeg het of draag de sessie over.',
-        'De IAF-competenties van de International Association of Facilitators noemen zes gebieden: samenwerkende klantrelaties opbouwen, passende groepsprocessen plannen, een deelnemende omgeving scheppen en vasthouden, de groep naar passende en bruikbare uitkomsten leiden, vakkennis opbouwen en onderhouden, en een positieve professionele houding voorleven. Gebruik ze als checklist voor je eigen praktijk.',
-        'Een eerlijke procesbeschrijving maakt teams kwetsbaar: overdrachten, wachttijden en omwegen wijzen snel naar mensen. Weeg wie voor de eerlijkheid betaalt. Zorg voor psychologische veiligheid (psychological safety) met regels: het gaat over het proces, niet over personen, er staan geen namen in de uitkomst en vooraf is afgesproken wie het papier straks ziet. Hoe je veiligheid opbouwt, staat in Psychologische veiligheid opbouwen in Mensen leiden.',
-        'Wie bezit de uitkomst erna? Een uitkomst zonder eigenaar sterft. Noem de eigenaar vooraf en spreek af wanneer die terugkomt met een antwoord.\n\nWanneer haal je een externe facilitator? Als jij zelf deel van het probleem bent, als je de inhoud te goed kent om neutraal te blijven, of als de hiërarchie of de spanning (een reorganisatie, een conflict) te hoog is. Dan is een buitenstaander veiliger voor iedereen.',
+      parts: [
+        {
+          id: 'contract',
+          title: 'Eerst een contract',
+          teach: [
+            'Faciliteren begint voor de sessie met een contract. Spreek met de sponsor af waar de sessie over gaat; dat heet uitkomst contracteren (contracting the outcome): wat staat vast, wat is open, wat gebeurt er met de uitkomst en wie beslist. Leg het op een pagina vast. Staat alles vast, dan is het geen werksessie maar een presentatie, en noem je het zo.',
+          ],
+          why: [
+            'Een groep die denkt mee te beslissen terwijl alles al vaststaat, voelt zich bedrogen en haakt af. Vooraf vastleggen wat open is, geeft de sponsor en de groep dezelfde verwachting.',
+          ],
+          simpler: [
+            'Denk aan een vriendengroep waarvoor je de vakantie boekt. Staat de bestemming al vast, zeg dat dan. Mogen ze nog kiezen tussen hotels, vraag dat dan, en schrijf op wie uiteindelijk beslist.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'neutral',
+          title: 'Neutraal blijven',
+          teach: [
+            'Neutraliteit (neutrality) betekent dat je het proces leidt en het antwoord niet stuurt. Je kunt dat breken met een sturende vraag, een eigen geeltje, of de volgorde waarin je mensen aan het woord laat. Heb je een belang, zeg het of draag de sessie over.',
+          ],
+          why: [
+            'Een groep leest elk signaal van de leider. Een vraag met een voorkeur erin of de volgorde van de sprekers geeft het antwoord weg, en dan volgt de groep jou in plaats van het eigen idee.',
+          ],
+          simpler: [
+            'Denk aan een quizmaster die bij een vraag net iets te lang naar het juiste antwoord kijkt. De kandidaten merken het en kiezen dat antwoord. Het spel is niet meer eerlijk, zonder dat iemand het zegt.',
+          ],
+          ask: [
+            'r1',
+            'c0',
+          ],
+        },
+        {
+          id: 'iaf',
+          title: 'Een kader voor je vak',
+          teach: [
+            'De IAF-competenties van de International Association of Facilitators noemen zes gebieden: samenwerkende klantrelaties opbouwen, passende groepsprocessen plannen, een deelnemende omgeving scheppen en vasthouden, de groep naar passende en bruikbare uitkomsten leiden, vakkennis opbouwen en onderhouden, en een positieve professionele houding voorleven. Gebruik ze als checklist voor je eigen praktijk.',
+          ],
+          why: [
+            'Een vak heeft een gedeelde beschrijving nodig om je werk aan af te meten. De zes gebieden maken zichtbaar wat een goede facilitator doet, ook als niemand meekijkt.',
+          ],
+          simpler: [
+            'Denk aan een rij-instructeur met een lijst waarop staat wat je moet kunnen: invoegen, parkeren, remmen. Aan zo’n lijst controleer je jezelf, ook als de examinator niet naast je zit.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'safety',
+          title: 'Veiligheid bij een eerlijke kaart',
+          teach: [
+            'Een eerlijke procesbeschrijving maakt teams kwetsbaar: overdrachten, wachttijden en omwegen wijzen snel naar mensen. Weeg wie voor de eerlijkheid betaalt. Zorg voor psychologische veiligheid (psychological safety): het gevoel dat je risico mag nemen zonder afgestraft te worden. Dat doe je met regels: het gaat over het proces, niet over personen, er staan geen namen in de uitkomst en vooraf is afgesproken wie het papier straks ziet.',
+          ],
+          why: [
+            'Wie vreest dat een fout aan zijn naam blijft hangen, laat die liever weg. Regels die personen buiten de kaart houden, halen die angst weg, en dan komt het echte proces op tafel.',
+          ],
+          simpler: [
+            'Denk aan een klas waar niemand durft te vertellen wat er misgaat, omdat de namen in het verslag komen. Zeg je vooraf dat het over de klas gaat en niet over wie, dan komt er opeens veel op tafel.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
+        {
+          id: 'owner',
+          title: 'Wie bezit de uitkomst',
+          teach: [
+            'Wie bezit de uitkomst erna? Een uitkomst zonder eigenaar sterft. Noem de eigenaar vooraf en spreek af wanneer die terugkomt met een antwoord.',
+            'Wanneer haal je een externe facilitator? Als jij zelf deel van het probleem bent, als je de inhoud te goed kent om neutraal te blijven, of als de hiërarchie of de spanning (een reorganisatie, een conflict) te hoog is. Dan is een buitenstaander veiliger voor iedereen.',
+          ],
+          why: [
+            'Een uitkomst is pas klaar als iemand er iets mee doet. Zonder eigenaar is niemand verantwoordelijk, en verwatert elk idee in de drukte van het werk.',
+            'Wie zelf bij het probleem hoort of de inhoud te goed kent, kan niet neutraal blijven, hoe goed hij het ook bedoelt. Een buitenstaander heeft geen belang en wordt makkelijker vertrouwd.',
+          ],
+          simpler: [
+            'Denk aan een plant die je bij je buren achterlaat tijdens de vakantie. Zonder duidelijke afspraak wie hem water geeft, staat hij na een week dor in de zon.',
+            'Denk aan een ruzie tussen buren waar je zelf ook belang bij hebt. Hoe eerlijk je ook bent, ze vertrouwen je niet. Een buitenstaander zonder belang kan wel de ruzie beoordelen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een sponsor bij een maakbedrijf vraagt je een workshop te leiden die “het nieuwe organogram bevestigt”. De directie heeft het organogram al vastgesteld. Er zijn 25 medewerkers uitgenodigd. De sponsor zegt: “Het moet vooral het gevoel geven dat ze er deel van waren.”',
+            ask: 'Wat spreek je af voordat je ja zegt?',
+            reveal: 'Vraag wat nog open is. Het organogram staat vast; dat noem je dan ook zo. Wat wel open kan zijn is de invoering: de overgang, de taakverdeling in de teams, wat mensen nodig hebben. Voorstel: een sessie over “hoe voeren we de nieuwe indeling in”, met een uitkomst en een eigenaar, in plaats van een workshop die bevestigt.\n\nLeg vast wat er met de uitkomst gebeurt, wie beslist en wanneer de sponsor terugkoppelt. Als de sponsor volhoudt dat alleen bevestiging gewenst is, bied je een informatiebijeenkomst aan en weiger je de naam workshop. Zo voorkom je schijninspraak: mensen om meningen vragen terwijl de uitkomst al vaststaat.',
+          },
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een sponsor bij een maakbedrijf vraagt je een workshop te leiden die “het nieuwe organogram bevestigt”. De directie heeft het organogram al vastgesteld. Er zijn 25 medewerkers uitgenodigd. De sponsor zegt: “Het moet vooral het gevoel geven dat ze er deel van waren.”',
-        ask: 'Wat spreek je af voordat je ja zegt?',
-        reveal: 'Vraag wat nog open is. Het organogram staat vast; dat noem je dan ook zo. Wat wel open kan zijn is de invoering: de overgang, de taakverdeling in de teams, wat mensen nodig hebben. Voorstel: een sessie over “hoe voeren we de nieuwe indeling in”, met een uitkomst en een eigenaar, in plaats van een workshop die bevestigt.\n\nLeg vast wat er met de uitkomst gebeurt, wie beslist en wanneer de sponsor terugkoppelt. Als de sponsor volhoudt dat alleen bevestiging gewenst is, bied je een informatiebijeenkomst aan en weiger je de naam workshop: je past op voor schijninspraak, zie Legitimiteit en schijninspraak.',
-      },
       said: 'Wat je hoort in projecten: “Doe maar een sessie, dan komt er vanzelf draagvlak.”',
       recall: [
         {
@@ -1480,6 +1971,70 @@ export default {
           ],
           answer: 'De zes competentiegebieden van de IAF, als checklist voor je praktijk',
           why: 'De IAF is de beroepsvereniging van facilitators en haar zes competentiegebieden zijn bedoeld als checklist voor je eigen praktijk. Het contract regelt de sessie zelf, Edmondson gaat over teams en de rollen over wie wat doet in één sessie; geen van de drie toetst je eigen vak.',
+        },
+        {
+          q: 'Koppel elke situatie aan wat je als facilitator doet.',
+          kind: 'match',
+          pairs: [
+            [
+              'Alles staat al vast',
+              'Je noemt het een presentatie',
+            ],
+            [
+              'Je hebt zelf een voorkeur voor een optie',
+              'Je zegt het hardop of draagt de sessie over',
+            ],
+            [
+              'Jij bent deel van het probleem',
+              'Je haalt een externe facilitator',
+            ],
+            [
+              'De kaart wijst snel naar mensen',
+              'Je spreekt regels voor veiligheid af',
+            ],
+          ],
+          why: 'Elke situatie heeft een eigen antwoord: vaststaande uitkomsten noem je presentatie, een eigen belang meld je, deel zijn van het probleem vraagt een buitenstaander en kwetsbaarheid vraagt regels.',
+        },
+        {
+          q: 'Je spreekt het contract voor een sessie af met de sponsor. Wat leg je vast? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Wat vaststaat en wat open is',
+            'Welke geeltjes de groep gebruikt',
+            'Wat er met de uitkomst gebeurt',
+            'Wie er beslist',
+            'Hoeveel mensen de sponsor uitnodigt voor de sessie',
+          ],
+          answers: [
+            'Wat vaststaat en wat open is',
+            'Wat er met de uitkomst gebeurt',
+            'Wie er beslist',
+          ],
+          why: 'Het contract legt vast wat vaststaat en wat open is, wat er met de uitkomst gebeurt en wie beslist. Geeltjes en aantallen uitgenodigden zijn uitvoering.',
+        },
+        {
+          q: 'Je gaat een procesbeschrijving maken met een team waar fouten snel aan namen blijven hangen. Wat spreek je vooraf af?',
+          options: [
+            'Deelnemers noemen hun eigen fouten hardop in de groep',
+            'De manager bepaalt achteraf wie welke stap fout deed',
+            'Het papier blijft in de zaal hangen voor iedereen die langsloopt',
+            'Het gaat over het proces, er staan geen namen in de uitkomst en vooraf is duidelijk wie het papier ziet',
+          ],
+          answer: 'Het gaat over het proces, er staan geen namen in de uitkomst en vooraf is duidelijk wie het papier ziet',
+          why: 'Psychologische veiligheid bouw je met regels: proces in plaats van personen, geen namen in de uitkomst en vooraf afspraken over wie het papier ziet. De andere opties maken het juist onveiliger.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je zegt midden in een sessie: “Ik denk dat optie B het sterkst is, wat vinden jullie?” Wat gaat hier mis?',
+          options: [
+            'Je vraagt te weinig mensen om hun mening over optie B',
+            'Je stuurt het antwoord, want de groep volgt de leider in plaats van het eigen idee',
+            'Je geeft de groep te weinig tijd om over optie B na te denken',
+            'Je maakt de sessie langer dan de agenda toestaat',
+          ],
+          answer: 'Je stuurt het antwoord, want de groep volgt de leider in plaats van het eigen idee',
+          why: 'Een vraag met jouw voorkeur erin geeft het antwoord weg. Neutraal blijven betekent het proces leiden zonder het antwoord te sturen.',
         },
       ],
       situation: {
