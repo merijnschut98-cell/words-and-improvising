@@ -1862,6 +1862,36 @@
       "levers",
       "std",
       "sister"
+    ],
+    "eng.machining.fixtures": [
+      "hold",
+      "dof",
+      "force",
+      "change",
+      "error",
+      "housing"
+    ],
+    "eng.machining.quality": [
+      "ra",
+      "meas",
+      "holes",
+      "temp",
+      "errors",
+      "shaft"
+    ],
+    "eng.machining.metrology": [
+      "res",
+      "grr",
+      "judge",
+      "why",
+      "shaft"
+    ],
+    "eng.machining.capable": [
+      "growth",
+      "counter",
+      "cpk",
+      "loop",
+      "bore"
     ]
   }
 }

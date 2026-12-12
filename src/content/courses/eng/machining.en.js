@@ -3089,17 +3089,87 @@ export default {
           why: 'Setups, waiting for tools or programs, measuring and loading parts take the rest.',
         },
       ],
-      teach: [
-        'Workholding is how the part is held: a vice (a clamp with two jaws), a three-jaw chuck on a lathe (three jaws that close around the part), a collet (a slotted sleeve that squeezes a bar), or a fixture, a holder made for one specific part.\n\nIts job: put the part in exactly the same place every time and hold it firmly against the cutting forces, without bending it.',
-        'A loose part can move in six ways: slide in three directions and turn around three axes. These are its six degrees of freedom.\n\nThe 3-2-1 principle stops all six: three support points under the main face, two along a side, one at the end. Good fixtures position the part on the datums, the reference faces the drawing marks A, B and C, and clamp the part towards these points, never into empty space.',
-        'Clamping force is a balance. Too little and the part shifts under the cut; too much and a thin wall bends while it is machined, then springs back when released.\n\nFixes engineers use: clamp on a thick section, tighten with a torque wrench (a wrench set to a fixed twisting force), or use soft jaws, aluminium jaws machined to the exact shape of the part so they grip over a large area.',
-        'Setup time is everything from the last good part of one job to the first good part of the next: removing the old fixture, mounting the new one, loading tools, setting offsets, first-off. Typically 30 minutes to 3 hours.\n\nA pallet is a base plate with the part already clamped on it outside the machine. A zero-point clamping system, a quick-lock base on the machine table, puts each pallet back within 0.005 mm, so it drops in and runs.',
-        'Workholding errors are a big source of scrap: a chip under the part (it tilts), too much clamping force, a part not pushed fully against its stops (the fixed points it should rest against), worn jaws.\n\nTelltale: a size that varies between clampings but not within one, or one fixture position always worse than the others. A good question: does the scrap follow the fixture position, the operator or the time of day?',
+      parts: [
+        {
+          id: 'hold',
+          title: 'Clamping',
+          teach: [
+            'Workholding is how the part is held: a vice (a clamp with two jaws), a three-jaw chuck on a lathe (three jaws that close around the part), a collet (a slotted sleeve that squeezes a bar), or a fixture, a holder made for one specific part.\n\nIts job: put the part in exactly the same place every time and hold it firmly against the cutting forces, without bending it.',
+          ],
+          why: [
+            'The part has to withstand the cutting forces and lie in the same place every time. The device fits the shape: a vice for blocks, a chuck for round parts and a fixture for an own shape.',
+          ],
+          simpler: [
+            'Think of a hand holding a pen. Firm enough to write without it slipping away, but not so hard that it bends. A fixture does that with a workpiece.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'dof',
+          title: 'Six degrees of freedom',
+          teach: [
+            'A loose part can move in six ways: slide in three directions and turn around three axes. These are its six degrees of freedom.\n\nThe 3-2-1 principle stops all six: three support points under the main face, two along a side, one at the end. Good fixtures position the part on the datums, the reference faces the drawing marks A, B and C, and clamp the part towards these points, never into empty space.',
+          ],
+          why: [
+            'A part can only not move if every way of moving is blocked by a support point. Six ways therefore need six points, and more points give a part that rocks and is over-constrained.',
+          ],
+          simpler: [
+            'Think of a book you put against a corner of a room. The floor and the walls hold it in place, without gluing anything. The principle holds a workpiece in the same way.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'force',
+          title: 'Clamping force',
+          teach: [
+            'Clamping force is a balance. Too little and the part shifts under the cut; too much and a thin wall bends while it is machined, then springs back when released.\n\nFixes engineers use: clamp on a thick section, tighten with a torque wrench (a wrench set to a fixed twisting force), or use soft jaws, aluminium jaws machined to the exact shape of the part so they grip over a large area.',
+          ],
+          why: [
+            'A thin wall gives way under the clamp. The part is machined round while it is pressed in, and springs back after release to its own shape, so it then measures out of round.',
+          ],
+          simpler: [
+            'Think of a plastic cup. If you squeeze it hard, it dents; make a hole while it is squeezed and let go, and the hole is no longer right. Thin walls spring back in the same way.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'change',
+          title: 'Changeover',
+          teach: [
+            'Setup time is everything from the last good part of one job to the first good part of the next: removing the old fixture, mounting the new one, loading tools, setting offsets, first-off. Typically 30 minutes to 3 hours.\n\nA pallet is a base plate with the part already clamped on it outside the machine. A zero-point clamping system, a quick-lock base on the machine table, puts each pallet back within 0.005 mm, so it drops in and runs.',
+          ],
+          why: [
+            'Everything that has to happen after the last good part is time the machine stands still. A pallet and zero-point system move the clamping and aligning outside the machine, where the spindle just keeps cutting.',
+          ],
+          simpler: [
+            'Think of a printer with a cartridge. The new cartridge is already at hand, fits exactly and clicks in, and you can print again straight away. The preparing was already done elsewhere.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'error',
+          title: 'Clamping errors',
+          teach: [
+            'Workholding errors are a big source of scrap: a chip under the part (it tilts), too much clamping force, a part not pushed fully against its stops (the fixed points it should rest against), worn jaws.\n\nTelltale: a size that varies between clampings but not within one, or one fixture position always worse than the others. A good question: does the scrap follow the fixture position, the operator or the time of day?',
+          ],
+          why: [
+            'An error in the clamping is small, but every cut carries it over. So it stands out because the rejects follow the fixture position and not the operator or the time.',
+          ],
+          simpler: [
+            'Think of a table leg with a crumb under it. The whole table rocks, but only on that side. A fault that is tied to a single position points to the fixture there in the same way.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'housing',
+          title: 'A thin-walled housing',
+          example: {
+            kind: 'worked',
+            text: 'An aluminium housing with 2 mm walls and a bore of Ø40 H7 (a size class allowing 0.025 mm). Clamped hard in a vice, the bore measures round in the machine. Unclamped, it is 0.04 mm out of round: scrap.\n\nFix: clamp on the thick flange, tightened with a torque wrench, and the bore stays within 0.008 mm. A second problem: chips under the part tilt it by 0.05 mm, so an air blast before loading goes into the work instruction.\n\nSetup also drops from 90 to 25 minutes with a zero-point pallet loaded outside the machine.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An aluminium housing with 2 mm walls and a bore of Ø40 H7 (a size class allowing 0.025 mm). Clamped hard in a vice, the bore measures round in the machine. Unclamped, it is 0.04 mm out of round: scrap.\n\nFix: clamp on the thick flange, tightened with a torque wrench, and the bore stays within 0.008 mm. A second problem: chips under the part tilt it by 0.05 mm, so an air blast before loading goes into the work instruction.\n\nSetup also drops from 90 to 25 minutes with a zero-point pallet loaded outside the machine.',
-      },
       said: 'What engineers say: “It measures perfect in the machine and oval on the measuring machine. You’re clamping it too hard, it springs back.”',
       recall: [
         {
@@ -3110,11 +3180,10 @@ export default {
           why: 'Three slides and three rotations: 3 + 2 + 1 = 6 points.',
         },
         {
-          q: 'Setup time drops from 90 to 25 minutes per setup, with 8 setups a week on one machine. How many hours of machine time are freed per week?',
-          number: 8.67,
-          tolerance: 0.1,
-          unit: 'hours',
-          why: '65 minutes × 8 = 520 minutes = 8.67 hours.',
+          q: 'Why does a zero-point pallet make the changeover much shorter?',
+          options: ['The machine runs faster with a pallet', 'The machine measures the part itself on the pallet', 'The part is already clamped outside the machine and returns to the same place', 'The fixture is lighter than an ordinary vice'],
+          answer: 'The part is already clamped outside the machine and returns to the same place',
+          why: 'The clamping and aligning happen elsewhere, while the machine cuts. In the machine the pallet is only set down in a known place.',
         },
         {
           q: 'A thin-walled part measures round in the machine but oval after unclamping. What is the likely cause?',
@@ -3127,6 +3196,37 @@ export default {
           options: ['The CAM program', 'The material certificate (the steel mill’s test report)', 'The operator’s training', 'That fixture position: locating points, jaws, chips'],
           answer: 'That fixture position: locating points, jaws, chips',
           why: 'A problem tied to one position points to the workholding there: its locating points, its jaws, or chips under the part.',
+        },
+        {
+          q: 'A bar of round material has to be held on a lathe. What fits best?',
+          options: ['A vice with two jaws', 'A chuck with jaws that close around the bar', 'A fixture for a square part', 'A torque wrench'],
+          answer: 'A chuck with jaws that close around the bar',
+          why: 'A chuck closes all around a round part, and the lathe turns it along. A vice is for blocks on a milling machine.',
+        },
+        {
+          q: 'A thin-walled housing measures round in the machine and oval after release. What do you improve first?',
+          options: ['Lower the cutting speed of the tool', 'Make the program shorter for the housing', 'Take a new tool with a sharper cutting edge', 'Clamp on a thick part and tighten less hard'],
+          answer: 'Clamp on a thick part and tighten less hard',
+          why: 'The oval shape comes from the clamping force on the thin wall. Another clamp point or a torque wrench tackles the cause, the other steps do not.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each work holder to what it is for.',
+          kind: 'match',
+          pairs: [
+            ['Vice', 'Blocks on a milling machine'],
+            ['Chuck', 'Round parts on a lathe'],
+            ['Collet', 'A bar that is squeezed tight'],
+            ['Fixture', 'A holder for a specific part'],
+          ],
+          why: 'Each work holder fits a shape: block, round part, bar or an own workpiece.',
+        },
+        {
+          q: 'Put the steps of a changeover in the right order.',
+          kind: 'order',
+          items: ['Old fixture off', 'New fixture on', 'Load tools and set offsets', 'First-piece check'],
+          why: 'First remove the old, then mount the new, then tools and offsets and finally measure the first part.',
         },
       ],
       situation: {
@@ -3162,25 +3262,94 @@ export default {
           why: 'A caliper, the sliding measuring tool, is good to about ±0.02 to 0.03 mm in practice. This needs a dedicated hole gauge: a bore gauge with small measuring pins, or an air gauge that measures by air flow.',
         },
       ],
-      teach: [
-        'Surface finish is given as Ra: the average height of the tiny peaks and valleys on the surface, in µm (thousandths of a millimetre). Rough turning gives Ra 3.2 to 6.3, fine turning 0.8 to 1.6, grinding 0.2 to 0.8.\n\nSeal faces (faces where a gasket or seal sits) and bearing seats need a low Ra. A note like “Ra 0.8” on a drawing means a finishing pass or grinding, so extra cost.',
-        'Measuring tools at the machine. A caliper, the sliding measuring tool, reads 0.01 mm but is really accurate to about ±0.02 to 0.03, fine for ±0.1 tolerances. A micrometer, a screw-driven measuring clamp, reads 0.001 mm, for ±0.01.\n\nAn instrument should read about ten times finer than the tolerance it checks: for ±0.01 mm, read to 0.001 mm. Measuring tools are calibrated, compared with a known reference, on a schedule.',
-        'Holes: a bore gauge or an air gauge, or go/no-go plug gauges: fixed pins where one end must fit and the other must not. No number to read, so fast and hard to get wrong.\n\nA CMM (coordinate measuring machine) touches points in 3D with a probe, a small measuring pin, and reports them against the datums, the reference faces on the drawing. It stands in a room kept at 20 °C.',
-        'Temperature matters. Steel grows about 0.0115 mm per metre for every °C; aluminium twice that. A 200 mm steel part measured at 30 °C, warm from the machine, is 0.023 mm bigger than at 20 °C: more than many tolerances.\n\nSo measure at 20 °C, let parts cool in a set place, or correct for it.',
-        'Typical defects and their usual causes. Size drift: tool wear or the machine warming up. Chatter: a wavy pattern from vibration, caused by a tool sticking out too far, thin walls or the wrong speed. Burrs, sharp ridges on edges: worn tools, or edges where the tool exits.\n\nPoor finish: worn insert or too high a feed. Position errors: fixture or offset. Out of round: clamping.',
+      parts: [
+        {
+          id: 'ra',
+          title: 'Surface roughness',
+          teach: [
+            'Surface finish is given as Ra: the average height of the tiny peaks and valleys on the surface, in µm (thousandths of a millimetre). Rough turning gives Ra 3.2 to 6.3, fine turning 0.8 to 1.6, grinding 0.2 to 0.8.\n\nSeal faces (faces where a gasket or seal sits) and bearing seats need a low Ra. A note like “Ra 0.8” on a drawing means a finishing pass or grinding, so extra cost.',
+          ],
+          why: [
+            'Ra is the average of the height of all peaks and valleys. A finer finish needs a sharper cut or an extra pass, so a low Ra is a roughness wish that costs extra machining time.',
+          ],
+          simpler: [
+            'Think of a gravel path and a smooth tarmac road. Over gravel you bounce up and down, over tarmac you glide. Ra measures how high the hills and valleys are on average, so lower is smoother.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'meas',
+          title: 'The right instrument',
+          teach: [
+            'Measuring tools at the machine. A caliper, the sliding measuring tool, reads 0.01 mm but is really accurate to about ±0.02 to 0.03, fine for ±0.1 tolerances. A micrometer, a screw-driven measuring clamp, reads 0.001 mm, for ±0.01.\n\nAn instrument should read about ten times finer than the tolerance it checks: for ±0.01 mm, read to 0.001 mm. Measuring tools are calibrated, compared with a known reference, on a schedule.',
+          ],
+          why: [
+            'An instrument can only see differences that are bigger than its own reading step. If the tolerance is much bigger than the step, you see the deviation well; if it is as small, the deviation disappears in the rounding.',
+          ],
+          simpler: [
+            'Think of an hourglass and a stopwatch. If you want to know a short time precisely, the hourglass has too coarse a scale. The stopwatch does see the difference.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'holes',
+          title: 'Measuring holes',
+          teach: [
+            'Holes: a bore gauge or an air gauge, or go/no-go plug gauges: fixed pins where one end must fit and the other must not. No number to read, so fast and hard to get wrong.\n\nA CMM (coordinate measuring machine) touches points in 3D with a probe, a small measuring pin, and reports them against the datums, the reference faces on the drawing. It stands in a room kept at 20 °C.',
+          ],
+          why: [
+            'A go/no-go gauge compares the size with two fixed limits, so nothing has to be read off. The CMM, by contrast, probes points and calculates everything relative to the datums.',
+          ],
+          simpler: [
+            'Think of a coin in a coin slot. If it goes through, it is small enough; if it gets stuck, it is too thick. You do not have to read a number anywhere.',
+          ],
+          ask: ['r4', 'c1'],
+        },
+        {
+          id: 'temp',
+          title: 'Temperature',
+          teach: [
+            'Temperature matters. Steel grows about 0.0115 mm per metre for every °C; aluminium twice that. A 200 mm steel part measured at 30 °C, warm from the machine, is 0.023 mm bigger than at 20 °C: more than many tolerances.\n\nSo measure at 20 °C, let parts cool in a set place, or correct for it.',
+          ],
+          why: [
+            'Metal expands when it gets warm, aluminium more than steel. A part warm out of the machine is bigger than at 20 °C, so a size within tolerance may be too small once cooled.',
+          ],
+          simpler: [
+            'Think of a thermometer. The liquid expands in the heat and rises in the tube. Metal does the same, but you only see it with a very fine instrument.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'errors',
+          title: 'Errors and causes',
+          teach: [
+            'Typical defects and their usual causes. Size drift: tool wear or the machine warming up. Chatter: a wavy pattern from vibration, caused by a tool sticking out too far, thin walls or the wrong speed. Burrs, sharp ridges on edges: worn tools, or edges where the tool exits.\n\nPoor finish: worn insert or too high a feed. Position errors: fixture or offset. Out of round: clamping.',
+          ],
+          why: [
+            'Every error leaves its own pattern, so the pattern points to the cause. A regular wave pattern points to vibration, a gradually drifting size to wear or heat.',
+          ],
+          simpler: [
+            'Think of a family doctor who links symptoms to causes. Fever, coughing or pain: each sign points a different way. An engineer reads the marks on a part in the same way.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'shaft',
+          title: 'A warm shaft',
+          example: {
+            kind: 'worked',
+            text: 'A shaft Ø30 h6, a standard size class: it must measure between 29.987 and 30.000 mm. The operator measures it with a micrometer straight from the machine, at 35 °C: 29.990, within tolerance.\n\nAt 20 °C, 15 °C cooler, it shrinks by 30 × 0.0115 × 15 / 1,000 = 0.005 mm, to 29.985: out of tolerance. The customer measures at 20 °C and rejects the batch.\n\nFix: measure after the part has cooled in a set place for 15 minutes, or set the gauge with a master part (a reference part of known size) at the same temperature.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A shaft Ø30 h6, a standard size class: it must measure between 29.987 and 30.000 mm. The operator measures it with a micrometer straight from the machine, at 35 °C: 29.990, within tolerance.\n\nAt 20 °C, 15 °C cooler, it shrinks by 30 × 0.0115 × 15 / 1,000 = 0.005 mm, to 29.985: out of tolerance. The customer measures at 20 °C and rejects the batch.\n\nFix: measure after the part has cooled in a set place for 15 minutes, or set the gauge with a master part (a reference part of known size) at the same temperature.',
-      },
       said: 'What engineers say: “You measured it warm. Let it cool fifteen minutes and it’s five microns smaller, and then it’s out.”',
       recall: [
         {
-          q: 'An aluminium part 500 mm long is measured at 30 °C instead of 20 °C. Aluminium grows 0.023 mm per metre per °C. How much bigger does it measure, in mm?',
-          number: 0.115,
-          tolerance: 0.005,
-          unit: 'mm',
-          why: '0.5 m × 0.023 × 10 °C = 0.115 mm.',
+          q: 'A part comes warm out of the machine and is measured straight away. Why is that a risk?',
+          options: ['The measuring machine overheats from the warm part', 'The part is bigger warm than at 20 °C and shrinks later, so the size changes', 'The part is bigger cold than warm, so the measurement comes out higher', 'The roughness of the surface is higher warm than cold'],
+          answer: 'The part is bigger warm than at 20 °C and shrinks later, so the size changes',
+          why: 'Metal expands with heat. A size that measures within tolerance at 30 °C may be too small at 20 °C.',
         },
         {
           q: 'A turned part shows a regular wavy pattern of chatter marks. What is the most likely cause?',
@@ -3199,6 +3368,38 @@ export default {
           options: ['A rougher surface', 'A smoother surface', 'A harder surface', 'A larger diameter'],
           answer: 'A smoother surface',
           why: 'Ra is average roughness: lower is smoother.',
+        },
+        {
+          q: 'A hole in a series has to be checked quickly by an operator without numbers. What do you use?',
+          options: ['A steel ruler from the operator', 'A tape measure from the toolbox', 'A CMM for any part', 'A go/no-go gauge'],
+          answer: 'A go/no-go gauge',
+          why: 'A gauge gives good or bad without reading off: quick and hard to get wrong. A ruler and tape measure are far too coarse, a CMM is too slow for part after part.',
+        },
+        {
+          q: 'A shaft measures within tolerance at 35 °C, but the customer rejects it at 20 °C. What is the first solution?',
+          options: ['Let it cool on a fixed place before measuring', 'Buy another micrometer for the shaft', 'Make the tolerance of the shaft wider', 'Measure the shaft again straight away in the machine'],
+          answer: 'Let it cool on a fixed place before measuring',
+          why: 'The shaft shrinks while cooling and then falls outside the tolerance. Measuring at the same temperature as the customer removes the difference.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which instruments belong to checking an accurate hole? Choose all that apply.',
+          kind: 'all',
+          options: ['A steel ruler', 'A tape measure', 'A bore gauge or air gauge', 'A limit plug gauge', 'A micrometer for outside sizes'],
+          answers: ['A bore gauge or air gauge', 'A limit plug gauge'],
+          why: 'A bore gauge or air gauge measures the diameter of the hole, the plug gauge checks good or bad. Ruler and tape measure are too coarse and a micrometer measures outside sizes.',
+        },
+        {
+          q: 'Match each error to its usual cause.',
+          kind: 'match',
+          pairs: [
+            ['Size drift', 'Tool wear or a machine that warms up'],
+            ['Chatter', 'Vibration from overhang or thin walls'],
+            ['Burrs', 'Worn tool or an exit edge'],
+            ['Out of round', 'Clamping'],
+          ],
+          why: 'The pattern points to the cause: drifting size to wear and heat, wave pattern to vibration, burrs to wear and out-of-round to the clamping.',
         },
       ],
       situation: {
@@ -3234,26 +3435,82 @@ export default {
           why: 'The step it shows should be at most a tenth of the band: 0.004 mm. A caliper’s 0.01 is too coarse.',
         },
       ],
-      teach: [
-        'Every measurement has a measurement uncertainty: a range around the reading in which the true value lies. It comes from the instrument, the person, the part, the temperature and the method.\n\nThe quality lesson gave the ladder of instruments and the rule that an instrument reads ten times finer than the tolerance. That rule is about resolution: the smallest step the instrument shows. The 10 % rule: resolution at most a tenth of the tolerance band. But a gauge can show 0.001 mm and still scatter by 0.005.',
-        'So you test the whole measuring system with a gauge R&R study. A typical setup: 10 parts, 3 operators, each part measured 2 or 3 times, blind and in random order.\n\nRepeatability is the spread when one person measures the same part again and again: mostly the instrument. Reproducibility is the difference between people: method and handling. Together they give the GRR, usually expressed as 6 standard deviations (the typical scatter of readings around their average) against the tolerance band.',
-        'The common acceptance, from the AIAG MSA manual used in the car industry: under 10 % of the tolerance is good, 10 to 30 % is conditionally acceptable depending on how critical the feature is, above 30 % is not acceptable. A second check is the number of distinct categories, how many groups the system can tell apart across the parts: at least 5.\n\nA bad result shows where to look: poor repeatability points to the instrument or how the part is held, poor reproducibility to the method or training.',
-        'Why the process engineer cares: a measuring system that uses 30 % of the tolerance leaves 70 % for the process. Good parts get rejected, bad parts get through, and capability numbers (the quality module explains Cpk) lose their meaning.\n\nBefore anyone argues about a process, check the measuring. Ask: when was the last gauge R&R on this feature, what was the result, and was it repeatability or reproducibility?',
+      parts: [
+        {
+          id: 'res',
+          title: 'Resolution and uncertainty',
+          teach: [
+            'Every measurement has a measurement uncertainty: a range around the reading in which the true value lies. It comes from the instrument, the person, the part, the temperature and the method.\n\nThe quality lesson gave the ladder of instruments and the rule that an instrument reads ten times finer than the tolerance. That rule is about resolution: the smallest step the instrument shows. The 10 % rule: resolution at most a tenth of the tolerance band. But a gauge can show 0.001 mm and still scatter by 0.005.',
+          ],
+          why: [
+            'Resolution only says how finely the display reads, not how close the reading is to the real value. An instrument can therefore show finely and still give a different number at every measurement.',
+          ],
+          simpler: [
+            'Think of bathroom scales that can read to the gram, but give another number every time you step on them. The reading is fine, the weighing is not reliable.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'grr',
+          title: 'Gauge R&R',
+          teach: [
+            'So you test the whole measuring system with a gauge R&R study. A typical setup: 10 parts, 3 operators, each part measured 2 or 3 times, blind and in random order.\n\nRepeatability is the spread when one person measures the same part again and again: mostly the instrument. Reproducibility is the difference between people: method and handling. Together they give the GRR, usually expressed as 6 standard deviations (the typical scatter of readings around their average) against the tolerance band.',
+          ],
+          why: [
+            'A measuring system consists of instrument, person, method and environment, so you test them together. Repeatability shows the own scatter of the instrument, reproducibility how people and method shift the result.',
+          ],
+          simpler: [
+            'Think of a jury at figure skating. If a judge gives a different mark every time for the same jump, that judge is unsure. If the judges give different marks from each other, their way of looking differs.',
+          ],
+          ask: ['r0', 'r2', 'c0'],
+        },
+        {
+          id: 'judge',
+          title: 'The assessment',
+          teach: [
+            'The common acceptance, from the AIAG MSA manual used in the car industry: under 10 % of the tolerance is good, 10 to 30 % is conditionally acceptable depending on how critical the feature is, above 30 % is not acceptable. A second check is the number of distinct categories, how many groups the system can tell apart across the parts: at least 5.\n\nA bad result shows where to look: poor repeatability points to the instrument or how the part is held, poor reproducibility to the method or training.',
+          ],
+          why: [
+            'The limits are agreements from practice. The more of the tolerance the measuring system itself eats up, the less room is left for the process, so a critical dimension asks for a stricter standard.',
+          ],
+          simpler: [
+            'Think of a school mark. Below a certain limit it is a fail, in between it just passes, and a subject that counts more demands a higher mark. So the limit depends on what is at stake.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'why',
+          title: 'Why this matters',
+          teach: [
+            'Why the process engineer cares: a measuring system that uses 30 % of the tolerance leaves 70 % for the process. Good parts get rejected, bad parts get through, and capability numbers (the quality module explains Cpk) lose their meaning.\n\nBefore anyone argues about a process, check the measuring. Ask: when was the last gauge R&R on this feature, what was the result, and was it repeatability or reproducibility?',
+          ],
+          why: [
+            'An unreliable measuring system changes the outcome: good parts look bad and bad parts look good. Everything that follows, from capability to deciding whether the process has to change, then rests on numbers that are not right.',
+          ],
+          simpler: [
+            'Think of a smoke alarm that often beeps without a fire and sometimes stays silent when there is. You no longer believe it, so every signal becomes unreliable. A poor measuring system does that to every measurement.',
+          ],
+          ask: ['r4', 'c1'],
+        },
+        {
+          id: 'shaft',
+          title: 'A shaft with GRR',
+          example: {
+            kind: 'faded',
+            text: 'A shaft of Ø20 ±0.02 mm: a tolerance band of 0.04 mm. A gauge R&R study with a digital micrometer, 10 parts × 3 operators × 3 repeats, gives a standard deviation of the measuring system of 0.0015 mm.\n\nFirst step: 6 × 0.0015 = 0.009 mm of spread from the measuring alone.',
+            ask: 'What is the %GRR against the tolerance, and is this micrometer acceptable for this feature?',
+            reveal: '0.009 / 0.04 = 22.5 %: conditionally acceptable. Usable for a non-critical diameter, not for a fit or safety feature.\n\nOptions: a stand that holds the micrometer and the part, an air gauge (it measures with air pressure) for this diameter, or one agreed method for all three operators if reproducibility is the bigger part. With a tolerance of ±0.05 (band 0.1) the same system would give 9 %: good.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A shaft of Ø20 ±0.02 mm: a tolerance band of 0.04 mm. A gauge R&R study with a digital micrometer, 10 parts × 3 operators × 3 repeats, gives a standard deviation of the measuring system of 0.0015 mm.\n\nFirst step: 6 × 0.0015 = 0.009 mm of spread from the measuring alone.',
-        ask: 'What is the %GRR against the tolerance, and is this micrometer acceptable for this feature?',
-        reveal: '0.009 / 0.04 = 22.5 %: conditionally acceptable. Usable for a non-critical diameter, not for a fit or safety feature.\n\nOptions: a stand that holds the micrometer and the part, an air gauge (it measures with air pressure) for this diameter, or one agreed method for all three operators if reproducibility is the bigger part. With a tolerance of ±0.05 (band 0.1) the same system would give 9 %: good.',
-      },
       said: 'What engineers say: “Twenty-two percent GRR on a plus-minus two-hundredths shaft. Before we touch the process, we fix the measuring.”',
       recall: [
         {
-          q: 'A tolerance band is 0.05 mm. A gauge R&R gives a measuring-system standard deviation of 0.002 mm. What is the %GRR against tolerance (6 standard deviations), in %?',
-          number: 24,
-          tolerance: 0.5,
-          unit: '%',
-          why: '6 × 0.002 = 0.012 mm; 0.012 / 0.05 = 24 %.',
+          q: 'Which two quantities does a %GRR set against each other when assessing a measuring system?',
+          options: ['The scatter of the measuring system with the process mean', 'The scatter of the measuring system with the tolerance band', 'The resolution with the tolerance band', 'The number of operators with the number of parts'],
+          answer: 'The scatter of the measuring system with the tolerance band',
+          why: 'Six standard deviations of the measuring system are set against the tolerance band. That shows which part of the tolerance the measuring itself eats up.',
         },
         {
           q: 'A gauge R&R comes out at 35 % of the tolerance. What do you conclude?',
@@ -3272,6 +3529,38 @@ export default {
           options: ['0.01 mm', '0.002 mm or finer', '0.02 mm', '0.1 mm'],
           answer: '0.002 mm or finer',
           why: 'A tenth of 0.02 mm is 0.002 mm.',
+        },
+        {
+          q: 'A department wants to improve a deviating process, but the gauge R&R on the dimension was done long ago. What is the wisest first step?',
+          options: ['Change the process straight away to fix the deviation', 'Buy a more expensive measuring machine for the dimension', 'Check the measuring system first with a gauge R&R', 'Replace the operators of the measuring work'],
+          answer: 'Check the measuring system first with a gauge R&R',
+          why: 'If the measuring itself scatters, you see a process that looks worse or better than it is. Put the measuring in order first.',
+        },
+        {
+          q: 'A supplier reports a GRR of 22 % on a safety dimension. What do you advise?',
+          options: ['Not good enough for this dimension: improve the measuring system', 'Fine, below 30 % the measuring system is good', 'Fine, the resolution is fine enough', 'Make the tolerance of the safety dimension wider'],
+          answer: 'Not good enough for this dimension: improve the measuring system',
+          why: 'At 22 % the system is conditionally acceptable, and a safety dimension asks for a stricter standard. So improve the measuring first.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Repeatability', 'Scatter when a person measures the same part again'],
+            ['Reproducibility', 'Difference between people and methods'],
+            ['Resolution', 'The smallest step the instrument shows'],
+            ['Gauge R&R', 'Test of the whole measuring system against the tolerance'],
+          ],
+          why: 'Repeatability is about one person, reproducibility about differences, resolution about the display and the gauge R&R about everything together.',
+        },
+        {
+          q: 'What can an unreliable measuring system cause? Choose all that apply.',
+          kind: 'all',
+          options: ['A process that improves by itself', 'Good parts are rejected', 'Bad parts get through', 'A tolerance that automatically becomes wider', 'A capability you cannot rely on'],
+          answers: ['Good parts are rejected', 'Bad parts get through', 'A capability you cannot rely on'],
+          why: 'The measuring system determines what you see: good and bad get mixed up and capability loses its meaning. The process itself does not change because of it.',
         },
       ],
       situation: {
@@ -3306,26 +3595,82 @@ export default {
           why: 'Spindle, screws and frame expand as they warm up; positions move until the machine is at a stable temperature.',
         },
       ],
-      teach: [
-        'A capable process makes every part well inside tolerance, all day, every day, not just the first-off. In machining four effects eat into that margin: tool wear, thermal growth, clamping distortion and the measuring itself.\n\nThermal growth: spindle, ball screws (the threaded shafts that drive the axes) and frame warm up and expand. Steel grows about 0.0115 mm per metre per °C, so a few degrees across a machine shift positions by hundredths of a millimetre, most of it while the machine warms up.',
-        'Countermeasures: a warm-up cycle, a program that runs the spindle and axes at stepped speeds before production (machine builders supply one; Haas, for example, ships one of about 20 minutes), a stable hall temperature, and the control’s own thermal compensation.\n\nClamping distortion, the part bending under the clamp and springing back, came up in the fixtures lesson. At this level the question is whether it is stable: the same distortion every time can be corrected in the program, a varying one cannot.',
-        'Capability on one dimension: Cpk compares the distance from the process average to the nearest tolerance limit with three standard deviations of the process (the quality module explains it). Cpk 1.33 means that distance is four standard deviations. Many car-industry customers ask 1.67 for a new process and 1.33 in series.\n\nIn machining the average drifts with wear and heat, so Cpk can fall through the day while the spread stays the same.',
-        'In-machine probing closes the loop: a touch probe in the spindle measures a critical feature in the machine, and the control corrects the wear offset before the next parts drift out. It costs cycle time, and only works if the probe itself is calibrated and checked by a gauge R&R.\n\nCredible questions: which features drive the scrap? Does Cpk drop between morning and afternoon? Is the warm-up cycle run, and who checks that?',
+      parts: [
+        {
+          id: 'growth',
+          title: 'Thermal growth',
+          teach: [
+            'A capable process makes every part well inside tolerance, all day, every day, not just the first-off. In machining four effects eat into that margin: tool wear, thermal growth, clamping distortion and the measuring itself.\n\nThermal growth: spindle, ball screws (the threaded shafts that drive the axes) and frame warm up and expand. Steel grows about 0.0115 mm per metre per °C, so a few degrees across a machine shift positions by hundredths of a millimetre, most of it while the machine warms up.',
+          ],
+          why: [
+            'A machine is a big piece of steel that gets warm when used, and warm steel is longer. Every axis therefore moves a little, especially while the machine warms up, and every hole moves along with it.',
+          ],
+          simpler: [
+            'Think of railway tracks in a hot summer. They get longer and need room to expand. A machine made of steel also changes in size when it gets warm, even though you cannot see it.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'counter',
+          title: 'Countermeasures',
+          teach: [
+            'Countermeasures: a warm-up cycle, a program that runs the spindle and axes at stepped speeds before production (machine builders supply one; Haas, for example, ships one of about 20 minutes), a stable hall temperature, and the control’s own thermal compensation.\n\nClamping distortion, the part bending under the clamp and springing back, came up in the fixtures lesson. At this level the question is whether it is stable: the same distortion every time can be corrected in the program, a varying one cannot.',
+          ],
+          why: [
+            'Most of the expansion happens in the warm-up phase and afterwards the temperature becomes stable. Warming up before production lets the machine reach temperature first, so the parts are then made on a stable machine.',
+          ],
+          simpler: [
+            'Think of an orchestra tuning before the concert. It does not want to begin with a cold instrument, which goes out of tune while playing. Tune and warm up beforehand, and then everything sounds stable.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'cpk',
+          title: 'The Cpk',
+          teach: [
+            'Capability on one dimension: Cpk compares the distance from the process average to the nearest tolerance limit with three standard deviations of the process (the quality module explains it). Cpk 1.33 means that distance is four standard deviations. Many car-industry customers ask 1.67 for a new process and 1.33 in series.\n\nIn machining the average drifts with wear and heat, so Cpk can fall through the day while the spread stays the same.',
+          ],
+          why: [
+            'Cpk sets the distance to the nearest limit next to the scatter of the process. If the mean moves towards a limit, that distance gets smaller and the Cpk drops, even if the scatter stays the same.',
+          ],
+          simpler: [
+            'Think of a bowler. The closer their average ball is to the gutter and the wider their balls are spread out, the greater the chance that a ball goes in the gutter.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'loop',
+          title: 'In-machine measuring',
+          teach: [
+            'In-machine probing closes the loop: a touch probe in the spindle measures a critical feature in the machine, and the control corrects the wear offset before the next parts drift out. It costs cycle time, and only works if the probe itself is calibrated and checked by a gauge R&R.\n\nCredible questions: which features drive the scrap? Does Cpk drop between morning and afternoon? Is the warm-up cycle run, and who checks that?',
+          ],
+          why: [
+            'A probe measures the dimension in the machine, and the control adjusts the offset before the mean drifts too far. So the mean is pulled back, but the probe itself has to be reliable.',
+          ],
+          simpler: [
+            'Think of a greenhouse with a sensor that opens the windows when it gets too warm and closes them again when it cools down. The measured value drives the correction, before the plants suffer.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'bore',
+          title: 'A bore through the day',
+          example: {
+            kind: 'faded',
+            text: 'A bore of Ø25 ±0.015 mm. Measured process: standard deviation 0.003 mm. In the morning the average is 25.000: Cpk = 0.015 / (3 × 0.003) = 1.67. By the afternoon heat and wear have moved the average to 25.006, with the same spread.\n\nFirst step: the distance to the nearest limit is 25.015 − 25.006 = 0.009 mm.',
+            ask: 'What is the afternoon Cpk? And what does in-machine probing give that keeps the average within 0.001 mm of nominal?',
+            reveal: 'Afternoon: 0.009 / 0.009 = 1.0, below the 1.33 a series customer asks. With probing: (0.015 − 0.001) / 0.009 = 1.56, all day.\n\nThe spread did not change; only the centring did. So the fix is not a better machine but keeping the average in place: warm-up, probing, wear offsets. If the spread were the problem, probing would not help.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A bore of Ø25 ±0.015 mm. Measured process: standard deviation 0.003 mm. In the morning the average is 25.000: Cpk = 0.015 / (3 × 0.003) = 1.67. By the afternoon heat and wear have moved the average to 25.006, with the same spread.\n\nFirst step: the distance to the nearest limit is 25.015 − 25.006 = 0.009 mm.',
-        ask: 'What is the afternoon Cpk? And what does in-machine probing give that keeps the average within 0.001 mm of nominal?',
-        reveal: 'Afternoon: 0.009 / 0.009 = 1.0, below the 1.33 a series customer asks. With probing: (0.015 − 0.001) / 0.009 = 1.56, all day.\n\nThe spread did not change; only the centring did. So the fix is not a better machine but keeping the average in place: warm-up, probing, wear offsets. If the spread were the problem, probing would not help.',
-      },
       said: 'What engineers say: “The spread is fine, the average walks. Probe the bore every tenth part and let the control fix the wear offset.”',
       recall: [
         {
-          q: 'Tolerance ±0.02 mm, process standard deviation 0.004 mm, average exactly on nominal. What is the Cpk?',
-          number: 1.67,
-          tolerance: 0.02,
-          unit: '',
-          why: '0.02 / (3 × 0.004) = 0.02 / 0.012 = 1.67.',
+          q: 'A customer demands a Cpk of at least 1.33 for a series. What does that say about the position of the process mean?',
+          options: ['The process makes about 1.33 % scrap', 'The scatter is 1.33 times as wide as the tolerance band', 'The mean lies at least four standard deviations from the nearest limit', 'The tolerance is 1.33 mm wide on the drawing'],
+          answer: 'The mean lies at least four standard deviations from the nearest limit',
+          why: 'Cpk 1.33 is the distance to the nearest limit divided by three standard deviations. So the distance is four standard deviations.',
         },
         {
           q: 'Cpk falls from 1.6 in the morning to 1.0 in the afternoon, while the spread stays the same. What changed?',
@@ -3344,6 +3689,37 @@ export default {
           options: ['To clean the coolant', 'To bring the machine to a stable temperature so positions stop moving', 'To test the program', 'To charge the probe'],
           answer: 'To bring the machine to a stable temperature so positions stop moving',
           why: 'Most thermal growth happens while the machine warms up; after that, positions are stable.',
+        },
+        {
+          q: 'Why do you lose position accuracy in the first hours after a cold weekend?',
+          options: ['The cutting edge has not yet worn after the weekend', 'The customer measures the positions on another machine', 'The operator is still tired after the weekend', 'The machine is still growing while it warms up'],
+          answer: 'The machine is still growing while it warms up',
+          why: 'Steel expands as long as the machine is getting warm. Only when the temperature is stable do the positions stay in place.',
+        },
+        {
+          q: 'A process has the same scatter in the morning and in the afternoon, but the Cpk is lower in the afternoon. What helps most?',
+          options: ['Buy a more accurate machine with less scatter', 'Keep the mean in place: warming up, in-machine measuring', 'Make the tolerance of the dimension tighter', 'Reduce the scatter of the process even more'],
+          answer: 'Keep the mean in place: warming up, in-machine measuring',
+          why: 'The scatter is not the problem, the mean is wandering. Only measures that keep the mean in place help.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each measure to what it counters.',
+          kind: 'match',
+          pairs: [
+            ['Warm-up program', 'Drift while warming up'],
+            ['Stable shop temperature', 'Growth caused by the surroundings'],
+            ['Thermal compensation', 'Growth that the control corrects itself'],
+            ['In-machine measuring', 'Mean drifting away through wear and heat'],
+          ],
+          why: 'Warming up covers the first hours, a stable shop and compensation dampen growth and in-machine measuring corrects the mean.',
+        },
+        {
+          q: 'Put the steps of in-machine measuring in the right order.',
+          kind: 'order',
+          items: ['The probe measures the critical dimension', 'The control compares with the nominal size', 'The control adjusts the wear offset', 'The next part is cut'],
+          why: 'Measure, compare, adjust and only then cut the next part: the mean is pulled back before scrap occurs.',
         },
       ],
       situation: {

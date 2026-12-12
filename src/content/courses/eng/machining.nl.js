@@ -3089,17 +3089,87 @@ export default {
           why: 'Omstellen, wachten op gereedschap of programma’s, meten en werkstukken laden nemen de rest.',
         },
       ],
-      teach: [
-        'Opspanning is hoe het werkstuk vastgehouden wordt: een bankschroef (een klem met twee bekken), een klauwplaat op een draaibank (drie bekken die om het werkstuk sluiten), een spantang (een ingezaagde huls die een staaf vastknijpt), of een mal, een houder gemaakt voor één specifiek werkstuk.\n\nDe taak: het werkstuk elke keer op precies dezelfde plek leggen en het stevig vasthouden tegen de snijkrachten, zonder het te vervormen.',
-        'Een los werkstuk kan op zes manieren bewegen: schuiven in drie richtingen en draaien om drie assen. Dat zijn de zes vrijheidsgraden.\n\nHet 3-2-1-principe zet ze alle zes vast: drie steunpunten onder het hoofdvlak, twee langs een zijkant, één aan het eind. Goede mallen positioneren op de referentievlakken, de vlakken die de tekening A, B en C noemt, en spannen het werkstuk naar die punten toe, nooit de lucht in.',
-        'Spankracht is een balans. Te weinig en het werkstuk verschuift onder de snede; te veel en een dunne wand buigt tijdens het bewerken en veert terug na het lossen.\n\nOplossingen: spannen op een dik deel, aandraaien met een momentsleutel (een sleutel die op een vaste draaikracht afslaat), of zachte bekken gebruiken: aluminium bekken die precies in de vorm van het werkstuk gefreesd zijn, zodat ze over een groot oppervlak grijpen.',
-        'Omsteltijd is alles van het laatste goede stuk van de ene order tot het eerste goede stuk van de volgende: oude mal eraf, nieuwe erop, gereedschap laden, offsets zetten, eerste-stukcontrole. Meestal 30 minuten tot 3 uur.\n\nEen pallet is een basisplaat waar het werkstuk buiten de machine al op gespannen is. Een nulpuntspansysteem, een snelsluiting op de machinetafel, zet elke pallet binnen 0,005 mm op dezelfde plek terug, dus hij gaat erin en draait.',
-        'Opspanfouten zijn een grote bron van afkeur: een spaan onder het werkstuk (het kantelt), te veel spankracht, een werkstuk dat niet helemaal tegen de aanslagen (de vaste punten waar het tegenaan hoort te liggen) ligt, versleten bekken.\n\nHerkenbaar aan: een maat die verschilt tussen opspanningen maar niet binnen één, of één malpositie die altijd slechter is dan de andere. Goede vraag: volgt de afkeur de malpositie, de operator of het tijdstip van de dag?',
+      parts: [
+        {
+          id: 'hold',
+          title: 'Opspannen',
+          teach: [
+            'Opspanning is hoe het werkstuk vastgehouden wordt: een bankschroef (een klem met twee bekken), een klauwplaat op een draaibank (drie bekken die om het werkstuk sluiten), een spantang (een ingezaagde huls die een staaf vastknijpt), of een mal, een houder gemaakt voor één specifiek werkstuk.\n\nDe taak: het werkstuk elke keer op precies dezelfde plek leggen en het stevig vasthouden tegen de snijkrachten, zonder het te vervormen.',
+          ],
+          why: [
+            'Het werkstuk moet de snijkrachten uit de snede kunnen weerstaan en elke keer op dezelfde plek liggen. Het gereedschap past bij de vorm: een bek voor blokken, een klauwplaat voor ronde delen en een mal voor een eigen vorm.',
+          ],
+          simpler: [
+            'Denk aan een hand die een pen vasthoudt. Stevig genoeg om te schrijven zonder dat hij wegglipt, maar niet zo hard dat hij doorbuigt. Een opspanning doet dat met een werkstuk.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'dof',
+          title: 'Zes vrijheidsgraden',
+          teach: [
+            'Een los werkstuk kan op zes manieren bewegen: schuiven in drie richtingen en draaien om drie assen. Dat zijn de zes vrijheidsgraden.\n\nHet 3-2-1-principe zet ze alle zes vast: drie steunpunten onder het hoofdvlak, twee langs een zijkant, één aan het eind. Goede mallen positioneren op de referentievlakken, de vlakken die de tekening A, B en C noemt, en spannen het werkstuk naar die punten toe, nooit de lucht in.',
+          ],
+          why: [
+            'Een werkstuk kan alleen niet bewegen als elke manier van bewegen door een steunpunt wordt geblokkeerd. Zes manieren vragen dus zes punten, en meer punten geven een wiebelend en overbepaald werkstuk.',
+          ],
+          simpler: [
+            'Denk aan een boek dat je tegen een hoek van een kamer zet. De vloer en de muren houden het op zijn plek, zonder iets vast te lijmen. Zo houdt het principe een werkstuk vast.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'force',
+          title: 'Spankracht',
+          teach: [
+            'Spankracht is een balans. Te weinig en het werkstuk verschuift onder de snede; te veel en een dunne wand buigt tijdens het bewerken en veert terug na het lossen.\n\nOplossingen: spannen op een dik deel, aandraaien met een momentsleutel (een sleutel die op een vaste draaikracht afslaat), of zachte bekken gebruiken: aluminium bekken die precies in de vorm van het werkstuk gefreesd zijn, zodat ze over een groot oppervlak grijpen.',
+          ],
+          why: [
+            'Een dunne wand geeft mee onder de klem. Het werkstuk wordt tijdens het snijden rond gefreesd terwijl het is ingedrukt, en veert na het lossen terug naar zijn eigen vorm, dus het meet dan onrond.',
+          ],
+          simpler: [
+            'Denk aan een plastic bekertje. Knijp je hard, dan deukt hij; maak je een gat terwijl hij is ingeknepen en laat je hem los, dan klopt het gat niet meer. Dunne wanden veren zo terug.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'change',
+          title: 'Omstellen',
+          teach: [
+            'Omsteltijd is alles van het laatste goede stuk van de ene order tot het eerste goede stuk van de volgende: oude mal eraf, nieuwe erop, gereedschap laden, offsets zetten, eerste-stukcontrole. Meestal 30 minuten tot 3 uur.\n\nEen pallet is een basisplaat waar het werkstuk buiten de machine al op gespannen is. Een nulpuntspansysteem, een snelsluiting op de machinetafel, zet elke pallet binnen 0,005 mm op dezelfde plek terug, dus hij gaat erin en draait.',
+          ],
+          why: [
+            'Alles wat na het laatste goede stuk moet gebeuren staat de machine stil. Een pallet en nulpuntsysteem verplaatsen het spannen en uitlijnen naar buiten de machine, waar de spil gewoon doorverspaant.',
+          ],
+          simpler: [
+            'Denk aan een printer met een cartridge. De nieuwe ligt al klaar, past precies en klikt erin, en je kunt direct weer printen. Het voorbereiden gebeurde daarvoor al elders.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'error',
+          title: 'Opspanfouten',
+          teach: [
+            'Opspanfouten zijn een grote bron van afkeur: een spaan onder het werkstuk (het kantelt), te veel spankracht, een werkstuk dat niet helemaal tegen de aanslagen (de vaste punten waar het tegenaan hoort te liggen) ligt, versleten bekken.\n\nHerkenbaar aan: een maat die verschilt tussen opspanningen maar niet binnen één, of één malpositie die altijd slechter is dan de andere. Goede vraag: volgt de afkeur de malpositie, de operator of het tijdstip van de dag?',
+          ],
+          why: [
+            'Een fout in de opspanning is klein, maar elke snede neemt hem over. Daardoor valt hij op doordat de afkeur de malpositie volgt en niet de operator of de tijd.',
+          ],
+          simpler: [
+            'Denk aan een tafelpoot met een kruimel eronder. De hele tafel wiebelt, maar alleen aan die ene kant. Zo wijst een fout die vastzit aan één positie naar de opspanning daar.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'housing',
+          title: 'Een dunwandige behuizing',
+          example: {
+            kind: 'worked',
+            text: 'Een aluminium behuizing met wanden van 2 mm en een boring van Ø40 H7 (een maatklasse die 0,025 mm toestaat). Hard vastgezet in een bankschroef meet de boring rond in de machine. Na het lossen is hij 0,04 mm onrond: afkeur.\n\nOplossing: spannen op de dikke flens, aangedraaid met een momentsleutel, en de boring blijft binnen 0,008 mm. Tweede probleem: spanen onder het werkstuk laten het 0,05 mm kantelen, dus een keer afblazen vóór het laden komt in de werkinstructie.\n\nHet omstellen gaat ook van 90 naar 25 minuten met een nulpuntpallet die buiten de machine geladen wordt.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een aluminium behuizing met wanden van 2 mm en een boring van Ø40 H7 (een maatklasse die 0,025 mm toestaat). Hard vastgezet in een bankschroef meet de boring rond in de machine. Na het lossen is hij 0,04 mm onrond: afkeur.\n\nOplossing: spannen op de dikke flens, aangedraaid met een momentsleutel, en de boring blijft binnen 0,008 mm. Tweede probleem: spanen onder het werkstuk laten het 0,05 mm kantelen, dus een keer afblazen vóór het laden komt in de werkinstructie.\n\nHet omstellen gaat ook van 90 naar 25 minuten met een nulpuntpallet die buiten de machine geladen wordt.',
-      },
       said: 'Wat engineers zeggen: “In de machine meet hij perfect en op de 3D-meetmachine is hij ovaal. Je spant hem te hard, hij veert terug.”',
       recall: [
         {
@@ -3110,11 +3180,10 @@ export default {
           why: 'Drie verschuivingen en drie rotaties: 3 + 2 + 1 = 6 punten.',
         },
         {
-          q: 'De omsteltijd gaat van 90 naar 25 minuten per omstelling, bij 8 omstellingen per week op één machine. Hoeveel uur machinetijd komt er per week vrij?',
-          number: 8.67,
-          tolerance: 0.1,
-          unit: 'uur',
-          why: '65 minuten × 8 = 520 minuten = 8,67 uur.',
+          q: 'Waarom maakt een nulpuntpallet het omstellen veel korter?',
+          options: ['De machine draait sneller met een pallet', 'De machine meet het werkstuk zelf op de pallet', 'Het werkstuk is buiten de machine al gespannen en komt op dezelfde plek terug', 'De mal is lichter dan een gewone bankschroef'],
+          answer: 'Het werkstuk is buiten de machine al gespannen en komt op dezelfde plek terug',
+          why: 'Het spannen en uitlijnen gebeurt elders, terwijl de machine verspaant. De pallet wordt in de machine alleen nog neergezet op een bekende plek.',
         },
         {
           q: 'Een dunwandig werkstuk meet rond in de machine, maar ovaal na het lossen. Wat is de waarschijnlijke oorzaak?',
@@ -3127,6 +3196,37 @@ export default {
           options: ['Het CAM-programma', 'Het materiaalcertificaat (testrapport van de staalfabriek)', 'De opleiding van de operator', 'Die malpositie: positioneerpunten, bekken, spanen'],
           answer: 'Die malpositie: positioneerpunten, bekken, spanen',
           why: 'Een probleem dat aan één positie vastzit, wijst naar de opspanning daar: de positioneerpunten, de bekken of spanen onder het werkstuk.',
+        },
+        {
+          q: 'Een staaf van rond materiaal moet op een draaibank vast. Wat past het best?',
+          options: ['Een bankschroef met twee bekken', 'Een klauwplaat met bekken die om de staaf sluiten', 'Een mal voor een vierkant werkstuk', 'Een momentsleutel'],
+          answer: 'Een klauwplaat met bekken die om de staaf sluiten',
+          why: 'Een klauwplaat sluit rondom op een rond werkstuk, en de draaibank draait hem mee. Een bankschroef is voor blokken op een freesmachine.',
+        },
+        {
+          q: 'Een dunwandige behuizing meet rond in de machine en ovaal na het lossen. Wat verbeter je het eerst?',
+          options: ['De snijsnelheid van het gereedschap verlagen', 'Het programma korter maken voor de behuizing', 'Een nieuw gereedschap met een scherpere snijkant nemen', 'Spannen op een dik deel en minder hard aandraaien'],
+          answer: 'Spannen op een dik deel en minder hard aandraaien',
+          why: 'De ovaalvorm komt van de spankracht op de dunne wand. Een andere klem of een momentsleutel pakt de oorzaak aan, de andere stappen niet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke opspanning aan waarvoor hij dient.',
+          kind: 'match',
+          pairs: [
+            ['Bankschroef', 'Blokken op een freesmachine'],
+            ['Klauwplaat', 'Ronde delen op een draaibank'],
+            ['Spantang', 'Een staaf die wordt vastgeknepen'],
+            ['Mal', 'Een houder voor een specifiek werkstuk'],
+          ],
+          why: 'Elke opspanning past bij een vorm: blok, rond deel, staaf of een eigen werkstuk.',
+        },
+        {
+          q: 'Zet de stappen van een omstelling in de goede volgorde.',
+          kind: 'order',
+          items: ['Oude mal eraf', 'Nieuwe mal erop', 'Gereedschap laden en offsets zetten', 'Eerste-stukcontrole'],
+          why: 'Eerst weg met het oude, dan het nieuwe monteren, dan gereedschap en offsets en tot slot het eerste stuk meten.',
         },
       ],
       situation: {
@@ -3162,25 +3262,94 @@ export default {
           why: 'Een schuifmaat, het meetgereedschap met een schuivende bek, is in de praktijk goed tot zo’n ±0,02 à 0,03 mm. Dit vraagt een speciale gatmeter: een boringmeter met kleine meetpennen, of een luchtmeter die via luchtstroom meet.',
         },
       ],
-      teach: [
-        'Oppervlakteruwheid geef je aan met Ra: de gemiddelde hoogte van de piepkleine pieken en dalen in het oppervlak, in µm (duizendsten van een millimeter). Voordraaien geeft Ra 3,2 tot 6,3, nadraaien 0,8 tot 1,6, slijpen 0,2 tot 0,8.\n\nAfdichtvlakken (vlakken waar een pakking of afdichting op ligt) en lagerzittingen hebben een lage Ra nodig. Een notitie als “Ra 0,8” op tekening betekent een nabewerkingssnede of slijpen, dus extra kosten.',
-        'Meetmiddelen bij de machine. Een schuifmaat, het meetgereedschap met een schuivende bek, leest 0,01 mm af maar is echt nauwkeurig tot zo’n ±0,02 à 0,03, prima voor toleranties van ±0,1. Een micrometer, een meetklem met een fijne schroef, leest 0,001 mm af, voor ±0,01.\n\nEen meetmiddel hoort zo’n tien keer fijner af te lezen dan de tolerantie die het controleert: bij ±0,01 mm lees je af tot 0,001 mm. Meetmiddelen worden volgens schema gekalibreerd: vergeleken met een bekende referentie.',
-        'Gaten: een boringmeter of luchtmeter, of tolerantiedoorns, ook wel gaat/gaat-niet-kalibers: vaste pennen waarvan de ene kant erin moet passen en de andere niet. Geen getal aflezen, dus snel en moeilijk fout te doen.\n\nEen 3D-meetmachine (CMM, coordinate measuring machine) tast punten af in 3D met een taster, een meetpennetje, en rapporteert ze ten opzichte van de referentievlakken op de tekening. Hij staat in een ruimte op 20 °C.',
-        'Temperatuur telt. Staal groeit zo’n 0,0115 mm per meter per °C; aluminium twee keer zoveel. Een stalen deel van 200 mm dat je op 30 °C meet, warm uit de machine, is 0,023 mm groter dan op 20 °C: meer dan veel toleranties.\n\nDus meet op 20 °C, laat delen afkoelen op een vaste plek, of reken het om.',
-        'Typische fouten en hun gebruikelijke oorzaken. Maatverloop: gereedschapsslijtage of de machine die opwarmt. Chatter: een golfpatroon door trilling, omdat het gereedschap te ver uitsteekt, de wanden dun zijn of het toerental niet klopt. Bramen, scherpe randjes aan de kanten: versleten gereedschap, of randen waar het gereedschap eruit loopt.\n\nSlecht oppervlak: versleten wisselplaat of te hoge voeding. Positiefouten: mal of offset. Onrondheid: opspanning.',
+      parts: [
+        {
+          id: 'ra',
+          title: 'Oppervlakteruwheid',
+          teach: [
+            'Oppervlakteruwheid geef je aan met Ra: de gemiddelde hoogte van de piepkleine pieken en dalen in het oppervlak, in µm (duizendsten van een millimeter). Voordraaien geeft Ra 3,2 tot 6,3, nadraaien 0,8 tot 1,6, slijpen 0,2 tot 0,8.\n\nAfdichtvlakken (vlakken waar een pakking of afdichting op ligt) en lagerzittingen hebben een lage Ra nodig. Een notitie als “Ra 0,8” op tekening betekent een nabewerkingssnede of slijpen, dus extra kosten.',
+          ],
+          why: [
+            'Ra is het gemiddelde van de hoogte van alle pieken en dalen. Een fijnere afwerking vraagt een scherpere snede of een tweede gang, dus een lage Ra is een ruwheidswens die extra bewerkingstijd kost.',
+          ],
+          simpler: [
+            'Denk aan een grindpad en een glad asfaltwegdek. Over grind schud je op en neer, over asfalt glijd je. Ra meet hoe hoog de heuvels en dalen gemiddeld zijn, dus lager is gladder.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'meas',
+          title: 'Het goede meetmiddel',
+          teach: [
+            'Meetmiddelen bij de machine. Een schuifmaat, het meetgereedschap met een schuivende bek, leest 0,01 mm af maar is echt nauwkeurig tot zo’n ±0,02 à 0,03, prima voor toleranties van ±0,1. Een micrometer, een meetklem met een fijne schroef, leest 0,001 mm af, voor ±0,01.\n\nEen meetmiddel hoort zo’n tien keer fijner af te lezen dan de tolerantie die het controleert: bij ±0,01 mm lees je af tot 0,001 mm. Meetmiddelen worden volgens schema gekalibreerd: vergeleken met een bekende referentie.',
+          ],
+          why: [
+            'Een meetmiddel kan alleen verschillen zien die groter zijn dan zijn eigen afleesstap. Is de tolerantie veel groter dan de stap, dan zie je de afwijking goed; is hij net zo klein, dan verdwijnt de afwijking in de afrondfout.',
+          ],
+          simpler: [
+            'Denk aan een zandloper en een stopwatch. Wil je een korte tijd precies weten, dan heeft de zandloper een te grove schaal. De stopwatch ziet het verschil wel.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'holes',
+          title: 'Gaten meten',
+          teach: [
+            'Gaten: een boringmeter of luchtmeter, of tolerantiedoorns, ook wel gaat/gaat-niet-kalibers: vaste pennen waarvan de ene kant erin moet passen en de andere niet. Geen getal aflezen, dus snel en moeilijk fout te doen.\n\nEen 3D-meetmachine (CMM, coordinate measuring machine) tast punten af in 3D met een taster, een meetpennetje, en rapporteert ze ten opzichte van de referentievlakken op de tekening. Hij staat in een ruimte op 20 °C.',
+          ],
+          why: [
+            'Een gaat/gaat-niet-kaliber vergelijkt de maat met twee vaste grenzen, dus er hoeft niets afgelezen te worden. De CMM tast daarentegen punten af en rekent alles uit ten opzichte van de referentievlakken.',
+          ],
+          simpler: [
+            'Denk aan een munt in een muntsleuf. Past hij erdoor, dan is hij klein genoeg; blijft hij steken, dan is hij te dik. Je hoeft nergens een getal af te lezen.',
+          ],
+          ask: ['r4', 'c1'],
+        },
+        {
+          id: 'temp',
+          title: 'Temperatuur',
+          teach: [
+            'Temperatuur telt. Staal groeit zo’n 0,0115 mm per meter per °C; aluminium twee keer zoveel. Een stalen deel van 200 mm dat je op 30 °C meet, warm uit de machine, is 0,023 mm groter dan op 20 °C: meer dan veel toleranties.\n\nDus meet op 20 °C, laat delen afkoelen op een vaste plek, of reken het om.',
+          ],
+          why: [
+            'Metaal zet uit als het warm wordt, aluminium meer dan staal. Een deel dat warm uit de machine komt is groter dan op 20 °C, dus een maat binnen tolerantie kan afgekoeld te klein zijn.',
+          ],
+          simpler: [
+            'Denk aan een thermometer. De vloeistof zet uit bij warmte en stijgt in het buisje. Metaal doet hetzelfde, maar je ziet het alleen met een heel fijn meetmiddel.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'errors',
+          title: 'Fouten en oorzaken',
+          teach: [
+            'Typische fouten en hun gebruikelijke oorzaken. Maatverloop: gereedschapsslijtage of de machine die opwarmt. Chatter: een golfpatroon door trilling, omdat het gereedschap te ver uitsteekt, de wanden dun zijn of het toerental niet klopt. Bramen, scherpe randjes aan de kanten: versleten gereedschap, of randen waar het gereedschap eruit loopt.\n\nSlecht oppervlak: versleten wisselplaat of te hoge voeding. Positiefouten: mal of offset. Onrondheid: opspanning.',
+          ],
+          why: [
+            'Elke fout laat een eigen patroon achter, dus het patroon wijst naar de oorzaak. Een regelmatig golfpatroon wijst op trilling, een geleidelijk verschuivende maat op slijtage of warmte.',
+          ],
+          simpler: [
+            'Denk aan een huisarts die symptomen aan oorzaken koppelt. Koorts, hoesten of pijn: elk teken wijst een andere kant op. Zo leest een engineer de sporen op een werkstuk.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'shaft',
+          title: 'Een warme as',
+          example: {
+            kind: 'worked',
+            text: 'Een as Ø30 h6, een standaard maatklasse: hij moet tussen 29,987 en 30,000 mm meten. De operator meet hem met een micrometer direct uit de machine, op 35 °C: 29,990, binnen de tolerantie.\n\nOp 20 °C, 15 °C kouder, krimpt hij 30 × 0,0115 × 15 / 1.000 = 0,005 mm, naar 29,985: buiten de tolerantie. De klant meet op 20 °C en keurt de partij af.\n\nOplossing: meten nadat het stuk 15 minuten op een vaste plek is afgekoeld, of het meetmiddel instellen met een meesterstuk (een referentiestuk met bekende maat) op dezelfde temperatuur.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een as Ø30 h6, een standaard maatklasse: hij moet tussen 29,987 en 30,000 mm meten. De operator meet hem met een micrometer direct uit de machine, op 35 °C: 29,990, binnen de tolerantie.\n\nOp 20 °C, 15 °C kouder, krimpt hij 30 × 0,0115 × 15 / 1.000 = 0,005 mm, naar 29,985: buiten de tolerantie. De klant meet op 20 °C en keurt de partij af.\n\nOplossing: meten nadat het stuk 15 minuten op een vaste plek is afgekoeld, of het meetmiddel instellen met een meesterstuk (een referentiestuk met bekende maat) op dezelfde temperatuur.',
-      },
       said: 'Wat engineers zeggen: “Je hebt hem warm gemeten. Laat hem een kwartier afkoelen en hij is vijf micron kleiner, en dan is hij af.”',
       recall: [
         {
-          q: 'Een aluminium deel van 500 mm wordt op 30 °C gemeten in plaats van 20 °C. Aluminium groeit 0,023 mm per meter per °C. Hoeveel groter meet het, in mm?',
-          number: 0.115,
-          tolerance: 0.005,
-          unit: 'mm',
-          why: '0,5 m × 0,023 × 10 °C = 0,115 mm.',
+          q: 'Een deel komt warm uit de machine en wordt meteen gemeten. Waarom is dat een risico?',
+          options: ['De meetmachine raakt oververhit van het warme deel', 'Het deel is warm groter dan op 20 °C en krimpt later, waardoor de maat verandert', 'Het deel is koud groter dan warm, dus de meting valt hoger uit', 'De ruwheid van het oppervlak is warm hoger dan koud'],
+          answer: 'Het deel is warm groter dan op 20 °C en krimpt later, waardoor de maat verandert',
+          why: 'Metaal zet uit met warmte. Een maat die binnen tolerantie meet op 30 °C, kan op 20 °C te klein zijn.',
         },
         {
           q: 'Een gedraaid deel heeft een regelmatig golvend patroon van chattersporen. Wat is de waarschijnlijkste oorzaak?',
@@ -3199,6 +3368,38 @@ export default {
           options: ['Een ruwer oppervlak', 'Een gladder oppervlak', 'Een harder oppervlak', 'Een grotere diameter'],
           answer: 'Een gladder oppervlak',
           why: 'Ra is de gemiddelde ruwheid: lager is gladder.',
+        },
+        {
+          q: 'Een gat in een serie moet snel gecontroleerd worden door een operator zonder getallen. Wat gebruik je?',
+          options: ['Een stalen liniaal van de operator', 'Een rolmaat voor het gat in de serie', 'Een CMM bij ieder stuk', 'Een gaat/gaat-niet-kaliber'],
+          answer: 'Een gaat/gaat-niet-kaliber',
+          why: 'Een kaliber geeft goed of fout zonder af te lezen: snel en moeilijk fout te doen. Een liniaal en rolmaat zijn veel te grof, een CMM is voor stuk na stuk te traag.',
+        },
+        {
+          q: 'Een as meet op 35 °C binnen tolerantie, maar de klant keurt hem af op 20 °C. Wat is de eerste oplossing?',
+          options: ['Laten afkoelen op een vaste plek voor het meten', 'Een andere micrometer kopen voor de as', 'De tolerantie van de as ruimer maken', 'De as direct opnieuw meten in de machine'],
+          answer: 'Laten afkoelen op een vaste plek voor het meten',
+          why: 'De as krimpt bij afkoelen en valt dan buiten de tolerantie. Meten op dezelfde temperatuur als de klant lost het verschil op.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke meetmiddelen horen bij het controleren van een nauwkeurig gat? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een stalen liniaal', 'Een rolmaat', 'Een boringmeter of luchtmeter', 'Een tolerantiedoorn', 'Een micrometer voor buitenmaten'],
+          answers: ['Een boringmeter of luchtmeter', 'Een tolerantiedoorn'],
+          why: 'Een boringmeter of luchtmeter meet de diameter van het gat, de doorn controleert goed of fout. Liniaal en rolmaat zijn te grof en een micrometer meet buitenmaten.',
+        },
+        {
+          q: 'Koppel elke fout aan zijn gebruikelijke oorzaak.',
+          kind: 'match',
+          pairs: [
+            ['Maatverloop', 'Gereedschapsslijtage of een machine die opwarmt'],
+            ['Chatter', 'Trilling door uitsteeklengte of dunne wanden'],
+            ['Bramen', 'Versleten gereedschap of een uitlooprand'],
+            ['Onrondheid', 'Opspanning'],
+          ],
+          why: 'Het patroon wijst naar de oorzaak: verlopende maat naar slijtage en warmte, golfpatroon naar trilling, bramen naar slijtage en onrondheid naar de opspanning.',
         },
       ],
       situation: {
@@ -3234,26 +3435,82 @@ export default {
           why: 'De kleinste stap hoort hooguit een tiende van de band te zijn: 0,004 mm. De 0,01 van een schuifmaat is te grof.',
         },
       ],
-      teach: [
-        'Elke meting heeft een meetonzekerheid: een bereik rond de aflezing waarin de echte waarde ligt. Die komt van het meetmiddel, de persoon, het werkstuk, de temperatuur en de methode.\n\nDe les over meten gaf de ladder van meetmiddelen en de regel dat een meetmiddel tien keer fijner afleest dan de tolerantie. Die regel gaat over de resolutie: de kleinste stap die het meetmiddel toont. De 10 %-regel: resolutie hooguit een tiende van de tolerantieband. Maar een meter kan 0,001 mm tonen en toch 0,005 spreiden.',
-        'Daarom test je het hele meetsysteem met een gauge R&R-studie. Een gangbare opzet: 10 werkstukken, 3 operators, elk stuk 2 of 3 keer gemeten, blind en in willekeurige volgorde.\n\nHerhaalbaarheid is de spreiding als één persoon hetzelfde stuk steeds opnieuw meet: vooral het meetmiddel. Reproduceerbaarheid is het verschil tussen mensen: methode en hantering. Samen geven ze de GRR, meestal uitgedrukt als 6 standaardafwijkingen (standard deviations: de gewone spreiding van metingen rond hun gemiddelde) ten opzichte van de tolerantieband.',
-        'De gangbare beoordeling, uit het AIAG MSA-handboek van de auto-industrie: onder 10 % van de tolerantie is goed, 10 tot 30 % is voorwaardelijk acceptabel afhankelijk van hoe kritisch de maat is, boven 30 % is niet acceptabel. Een tweede check is het aantal onderscheidbare categorieën (ndc), hoeveel groepen het systeem over de stukken heen uit elkaar kan houden: minstens 5.\n\nEen slechte uitslag wijst waar je moet zoeken: slechte herhaalbaarheid naar het meetmiddel of hoe het stuk vastgehouden wordt, slechte reproduceerbaarheid naar de methode of de training.',
-        'Waarom de procesengineer dit belangrijk vindt: een meetsysteem dat 30 % van de tolerantie opeet, laat 70 % over voor het proces. Goede stukken worden afgekeurd, slechte komen erdoor, en procescapabiliteit (de kwaliteitsmodule legt Cpk uit) verliest zijn betekenis.\n\nVoordat iemand over een proces discussieert: check het meten. Vraag: wanneer was de laatste gauge R&R op deze maat, wat kwam eruit, en zat het in de herhaalbaarheid of de reproduceerbaarheid?',
+      parts: [
+        {
+          id: 'res',
+          title: 'Resolutie en onzekerheid',
+          teach: [
+            'Elke meting heeft een meetonzekerheid: een bereik rond de aflezing waarin de echte waarde ligt. Die komt van het meetmiddel, de persoon, het werkstuk, de temperatuur en de methode.\n\nDe les over meten gaf de ladder van meetmiddelen en de regel dat een meetmiddel tien keer fijner afleest dan de tolerantie. Die regel gaat over de resolutie: de kleinste stap die het meetmiddel toont. De 10 %-regel: resolutie hooguit een tiende van de tolerantieband. Maar een meter kan 0,001 mm tonen en toch 0,005 spreiden.',
+          ],
+          why: [
+            'Resolutie zegt alleen hoe fijn het display afleest, niet hoe dicht de aflezing bij de echte waarde komt. Een instrument kan dus fijn tonen en toch bij elke meting een ander getal geven.',
+          ],
+          simpler: [
+            'Denk aan een personenweegschaal die op grammen aflezen kan, maar telkens als je erop staat een ander getal geeft. De aflezing is fijn, de weging is niet betrouwbaar.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'grr',
+          title: 'Gauge R&R',
+          teach: [
+            'Daarom test je het hele meetsysteem met een gauge R&R-studie. Een gangbare opzet: 10 werkstukken, 3 operators, elk stuk 2 of 3 keer gemeten, blind en in willekeurige volgorde.\n\nHerhaalbaarheid is de spreiding als één persoon hetzelfde stuk steeds opnieuw meet: vooral het meetmiddel. Reproduceerbaarheid is het verschil tussen mensen: methode en hantering. Samen geven ze de GRR, meestal uitgedrukt als 6 standaardafwijkingen (standard deviations: de gewone spreiding van metingen rond hun gemiddelde) ten opzichte van de tolerantieband.',
+          ],
+          why: [
+            'Een meetsysteem bestaat uit meetmiddel, persoon, methode en omgeving, dus je test ze samen. Herhaalbaarheid laat de eigen spreiding van het instrument zien, reproduceerbaarheid hoe mensen en methode het resultaat verschuiven.',
+          ],
+          simpler: [
+            'Denk aan een jury bij het kunstschaatsen. Geeft een jurylid steeds een ander cijfer voor dezelfde sprong, dan is hij zelf onzeker. Geven de juryleden onderling andere cijfers, dan verschilt hun manier van kijken.',
+          ],
+          ask: ['r0', 'r2', 'c0'],
+        },
+        {
+          id: 'judge',
+          title: 'De beoordeling',
+          teach: [
+            'De gangbare beoordeling, uit het AIAG MSA-handboek van de auto-industrie: onder 10 % van de tolerantie is goed, 10 tot 30 % is voorwaardelijk acceptabel afhankelijk van hoe kritisch de maat is, boven 30 % is niet acceptabel. Een tweede check is het aantal onderscheidbare categorieën (ndc), hoeveel groepen het systeem over de stukken heen uit elkaar kan houden: minstens 5.\n\nEen slechte uitslag wijst waar je moet zoeken: slechte herhaalbaarheid naar het meetmiddel of hoe het stuk vastgehouden wordt, slechte reproduceerbaarheid naar de methode of de training.',
+          ],
+          why: [
+            'De grenzen zijn afspraken uit de praktijk. Hoe meer van de tolerantie het meetsysteem zelf opeet, hoe minder ruimte er voor het proces overblijft, dus een kritische maat vraagt een strengere norm.',
+          ],
+          simpler: [
+            'Denk aan een rapportcijfer. Onder een bepaalde grens is het onvoldoende, ertussen is het net aan, en een vak dat zwaarder telt, vraagt een hoger cijfer. De grens hangt dus af van wat er op het spel staat.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'why',
+          title: 'Waarom dit telt',
+          teach: [
+            'Waarom de procesengineer dit belangrijk vindt: een meetsysteem dat 30 % van de tolerantie opeet, laat 70 % over voor het proces. Goede stukken worden afgekeurd, slechte komen erdoor, en procescapabiliteit (de kwaliteitsmodule legt Cpk uit) verliest zijn betekenis.\n\nVoordat iemand over een proces discussieert: check het meten. Vraag: wanneer was de laatste gauge R&R op deze maat, wat kwam eruit, en zat het in de herhaalbaarheid of de reproduceerbaarheid?',
+          ],
+          why: [
+            'Een onbetrouwbaar meetsysteem verandert de uitslag: goede stukken lijken slecht en slechte lijken goed. Alles wat daarop volgt, van capabiliteit tot het beslissen of het proces moet veranderen, rust dan op getallen die niet kloppen.',
+          ],
+          simpler: [
+            'Denk aan een rookmelder die vaak piept zonder brand en soms zwijgt bij vuur. Je gelooft hem niet meer, dus elk signaal wordt onbetrouwbaar. Een slecht meetsysteem doet dat met elke meting.',
+          ],
+          ask: ['r4', 'c1'],
+        },
+        {
+          id: 'shaft',
+          title: 'Een as met GRR',
+          example: {
+            kind: 'faded',
+            text: 'Een as van Ø20 ±0,02 mm: een tolerantieband van 0,04 mm. Een gauge R&R-studie met een digitale micrometer, 10 stuks × 3 operators × 3 herhalingen, geeft een standaardafwijking van het meetsysteem van 0,0015 mm.\n\nEerste stap: 6 × 0,0015 = 0,009 mm spreiding uit het meten alleen.',
+            ask: 'Wat is de %GRR ten opzichte van de tolerantie, en is deze micrometer acceptabel voor deze maat?',
+            reveal: '0,009 / 0,04 = 22,5 %: voorwaardelijk acceptabel. Bruikbaar voor een niet-kritische diameter, niet voor een passing of een veiligheidsmaat.\n\nOpties: een statief dat micrometer en werkstuk vasthoudt, een luchtmeter (air gauge, meet met luchtdruk) voor deze diameter, of één afgesproken methode voor alle drie de operators als de reproduceerbaarheid het grootste deel is. Bij een tolerantie van ±0,05 (band 0,1) zou hetzelfde systeem 9 % geven: goed.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een as van Ø20 ±0,02 mm: een tolerantieband van 0,04 mm. Een gauge R&R-studie met een digitale micrometer, 10 stuks × 3 operators × 3 herhalingen, geeft een standaardafwijking van het meetsysteem van 0,0015 mm.\n\nEerste stap: 6 × 0,0015 = 0,009 mm spreiding uit het meten alleen.',
-        ask: 'Wat is de %GRR ten opzichte van de tolerantie, en is deze micrometer acceptabel voor deze maat?',
-        reveal: '0,009 / 0,04 = 22,5 %: voorwaardelijk acceptabel. Bruikbaar voor een niet-kritische diameter, niet voor een passing of een veiligheidsmaat.\n\nOpties: een statief dat micrometer en werkstuk vasthoudt, een luchtmeter (air gauge, meet met luchtdruk) voor deze diameter, of één afgesproken methode voor alle drie de operators als de reproduceerbaarheid het grootste deel is. Bij een tolerantie van ±0,05 (band 0,1) zou hetzelfde systeem 9 % geven: goed.',
-      },
       said: 'Wat engineers zeggen: “Tweeëntwintig procent GRR op een as van plus-min twee honderdste. Voordat we aan het proces komen, maken we het meten in orde.”',
       recall: [
         {
-          q: 'Een tolerantieband is 0,05 mm. Een gauge R&R geeft een standaardafwijking van het meetsysteem van 0,002 mm. Wat is de %GRR ten opzichte van de tolerantie (6 standaardafwijkingen), in %?',
-          number: 24,
-          tolerance: 0.5,
-          unit: '%',
-          why: '6 × 0,002 = 0,012 mm; 0,012 / 0,05 = 24 %.',
+          q: 'Welke twee grootheden zet een %GRR tegenover elkaar bij de beoordeling van een meetsysteem?',
+          options: ['De spreiding van het meetsysteem met het procesgemiddelde', 'De spreiding van het meetsysteem met de tolerantieband', 'De resolutie met de tolerantieband', 'Het aantal operators met het aantal werkstukken'],
+          answer: 'De spreiding van het meetsysteem met de tolerantieband',
+          why: 'Zes standaardafwijkingen van het meetsysteem gaan tegen de tolerantieband. Zo zie je welk deel van de tolerantie het meten zelf opeet.',
         },
         {
           q: 'Een gauge R&R komt uit op 35 % van de tolerantie. Wat concludeer je?',
@@ -3272,6 +3529,38 @@ export default {
           options: ['0,01 mm', '0,002 mm of fijner', '0,02 mm', '0,1 mm'],
           answer: '0,002 mm of fijner',
           why: 'Een tiende van 0,02 mm is 0,002 mm.',
+        },
+        {
+          q: 'Een afdeling wil een afwijkend proces verbeteren, maar de gauge R&R op de maat is al lang niet gedaan. Wat is de verstandigste eerste stap?',
+          options: ['Meteen het proces aanpassen op de afwijking', 'Een duurdere meetmachine kopen voor de maat', 'Eerst het meetsysteem controleren met een gauge R&R', 'De operators van het meetwerk vervangen'],
+          answer: 'Eerst het meetsysteem controleren met een gauge R&R',
+          why: 'Als het meten zelf spreidt, zie je een proces dat er slechter of beter uitziet dan het is. Eerst het meten in orde maken.',
+        },
+        {
+          q: 'Een leverancier meldt een GRR van 22 % op een veiligheidsmaat. Wat adviseer je?',
+          options: ['Niet genoeg voor deze maat: het meetsysteem verbeteren', 'Prima, onder 30 % is het meetsysteem goed', 'Prima, de resolutie is fijn genoeg', 'De tolerantie van de veiligheidsmaat ruimer maken'],
+          answer: 'Niet genoeg voor deze maat: het meetsysteem verbeteren',
+          why: 'Bij 22 % is het systeem voorwaardelijk acceptabel, en een veiligheidsmaat vraagt een strengere norm. Verbeter dus eerst het meten.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Herhaalbaarheid', 'Spreiding als een persoon hetzelfde stuk opnieuw meet'],
+            ['Reproduceerbaarheid', 'Verschil tussen mensen en methoden'],
+            ['Resolutie', 'De kleinste stap die het meetmiddel toont'],
+            ['Gauge R&R', 'Test van het hele meetsysteem tegen de tolerantie'],
+          ],
+          why: 'Herhaalbaarheid gaat over één persoon, reproduceerbaarheid over verschillen, resolutie over het display en de gauge R&R over alles samen.',
+        },
+        {
+          q: 'Wat kan een onbetrouwbaar meetsysteem in de praktijk veroorzaken? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een proces dat vanzelf beter wordt', 'Goede stukken worden afgekeurd', 'Slechte stukken komen erdoor', 'Een tolerantie die automatisch ruimer wordt', 'Een procescapabiliteit waar je niets aan hebt'],
+          answers: ['Goede stukken worden afgekeurd', 'Slechte stukken komen erdoor', 'Een procescapabiliteit waar je niets aan hebt'],
+          why: 'Het meetsysteem bepaalt wat je ziet: goed en slecht raken door elkaar en capabiliteit verliest zijn betekenis. Het proces zelf verandert er niet door.',
         },
       ],
       situation: {
@@ -3306,26 +3595,82 @@ export default {
           why: 'Spil, kogelomloopspindels en frame zetten uit als ze warm worden; posities verschuiven tot de machine op temperatuur is.',
         },
       ],
-      teach: [
-        'Een capabel proces maakt elk stuk ruim binnen de tolerantie, de hele dag, elke dag, niet alleen het eerste stuk. Bij verspanen knabbelen vier effecten aan die marge: gereedschapsslijtage, thermische groei, vervorming door het opspannen en het meten zelf.\n\nThermische groei: spil, kogelomloopspindels (ball screws, de schroefspindels die de assen aandrijven) en frame warmen op en zetten uit. Staal groeit zo’n 0,0115 mm per meter per °C, dus een paar graden over een machine verschuift posities met honderdsten van een millimeter, vooral terwijl de machine opwarmt.',
-        'Tegenmaatregelen: een opwarmprogramma, dat spil en assen in stappen laat draaien vóór de productie (machinebouwers leveren er een mee; Haas bijvoorbeeld een van zo’n 20 minuten), een stabiele temperatuur in de hal, en de thermische compensatie van de besturing zelf.\n\nVervorming door het opspannen, het werkstuk dat onder de klem buigt en terugveert, kwam in de les over opspanning aan bod. Op dit niveau is de vraag of het stabiel is: elke keer dezelfde vervorming kun je in het programma corrigeren, een wisselende niet.',
-        'Capabiliteit op één maat: Cpk vergelijkt de afstand van het procesgemiddelde tot de dichtstbijzijnde tolerantiegrens met drie standaardafwijkingen van het proces (de kwaliteitsmodule legt het uit). Cpk 1,33 betekent dat die afstand vier standaardafwijkingen is. Veel klanten in de auto-industrie vragen 1,67 voor een nieuw proces en 1,33 in serie.\n\nBij verspanen schuift het gemiddelde door slijtage en warmte, dus de Cpk kan door de dag heen dalen terwijl de spreiding gelijk blijft.',
-        'Meten in de machine sluit de lus: een taster in de spil meet een kritische maat in de machine, en de besturing past de slijtagecorrectie aan voordat de volgende stukken uit de tolerantie lopen. Het kost cyclustijd, en het werkt alleen als de taster zelf gekalibreerd is en een gauge R&R heeft gehad.\n\nGeloofwaardige vragen: welke maten veroorzaken de afkeur? Zakt de Cpk tussen ochtend en middag? Draait het opwarmprogramma, en wie controleert dat?',
+      parts: [
+        {
+          id: 'growth',
+          title: 'Thermische groei',
+          teach: [
+            'Een capabel proces maakt elk stuk ruim binnen de tolerantie, de hele dag, elke dag, niet alleen het eerste stuk. Bij verspanen knabbelen vier effecten aan die marge: gereedschapsslijtage, thermische groei, vervorming door het opspannen en het meten zelf.\n\nThermische groei: spil, kogelomloopspindels (ball screws, de schroefspindels die de assen aandrijven) en frame warmen op en zetten uit. Staal groeit zo’n 0,0115 mm per meter per °C, dus een paar graden over een machine verschuift posities met honderdsten van een millimeter, vooral terwijl de machine opwarmt.',
+          ],
+          why: [
+            'Een machine is een groot stuk staal dat bij gebruik warm wordt, en warm staal is langer. Elke as verschuift daardoor iets, vooral terwijl de machine opwarmt, en met die verschuiving schuift elk gat mee.',
+          ],
+          simpler: [
+            'Denk aan spoorrails in een hete zomer. Ze worden langer en hebben ruimte nodig om uit te zetten. Een machine van staal verandert ook van afmeting als hij warm wordt, ook al zie je het niet.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'counter',
+          title: 'Tegenmaatregelen',
+          teach: [
+            'Tegenmaatregelen: een opwarmprogramma, dat spil en assen in stappen laat draaien vóór de productie (machinebouwers leveren er een mee; Haas bijvoorbeeld een van zo’n 20 minuten), een stabiele temperatuur in de hal, en de thermische compensatie van de besturing zelf.\n\nVervorming door het opspannen, het werkstuk dat onder de klem buigt en terugveert, kwam in de les over opspanning aan bod. Op dit niveau is de vraag of het stabiel is: elke keer dezelfde vervorming kun je in het programma corrigeren, een wisselende niet.',
+          ],
+          why: [
+            'Het meeste uitzetten gebeurt in de opwarmfase en daarna wordt de temperatuur stabiel. Warmdraaien voor de productie laat de machine eerst op temperatuur komen, zodat de stukken daarna op een stabiele machine ontstaan.',
+          ],
+          simpler: [
+            'Denk aan een orkest dat stemt voor het concert. Het wil niet met een koud instrument beginnen, dat verstemt nog tijdens het spelen. Eerst stemmen en inspelen, dan klinkt alles stabiel.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'cpk',
+          title: 'De Cpk',
+          teach: [
+            'Capabiliteit op één maat: Cpk vergelijkt de afstand van het procesgemiddelde tot de dichtstbijzijnde tolerantiegrens met drie standaardafwijkingen van het proces (de kwaliteitsmodule legt het uit). Cpk 1,33 betekent dat die afstand vier standaardafwijkingen is. Veel klanten in de auto-industrie vragen 1,67 voor een nieuw proces en 1,33 in serie.\n\nBij verspanen schuift het gemiddelde door slijtage en warmte, dus de Cpk kan door de dag heen dalen terwijl de spreiding gelijk blijft.',
+          ],
+          why: [
+            'Cpk zet de afstand tot de dichtstbijzijnde grens naast de spreiding van het proces. Schuift het gemiddelde naar een grens toe, dan wordt die afstand kleiner en daalt de Cpk, ook als de spreiding gelijk blijft.',
+          ],
+          simpler: [
+            'Denk aan een bowler. Hoe dichter zijn gemiddelde bal bij de goot ligt en hoe breder zijn ballen verspreid liggen, hoe groter de kans dat er een in de goot gaat.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'loop',
+          title: 'Meten in de machine',
+          teach: [
+            'Meten in de machine sluit de lus: een taster in de spil meet een kritische maat in de machine, en de besturing past de slijtagecorrectie aan voordat de volgende stukken uit de tolerantie lopen. Het kost cyclustijd, en het werkt alleen als de taster zelf gekalibreerd is en een gauge R&R heeft gehad.\n\nGeloofwaardige vragen: welke maten veroorzaken de afkeur? Zakt de Cpk tussen ochtend en middag? Draait het opwarmprogramma, en wie controleert dat?',
+          ],
+          why: [
+            'Een taster meet de maat in de machine, en de besturing past de correctie aan voordat het gemiddelde te ver schuift. Zo wordt het gemiddelde teruggetrokken, maar de taster moet zelf betrouwbaar zijn.',
+          ],
+          simpler: [
+            'Denk aan een kas met een sensor die de ramen opent als het te warm wordt en weer sluit als het afkoelt. De gemeten waarde stuurt de correctie, voordat de planten schade krijgen.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'bore',
+          title: 'Een boring door de dag',
+          example: {
+            kind: 'faded',
+            text: 'Een boring van Ø25 ±0,015 mm. Gemeten proces: standaardafwijking 0,003 mm. ’s Ochtends ligt het gemiddelde op 25,000: Cpk = 0,015 / (3 × 0,003) = 1,67. Tegen de middag hebben warmte en slijtage het gemiddelde naar 25,006 geschoven, met dezelfde spreiding.\n\nEerste stap: de afstand tot de dichtstbijzijnde grens is 25,015 − 25,006 = 0,009 mm.',
+            ask: 'Wat is de Cpk ’s middags? En wat levert meten in de machine op dat het gemiddelde binnen 0,001 mm van de nominale maat houdt?',
+            reveal: '’s Middags: 0,009 / 0,009 = 1,0, onder de 1,33 die een serieklant vraagt. Met meten in de machine: (0,015 − 0,001) / 0,009 = 1,56, de hele dag.\n\nDe spreiding veranderde niet; alleen het centreren. De oplossing is dus geen betere machine, maar het gemiddelde op zijn plek houden: opwarmen, meten in de machine, slijtagecorrecties. Als de spreiding het probleem was, hielp meten in de machine niet.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een boring van Ø25 ±0,015 mm. Gemeten proces: standaardafwijking 0,003 mm. ’s Ochtends ligt het gemiddelde op 25,000: Cpk = 0,015 / (3 × 0,003) = 1,67. Tegen de middag hebben warmte en slijtage het gemiddelde naar 25,006 geschoven, met dezelfde spreiding.\n\nEerste stap: de afstand tot de dichtstbijzijnde grens is 25,015 − 25,006 = 0,009 mm.',
-        ask: 'Wat is de Cpk ’s middags? En wat levert meten in de machine op dat het gemiddelde binnen 0,001 mm van de nominale maat houdt?',
-        reveal: '’s Middags: 0,009 / 0,009 = 1,0, onder de 1,33 die een serieklant vraagt. Met meten in de machine: (0,015 − 0,001) / 0,009 = 1,56, de hele dag.\n\nDe spreiding veranderde niet; alleen het centreren. De oplossing is dus geen betere machine, maar het gemiddelde op zijn plek houden: opwarmen, meten in de machine, slijtagecorrecties. Als de spreiding het probleem was, hielp meten in de machine niet.',
-      },
       said: 'Wat engineers zeggen: “De spreiding is prima, het gemiddelde wandelt. Tast de boring elk tiende stuk af en laat de besturing de slijtagecorrectie bijstellen.”',
       recall: [
         {
-          q: 'Tolerantie ±0,02 mm, standaardafwijking van het proces 0,004 mm, gemiddelde precies op de nominale maat. Wat is de Cpk?',
-          number: 1.67,
-          tolerance: 0.02,
-          unit: '',
-          why: '0,02 / (3 × 0,004) = 0,02 / 0,012 = 1,67.',
+          q: 'Een klant eist een Cpk van minimaal 1,33 voor een serie. Wat zegt dat over de ligging van het procesgemiddelde?',
+          options: ['Het proces maakt ongeveer 1,33 % afkeur', 'De spreiding is 1,33 maal de tolerantieband breed', 'Het gemiddelde ligt minstens vier standaardafwijkingen van de dichtstbijzijnde grens', 'De tolerantie is 1,33 mm breed op de tekening'],
+          answer: 'Het gemiddelde ligt minstens vier standaardafwijkingen van de dichtstbijzijnde grens',
+          why: 'Cpk 1,33 is de afstand tot de dichtstbijzijnde grens gedeeld door drie standaardafwijkingen. Dus de afstand is vier standaardafwijkingen.',
         },
         {
           q: 'De Cpk zakt van 1,6 ’s ochtends naar 1,0 ’s middags, terwijl de spreiding gelijk blijft. Wat is er veranderd?',
@@ -3344,6 +3689,37 @@ export default {
           options: ['Om de koelvloeistof schoon te maken', 'Om de machine op een stabiele temperatuur te brengen, zodat posities niet meer verschuiven', 'Om het programma te testen', 'Om de taster op te laden'],
           answer: 'Om de machine op een stabiele temperatuur te brengen, zodat posities niet meer verschuiven',
           why: 'De meeste thermische groei gebeurt tijdens het opwarmen; daarna zijn de posities stabiel.',
+        },
+        {
+          q: 'Waarom verlies je positienauwkeurigheid in de eerste uren na een koud weekend?',
+          options: ['De snijkant is na het weekend nog niet versleten', 'De klant meet de posities op een andere machine', 'De operator is na het weekend nog moe', 'De machine groeit nog terwijl hij opwarmt'],
+          answer: 'De machine groeit nog terwijl hij opwarmt',
+          why: 'Staal zet uit zolang de machine warm wordt. Pas als de temperatuur stabiel is, blijven de posities op hun plek.',
+        },
+        {
+          q: 'Een proces heeft ’s ochtends en ’s middags dezelfde spreiding, maar de Cpk is ’s middags lager. Wat helpt het meest?',
+          options: ['Een nauwkeurigere machine kopen met een kleinere spreiding', 'Het gemiddelde op zijn plek houden: opwarmen, meten in de machine', 'De tolerantie van de maat verkleinen', 'De spreiding van het proces verder verkleinen'],
+          answer: 'Het gemiddelde op zijn plek houden: opwarmen, meten in de machine',
+          why: 'De spreiding is niet het probleem, het gemiddelde loopt weg. Alleen maatregelen die het gemiddelde op zijn plek houden, helpen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke maatregel aan wat hij tegengaat.',
+          kind: 'match',
+          pairs: [
+            ['Opwarmprogramma', 'Verschuiving tijdens het opwarmen'],
+            ['Stabiele hal temperatuur', 'Groei door de omgeving'],
+            ['Thermische compensatie', 'Groei die de besturing zelf bijstelt'],
+            ['Meten in de machine', 'Wegwandelend gemiddelde door slijtage en warmte'],
+          ],
+          why: 'Opwarmen vangt de eerste uren op, een stabiele hal en compensatie dempen groei en meten in de machine corrigeert het gemiddelde.',
+        },
+        {
+          q: 'Zet de stappen van meten in de machine in de goede volgorde.',
+          kind: 'order',
+          items: ['De taster meet de kritische maat', 'De besturing vergelijkt met de nominale maat', 'De besturing past de slijtagecorrectie aan', 'Het volgende stuk wordt gesneden'],
+          why: 'Meten, vergelijken, bijstellen en dan pas het volgende stuk snijden: het gemiddelde wordt teruggetrokken voordat er afkeur ontstaat.',
         },
       ],
       situation: {
