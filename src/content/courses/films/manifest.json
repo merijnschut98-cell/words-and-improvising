@@ -2561,6 +2561,99 @@
         ],
         "vtt": "src/content/courses/films/eng.joining.arc.en.vtt"
       }
+    },
+    "eng.moulding.cavities": {
+      "poster": "src/content/courses/films/eng.moulding.cavities.jpg",
+      "nl": {
+        "dur": 215.4,
+        "bytes": 3361109,
+        "scenes": [
+          0,
+          8.6,
+          37.88,
+          72.47,
+          100.17,
+          130.33,
+          178.05
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.cavities.nl.vtt"
+      },
+      "en": {
+        "dur": 228.4,
+        "bytes": 3473236,
+        "scenes": [
+          0,
+          8.47,
+          38.81,
+          72.75,
+          100.23,
+          130.08,
+          184.94
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.cavities.en.vtt"
+      }
+    },
+    "eng.moulding.cooling": {
+      "poster": "src/content/courses/films/eng.moulding.cooling.jpg",
+      "nl": {
+        "dur": 181.6,
+        "bytes": 3626426,
+        "scenes": [
+          0,
+          9.56,
+          40.51,
+          72.82,
+          86.11,
+          102.85,
+          148.44
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.cooling.nl.vtt"
+      },
+      "en": {
+        "dur": 191.2,
+        "bytes": 3709357,
+        "scenes": [
+          0,
+          10.33,
+          43.02,
+          76.83,
+          90.6,
+          108.19,
+          155.98
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.cooling.en.vtt"
+      }
+    },
+    "eng.moulding.cycle": {
+      "poster": "src/content/courses/films/eng.moulding.cycle.jpg",
+      "nl": {
+        "dur": 235.1,
+        "bytes": 4424007,
+        "scenes": [
+          0,
+          13.33,
+          48.72,
+          97.16,
+          135.23,
+          170.99,
+          200
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.cycle.nl.vtt"
+      },
+      "en": {
+        "dur": 250.2,
+        "bytes": 4581969,
+        "scenes": [
+          0,
+          15.13,
+          52.07,
+          103.73,
+          144.34,
+          184.75,
+          214.56
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.cycle.en.vtt"
+      }
     }
   }
 }

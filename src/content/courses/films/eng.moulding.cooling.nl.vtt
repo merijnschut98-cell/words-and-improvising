@@ -1,0 +1,209 @@
+WEBVTT
+
+1
+00:00:00.834 --> 00:00:03.969
+Een dop koelt af in de matrijs, en water voert de warmte af.
+
+2
+00:00:04.940 --> 00:00:06.136
+Wat bepaalt hoe snel dat gaat?
+
+3
+00:00:06.863 --> 00:00:08.674
+En wat kan de insteller daaraan veranderen?
+
+4
+00:00:09.994 --> 00:00:12.780
+Een product mag de matrijs uit zodra het dikste deel stijf
+
+5
+00:00:12.827 --> 00:00:15.381
+genoeg is om eruit geduwd te worden zonder te vervormen.
+
+6
+00:00:16.029 --> 00:00:19.477
+De temperatuur waarbij dat zo is, heet de uitwerptemperatuur (ejection temperature),
+
+7
+00:00:19.837 --> 00:00:21.265
+ook wel ontvormtemperatuur.
+
+8
+00:00:21.931 --> 00:00:24.799
+De materiaalleverancier geeft die waarde in het datablad.
+
+9
+00:00:25.795 --> 00:00:28.024
+Drie dingen bepalen hoe snel het product daar komt.
+
+10
+00:00:28.741 --> 00:00:30.854
+De wanddikte, die in het kwadraat telt.
+
+11
+00:00:31.565 --> 00:00:34.572
+De matrijstemperatuur (mould temperature), hoe warm het staal gehouden wordt.
+
+12
+00:00:35.293 --> 00:00:36.977
+En hoe goed het water de warmte afvoert.
+
+13
+00:00:37.672 --> 00:00:39.646
+De insteller regelt de laatste twee.
+
+14
+00:00:40.942 --> 00:00:43.020
+De matrijstemperatuur stel je in op een
+
+15
+00:00:43.067 --> 00:00:44.297
+temperatuurregelaar (temperature control unit).
+
+16
+00:00:44.944 --> 00:00:46.871
+Dat is een kast naast de pers die water,
+
+17
+00:00:47.092 --> 00:00:50.308
+of olie, verwarmt of koelt en door de koelkanalen pompt.
+
+18
+00:00:51.302 --> 00:00:53.703
+Kouder staal koelt sneller, maar niet gratis.
+
+19
+00:00:54.362 --> 00:00:58.816
+Te koud geeft een dof oppervlak, zichtbare vloeilijnen en ingevroren spanning.
+
+20
+00:00:59.813 --> 00:01:02.425
+Semi-kristallijne kunststoffen zoals PA kunnen
+
+21
+00:01:02.472 --> 00:01:04.805
+dan in de matrijs niet al hun kristallen vormen,
+
+22
+00:01:05.130 --> 00:01:06.558
+en krimpen dagen later nog.
+
+23
+00:01:07.264 --> 00:01:11.990
+Daarom geeft het datablad een matrijstemperatuur, voor PA6 bijvoorbeeld 80 graden.
+
+24
+00:01:13.219 --> 00:01:16.055
+Het water moet hard genoeg stromen voor turbulente stroming (turbulent flow).
+
+25
+00:01:16.733 --> 00:01:18.974
+Wervelend in plaats van in laagjes glijdend,
+
+26
+00:01:19.218 --> 00:01:21.714
+want wervelend water voert veel beter warmte af.
+
+27
+00:01:22.693 --> 00:01:25.256
+Kalkaanslag in de kanalen werkt als isolatie.
+
+28
+00:01:26.545 --> 00:01:27.311
+Een goede check.
+
+29
+00:01:28.020 --> 00:01:30.701
+Het water komt er maar een paar graden warmer uit dan het erin ging.
+
+30
+00:01:31.422 --> 00:01:33.814
+Een groot verschil betekent te weinig doorstroming.
+
+31
+00:01:34.791 --> 00:01:37.090
+Hete plekken zijn plekken waar het water niet komt,
+
+32
+00:01:37.322 --> 00:01:39.110
+zoals een lange kern zonder kanaal erin.
+
+33
+00:01:39.792 --> 00:01:41.998
+Ze bepalen de cyclus van het hele product.
+
+34
+00:01:43.284 --> 00:01:46.581
+Instellers zetten er vaak seconden koeltijd bij voor de zekerheid.
+
+35
+00:01:47.274 --> 00:01:50.165
+De nette manier om het echte minimum te vinden is anders.
+
+36
+00:01:50.810 --> 00:01:54.189
+Verlaag de koeltijd in kleine stapjes, bijvoorbeeld een seconde.
+
+37
+00:01:54.902 --> 00:01:57.654
+Meet bij elke stap de kritische maat of het kromtrekken,
+
+38
+00:01:57.956 --> 00:02:00.336
+nadat de producten op kamertemperatuur zijn.
+
+39
+00:02:01.322 --> 00:02:01.972
+Een voorbeeld.
+
+40
+00:02:02.735 --> 00:02:07.867
+Een 4-voudige matrijs draait een cyclus van 24 seconden met 14 seconden koelen.
+
+41
+00:02:08.497 --> 00:02:14.096
+Dat is 3.600 gedeeld door 24, maal 4, dus 600 stuks per uur.
+
+42
+00:02:15.047 --> 00:02:17.856
+De insteller verlaagt het koelen in stappen van een seconde
+
+43
+00:02:17.914 --> 00:02:21.386
+en meet de kritische lengte van elke stap na 24 uur.
+
+44
+00:02:22.054 --> 00:02:24.167
+Op 11 seconden zijn alle producten goed.
+
+45
+00:02:24.864 --> 00:02:27.581
+Op 10 seconden valt de lengte buiten de tolerantie.
+
+46
+00:02:28.835 --> 00:02:32.848
+De laatste stap waarbij alles binnen de tolerantie valt, plus een kleine marge,
+
+47
+00:02:33.185 --> 00:02:34.079
+wordt de instelling.
+
+48
+00:02:34.749 --> 00:02:38.731
+Leg die vast met de reden, zodat niemand de seconden er zonder data weer bij zet.
+
+49
+00:02:39.751 --> 00:02:41.411
+Ze zet 11,5 seconden.
+
+50
+00:02:42.077 --> 00:02:47.964
+Dat haalt 2,5 seconden van de 24 af, dus de cyclus wordt 21,5 seconden.
+
+51
+00:02:48.910 --> 00:02:53.358
+De output wordt 3.600 gedeeld door 21,5, maal 4.
+
+52
+00:02:54.024 --> 00:02:59.910
+Dat is ongeveer 670 stuks per uur, zo’n 12 procent meer op dezelfde pers en matrijs.

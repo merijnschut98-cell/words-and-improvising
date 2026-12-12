@@ -1,0 +1,269 @@
+WEBVTT
+
+1
+00:00:00.835 --> 00:00:03.006
+This machine makes plastic bottle caps.
+
+2
+00:00:03.787 --> 00:00:06.086
+It runs the same round again and again.
+
+3
+00:00:07.034 --> 00:00:09.635
+On the left the clamp unit holds the mould shut.
+
+4
+00:00:10.430 --> 00:00:14.192
+On the right the injection unit melts the pellets and injects the melt.
+
+5
+00:00:15.542 --> 00:00:19.327
+The cycle time is the time from one closing of the mould to the next.
+
+6
+00:00:20.092 --> 00:00:23.935
+In a typical cycle of 30 seconds, closing takes 2 seconds.
+
+7
+00:00:24.725 --> 00:00:26.350
+Injection 1.5.
+
+8
+00:00:27.074 --> 00:00:27.887
+Hold 6.
+
+9
+00:00:28.607 --> 00:00:29.640
+Cooling 15.
+
+10
+00:00:30.354 --> 00:00:31.225
+Opening 2.
+
+11
+00:00:31.908 --> 00:00:34.276
+And eject and remove 3.5.
+
+12
+00:00:35.254 --> 00:00:40.037
+The cooling time is 15 seconds here, often 50 to 80 percent of the cycle.
+
+13
+00:00:40.712 --> 00:00:45.263
+The part must be stiff enough to keep its shape when the ejector pins push it out.
+
+14
+00:00:46.057 --> 00:00:47.462
+You can hear it on the floor.
+
+15
+00:00:48.152 --> 00:00:51.159
+A short hiss of the injection, then a long silence.
+
+16
+00:00:52.506 --> 00:00:56.697
+A cavity is a product-shaped space in the mould and makes one part per cycle.
+
+17
+00:00:57.383 --> 00:01:00.808
+A 2-cavity mould for a bottle cap runs at 20 seconds.
+
+18
+00:01:01.877 --> 00:01:06.591
+Output per hour is 3,600 seconds divided by the cycle time,
+
+19
+00:01:06.719 --> 00:01:08.333
+times the number of cavities.
+
+20
+00:01:09.059 --> 00:01:13.227
+Here that is 3,600 divided by 20, times 2.
+
+21
+00:01:13.909 --> 00:01:16.637
+That gives 360 caps per hour.
+
+22
+00:01:17.659 --> 00:01:24.253
+A 4-cavity mould at 24 seconds gives 3,600 divided by 24, times 4.
+
+23
+00:01:24.978 --> 00:01:26.917
+That is 600 parts per hour.
+
+24
+00:01:27.941 --> 00:01:30.193
+More cavities means more parts per cycle.
+
+25
+00:01:30.870 --> 00:01:33.958
+But it also means a bigger, dearer mould and a bigger press.
+
+26
+00:01:35.017 --> 00:01:36.561
+If one cavity is damaged,
+
+27
+00:01:36.747 --> 00:01:39.882
+it is often shut off and the mould runs on the other three.
+
+28
+00:01:40.537 --> 00:01:42.789
+That is 25 percent less output.
+
+29
+00:01:44.166 --> 00:01:48.194
+Water in the cooling channels, holes in the steel, carries the heat away.
+
+30
+00:01:48.900 --> 00:01:51.026
+The plastic sets from the outside in,
+
+31
+00:01:51.200 --> 00:01:53.626
+and the heat has to get out through the whole wall.
+
+32
+00:01:54.756 --> 00:01:56.474
+Plastic conducts heat poorly.
+
+33
+00:01:57.362 --> 00:02:00.462
+So cooling time grows with the square of the wall thickness.
+
+34
+00:02:01.217 --> 00:02:04.805
+A wall twice as thick needs roughly four times the cooling time.
+
+35
+00:02:05.762 --> 00:02:08.700
+That is why designers fight for thin, even walls.
+
+36
+00:02:09.482 --> 00:02:14.079
+One thick boss, a solid stud for a screw, can set the cycle of the whole part.
+
+37
+00:02:15.177 --> 00:02:18.602
+The mould temperature counts too, how warm the steel is kept.
+
+38
+00:02:19.375 --> 00:02:23.484
+And so do the cooling channels, holes through the steel that water flows through.
+
+39
+00:02:24.772 --> 00:02:25.643
+An example.
+
+40
+00:02:26.318 --> 00:02:29.093
+This cap cools for 12 of its 20 seconds.
+
+41
+00:02:29.900 --> 00:02:34.637
+The thickest wall is 3 millimetres, and the designer brings it down to 2.4.
+
+42
+00:02:35.599 --> 00:02:38.417
+Cooling time scales with the square of the thickness.
+
+43
+00:02:39.158 --> 00:02:43.790
+That is 2.4 divided by 3, squared, so 0.64.
+
+44
+00:02:44.479 --> 00:02:48.028
+Cooling drops from 12 to about 7.7 seconds.
+
+45
+00:02:48.760 --> 00:02:51.361
+The cycle drops to about 15.7.
+
+46
+00:02:52.377 --> 00:02:57.822
+Output rises to 3,600 divided by 15.7, times 2.
+
+47
+00:02:58.527 --> 00:03:03.913
+That is about 459 caps per hour, over a quarter more, on the same machine.
+
+48
+00:03:05.177 --> 00:03:07.035
+Cycle time is a commercial number.
+
+49
+00:03:07.727 --> 00:03:11.140
+The selling price of a part is calculated with a cycle time.
+
+50
+00:03:12.099 --> 00:03:14.700
+If the real cycle runs 10 percent slower,
+
+51
+00:03:14.851 --> 00:03:18.021
+the press needs 10 percent more hours for the same parts.
+
+52
+00:03:18.720 --> 00:03:20.328
+Then the margin can vanish.
+
+53
+00:03:21.327 --> 00:03:25.471
+If someone says a mould runs at 28 seconds, ask which one.
+
+54
+00:03:26.276 --> 00:03:28.331
+The calculated cycle from the price.
+
+55
+00:03:29.073 --> 00:03:30.513
+The one set on the machine.
+
+56
+00:03:31.179 --> 00:03:33.687
+Or the average really achieved over a week.
+
+57
+00:03:34.969 --> 00:03:37.755
+The machine does not know when the part is cool enough.
+
+58
+00:03:38.453 --> 00:03:42.354
+The cooling time is a fixed number of seconds that the setter types in,
+
+59
+00:03:42.458 --> 00:03:44.420
+the technician who sets up the press.
+
+60
+00:03:45.473 --> 00:03:48.317
+So setters often add a few seconds to be safe.
+
+61
+00:03:49.029 --> 00:03:50.701
+And they never take them off again.
+
+62
+00:03:51.687 --> 00:03:52.778
+Other hidden time.
+
+63
+00:03:53.454 --> 00:03:55.416
+A mould that opens further than needed.
+
+64
+00:03:56.182 --> 00:03:57.738
+A robot arm that waits.
+
+65
+00:03:58.493 --> 00:04:01.593
+Or a hot spot, a piece of steel the water does not reach.
+
+66
+00:04:02.596 --> 00:04:04.314
+Then ask a sharp question.
+
+67
+00:04:05.023 --> 00:04:08.518
+What limits this cycle, and has anyone tried to take a second off?

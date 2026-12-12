@@ -514,3 +514,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Render: 4 eng.gridplanning films (loadflow, redundancy, flex, storage) | sonnet | 76 | 171 min | 141k | all guards pass (2 nl sentences split); 2 container restarts, renders redone; uploaded, bytes verified |
 | 2026-12-12 | Render: eng.gridbasics.path, congestion | sonnet | 25 | 51 min | 108k | all guards pass, no sentence changed; uploaded, bytes verified |
 | 2026-12-12 | Render: eng.joining.arc, metallurgy (transformers.principle skipped: stale build assert) | sonnet | 44 | 36 min | 132k | guards pass (1 arc nl sentence split); uploaded, bytes verified |
+| 2026-12-12 | Render: eng.moulding.cavities, cooling, cycle | sonnet | 33 | 39 min | 124k | all guards pass, no sentence changed; uploaded, bytes verified |
