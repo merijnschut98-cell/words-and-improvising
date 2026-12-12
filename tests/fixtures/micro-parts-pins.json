@@ -1729,6 +1729,33 @@
       "copy",
       "model",
       "ready"
+    ],
+    "eng.machining.processes": [
+      "turn",
+      "mill",
+      "drill",
+      "grind",
+      "route"
+    ],
+    "eng.machining.cutting": [
+      "speed",
+      "feed",
+      "trade",
+      "floor",
+      "pass"
+    ],
+    "eng.machining.turnfinish": [
+      "groove",
+      "chips",
+      "slender",
+      "shaft"
+    ],
+    "eng.machining.turncell": [
+      "cell",
+      "axes",
+      "night",
+      "wins",
+      "flange"
     ]
   }
 }

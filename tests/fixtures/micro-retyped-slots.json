@@ -36,6 +36,8 @@
     "eng.gridplanning.loadflow#r1": "173 A current sum (3 MVA / (1.73 x 10 kV)), now: how much of a common MV cable's rating a 3 MVA connection at 10 kV takes (a good half of 250 to 300 A)",
     "eng.gridplanning.storage#r1": "200 kWh energy sum (50 kW x 4 hours), now: what a four-hour evening peak asks of a battery (enough MWh, not only enough MW)",
     "eng.gridplanning.investment#r0": "2033 minus 8 years = 2025 start-year sum, now: how the latest start year follows (count back from the ready date with the lead time)",
-    "eng.gridplanning.execution#r0": "8 x 3 x 45 = 1,080 jobs sum, now: what sets how many jobs a preparation team finishes per year (people, jobs per week and working weeks, less rework)"
+    "eng.gridplanning.execution#r0": "8 x 3 x 45 = 1,080 jobs sum, now: what sets how many jobs a preparation team finishes per year (people, jobs per week and working weeks, less rework)",
+    "eng.machining.cutting#r0": "1,194 rpm sum (150 x 1,000 / (pi x 40)), now: what happens to the spindle speed when the diameter gets smaller at the same cutting speed (it goes up)",
+    "eng.machining.cutting#r1": "30 s cut-time sum (100 mm / (0.2 mm/rev x 1,000 rpm)), now: what a higher feed does to the time of a pass at the same spindle speed (it gets shorter)"
   }
 }

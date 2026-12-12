@@ -14,17 +14,77 @@ export default {
           why: 'Ronde delen komen van draaien op een draaibank: het werkstuk draait en een stilstaande beitel geeft het vorm. Een freesmachine laat juist het gereedschap draaien, een kolomboormachine maakt alleen gaten, en een vlakslijpmachine maakt vlakke kanten heel nauwkeurig.',
         },
       ],
-      teach: [
-        'Verspanen betekent een onderdeel maken door materiaal weg te snijden in kleine krulletjes, de spanen (chips), tot de vorm van de tekening overblijft. Je begint met een staaf, plaat of gietstuk dat te groot is.\n\nHet is het omgekeerde van gieten of spuitgieten, waar je materiaal in een vorm duwt. Verspanen is nauwkeurig en flexibel, maar elke gram die eraf gaat kost machinetijd en wordt schroot.',
-        'Draaien, op een draaibank (lathe): het werkstuk draait en een stilstaande beitel (cutting tool), het snijgereedschap, beweegt erlangs. Zo maak je ronde vormen: assen, bussen (korte buisjes), flenzen (ronde schijven met boutgaten), schroefdraad, groeven en boringen (nauwkeurige gaten in het midden).\n\nOp de vloer hoor je een gelijkmatig gesis en zie je spanen wegvliegen. Veel moderne draaibanken hebben ook aangedreven gereedschap: kleine frezen en boren met een eigen motor, voor een vlak of een dwarsgat (een gat dwars door het werkstuk) zonder naar een andere machine te gaan.',
-        'Frezen: het gereedschap draait en het werkstuk, vastgezet op de tafel, beweegt eronder. Zo maak je vlakken, kamers (uitsparingen), sleuven en contouren (gebogen omtrekken).\n\nEen typische gefreesde sleuf is een spiebaan: een sleuf in de as waar een spie, een stalen blokje, in valt, zodat een tandwiel of poelie met de as meedraait. Een gewone freesmachine beweegt in drie richtingen, de assen: links-rechts (X), voor-achter (Y), op-neer (Z). Vijfassige machines kantelen ook het werkstuk of de gereedschapskop, voor vormen als pompwaaiers (schoepenwielen).',
-        'Boren: een draaiende boor maakt ronde gaten, meestal op een freesmachine. Een geboord gat wordt een paar honderdsten tot een tiende millimeter te groot.\n\nVoor een nauwkeurig gat boor je iets te klein en ga je erdoor met een ruimer: een gereedschap dat de laatste 0,1 tot 0,3 mm weghaalt. Voor schroefdraad gebruik je een tap, een snijdend schroefje. Gaten dieper dan zo’n vijf keer de diameter worden traag en riskant: spanen lopen vast en boren breken.',
-        'Slijpen: een snel draaiende slijpschijf, van harde korrels zoals heel fijn schuurpapier, haalt piepkleine beetjes weg. Zo haal je een nauwe tolerantie, hoeveel de maat van de tekening mag afwijken, en een fijn oppervlak, ook op gehard staal (door warmtebehandeling heel hard gemaakt), waar gewoon gereedschap snel op slijt.\n\nDraaien haalt zo’n ±0,02 mm; slijpen ±0,005 mm of beter. Slijpen is traag en vraagt een eigen machine, dus je slijpt alleen waar de tekening het eist, zoals lagerzittingen: de diameters waar een kogellager op zit.',
+      parts: [
+        {
+          id: 'turn',
+          title: 'Verspanen en draaien',
+          teach: [
+            'Verspanen betekent een onderdeel maken door materiaal weg te snijden in kleine krulletjes, de spanen (chips), tot de vorm van de tekening overblijft. Je begint met een staaf, plaat of gietstuk dat te groot is.\n\nHet is het omgekeerde van gieten of spuitgieten, waar je materiaal in een vorm duwt. Verspanen is nauwkeurig en flexibel, maar elke gram die eraf gaat kost machinetijd en wordt schroot.',
+            'Draaien, op een draaibank (lathe): het werkstuk draait en een stilstaande beitel (cutting tool), het snijgereedschap, beweegt erlangs. Zo maak je ronde vormen: assen, bussen (korte buisjes), flenzen (ronde schijven met boutgaten), schroefdraad, groeven en boringen (nauwkeurige gaten in het midden).\n\nOp de vloer hoor je een gelijkmatig gesis en zie je spanen wegvliegen. Veel moderne draaibanken hebben ook aangedreven gereedschap: kleine frezen en boren met een eigen motor, voor een vlak of een dwarsgat (een gat dwars door het werkstuk) zonder naar een andere machine te gaan.',
+          ],
+          why: [
+            'Een snijkant kan alleen materiaal wegschillen, nooit bijmaken. Je begint dus altijd te groot, en alles wat eraf gaat kost tijd en eindigt als spaan.',
+            'Draait het werkstuk om zijn eigen as en staat de beitel stil, dan haalt de beitel rondom overal evenveel weg. Daardoor komt er altijd een rond deel uit.',
+          ],
+          simpler: [
+            'Denk aan iemand die een houten eend snijdt uit een blok. Alles wat geen eend is, valt als krullen op de grond. Bij verspanen begin je ook te groot en snijd je weg wat niet bij het onderdeel hoort.',
+            'Denk aan een pottenbakker bij een draaiende schijf. De klei draait, en zijn hand blijft stil ertegen staan. Daardoor wordt het vormpje altijd rond. Een draaibank doet dit met metaal, met een stalen beitel in plaats van een hand.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'mill',
+          title: 'Frezen',
+          teach: [
+            'Frezen: het gereedschap draait en het werkstuk, vastgezet op de tafel, beweegt eronder. Zo maak je vlakken, kamers (uitsparingen), sleuven en contouren (gebogen omtrekken).\n\nEen typische gefreesde sleuf is een spiebaan: een sleuf in de as waar een spie, een stalen blokje, in valt, zodat een tandwiel of poelie met de as meedraait. Een gewone freesmachine beweegt in drie richtingen, de assen: links-rechts (X), voor-achter (Y), op-neer (Z). Vijfassige machines kantelen ook het werkstuk of de gereedschapskop, voor vormen als pompwaaiers (schoepenwielen).',
+          ],
+          why: [
+            'Een draaiende frees snijdt alleen waar hij het werkstuk raakt. De vorm hangt dus af van hoe het werkstuk eronder schuift: in een rechte lijn geeft dat een vlak of een sleuf.',
+          ],
+          simpler: [
+            'Denk aan een grasmaaier. Het mes draait en jij duwt de maaier langs het gras. Duw je recht, dan komt er een rechte baan; duw je in een boog, dan een boog. Een freesmachine doet dat met metaal, met veel meer kracht.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'drill',
+          title: 'Boren',
+          teach: [
+            'Boren: een draaiende boor maakt ronde gaten, meestal op een freesmachine. Een geboord gat wordt een paar honderdsten tot een tiende millimeter te groot.\n\nVoor een nauwkeurig gat boor je iets te klein en ga je erdoor met een ruimer: een gereedschap dat de laatste 0,1 tot 0,3 mm weghaalt. Voor schroefdraad gebruik je een tap, een snijdend schroefje. Gaten dieper dan zo’n vijf keer de diameter worden traag en riskant: spanen lopen vast en boren breken.',
+          ],
+          why: [
+            'In een diep gat kunnen de spanen er niet uit. Ze stapelen zich op, de boor wordt heet en loopt vast. Hoe dieper het gat in verhouding tot de diameter, hoe groter dat probleem.',
+          ],
+          simpler: [
+            'Denk aan een gootsteen met een afvoer vol haren. Het water kan niet weg en blijft staan. In een diep gat kunnen de spanen er ook niet uit: ze blijven zitten, en de boor loopt vast.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'grind',
+          title: 'Slijpen',
+          teach: [
+            'Slijpen: een snel draaiende slijpschijf, van harde korrels zoals heel fijn schuurpapier, haalt piepkleine beetjes weg. Zo haal je een nauwe tolerantie, hoeveel de maat van de tekening mag afwijken, en een fijn oppervlak, ook op gehard staal (door warmtebehandeling heel hard gemaakt), waar gewoon gereedschap snel op slijt.\n\nDraaien haalt zo’n ±0,02 mm; slijpen ±0,005 mm of beter. Slijpen is traag en vraagt een eigen machine, dus je slijpt alleen waar de tekening het eist, zoals lagerzittingen: de diameters waar een kogellager op zit.',
+          ],
+          why: [
+            'Een slijpschijf haalt met heel veel kleine korrels telkens een minuscuul beetje weg, zonder grote krachten. Daardoor werkt hij heel nauwkeurig en kan hij ook hard staal aan.',
+          ],
+          simpler: [
+            'Denk aan een nagelvijl: met kleine halen haal je een heel dun laagje weg. Het gaat langzaam, maar je krijgt een glad en precies randje. Zo werkt slijpen op metaal, ook op staal dat hard is.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'route',
+          title: 'Een as in route',
+          example: {
+            kind: 'worked',
+            text: 'Een uitgaande as van een tandwielkast. De routing, de lijst met stappen en machines: een stalen staaf van Ø55 mm (55 mm diameter) op lengte zagen (1 minuut). Op een CNC-draaibank, een computergestuurde draaibank, naar Ø50 draaien met kragen, met 0,2 mm extra op de lagerzitting van Ø35 om later te slijpen (6 minuten). Een spiebaan van 10 mm breed frezen (3 minuten).\n\nHarden bij een externe harderij, die het staal verhit en snel afkoelt zodat het hard wordt (3 dagen). De lagerzitting slijpen naar Ø35 k6, een standaard maatklasse die 16 µm toestaat, oftewel 0,016 mm (4 minuten).\n\nBewerkingstijd: 14 minuten. Doorlooptijd, de kalendertijd van start tot klaar: zo’n 6 dagen, bijna allemaal harden, transport en wachten.',
+          },
+          film: true,
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een uitgaande as van een tandwielkast. De routing, de lijst met stappen en machines: een stalen staaf van Ø55 mm (55 mm diameter) op lengte zagen (1 minuut). Op een CNC-draaibank, een computergestuurde draaibank, naar Ø50 draaien met kragen, met 0,2 mm extra op de lagerzitting van Ø35 om later te slijpen (6 minuten). Een spiebaan van 10 mm breed frezen (3 minuten).\n\nHarden bij een externe harderij, die het staal verhit en snel afkoelt zodat het hard wordt (3 dagen). De lagerzitting slijpen naar Ø35 k6, een standaard maatklasse die 16 µm toestaat, oftewel 0,016 mm (4 minuten).\n\nBewerkingstijd: 14 minuten. Doorlooptijd, de kalendertijd van start tot klaar: zo’n 6 dagen, bijna allemaal harden, transport en wachten.',
-      },
       said: 'Wat engineers zeggen: “We draaien hem, frezen de spiebaan, sturen hem weg om te harden, en dan slijpen we de lagerzittingen. Het slijpen is vier minuten, de harderij drie dagen.”',
       recall: [
         {
@@ -51,6 +111,31 @@ export default {
           options: ['Het gereedschap', 'Het werkstuk', 'Allebei', 'Geen van beide, de tafel beweegt'],
           answer: 'Het werkstuk',
           why: 'Op een draaibank draait het werkstuk en beweegt de beitel erlangs. Bij frezen is het andersom.',
+        },
+        {
+          q: 'Een draaideel kost tien minuten bewerking, maar staat daarna dagen bij een harderij en in transport. De klant wil het sneller hebben. Waar zoek je eerst winst?',
+          options: ['Bij een snellere beitel en een hogere snijsnelheid op de draaibank', 'Bij het harden, het transport en het wachten, want daar zit de doorlooptijd', 'Bij het slijpen van het eerste stuk op de draaibank', 'Bij een kortere cyclustijd van de bewerking zelf'],
+          answer: 'Bij het harden, het transport en het wachten, want daar zit de doorlooptijd',
+          why: 'Bewerkingstijd en doorlooptijd zijn niet hetzelfde. Als bijna alle kalendertijd in harden, transport en wachten zit, winnen snellere machines weinig.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk proces aan wat het vooral maakt.',
+          kind: 'match',
+          pairs: [
+            ['Draaien', 'Ronde delen zoals assen en bussen'],
+            ['Frezen', 'Vlakken, sleuven en kamers'],
+            ['Boren', 'Ronde gaten'],
+            ['Slijpen', 'Heel nauwe maten, ook in hard staal'],
+          ],
+          why: 'Het gereedschap dat draait of het werkstuk dat draait bepaalt de vorm: ronde delen van de draaibank, vlakken en sleuven van de frees, gaten van de boor, en de nauwste maten van de slijpschijf.',
+        },
+        {
+          q: 'Een stalen bus moet een gehard, nauwkeurig lagergat krijgen. Zet de route in een verstandige volgorde.',
+          kind: 'order',
+          items: ['Zaag de staaf op lengte', 'Draai de bus op maat, met een beetje extra in het gat', 'Laat hem harden', 'Slijp het gat op eindmaat'],
+          why: 'Slijpen kan ook op gehard staal en haalt de nauwste maat, dus het komt als laatste. Voor het harden laat je een beetje extra staan om weg te slijpen.',
         },
       ],
       situation: {
@@ -87,32 +172,90 @@ export default {
           why: 'Hardmetaal in staal draait ruwweg 150 tot 300 meter per minuut.',
         },
       ],
-      teach: [
-        'Snijsnelheid (Vc, in meter per minuut) is hoe snel de snijkant door het materiaal gaat. Gereedschap en materiaal bepalen hem.\n\nMeestal snij je met een hardmetalen wisselplaat: een klein, vervangbaar puntje van heel hard wolfraamcarbide, vastgeklemd in een houder. Hardmetaal draait 150 tot 300 m/min in staal, 100 tot 200 in rvs, 300 tot 1.000 of meer in aluminium, 40 tot 80 in titanium. Ouder gereedschap van HSS (snelstaal) gaat zo’n 30 in staal.',
-        'Het toerental n, in omwentelingen per minuut, volgt uit de diameter D in mm: n = Vc × 1.000 / (π × D). Een werkstuk van Ø50 (50 mm diameter) op 200 m/min vraagt 200.000 / 157 = 1.273 omw/min.\n\nEen kleinere diameter vraagt meer toeren voor dezelfde snijsnelheid. Daarom hoor je een draaibank optoeren als de beitel naar het midden gaat: de besturing houdt Vc gelijk, tot een ingesteld maximumtoerental.',
-        'Voeding is hoe ver het gereedschap opschuift terwijl het snijdt. Bij draaien in mm per omwenteling (f, zeg 0,25). Bij frezen in mm per tand van de frees (fz, zeg 0,1), dus tafelvoeding in mm/min = fz × aantal tanden × toerental.\n\nSnedediepte (ap) is hoe diep het gereedschap erin gaat, in mm. Het weggehaalde metaal per minuut, in cm³, is Vc (m/min) × ap (mm) × f (mm). Alle drie verhogen dat volume even sterk, maar de snijsnelheid bepaalt ook het meeste van de warmte en de slijtage.',
-        'Tijd voor één draaisnede = lengte / (f × n). Een hogere snijsnelheid maakt de cyclustijd korter, maar sloopt de standtijd, hoe lang een snijkant meegaat. Vuistregel bij hardmetaal: 20% sneller halveert die ruwweg. Meer voeding kost minder standtijd, maar geeft een ruwer oppervlak.\n\nDus verhogen engineers eerst voeding en snedediepte, dan pas de snijsnelheid. Voorbewerken haalt het meeste metaal weg; een aparte, rustigere nabewerkingssnede geeft de eindmaat en het oppervlak.',
-        'Op de vloer klinkt een goede snede als een gelijkmatig gesis. Een hoog gejank of gegil is chatter: trilling die een golvend oppervlak achterlaat. Spanen horen te breken in korte krulletjes, in de vorm van een 6 of een 9; lange slierten wikkelen zich om het werkstuk.\n\nEngineers steggelen over de waarden uit de catalogus van de gereedschapsleverancier tegenover “wat altijd werkte”. Goede vraag: wie heeft de huidige waarden bepaald, en wanneer zijn ze voor het laatst getest?',
+      parts: [
+        {
+          id: 'speed',
+          title: 'Snijsnelheid en toerental',
+          teach: [
+            'Snijsnelheid (Vc, in meter per minuut) is hoe snel de snijkant door het materiaal gaat. Gereedschap en materiaal bepalen hem.\n\nMeestal snij je met een hardmetalen wisselplaat: een klein, vervangbaar puntje van heel hard wolfraamcarbide, vastgeklemd in een houder. Hardmetaal draait 150 tot 300 m/min in staal, 100 tot 200 in rvs, 300 tot 1.000 of meer in aluminium, 40 tot 80 in titanium. Ouder gereedschap van HSS (snelstaal) gaat zo’n 30 in staal.',
+            'Het toerental n, in omwentelingen per minuut, volgt uit de diameter D in mm: n = Vc × 1.000 / (π × D). Een werkstuk van Ø50 (50 mm diameter) op 200 m/min vraagt 200.000 / 157 = 1.273 omw/min.\n\nEen kleinere diameter vraagt meer toeren voor dezelfde snijsnelheid. Daarom hoor je een draaibank optoeren als de beitel naar het midden gaat: de besturing houdt Vc gelijk, tot een ingesteld maximumtoerental.',
+          ],
+          why: [
+            'Het materiaal schuurt met die snelheid langs de snijkant. Hoe sneller, hoe meer wrijving en warmte, dus de goede snelheid hangt af van wat je snijdt en waarmee.',
+            'Een werkstuk legt per omwenteling zijn omtrek af, en die is kleiner bij een kleinere diameter. Voor dezelfde snelheid langs de snijkant moet een dun werkstuk dus vaker ronddraaien.',
+          ],
+          simpler: [
+            'Denk aan je handen tegen elkaar wrijven. Wrijf je langzaam, dan blijven ze koel; wrijf je snel, dan worden ze heet. Bij de snijkant is het net zo: sneller door het metaal betekent meer warmte.',
+            'Denk aan een grote en een kleine draaimolen waarbij je even hard langs de rand wilt razen. Op de kleine draai je vaker rond, want elk rondje is korter. Zo heeft een dun werkstuk meer toeren nodig.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'feed',
+          title: 'Voeding en snedediepte',
+          teach: [
+            'Voeding is hoe ver het gereedschap opschuift terwijl het snijdt. Bij draaien in mm per omwenteling (f, zeg 0,25). Bij frezen in mm per tand van de frees (fz, zeg 0,1), dus tafelvoeding in mm/min = fz × aantal tanden × toerental.\n\nSnedediepte (ap) is hoe diep het gereedschap erin gaat, in mm. Het weggehaalde metaal per minuut, in cm³, is Vc (m/min) × ap (mm) × f (mm). Alle drie verhogen dat volume even sterk, maar de snijsnelheid bepaalt ook het meeste van de warmte en de slijtage.',
+          ],
+          why: [
+            'Het gereedschap neemt per omwenteling een stukje op en laat een spoor achter. Hoe verder het opschuift, hoe breder en dieper dat spoor, en hoe ruwer het oppervlak.',
+          ],
+          simpler: [
+            'Denk aan een boer die een veld ploegt. De ploeg gaat diep de grond in en schuift per rondje een stuk op. Meer van allebei verzet veel grond, maar wijd uit elkaar liggende voren zijn grof.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'trade',
+          title: 'Sneller of langer meegaan',
+          teach: [
+            'Tijd voor één draaisnede = lengte / (f × n). Een hogere snijsnelheid maakt de cyclustijd korter, maar sloopt de standtijd, hoe lang een snijkant meegaat. Vuistregel bij hardmetaal: 20% sneller halveert die ruwweg. Meer voeding kost minder standtijd, maar geeft een ruwer oppervlak.\n\nDus verhogen engineers eerst voeding en snedediepte, dan pas de snijsnelheid. Voorbewerken haalt het meeste metaal weg; een aparte, rustigere nabewerkingssnede geeft de eindmaat en het oppervlak.',
+          ],
+          why: [
+            'Een snijkant slijt van warmte. Een hogere snijsnelheid maakt veel meer warmte per snede, terwijl meer voeding vooral een dikkere spaan geeft. Daarom kost snelheid veel meer standtijd dan voeding.',
+          ],
+          simpler: [
+            'Denk aan een auto die je steeds op vol gas laat rijden. Hij is eerder thuis, maar de banden en de motor zijn veel sneller op. Zo kost een hogere snijsnelheid veel standtijd; meer voeding kost veel minder.',
+          ],
+          ask: ['r1', 'r2', 'c0'],
+        },
+        {
+          id: 'floor',
+          title: 'Luisteren naar de snede',
+          teach: [
+            'Op de vloer klinkt een goede snede als een gelijkmatig gesis. Een hoog gejank of gegil is chatter: trilling die een golvend oppervlak achterlaat. Spanen horen te breken in korte krulletjes, in de vorm van een 6 of een 9; lange slierten wikkelen zich om het werkstuk.\n\nEngineers steggelen over de waarden uit de catalogus van de gereedschapsleverancier tegenover “wat altijd werkte”. Goede vraag: wie heeft de huidige waarden bepaald, en wanneer zijn ze voor het laatst getest?',
+          ],
+          why: [
+            'Trilling in snijkant en werkstuk komt als geluid naar buiten en laat een golfpatroon achter. Een goede snede loopt rustig, dus hoor en zie je aan geluid en spanen of het proces klopt.',
+          ],
+          simpler: [
+            'Denk aan een fietsketting. Loopt hij goed, dan hoor je een zacht gezoem; schuurt of piept hij, dan weet je dat er iets mis is. Zo luistert een insteller naar de snede: gelijkmatig gesis is goed, gejank niet.',
+          ],
+          ask: ['r4', 'c1'],
+        },
+        {
+          id: 'pass',
+          title: 'Voordraaien van een as',
+          example: {
+            kind: 'worked',
+            text: 'Voordraaien van een as Ø60 over 200 mm in C45 (een gangbaar middelhard koolstofstaal) met een hardmetalen wisselplaat, Vc 220 m/min, f 0,3 mm/omw. n = 220.000 / (π × 60) = 220.000 / 188,5 = 1.167 omw/min. Voedingssnelheid (feed rate), de afstand die de beitel per minuut aflegt: 0,3 × 1.167 = 350 mm/min. Tijd per snede = 200 / 350 = 0,57 min, 34 seconden.\n\nVerhoog de voeding bij het voordraaien naar 0,4: 467 mm/min, 26 seconden, zo’n 8,6 seconden winst per snede. Met 3 voorbewerkingssneden per stuk (voor het gemak elk met deze zelfde tijd gerekend) en 5.000 stuks per jaar is dat zo’n 36 uur machinetijd per jaar.\n\nDe nabewerkingssnede blijft op 0,15 mm/omw voor het oppervlak.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Voordraaien van een as Ø60 over 200 mm in C45 (een gangbaar middelhard koolstofstaal) met een hardmetalen wisselplaat, Vc 220 m/min, f 0,3 mm/omw. n = 220.000 / (π × 60) = 220.000 / 188,5 = 1.167 omw/min. Voedingssnelheid (feed rate), de afstand die de beitel per minuut aflegt: 0,3 × 1.167 = 350 mm/min. Tijd per snede = 200 / 350 = 0,57 min, 34 seconden.\n\nVerhoog de voeding bij het voordraaien naar 0,4: 467 mm/min, 26 seconden, zo’n 8,6 seconden winst per snede. Met 3 voorbewerkingssneden per stuk (voor het gemak elk met deze zelfde tijd gerekend) en 5.000 stuks per jaar is dat zo’n 36 uur machinetijd per jaar.\n\nDe nabewerkingssnede blijft op 0,15 mm/omw voor het oppervlak.',
-      },
       said: 'Wat engineers zeggen: “Draai de snijsnelheid niet op, dan vreet je alleen maar wisselplaten. Geef meer voeding op het voordraaien en laat de nabewerking met rust.”',
       recall: [
         {
-          q: 'Snijsnelheid 150 m/min, diameter van het werkstuk 40 mm. Wat is het toerental, in omw/min?',
-          number: 1194,
-          tolerance: 10,
-          unit: 'omw/min',
-          why: 'n = 150 × 1.000 / (π × 40) = 150.000 / 125,7 = 1.194 omw/min.',
+          q: 'Een beitel draait een staaf af en beweegt naar het midden, terwijl de snijsnelheid gelijk blijft. Wat doet het toerental van de spil?',
+          options: ['Het blijft gelijk', 'Het gaat omlaag', 'Het gaat omhoog', 'Het is niet meer te regelen'],
+          answer: 'Het gaat omhoog',
+          why: 'Een kleinere diameter heeft een kortere omtrek. Voor dezelfde snelheid langs de snijkant moet de spil dus vaker ronddraaien.',
         },
         {
-          q: 'Spil op 1.000 omw/min, voeding 0,2 mm per omwenteling, snedelengte 100 mm. Hoe lang duurt de snede, in seconden?',
-          number: 30,
-          tolerance: 1,
-          unit: 's',
-          why: 'Voedingssnelheid 0,2 × 1.000 = 200 mm/min; 100 / 200 = 0,5 min = 30 s.',
+          q: 'Je zet de voeding hoger bij hetzelfde toerental en dezelfde snedelengte. Wat gebeurt er met de tijd van de snede?',
+          options: ['Die wordt korter, want het gereedschap schuift sneller op', 'Die wordt langer, want de snede wordt dikker', 'Die blijft gelijk, want het toerental is niet veranderd', 'Die hangt van de snijsnelheid af, niet van de voeding'],
+          answer: 'Die wordt korter, want het gereedschap schuift sneller op',
+          why: 'De tijd van een snede is de lengte gedeeld door hoe snel het gereedschap opschuift. Meer voeding is sneller opschuiven, dus een kortere snede.',
         },
         {
           q: 'Welke snijwaarde heeft de meeste invloed op de slijtage van het gereedschap?',
@@ -125,6 +268,38 @@ export default {
           options: ['Het wordt gladder', 'Er verandert niets', 'Het wordt ruwer', 'Dat hangt alleen af van de snijsnelheid'],
           answer: 'Het wordt ruwer',
           why: 'Een grotere voeding laat bredere, diepere gereedschapssporen achter.',
+        },
+        {
+          q: 'Een operator zegt dat de waarden altijd werkten. De leverancier geeft in de catalogus andere. Welke vraag helpt het meest?',
+          options: ['Welke operator draait deze waarden al het langst op de machine?', 'Welke waarden zijn het goedkoopst voor deze snijkant?', 'Welke machine van de leverancier is het nieuwst?', 'Wie heeft de huidige waarden bepaald, en wanneer zijn ze voor het laatst getest?'],
+          answer: 'Wie heeft de huidige waarden bepaald, en wanneer zijn ze voor het laatst getest?',
+          why: 'Zonder te weten wie de waarden koos en wanneer ze voor het laatst zijn getest, kun je ze niet vergelijken met de catalogus. De andere vragen zeggen niets over de waarden zelf.',
+        },
+        {
+          q: 'Op een draaibank gaan de wisselplaten elke dag op. De planner wil de cycli korter maken. Wat is het verstandigste voorstel?',
+          options: ['De snijsnelheid hoger zetten, want sneller snijden is sneller klaar', 'Meer voeding op het voorbewerken en de snijsnelheid laten staan', 'Meer voeding op de nabewerking, want daar gaat de meeste tijd in', 'Een duurdere wisselplaat kopen en de waarden niet aanpassen'],
+          answer: 'Meer voeding op het voorbewerken en de snijsnelheid laten staan',
+          why: 'Snelheid kost de meeste standtijd, dus de platen zouden nog sneller opgaan. Meer voeding op het voorbewerken haalt tijd van de cyclus zonder dat veel standtijd verloren gaat.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke verandering aan wat er vooral gebeurt.',
+          kind: 'match',
+          pairs: [
+            ['Meer snijsnelheid', 'Veel minder standtijd'],
+            ['Meer voeding', 'Een ruwer oppervlak'],
+            ['Kleinere diameter bij dezelfde snijsnelheid', 'Een hoger toerental'],
+            ['Meer snedediepte', 'Meer metaal per minuut weg'],
+          ],
+          why: 'Snelheid kost standtijd, voeding laat bredere sporen achter, een dun werkstuk heeft meer toeren nodig en een diepere snede neemt meer metaal per keer mee.',
+        },
+        {
+          q: 'Je hoort en ziet het volgende bij het draaien. Welke dingen wijzen op een probleem met de snede? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een gelijkmatig gesis', 'Een hoog gejank of gegil', 'Spanen die breken in korte krulletjes', 'Lange spaanslierten die om het werkstuk wikkelen', 'Een golvend oppervlak na de snede'],
+          answers: ['Een hoog gejank of gegil', 'Lange spaanslierten die om het werkstuk wikkelen', 'Een golvend oppervlak na de snede'],
+          why: 'Gejank wijst op trilling, die een golvend oppervlak achterlaat, en lange slierten wijzen op spanen die niet breken. Een gelijkmatig gesis en korte krulletjes horen bij een goede snede.',
         },
       ],
       situation: {
@@ -160,26 +335,72 @@ export default {
           why: 'Bij nadraaien laat de punt van de wisselplaat een fijn schroefspoor achter. De afstand tussen de sporen is de voeding; de ronding van de punt bepaalt hoe diep de groefjes zijn.',
         },
       ],
-      teach: [
-        'Bij nadraaien laat de wisselplaat een spoor achter als de groef in een grammofoonplaat: een fijne schroeflijn. De afstand tussen twee groeven is de voeding per omwenteling.\n\nDe punt van de wisselplaat is afgerond. Die ronding heet de hoekradius, meestal 0,4, 0,8 of 1,2 mm. Een grotere hoekradius maakt de groefjes ondieper, dus het oppervlak gladder. Meer voeding zet de groefjes verder uit elkaar, en maakt ze dieper.\n\nRuwheid geef je op als Ra: de gemiddelde afwijking van de middellijn van het oppervlak, in µm (duizendsten van een millimeter).',
-        'De vuistregel uit de vakliteratuur: Ra ≈ f² / (32 × r) × 1.000, met de voeding f in mm/omw, de hoekradius r in mm en Ra in µm. Bij f 0,2 en r 0,8 is dat 0,04 / 25,6 × 1.000 = 1,56 µm.\n\nLet op het kwadraat: halveer je de voeding, dan wordt Ra een kwart. Dit is de theoretische waarde van een scherpe plaat in een stijve opspanning. In de praktijk meet je vaak hoger, tot zo’n twee keer, door slijtage en trilling.',
-        'Op de bovenkant van de wisselplaat zit een vormpje, de spaanbreker, dat de spaan omkrult tot hij breekt. Elke spaanbreker werkt in een venster van voeding en snedediepte; de catalogus tekent dat als een vlakje.\n\nBij nadraaien zit je met weinig voeding en snedediepte vaak onder dat venster: lange slierten die om het werkstuk draaien en het oppervlak krassen. Wat leveranciers aanraden: een wisselplaat met een nabewerkingsspaanbreker, iets meer snedediepte of voeding, of een kleinere hoekradius.',
-        'Een as die ver uit de klauwplaat (chuck) steekt, buigt weg onder de beitel, of gaat trillen. De maat die telt is de slankheid: de uitsteeklengte, hoe ver het deel vrij uitsteekt, gedeeld door de diameter (L/D).\n\nVuistregel van machinebouwers: tot zo’n 3 × D gaat het in de klauwplaat alleen. Daarboven steunt de losse kop het vrije eind met een center. Boven zo’n 6 × D komt er een bril bij: een steun met rollen halverwege.',
+      parts: [
+        {
+          id: 'groove',
+          title: 'Ruwheid bij nadraaien',
+          teach: [
+            'Bij nadraaien laat de wisselplaat een spoor achter als de groef in een grammofoonplaat: een fijne schroeflijn. De afstand tussen twee groeven is de voeding per omwenteling.\n\nDe punt van de wisselplaat is afgerond. Die ronding heet de hoekradius, meestal 0,4, 0,8 of 1,2 mm. Een grotere hoekradius maakt de groefjes ondieper, dus het oppervlak gladder. Meer voeding zet de groefjes verder uit elkaar, en maakt ze dieper.\n\nRuwheid geef je op als Ra: de gemiddelde afwijking van de middellijn van het oppervlak, in µm (duizendsten van een millimeter).',
+            'De vuistregel uit de vakliteratuur: Ra ≈ f² / (32 × r) × 1.000, met de voeding f in mm/omw, de hoekradius r in mm en Ra in µm. Bij f 0,2 en r 0,8 is dat 0,04 / 25,6 × 1.000 = 1,56 µm.\n\nLet op het kwadraat: halveer je de voeding, dan wordt Ra een kwart. Dit is de theoretische waarde van een scherpe plaat in een stijve opspanning. In de praktijk meet je vaak hoger, tot zo’n twee keer, door slijtage en trilling.',
+          ],
+          why: [
+            'De punt van de plaat trekt een schroeflijn en laat tussen de groeven toppetjes metaal staan. Liggen de groeven verder uit elkaar of is de punt scherper, dan worden die toppetjes hoger.',
+            'Een boogje van een cirkel wordt veel hoger naarmate het breder wordt: de hoogte groeit met het kwadraat van de breedte. Daarom telt de voeding kwadratisch mee, en daarom helpt een grotere hoekradius.',
+          ],
+          simpler: [
+            'Denk aan de rijen in een gebreide sjaal. Wijd uit elkaar liggende rijen voelen ruwer dan fijne rijen. Bij nadraaien zijn de groefjes de rijen: hoe verder uit elkaar, hoe ruwer het oppervlak voelt.',
+            'Denk aan een knikker die je over een golfplaat rolt. Liggen de golven ver uit elkaar, dan zakt hij diep in elk dal; liggen ze dicht bij elkaar, dan rolt hij bijna recht door. Wijdere groeven geven zo veel diepere dalen.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'chips',
+          title: 'Spanen die breken',
+          teach: [
+            'Op de bovenkant van de wisselplaat zit een vormpje, de spaanbreker, dat de spaan omkrult tot hij breekt. Elke spaanbreker werkt in een venster van voeding en snedediepte; de catalogus tekent dat als een vlakje.\n\nBij nadraaien zit je met weinig voeding en snedediepte vaak onder dat venster: lange slierten die om het werkstuk draaien en het oppervlak krassen. Wat leveranciers aanraden: een wisselplaat met een nabewerkingsspaanbreker, iets meer snedediepte of voeding, of een kleinere hoekradius.',
+          ],
+          why: [
+            'Een spaan breekt pas als hij stevig genoeg omkrult. De spaanbreker krult hem om, maar bij een dunne nabewerkingssnede krult hij te weinig en blijft hij als sliert aan het werkstuk hangen.',
+          ],
+          simpler: [
+            'Denk aan een puntenslijper. Een dikke krul breekt vanzelf af, maar slijp je heel dun, dan komt er een lange sliert uit die niet breekt. Bij nadraaien zijn de spanen dun, dus er ontstaan slierten.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'slender',
+          title: 'Slanke delen',
+          teach: [
+            'Een as die ver uit de klauwplaat (chuck) steekt, buigt weg onder de beitel, of gaat trillen. De maat die telt is de slankheid: de uitsteeklengte, hoe ver het deel vrij uitsteekt, gedeeld door de diameter (L/D).\n\nVuistregel van machinebouwers: tot zo’n 3 × D gaat het in de klauwplaat alleen. Daarboven steunt de losse kop het vrije eind met een center. Boven zo’n 6 × D komt er een bril bij: een steun met rollen halverwege.',
+          ],
+          why: [
+            'Een uitstekend deel buigt als een duikplank: hoe langer in verhouding tot de dikte, hoe meer het meegeeft onder de beitel. Daarom zegt de verhouding L/D, niet de lengte alleen, wanneer het deel steun nodig heeft.',
+          ],
+          simpler: [
+            'Denk aan een liniaal die je over de rand van een tafel laat steken. Steekt er weinig uit, dan blijft hij stijf; steekt er veel uit, dan veert hij bij een tik. Een lange as buigt zo onder de beitel.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'shaft',
+          title: 'Een as op Ra 1,6',
+          example: {
+            kind: 'faded',
+            text: 'Een as van Ø40 in C45 (een gangbaar middelhard staal) moet Ra 1,6 µm halen; zo staat het op tekening. De insteller draait na met een hoekradius van 0,8 mm en een voeding van 0,25 mm/omw.\n\nTheoretisch: 0,25² / (32 × 0,8) × 1.000 = 0,0625 / 25,6 × 1.000 = 2,4 µm. Te ruw, nog voordat er slijtage bij komt. Het team wil marge en mikt theoretisch op de helft van de tekeningwaarde, 0,8 µm, omdat de praktijk tot twee keer hoger kan uitkomen.',
+            ask: 'Welke voeding geeft met deze hoekradius theoretisch 0,8 µm? Reken f terug uit de formule.',
+            reveal: 'f = √(Ra × 32 × r / 1.000) = √(0,8 × 32 × 0,8 / 1.000) = √0,02048 = 0,143, dus zo’n 0,14 mm/omw. Controle: 0,14² / 25,6 × 1.000 = 0,77 µm. De nabewerking duurt daardoor 0,25 / 0,14 = 1,8 keer zo lang.\n\nAlternatief: een hoekradius van 1,2 mm met een voeding van 0,18 geeft 0,0324 / 38,4 × 1.000 = 0,84 µm. Maar een grotere radius duwt harder tegen het werkstuk. Op deze stijve as kan dat; op een slanke as vraag je om chatter.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een as van Ø40 in C45 (een gangbaar middelhard staal) moet Ra 1,6 µm halen; zo staat het op tekening. De insteller draait na met een hoekradius van 0,8 mm en een voeding van 0,25 mm/omw.\n\nTheoretisch: 0,25² / (32 × 0,8) × 1.000 = 0,0625 / 25,6 × 1.000 = 2,4 µm. Te ruw, nog voordat er slijtage bij komt. Het team wil marge en mikt theoretisch op de helft van de tekeningwaarde, 0,8 µm, omdat de praktijk tot twee keer hoger kan uitkomen.',
-        ask: 'Welke voeding geeft met deze hoekradius theoretisch 0,8 µm? Reken f terug uit de formule.',
-        reveal: 'f = √(Ra × 32 × r / 1.000) = √(0,8 × 32 × 0,8 / 1.000) = √0,02048 = 0,143, dus zo’n 0,14 mm/omw. Controle: 0,14² / 25,6 × 1.000 = 0,77 µm. De nabewerking duurt daardoor 0,25 / 0,14 = 1,8 keer zo lang.\n\nAlternatief: een hoekradius van 1,2 mm met een voeding van 0,18 geeft 0,0324 / 38,4 × 1.000 = 0,84 µm. Maar een grotere radius duwt harder tegen het werkstuk. Op deze stijve as kan dat; op een slanke as vraag je om chatter.',
-      },
       said: 'Wat engineers zeggen: “Ra 1,6 haal je niet met 0,25 voeding op een radius van 0,8. Pak de 1,2 en ga naar 0,18, die as is stijf genoeg.”',
       recall: [
         {
-          q: 'Voeding 0,2 mm/omw, hoekradius 0,8 mm. Wat is de theoretische Ra, in µm?',
-          number: 1.56,
-          tolerance: 0.05,
-          unit: 'µm',
-          why: '0,2² / (32 × 0,8) × 1.000 = 0,04 / 25,6 × 1.000 = 1,56 µm.',
+          q: 'Je wilt bij nadraaien een gladder oppervlak. Wat doe je met de voeding en de hoekradius?',
+          options: ['Minder voeding en een grotere hoekradius', 'De voeding omhoog en de punt scherper', 'Minder voeding en een kleinere hoekradius', 'De voeding omhoog en een grote hoekradius'],
+          answer: 'Minder voeding en een grotere hoekradius',
+          why: 'Minder voeding zet de groefjes dichter bij elkaar en een grotere hoekradius maakt ze ondieper. Allebei geven een gladder oppervlak.',
         },
         {
           q: 'Je halveert de voeding bij het nadraaien. Wat gebeurt er met de theoretische Ra?',
@@ -198,6 +419,31 @@ export default {
           options: ['De snijsnelheid flink verlagen', 'Meer koelvloeistof', 'Een nabewerkingsspaanbreker, of iets meer snedediepte of voeding', 'Een grotere hoekradius'],
           answer: 'Een nabewerkingsspaanbreker, of iets meer snedediepte of voeding',
           why: 'Lange spanen betekenen dat je onder het werkvenster van de spaanbreker zit. Een grotere hoekradius maakt het juist erger.',
+        },
+        {
+          q: 'Een as is slank en steekt ver uit. Het oppervlak moet gladder, de instelling is net te ruw. Wat kies je?',
+          options: ['Een veel grotere hoekradius, want dat maakt de groefjes ondieper', 'Een grotere snedediepte, want dat steunt het werkstuk', 'Een kleinere voeding, want een grotere hoekradius duwt harder en geeft op een slanke as chatter', 'Een hogere snijsnelheid, want dat maakt de groeven fijner'],
+          answer: 'Een kleinere voeding, want een grotere hoekradius duwt harder en geeft op een slanke as chatter',
+          why: 'Op een slanke as geeft een grotere hoekradius meer druk op het werkstuk en dus kans op trilling. Minder voeding maakt het oppervlak gladder zonder dat risico.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Voeding', 'De afstand tussen twee groeven'],
+            ['Hoekradius', 'De afronding van de punt van de wisselplaat'],
+            ['Ra', 'De gemiddelde ruwheid van het oppervlak'],
+            ['Spaanbreker', 'Een vorm op de plaat die de spaan laat breken'],
+          ],
+          why: 'De voeding is de afstand tussen groeven, de hoekradius de afronding van de punt, Ra de gemiddelde ruwheid en de spaanbreker het vormpje dat de spaan omkrult.',
+        },
+        {
+          q: 'Een as wordt steeds langer in verhouding tot zijn diameter. Zet de steun in volgorde van korte naar lange uitsteeklengte.',
+          kind: 'order',
+          items: ['Alleen de klauwplaat', 'De losse kop met een center erbij', 'Ook een bril halverwege'],
+          why: 'Tot ongeveer drie keer de diameter gaat het in de klauwplaat alleen, daarboven steunt de losse kop het vrije eind en boven ongeveer zes keer komt er een bril bij.',
         },
       ],
       situation: {
@@ -233,26 +479,83 @@ export default {
           why: 'Elke keer dat een werkstuk opnieuw wordt vastgezet, kost dat tijd en schuift het een beetje. In één opspanning blijft alles op dezelfde referentie.',
         },
       ],
-      teach: [
-        'Een draaifreescentrum is een CNC-draaibank die ook kan frezen en boren. Het werkstuk draait in de hoofdspil zoals altijd, maar de revolver (turret), de draaiende schijf met gereedschappen, heeft ook aangedreven gereedschap: frezen en boren met een eigen motortje.\n\nZo maakt één machine een as met een vlak, een spiebaan en dwarsgaten, of een flens met een boutgatenpatroon. Dat heet compleetbewerking: van staaf tot klaar onderdeel in één machine.',
-        'Twee extra assen maken dat mogelijk. De C-as zet de hoofdspil op een gestuurde hoek stil, of laat hem langzaam meedraaien: zo boor je zes gaten op precies 60° van elkaar. De Y-as beweegt het gereedschap boven of onder het hart, zodat je een vlak of spiebaan recht kunt frezen.\n\nVeel machines hebben ook een tweede spil, de tegenspil (sub-spindle). Die neemt het werkstuk over, zodat de achterkant ook af komt zonder dat iemand het omdraait.',
-        'Onbemand draaien. Een staafaanvoer duwt een staaf van zo’n 3 meter steeds een stukje verder de spil in. De machine maakt een stuk, steekt het af (snijdt het los) en begint aan het volgende. Zo draait hij na de laatste ploeg door, de nacht in.\n\nDat lukt alleen als drie dingen kloppen: de spanen breken kort, zodat er niets vastloopt; de standtijd wordt bewaakt, met zustergereedschap (identieke reservegereedschappen) klaar; en de maat blijft stabiel, of de machine meet hem zelf.',
-        'Wanneer wint één complete machine van twee eenvoudige? Het uurtarief (kosten per machine-uur) van een draaifreescentrum ligt flink hoger, en programmeren en omstellen zijn ingewikkelder. Hij wint als de tweede opspanning afkeur geeft op de positie tussen draai- en freeswerk, als de doorlooptijd telt, of als onbemande uren de kosten per uur omlaag halen.\n\nGoede vragen: hoeveel uur per week draait hij onbemand? Wat kost de tweede opspanning nu aan wachten en afkeur? Hoeveel capaciteit gaat op aan omstellen?',
+      parts: [
+        {
+          id: 'cell',
+          title: 'Een draaibank die ook freest',
+          teach: [
+            'Een draaifreescentrum is een CNC-draaibank die ook kan frezen en boren. Het werkstuk draait in de hoofdspil zoals altijd, maar de revolver (turret), de draaiende schijf met gereedschappen, heeft ook aangedreven gereedschap: frezen en boren met een eigen motortje.\n\nZo maakt één machine een as met een vlak, een spiebaan en dwarsgaten, of een flens met een boutgatenpatroon. Dat heet compleetbewerking: van staaf tot klaar onderdeel in één machine.',
+          ],
+          why: [
+            'Een gereedschap met een eigen motor kan ook draaien als de hoofdspil stilstaat. Daardoor kan een draaibank frezen en boren, zodat het werkstuk niet naar een tweede machine hoeft.',
+          ],
+          simpler: [
+            'Denk aan een zakmes met een mes, een schroevendraaier en een tangetje. Je hoeft voor elk klusje niet naar de gereedschapskist. Een draaifreescentrum is zo’n zakmes: draaien, frezen en boren in dezelfde machine.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'axes',
+          title: 'C-as, Y-as en tegenspil',
+          teach: [
+            'Twee extra assen maken dat mogelijk. De C-as zet de hoofdspil op een gestuurde hoek stil, of laat hem langzaam meedraaien: zo boor je zes gaten op precies 60° van elkaar. De Y-as beweegt het gereedschap boven of onder het hart, zodat je een vlak of spiebaan recht kunt frezen.\n\nVeel machines hebben ook een tweede spil, de tegenspil (sub-spindle). Die neemt het werkstuk over, zodat de achterkant ook af komt zonder dat iemand het omdraait.',
+          ],
+          why: [
+            'Een gestuurde hoek van de spil en een zijwaartse beweging van het gereedschap geven je plekken rondom het werkstuk. Zonder die twee kan het gereedschap alleen langs het hart bewegen.',
+          ],
+          simpler: [
+            'Denk aan een draaiplateau midden op tafel. Je zet het stil bij het schaaltje waar je bij wilt, en pakt er wat van. De C-as zet het werkstuk zo stil op een hoek, zodat het gereedschap er rondom bij kan.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'night',
+          title: 'Onbemand draaien',
+          teach: [
+            'Onbemand draaien. Een staafaanvoer duwt een staaf van zo’n 3 meter steeds een stukje verder de spil in. De machine maakt een stuk, steekt het af (snijdt het los) en begint aan het volgende. Zo draait hij na de laatste ploeg door, de nacht in.\n\nDat lukt alleen als drie dingen kloppen: de spanen breken kort, zodat er niets vastloopt; de standtijd wordt bewaakt, met zustergereedschap (identieke reservegereedschappen) klaar; en de maat blijft stabiel, of de machine meet hem zelf.',
+          ],
+          why: [
+            'Een machine kan alleen onbemand draaien als niemand hoeft in te grijpen. Daarom moeten materiaalaanvoer, spaanafvoer en gereedschapsslijtage alle drie vanzelf geregeld zijn.',
+          ],
+          simpler: [
+            'Denk aan een broodbakmachine die je ’s avonds vult en ’s nachts laat draaien. Deeg, tijd en warmte moeten vooraf kloppen, anders staat er ’s ochtends een mislukt brood. Onbemand draaien vraagt dat alles vooraf is geregeld.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'wins',
+          title: 'Wanneer wint de complete machine',
+          teach: [
+            'Wanneer wint één complete machine van twee eenvoudige? Het uurtarief (kosten per machine-uur) van een draaifreescentrum ligt flink hoger, en programmeren en omstellen zijn ingewikkelder. Hij wint als de tweede opspanning afkeur geeft op de positie tussen draai- en freeswerk, als de doorlooptijd telt, of als onbemande uren de kosten per uur omlaag halen.\n\nGoede vragen: hoeveel uur per week draait hij onbemand? Wat kost de tweede opspanning nu aan wachten en afkeur? Hoeveel capaciteit gaat op aan omstellen?',
+          ],
+          why: [
+            'Een complete machine kost per uur meer. Daar staat tegenover dat elke overdracht tussen twee machines wachttijd, omstellen en een nieuwe opspanning kost, en dat staat niet in het uurtarief.',
+          ],
+          simpler: [
+            'Denk aan een verhuizing waarbij je kiest tussen meerdere ritten met kleine busjes of de grote verhuiswagen. De wagen is zelf duurder, maar je bespaart het heen-en-weer, het wachten en de kans dat er iets zoekraakt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'flange',
+          title: 'Een flens: een of twee machines',
+          example: {
+            kind: 'faded',
+            text: 'Een flens van Ø80 gaat nu over twee machines: 4,0 minuten op een CNC-draaibank à €70 per uur, en 3,0 minuten op een CNC-freesmachine à €80 per uur (aangenomen uurtarieven). Dat is 4,0 / 60 × 70 + 3,0 / 60 × 80 = €4,67 + €4,00 = €8,67 machinekosten per stuk.\n\nEen draaifreescentrum maakt hem compleet in 6,0 minuten. Neem aan dat het bemande uurtarief €120 is. Dan kost hij 6,0 / 60 × 120 = €12,00 per stuk: duurder.',
+            ask: 'Bij welk uurtarief kost het draaifreescentrum per stuk evenveel als de twee machines samen? En wat zegt dat over onbemande uren?',
+            reveal: '€8,67 per stuk gedeeld door 6,0 minuten, maal 60: €86,70 per uur. Bemand, à €120, verliest hij op machinekosten.\n\nHij wint als een flink deel van de uren onbemand is, zonder operator in het tarief, of als de tweede opspanning nu echt geld kost: afkeur op de positie van de gaten, een extra omstelling per order, en dagen wachten tussen de machines. Reken die mee voordat je de investering goedkeurt of afwijst.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een flens van Ø80 gaat nu over twee machines: 4,0 minuten op een CNC-draaibank à €70 per uur, en 3,0 minuten op een CNC-freesmachine à €80 per uur (aangenomen uurtarieven). Dat is 4,0 / 60 × 70 + 3,0 / 60 × 80 = €4,67 + €4,00 = €8,67 machinekosten per stuk.\n\nEen draaifreescentrum maakt hem compleet in 6,0 minuten. Neem aan dat het bemande uurtarief €120 is. Dan kost hij 6,0 / 60 × 120 = €12,00 per stuk: duurder.',
-        ask: 'Bij welk uurtarief kost het draaifreescentrum per stuk evenveel als de twee machines samen? En wat zegt dat over onbemande uren?',
-        reveal: '€8,67 per stuk gedeeld door 6,0 minuten, maal 60: €86,70 per uur. Bemand, à €120, verliest hij op machinekosten.\n\nHij wint als een flink deel van de uren onbemand is, zonder operator in het tarief, of als de tweede opspanning nu echt geld kost: afkeur op de positie van de gaten, een extra omstelling per order, en dagen wachten tussen de machines. Reken die mee voordat je de investering goedkeurt of afwijst.',
-      },
       said: 'Wat engineers zeggen: “Op uurtarief verliest hij altijd. Je koopt hem voor de nachten met de staafaanvoer, en omdat de gaten dan eindelijk goed zitten ten opzichte van de draaimaat.”',
       recall: [
         {
-          q: 'Een staaf is 3.000 mm lang; de laatste 300 mm blijft over als reststuk. Elk stuk vraagt 60 mm plus 3 mm voor het afsteken. Hoeveel hele stuks haal je uit één staaf?',
-          number: 42,
-          tolerance: 0.5,
-          unit: 'stuks',
-          why: '(3.000 − 300) / 63 = 2.700 / 63 = 42,9, dus 42 hele stuks.',
+          q: 'Waarin verschilt een draaifreescentrum van een gewone CNC-draaibank bij het bewerken van een werkstuk?',
+          options: ['Het werkstuk staat stil en het gereedschap draait rond', 'Hij heeft geen hoofdspil nodig voor het draaien', 'De revolver heeft aangedreven gereedschap: frezen en boren met een eigen motor', 'Hij kan schroefdraad maken, maar niets anders'],
+          answer: 'De revolver heeft aangedreven gereedschap: frezen en boren met een eigen motor',
+          why: 'De revolver draagt gereedschap met een eigen motor. Daardoor kan de machine frezen en boren terwijl het werkstuk in de spil blijft zitten.',
         },
         {
           q: 'Wat doet de C-as op een draaifreescentrum?',
@@ -267,11 +570,35 @@ export default {
           why: 'De staafaanvoer levert het materiaal; korte spanen voorkomen vastlopen; bewaakte standtijd met zustergereedschap voorkomt een kapotte snijkant midden in de nacht.',
         },
         {
-          q: 'Twee machines kosten samen €6,00 machinetijd per stuk. Een draaifreescentrum maakt het stuk in 4,0 minuten. Bij welk uurtarief is hij even duur, in € per uur?',
-          number: 90,
-          tolerance: 1,
-          unit: '€/uur',
-          why: '€6,00 / 4,0 minuten × 60 = €90 per uur.',
+          q: 'Een draaifreescentrum kost per uur veel meer dan een gewone draaibank. Welke vraag helpt het meest om te beslissen?',
+          options: ['Wat kost de tweede opspanning nu aan wachten en afkeur?', 'Welke machine heeft de mooiste besturing?', 'Hoeveel gereedschappen passen er in de revolver?', 'Wat kost de goedkoopste machine van de leverancier?'],
+          answer: 'Wat kost de tweede opspanning nu aan wachten en afkeur?',
+          why: 'Het hogere uurtarief is pas fout of goed te beoordelen naast wat de tweede opspanning nu kost aan wachten en afkeur. De andere vragen gaan niet over de kosten van de overdracht.',
+        },
+        {
+          q: 'Een draaifreescentrum draait de helft van zijn uren onbemand. Hoe verandert dat de vergelijking met twee machines?',
+          options: ['Niets, het uurtarief blijft gelijk', 'Het wordt duurder per stuk, want onbemand is risicovol', 'De afkeur daalt wel, maar de kosten per uur niet', 'De kosten per uur dalen, want er zit dan geen operator in het tarief'],
+          answer: 'De kosten per uur dalen, want er zit dan geen operator in het tarief',
+          why: 'Onbemande uren hebben geen operator in het tarief, dus de gemiddelde kosten per uur gaan omlaag. Dat kan een duurdere machine toch laten winnen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk onderdeel aan wat het doet.',
+          kind: 'match',
+          pairs: [
+            ['C-as', 'Zet de hoofdspil stil op een gestuurde hoek'],
+            ['Y-as', 'Beweegt het gereedschap boven of onder het hart'],
+            ['Tegenspil', 'Neemt het werkstuk over voor de achterkant'],
+            ['Aangedreven gereedschap', 'Frezen en boren met een eigen motor in de revolver'],
+          ],
+          why: 'De C-as stuurt de hoek van de spil, de Y-as beweegt zijwaarts, de tegenspil neemt het werkstuk over en aangedreven gereedschap maakt frezen en boren mogelijk in de draaibank.',
+        },
+        {
+          q: 'Zet de stappen van onbemand draaien met een staafaanvoer in volgorde.',
+          kind: 'order',
+          items: ['De staafaanvoer duwt de staaf een stukje verder de spil in', 'De machine draait een stuk', 'Hij steekt het stuk af', 'Hij begint aan het volgende stuk'],
+          why: 'De aanvoer schuift de staaf op, de machine maakt het stuk, steekt het af en begint opnieuw. Zo loopt het door zonder dat iemand erbij is.',
         },
       ],
       situation: {

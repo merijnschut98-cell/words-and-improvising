@@ -14,17 +14,77 @@ export default {
           why: 'Round parts come from turning on a lathe: the part spins and a fixed cutting tool shapes it. A milling machine spins the tool instead, a drill press only makes holes, and a surface grinder makes flat faces very accurately.',
         },
       ],
-      teach: [
-        'Machining means making a part by cutting away material in small curls called chips, until the shape on the drawing is left. You start from a bar, plate or casting that is too big.\n\nIt is the opposite of casting or moulding, where you push material into a shape. Machining is accurate and flexible, but every gram you cut off costs machine time and ends up as scrap metal.',
-        'Turning, on a lathe: the part spins and a fixed cutting tool moves along it. It makes round shapes: shafts, bushings (short tubes), flanges (round discs with bolt holes), threads, grooves and bores (accurate holes along the centre).\n\nOn the floor you hear a steady hiss and see chips fly off. Many modern lathes also have driven tools: small motorised cutters that mill a flat or drill a cross hole (a hole sideways through the part) without moving the part to another machine.',
-        'Milling: the tool spins and the part, clamped on the table, moves under it. It makes flat faces, pockets (recesses), slots and contours (curved outlines).\n\nA typical milled slot is a keyway: a slot in a shaft where a key, a small steel block, sits, so a gear or pulley turns with the shaft. A standard mill moves in three directions, called axes: left-right (X), front-back (Y), up-down (Z). Five-axis machines also tilt the part or the tool head, for shapes like pump impellers (bladed wheels).',
-        'Drilling: a spinning drill makes round holes, usually on a milling machine. A drilled hole comes out a few hundredths to a tenth of a millimetre too big.\n\nFor an accurate hole you drill slightly too small, then finish with a reamer: a tool that takes off the last 0.1 to 0.3 mm. For a thread you use a tap, a screw-shaped cutter. Holes deeper than about five times the diameter get slow and risky: chips jam and drills break.',
-        'Grinding: a fast-spinning abrasive wheel, made of hard grains like very fine sandpaper, removes tiny amounts. It reaches a tight tolerance, the allowed deviation from the drawing size, and a fine finish, also on hardened steel (heat-treated to be very hard), which wears normal cutting tools fast.\n\nTurning holds about ±0.02 mm; grinding ±0.005 mm or better. Grinding is slow and needs its own machine, so engineers grind only where the drawing demands it, like bearing seats: the diameters where a ball bearing sits.',
+      parts: [
+        {
+          id: 'turn',
+          title: 'Machining and turning',
+          teach: [
+            'Machining means making a part by cutting away material in small curls called chips, until the shape on the drawing is left. You start from a bar, plate or casting that is too big.\n\nIt is the opposite of casting or moulding, where you push material into a shape. Machining is accurate and flexible, but every gram you cut off costs machine time and ends up as scrap metal.',
+            'Turning, on a lathe: the part spins and a fixed cutting tool moves along it. It makes round shapes: shafts, bushings (short tubes), flanges (round discs with bolt holes), threads, grooves and bores (accurate holes along the centre).\n\nOn the floor you hear a steady hiss and see chips fly off. Many modern lathes also have driven tools: small motorised cutters that mill a flat or drill a cross hole (a hole sideways through the part) without moving the part to another machine.',
+          ],
+          why: [
+            'A cutting edge can only peel material away, never add it. So you always start too big, and everything that comes off costs time and ends up as chips.',
+            'When the part spins on its own axis and the tool stays put, the tool takes off the same amount all the way round. So what comes out is always round.',
+          ],
+          simpler: [
+            'Think of someone carving a wooden duck from a block. Everything that is not duck falls to the floor as shavings. Machining works the same way: you start too big and cut away what does not belong to the part.',
+            'Think of a potter at a spinning wheel. The clay turns while the hand stays still against it, so the shape is always round. A lathe does this with metal, using a steel cutting tool instead of a hand.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'mill',
+          title: 'Milling',
+          teach: [
+            'Milling: the tool spins and the part, clamped on the table, moves under it. It makes flat faces, pockets (recesses), slots and contours (curved outlines).\n\nA typical milled slot is a keyway: a slot in a shaft where a key, a small steel block, sits, so a gear or pulley turns with the shaft. A standard mill moves in three directions, called axes: left-right (X), front-back (Y), up-down (Z). Five-axis machines also tilt the part or the tool head, for shapes like pump impellers (bladed wheels).',
+          ],
+          why: [
+            'A spinning cutter only cuts where it touches the part. So the shape depends on how the part slides underneath: in a straight line that gives a flat face or a slot.',
+          ],
+          simpler: [
+            'Think of a lawn mower. The blade spins and you push the mower along the grass. Push straight and a straight strip appears; push in an arc and you get an arc. A milling machine does the same with metal, with far more force.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'drill',
+          title: 'Drilling',
+          teach: [
+            'Drilling: a spinning drill makes round holes, usually on a milling machine. A drilled hole comes out a few hundredths to a tenth of a millimetre too big.\n\nFor an accurate hole you drill slightly too small, then finish with a reamer: a tool that takes off the last 0.1 to 0.3 mm. For a thread you use a tap, a screw-shaped cutter. Holes deeper than about five times the diameter get slow and risky: chips jam and drills break.',
+          ],
+          why: [
+            'In a deep hole the chips cannot get out. They pile up, the drill gets hot and jams. The deeper the hole compared with its diameter, the bigger that problem.',
+          ],
+          simpler: [
+            'Think of a sink with a drain full of hair. The water cannot get away and stays put. In a deep hole the chips cannot escape either: they stay in, and the drill jams.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'grind',
+          title: 'Grinding',
+          teach: [
+            'Grinding: a fast-spinning abrasive wheel, made of hard grains like very fine sandpaper, removes tiny amounts. It reaches a tight tolerance, the allowed deviation from the drawing size, and a fine finish, also on hardened steel (heat-treated to be very hard), which wears normal cutting tools fast.\n\nTurning holds about ±0.02 mm; grinding ±0.005 mm or better. Grinding is slow and needs its own machine, so engineers grind only where the drawing demands it, like bearing seats: the diameters where a ball bearing sits.',
+          ],
+          why: [
+            'A grinding wheel takes off a minuscule bit at a time with very many small grains, without big forces. That makes it very accurate and lets it work on hard steel too.',
+          ],
+          simpler: [
+            'Think of a nail file: with small strokes you take off a very thin layer. It is slow, but you get a smooth and exact edge. Grinding works like this on metal, even on steel that is hard.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'route',
+          title: 'A shaft routed',
+          example: {
+            kind: 'worked',
+            text: 'A gearbox output shaft. The route, the list of steps and machines: saw a steel bar of Ø55 mm (55 mm diameter) to length (1 minute). Turn it on a CNC lathe, a computer-controlled lathe, to Ø50 with shoulders, leaving 0.2 mm extra on the Ø35 bearing seat for grinding (6 minutes). Mill a 10 mm wide keyway (3 minutes).\n\nHarden it at an outside heat treater, who heats the steel and cools it fast to make it hard (3 days). Grind the bearing seat to Ø35 k6, a standard size class that allows 16 µm, or 0.016 mm (4 minutes).\n\nCutting time: 14 minutes. Lead time, the calendar time from start to finished part: about 6 days, almost all of it hardening, transport and waiting.',
+          },
+          film: true,
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A gearbox output shaft. The route, the list of steps and machines: saw a steel bar of Ø55 mm (55 mm diameter) to length (1 minute). Turn it on a CNC lathe, a computer-controlled lathe, to Ø50 with shoulders, leaving 0.2 mm extra on the Ø35 bearing seat for grinding (6 minutes). Mill a 10 mm wide keyway (3 minutes).\n\nHarden it at an outside heat treater, who heats the steel and cools it fast to make it hard (3 days). Grind the bearing seat to Ø35 k6, a standard size class that allows 16 µm, or 0.016 mm (4 minutes).\n\nCutting time: 14 minutes. Lead time, the calendar time from start to finished part: about 6 days, almost all of it hardening, transport and waiting.',
-      },
       said: 'What engineers say: “We turn it, mill the keyway, send it out for hardening, then grind the bearing seats. The grinding’s four minutes, the hardener’s three days.”',
       recall: [
         {
@@ -51,6 +111,31 @@ export default {
           options: ['The tool', 'The workpiece', 'Both', 'Neither, the table moves'],
           answer: 'The workpiece',
           why: 'On a lathe the part spins and the cutting tool moves along it. In milling it is the other way round.',
+        },
+        {
+          q: 'A turned part takes ten minutes of machining, but then sits for days at a heat treater and in transport. The customer wants it sooner. Where do you look for gains first?',
+          options: ['In a faster tool and a higher cutting speed on the lathe', 'In the hardening, transport and waiting, because that is where the lead time sits', 'In grinding the first piece on the lathe', 'In a shorter cycle time of the machining itself'],
+          answer: 'In the hardening, transport and waiting, because that is where the lead time sits',
+          why: 'Machining time and lead time are not the same thing. If nearly all the calendar time sits in hardening, transport and waiting, faster machines win very little.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each process to what it mainly makes.',
+          kind: 'match',
+          pairs: [
+            ['Turning', 'Round parts such as shafts and bushings'],
+            ['Milling', 'Flat faces, slots and pockets'],
+            ['Drilling', 'Round holes'],
+            ['Grinding', 'Very tight sizes, also in hard steel'],
+          ],
+          why: 'What spins, the tool or the part, decides the shape: round parts from the lathe, flats and slots from the cutter, holes from the drill, and the tightest sizes from the grinding wheel.',
+        },
+        {
+          q: 'A steel bushing needs a hardened, accurate bearing bore. Put the route in a sensible order.',
+          kind: 'order',
+          items: ['Saw the bar to length', 'Turn the bushing to size, leaving a little extra in the bore', 'Have it hardened', 'Grind the bore to final size'],
+          why: 'Grinding also works on hardened steel and reaches the tightest size, so it comes last. Before hardening you leave a little extra to grind away.',
         },
       ],
       situation: {
@@ -87,32 +172,90 @@ export default {
           why: 'Carbide in steel runs at roughly 150 to 300 metres per minute.',
         },
       ],
-      teach: [
-        'Cutting speed (Vc, in metres per minute) is how fast the cutting edge moves through the material. Tool and material set it.\n\nMost tools today use a carbide insert: a small, replaceable tip of very hard tungsten carbide, clamped in a holder. Carbide runs at 150 to 300 m/min in steel, 100 to 200 in stainless steel, 300 to 1,000 or more in aluminium, 40 to 80 in titanium. Older HSS tools (high-speed steel) run about 30 in steel.',
-        'Spindle speed n, in rpm (revolutions per minute), follows from the diameter D in mm: n = Vc × 1,000 / (π × D). A Ø50 part (50 mm diameter) at 200 m/min needs 200,000 / 157 = 1,273 rpm.\n\nA smaller diameter needs more rpm for the same cutting speed. That is why a lathe speeds up audibly when the tool moves towards the centre: the control keeps Vc constant, up to a set maximum rpm.',
-        'Feed is how far the tool moves forward while it cuts. In turning: mm per revolution (f, say 0.25). In milling: mm per tooth of the cutter (fz, say 0.1), so table feed in mm/min = fz × number of teeth × rpm.\n\nDepth of cut (ap) is how deep the tool goes in, in mm. Metal removed per minute, in cm³, is Vc (m/min) × ap (mm) × f (mm). All three raise that volume equally, but speed also drives most of the heat and tool wear.',
-        'Time for one turning pass = length / (f × n). Higher speed shortens the cycle time but cuts tool life, how long an edge lasts, fast. A rule of thumb for carbide: 20% more speed roughly halves it. Raising feed instead costs less tool life, but leaves a rougher surface.\n\nSo engineers push feed and depth first, then speed. Roughing passes remove most of the metal; a separate, gentler finishing pass gives the final size and surface.',
-        'On the floor, a good cut sounds like a steady hiss. A high whine or screech is chatter: vibration that leaves a wavy surface. Chips should break into short curls, shaped like a 6 or a 9; long strings wrap around the part.\n\nEngineers argue about catalogue values from the tool supplier versus “what always worked”. A good question: who set the current values, and when were they last tested?',
+      parts: [
+        {
+          id: 'speed',
+          title: 'Cutting speed and spindle speed',
+          teach: [
+            'Cutting speed (Vc, in metres per minute) is how fast the cutting edge moves through the material. Tool and material set it.\n\nMost tools today use a carbide insert: a small, replaceable tip of very hard tungsten carbide, clamped in a holder. Carbide runs at 150 to 300 m/min in steel, 100 to 200 in stainless steel, 300 to 1,000 or more in aluminium, 40 to 80 in titanium. Older HSS tools (high-speed steel) run about 30 in steel.',
+            'Spindle speed n, in rpm (revolutions per minute), follows from the diameter D in mm: n = Vc × 1,000 / (π × D). A Ø50 part (50 mm diameter) at 200 m/min needs 200,000 / 157 = 1,273 rpm.\n\nA smaller diameter needs more rpm for the same cutting speed. That is why a lathe speeds up audibly when the tool moves towards the centre: the control keeps Vc constant, up to a set maximum rpm.',
+          ],
+          why: [
+            'The material rubs past the cutting edge at that speed. The faster, the more friction and heat, so the right speed depends on what you cut and what you cut with.',
+            'A part covers its circumference with each revolution, and that is smaller at a smaller diameter. For the same speed past the edge, a thin part has to turn more often.',
+          ],
+          simpler: [
+            'Think of rubbing your hands together. Rub slowly and they stay cool; rub fast and they get hot. At the cutting edge it works the same way: faster through the metal means more heat.',
+            'Think of a big and a small carousel where you want to race along the rim at the same pace. On the small carousel you go round more often, because each lap is shorter. A thin part needs more revolutions in the same way.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'feed',
+          title: 'Feed and depth of cut',
+          teach: [
+            'Feed is how far the tool moves forward while it cuts. In turning: mm per revolution (f, say 0.25). In milling: mm per tooth of the cutter (fz, say 0.1), so table feed in mm/min = fz × number of teeth × rpm.\n\nDepth of cut (ap) is how deep the tool goes in, in mm. Metal removed per minute, in cm³, is Vc (m/min) × ap (mm) × f (mm). All three raise that volume equally, but speed also drives most of the heat and tool wear.',
+          ],
+          why: [
+            'With each revolution the tool moves on a bit and leaves a track. The further it moves, the wider and deeper that track, and the rougher the surface.',
+          ],
+          simpler: [
+            'Think of a farmer ploughing a field. The plough goes deep into the soil and moves over a bit on every pass. More of both shifts a lot of soil, but furrows far apart are coarse.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'trade',
+          title: 'Faster or longer-lasting',
+          teach: [
+            'Time for one turning pass = length / (f × n). Higher speed shortens the cycle time but cuts tool life, how long an edge lasts, fast. A rule of thumb for carbide: 20% more speed roughly halves it. Raising feed instead costs less tool life, but leaves a rougher surface.\n\nSo engineers push feed and depth first, then speed. Roughing passes remove most of the metal; a separate, gentler finishing pass gives the final size and surface.',
+          ],
+          why: [
+            'A cutting edge wears from heat. A higher cutting speed makes much more heat per cut, whereas more feed mainly gives a thicker chip. That is why speed costs far more tool life than feed does.',
+          ],
+          simpler: [
+            'Think of a car you always drive flat out. It gets home sooner, but the tyres and the engine wear out much faster. A higher cutting speed costs a lot of tool life in the same way; more feed costs much less.',
+          ],
+          ask: ['r1', 'r2', 'c0'],
+        },
+        {
+          id: 'floor',
+          title: 'Listening to the cut',
+          teach: [
+            'On the floor, a good cut sounds like a steady hiss. A high whine or screech is chatter: vibration that leaves a wavy surface. Chips should break into short curls, shaped like a 6 or a 9; long strings wrap around the part.\n\nEngineers argue about catalogue values from the tool supplier versus “what always worked”. A good question: who set the current values, and when were they last tested?',
+          ],
+          why: [
+            'Vibration in the edge and the part shows up as sound and leaves a wave pattern. A good cut runs smoothly, so sound and chips tell you whether the process is right.',
+          ],
+          simpler: [
+            'Think of a bicycle chain. When it runs well you hear a soft hum; when it grinds or squeaks you know something is wrong. A setter listens to the cut in the same way: a steady hiss is good, a whine is not.',
+          ],
+          ask: ['r4', 'c1'],
+        },
+        {
+          id: 'pass',
+          title: 'Roughing a shaft',
+          example: {
+            kind: 'worked',
+            text: 'Roughing a Ø60 shaft over 200 mm in C45 (a common medium-carbon steel) with a carbide insert, Vc 220 m/min, f 0.3 mm/rev. n = 220,000 / (π × 60) = 220,000 / 188.5 = 1,167 rpm. Feed rate, the distance the tool travels per minute: 0.3 × 1,167 = 350 mm/min. Time per pass = 200 / 350 = 0.57 min, 34 seconds.\n\nRaise the roughing feed to 0.4: 467 mm/min, 26 seconds, about 8.6 seconds saved per pass. With 3 roughing passes per part (each counted at this same time, for simplicity) and 5,000 parts a year, that’s about 36 hours of machine time a year.\n\nThe finishing pass stays at 0.15 mm/rev for the surface.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Roughing a Ø60 shaft over 200 mm in C45 (a common medium-carbon steel) with a carbide insert, Vc 220 m/min, f 0.3 mm/rev. n = 220,000 / (π × 60) = 220,000 / 188.5 = 1,167 rpm. Feed rate, the distance the tool travels per minute: 0.3 × 1,167 = 350 mm/min. Time per pass = 200 / 350 = 0.57 min, 34 seconds.\n\nRaise the roughing feed to 0.4: 467 mm/min, 26 seconds, about 8.6 seconds saved per pass. With 3 roughing passes per part (each counted at this same time, for simplicity) and 5,000 parts a year, that’s about 36 hours of machine time a year.\n\nThe finishing pass stays at 0.15 mm/rev for the surface.',
-      },
       said: 'What engineers say: “Don’t crank up the speed, you’ll just eat inserts. Push the feed on the roughing passes and leave the finish pass alone.”',
       recall: [
         {
-          q: 'Cutting speed 150 m/min, part diameter 40 mm. What is the spindle speed, in rpm?',
-          number: 1194,
-          tolerance: 10,
-          unit: 'rpm',
-          why: 'n = 150 × 1,000 / (π × 40) = 150,000 / 125.7 = 1,194 rpm.',
+          q: 'A tool turns a bar down and moves towards the centre while the cutting speed stays the same. What does the spindle speed do?',
+          options: ['It stays the same as the diameter shrinks', 'It goes down as the diameter shrinks', 'It goes up as the diameter shrinks', 'It cannot be set while the diameter shrinks'],
+          answer: 'It goes up as the diameter shrinks',
+          why: 'A smaller diameter has a shorter circumference. To keep the same speed past the edge, the spindle has to turn more often.',
         },
         {
-          q: 'Spindle at 1,000 rpm, feed 0.2 mm per revolution, cut length 100 mm. How long does the pass take, in seconds?',
-          number: 30,
-          tolerance: 1,
-          unit: 's',
-          why: 'Feed rate 0.2 × 1,000 = 200 mm/min; 100 / 200 = 0.5 min = 30 s.',
+          q: 'You raise the feed at the same spindle speed and the same cut length. What happens to the time of the pass?',
+          options: ['It gets shorter, because the tool moves along faster', 'It gets longer, because the feed makes the cut thicker', 'It stays the same, because the spindle speed has not changed', 'It depends on the cutting speed, not on the feed'],
+          answer: 'It gets shorter, because the tool moves along faster',
+          why: 'The time of a pass is the length divided by how fast the tool moves along. More feed means moving along faster, so a shorter pass.',
         },
         {
           q: 'Which cutting parameter affects tool wear the most?',
@@ -125,6 +268,38 @@ export default {
           options: ['It gets smoother', 'Nothing changes', 'It gets rougher', 'It depends only on the speed'],
           answer: 'It gets rougher',
           why: 'A bigger feed leaves wider, deeper tool marks.',
+        },
+        {
+          q: 'An operator says the values have always worked. The supplier’s catalogue gives different ones. Which question helps most?',
+          options: ['Which operator has run these values on the machine the longest?', 'Which values are the cheapest for this cutting edge?', 'Which machine from the supplier is the newest?', 'Who set the current values, and when were they last tested?'],
+          answer: 'Who set the current values, and when were they last tested?',
+          why: 'Without knowing who chose the values and when they were last tested, you cannot compare them with the catalogue. The other questions say nothing about the values themselves.',
+        },
+        {
+          q: 'On a lathe the inserts are used up every day. The planner wants shorter cycles. What is the most sensible proposal?',
+          options: ['Raise the cutting speed, because cutting faster finishes sooner', 'More feed on roughing and leave the cutting speed alone', 'More feed on the finishing pass, because most of the time goes there', 'Buy a more expensive insert and leave the values alone'],
+          answer: 'More feed on roughing and leave the cutting speed alone',
+          why: 'Speed costs the most tool life, so the inserts would be used up even faster. More feed on roughing takes time off the cycle without losing much tool life.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each change to what mainly happens.',
+          kind: 'match',
+          pairs: [
+            ['More cutting speed', 'Much less tool life'],
+            ['More feed', 'A rougher surface'],
+            ['Smaller diameter at the same cutting speed', 'A higher spindle speed'],
+            ['More depth of cut', 'More metal removed per minute'],
+          ],
+          why: 'Speed costs tool life, feed leaves wider tracks, a thin part needs more revolutions and a deeper cut takes more metal each pass.',
+        },
+        {
+          q: 'You hear and see the following while turning. Which things point to a problem with the cut? Choose all that apply.',
+          kind: 'all',
+          options: ['A steady hiss', 'A high whine or screech', 'Chips that break into short curls', 'Long strings of chips wrapping around the part', 'A wavy surface after the cut'],
+          answers: ['A high whine or screech', 'Long strings of chips wrapping around the part', 'A wavy surface after the cut'],
+          why: 'A whine points to vibration, which leaves a wavy surface, and long strings point to chips that do not break. A steady hiss and short curls belong to a good cut.',
         },
       ],
       situation: {
@@ -160,26 +335,72 @@ export default {
           why: 'In finish turning the tip of the insert leaves a fine spiral track. The distance between the tracks is the feed; the rounding of the tip decides how deep the grooves are.',
         },
       ],
-      teach: [
-        'In finish turning the insert leaves a track like the groove in a vinyl record: a fine spiral. The distance between two grooves is the feed per revolution.\n\nThe tip of the insert is rounded. That rounding is the nose radius, usually 0.4, 0.8 or 1.2 mm. A larger nose radius makes the grooves shallower, so the surface is smoother. More feed puts the grooves further apart, and makes them deeper.\n\nRoughness is given as Ra: the average deviation from the mean surface line, in µm (thousandths of a millimetre).',
-        'The rule of thumb from the literature: Ra ≈ f² / (32 × r) × 1,000, with the feed f in mm/rev, the nose radius r in mm and Ra in µm. At f 0.2 and r 0.8 that is 0.04 / 25.6 × 1,000 = 1.56 µm.\n\nMind the square: halve the feed and Ra drops to a quarter. This is the theoretical value for a sharp insert in a rigid setup. In practice you often measure up to about twice that, through wear and vibration.',
-        'On top of the insert is a small shape, the chip breaker, that curls the chip until it snaps. Each chip breaker works in a window of feed and depth of cut; the catalogue draws it as a small area.\n\nIn finish turning, with little feed and depth of cut, you are often below that window: long strings that wrap around the part and scratch the surface. What suppliers advise: an insert with a finishing chip breaker, a bit more depth of cut or feed, or a smaller nose radius.',
-        'A shaft that sticks far out of the chuck bends away under the tool, or starts to vibrate. The number that counts is slenderness: the overhang, how far the part sticks out unsupported, divided by the diameter (L/D).\n\nMachine builders’ rule of thumb: up to about 3 × D the chuck alone will do. Above that, the tailstock supports the free end with a centre. Above about 6 × D a steady rest is added: a support with rollers halfway along.',
+      parts: [
+        {
+          id: 'groove',
+          title: 'Roughness when finish turning',
+          teach: [
+            'In finish turning the insert leaves a track like the groove in a vinyl record: a fine spiral. The distance between two grooves is the feed per revolution.\n\nThe tip of the insert is rounded. That rounding is the nose radius, usually 0.4, 0.8 or 1.2 mm. A larger nose radius makes the grooves shallower, so the surface is smoother. More feed puts the grooves further apart, and makes them deeper.\n\nRoughness is given as Ra: the average deviation from the mean surface line, in µm (thousandths of a millimetre).',
+            'The rule of thumb from the literature: Ra ≈ f² / (32 × r) × 1,000, with the feed f in mm/rev, the nose radius r in mm and Ra in µm. At f 0.2 and r 0.8 that is 0.04 / 25.6 × 1,000 = 1.56 µm.\n\nMind the square: halve the feed and Ra drops to a quarter. This is the theoretical value for a sharp insert in a rigid setup. In practice you often measure up to about twice that, through wear and vibration.',
+          ],
+          why: [
+            'The tip of the insert traces a spiral and leaves ridges of metal between the grooves. If the grooves lie further apart or the tip is sharper, the ridges get higher.',
+            'A small arc of a circle gets much taller as it gets wider: the height grows with the square of the width. That is why feed counts in the square, and why a bigger corner radius helps.',
+          ],
+          simpler: [
+            'Think of the rows in a knitted scarf. Rows far apart feel coarser than fine rows. When finish turning, the grooves are the rows: the further apart, the rougher the surface feels.',
+            'Think of a marble you roll over a corrugated sheet. If the waves are far apart it sinks deep into each dip; if they are close together it rolls almost straight on. Wider grooves give much deeper valleys in the same way.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'chips',
+          title: 'Chips that break',
+          teach: [
+            'On top of the insert is a small shape, the chip breaker, that curls the chip until it snaps. Each chip breaker works in a window of feed and depth of cut; the catalogue draws it as a small area.\n\nIn finish turning, with little feed and depth of cut, you are often below that window: long strings that wrap around the part and scratch the surface. What suppliers advise: an insert with a finishing chip breaker, a bit more depth of cut or feed, or a smaller nose radius.',
+          ],
+          why: [
+            'A chip only breaks when it curls tightly enough. The chip breaker curls it, but on a thin finishing cut it curls too little and stays on the part as a string.',
+          ],
+          simpler: [
+            'Think of a pencil sharpener. A thick curl snaps off by itself, but if you sharpen very thinly a long string comes out that does not break. Chips are thin in finish turning, so strings appear.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'slender',
+          title: 'Slender parts',
+          teach: [
+            'A shaft that sticks far out of the chuck bends away under the tool, or starts to vibrate. The number that counts is slenderness: the overhang, how far the part sticks out unsupported, divided by the diameter (L/D).\n\nMachine builders’ rule of thumb: up to about 3 × D the chuck alone will do. Above that, the tailstock supports the free end with a centre. Above about 6 × D a steady rest is added: a support with rollers halfway along.',
+          ],
+          why: [
+            'A protruding part bends like a diving board: the longer it is compared with its thickness, the more it gives way under the tool. So the ratio L/D, not the length alone, tells you when it needs support.',
+          ],
+          simpler: [
+            'Think of a ruler sticking out over the edge of a table. If little sticks out it stays stiff; if a lot sticks out it springs at a tap. A long shaft bends under the tool in the same way.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'shaft',
+          title: 'A shaft to Ra 1.6',
+          example: {
+            kind: 'faded',
+            text: 'A Ø40 shaft in C45 (a common medium-carbon steel) must reach Ra 1.6 µm; that is what the drawing says. The setter finish turns with a nose radius of 0.8 mm and a feed of 0.25 mm/rev.\n\nIn theory: 0.25² / (32 × 0.8) × 1,000 = 0.0625 / 25.6 × 1,000 = 2.4 µm. Too rough, even before any wear. The team wants margin and aims, in theory, at half the drawing value, 0.8 µm, because in practice it can come out up to twice as high.',
+            ask: 'Which feed gives 0.8 µm in theory with this nose radius? Work f back from the formula.',
+            reveal: 'f = √(Ra × 32 × r / 1,000) = √(0.8 × 32 × 0.8 / 1,000) = √0.02048 = 0.143, so about 0.14 mm/rev. Check: 0.14² / 25.6 × 1,000 = 0.77 µm. The finishing cut now takes 0.25 / 0.14 = 1.8 times as long.\n\nAlternative: a 1.2 mm nose radius with a feed of 0.18 gives 0.0324 / 38.4 × 1,000 = 0.84 µm. But a larger radius pushes harder against the part. On this stiff shaft that works; on a slender shaft you are asking for chatter.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A Ø40 shaft in C45 (a common medium-carbon steel) must reach Ra 1.6 µm; that is what the drawing says. The setter finish turns with a nose radius of 0.8 mm and a feed of 0.25 mm/rev.\n\nIn theory: 0.25² / (32 × 0.8) × 1,000 = 0.0625 / 25.6 × 1,000 = 2.4 µm. Too rough, even before any wear. The team wants margin and aims, in theory, at half the drawing value, 0.8 µm, because in practice it can come out up to twice as high.',
-        ask: 'Which feed gives 0.8 µm in theory with this nose radius? Work f back from the formula.',
-        reveal: 'f = √(Ra × 32 × r / 1,000) = √(0.8 × 32 × 0.8 / 1,000) = √0.02048 = 0.143, so about 0.14 mm/rev. Check: 0.14² / 25.6 × 1,000 = 0.77 µm. The finishing cut now takes 0.25 / 0.14 = 1.8 times as long.\n\nAlternative: a 1.2 mm nose radius with a feed of 0.18 gives 0.0324 / 38.4 × 1,000 = 0.84 µm. But a larger radius pushes harder against the part. On this stiff shaft that works; on a slender shaft you are asking for chatter.',
-      },
       said: 'What engineers say: “You won’t get Ra 1.6 at 0.25 feed on a point-eight radius. Take the one-point-two and go to 0.18, that shaft is stiff enough.”',
       recall: [
         {
-          q: 'Feed 0.2 mm/rev, nose radius 0.8 mm. What is the theoretical Ra, in µm?',
-          number: 1.56,
-          tolerance: 0.05,
-          unit: 'µm',
-          why: '0.2² / (32 × 0.8) × 1,000 = 0.04 / 25.6 × 1,000 = 1.56 µm.',
+          q: 'You want a smoother surface when finish turning. What do you do with the feed and the corner radius?',
+          options: ['Less feed and a bigger corner radius', 'More feed and a bigger corner radius', 'Less feed and a smaller corner radius', 'More feed and a smaller corner radius'],
+          answer: 'Less feed and a bigger corner radius',
+          why: 'Less feed puts the grooves closer together and a bigger corner radius makes them shallower. Both give a smoother surface.',
         },
         {
           q: 'You halve the feed when finish turning. What happens to the theoretical Ra?',
@@ -198,6 +419,31 @@ export default {
           options: ['Cut the cutting speed sharply', 'More coolant', 'A finishing chip breaker, or a bit more depth of cut or feed', 'A larger nose radius'],
           answer: 'A finishing chip breaker, or a bit more depth of cut or feed',
           why: 'Long chips mean you are below the working window of the chip breaker. A larger nose radius makes it worse.',
+        },
+        {
+          q: 'A shaft is slender and sticks out far. The surface has to be smoother and the setting is just too rough. What do you choose?',
+          options: ['A much bigger corner radius on the shaft, because that makes the grooves shallower', 'A greater depth of cut, because that supports the part', 'A smaller feed, because a bigger corner radius pushes harder and causes chatter on a slender shaft', 'A higher cutting speed, because that makes the grooves finer'],
+          answer: 'A smaller feed, because a bigger corner radius pushes harder and causes chatter on a slender shaft',
+          why: 'On a slender shaft a bigger corner radius presses harder on the part and so risks vibration. Less feed makes the surface smoother without that risk.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Feed', 'The distance between two grooves'],
+            ['Corner radius', 'The rounding of the insert’s tip'],
+            ['Ra', 'The average roughness of the surface'],
+            ['Chip breaker', 'A shape on the insert that makes the chip break'],
+          ],
+          why: 'Feed is the distance between grooves, the corner radius is the rounding of the tip, Ra is the average roughness and the chip breaker is the shape that curls the chip.',
+        },
+        {
+          q: 'A shaft gets longer and longer compared with its diameter. Put the support in order from short to long overhang.',
+          kind: 'order',
+          items: ['Only the chuck', 'The tailstock with a centre as well', 'A steady rest halfway too'],
+          why: 'Up to about three times the diameter the chuck alone is enough, above that the tailstock supports the free end, and above about six times a steady rest comes in as well.',
         },
       ],
       situation: {
@@ -233,26 +479,83 @@ export default {
           why: 'Every time a part is clamped again it costs time and shifts a little. In one setup everything stays on the same reference.',
         },
       ],
-      teach: [
-        'A turn-mill centre is a CNC lathe that can also mill and drill. The part spins in the main spindle as usual, but the turret, the rotating disc that holds the tools, also carries driven tools: cutters and drills with their own small motor.\n\nSo one machine makes a shaft with a flat, a keyway and cross holes, or a flange with a bolt-hole pattern. That is called complete machining: from bar to finished part in one machine.',
-        'Two extra axes make it possible. The C-axis stops the main spindle at a controlled angle, or turns it slowly: that is how you drill six holes exactly 60° apart. The Y-axis moves the tool above or below the centre line, so you can mill a flat or keyway straight.\n\nMany machines also have a second spindle, the sub-spindle. It takes over the part, so the back side gets machined too without anyone turning it around.',
-        'Running unmanned. A bar feeder pushes a bar of about 3 metres a little further into the spindle each time. The machine makes a part, parts it off (cuts it loose) and starts the next one. That way it keeps running after the last shift, into the night.\n\nThat only works if three things are right: chips break short, so nothing jams; tool life (how long an edge lasts) is monitored, with sister tools (identical spares) ready; and the size stays stable, or the machine measures it itself.',
-        'When does one complete machine beat two simple ones? The hour rate (cost per machine hour) of a turn-mill centre is much higher, and programming and setting up are more complex. It wins when the second setup causes scrap on the position between turned and milled features, when lead time matters, or when unmanned hours bring the cost per hour down.\n\nGood questions: how many hours a week does it run unmanned? What does the second setup cost today in waiting and scrap? How much capacity goes into setups?',
+      parts: [
+        {
+          id: 'cell',
+          title: 'A lathe that also mills',
+          teach: [
+            'A turn-mill centre is a CNC lathe that can also mill and drill. The part spins in the main spindle as usual, but the turret, the rotating disc that holds the tools, also carries driven tools: cutters and drills with their own small motor.\n\nSo one machine makes a shaft with a flat, a keyway and cross holes, or a flange with a bolt-hole pattern. That is called complete machining: from bar to finished part in one machine.',
+          ],
+          why: [
+            'A tool with its own motor can spin even when the main spindle stands still. That lets a lathe mill and drill, so the part does not have to go to a second machine.',
+          ],
+          simpler: [
+            'Think of a pocket knife with a blade, a screwdriver and little pliers. You do not have to walk to the toolbox for each little job. A turn-mill centre is such a pocket knife: turning, milling and drilling in the same machine.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'axes',
+          title: 'C axis, Y axis and sub-spindle',
+          teach: [
+            'Two extra axes make it possible. The C-axis stops the main spindle at a controlled angle, or turns it slowly: that is how you drill six holes exactly 60° apart. The Y-axis moves the tool above or below the centre line, so you can mill a flat or keyway straight.\n\nMany machines also have a second spindle, the sub-spindle. It takes over the part, so the back side gets machined too without anyone turning it around.',
+          ],
+          why: [
+            'A controlled angle of the spindle and a sideways move of the tool give you places all around the part. Without those two the tool can only move along the centre line.',
+          ],
+          simpler: [
+            'Think of a lazy Susan in the middle of a table. You stop it at the dish you want and take some. The C axis stops the part at an angle in the same way, so the tool can reach it all around.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'night',
+          title: 'Unmanned turning',
+          teach: [
+            'Running unmanned. A bar feeder pushes a bar of about 3 metres a little further into the spindle each time. The machine makes a part, parts it off (cuts it loose) and starts the next one. That way it keeps running after the last shift, into the night.\n\nThat only works if three things are right: chips break short, so nothing jams; tool life (how long an edge lasts) is monitored, with sister tools (identical spares) ready; and the size stays stable, or the machine measures it itself.',
+          ],
+          why: [
+            'A machine can only run unmanned if nobody has to step in. So material feeding, chip removal and tool wear all have to be handled by themselves.',
+          ],
+          simpler: [
+            'Think of a bread machine that you fill in the evening and let run overnight. Dough, timing and heat must be right beforehand, or there is a failed loaf in the morning. Unmanned turning asks for everything to be arranged beforehand.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'wins',
+          title: 'When the complete machine wins',
+          teach: [
+            'When does one complete machine beat two simple ones? The hour rate (cost per machine hour) of a turn-mill centre is much higher, and programming and setting up are more complex. It wins when the second setup causes scrap on the position between turned and milled features, when lead time matters, or when unmanned hours bring the cost per hour down.\n\nGood questions: how many hours a week does it run unmanned? What does the second setup cost today in waiting and scrap? How much capacity goes into setups?',
+          ],
+          why: [
+            'A complete machine costs more per hour. Against that, every hand-over between two machines costs waiting time, setting up and a new clamping, and none of that is in the hourly rate.',
+          ],
+          simpler: [
+            'Think of a house move where you choose between many trips with small vans or the big removal truck. The truck itself costs more, but you save the back-and-forth, the waiting and the chance that something gets lost.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'flange',
+          title: 'A flange: one machine or two',
+          example: {
+            kind: 'faded',
+            text: 'A Ø80 flange now goes over two machines: 4.0 minutes on a CNC lathe at €70 per hour, and 3.0 minutes on a CNC mill at €80 per hour (assumed hour rates). That is 4.0 / 60 × 70 + 3.0 / 60 × 80 = €4.67 + €4.00 = €8.67 machine cost per part.\n\nA turn-mill centre makes it complete in 6.0 minutes. Assume a manned hour rate of €120. Then it costs 6.0 / 60 × 120 = €12.00 per part: more expensive.',
+            ask: 'At what hour rate does the turn-mill centre cost the same per part as the two machines together? And what does that say about unmanned hours?',
+            reveal: '€8.67 per part divided by 6.0 minutes, times 60: €86.70 per hour. Manned, at €120, it loses on machine cost.\n\nIt wins when a good share of its hours is unmanned, with no operator in the rate, or when the second setup really costs money today: scrap on the position of the holes, an extra changeover per order, and days of waiting between machines. Count those in before you approve or reject the investment.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A Ø80 flange now goes over two machines: 4.0 minutes on a CNC lathe at €70 per hour, and 3.0 minutes on a CNC mill at €80 per hour (assumed hour rates). That is 4.0 / 60 × 70 + 3.0 / 60 × 80 = €4.67 + €4.00 = €8.67 machine cost per part.\n\nA turn-mill centre makes it complete in 6.0 minutes. Assume a manned hour rate of €120. Then it costs 6.0 / 60 × 120 = €12.00 per part: more expensive.',
-        ask: 'At what hour rate does the turn-mill centre cost the same per part as the two machines together? And what does that say about unmanned hours?',
-        reveal: '€8.67 per part divided by 6.0 minutes, times 60: €86.70 per hour. Manned, at €120, it loses on machine cost.\n\nIt wins when a good share of its hours is unmanned, with no operator in the rate, or when the second setup really costs money today: scrap on the position of the holes, an extra changeover per order, and days of waiting between machines. Count those in before you approve or reject the investment.',
-      },
       said: 'What engineers say: “On hour rate it always loses. You buy it for the nights on the bar feeder, and because the holes finally line up with the turned diameter.”',
       recall: [
         {
-          q: 'A bar is 3,000 mm long; the last 300 mm is left over as a remnant. Each part takes 60 mm plus 3 mm for parting off. How many whole parts do you get from one bar?',
-          number: 42,
-          tolerance: 0.5,
-          unit: 'parts',
-          why: '(3,000 − 300) / 63 = 2,700 / 63 = 42.9, so 42 whole parts.',
+          q: 'What makes a turn-mill centre different from a plain CNC lathe?',
+          options: ['The part stands still and the tool spins around', 'It needs no main spindle for the turning', 'The turret holds driven tools: cutters and drills with their own motor', 'It can make threads, but nothing else'],
+          answer: 'The turret holds driven tools: cutters and drills with their own motor',
+          why: 'The turret carries tools with their own motor. That lets the machine mill and drill while the part stays in the spindle.',
         },
         {
           q: 'What does the C-axis do on a turn-mill centre?',
@@ -267,11 +570,35 @@ export default {
           why: 'The bar feeder supplies the material; short chips prevent jams; monitored tool life with sister tools prevents a broken edge in the middle of the night.',
         },
         {
-          q: 'Two machines together cost €6.00 of machine time per part. A turn-mill centre makes the part in 4.0 minutes. At what hour rate does it cost the same, in € per hour?',
-          number: 90,
-          tolerance: 1,
-          unit: '€/hour',
-          why: '€6.00 / 4.0 minutes × 60 = €90 per hour.',
+          q: 'A turn-mill centre costs much more per hour than a plain lathe. Which question helps most in deciding?',
+          options: ['What does the second clamping cost now in waiting and scrap?', 'Which machine has the nicest control?', 'How many tools fit in the turret?', 'What does the supplier’s cheapest machine cost?'],
+          answer: 'What does the second clamping cost now in waiting and scrap?',
+          why: 'The higher hourly rate can only be judged against what the second clamping costs now in waiting and scrap. The other questions are not about the cost of the hand-over.',
+        },
+        {
+          q: 'A turn-mill centre runs half of its hours unmanned. How does that change the comparison with two machines?',
+          options: ['Nothing, the hourly rate stays the same', 'It gets more expensive per piece, because unmanned is risky', 'The scrap goes down, but the cost per hour does not', 'The cost per hour goes down, because there is no operator in the rate then'],
+          answer: 'The cost per hour goes down, because there is no operator in the rate then',
+          why: 'Unmanned hours have no operator in the rate, so the average cost per hour goes down. That can let a more expensive machine win after all.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each part to what it does.',
+          kind: 'match',
+          pairs: [
+            ['C axis', 'Stops the main spindle at a controlled angle'],
+            ['Y axis', 'Moves the tool above or below the centre line'],
+            ['Sub-spindle', 'Takes over the part for the back side'],
+            ['Driven tools', 'Milling and drilling with their own motor in the turret'],
+          ],
+          why: 'The C axis controls the spindle angle, the Y axis moves sideways, the sub-spindle takes over the part and driven tools make milling and drilling possible in the lathe.',
+        },
+        {
+          q: 'Put the steps of unmanned turning with a bar feeder in order.',
+          kind: 'order',
+          items: ['The bar feeder pushes the bar a bit further into the spindle', 'The machine turns a part', 'It parts the piece off', 'It starts on the next piece'],
+          why: 'The feeder moves the bar forward, the machine makes the part, parts it off and starts again. That way it keeps going without anyone there.',
         },
       ],
       situation: {
