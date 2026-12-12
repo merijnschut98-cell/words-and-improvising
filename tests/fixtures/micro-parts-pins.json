@@ -1780,6 +1780,33 @@
       "sim",
       "pay",
       "housing"
+    ],
+    "eng.machining.drill": [
+      "drill",
+      "walk",
+      "rpm",
+      "holes",
+      "plate"
+    ],
+    "eng.machining.holes": [
+      "h7",
+      "fit",
+      "ream",
+      "tap",
+      "plate"
+    ],
+    "eng.machining.deephole": [
+      "ld",
+      "peck",
+      "gun",
+      "block"
+    ],
+    "eng.machining.holequality": [
+      "tol",
+      "calc",
+      "causes",
+      "manager",
+      "pump"
     ]
   }
 }

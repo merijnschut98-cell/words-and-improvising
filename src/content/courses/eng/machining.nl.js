@@ -1207,24 +1207,81 @@ export default {
           why: 'Het toerental is omgekeerd evenredig met de diameter: een vier keer dunnere boor moet vier keer zo snel draaien om dezelfde snijsnelheid aan de buitenkant te halen.',
         },
       ],
-      teach: [
-        'Bijna elk onderdeel heeft gaten: voor bouten, pennen, olie of kabels. Het standaardgereedschap is de spiraalboor: een staaf met twee snijkanten aan de punt en twee groeven die er als een spiraal omheen lopen. Langs elke spaangroef draaien de spanen naar buiten.\n\nDe punt is een kegel. De hoek van die kegel heet de tophoek: bij gewone boren van snelstaal (HSS) is dat 118°. Boren van hardmetaal, een veel harder gereedschapsmateriaal, zijn duurder, maar boren veel sneller.',
-        'Een boor die op een vlak oppervlak begint, glijdt een fractie opzij voordat hij grijpt. Dat heet weglopen. Daarom zet je eerst een kort kuiltje met een centreerboor: een korte, stijve boor met een brede punt. Daarin vindt de spiraalboor meteen zijn plek.\n\nOp CNC-machines gebruiken ze daar vaak een NC-aanboorder (spot drill) voor; het idee is hetzelfde.',
-        'Het toerental reken je als bij draaien: n = Vc × 1.000 / (π × D), met Vc de snijsnelheid in m/min en D de diameter in mm. Een HSS-boor loopt in gewoon zacht staal op zo’n 20 tot 30 m/min, een hardmetalen boor op zo’n 80 tot 120.\n\nEen HSS-boor van Ø8 op 25 m/min: 25.000 / (π × 8) = 25.000 / 25,1 = 995 omw/min. Wie één toerental voor alle boren laat staan, verbrandt de dikke en laat de dunne schrapen.',
-        'Een gat is niet zomaar een gat. Op tekening kan het een doorgaand gat zijn of een blind gat, met een bodem. Het kan een gat voor schroefdraad zijn, of een passend gat voor een pen, met een tolerantie van een paar honderdsten.\n\nEen geboord gat is goedkoop maar niet precies: een paar honderdsten te groot, en de plek schuift een beetje. Voor alles wat nauwer moet, komt er een tweede gereedschap achteraan. Lees dus altijd wat er bij het gat op tekening staat.',
+      parts: [
+        {
+          id: 'drill',
+          title: 'De spiraalboor',
+          teach: [
+            'Bijna elk onderdeel heeft gaten: voor bouten, pennen, olie of kabels. Het standaardgereedschap is de spiraalboor: een staaf met twee snijkanten aan de punt en twee groeven die er als een spiraal omheen lopen. Langs elke spaangroef draaien de spanen naar buiten.\n\nDe punt is een kegel. De hoek van die kegel heet de tophoek: bij gewone boren van snelstaal (HSS) is dat 118°. Boren van hardmetaal, een veel harder gereedschapsmateriaal, zijn duurder, maar boren veel sneller.',
+          ],
+          why: [
+            'Twee snijkanten aan de punt snijden mee in een kegel, en de spiralen voeren de spanen naar buiten. Zo is de boor een compleet gereedschap voor een rond gat.',
+          ],
+          simpler: [
+            'Denk aan een kurkentrekker. De draaiende spiraal schroeft zich in de kurk en brengt het opgeboorde materiaal omhoog langs de groeven. Een spiraalboor werkt zo, met snijkanten aan de punt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'walk',
+          title: 'Aanboren tegen weglopen',
+          teach: [
+            'Een boor die op een vlak oppervlak begint, glijdt een fractie opzij voordat hij grijpt. Dat heet weglopen. Daarom zet je eerst een kort kuiltje met een centreerboor: een korte, stijve boor met een brede punt. Daarin vindt de spiraalboor meteen zijn plek.\n\nOp CNC-machines gebruiken ze daar vaak een NC-aanboorder (spot drill) voor; het idee is hetzelfde.',
+          ],
+          why: [
+            'Op een vlak oppervlak heeft de punt geen houvast en glijdt hij opzij voordat hij grijpt. Een kuiltje geeft de punt een plek om in te vallen.',
+          ],
+          simpler: [
+            'Denk aan een wandelstok op gladde tegels. Zonder houvast glijdt de punt weg; staat hij in een kuiltje tussen de tegels, dan blijft hij staan. Zo geeft een aanboorder de boor houvast.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'rpm',
+          title: 'Toerental per diameter',
+          teach: [
+            'Het toerental reken je als bij draaien: n = Vc × 1.000 / (π × D), met Vc de snijsnelheid in m/min en D de diameter in mm. Een HSS-boor loopt in gewoon zacht staal op zo’n 20 tot 30 m/min, een hardmetalen boor op zo’n 80 tot 120.\n\nEen HSS-boor van Ø8 op 25 m/min: 25.000 / (π × 8) = 25.000 / 25,1 = 995 omw/min. Wie één toerental voor alle boren laat staan, verbrandt de dikke en laat de dunne schrapen.',
+          ],
+          why: [
+            'Een dikke boor heeft een grotere omtrek, dus bij hetzelfde toerental snijdt hij veel sneller. Laat je het toerental staan, dan wordt de dikke boor te heet en loopt de dunne te langzaam.',
+          ],
+          simpler: [
+            'Denk aan een plafondventilator. Bij hetzelfde toerental raast de punt van een blad veel sneller door de lucht dan het stuk bij de as. Een brede boor is zo’n bladpunt: hij snijdt sneller en wordt te heet.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'holes',
+          title: 'Soorten gaten',
+          teach: [
+            'Een gat is niet zomaar een gat. Op tekening kan het een doorgaand gat zijn of een blind gat, met een bodem. Het kan een gat voor schroefdraad zijn, of een passend gat voor een pen, met een tolerantie van een paar honderdsten.\n\nEen geboord gat is goedkoop maar niet precies: een paar honderdsten te groot, en de plek schuift een beetje. Voor alles wat nauwer moet, komt er een tweede gereedschap achteraan. Lees dus altijd wat er bij het gat op tekening staat.',
+          ],
+          why: [
+            'Een boor snijdt nooit helemaal rond en recht: de punt en de snijkanten wijken een fractie af. Daardoor is een geboord gat wat te groot en niet precies op zijn plek, dus nauwe passingen vragen een tweede gereedschap.',
+          ],
+          simpler: [
+            'Denk aan een broek die in de winkel ruw op lengte is geknipt. Hij is nooit precies goed, dus de kleermaker stikt hem bij op maat. Een geboord gat is ruw op maat, en een vervolgstap maakt hem precies.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'plate',
+          title: 'Vier gaten in een plaat',
+          example: {
+            kind: 'worked',
+            text: 'Een stalen plaat krijgt vier doorgaande gaten van Ø8 voor bouten, 20 mm diep, op een bewerkingscentrum.\n\nStap 1: aanboren met een NC-aanboorder, een paar seconden per gat. Stap 2: boren met een HSS-spiraalboor van Ø8 op 25 m/min: 995 omw/min. Bij een voeding van 0,15 mm/omw, aangenomen uit de tabel van de boorleverancier, is de voedingssnelheid 0,15 × 995 = 149 mm/min. Dus 20 / 149 = 0,13 minuut: zo’n 8 seconden per gat.\n\nMet een hardmetalen boor op 100 m/min en dezelfde voeding: 3.980 omw/min, 597 mm/min, 2 seconden per gat. Vier keer sneller, maar de boor kost veel meer.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een stalen plaat krijgt vier doorgaande gaten van Ø8 voor bouten, 20 mm diep, op een bewerkingscentrum.\n\nStap 1: aanboren met een NC-aanboorder, een paar seconden per gat. Stap 2: boren met een HSS-spiraalboor van Ø8 op 25 m/min: 995 omw/min. Bij een voeding van 0,15 mm/omw, aangenomen uit de tabel van de boorleverancier, is de voedingssnelheid 0,15 × 995 = 149 mm/min. Dus 20 / 149 = 0,13 minuut: zo’n 8 seconden per gat.\n\nMet een hardmetalen boor op 100 m/min en dezelfde voeding: 3.980 omw/min, 597 mm/min, 2 seconden per gat. Vier keer sneller, maar de boor kost veel meer.',
-      },
       said: 'Wat engineers zeggen: “Eerst aanboren, anders loopt hij weg. En zet die achtjes niet op dezelfde toeren als de drietjes, dan brand je ze op.”',
       recall: [
         {
-          q: 'Een HSS-boor van Ø10 boort met een snijsnelheid van 25 m/min. Wat is het toerental, in omw/min?',
-          number: 796,
-          tolerance: 5,
-          unit: 'omw/min',
-          why: '25 × 1.000 / (π × 10) = 25.000 / 31,4 = 796 omw/min.',
+          q: 'Je boort met kleine en grote boren en laat één toerental staan voor allemaal. Wat gebeurt er?',
+          options: ['De dikke boor verbrandt en de dunne schraapt', 'De dunne boor verbrandt en de dikke schraapt', 'De boren snijden even snel, de diameter doet er niet toe', 'De boorsteel wordt warm, de snijkanten blijven koel'],
+          answer: 'De dikke boor verbrandt en de dunne schraapt',
+          why: 'Een dikke boor heeft een grotere omtrek en snijdt bij hetzelfde toerental veel sneller, dus hij wordt te heet. Een dunne boor snijdt dan te langzaam en schraapt.',
         },
         {
           q: 'Waarom zet je eerst een centreerboor of NC-aanboorder voordat je boort?',
@@ -1243,6 +1300,31 @@ export default {
           options: ['Ja, een boor van Ø10 maakt precies Ø10', 'Ja, als je maar langzaam boort', 'Nee, zo’n gat moet altijd geslepen worden', 'Nee, een geboord gat is te onnauwkeurig; er komt een tweede bewerking achteraan, zoals ruimen'],
           answer: 'Nee, een geboord gat is te onnauwkeurig; er komt een tweede bewerking achteraan, zoals ruimen',
           why: 'Een geboord gat komt een paar honderdsten te groot uit, meer dan de hele tolerantie van 0,015 mm.',
+        },
+        {
+          q: 'Een order heeft maar een paar gaten, een andere duizenden. Waarom loont een dure hardmetalen boor eerder bij de grote order?',
+          options: ['Omdat hardmetaal veel nauwkeuriger boort dan HSS', 'De tijdwinst per gat telt bij veel gaten op tegen de hogere prijs van de boor', 'Omdat HSS bij grote orders niet meer is toegestaan', 'Omdat hardmetaal geen centreerboor of aanboorder nodig heeft'],
+          answer: 'De tijdwinst per gat telt bij veel gaten op tegen de hogere prijs van de boor',
+          why: 'Een hardmetalen boor is duur maar boort veel sneller. Bij een paar gaten haal je de prijs niet terug, bij duizenden gaten wel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Spiraalboor', 'Twee snijkanten aan de punt en spiraalvormige groeven'],
+            ['Tophoek', 'De hoek van de kegelvormige punt'],
+            ['Weglopen', 'De boor glijdt opzij voordat hij grijpt'],
+            ['Centreerboor', 'Een korte, stijve boor voor een startkuiltje'],
+          ],
+          why: 'De spiraalboor snijdt met zijn punt, de tophoek is de hoek van die punt, weglopen is het glijden voor het grijpen en de centreerboor maakt het kuiltje dat dat voorkomt.',
+        },
+        {
+          q: 'Zet de stappen om een gewoon boutgat te maken in volgorde.',
+          kind: 'order',
+          items: ['Zet een startkuiltje met een aanboorder', 'Boor het gat met de spiraalboor', 'Maak het gat zo nodig nauwkeurig met een tweede gereedschap'],
+          why: 'Eerst het kuiltje zodat de boor niet wegloopt, dan boren, en alleen als de tekening een nauwe tolerantie vraagt komt er een tweede gereedschap achteraan.',
         },
       ],
       situation: {
@@ -1279,16 +1361,74 @@ export default {
           why: 'H7 is een tolerantieklasse uit de norm ISO 286. Bij Ø10 betekent het: niet kleiner dan 10,000 en niet groter dan 10,015 mm.',
         },
       ],
-      teach: [
-        'Een passend gat krijgt een tolerantie als een letter met een cijfer, volgens de norm ISO 286. H7 is de meest gebruikte voor gaten: de H zegt dat het gat nooit kleiner mag zijn dan de nominale maat (de kale maat op tekening), het cijfer 7 hoe breed de band is. Bij Ø10 is dat 0 tot +0,015 mm, bij Ø40 0 tot +0,025 mm.\n\nDe as of pen die erin gaat, heeft ook zo’n code. Samen heten ze een passing.',
-        'De passing bepaalt hoe het aanvoelt. H7/g6 is een spelingspassing (clearance fit): de pen schuift erin. H7/p6 is een perspassing (interference fit): de pen is iets dikker dan het gat, moet erin geperst worden en zit dan vast.\n\nBij de machine controleer je een H7-gat vaak met een gaat/gaat-niet-kaliber: de ene pen moet erin, de andere niet. Geen getal aflezen, dus snel en moeilijk fout te doen.',
-        'Ruimen. Voor een H7-gat boor je iets te klein en haalt een ruimer de laatste 0,1 tot 0,3 mm op de diameter weg. Voor Ø10 H7: boren op Ø9,8, ruimen op Ø10.\n\nKotteren. Grotere passende gaten, zoals Ø40 H7 voor een lager, maak je met een kotterkop (boring head): een gereedschap met één verstelbare snijkant dat het voorgeboorde gat uitdraait. De snijkant is op een paar micron (duizendsten van een millimeter) in te stellen.',
-        'Tappen. Voor schroefdraad boor je eerst het kerngat: de maat van de schroef min de spoed (pitch), de afstand tussen twee gangen. Voor M8, met een spoed van 1,25 mm, is dat 8 − 1,25 = 6,75, en in de praktijk een boor van 6,8.\n\nDaarna snijdt een tap de draad. Taps breken makkelijk, vooral in een blind gat waar de spanen niet weg kunnen. Een gebroken tap in een bijna klaar werkstuk betekent vaak afkeur.',
+      parts: [
+        {
+          id: 'h7',
+          title: 'De H7-tolerantie',
+          teach: [
+            'Een passend gat krijgt een tolerantie als een letter met een cijfer, volgens de norm ISO 286. H7 is de meest gebruikte voor gaten: de H zegt dat het gat nooit kleiner mag zijn dan de nominale maat (de kale maat op tekening), het cijfer 7 hoe breed de band is. Bij Ø10 is dat 0 tot +0,015 mm, bij Ø40 0 tot +0,025 mm.\n\nDe as of pen die erin gaat, heeft ook zo’n code. Samen heten ze een passing.',
+          ],
+          why: [
+            'Een pen en een gat moeten op elkaar passen, en dat kan alleen met afspraken over hoe groot elk mag zijn. De letter zegt waar de band begint en het cijfer hoe breed hij is.',
+          ],
+          simpler: [
+            'Denk aan een brievenbus en een brief. De sleuf moet minstens zo groot zijn als de brief, maar ook niet veel groter. De tolerantie van een gat geeft zo de ondergrens en de breedte van de marge.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'fit',
+          title: 'Passingen en kalibers',
+          teach: [
+            'De passing bepaalt hoe het aanvoelt. H7/g6 is een spelingspassing (clearance fit): de pen schuift erin. H7/p6 is een perspassing (interference fit): de pen is iets dikker dan het gat, moet erin geperst worden en zit dan vast.\n\nBij de machine controleer je een H7-gat vaak met een gaat/gaat-niet-kaliber: de ene pen moet erin, de andere niet. Geen getal aflezen, dus snel en moeilijk fout te doen.',
+          ],
+          why: [
+            'Of een pen schuift of vastzit, hangt af van of hij kleiner of groter is dan het gat. Een kaliber toetst dat zonder meten: past de ene pen wel en de andere niet, dan zit het getal binnen de band.',
+          ],
+          simpler: [
+            'Denk aan een sleutel en een slot. Past de sleutel net, dan draait hij soepel; is de sleutel te dik, dan moet je forceren. Een kaliber is zo’n sleutel: past hij wel, dan zit het gat binnen de maat.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'ream',
+          title: 'Ruimen en kotteren',
+          teach: [
+            'Ruimen. Voor een H7-gat boor je iets te klein en haalt een ruimer de laatste 0,1 tot 0,3 mm op de diameter weg. Voor Ø10 H7: boren op Ø9,8, ruimen op Ø10.\n\nKotteren. Grotere passende gaten, zoals Ø40 H7 voor een lager, maak je met een kotterkop (boring head): een gereedschap met één verstelbare snijkant dat het voorgeboorde gat uitdraait. De snijkant is op een paar micron (duizendsten van een millimeter) in te stellen.',
+          ],
+          why: [
+            'Een boor maakt het gat te groot en wat ruw, dus laat je een paar tienden over voor een gereedschap dat alleen nog afwerkt. Een ruimer snijdt dat laatste laagje licht en gelijkmatig weg.',
+          ],
+          simpler: [
+            'Denk aan een zandbak. Eerst schep je ruw het zand weg, daarna haal je met een lat het laatste laagje glad. Zo doet de boor het ruwe werk en haalt de ruimer het laatste laagje weg.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'tap',
+          title: 'Schroefdraad tappen',
+          teach: [
+            'Tappen. Voor schroefdraad boor je eerst het kerngat: de maat van de schroef min de spoed (pitch), de afstand tussen twee gangen. Voor M8, met een spoed van 1,25 mm, is dat 8 − 1,25 = 6,75, en in de praktijk een boor van 6,8.\n\nDaarna snijdt een tap de draad. Taps breken makkelijk, vooral in een blind gat waar de spanen niet weg kunnen. Een gebroken tap in een bijna klaar werkstuk betekent vaak afkeur.',
+          ],
+          why: [
+            'Een tap snijdt schroefdraad door materiaal weg te nemen. Het kerngat moet daarom net zo groot zijn als de kern van de schroef, anders blijft er te veel of te weinig materiaal voor de draad over.',
+          ],
+          simpler: [
+            'Denk aan een schroef in een muurplug. Is het boorgat te groot, dan zit de plug los; is het te klein, dan krijg je de plug er niet in en breekt hij. Het gat voor de draad moet net passen.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'plate',
+          title: 'Paspengaten en draadgaten',
+          example: {
+            kind: 'worked',
+            text: 'Een stalen plaat krijgt twee paspengaten van Ø10 H7, voor pennen die de plaat precies op zijn plek zetten, en vier draadgaten M8.\n\nPaspengaten: aanboren, boren op Ø9,8, ruimen op Ø10 H7. Het gat moet tussen 10,000 en 10,015 mm meten. De ruimer haalt 0,2 mm op de diameter weg, binnen de 0,1 tot 0,3 die leveranciers aanraden.\n\nDraadgaten: aanboren, kerngat Ø6,8, tappen M8. Controle: een gaat/gaat-niet-pen Ø10 H7 voor de paspengaten, een draadkaliber (thread gauge) voor de M8. Vijf gereedschappen voor zes gaten.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een stalen plaat krijgt twee paspengaten van Ø10 H7, voor pennen die de plaat precies op zijn plek zetten, en vier draadgaten M8.\n\nPaspengaten: aanboren, boren op Ø9,8, ruimen op Ø10 H7. Het gat moet tussen 10,000 en 10,015 mm meten. De ruimer haalt 0,2 mm op de diameter weg, binnen de 0,1 tot 0,3 die leveranciers aanraden.\n\nDraadgaten: aanboren, kerngat Ø6,8, tappen M8. Controle: een gaat/gaat-niet-pen Ø10 H7 voor de paspengaten, een draadkaliber (thread gauge) voor de M8. Vijf gereedschappen voor zes gaten.',
-      },
       said: 'Wat engineers zeggen: “Boor hem op negen-acht en ruim hem na, dan zit je midden in de H7. Rechtstreeks met een tienmillimeterboor zit je er zo een paar honderdsten boven.”',
       recall: [
         {
@@ -1299,11 +1439,10 @@ export default {
           why: '10 − 1,5 = 8,5 mm.',
         },
         {
-          q: 'Een gat Ø10 H7 mag niet kleiner zijn dan 10,000 mm. Wat is de grootste toegestane maat, in mm?',
-          number: 10.015,
-          tolerance: 0.001,
-          unit: 'mm',
-          why: 'H7 bij Ø10 is 0 tot +0,015 mm, dus maximaal 10,015 mm.',
+          q: 'Een gat Ø10 H7 meet 9,995 mm. Mag dat?',
+          options: ['Ja, want dat is binnen een honderdste van de maat', 'Ja, want H7 geeft een band om de nominale maat heen', 'Nee, want H betekent dat het gat nooit kleiner mag zijn dan de nominale maat', 'Nee, want H7 laat alleen een kleiner gat toe'],
+          answer: 'Nee, want H betekent dat het gat nooit kleiner mag zijn dan de nominale maat',
+          why: 'De H in H7 zegt dat het gat nooit kleiner mag zijn dan de nominale maat. De band loopt dus alleen naar boven, van 10,000 tot 10,015 mm.',
         },
         {
           q: 'Hoe maak je een passend gat van Ø40 H7 voor een lager in een behuizing?',
@@ -1316,6 +1455,32 @@ export default {
           options: ['Een soort boor', 'De diepte van een gat', 'De combinatie van de toleranties van gat en as, die bepaalt of het deel schuift of vastzit', 'Een meetinstrument'],
           answer: 'De combinatie van de toleranties van gat en as, die bepaalt of het deel schuift of vastzit',
           why: 'H7/g6 schuift, H7/p6 moet erin geperst worden. De twee codes samen vormen de passing.',
+        },
+        {
+          q: 'Een H7-gat van Ø20 moet worden gemaakt. Waarom boor je iets kleiner dan Ø20?',
+          options: ['Omdat een boor van Ø20 niet in het magazijn past', 'Omdat het gat anders te klein wordt', 'Omdat de boor anders te heet wordt', 'Omdat de ruimer daarna de laatste 0,1 tot 0,3 mm op de diameter wegneemt'],
+          answer: 'Omdat de ruimer daarna de laatste 0,1 tot 0,3 mm op de diameter wegneemt',
+          why: 'Een boor maakt het gat een paar honderdsten te groot. Boor je iets te klein, dan haalt de ruimer de laatste tienden weg en komt het gat precies op maat.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke code of term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['H7', 'Een gat dat niet kleiner mag zijn dan de nominale maat'],
+            ['g6', 'Een spelingspassing: de pen schuift erin'],
+            ['p6', 'Een perspassing: de pen moet erin geperst worden'],
+            ['Gaat/gaat-niet-kaliber', 'De ene pen moet erin, de andere niet'],
+          ],
+          why: 'H7 is de gattolerantie, g6 geeft speling, p6 geeft een perspassing en het kaliber toetst zonder meten of het gat binnen de band zit.',
+        },
+        {
+          q: 'Welke dingen kunnen misgaan bij tappen in een blind gat? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De tap breekt', 'Het kerngat wordt te groot door de tap', 'De spanen kunnen niet weg', 'Een bijna klaar werkstuk wordt afgekeurd', 'De spoed van de draad verandert'],
+          answers: ['De tap breekt', 'De spanen kunnen niet weg', 'Een bijna klaar werkstuk wordt afgekeurd'],
+          why: 'Taps breken makkelijk, vooral in een blind gat waar de spanen niet weg kunnen, en een gebroken tap in een bijna klaar werkstuk betekent vaak afkeur. Het kerngat en de spoed veranderen niet door tappen.',
         },
       ],
       situation: {
@@ -1351,26 +1516,72 @@ export default {
           why: '20 / 2 = 10 × D tegenover 20 / 20 = 1 × D. De verhouding diepte tot diameter beslist, niet de diepte zelf.',
         },
       ],
-      teach: [
-        'Het getal dat bij diepe gaten alles bepaalt, is de diepte gedeeld door de diameter: L/D. Een gat van Ø6 en 90 mm diep is 15 × D.\n\nTot zo’n 3 tot 5 × D boort een gewone spiraalboor in één keer door. Daarboven raakt elke spaangroef vol, de spanen lopen vast, de punt wordt heet en de boor breekt of loopt scheef. Boven zo’n 10 × D spreken leveranciers van diepboren, met eigen technieken.',
-        'Bij pikboren gaat de boor een stukje in, trekt zich terug om de spanen te lossen, en gaat weer verder. In G-code, de taal van het CNC-programma, is dat de boorcyclus G83. Het werkt met gewone boren, maar elke terugtrekking kost tijd.\n\nBij koeling door de spil krijgt een hardmetalen boor met koelkanalen koelvloeistof onder hoge druk door de spil en de boor heen. De vloeistof koelt de punt en spoelt de spanen langs de groeven naar buiten, vaak zonder te pikken.',
-        'Zulke boren halen volgens leveranciers zo’n 12 tot 30 × D, met eerst een korte boor voor een geleidegat (pilot hole). Nog dieper, of extreem recht, wordt het een kanonboor: een boor met één snijkant en een holle schacht. De koelvloeistof gaat met hoge druk door de schacht en neemt de spanen mee via een groef aan de buitenkant.\n\nDiep boren draait dus om spaanafvoer: de spanen eruit krijgen voordat ze vastlopen. De snede zelf is het probleem niet.',
-        'Wat de procesengineer afweegt: pikken met een goedkope boor op een machine zonder koeling door de spil, of een dure hardmetalen boor die in één keer doorboort maar een machine met hogedrukkoeling vraagt. Bij een paar stuks wint vaak pikken; bij series meestal koeling door de spil.\n\nKijk ook in de spanenbak: lange slierten of blauw verkleurde spanen betekenen dat de afvoer of de koeling tekortschiet.',
+      parts: [
+        {
+          id: 'ld',
+          title: 'De verhouding L/D',
+          teach: [
+            'Het getal dat bij diepe gaten alles bepaalt, is de diepte gedeeld door de diameter: L/D. Een gat van Ø6 en 90 mm diep is 15 × D.\n\nTot zo’n 3 tot 5 × D boort een gewone spiraalboor in één keer door. Daarboven raakt elke spaangroef vol, de spanen lopen vast, de punt wordt heet en de boor breekt of loopt scheef. Boven zo’n 10 × D spreken leveranciers van diepboren, met eigen technieken.',
+          ],
+          why: [
+            'Een boor voert spanen af door zijn groeven. Hoe dieper het gat in verhouding tot de diameter, hoe langer die weg, en hoe eerder de groeven volstoppen.',
+          ],
+          simpler: [
+            'Denk aan een milkshake door een rietje. Door een kort, wijd rietje stroomt alles vlot. Is het rietje lang en smal, dan blijft de dikke massa erin steken. Zo lopen de groeven van een boor dicht in een diep, smal gat.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'peck',
+          title: 'Pikken en koeling door de spil',
+          teach: [
+            'Bij pikboren gaat de boor een stukje in, trekt zich terug om de spanen te lossen, en gaat weer verder. In G-code, de taal van het CNC-programma, is dat de boorcyclus G83. Het werkt met gewone boren, maar elke terugtrekking kost tijd.\n\nBij koeling door de spil krijgt een hardmetalen boor met koelkanalen koelvloeistof onder hoge druk door de spil en de boor heen. De vloeistof koelt de punt en spoelt de spanen langs de groeven naar buiten, vaak zonder te pikken.',
+          ],
+          why: [
+            'Terugtrekken haalt de boor uit het gat, zodat de spanen uit de groeven kunnen vallen. Koeling door de spil duwt ze juist onder druk naar buiten, zonder dat de boor hoeft te stoppen.',
+          ],
+          simpler: [
+            'Denk aan een schep in een diep gat in de tuin. Telkens als de schep vol zit, til je hem eruit om de aarde te legen, en dat kost tijd. Met een zuigslang die de aarde meteen wegzuigt, hoef je niet te stoppen.',
+          ],
+          ask: ['r0', 'r2', 'c0'],
+        },
+        {
+          id: 'gun',
+          title: 'Kanonboor en afweging',
+          teach: [
+            'Zulke boren halen volgens leveranciers zo’n 12 tot 30 × D, met eerst een korte boor voor een geleidegat (pilot hole). Nog dieper, of extreem recht, wordt het een kanonboor: een boor met één snijkant en een holle schacht. De koelvloeistof gaat met hoge druk door de schacht en neemt de spanen mee via een groef aan de buitenkant.\n\nDiep boren draait dus om spaanafvoer: de spanen eruit krijgen voordat ze vastlopen. De snede zelf is het probleem niet.',
+            'Wat de procesengineer afweegt: pikken met een goedkope boor op een machine zonder koeling door de spil, of een dure hardmetalen boor die in één keer doorboort maar een machine met hogedrukkoeling vraagt. Bij een paar stuks wint vaak pikken; bij series meestal koeling door de spil.\n\nKijk ook in de spanenbak: lange slierten of blauw verkleurde spanen betekenen dat de afvoer of de koeling tekortschiet.',
+          ],
+          why: [
+            'Een kanonboor heeft maar een snijkant en volgt zijn eigen gat. Vloeistof onder hoge druk gaat door de holle schacht naar de punt en neemt de spanen mee naar buiten via de groef.',
+            'Een goedkope boor met pikken betaalt in tijd per gat. Een dure boor met hogedrukkoeling betaalt vooraf in gereedschap en machine, en wint die tijd terug als er veel stuks zijn.',
+          ],
+          simpler: [
+            'Denk aan iemand die een put boort met een holle buis. Water gaat door de buis omlaag en perst de modder langs de buitenkant omhoog. Zo blijft de bodem schoon, ook als het gat heel diep wordt.',
+            'Denk aan een klusser die zo nu en dan een gat in de muur boort: een goedkope handboor is prima. Een aannemer die voortdurend gaten boort, koopt een duur apparaat dat sneller werkt.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'block',
+          title: 'Een hydraulisch blok',
+          example: {
+            kind: 'faded',
+            text: 'Een hydraulisch blok krijgt per stuk één gat van Ø6 en 90 mm diep (15 × D); 10.000 stuks per jaar. Optie A: een HSS-boor, pikboren in stappen van 6 mm. Aangenomen voedingssnelheid 100 mm/min: 90 / 100 = 0,9 minuut = 54 seconden snijden. Plus 15 keer terugtrekken en weer insteken, elk zo’n 2 seconden: 30 seconden. Samen 84 seconden.\n\nOptie B: een hardmetalen boor met koeling door de spil, op een aangenomen 400 mm/min, zonder pikken. Het korte geleidegat laten we buiten beschouwing.',
+            ask: 'Hoe lang duurt optie B per gat, en hoeveel uur per jaar scheelt het?',
+            reveal: 'B: 90 / 400 = 0,225 minuut = 13,5 seconden. Verschil: 84 − 13,5 = 70,5 seconden per gat; × 10.000 = 705.000 seconden = 196 uur per jaar.\n\nDaar staan tegenover: een duurdere boor, een machine met koeling door de spil of een ombouw, en het geleidegat. Bij 196 uur per jaar is dat meestal snel terugverdiend. Vraag wel of de machine die druk echt haalt aan de boor, en of de koelvloeistof goed gefilterd wordt.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een hydraulisch blok krijgt per stuk één gat van Ø6 en 90 mm diep (15 × D); 10.000 stuks per jaar. Optie A: een HSS-boor, pikboren in stappen van 6 mm. Aangenomen voedingssnelheid 100 mm/min: 90 / 100 = 0,9 minuut = 54 seconden snijden. Plus 15 keer terugtrekken en weer insteken, elk zo’n 2 seconden: 30 seconden. Samen 84 seconden.\n\nOptie B: een hardmetalen boor met koeling door de spil, op een aangenomen 400 mm/min, zonder pikken. Het korte geleidegat laten we buiten beschouwing.',
-        ask: 'Hoe lang duurt optie B per gat, en hoeveel uur per jaar scheelt het?',
-        reveal: 'B: 90 / 400 = 0,225 minuut = 13,5 seconden. Verschil: 84 − 13,5 = 70,5 seconden per gat; × 10.000 = 705.000 seconden = 196 uur per jaar.\n\nDaar staan tegenover: een duurdere boor, een machine met koeling door de spil of een ombouw, en het geleidegat. Bij 196 uur per jaar is dat meestal snel terugverdiend. Vraag wel of de machine die druk echt haalt aan de boor, en of de koelvloeistof goed gefilterd wordt.',
-      },
       said: 'Wat engineers zeggen: “Vijftien keer D met een HSS-boor, dan sta je de hele dag te pikken. Zet er een boor met interne koeling in, dan gaat hij er in één keer doorheen.”',
       recall: [
         {
-          q: 'Een gat is 80 mm diep en wordt geboord met pikken van 5 mm. Elke pik kost 1,5 seconde terugtrekken en weer insteken. Hoeveel seconden kost het pikken samen?',
-          number: 24,
-          tolerance: 0.5,
-          unit: 's',
-          why: '80 / 5 = 16 pikken × 1,5 s = 24 seconden.',
+          q: 'Waarom maakt pikboren een diep gat trager dan boren zonder pikken?',
+          options: ['De boor draait bij het pikken veel langzamer', 'Elke keer terugtrekken en weer insteken kost tijd zonder te snijden', 'De spanen worden bij het pikken dikker en zwaarder', 'Pikken vraagt een zwaardere spil en meer vermogen'],
+          answer: 'Elke keer terugtrekken en weer insteken kost tijd zonder te snijden',
+          why: 'Tijdens elke terugtrekking snijdt de boor niet. Bij een diep gat zijn dat veel pikken, en al die stilstand tikt aan.',
         },
         {
           q: 'Welk getal beslist bij een diep gat over de aanpak?',
@@ -1389,6 +1600,32 @@ export default {
           options: ['Een langere spiraalboor zonder pikken', 'Een kanonboor met hogedrukkoeling', 'Een centreerboor', 'Een ruimer'],
           answer: 'Een kanonboor met hogedrukkoeling',
           why: '40 × D is voorbij wat de meeste spiraalboren halen; een kanonboor is gemaakt voor heel diepe, rechte gaten.',
+        },
+        {
+          q: 'Een klant bestelt een kleine serie met hetzelfde diepe gat, op een machine zonder koeling door de spil. Wat is meestal het slimste?',
+          options: ['Eerst een machine met hogedrukkoeling kopen', 'De HSS-boor zonder pikken in een keer laten doorboren', 'Pikken met een goedkope boor en de extra tijd accepteren', 'De diameter van het gat groter maken'],
+          answer: 'Pikken met een goedkope boor en de extra tijd accepteren',
+          why: 'Bij een kleine serie telt de tijdwinst van dure koeling niet op. Zonder pikken lopen de groeven vol en breekt de boor.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke techniek aan wat hij doet.',
+          kind: 'match',
+          pairs: [
+            ['Pikboren', 'De boor trekt terug om spanen te lossen'],
+            ['Koeling door de spil', 'Vloeistof onder druk spoelt de spanen weg'],
+            ['Kanonboor', 'Een snijkant en een holle schacht voor heel diepe gaten'],
+            ['Geleidegat', 'Een kort gat dat de lange boor in het spoor zet'],
+          ],
+          why: 'Pikken lost de spanen door te stoppen, koeling door de spil spoelt ze weg, een kanonboor is gemaakt voor extreem diep en een geleidegat geeft de boor een goed begin.',
+        },
+        {
+          q: 'Waaraan zie je in de spanenbak dat de spaanafvoer of koeling tekortschiet? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Kleine, losse spanen', 'Lange slierten', 'Glanzende, schone spanen', 'Blauw verkleurde spanen', 'Een grote hoop spanen'],
+          answers: ['Lange slierten', 'Blauw verkleurde spanen'],
+          why: 'Lange slierten laten zien dat de spanen niet breken en blauwe spanen dat het gat te heet is geweest. Losse spaantjes en een hoop zijn normaal.',
         },
       ],
       situation: {
@@ -1413,10 +1650,6 @@ export default {
       id: 'eng.machining.holequality',
       gist: 'Een gat met de goede maat kan op de verkeerde plek zitten; positie is een diameter, dus check of de CMM diameter of straal rapporteert.',
       figure: 'eng.machining.drill',
-      pictures: [
-        { id: 'eng.machining.holequality.position', after: 1, alt: 'Dezelfde verschuiving als afstand en als positie: 0,03 en 0,04 mm is een afstand van 0,05 mm en positie 0,10; een afstand van 0,06 mm is positie 0,12.' },
-        { id: 'eng.machining.holequality.causes', after: 2, alt: 'Oorzaken van een verschoven positie: een boor die wegloopt, een grote uitsteeklengte, een mal die niet goed positioneert, een verkeerde offset en een machine die opwarmt.' },
-      ],
       title: 'Gatkwaliteit: positie en haaksheid',
       pre: [
         {
@@ -1426,26 +1659,88 @@ export default {
           why: 'Pythagoras: √(0,03² + 0,04²) = √0,0025 = 0,05 mm.',
         },
       ],
-      teach: [
-        'Een gat kan de goede maat hebben en toch op de verkeerde plek zitten. Daarvoor heeft de tekening een positietolerantie volgens ISO 1101, de norm voor vorm- en plaatstoleranties: een kader met het teken ⌖, bijvoorbeeld Ø0,1, en de referentievlakken A, B en C (datums): de vlakken waarvandaan je meet.\n\nDe exacte plek staat er als theoretisch exacte maat: een maat in een rechthoekje, zonder eigen tolerantie. De as van het gat moet binnen een cilinder van Ø0,1 rond die exacte plek liggen.',
-        'Een meetmachine (CMM) meet de afwijking in X en Y en rekent de positie uit: 2 × √(dx² + dy²). De factor 2 zit erin omdat de tolerantie een diameter is. Een gat dat 0,03 en 0,04 mm verschoven zit, ligt 0,05 mm van de exacte plek: positie 0,10.\n\nValkuil: sommige rapporten geven de afstand tot de exacte plek (een straal), andere de positie als diameter. Een afstand van 0,06 mm is positie 0,12, dus buiten een tolerantie van Ø0,1.',
-        'Haaksheid zegt of het gat recht staat: de as moet loodrecht op referentievlak A staan, binnen bijvoorbeeld een cilinder van Ø0,05 over de diepte. Een boor die op een schuin of ruw oppervlak begint, kan scheef weglopen.\n\nOorzaken van een verschoven positie: een boor die zonder aanboren wegloopt, een grote uitsteeklengte, een mal die niet goed positioneert, een verkeerde offset (een opgeslagen correctiewaarde), en een machine die opwarmt. Opwarmen herken je doordat alle gaten in de loop van de dag langzaam dezelfde kant op schuiven.',
-        'Wat de manager weegt. Positie meet je op de CMM; bij series vaak ook met een functioneel kaliber aan de lijn: een plaat met pennen op de exacte plekken, waar het deel op moet passen. Een capabel proces gebruikt maar een deel van de tolerantie; dat meet je met Cpk (hoe ruim de spreiding binnen de tolerantie past), uit de module over kwaliteit.\n\nGoede vragen: welk deel van de tolerantie gebruiken we nu? Rapporteert de CMM diameter of straal? Schuiven de gaten mee met de temperatuur van de machine?',
+      parts: [
+        {
+          id: 'tol',
+          title: 'Positietolerantie',
+          teach: [
+            'Een gat kan de goede maat hebben en toch op de verkeerde plek zitten. Daarvoor heeft de tekening een positietolerantie volgens ISO 1101, de norm voor vorm- en plaatstoleranties: een kader met het teken ⌖, bijvoorbeeld Ø0,1, en de referentievlakken A, B en C (datums): de vlakken waarvandaan je meet.\n\nDe exacte plek staat er als theoretisch exacte maat: een maat in een rechthoekje, zonder eigen tolerantie. De as van het gat moet binnen een cilinder van Ø0,1 rond die exacte plek liggen.',
+          ],
+          why: [
+            'De tolerantie legt een cilinder rond de exacte plek en kijkt alleen naar waar de as van het gat loopt. De maat van het gat zelf doet er daarbij niet toe.',
+          ],
+          simpler: [
+            'Denk aan een dartbord. Het maakt niet uit hoe dik de pijl is; alleen telt waar de punt zit ten opzichte van het midden. Een positietolerantie is zo’n cirkel rond het doel, en het hart van het gat moet erin vallen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'calc',
+          title: 'Afstand of positie?',
+          teach: [
+            'Een meetmachine (CMM) meet de afwijking in X en Y en rekent de positie uit: 2 × √(dx² + dy²). De factor 2 zit erin omdat de tolerantie een diameter is. Een gat dat 0,03 en 0,04 mm verschoven zit, ligt 0,05 mm van de exacte plek: positie 0,10.\n\nValkuil: sommige rapporten geven de afstand tot de exacte plek (een straal), andere de positie als diameter. Een afstand van 0,06 mm is positie 0,12, dus buiten een tolerantie van Ø0,1.',
+          ],
+          why: [
+            'De tolerantie is een diameter, de gemeten afwijking is een afstand vanaf het midden. Een afstand is een straal, en een straal is de helft van een diameter. Daarom wordt hij verdubbeld.',
+          ],
+          simpler: [
+            'Denk aan een pannenkoek op een bord. Je meet hoe ver hij van het midden ligt, de straal. Wil je weten hoe breed de cirkel is waarin hij mag liggen, dan moet je die afstand naar beide kanten rekenen.',
+          ],
+          pictures: [
+            { id: 'eng.machining.holequality.position', alt: 'Dezelfde verschuiving als afstand en als positie: 0,03 en 0,04 mm is een afstand van 0,05 mm en positie 0,10; een afstand van 0,06 mm is positie 0,12.' },
+          ],
+          ask: ['r0', 'r3', 'c0'],
+        },
+        {
+          id: 'causes',
+          title: 'Waarom verschuift een gat?',
+          teach: [
+            'Haaksheid zegt of het gat recht staat: de as moet loodrecht op referentievlak A staan, binnen bijvoorbeeld een cilinder van Ø0,05 over de diepte. Een boor die op een schuin of ruw oppervlak begint, kan scheef weglopen.\n\nOorzaken van een verschoven positie: een boor die zonder aanboren wegloopt, een grote uitsteeklengte, een mal die niet goed positioneert, een verkeerde offset (een opgeslagen correctiewaarde), en een machine die opwarmt. Opwarmen herken je doordat alle gaten in de loop van de dag langzaam dezelfde kant op schuiven.',
+          ],
+          why: [
+            'Een boor die op een schuin of ruw oppervlak begint, wijkt af. Warmte laat de machine groeien, dus alle gaten schuiven in de loop van de werkdag dezelfde kant op.',
+          ],
+          simpler: [
+            'Denk aan een stalen brug in de zon. Hij wordt warm en wordt langer, waardoor het uiteinde langzaam opschuift. Zo schuiven de gaten mee met een machine die opwarmt.',
+          ],
+          pictures: [
+            { id: 'eng.machining.holequality.causes', alt: 'Oorzaken van een verschoven positie: een boor die wegloopt, een grote uitsteeklengte, een mal die niet goed positioneert, een verkeerde offset en een machine die opwarmt.' },
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'manager',
+          title: 'Wat de manager vraagt',
+          teach: [
+            'Wat de manager weegt. Positie meet je op de CMM; bij series vaak ook met een functioneel kaliber aan de lijn: een plaat met pennen op de exacte plekken, waar het deel op moet passen. Een capabel proces gebruikt maar een deel van de tolerantie; dat meet je met Cpk (hoe ruim de spreiding binnen de tolerantie past), uit de module over kwaliteit.\n\nGoede vragen: welk deel van de tolerantie gebruiken we nu? Rapporteert de CMM diameter of straal? Schuiven de gaten mee met de temperatuur van de machine?',
+          ],
+          why: [
+            'Een functioneel kaliber toont of het deel past, een CMM laat zien hoeveel van de tolerantie al op is. Met die twee antwoorden weet je of het proces ruimte heeft of op de rand zit.',
+          ],
+          simpler: [
+            'Denk aan de incheckbalie van een luchthaven. Een maatbak laat zien of een tas past; de weegschaal laat zien hoe dicht je bij de grens zit. Zo vullen kaliber en meetmachine elkaar aan.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'pump',
+          title: 'Een pompdeksel',
+          example: {
+            kind: 'faded',
+            text: 'Een pompdeksel heeft vier boutgaten met positie Ø0,1 ten opzichte van A, B en C. De CMM meet bij gat 3: dx = 0,024 mm en dy = 0,032 mm.\n\nIn de ochtend lagen alle gaten binnen een positie van 0,03. In de middag schuiven ze allemaal dezelfde kant op.',
+            ask: 'Wat is de positie van gat 3, welk deel van de tolerantie is dat, en wat zegt het patroon?',
+            reveal: '√(0,024² + 0,032²) = √(0,000576 + 0,001024) = √0,0016 = 0,04 mm van de exacte plek; positie 2 × 0,04 = 0,08. Nog goed, maar 80% van de tolerantie is op.\n\nAlle gaten die in de loop van de dag dezelfde kant op schuiven, wijzen naar warmte: de machine groeit als hij opwarmt. Vraag of er een opwarmprogramma draait, of de machine thermisch compenseert, en of een tastermeting, waarbij de machine het werkstuk met een taster aanraakt, het nulpunt tussendoor kan bijstellen.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een pompdeksel heeft vier boutgaten met positie Ø0,1 ten opzichte van A, B en C. De CMM meet bij gat 3: dx = 0,024 mm en dy = 0,032 mm.\n\nIn de ochtend lagen alle gaten binnen een positie van 0,03. In de middag schuiven ze allemaal dezelfde kant op.',
-        ask: 'Wat is de positie van gat 3, welk deel van de tolerantie is dat, en wat zegt het patroon?',
-        reveal: '√(0,024² + 0,032²) = √(0,000576 + 0,001024) = √0,0016 = 0,04 mm van de exacte plek; positie 2 × 0,04 = 0,08. Nog goed, maar 80% van de tolerantie is op.\n\nAlle gaten die in de loop van de dag dezelfde kant op schuiven, wijzen naar warmte: de machine groeit als hij opwarmt. Vraag of er een opwarmprogramma draait, of de machine thermisch compenseert, en of een tastermeting, waarbij de machine het werkstuk met een taster aanraakt, het nulpunt tussendoor kan bijstellen.',
-      },
       said: 'Wat engineers zeggen: “Maat is goed, positie niet. ’s Middags lopen ze allemaal twee honderdsten naar rechts; dat is de machine die warm wordt.”',
       recall: [
         {
-          q: 'De CMM meet een gat op dx = 0,03 mm en dy = 0,04 mm. Wat is de positie, als diameter, in mm?',
-          number: 0.1,
-          tolerance: 0.002,
-          unit: 'mm',
-          why: '2 × √(0,03² + 0,04²) = 2 × 0,05 = 0,10 mm.',
+          q: 'Waarom wordt de afstand van het gat tot de exacte plek verdubbeld om de positie te krijgen?',
+          options: ['De afstand is een straal, terwijl de tolerantie een diameter is', 'De CMM meet maar de helft van het gat zelf', 'Een dubbele meting is veiliger voor de positie van het gat', 'Een boor wijkt aan twee kanten af, dus de positie loopt dubbel op'],
+          answer: 'De afstand is een straal, terwijl de tolerantie een diameter is',
+          why: 'De gemeten afstand loopt van het midden naar het hart van het gat, een straal. Positie wordt als diameter gegeven, dus 2 × de afstand.',
         },
         {
           q: 'Wat betekent een positietolerantie van Ø0,1?',
@@ -1464,6 +1759,33 @@ export default {
           options: ['Goed, 0,06 is kleiner dan 0,1', 'Goed, positie telt niet bij boutgaten', 'Dat kun je niet zeggen zonder de maat', 'Fout: als diameter is dat 0,12, meer dan 0,1'],
           answer: 'Fout: als diameter is dat 0,12, meer dan 0,1',
           why: 'De positie is 2 × de afstand: 2 × 0,06 = 0,12, buiten Ø0,1.',
+        },
+        {
+          q: 'Een gat zit net buiten de positietolerantie. Welke vraag levert de manager het meeste op?',
+          options: ['Wie heeft de boor van dit gat het laatst geslepen?', 'Waarom is de positietolerantie niet gewoon veel groter?', 'Wat kost een nieuwe CMM voor de meting van de positie?', 'Welk deel van de tolerantie gebruiken we, en schuiven de gaten mee met de warmte?'],
+          answer: 'Welk deel van de tolerantie gebruiken we, en schuiven de gaten mee met de warmte?',
+          why: 'Die vraag wijst naar de ruimte in het proces en naar warmte als oorzaak. De andere vragen zoeken een schuldige of een andere tolerantie, maar lossen de oorzaak niet op.',
+        },
+        {
+          q: 'Een nieuwe leverancier levert CMM-rapporten waarin elk gat precies de helft is van wat jouw eigen meting geeft. Wat is de waarschijnlijkste verklaring?',
+          options: ['Zijn machine is tweemaal zo nauwkeurig als de jouwe in het boren van gaten', 'Zijn rapport toont de afstand tot de exacte plek, het jouwe de positie als diameter', 'Hij boort de gaten op een andere plek dan op de tekening staat', 'Zijn tekening heeft een andere maat voor de gaten in het rapport'],
+          answer: 'Zijn rapport toont de afstand tot de exacte plek, het jouwe de positie als diameter',
+          why: 'Een afstand is een straal en de positie een diameter, dus de helft van de positie. Controleer dus altijd wat het rapport rapporteert.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen om de positie van een gat te bepalen in de goede volgorde.',
+          kind: 'order',
+          items: ['Meet de afwijking in X en in Y', 'Bereken de afstand tot de exacte plek', 'Verdubbel de afstand tot een diameter', 'Vergelijk met de positietolerantie'],
+          why: 'Eerst meet je dx en dy, daaruit volgt de afstand, die verdubbel je tot de positie en dan leg je hem naast de tolerantie.',
+        },
+        {
+          q: 'Wat kan de positie van een gat laten verschuiven? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een boor die wegloopt', 'Een grote uitsteeklengte', 'Een te strakke positietolerantie op de tekening', 'Een verkeerde offset', 'Een mal die niet goed positioneert'],
+          answers: ['Een boor die wegloopt', 'Een grote uitsteeklengte', 'Een verkeerde offset', 'Een mal die niet goed positioneert'],
+          why: 'Wegloop, uitsteeklengte, offsets en een slechte mal verschuiven allemaal het hart van het gat. De dikte van een tekeningslijn doet niets op de machine.',
         },
       ],
       situation: {

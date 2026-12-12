@@ -1207,24 +1207,81 @@ export default {
           why: 'Spindle speed is inversely proportional to diameter: a drill four times thinner must spin four times as fast to reach the same cutting speed at its outside.',
         },
       ],
-      teach: [
-        'Almost every part has holes: for bolts, pins, oil or cables. The standard tool is the twist drill: a bar with two cutting edges at the tip and two grooves that spiral around it. Along each flute the chips twist their way out.\n\nThe tip is a cone. The angle of that cone is the point angle: on ordinary high-speed steel (HSS) drills it is 118°. Drills of carbide, a much harder tool material, cost more, but drill much faster.',
-        'A drill that starts on a flat surface slides a fraction sideways before it bites. That is called drill wander. So you first make a short dimple with a centre drill: a short, stiff drill with a broad tip. The twist drill then finds its place.\n\nOn CNC machines a spot drill is often used for this; the idea is the same.',
-        'Spindle speed works as in turning: n = Vc × 1,000 / (π × D), with Vc the cutting speed in m/min and D the diameter in mm. An HSS drill runs at about 20 to 30 m/min in mild steel, a carbide drill at about 80 to 120.\n\nAn Ø8 HSS drill at 25 m/min: 25,000 / (π × 8) = 25,000 / 25.1 = 995 rpm. Leave one speed set for all drills, and you burn the thick ones and let the thin ones rub.',
-        'A hole is not just a hole. On a drawing it can be a through hole or a blind hole, with a bottom. It can be a hole for a thread, or a fitted hole for a pin, with a tolerance of a few hundredths.\n\nA drilled hole is cheap but not precise: a few hundredths oversize, and its position shifts a little. Anything tighter needs a second tool afterwards. So always read what the drawing says next to the hole.',
+      parts: [
+        {
+          id: 'drill',
+          title: 'The twist drill',
+          teach: [
+            'Almost every part has holes: for bolts, pins, oil or cables. The standard tool is the twist drill: a bar with two cutting edges at the tip and two grooves that spiral around it. Along each flute the chips twist their way out.\n\nThe tip is a cone. The angle of that cone is the point angle: on ordinary high-speed steel (HSS) drills it is 118°. Drills of carbide, a much harder tool material, cost more, but drill much faster.',
+          ],
+          why: [
+            'Two cutting edges on the tip cut together in a cone shape, and the spirals carry the chips out. That makes the drill a complete tool for a round hole.',
+          ],
+          simpler: [
+            'Think of a corkscrew. The turning spiral screws into the cork and brings the bored material up along the grooves. A twist drill works like this, with cutting edges at the tip.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'walk',
+          title: 'Centre drilling against wandering',
+          teach: [
+            'A drill that starts on a flat surface slides a fraction sideways before it bites. That is called drill wander. So you first make a short dimple with a centre drill: a short, stiff drill with a broad tip. The twist drill then finds its place.\n\nOn CNC machines a spot drill is often used for this; the idea is the same.',
+          ],
+          why: [
+            'On a flat surface the tip has no grip and slides sideways before it bites. A small dimple gives the tip a place to settle.',
+          ],
+          simpler: [
+            'Think of a walking stick on smooth tiles. Without grip the tip slides away; placed in a dip between the tiles it stays put. A spot drill gives the drill grip in the same way.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'rpm',
+          title: 'Spindle speed per diameter',
+          teach: [
+            'Spindle speed works as in turning: n = Vc × 1,000 / (π × D), with Vc the cutting speed in m/min and D the diameter in mm. An HSS drill runs at about 20 to 30 m/min in mild steel, a carbide drill at about 80 to 120.\n\nAn Ø8 HSS drill at 25 m/min: 25,000 / (π × 8) = 25,000 / 25.1 = 995 rpm. Leave one speed set for all drills, and you burn the thick ones and let the thin ones rub.',
+          ],
+          why: [
+            'A thick drill has a bigger circumference, so at the same spindle speed it cuts much faster. Leave the speed alone and the thick drill gets too hot while the thin one runs too slow.',
+          ],
+          simpler: [
+            'Think of a ceiling fan. At the same turning speed the tip of a blade rushes through the air much faster than the part near the axle. A wide drill is such a blade tip: it cuts faster and gets too hot.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'holes',
+          title: 'Kinds of holes',
+          teach: [
+            'A hole is not just a hole. On a drawing it can be a through hole or a blind hole, with a bottom. It can be a hole for a thread, or a fitted hole for a pin, with a tolerance of a few hundredths.\n\nA drilled hole is cheap but not precise: a few hundredths oversize, and its position shifts a little. Anything tighter needs a second tool afterwards. So always read what the drawing says next to the hole.',
+          ],
+          why: [
+            'A drill never cuts perfectly round and straight: the tip and the cutting edges deviate a fraction. That makes a drilled hole a bit too big and not exactly in place, so tight fits need a second tool.',
+          ],
+          simpler: [
+            'Think of trousers that are cut roughly to length in the shop. They are never quite right, so the tailor hems them to size. A drilled hole is roughly on size, and a follow-up step makes it exact.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'plate',
+          title: 'Four holes in a plate',
+          example: {
+            kind: 'worked',
+            text: 'A steel plate gets four Ø8 through holes for bolts, 20 mm deep, on a machining centre.\n\nStep 1: spot with a spot drill, a few seconds per hole. Step 2: drill with an Ø8 HSS twist drill at 25 m/min: 995 rpm. At a feed of 0.15 mm/rev, assumed from the drill supplier’s table, the feed rate is 0.15 × 995 = 149 mm/min. So 20 / 149 = 0.13 minutes: about 8 seconds per hole.\n\nWith a carbide drill at 100 m/min and the same feed: 3,980 rpm, 597 mm/min, 2 seconds per hole. Four times faster, but the drill costs a lot more.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A steel plate gets four Ø8 through holes for bolts, 20 mm deep, on a machining centre.\n\nStep 1: spot with a spot drill, a few seconds per hole. Step 2: drill with an Ø8 HSS twist drill at 25 m/min: 995 rpm. At a feed of 0.15 mm/rev, assumed from the drill supplier’s table, the feed rate is 0.15 × 995 = 149 mm/min. So 20 / 149 = 0.13 minutes: about 8 seconds per hole.\n\nWith a carbide drill at 100 m/min and the same feed: 3,980 rpm, 597 mm/min, 2 seconds per hole. Four times faster, but the drill costs a lot more.',
-      },
       said: 'What engineers say: “Spot it first, or it’ll wander. And don’t run those eights at the same revs as the threes, you’ll burn them.”',
       recall: [
         {
-          q: 'An Ø10 HSS drill runs at a cutting speed of 25 m/min. What is the spindle speed, in rpm?',
-          number: 796,
-          tolerance: 5,
-          unit: 'rpm',
-          why: '25 × 1,000 / (π × 10) = 25,000 / 31.4 = 796 rpm.',
+          q: 'You drill with small and large drills and leave one spindle speed on for all of them. What happens?',
+          options: ['The thick drill burns and the thin one scrapes', 'The thin drill burns and the thick one scrapes', 'The drills cut equally fast, the diameter does not matter', 'The drill shank gets warm, the cutting edges stay cool'],
+          answer: 'The thick drill burns and the thin one scrapes',
+          why: 'A thick drill has a bigger circumference and cuts much faster at the same spindle speed, so it gets too hot. A thin drill then cuts too slowly and scrapes.',
         },
         {
           q: 'Why do you use a centre drill or spot drill before drilling?',
@@ -1243,6 +1300,31 @@ export default {
           options: ['Yes, an Ø10 drill makes exactly Ø10', 'Yes, as long as you drill slowly', 'No, such a hole must always be ground', 'No, a drilled hole is too inaccurate; a second operation follows, such as reaming'],
           answer: 'No, a drilled hole is too inaccurate; a second operation follows, such as reaming',
           why: 'A drilled hole comes out a few hundredths oversize, more than the whole 0.015 mm tolerance.',
+        },
+        {
+          q: 'One order has just a few holes, another thousands. Why does an expensive carbide drill pay off sooner on the big order?',
+          options: ['Because carbide drills much more accurately than HSS', 'The time saved per hole adds up over many holes against the higher price of the drill', 'Because HSS is no longer allowed on big orders', 'Because carbide needs no centre drill or spot drill'],
+          answer: 'The time saved per hole adds up over many holes against the higher price of the drill',
+          why: 'A carbide drill is expensive but drills much faster. With a few holes you do not earn the price back, with thousands you do.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Twist drill', 'Two cutting edges at the tip and spiral grooves'],
+            ['Point angle', 'The angle of the cone-shaped tip'],
+            ['Walking', 'The drill slides sideways before it bites'],
+            ['Centre drill', 'A short, stiff drill for a starting dimple'],
+          ],
+          why: 'The twist drill cuts with its tip, the point angle is the angle of that tip, walking is the slide before biting and the centre drill makes the dimple that prevents it.',
+        },
+        {
+          q: 'Put the steps for making an ordinary bolt hole in order.',
+          kind: 'order',
+          items: ['Make a starting dimple with a spot drill', 'Drill the hole with the twist drill', 'If needed, make the hole accurate with a second tool'],
+          why: 'First the dimple so the drill does not walk, then drilling, and only if the drawing asks for a tight tolerance does a second tool follow.',
         },
       ],
       situation: {
@@ -1279,16 +1361,74 @@ export default {
           why: 'H7 is a tolerance class from the ISO 286 standard. At Ø10 it means: no smaller than 10.000 and no larger than 10.015 mm.',
         },
       ],
-      teach: [
-        'A fitted hole gets a tolerance written as a letter and a number, following the ISO 286 standard. H7 is the most used for holes: the H says the hole may never be smaller than the nominal size (the plain size on the drawing), the 7 how wide the band is. At Ø10 that is 0 to +0.015 mm, at Ø40 0 to +0.025 mm.\n\nThe shaft or pin that goes in has a code like that too. Together they are called a fit.',
-        'The fit decides how it feels. H7/g6 is a clearance fit: the pin slides in. H7/p6 is an interference fit: the pin is slightly thicker than the hole, has to be pressed in and then stays put.\n\nAt the machine you often check an H7 hole with a go/no-go gauge: one pin must go in, the other must not. No number to read, so fast and hard to get wrong.',
-        'Reaming. For an H7 hole you drill slightly undersize and a reamer takes off the last 0.1 to 0.3 mm on the diameter. For Ø10 H7: drill Ø9.8, ream Ø10.\n\nBoring. Larger fitted holes, like Ø40 H7 for a bearing, are made with a boring head: a tool with one adjustable cutting edge that opens up the pre-drilled hole. The edge can be set to a few microns (thousandths of a millimetre).',
-        'Tapping. For a thread you first drill the tap drill hole: the screw size minus the pitch, the distance between two threads. For M8, with a pitch of 1.25 mm, that is 8 − 1.25 = 6.75, and in practice a 6.8 drill.\n\nThen a tap cuts the thread. Taps break easily, especially in a blind hole where the chips cannot get out. A broken tap in an almost finished part often means scrap.',
+      parts: [
+        {
+          id: 'h7',
+          title: 'The H7 tolerance',
+          teach: [
+            'A fitted hole gets a tolerance written as a letter and a number, following the ISO 286 standard. H7 is the most used for holes: the H says the hole may never be smaller than the nominal size (the plain size on the drawing), the 7 how wide the band is. At Ø10 that is 0 to +0.015 mm, at Ø40 0 to +0.025 mm.\n\nThe shaft or pin that goes in has a code like that too. Together they are called a fit.',
+          ],
+          why: [
+            'A pin and a hole have to fit together, and that only works with agreements about how large each may be. The letter says where the band starts and the number how wide it is.',
+          ],
+          simpler: [
+            'Think of a letterbox and a letter. The slot has to be at least as big as the letter, but not much bigger. The tolerance of a hole gives the lower limit and the width of the margin in the same way.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'fit',
+          title: 'Fits and gauges',
+          teach: [
+            'The fit decides how it feels. H7/g6 is a clearance fit: the pin slides in. H7/p6 is an interference fit: the pin is slightly thicker than the hole, has to be pressed in and then stays put.\n\nAt the machine you often check an H7 hole with a go/no-go gauge: one pin must go in, the other must not. No number to read, so fast and hard to get wrong.',
+          ],
+          why: [
+            'Whether a pin slides or sticks depends on whether it is smaller or bigger than the hole. A gauge tests that without measuring: if one pin goes in and the other does not, the size is inside the band.',
+          ],
+          simpler: [
+            'Think of a key and a lock. If the key just fits, it turns smoothly; if it is too thick, you have to force it. A gauge is such a key: if it fits, the hole is within size.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'ream',
+          title: 'Reaming and boring',
+          teach: [
+            'Reaming. For an H7 hole you drill slightly undersize and a reamer takes off the last 0.1 to 0.3 mm on the diameter. For Ø10 H7: drill Ø9.8, ream Ø10.\n\nBoring. Larger fitted holes, like Ø40 H7 for a bearing, are made with a boring head: a tool with one adjustable cutting edge that opens up the pre-drilled hole. The edge can be set to a few microns (thousandths of a millimetre).',
+          ],
+          why: [
+            'A drill makes the hole too big and a bit rough, so you leave a few tenths for a tool that only finishes. A reamer cuts off that last layer lightly and evenly.',
+          ],
+          simpler: [
+            'Think of a sandbox. You scoop the sand away roughly, and then you level the last layer smooth with a straight edge. The drill does the rough work and the reamer takes off the last layer.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'tap',
+          title: 'Tapping threads',
+          teach: [
+            'Tapping. For a thread you first drill the tap drill hole: the screw size minus the pitch, the distance between two threads. For M8, with a pitch of 1.25 mm, that is 8 − 1.25 = 6.75, and in practice a 6.8 drill.\n\nThen a tap cuts the thread. Taps break easily, especially in a blind hole where the chips cannot get out. A broken tap in an almost finished part often means scrap.',
+          ],
+          why: [
+            'A tap cuts a thread by removing material. The tap drill hole therefore has to be the size of the core of the screw, otherwise too much or too little material is left for the thread.',
+          ],
+          simpler: [
+            'Think of a screw in a wall plug. If the drilled hole is too big the plug sits loose; if it is too small you cannot get the plug in and it breaks. The hole for the thread has to fit just right.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'plate',
+          title: 'Dowel holes and tapped holes',
+          example: {
+            kind: 'worked',
+            text: 'A steel plate gets two Ø10 H7 dowel holes, for pins that put the plate exactly in place, and four M8 threaded holes.\n\nDowel holes: spot, drill Ø9.8, ream Ø10 H7. The hole must measure between 10.000 and 10.015 mm. The reamer takes 0.2 mm off the diameter, within the 0.1 to 0.3 that suppliers advise.\n\nThreaded holes: spot, tap drill hole Ø6.8, tap M8. Checks: a go/no-go pin Ø10 H7 for the dowel holes, a thread gauge for the M8. Five tools for six holes.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A steel plate gets two Ø10 H7 dowel holes, for pins that put the plate exactly in place, and four M8 threaded holes.\n\nDowel holes: spot, drill Ø9.8, ream Ø10 H7. The hole must measure between 10.000 and 10.015 mm. The reamer takes 0.2 mm off the diameter, within the 0.1 to 0.3 that suppliers advise.\n\nThreaded holes: spot, tap drill hole Ø6.8, tap M8. Checks: a go/no-go pin Ø10 H7 for the dowel holes, a thread gauge for the M8. Five tools for six holes.',
-      },
       said: 'What engineers say: “Drill it at nine-eight and ream it, then you’re right in the middle of the H7. Straight in with a ten-millimetre drill and you’re a few hundredths over.”',
       recall: [
         {
@@ -1299,11 +1439,10 @@ export default {
           why: '10 − 1.5 = 8.5 mm.',
         },
         {
-          q: 'An Ø10 H7 hole may not be smaller than 10.000 mm. What is the largest size allowed, in mm?',
-          number: 10.015,
-          tolerance: 0.001,
-          unit: 'mm',
-          why: 'H7 at Ø10 is 0 to +0.015 mm, so at most 10.015 mm.',
+          q: 'A hole Ø10 H7 measures 9.995 mm. Is that allowed?',
+          options: ['Yes, because that is within a hundredth of the size', 'Yes, because H7 gives a band around the nominal size', 'No, because H means the hole may never be smaller than the nominal size', 'No, because H7 only allows a smaller hole'],
+          answer: 'No, because H means the hole may never be smaller than the nominal size',
+          why: 'The H in H7 says the hole may never be smaller than the nominal size. So the band only goes upward, from 10.000 to 10.015 mm.',
         },
         {
           q: 'How do you make an Ø40 H7 fitted hole for a bearing in a housing?',
@@ -1316,6 +1455,32 @@ export default {
           options: ['A kind of drill', 'The depth of a hole', 'The combination of hole and shaft tolerances, which decides whether the part slides or stays put', 'A measuring instrument'],
           answer: 'The combination of hole and shaft tolerances, which decides whether the part slides or stays put',
           why: 'H7/g6 slides, H7/p6 has to be pressed in. The two codes together make the fit.',
+        },
+        {
+          q: 'An H7 hole of Ø20 has to be made. Why do you drill slightly under Ø20?',
+          options: ['Because a Ø20 drill does not fit in the magazine', 'Because the hole would otherwise end up too small', 'Because the drill would otherwise get too hot', 'Because the reamer then takes off the last 0.1 to 0.3 mm on the diameter'],
+          answer: 'Because the reamer then takes off the last 0.1 to 0.3 mm on the diameter',
+          why: 'A drill makes the hole a few hundredths too big. Drill slightly under and the reamer takes off the last tenths, so the hole comes out right on size.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each code or term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['H7', 'A hole that may not be smaller than the nominal size'],
+            ['g6', 'A clearance fit: the pin slides in'],
+            ['p6', 'An interference fit: the pin has to be pressed in'],
+            ['Go/no-go gauge', 'One pin must go in, the other must not'],
+          ],
+          why: 'H7 is the hole tolerance, g6 gives clearance, p6 gives an interference fit and the gauge tests without measuring whether the hole is inside the band.',
+        },
+        {
+          q: 'What can go wrong when tapping in a blind hole? Choose all that apply.',
+          kind: 'all',
+          options: ['The tap breaks', 'The tap drill hole becomes too big because of the tap', 'The chips cannot get out', 'An almost finished part is scrapped', 'The pitch of the thread changes'],
+          answers: ['The tap breaks', 'The chips cannot get out', 'An almost finished part is scrapped'],
+          why: 'Taps break easily, especially in a blind hole where the chips cannot get out, and a broken tap in an almost finished part often means scrap. The tap drill hole and the pitch do not change from tapping.',
         },
       ],
       situation: {
@@ -1351,26 +1516,72 @@ export default {
           why: '20 / 2 = 10 × D against 20 / 20 = 1 × D. The ratio of depth to diameter decides, not the depth itself.',
         },
       ],
-      teach: [
-        'The number that decides everything in deep holes is depth divided by diameter: L/D. A hole of Ø6 and 90 mm deep is 15 × D.\n\nUp to about 3 to 5 × D an ordinary twist drill goes through in one go. Beyond that each flute fills up, the chips jam, the tip gets hot and the drill breaks or runs crooked. Above about 10 × D suppliers speak of deep-hole drilling, with its own techniques.',
-        'In peck drilling the drill goes in a little way, pulls back to clear the chips, and goes on. In G-code, the language of the CNC program, that is the drilling cycle G83. It works with ordinary drills, but every retract costs time.\n\nWith through-spindle coolant a carbide drill with coolant channels gets coolant at high pressure through the spindle and the drill. The fluid cools the tip and flushes the chips out along the flutes, often without pecking.',
-        'Such drills reach about 12 to 30 × D according to suppliers, with a short drill making a pilot hole first. Deeper still, or extremely straight, it becomes a gun drill: a drill with one cutting edge and a hollow shank. Coolant goes through the shank at high pressure and carries the chips out along a groove on the outside.\n\nSo deep drilling is about chip evacuation: getting the chips out before they jam. The cut itself is not the problem.',
-        'What the process engineer weighs: pecking with a cheap drill on a machine without through-spindle coolant, or an expensive carbide drill that goes through in one go but needs a machine with high-pressure coolant. For a few parts pecking often wins; for series, through-spindle coolant usually does.\n\nAlso look in the chip bin: long strings or blue-coloured chips mean the evacuation or the cooling falls short.',
+      parts: [
+        {
+          id: 'ld',
+          title: 'The L/D ratio',
+          teach: [
+            'The number that decides everything in deep holes is depth divided by diameter: L/D. A hole of Ø6 and 90 mm deep is 15 × D.\n\nUp to about 3 to 5 × D an ordinary twist drill goes through in one go. Beyond that each flute fills up, the chips jam, the tip gets hot and the drill breaks or runs crooked. Above about 10 × D suppliers speak of deep-hole drilling, with its own techniques.',
+          ],
+          why: [
+            'A drill carries chips away through its flutes. The deeper the hole compared with its diameter, the longer that path, and the sooner the flutes clog.',
+          ],
+          simpler: [
+            'Think of a milkshake through a straw. Through a short, wide straw everything flows easily. If the straw is long and narrow, the thick mixture gets stuck inside. The flutes of a drill clog in the same way in a deep, narrow hole.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'peck',
+          title: 'Pecking and through-spindle coolant',
+          teach: [
+            'In peck drilling the drill goes in a little way, pulls back to clear the chips, and goes on. In G-code, the language of the CNC program, that is the drilling cycle G83. It works with ordinary drills, but every retract costs time.\n\nWith through-spindle coolant a carbide drill with coolant channels gets coolant at high pressure through the spindle and the drill. The fluid cools the tip and flushes the chips out along the flutes, often without pecking.',
+          ],
+          why: [
+            'Retracting takes the drill out of the hole, so the chips can fall out of the flutes. Through-spindle coolant instead pushes them out under pressure, without the drill having to stop.',
+          ],
+          simpler: [
+            'Think of a spade in a deep hole in the garden. Each time the spade is full, you lift it out to empty the earth, and that takes time. With a suction hose that sucks the earth away straight away, you do not have to stop.',
+          ],
+          ask: ['r0', 'r2', 'c0'],
+        },
+        {
+          id: 'gun',
+          title: 'Gun drill and trade-off',
+          teach: [
+            'Such drills reach about 12 to 30 × D according to suppliers, with a short drill making a pilot hole first. Deeper still, or extremely straight, it becomes a gun drill: a drill with one cutting edge and a hollow shank. Coolant goes through the shank at high pressure and carries the chips out along a groove on the outside.\n\nSo deep drilling is about chip evacuation: getting the chips out before they jam. The cut itself is not the problem.',
+            'What the process engineer weighs: pecking with a cheap drill on a machine without through-spindle coolant, or an expensive carbide drill that goes through in one go but needs a machine with high-pressure coolant. For a few parts pecking often wins; for series, through-spindle coolant usually does.\n\nAlso look in the chip bin: long strings or blue-coloured chips mean the evacuation or the cooling falls short.',
+          ],
+          why: [
+            'A gun drill has just a cutting edge and follows its own hole. Fluid at high pressure goes through the hollow shaft to the tip and carries the chips out through the groove.',
+            'A cheap drill with pecking pays in time per hole. An expensive drill with high-pressure coolant pays up front in tooling and machine, and earns that time back when there are many parts.',
+          ],
+          simpler: [
+            'Think of someone drilling a well with a hollow pipe. Water goes down the pipe and presses the mud up along the outside. So the bottom stays clean, even when the hole gets very deep.',
+            'Think of a handyman who drills a hole in a wall now and then: a cheap hand drill is fine. A contractor who drills holes all the time buys an expensive tool that works faster.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'block',
+          title: 'A hydraulic block',
+          example: {
+            kind: 'faded',
+            text: 'A hydraulic block gets one hole of Ø6 and 90 mm deep per part (15 × D); 10,000 parts a year. Option A: an HSS drill, peck drilling in steps of 6 mm. Assumed feed rate 100 mm/min: 90 / 100 = 0.9 minutes = 54 seconds of cutting. Plus 15 retracts and re-entries, about 2 seconds each: 30 seconds. Total 84 seconds.\n\nOption B: a carbide drill with through-spindle coolant, at an assumed 400 mm/min, without pecking. We leave the short pilot hole out of it.',
+            ask: 'How long does option B take per hole, and how many hours a year does it save?',
+            reveal: 'B: 90 / 400 = 0.225 minutes = 13.5 seconds. Difference: 84 − 13.5 = 70.5 seconds per hole; × 10,000 = 705,000 seconds = 196 hours a year.\n\nAgainst that: a more expensive drill, a machine with through-spindle coolant or a retrofit, and the pilot hole. At 196 hours a year that usually pays back quickly. Do ask whether the machine really delivers that pressure at the drill, and whether the coolant is filtered well.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A hydraulic block gets one hole of Ø6 and 90 mm deep per part (15 × D); 10,000 parts a year. Option A: an HSS drill, peck drilling in steps of 6 mm. Assumed feed rate 100 mm/min: 90 / 100 = 0.9 minutes = 54 seconds of cutting. Plus 15 retracts and re-entries, about 2 seconds each: 30 seconds. Total 84 seconds.\n\nOption B: a carbide drill with through-spindle coolant, at an assumed 400 mm/min, without pecking. We leave the short pilot hole out of it.',
-        ask: 'How long does option B take per hole, and how many hours a year does it save?',
-        reveal: 'B: 90 / 400 = 0.225 minutes = 13.5 seconds. Difference: 84 − 13.5 = 70.5 seconds per hole; × 10,000 = 705,000 seconds = 196 hours a year.\n\nAgainst that: a more expensive drill, a machine with through-spindle coolant or a retrofit, and the pilot hole. At 196 hours a year that usually pays back quickly. Do ask whether the machine really delivers that pressure at the drill, and whether the coolant is filtered well.',
-      },
       said: 'What engineers say: “Fifteen times D with an HSS drill and you’re pecking all day. Put in a drill with internal coolant and it goes straight through in one go.”',
       recall: [
         {
-          q: 'A hole is 80 mm deep and is drilled with pecks of 5 mm. Each peck costs 1.5 seconds to retract and re-enter. How many seconds does the pecking cost in total?',
-          number: 24,
-          tolerance: 0.5,
-          unit: 's',
-          why: '80 / 5 = 16 pecks × 1.5 s = 24 seconds.',
+          q: 'Why does pecking make a deep hole slower than drilling without pecking?',
+          options: ['The drill turns much slower when pecking', 'Every retraction and re-entry costs time without cutting', 'The chips get thicker and heavier when pecking', 'Pecking needs a heavier spindle and more power'],
+          answer: 'Every retraction and re-entry costs time without cutting',
+          why: 'During every retraction the drill does not cut. A deep hole needs many pecks, and all that standing still adds up.',
         },
         {
           q: 'Which number decides the approach for a deep hole?',
@@ -1389,6 +1600,32 @@ export default {
           options: ['A longer twist drill without pecking', 'A gun drill with high-pressure coolant', 'A centre drill', 'A reamer'],
           answer: 'A gun drill with high-pressure coolant',
           why: '40 × D is beyond what most twist drills reach; a gun drill is made for very deep, straight holes.',
+        },
+        {
+          q: 'A customer orders a small series with the same deep hole, on a machine without through-spindle coolant. What is usually the smartest move?',
+          options: ['Buy a machine with high-pressure coolant first', 'Let the HSS drill go through in one go without pecking', 'Peck with a cheap drill and accept the extra time', 'Make the diameter of the hole bigger'],
+          answer: 'Peck with a cheap drill and accept the extra time',
+          why: 'With a small series the time saved by expensive coolant does not add up. Without pecking the flutes fill up and the drill breaks.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each technique to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Pecking', 'The drill retracts to clear chips'],
+            ['Through-spindle coolant', 'Pressurised fluid flushes the chips away'],
+            ['Gun drill', 'A single edge and a hollow shaft for very deep holes'],
+            ['Pilot hole', 'A short hole that puts the long drill on track'],
+          ],
+          why: 'Pecking clears the chips by stopping, through-spindle coolant flushes them away, a gun drill is made for extreme depth and a pilot hole gives the drill a good start.',
+        },
+        {
+          q: 'What tells you in the chip bin that chip clearing or cooling falls short? Choose all that apply.',
+          kind: 'all',
+          options: ['Small, loose chips', 'Long strings', 'Shiny, clean chips', 'Blue-coloured chips', 'A large pile of chips'],
+          answers: ['Long strings', 'Blue-coloured chips'],
+          why: 'Long strings show that the chips do not break and blue chips that the hole ran too hot. Small loose chips and a pile are normal.',
         },
       ],
       situation: {
@@ -1413,10 +1650,6 @@ export default {
       id: 'eng.machining.holequality',
       gist: 'A hole of the right size can sit in the wrong place; position is a diameter, so check whether the CMM reports diameter or radius.',
       figure: 'eng.machining.drill',
-      pictures: [
-        { id: 'eng.machining.holequality.position', after: 1, alt: 'The same shift as distance and position: 0.03 and 0.04 mm is a distance of 0.05 mm and position 0.10; a distance of 0.06 mm is position 0.12.' },
-        { id: 'eng.machining.holequality.causes', after: 2, alt: 'Causes of a shifted position: a drill that wanders, a big overhang, a fixture that does not locate well, a wrong offset and a machine warming up.' },
-      ],
       title: 'Hole quality: position and perpendicularity',
       pre: [
         {
@@ -1426,26 +1659,88 @@ export default {
           why: 'Pythagoras: √(0.03² + 0.04²) = √0.0025 = 0.05 mm.',
         },
       ],
-      teach: [
-        'A hole can have the right size and still sit in the wrong place. For that the drawing has a position tolerance following ISO 1101, the standard for geometrical tolerances: a frame with the symbol ⌖, for example Ø0.1, and the datums A, B and C: the reference faces you measure from.\n\nThe exact place is given as a theoretically exact dimension: a dimension in a small box, with no tolerance of its own. The axis of the hole must lie inside a cylinder of Ø0.1 around that exact place.',
-        'A measuring machine (CMM) measures the deviation in X and Y and works out the position: 2 × √(dx² + dy²). The factor 2 is there because the tolerance is a diameter. A hole shifted by 0.03 and 0.04 mm lies 0.05 mm from the exact place: position 0.10.\n\nThe trap: some reports give the distance from the exact place (a radius), others the position as a diameter. A distance of 0.06 mm is position 0.12, so outside a tolerance of Ø0.1.',
-        'Perpendicularity says whether the hole stands straight: its axis must be square to datum A, within for example a cylinder of Ø0.05 over the depth. A drill that starts on a sloped or rough surface can run off at an angle.\n\nCauses of a shifted position: a drill that wanders without spotting, a big overhang, a fixture that does not locate well, a wrong offset (a stored correction value), and a machine warming up. You recognise warming up when all holes slowly shift the same way over the day.',
-        'What the manager weighs. You measure position on the CMM; for series often also with a functional gauge on the line: a plate with pins at the exact places, which the part must slide onto. A capable process uses only part of the tolerance; you measure that with Cpk (how comfortably the spread fits the tolerance), from the module on quality.\n\nGood questions: how much of the tolerance do we use now? Does the CMM report diameter or radius? Do the holes shift with the machine’s temperature?',
+      parts: [
+        {
+          id: 'tol',
+          title: 'Position tolerance',
+          teach: [
+            'A hole can have the right size and still sit in the wrong place. For that the drawing has a position tolerance following ISO 1101, the standard for geometrical tolerances: a frame with the symbol ⌖, for example Ø0.1, and the datums A, B and C: the reference faces you measure from.\n\nThe exact place is given as a theoretically exact dimension: a dimension in a small box, with no tolerance of its own. The axis of the hole must lie inside a cylinder of Ø0.1 around that exact place.',
+          ],
+          why: [
+            'The tolerance puts a cylinder around the exact spot and only looks at where the axis of the hole runs. The size of the hole itself does not matter here.',
+          ],
+          simpler: [
+            'Think of a dartboard. It does not matter how thick the dart is; what counts is where the tip lands compared with the centre. A position tolerance is such a circle around the target, and the centre of the hole has to fall inside it.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'calc',
+          title: 'Distance or position?',
+          teach: [
+            'A measuring machine (CMM) measures the deviation in X and Y and works out the position: 2 × √(dx² + dy²). The factor 2 is there because the tolerance is a diameter. A hole shifted by 0.03 and 0.04 mm lies 0.05 mm from the exact place: position 0.10.\n\nThe trap: some reports give the distance from the exact place (a radius), others the position as a diameter. A distance of 0.06 mm is position 0.12, so outside a tolerance of Ø0.1.',
+          ],
+          why: [
+            'The tolerance is a diameter, the measured deviation is a distance from the centre. A distance is a radius, and a radius is half a diameter. That is why it is doubled.',
+          ],
+          simpler: [
+            'Think of a pancake on a plate. You measure how far it lies from the centre, the radius. If you want to know how wide the circle is in which it may lie, you have to count that distance on both sides.',
+          ],
+          pictures: [
+            { id: 'eng.machining.holequality.position', alt: 'The same shift as distance and position: 0.03 and 0.04 mm is a distance of 0.05 mm and position 0.10; a distance of 0.06 mm is position 0.12.' },
+          ],
+          ask: ['r0', 'r3', 'c0'],
+        },
+        {
+          id: 'causes',
+          title: 'Why does a hole shift?',
+          teach: [
+            'Perpendicularity says whether the hole stands straight: its axis must be square to datum A, within for example a cylinder of Ø0.05 over the depth. A drill that starts on a sloped or rough surface can run off at an angle.\n\nCauses of a shifted position: a drill that wanders without spotting, a big overhang, a fixture that does not locate well, a wrong offset (a stored correction value), and a machine warming up. You recognise warming up when all holes slowly shift the same way over the day.',
+          ],
+          why: [
+            'A drill that starts on a sloping or rough surface wanders off. Heat makes the machine grow, so all holes slide the same way as the working day goes on.',
+          ],
+          simpler: [
+            'Think of a steel bridge in the sun. It gets warm and grows longer, so its far end slowly moves along. The holes move along in the same way with a machine that warms up.',
+          ],
+          pictures: [
+            { id: 'eng.machining.holequality.causes', alt: 'Causes of a shifted position: a drill that wanders, a big overhang, a fixture that does not locate well, a wrong offset and a machine warming up.' },
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'manager',
+          title: 'What the manager asks',
+          teach: [
+            'What the manager weighs. You measure position on the CMM; for series often also with a functional gauge on the line: a plate with pins at the exact places, which the part must slide onto. A capable process uses only part of the tolerance; you measure that with Cpk (how comfortably the spread fits the tolerance), from the module on quality.\n\nGood questions: how much of the tolerance do we use now? Does the CMM report diameter or radius? Do the holes shift with the machine’s temperature?',
+          ],
+          why: [
+            'A functional gauge shows whether the part fits, a CMM shows how much of the tolerance is already used up. With those two answers you know whether the process has room to spare or is on the edge.',
+          ],
+          simpler: [
+            'Think of a check-in desk at an airport. A size frame shows whether a bag fits; the scale shows how close you are to the limit. Gauge and measuring machine complete each other in the same way.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'pump',
+          title: 'A pump cover',
+          example: {
+            kind: 'faded',
+            text: 'A pump cover has four bolt holes with position Ø0.1 relative to A, B and C. The CMM measures hole 3 at dx = 0.024 mm and dy = 0.032 mm.\n\nIn the morning all holes were within a position of 0.03. In the afternoon they all shift the same way.',
+            ask: 'What is the position of hole 3, how much of the tolerance is that, and what does the pattern tell you?',
+            reveal: '√(0.024² + 0.032²) = √(0.000576 + 0.001024) = √0.0016 = 0.04 mm from the exact place; position 2 × 0.04 = 0.08. Still good, but 80% of the tolerance is used up.\n\nAll holes shifting the same way over the day point to heat: the machine grows as it warms up. Ask whether a warm-up program runs, whether the machine compensates for heat, and whether a probing cycle, the machine touching the part with a probe, can correct the zero point in between.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A pump cover has four bolt holes with position Ø0.1 relative to A, B and C. The CMM measures hole 3 at dx = 0.024 mm and dy = 0.032 mm.\n\nIn the morning all holes were within a position of 0.03. In the afternoon they all shift the same way.',
-        ask: 'What is the position of hole 3, how much of the tolerance is that, and what does the pattern tell you?',
-        reveal: '√(0.024² + 0.032²) = √(0.000576 + 0.001024) = √0.0016 = 0.04 mm from the exact place; position 2 × 0.04 = 0.08. Still good, but 80% of the tolerance is used up.\n\nAll holes shifting the same way over the day point to heat: the machine grows as it warms up. Ask whether a warm-up program runs, whether the machine compensates for heat, and whether a probing cycle, the machine touching the part with a probe, can correct the zero point in between.',
-      },
       said: 'What engineers say: “Size is fine, position isn’t. In the afternoon they all drift two hundredths to the right; that’s the machine warming up.”',
       recall: [
         {
-          q: 'The CMM measures a hole at dx = 0.03 mm and dy = 0.04 mm. What is the position, as a diameter, in mm?',
-          number: 0.1,
-          tolerance: 0.002,
-          unit: 'mm',
-          why: '2 × √(0.03² + 0.04²) = 2 × 0.05 = 0.10 mm.',
+          q: 'Why is the distance from the hole to the exact spot doubled to get the position?',
+          options: ['The distance is a radius, while the tolerance is a diameter', 'The CMM measures half of the hole itself', 'A double measurement is safer for the position of the hole', 'A drill wanders off on two sides, so the position builds up double'],
+          answer: 'The distance is a radius, while the tolerance is a diameter',
+          why: 'The measured distance runs from the centre to the axis of the hole, a radius. Position is given as a diameter, so 2 × the distance.',
         },
         {
           q: 'What does a position tolerance of Ø0.1 mean?',
@@ -1464,6 +1759,33 @@ export default {
           options: ['Good, 0.06 is less than 0.1', 'Good, position does not count for bolt holes', 'You cannot tell without the size', 'Bad: as a diameter that is 0.12, more than 0.1'],
           answer: 'Bad: as a diameter that is 0.12, more than 0.1',
           why: 'The position is 2 × the distance: 2 × 0.06 = 0.12, outside Ø0.1.',
+        },
+        {
+          q: 'A hole sits just outside the position tolerance. Which question gives the manager the most?',
+          options: ['Who last sharpened the drill for this hole?', 'Why is the position tolerance not simply much bigger?', 'What does a new CMM with a better probe cost?', 'How much of the tolerance do we use, and do the holes move with the heat?'],
+          answer: 'How much of the tolerance do we use, and do the holes move with the heat?',
+          why: 'That question points to the room in the process and to heat as a cause. The other questions look for someone to blame or for another tolerance, but do not tackle the cause.',
+        },
+        {
+          q: 'A new supplier sends CMM reports in which every hole is exactly half of what your own measurement gives. What is the most likely explanation?',
+          options: ['His machine is twice as accurate as yours at drilling holes', 'His report shows the distance to the exact spot, yours the position as a diameter', 'He drills the holes at another place than on the drawing', 'His drawing has another size for the holes in the report'],
+          answer: 'His report shows the distance to the exact spot, yours the position as a diameter',
+          why: 'A distance is a radius and the position is a diameter, so half of the position. So always check what the report states.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps for determining the position of a hole in the right order.',
+          kind: 'order',
+          items: ['Measure the deviation in X and in Y', 'Calculate the distance to the exact spot', 'Double the distance to a diameter', 'Compare with the position tolerance'],
+          why: 'First you measure dx and dy, the distance follows from them, you double it into the position and then you put it next to the tolerance.',
+        },
+        {
+          q: 'What can make the position of a hole shift? Choose all that apply.',
+          kind: 'all',
+          options: ['A drill that wanders off', 'A long tool overhang', 'A position tolerance that is too tight on the drawing', 'A wrong offset', 'A fixture that does not position well'],
+          answers: ['A drill that wanders off', 'A long tool overhang', 'A wrong offset', 'A fixture that does not position well'],
+          why: 'Wandering, overhang, offsets and a poor fixture all move the centre of the hole. The thickness of a line on the drawing does nothing on the machine.',
         },
       ],
       situation: {
