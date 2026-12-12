@@ -3,9 +3,12 @@
 // taps.csv is the export of the saved SQL query "Snap ik niet per stuk": block,learners,after_simpler,first_tap
 // (an optional column `opened` holds the learners who opened that lesson). questions.csv, when there is one:
 // block,questions. No user ids anywhere. Writes docs/superpowers/plans/unclear-queue.md unless --out says otherwise.
+// Column names are matched case-insensitively; a missing number column counts as 0, a row with a malformed key is skipped.
+// --learners is the number of signed-in learners (select count(*) from public.progress). Without it the script takes
+// the largest per-block count as the total, an underestimate, so the queue errs on letting a block in.
 import fs from 'node:fs';
 import { MODULES, loadModule } from '../src/content/courses/index.js';
-import { unclearKey } from '../src/core/unclear.js';
+import { unclearKey, UNCLEAR_KEY } from '../src/core/unclear.js';
 
 // The one constant: up to this many signed-in learners, one learner is enough to enter the queue; above it a block
 // enters at 10% of the learners who opened its lesson, at least 2.
@@ -40,8 +43,7 @@ export function parseCsv(text) {
   return rows.slice(1).map((r) => Object.fromEntries(head.map((k, i) => [k, (r[i] ?? '').trim()])));
 }
 
-const KEY = /^(nl|en)\|([a-z0-9.]+)\|([a-z0-9]+)\|(\d+)\|([0-9a-f]{8})$/;
-export const parseKey = (key) => { const m = KEY.exec(key); return m ? { lang: m[1], lessonId: m[2], partId: m[3], k: Number(m[4]), version: m[5] } : null; };
+export const parseKey = (key) => { const m = UNCLEAR_KEY.exec(key); return m ? { lang: m[1], lessonId: m[2], partId: m[3], k: Number(m[4]), version: m[5] } : null; };
 const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
 const firstWords = (s, n = 10) => String(s).trim().split(/\s+/).slice(0, n).join(' ');
 
@@ -60,7 +62,7 @@ export function buildQueue(rows, questions, find, { learners = 0 } = {}) {
     if (n < threshold(total, num(r.opened))) continue;
     let status = 'Watch';
     if (current && (after > 0 || asked >= QUESTIONS_REWRITE)) status = 'Rewrite block';
-    else if (current && !info.simpler && n >= 1) status = 'Write simpler';
+    else if (current && !info.simpler) status = 'Write simpler';
     out.push({ block: r.block, ...key, status, current, learners: n, after, asked, first: r.first_tap || '', words: info ? firstWords(info.text) : '(block no longer exists)', module: info ? info.module : '', lesson: info ? info.lesson : key.lessonId, part: info ? info.part : key.partId });
   }
   const rank = { 'Rewrite block': 0, 'Write simpler': 1, Watch: 2 };

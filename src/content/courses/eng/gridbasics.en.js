@@ -494,7 +494,7 @@ export default {
           ],
           simpler: [
             null,
-            'Think of a glass of beer with foam. The foam takes up room in the glass, but you do not drink it. Reactive power is that foam: current that swings back and forth and delivers no energy. An inverter that absorbs some of it pushes the voltage down.',
+            'Think of beer with foam. The foam takes up room, but you do not drink it. Reactive power is that foam: current that swings back and forth and delivers no energy.\n\nWhen the voltage climbs, an inverter lets some of that foam run through the cable on purpose. That pushes the voltage down a little. Or it feeds in less.',
           ],
           ask: ['r3', 'r5'],
         },
@@ -516,7 +516,7 @@ export default {
             reveal: 'The far end reaches about 250 V: 236 plus 14. In reality a little less, because not every home sits right at the end. It is still within the band, but just 3 V below 253 V. A slightly sunnier day or a few new installations, and the inverters trip.\n\nFirst ask whether there are measurements. Then pick the cheapest fix that works: the transformer one position lower (does the last home keep enough on a winter evening?), an extra cable when the street is opened anyway, or agreements on feed-in. And ask how many more homes want panels.',
           },
           simpler: [
-            'Think of a long garden hose. It can be full because so much water has to pass that it cannot cope. Or it is so long that the jet at the end is weak, even though enough water flows through.\n\nFull on current is the first, full on voltage the second. Checking only the current misses the second.',
+            'Think of a long garden hose. It can fall short in two ways. More water has to pass than it can cope with. Or the hose copes with the water, but at the end the pressure is too low or too high.\n\nFull on current is the first, full on voltage the second. Checking only the current misses the second.',
             null,
           ],
           ask: ['r4', 'c0'],

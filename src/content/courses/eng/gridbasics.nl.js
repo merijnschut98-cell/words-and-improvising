@@ -494,7 +494,7 @@ export default {
           ],
           simpler: [
             null,
-            'Denk aan een glas bier met schuim. Het schuim neemt ruimte in het glas in, maar je drinkt het niet. Blindvermogen is dat schuim: stroom die heen en weer pendelt en geen energie levert. Een omvormer die er wat van opneemt, drukt de spanning omlaag.',
+            'Denk aan een glas bier met schuim. Het schuim neemt ruimte in, maar je drinkt het niet. Blindvermogen is dat schuim: stroom die heen en weer pendelt en geen energie levert.\n\nLoopt de spanning op, dan laat een omvormer bewust wat van dat schuim door de kabel lopen. Dat drukt de spanning wat omlaag. Of hij levert even minder terug.',
           ],
           ask: ['r3', 'r5'],
         },
@@ -516,7 +516,7 @@ export default {
             reveal: 'Het eind komt op zo’n 250 V: 236 plus 14. In werkelijkheid iets minder, want niet alle woningen zitten helemaal aan het eind. Het valt nog binnen de band, maar 3 V onder de 253 V. Een iets zonniger dag of een paar nieuwe installaties, en de omvormers vallen uit.\n\nVraag eerst of er metingen zijn. Kies dan de goedkoopste maatregel die werkt: de transformator een stand lager (houdt de laatste woning op een winteravond dan genoeg over?), een extra kabel als de straat toch open gaat, of afspraken over teruglevering. En vraag hoeveel woningen er nog panelen willen.',
           },
           simpler: [
-            'Denk aan een lange tuinslang. Hij kan vol zijn omdat er zoveel water doorheen moet dat hij het niet aankan. Of hij is zo lang dat de straal aan het eind slap is, terwijl er genoeg water doorheen gaat.\n\nVol op stroom is het eerste, vol op spanning het tweede. Alleen de stroom controleren mist het tweede.',
+            'Denk aan een lange tuinslang. Die kan op twee manieren tekortschieten. Er moet meer water door dan de slang aankan. Of de slang kan het water best aan, maar aan het eind is de druk te laag of te hoog.\n\nVol op stroom is het eerste, vol op spanning het tweede. Wie alleen de stroom controleert, mist het tweede.',
             null,
           ],
           ask: ['r4', 'c0'],

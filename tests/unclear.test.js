@@ -66,3 +66,76 @@ test('mergeStates unions the taps of two devices and cleans the remote side; syn
   assert.deepEqual(mergeStates(local, { ...remote, unclear: undefined }).unclear, local.unclear, 'an old device without the key loses nothing');
   assert.ok('unclear' in syncable(local));
 });
+
+// Review (storage and sync): real ids, a deterministic cap, merge laws, and the old client on the service-worker cache.
+test('every split lesson and part in the content gives a valid key, also ids with an underscore', async () => {
+  const { MODULES } = await import('../src/content/courses/index.js');
+  const { validKey } = await import('../src/core/unclear.js');
+  let n = 0;
+  for (const m of MODULES) for (const lang of ['nl', 'en']) {
+    let mod;
+    try { mod = (await import(`../src/content/courses/${m.subject}/${m.id.split('.')[1]}.${lang}.js`)).default; } catch { continue; }
+    for (const l of mod.lessons || []) for (const p of l.parts || []) (p.teach || []).forEach((text, k) => {
+      n += 1;
+      const key = unclearKey(lang, l.id, p.id, k, text);
+      assert.ok(validKey(key), key);
+      assert.deepEqual(Object.keys(cleanUnclear({ [key]: { ts: 1, s: 0 } })), [key], `${key} survives a reload`);
+    });
+  }
+  assert.ok(n > 100, `checked ${n} blocks`);
+  assert.deepEqual(Object.keys(cleanUnclear({ 'nl|eng.drawings.pid_control|p1|0|0000000a': { ts: 1, s: 0 } })).length, 1);
+});
+
+test('markUnclear refuses a key that would not survive a reload', () => {
+  const s0 = defaultState();
+  assert.equal(markUnclear(s0, 'nl|a b|p|0|0000000a', true, 1), s0);
+  assert.equal(markUnclear(s0, K, true, NaN), s0);
+});
+
+test('the cap drops the same entries on both devices, also on an equal ts', () => {
+  const entries = Array.from({ length: 510 }, (_, i) => [`nl|a|b|${i % 100}|${i.toString(16).padStart(8, '0')}`, { ts: 7, s: 0 }]);
+  const one = cleanUnclear(Object.fromEntries(entries));
+  const two = cleanUnclear(Object.fromEntries([...entries].reverse()));
+  assert.equal(Object.keys(one).length, 500);
+  assert.deepEqual(Object.keys(one).sort(), Object.keys(two).sort());
+  const half = (from) => Object.fromEntries(entries.filter((_, i) => i % 2 === from));
+  assert.deepEqual(Object.keys(mergeUnclear(half(0), half(1))).sort(), Object.keys(mergeUnclear(half(1), half(0))).sort());
+});
+
+test('mergeUnclear is commutative and idempotent', () => {
+  const a = { [K]: { ts: 50, s: 0 }, 'en|x.y|p|0|00000001': { ts: 3, s: 1 } };
+  const b = { [K]: { ts: 40, s: 0 }, 'nl|x.y|q|2|00000002': { ts: 9, s: 0 } };
+  const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([x], [y]) => (x < y ? -1 : 1)));
+  assert.deepEqual(sorted(mergeUnclear(a, b)), sorted(mergeUnclear(b, a)));
+  const ab = mergeUnclear(a, b);
+  assert.deepEqual(mergeUnclear(ab, ab), ab);
+  assert.deepEqual(mergeUnclear(ab, a), ab);
+});
+
+test('an old client (no unclear) never loses a tap for good: its stale push heals on the next new-client sync', async () => {
+  const { mergeStates: oldMerge, syncable: oldSyncable } = await import('./fixtures/v18-client/sync.js');
+  const { load: oldLoad, save: oldSave, defaultState: oldDefault } = await import('./fixtures/v18-client/storage.js');
+  const mem = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v) }; };
+  const reloadOld = (s) => { const b = mem(); oldSave(b, s); return oldLoad(b); };
+  const T1 = 'nl|eng.gridbasics.voltage|band|0|00000001';
+  const T2 = 'nl|eng.gridbasics.voltage|rise|0|00000002';
+  // The new phone taps once and syncs.
+  let a = markUnclear(defaultState(), T1, true, 10);
+  let cloud = syncable(mergeStates(a, {}));
+  // The old tablet syncs: it carries the map it does not know through its merge, its storage and its push.
+  let b = reloadOld(oldMerge(reloadOld(oldDefault()), cloud));
+  cloud = oldSyncable(oldMerge(b, cloud));
+  assert.deepEqual(cloud.unclear, { [T1]: { ts: 10, s: 1 } });
+  // The new phone taps again and syncs; then the old tablet pushes its stale copy (local wins in its spread).
+  a = markUnclear(mergeStates(a, cloud), T2, false, 20);
+  cloud = syncable(mergeStates(a, cloud));
+  assert.deepEqual(Object.keys(cloud.unclear).sort(), [T1, T2]);
+  b = reloadOld(b);
+  cloud = oldSyncable(oldMerge(b, cloud));
+  assert.deepEqual(Object.keys(cloud.unclear), [T1], 'the old client rolls the cloud copy back (the same as for voiceLog)');
+  // The new phone still has both and puts them back on its next sync: nothing is lost while it keeps its data.
+  a = mergeStates(a, cloud);
+  cloud = syncable(a);
+  assert.deepEqual(Object.keys(cloud.unclear).sort(), [T1, T2]);
+  assert.deepEqual(cloud.unclear[T2], { ts: 20, s: 0 });
+});
