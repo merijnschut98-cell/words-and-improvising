@@ -528,3 +528,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Review clarity topic rules | sonnet | 29 | 4 min | 161k | ready; removed unverified outage minutes, fixed tariff date, GOTORK claim, dangling text |
 | 2026-12-12 | Review clarity topic grid | sonnet | 27 | 9 min | 162k | path film-pinned (not ready there); levels, balance, backbone fixed and fact-checked |
 | 2026-12-12 | Help ladder design ('Snap ik niet' andon + AI ask) | opus | 30 | - | - | done; doc + 9 mockups, 8 decisions for Merijn |
+| 2026-12-12 | Build why lead line (B) + power topic whys | sonnet | 35 | 8 min | 199k | done; checkWhy, ratchet 112 lessons |
+| 2026-12-12 | Review why build | opus | 22 | - | - | ready; content fixes (jargon, repeats, whyMore trimmed), ratchet cap test, e2e widened |

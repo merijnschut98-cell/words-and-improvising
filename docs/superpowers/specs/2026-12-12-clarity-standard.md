@@ -59,3 +59,7 @@ After: "Apparaten zijn gebouwd voor 230 V, maar kunnen wat speling aan. Daarom i
 - A lesson with a film pins its teach and example text by fingerprint (`films/_kit/assert.mjs`, `checkPoints`). Rewriting it fails `tests/filmcontent.test.js` until the film is rebuilt; plan the rewrite and the rebuild together (pilot: eng.gridbasics.load kept its teach text for this reason).
 - A bank item quotes its lesson (`source.quote`); after a rewrite, point each quote at the new sentence that carries the same idea.
 - Pinned recall slots keep their kind and answer position: reword the stem and options, do not move the key.
+
+## 14. Every explanation starts with its why (Merijn, 12 Dec)
+
+Every teach block has a `why`: one or two sentences (6 to 25 words) that say why this block matters to the reader. It is shown above the explanation on every screen. It gives a reason, not a summary, and does not repeat the block's first sentence. Optional `whyMore` (up to 50 words) unfolds behind "Waarom precies" only where it adds real depth. Checklist line per part: does the why say what goes wrong or what you can do once you know this? Design and content shape: `docs/superpowers/specs/2026-12-12-why-design.md`; the validator enforces it (`checkWhy`, ratchet `tests/fixtures/why-pending.json`).
