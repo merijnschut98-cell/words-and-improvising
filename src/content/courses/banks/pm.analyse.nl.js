@@ -659,7 +659,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.valueadd",
-        "quote": "Deel ook door de doorlooptijd: dat is meestal een klein getal."
+        "quote": "Deel ook door de doorlooptijd: dat aandeel van de tijd heet flow efficiency (stroomrendement), en op kantoor is het vaak maar een paar procent."
       },
       "q": "Een intake heeft vier stappen van 10, 5, 20 en 15 minuten werk, en de doorlooptijd is twee werkdagen. Alleen de stap van 20 minuten voegt waarde toe voor de klant. Welke uitspraak klopt?",
       "options": [

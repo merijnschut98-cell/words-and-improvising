@@ -659,7 +659,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.valueadd",
-        "quote": "Also divide by the lead time: that is usually a small number."
+        "quote": "Divide by the lead time too: that share of the time is called flow efficiency, and in offices it is often only a few percent."
       },
       "q": "An intake has four steps of 10, 5, 20 and 15 minutes of work, and its lead time is two working days. Only the step of 20 minutes adds value for the customer. Which statement is right?",
       "options": [

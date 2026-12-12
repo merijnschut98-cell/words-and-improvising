@@ -50,7 +50,7 @@ export default {
             "Dat het wachten op een plek zit, bewijst niet dat de oorzaak die je daar vermoedt het wachten veroorzaakt. Op dezelfde plek kan iets anders spelen."
           ],
           "simpler": [
-            "Denk aan een sollicitatieronde. Veel mensen sturen een brief, een paar worden uitgenodigd omdat hun cv bij de vacature past, en één krijgt de baan nadat is gebleken dat hij het werk ook echt kan.",
+            "Denk aan een sollicitatieronde. Veel mensen sturen een brief. Een check van de cv’s houdt er een paar over, en pas een proefdag, waarop iemand het werk echt doet, laat zien wie de baan krijgt.",
             "Denk aan een brandweerman die rook uit één huis ziet komen. Dat huis is verdacht, maar pas als hij daar het vuur vindt, weet hij het zeker. Pas daarna kiest hij het blusmiddel."
           ],
           "ask": [
@@ -473,7 +473,7 @@ export default {
           ],
           "why": [
             "Bij opleveren is er geen lopend verlies om te verklaren. Wat misgaat, zit in wat nog moet gebeuren: dingen die tegenhouden en delen die niet passen.",
-            "Je levert op een datum, met mensen die er morgen mee moeten werken. Eén week onderzoek vooraf kost weinig tegenover een mislukte go-live."
+            "Bij een oplevering valt de prijs van een fout op de go-live, als mensen er de volgende dag mee moeten werken. Een korte check vooraf vindt blokkades terwijl ze nog goedkoop te verplaatsen zijn."
           ],
           "simpler": [
             "Denk aan een verhuizing naar een nieuw huis. Je zoekt niet uit waarom het oude huis kapot is. Je kijkt wat de verhuizing kan tegenhouden en of je bank door de deur past.",
@@ -953,12 +953,12 @@ export default {
             "Elke staaf is kleiner dan de vorige, want ze staan van groot naar klein. De lijn stijgt dus snel bij de eerste staven en met steeds kleinere stappen daarna. Lees je de lijn bij een staaf af, dan weet je hoeveel van het hele probleem je tot en met die staaf hebt gedekt."
           ],
           "why": [
-            "Een percentage zegt hoe groot een deel is ten opzichte van het geheel. Daarom deel je door het totaal: zo kun je aantallen vergelijken, ook als het totaal verandert.",
+            "De lijn is een lopend totaal: elke staaf telt zijn eigen aandeel op bij de aandelen ervoor. De staven samen zijn alle registraties, dus het totaal komt op 100% uit.",
             "Omdat de staven afnemen, voegt elke volgende staaf minder toe aan het totaal. Daardoor stijgt de lijn in steeds kleinere stappen."
           ],
           "simpler": [
             "Denk aan een taart die je in stukken snijdt. De eerste punt is het grootste stuk, daarna volgen steeds kleinere stukken. Eet je ze op van groot naar klein, dan weet je na elk stuk hoeveel van de taart al op is.",
-            "Denk aan een vrachtwagen die je leeghaalt, met de grote dozen eerst. De eerste dozen halen veel lading weg, de laatste bijna niets meer. De lading loopt dus snel af en daarna steeds langzamer."
+            "Denk aan een vrachtwagen die je leeghaalt, met de grote dozen eerst. De eerste dozen halen veel lading weg, de laatste bijna niets meer. Het uitgeladen deel groeit dus snel en daarna steeds langzamer."
           ],
           "ask": [
             "r0"
@@ -972,7 +972,7 @@ export default {
             "De 80/20-regel is een vuistregel, geen wet: soms maken twee categorieën 90%, soms vijf maar 60%. Je kiest de vitale weinigen dus op wat de data laten zien, niet op een vast percentage."
           ],
           "why": [
-            "Verlies is zelden gelijk verdeeld. Een paar oorzaken wegen zwaar en veel oorzaken wegen licht, en dat patroon zie je bij veel soorten problemen terug.",
+            "Oorzaken werken los van elkaar en verschillen in omvang: de ene raakt elke aanvraag, de andere maar een paar. Gesorteerd staan de oorzaken die veel gevallen raken vooraan, dus een paar staven dragen het meeste verlies.",
             "De verdeling hangt af van het proces dat je meet. Daarom is er geen vast getal dat voor elk probleem geldt: de data zelf laten zien waar de grens ligt."
           ],
           "simpler": [
@@ -1000,7 +1000,7 @@ export default {
             "Een telling kijkt naar hoe vaak iets gebeurt, niet naar wat het kost of waarom het gebeurt. Daarvoor heb je andere gegevens of een volgende stap nodig."
           ],
           "simpler": [
-            "Denk aan een glijbaan met een steil stuk en een vlak eind. Het steile deel brengt je snel naar beneden, het vlakke deel bijna niets meer. Waar het afvlakt, loont het niet om verder te schuiven.",
+            "Denk aan een bad dat je vult met een kraan die langzaam dichtdraait. Eerst stijgt het water snel, later voegt een minuut nauwelijks een centimeter toe. Waar het afvlakt, levert langer wachten weinig op.",
             "Denk aan een lijst van gestolen spullen, geteld op aantal. Er staan veel fietsbellen bovenaan, maar één gestolen auto kost meer. De lijst zegt wat vaak gebeurt, niet wat het zwaarst weegt."
           ],
           "ask": [
@@ -1591,7 +1591,7 @@ export default {
           "id": "goal",
           "title": "Het doel naast de pareto",
           "teach": [
-            "Toets het doel aan de pareto. Het doel was van 33% naar 15% te late aanvragen, bij 600 aanvragen per half jaar: van 200 naar 90 te late. Er moeten dus 110 van de 200 verdwijnen. De twee grootste categorieën hebben samen 122. De twee oplossingen moeten dus samen 110 van de 122 wegnemen, ruim 90%.",
+            "Toets het doel aan de pareto. Het doel was van 33% naar 15% te late aanvragen, bij 600 aanvragen per half jaar: van 200 naar 90 te late. Er moeten dus 110 van de 200 verdwijnen. De twee grootste categorieën hebben samen 122. De twee oplossingen moeten dus samen 110 van de 122 wegnemen, ongeveer 90%.",
             "Zeg dat hardop bij de fasepoort. Óf het doel is in gevaar, óf de scope groeit, óf het doel verschuift. Bij een doel van 20% te late aanvragen (120) gaat het om 80 van de 200, dus ongeveer 66% van die twee."
           ],
           "why": [
@@ -2026,7 +2026,7 @@ export default {
             "Je deelt het aantal te late aanvragen door het aantal aanvragen van die groep, niet door het totaal van allebei. Het verschil is 28 procentpunt, meer dan het dubbele. Dat steunt de hypothese, maar zegt niet waarom papier achterblijft."
           ],
           "why": [
-            "Groepen verschillen in grootte, dus aantallen zijn niet te vergelijken. Een aandeel maakt ze even groot.",
+            "Een aantal groeit mee met de grootte van de groep: een grotere groep heeft meer te late aanvragen bij hetzelfde aandeel. Delen door de eigen groepsgrootte haalt dat weg en laat het aandeel over.",
             "Delen door het totaal van alle aanvragen zou de groepen door elkaar halen. Alleen het aandeel binnen de eigen groep zegt hoe vaak het daar misgaat."
           ],
           "simpler": [
@@ -2055,7 +2055,7 @@ export default {
           ],
           "simpler": [
             "Denk aan het gewicht van mensen tegen hun lengte. Langere mensen wegen meestal meer, dus de stippen stijgen. Er zijn uitzonderingen, maar de wolk heeft een duidelijke richting.",
-            "Denk aan schoenmaat tegen salaris. De stippen vormen een wolk zonder richting: een grotere maat betekent niet meer salaris. Er is dus geen verband."
+            "Denk aan het aantal letters van een achternaam tegen salaris. De stippen vormen een wolk zonder richting: een langere naam betekent niet meer salaris. Er is dus geen verband."
           ],
           "ask": [
             "r1"
@@ -2069,7 +2069,7 @@ export default {
             "Neem de mediaan van de nulmeting, de meting van vóór je ingreep uit Measure, en teken hem als een rechte lijn. Zo heb je een vaste maat om later tegen te kijken of er iets verandert."
           ],
           "why": [
-            "Het middelste getal wordt niet meegetrokken door één uitschieter. Daardoor is de mediaan een stabiele maat voor wat gewoon is in dit proces.",
+            "De mediaan kijkt alleen naar de volgorde, niet naar hoe groot de uitschieters zijn. Eén uitschieter schuift het midden hooguit één plaats op, terwijl hij het gemiddelde volledig meetrekt.",
             "Een lijn met een vaste maat laat zien of nieuwe punten structureel hoger of lager liggen dan wat normaal was. Zonder die maat is een punt maar een punt."
           ],
           "simpler": [
@@ -2274,7 +2274,7 @@ export default {
             "In een logboek bepalen toeval en omstandigheden wanneer de oorzaak er is. In een proef bepaal jij dat zelf, en dat sluit de derde factor uit."
           ],
           "simpler": [
-            "Denk aan een lamp die niet brandt. Je draait de schakelaar aan en uit, en elke keer volgt het licht. Dan weet je zeker dat de schakelaar het doet, zonder te hoeven theoretiseren.",
+            "Denk aan een lamp die niet brandt. Je zet zelf de schakelaar aan en uit, en elke keer volgt het licht. Omdat jij de momenten kiest, kan niets anders het verklaren: de schakelaar doet het.",
             "Denk aan een kok die twee weken zout in de soep doet en twee weken niet. Zegt de klant elke keer dat de soep beter was met zout, dan is dat overtuigender dan een enquête over de soep."
           ],
           "example": {
@@ -2291,12 +2291,12 @@ export default {
           "id": "pvalue",
           "title": "De p-waarde",
           "teach": [
-            "Soms laat een statisticus een p-waarde zien. Een p-waarde is de kans op een verschil van deze grootte of groter als er niets aan de hand is. Is ze klein, bijvoorbeeld onder 5%, dan komt zo’n verschil bijna nooit alleen door toeval voor.",
+            "Soms laat een statisticus een p-waarde zien. Een p-waarde is de kans op een verschil van deze grootte of groter als er niets aan de hand is. Is ze klein, bijvoorbeeld onder 5%, dan komt zo’n verschil zelden alleen door toeval voor.",
             "Maar 5% is een afspraak, geen wet, en de p-waarde zegt niets over het belang van het verschil. Ze voorspelt ook niet of het verschil terugkomt. Vraag daarom altijd twee dingen: wat is de p-waarde en hoeveel dagen scheelt het?"
           ],
           "why": [
             "De p-waarde gaat uit van “er is niets aan de hand” en kijkt hoe vreemd de gemeten uitkomst dan zou zijn. Hoe vreemder, hoe minder waarschijnlijk dat toeval alleen het verklaart.",
-            "Een kleine p-waarde zegt dat een verschil niet toevallig is, niet dat het groot is. Met veel data kan een klein verschil toch een kleine p-waarde geven."
+            "Een kleine p-waarde zegt dat een verschil waarschijnlijk niet toevallig is, niet dat het groot is. Met veel data kan een klein verschil toch een kleine p-waarde geven."
           ],
           "simpler": [
             "Denk aan iemand die zes keer achter elkaar kop gooit. Bij een eerlijke munt is dat zeldzaam. De p-waarde is de zeldzaamheid van wat je zag, aangenomen dat er niets bijzonders aan de hand is.",
@@ -2499,7 +2499,7 @@ export default {
           "id": "trial",
           "title": "Een proef met tijdelijke mensen",
           "teach": [
-            "Voor een duur besluit is een proef de goedkope tussenstap. Stel dat een tijdelijke ontwerper € 80.000 per jaar kost. Een proef van vier weken met één tijdelijke kost dan 80.000 × 4/52, ongeveer € 6.200. Zet dat naast de € 80.000 per jaar van één vaste ontwerper: minder dan 8% van een jaar.",
+            "Voor een duur besluit is een proef de goedkope tussenstap. Stel dat een ontwerper € 95.000 per jaar kost, en een tijdelijke evenveel voor de weken dat die werkt. Een proef van vier weken met één tijdelijke kost dan 95.000 × 4/52, ongeveer € 7.300. Zet dat naast de € 95.000 per jaar van één vaste ontwerper: minder dan 8% van een jaar.",
             "Je leert er twee dingen van: of het effect de bezetting volgt, en hoe groot het effect is. Pas als dat blijkt, vraag je de sponsor om de vaste mensen. Komt het effect niet, dan heb je een klein bedrag uitgegeven en een groot besluit voorkomen."
           ],
           "why": [
@@ -2542,11 +2542,11 @@ export default {
           ],
           "why": [
             "Mensen geven meer gewicht aan wie hoger in de organisatie staat. Een vooraf vastgelegde toets verplaatst de discussie van wie spreekt naar wat de data laten zien.",
-            "Vijf vaste besluiten maken de fasepoort kort en concreet. De sponsor weet wat hij tekent, en jij weet wat je nodig hebt."
+            "Zonder vaste lijst drijft een fasepoort af naar wat het hardst klinkt. Een vaste lijst dwingt elke open vraag in een van vijf besluiten, zodat niets zonder eigenaar blijft."
           ],
           "simpler": [
             "Denk aan een vergadering waar de directeur als eerste zegt wat hij denkt. De rest knikt. Laat je eerst de cijfers zien en vraag dan pas wat hij denkt, dan toetst hij zijn mening aan de cijfers in plaats van ze te overstemmen.",
-            "Denk aan een boodschappenbriefje voor je partner met vijf dingen die moeten. Het is kort, duidelijk en makkelijk af te vinken. Zo werkt ook de lijst met vijf besluiten voor de sponsor."
+            "Denk aan een checklist voor het opstijgen met een vaste reeks punten. Omdat de punten vastliggen, wordt niets overgeslagen en hoeft de gezagvoerder niet op het geheugen te vertrouwen. Vijf vaste besluiten doen hetzelfde voor de sponsor."
           ],
           "example": {
             "kind": "faded",
@@ -2729,7 +2729,7 @@ export default {
           "id": "calc",
           "title": "Hoeveel van de tijd telt",
           "teach": [
-            "Reken uit. Procestijd is de uren werk zelf; doorlooptijd is de tijd van aanvraag tot klaar, wachten inbegrepen. Tel de uren van elke klasse op en deel door de procestijd: waarde toevoegend is een percentage van het werk. Deel ook door de doorlooptijd: dat is meestal een klein getal. Kantoorprocessen verrassen: vaak is maar een paar procent van de doorlooptijd waarde toevoegend. Houd de twee getallen naast elkaar, want een hoog aandeel van het werk en een klein aandeel van de tijd zeggen elk iets anders."
+            "Reken uit. Procestijd is de uren werk zelf; doorlooptijd is de tijd van aanvraag tot klaar, wachten inbegrepen. Tel de uren van elke klasse op en deel door de procestijd: dat is het aandeel van het werk. Deel ook door de doorlooptijd: dat aandeel van de tijd heet flow efficiency (stroomrendement), en op kantoor is het vaak maar een paar procent. Houd de twee getallen naast elkaar, want een hoog aandeel van het werk en een klein aandeel van de tijd zeggen elk iets anders."
           ],
           "why": [
             "Het werk zelf is maar een deel van de tijd die een aanvraag onderweg is. Twee noemers geven twee verhalen: hoe nuttig het werk is, en hoe weinig van de tijd eraan besteed wordt."
@@ -2931,7 +2931,7 @@ export default {
             "Zet de wachttijden per stap op een rij en rangschik ze van groot naar klein, zoals in een pareto (de grafiek met de grootste oorzaak eerst): 28,8 uur voor ontwerp, 16 uur voor de controle, en de overige vier samen 23,7 uur. De twee grootste, 44,8 uur, zijn 65% van het wachten. Begin daar."
           ],
           "why": [
-            "De grootste wachttijden dragen het meeste van het probleem. Wie daar begint, haalt per uur inspanning de meeste tijd uit het proces."
+            "Wachttijden verschillen sterk in grootte, en de tijd die je wint is de wachttijd die je weghaalt. Eén ingreep bij een grote wachttijd haalt veel uren weg, dezelfde moeite bij een kleine maar weinig."
           ],
           "simpler": [
             "Denk aan een verhuizing met een volle auto. Je pakt eerst de grootste kasten, niet de kleine doosjes. Zo is de auto het snelst leeg, en de kleine dingen bewaar je voor het eind."
@@ -3158,7 +3158,7 @@ export default {
             "Wat doe je met de bottleneck? Drie wegen. Hem verhogen, met de vijf focusstappen van Goldratt: vind hem, benut hem, richt de rest erop in, vergroot hem, begin opnieuw. Benut hem betekent: laat hem geen tijd besteden aan werk dat een ander kan doen. Verspilling eromheen weghalen, zoals herwerk dat zijn tijd opeet. Of de variatie verlagen, bijvoorbeeld met een snelle baan voor standaardaanvragen. Kies op kosten en snelheid: eerst verspilling en variatie, capaciteit toevoegen als laatste, tenzij de vraag boven de capaciteit ligt."
           ],
           "why": [
-            "Capaciteit toevoegen is duur en traag. Verspilling en variatie weghalen geeft vaak al ruimte binnen weken, dus je begint met wat het snelst en goedkoopst werkt."
+            "Een uur verloren bij de bottleneck is een uur verloren voor het hele proces. Zijn tijd vrijmaken met minder verspilling en variatie verhoogt de output meteen. Capaciteit toevoegen doet hetzelfde, maar kost geld en maanden."
           ],
           "simpler": [
             "Denk aan een volle afwas voordat je een tweede vaatwasser koopt. Eerst haal je de vuile pannen weg die niet in de machine hoeven en laad je slimmer in. Pas als het dan nog niet past, koop je een extra machine."
@@ -3359,7 +3359,7 @@ export default {
           "id": "space",
           "title": "Ruimte kost geld",
           "teach": [
-            "Ruimte kost geld en koopt doorlooptijd. Het ontwerpteam heeft 75 uur vraag. Op 89% bezetting (84 uur) is de wachtfactor, hoe sterk de wachttijd met de bezetting oploopt, 8,3; op 80% (93,75 uur nodig) is hij 4: ongeveer de helft. Dat zijn 9,75 uur extra, 0,35 fte (een volledige werkweek van één medewerker) bij 28 uur: bij € 95.000 per fte ongeveer € 33.000 per jaar. Leg beide getallen aan de sponsor voor: wat de ruimte kost en wat de klant wint."
+            "Ruimte kost geld en koopt doorlooptijd. Het ontwerpteam heeft 75 uur vraag. Op 89% bezetting (84 uur) is de wachtfactor, hoe sterk de wachttijd met de bezetting oploopt, 8,3; op 80% (93,75 uur nodig) is hij 4: ongeveer de helft. Dat zijn 9,75 uur extra, 0,35 fte (fulltime-equivalent: één voltijdmedewerker is 1 fte) bij 28 uur per fte: bij € 95.000 per fte ongeveer € 33.000 per jaar. Leg beide getallen aan de sponsor voor: wat de ruimte kost en wat de klant wint."
           ],
           "why": [
             "Extra ruimte betekent extra mensen of uren, en die kosten geld. Daar staat tegenover dat de wachttijd bij lagere bezetting sterk daalt, dus de sponsor weegt twee getallen."

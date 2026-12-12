@@ -50,7 +50,7 @@ export default {
             "That the waiting sits at a place does not prove that the cause you suspect there creates the waiting. Something else can be going on at the same place."
           ],
           "simpler": [
-            "Think of a job application round. Many people send a letter, a few are invited because their CV fits the vacancy, and one gets the job after it turned out they can really do the work.",
+            "Think of a job application round. Many people send a letter. A check of the CVs keeps a few, and only a trial day, where someone really does the work, shows who gets the job.",
             "Think of a fire fighter who sees smoke from one house. That house is suspect, but only when they find the fire there do they know for sure. Only then do they choose what to put it out with."
           ],
           "ask": [
@@ -473,7 +473,7 @@ export default {
           ],
           "why": [
             "In a delivery there is no running loss to explain. What goes wrong sits in what still has to happen: things that block and parts that do not fit.",
-            "You deliver on a date, with people who must work with it the next day. One week of study beforehand costs little compared with a failed go-live."
+            "In a delivery the price of a mistake lands at go-live, when people must work with it the next day. A short check beforehand finds blockers while they are still cheap to move."
           ],
           "simpler": [
             "Think of moving to a new house. You do not work out why the old house is broken. You look at what could hold up the move and whether your sofa fits through the door.",
@@ -687,7 +687,7 @@ export default {
             "You look for the person with most errors, as the other 6% stays with people",
             "You first ask what in the system made the error likely, before you look at the person",
             "You drop the question, since errors are unavoidable in any system",
-            "You report the error to the person’s manager so that he or she can adjust"
+            "You report the error to the person’s manager so that they can adjust"
           ],
           "answer": "You first ask what in the system made the error likely, before you look at the person",
           "why": "If most troubles belong to the system, a cause is more likely in the system. The 94% is Deming’s estimate, not a measured law; it is a reason to look at the system first."
@@ -752,7 +752,7 @@ export default {
             "kind": "faded",
             "text": "The 3.6 days of waiting before design turn out to come from two causes: 2.5 days from the rule that design picks up requests only on Monday, introduced by the management team, and 1.1 days of queue that grows because of incomplete requests that wait for missing data. The design manager says: “planners enter incomplete data, that is their mistake.” Your scope is the request process of family A. The sponsor is the head of the unit, who introduced the rule two years ago.",
             "ask": "What do you take to the tollgate, and whom do you talk to in which order?",
-            "reveal": "Two causes, not one: the Monday rule is 2.5 of the 3.6 days (69%), the queue from incomplete requests 1.1 days (31%). The second lies inside your scope: change the form and the check at intake, so that a request without drawing does not go on. The rule belongs to the sponsor.\n\nOrder: first the design manager in private, with the figures and the question what his team needs. Then the sponsor before the tollgate, in private, with three options: change the rule to pick up daily, hand over complete requests daily next to the rule, or accept 2.5 days and put it in the business case. Do not write “planners enter incomplete data” but “the form lets a request without a drawing through”."
+            "reveal": "Two causes, not one: the Monday rule is 2.5 of the 3.6 days (69%), the queue from incomplete requests 1.1 days (31%). The second lies inside your scope: change the form and the check at intake, so that a request without drawing does not go on. The rule belongs to the sponsor.\n\nOrder: first the design manager in private, with the figures and the question what their team needs. Then the sponsor before the tollgate, in private, with three options: change the rule to pick up daily, hand over complete requests daily next to the rule, or accept 2.5 days and put it in the business case. Do not write “planners enter incomplete data” but “the form lets a request without a drawing through”."
           },
           "ask": [
             "r0",
@@ -788,7 +788,7 @@ export default {
             "Present it at the tollgate with the other findings, so that the steering group can decide with the full information in one go",
             "Leave the rule out of the report, since the sponsor introduced it himself",
             "Show the evidence and three options with costs in private beforehand, and meanwhile work on what lies inside the scope",
-            "Have the design manager present it first, since he knows the effect best"
+            "Have the design manager present it first, since they know the effect best"
           ],
           "answer": "Show the evidence and three options with costs in private beforehand, and meanwhile work on what lies inside the scope",
           "close": "Present it at the tollgate with the other findings, so that the steering group can decide with the full information in one go",
@@ -953,12 +953,12 @@ export default {
             "Each bar is smaller than the one before, because they stand from large to small. So the line rises fast at the first bars and in ever smaller steps after. If you read the line at a bar, you know how much of the whole problem you have covered up to and including that bar."
           ],
           "why": [
-            "A percentage says how large a part is compared with the whole. That is why you divide by the total: you can then compare counts, even when the total changes.",
+            "The line is a running total: each bar adds its own share to the shares before it. The bars together are all the records, so the total has to end at 100%.",
             "Because the bars shrink, each next bar adds less to the total. That is why the line rises in ever smaller steps."
           ],
           "simpler": [
             "Think of a cake that you cut into pieces. The first piece is the largest, then come ever smaller pieces. If you eat them from large to small, you know after each piece how much of the cake is already gone.",
-            "Think of a lorry that you unload, with the big boxes first. The first boxes take a lot of load away, the last ones hardly anything. So the load drops fast and then ever more slowly."
+            "Think of a lorry that you unload, with the big boxes first. The first boxes take a lot of load away, the last ones hardly anything. So the unloaded part grows fast and then ever more slowly."
           ],
           "ask": [
             "r0"
@@ -972,7 +972,7 @@ export default {
             "The 80/20 rule is a rule of thumb, not a law: sometimes two categories make 90%, sometimes five make only 60%. So you pick the vital few on what the data show, not on a fixed percentage."
           ],
           "why": [
-            "Loss is rarely spread evenly. A few causes weigh heavily and many causes weigh little, and you see that pattern in many kinds of problems.",
+            "Causes act separately and differ in size: one touches every request, another only a few. Sorted, the causes that touch many cases come first, so a few bars carry most of the loss.",
             "The spread depends on the process you measure. That is why there is no fixed number that holds for every problem: the data themselves show where the limit lies."
           ],
           "simpler": [
@@ -1000,7 +1000,7 @@ export default {
             "A count looks at how often something happens, not at what it costs or why it happens. For that you need other data or a next step."
           ],
           "simpler": [
-            "Think of a slide with a steep part and a flat end. The steep part takes you down fast, the flat part hardly any further. Where it flattens, it is not worth pushing on.",
+            "Think of filling a bath from a tap that slowly closes. At first the level rises fast, later a minute adds hardly a centimetre. Where the level flattens, waiting longer adds little.",
             "Think of a list of stolen items, counted by number. Many bicycle bells are at the top, but one stolen car costs more. The list says what happens often, not what weighs most."
           ],
           "ask": [
@@ -1245,7 +1245,7 @@ export default {
           "q": "You have free text as the reason in 200 records and no categories yet. What is the most sensible order?",
           "options": [
             "Count, think up categories, sort and then have a second person check",
-            "Let the most experienced planner classify the records, since he knows the work and the jargon of the field",
+            "Let the most experienced planner classify the records, since they know the work and the jargon of the field",
             "Count the words that occur most and make a bar per word",
             "Build categories from a sample, classify, let a second person check ten, then count and add up"
           ],
@@ -1443,7 +1443,7 @@ export default {
           "kind": "best",
           "options": [
             "Use the pareto by count and tackle incomplete data, because it lies inside your scope and you are responsible for it",
-            "Merge both paretos into one list and let the sponsor choose which bars he wants",
+            "Merge both paretos into one list and let the sponsor choose which bars they want",
             "Use the pareto by days and pick the largest bar on days inside your scope, with the permit as a plan around it",
             "Tackle the permit first, because it costs the most days"
           ],
@@ -1573,7 +1573,7 @@ export default {
           "title": "Narrowing at the tollgate",
           "teach": [
             "At the end of Analyse it often turns out that the scope from Define was wider than the loss. In our example, two of the seven categories together carry 61% of the late requests. That is a reason to narrow: the effort goes to the categories that carry most of the problem.",
-            "That runs through the sponsor, at the tollgate, as a conscious rescoping: redefining the scope, with goal and plan adjusted on paper. Explain to the board what that 61% means. Ask the sponsor why he wanted the wide scope. Sometimes there is a reason, such as a promise to the board, and you include that in the plan."
+            "That runs through the sponsor, at the tollgate, as a conscious rescoping: redefining the scope, with goal and plan adjusted on paper. Explain to the board what that 61% means. Ask the sponsor why they wanted the wide scope. Sometimes there is a reason, such as a promise to the board, and you include that in the plan."
           ],
           "why": [
             "Effort is limited. If you spread it over all categories, the two big bars get only part of it, while together they carry most of the problem.",
@@ -1591,7 +1591,7 @@ export default {
           "id": "goal",
           "title": "The goal next to the pareto",
           "teach": [
-            "Check the goal against the pareto. The goal was to go from 33% to 15% late requests, with 600 requests per half year: from 200 to 90 late. So 110 of the 200 have to go. The two largest categories have 122 together. So the two fixes must remove 110 of the 122, well over 90%.",
+            "Check the goal against the pareto. The goal was to go from 33% to 15% late requests, with 600 requests per half year: from 200 to 90 late. So 110 of the 200 have to go. The two largest categories have 122 together. So the two fixes must remove 110 of the 122, about 90%.",
             "Say it out loud at the tollgate. Either the goal is at risk, or the scope grows, or the goal moves. At a goal of 20% late requests (120) it is 80 of the 200, so about 66% of those two."
           ],
           "why": [
@@ -1625,7 +1625,7 @@ export default {
             "kind": "faded",
             "text": "The charter: the late requests of family A from 33% to 15%. With 600 requests per half year that is 200 late now. After Analyse: incomplete data 68 and design capacity 54, together 122; permit 30, planning 22, the rest 26. The sponsor wants to keep the scope. The design manager says: “Why am I among the top two? We are the only department that is always on time.”",
             "ask": "What do you propose at the tollgate, and how do you handle the design manager?",
-            "reveal": "You propose to narrow the scope to the two categories that carry 122 of the 200 (61%). The goal of 15% means 90 late, so 110 fewer; the two fixes must remove 110 of the 122, 90%. That is tight. You put the choice: keep the goal with a risk of missing it, move the goal to 20% (80 fewer, 66% of the two) or widen the scope.\n\nYou talk to the design manager first, in private, and you call the bar “waiting for design capacity”: a step in the flow, which arises from incomplete requests and fixed weeks. His team performs; the queue does not. You ask him to help think about the solution."
+            "reveal": "You propose to narrow the scope to the two categories that carry 122 of the 200 (61%). The goal of 15% means 90 late, so 110 fewer; the two fixes must remove 110 of the 122, 90%. That is tight. You put the choice: keep the goal with a risk of missing it, move the goal to 20% (80 fewer, 66% of the two) or widen the scope.\n\nYou talk to the design manager first, in private, and you call the bar “waiting for design capacity”: a step in the flow, which arises from incomplete requests and fixed weeks. Their team performs; the queue does not. You ask them to help think about the solution."
           },
           "ask": [
             "r3",
@@ -1690,12 +1690,12 @@ export default {
         {
           "q": "One of the two largest bars is “design”, at 27%. The design manager attends the presentation. What is the best name for the bar?",
           "options": [
-            "“Waiting for design capacity”, a step in the flow, after you showed it to him in private",
+            "“Waiting for design capacity”, a step in the flow, after you showed it to them in private",
             "“Design”, because that is how it stands in the log and changing it looks like glossing over",
             "“Other”, so that nobody feels singled out",
             "“Design, understaffed”, so that the cause is clear at once"
           ],
-          "answer": "“Waiting for design capacity”, a step in the flow, after you showed it to him in private",
+          "answer": "“Waiting for design capacity”, a step in the flow, after you showed it to them in private",
           "why": "Naming a step in the flow and showing it first in private respects the manager and stays honest. “Other” falsifies the pareto, “understaffed” is an assumption about the cause and “design” singles out the department."
         }
       ],
@@ -1892,7 +1892,7 @@ export default {
           "options": [
             "The lead time of requests is on average longer than the promised ten days",
             "The wait before design does not change with the number of open requests in the queue",
-            "The design manager says that his team is understaffed",
+            "The design manager says that their team is understaffed",
             "The number of returned requests is higher in busy weeks"
           ],
           "answer": "The wait before design does not change with the number of open requests in the queue",
@@ -1901,7 +1901,7 @@ export default {
         {
           "q": "In the meeting the head of planning says: “In twenty years it has always been the forms.” How do you record that?",
           "options": [
-            "As a fact, because he has the most experience with the process",
+            "As a fact, because they have the most experience with the process",
             "Not really, because opinions have no place in Analyse",
             "As a theory with a test next to it, until data show it holds",
             "As a fact, as soon as two others in the room agree"
@@ -2026,7 +2026,7 @@ export default {
             "You divide the number of late requests by the number of requests of that group, not by the total of both. The difference is 28 percentage points, more than double. That supports the hypothesis, but does not say why paper lags behind."
           ],
           "why": [
-            "Groups differ in size, so counts cannot be compared. A share makes them equally large.",
+            "A count grows with the size of the group: a bigger group has more late requests even at the same share. Dividing by the group’s own size removes that effect and leaves the share.",
             "Dividing by the total of all requests would mix the groups up. Only the share within its own group says how often it goes wrong there."
           ],
           "simpler": [
@@ -2055,7 +2055,7 @@ export default {
           ],
           "simpler": [
             "Think of people’s weight against their height. Taller people usually weigh more, so the dots rise. There are exceptions, but the cloud has a clear direction.",
-            "Think of shoe size against salary. The dots form a cloud with no direction: a larger size does not mean more salary. So there is no relation."
+            "Think of the number of letters in a surname against salary. The dots form a cloud with no direction: a longer name does not mean more pay. So there is no relation."
           ],
           "ask": [
             "r1"
@@ -2069,7 +2069,7 @@ export default {
             "Take the median of the baseline, the measurement from before your intervention in Measure, and draw it as a straight line. That gives you a fixed yardstick to see later whether something changes."
           ],
           "why": [
-            "The middle number is not pulled along by one outlier. That makes the median a stable measure of what is normal in this process.",
+            "The median only looks at the order, not at how large the extreme values are. One outlier moves the middle by at most one place, while it pulls the average along fully.",
             "A line with a fixed yardstick shows whether new points lie structurally higher or lower than what was normal. Without that yardstick a point is just a point."
           ],
           "simpler": [
@@ -2274,7 +2274,7 @@ export default {
             "In a log, chance and circumstances decide when the cause is there. In a pilot you decide that yourself, and that rules out the third factor."
           ],
           "simpler": [
-            "Think of a lamp that does not light. You turn the switch on and off, and each time the light follows. Then you know for sure that the switch does it, without having to theorise.",
+            "Think of a lamp that does not light. You flip the switch on and off yourself, and each time the light follows. Because you chose the moments, nothing else can explain it: the switch does it.",
             "Think of a cook who puts salt in the soup for two weeks and leaves it out for two weeks. If the customer says each time that the soup was better with salt, that is more convincing than a survey about the soup."
           ],
           "example": {
@@ -2291,12 +2291,12 @@ export default {
           "id": "pvalue",
           "title": "The p-value",
           "teach": [
-            "Sometimes a statistician shows a p-value. A p-value is the probability of a difference of this size or larger if nothing is going on. If it is small, for example below 5%, such a difference almost never occurs by chance alone.",
+            "Sometimes a statistician shows a p-value. A p-value is the probability of a difference of this size or larger if nothing is going on. If it is small, for example below 5%, such a difference rarely occurs by chance alone.",
             "But 5% is an agreement, not a law, and the p-value says nothing about the importance of the difference. It also does not predict whether the difference will come back. So always ask two things: what is the p-value and how many days is the difference?"
           ],
           "why": [
             "The p-value assumes “nothing is going on” and looks at how strange the measured result would then be. The stranger, the less likely chance alone explains it.",
-            "A small p-value says that a difference is not accidental, not that it is large. With a lot of data a small difference can still give a small p-value."
+            "A small p-value says that a difference is unlikely to be accidental, not that it is large. With a lot of data a small difference can still give a small p-value."
           ],
           "simpler": [
             "Think of someone who tosses heads six times in a row. With a fair coin that is rare. The p-value is the rarity of what you saw, assuming nothing special is going on.",
@@ -2499,7 +2499,7 @@ export default {
           "id": "trial",
           "title": "A pilot with temporary people",
           "teach": [
-            "For an expensive decision a pilot is the cheap middle step. Say a temporary designer costs €80,000 a year. A pilot of four weeks with one temporary designer then costs 80,000 × 4/52, about €6,200. Put that next to the €80,000 a year of one permanent designer: less than 8% of a year.",
+            "For an expensive decision a pilot is the cheap middle step. Say a designer costs €95,000 a year, and a temporary one costs about the same for the weeks they work. A pilot of four weeks with one temporary designer then costs 95,000 × 4/52, about €7,300. Put that next to the €95,000 a year of one permanent designer: less than 8% of a year.",
             "You learn two things from it: whether the effect follows the staffing, and how big the effect is. Only when that shows do you ask the sponsor for the permanent people. If the effect does not come, you have spent a small amount and avoided a big decision."
           ],
           "why": [
@@ -2542,11 +2542,11 @@ export default {
           ],
           "why": [
             "People give more weight to those higher in the organisation. A test fixed beforehand moves the discussion from who speaks to what the data show.",
-            "Five fixed decisions make the tollgate short and concrete. The sponsor knows what they sign, and you know what you need."
+            "Without a fixed list a tollgate drifts to whatever is loudest. A fixed list forces every open question into one of five decisions, so nothing stays without an owner."
           ],
           "simpler": [
             "Think of a meeting where the director says first what they think. The rest nod. If you show the figures first and only then ask what they think, they test their opinion against the figures instead of drowning them out.",
-            "Think of a shopping note for your partner with five things that must be done. It is short, clear and easy to tick off. The list of five decisions for the sponsor works the same way."
+            "Think of a pre-flight checklist with a fixed set of items. Because the items are fixed, nothing is skipped and the captain does not rely on memory. Five fixed decisions do the same for the sponsor."
           ],
           "example": {
             "kind": "faded",
@@ -2587,13 +2587,13 @@ export default {
         {
           "q": "The design director, the highest paid in the room, says in advance that the cause is staffing. How do you handle it?",
           "options": [
-            "You adopt his judgement and test it just if someone asks",
-            "You leave his statement out of the report, so that the data speak for themselves",
-            "You record the hypothesis and its test beforehand, show the data first and speak to him in private beforehand",
-            "You let him speak first, so that the room knows where the limit of the investigation lies and he feels heard by the room"
+            "You adopt their judgement and test it just if someone asks",
+            "You leave their statement out of the report, so that the data speak for themselves",
+            "You record the hypothesis and its test beforehand, show the data first and speak to them in private beforehand",
+            "You let them speak first, so that the room knows where the limit of the investigation lies and they feel heard by the room"
           ],
-          "answer": "You record the hypothesis and its test beforehand, show the data first and speak to him in private beforehand",
-          "why": "His experience is a hypothesis with a test; showing data first and speaking beforehand protects him and the investigation. Adopting it drops the test, leaving it out makes him an opponent and letting him speak first anchors the room."
+          "answer": "You record the hypothesis and its test beforehand, show the data first and speak to them in private beforehand",
+          "why": "Their experience is a hypothesis with a test; showing data first and speaking beforehand protects them and the investigation. Adopting it drops the test, leaving it out makes them an opponent and letting them speak first anchors the room."
         },
         {
           "q": "At the tollgate you have to show the uncertainty about the queue and the wait. Which phrasing is best?",
@@ -2697,7 +2697,7 @@ export default {
           "options": [
             "You look at whether the step takes long, since long steps are usually the heavy ones and cost the customer most",
             "You ask whether the customer would pay for it, whether it changes the item and goes right first time",
-            "You ask the employee whether the step is important, since he knows the work",
+            "You ask the employee whether the step is important, since they know the work",
             "You look at whether the step is in the procedure, since what is there is agreed"
           ],
           "answer": "You ask whether the customer would pay for it, whether it changes the item and goes right first time",
@@ -2729,7 +2729,7 @@ export default {
           "id": "calc",
           "title": "How much of the time counts",
           "teach": [
-            "Calculate. Process time is the hours of the work itself; lead time is the time from request to finished, waiting included. Add up the hours of each class and divide by the process time: value-adding is a percentage of the work. Also divide by the lead time: that is usually a small number. Office processes surprise: often only a few percent of the lead time is value-adding. Keep both numbers side by side: a high share of the work and a small share of the time say different things."
+            "Calculate. Process time is the hours of the work itself; lead time is the time from request to finished, waiting included. Add up the hours of each class and divide by the process time: that is the share of the work. Divide by the lead time too: that share of the time is called flow efficiency, and in offices it is often only a few percent. Keep both numbers side by side: a high share of the work and a small share of the time say different things."
           ],
           "why": [
             "The work itself is only a part of the time a request is under way. Two denominators tell two stories: how useful the work is, and how little of the time is spent on it."
@@ -2789,7 +2789,7 @@ export default {
             "43%"
           ],
           "answer": "2.1%",
-          "why": "1.5 ÷ 72 = 0.0208, so 2.1%. That number shows how little of the time the customer gets something he would pay for."
+          "why": "1.5 ÷ 72 = 0.0208, so 2.1%. That number shows how little of the time the customer gets something they would pay for."
         },
         {
           "q": "A legal safety check on a connection takes 0.5 hours and the customer does not pay for it separately. How do you sort it?",
@@ -2931,7 +2931,7 @@ export default {
             "Put the waits per step in a row and rank them from large to small, as in a pareto (the chart with the biggest cause first): 28.8 hours before design, 16 hours before the check, and the other four together 23.7 hours. The two largest, 44.8 hours, are 65% of the waiting. Start there."
           ],
           "why": [
-            "The largest waits carry most of the problem. Whoever starts there gets the most time out of the process for each hour of effort."
+            "Waits differ a lot in size, and the time you win is the wait you remove. One change at a large wait removes many hours, while the same effort at a small wait removes few."
           ],
           "simpler": [
             "Think of a house move with a full car. You take the biggest cupboards first, not the small boxes. That way the car is emptied fastest, and the small things you keep for the end."
@@ -3158,7 +3158,7 @@ export default {
             "What do you do with the constraint? Three ways. Lift it, with Goldratt’s five focusing steps: find it, exploit it, subordinate the rest to it, elevate it, start again. Exploit it means: do not let it spend time on work that someone else can do. Remove the waste around it, such as rework that eats its time. Or reduce the variation, for example with a fast lane for standard requests. Choose on cost and speed: first waste and variation, adding capacity last, unless the demand exceeds the capacity."
           ],
           "why": [
-            "Adding capacity is expensive and slow. Removing waste and variation often gives room within weeks, so you start with what works fastest and cheapest."
+            "An hour lost at the constraint is an hour lost for the whole process, so freeing its time through less waste and variation raises output at once. Adding capacity does the same, but costs money and takes months."
           ],
           "simpler": [
             "Think of a full sink of dishes before you buy a second dishwasher. First you take out the dirty pans that do not need the machine and load it smarter. Only if it still does not fit do you buy an extra machine."
@@ -3181,9 +3181,9 @@ export default {
           ],
           "example": {
             "kind": "faded",
-            "text": "Family B, new housing estates: 90 requests a year, lead time 120 days, every project different. All designs are signed off by one senior engineer, on average 12 hours per project. He has 1,000 productive hours a year. The sponsor wants to hire a second engineer, which takes six months: “Then we solve it.”",
+            "text": "Family B, new housing estates: 90 requests a year, lead time 120 days, every project different. All designs are signed off by one senior engineer, on average 12 hours per project. They have 1,000 productive hours a year. The sponsor wants to hire a second engineer, which takes six months: “Then we solve it.”",
             "ask": "What is the engineer’s utilisation, and what do you do in the six months?",
-            "reveal": "Demand: 90 × 12 = 1,080 hours; capacity 1,000 hours. Utilisation 1,080 ÷ 1,000 = 108%: demand exceeds capacity, so the queue grows without limit, and that fits 120 days and rising. He is the constraint.\n\nIn the six months you exploit him: take 2 hours of routine checks per project away from him (to the designers), which makes it 10 hours per project and 900 hours, 90%. Protect 150 hours of his year from meetings and side work: capacity 1,150, utilisation 900 ÷ 1,150 = 78%. That is still high for varying projects, so the second engineer remains needed. You train a designer as a reserve. Waiting for the recruitment lets the queue grow."
+            "reveal": "Demand: 90 × 12 = 1,080 hours; capacity 1,000 hours. Utilisation 1,080 ÷ 1,000 = 108%: demand exceeds capacity, so the queue grows without limit, and that fits 120 days and rising. The engineer is the constraint.\n\nIn the six months you exploit them: take 2 hours of routine checks per project away from them (to the designers), which makes it 10 hours per project and 900 hours, 90%. Protect 150 hours of their year from meetings and side work: capacity 1,150, utilisation 900 ÷ 1,150 = 78%. That is still high for varying projects, so the second engineer remains needed. You train a designer as a reserve. Waiting for the recruitment lets the queue grow."
           },
           "ask": [
             "r3"
@@ -3227,13 +3227,13 @@ export default {
         {
           "q": "One senior engineer is the constraint for family B: 108% utilised. The sponsor wants to wait for the new hire. What is the first step?",
           "options": [
-            "Let the requests run faster so that less lies with him",
+            "Let the requests run faster so that less lies with them",
             "Stop the projects of family B for the time being until the new engineer is there and has been trained",
-            "Have him work more hours, since the demand is above his capacity",
-            "Protect his time and take away from him everything others can do, while a second one is trained"
+            "Have them work more hours, since the demand is above his capacity",
+            "Protect their time and take away from them everything others can do, while a second one is trained"
           ],
-          "answer": "Protect his time and take away from him everything others can do, while a second one is trained",
-          "why": "Exploiting and subordinating to his rhythm is the first step with a one-person constraint. Stopping causes damage, extra hours are not sustainable and passing work faster increases his queue."
+          "answer": "Protect their time and take away from them everything others can do, while a second one is trained",
+          "why": "Exploiting and subordinating to their rhythm is the first step with a one-person constraint. Stopping causes damage, extra hours are not sustainable and passing work faster increases their queue."
         }
       ],
       "practice": [
@@ -3359,7 +3359,7 @@ export default {
           "id": "space",
           "title": "Spare capacity costs money",
           "teach": [
-            "Spare capacity costs money and buys lead time. The design team has 75 hours of demand. At 89% utilisation (84 hours) the waiting factor, how strongly the wait rises with utilisation, is 8.3; at 80% (93.75 hours needed) it is 4: about half. That is 9.75 hours extra, 0.35 fte (a full working week of one employee) at 28 hours: at €95,000 per fte about €33,000 a year. Put both numbers to the sponsor: what the slack costs and what the customer gains."
+            "Spare capacity costs money and buys lead time. The design team has 75 hours of demand. At 89% utilisation (84 hours) the waiting factor, how strongly the wait rises with utilisation, is 8.3; at 80% (93.75 hours needed) it is 4: about half. That is 9.75 hours extra, 0.35 fte (full-time equivalent: one full-time employee is 1 fte) at 28 hours per fte: at €95,000 per fte about €33,000 a year. Put both numbers to the sponsor: what the slack costs and what the customer gains."
           ],
           "why": [
             "Spare capacity means extra people or hours, and those cost money. Against that, the wait falls sharply at lower utilisation, so the sponsor weighs two numbers."
@@ -3422,12 +3422,12 @@ export default {
         {
           "q": "The board judges planners on a utilisation of 95%. In the future state you want to plan design at 80%. What do you tell the sponsor?",
           "options": [
-            "That slack costs about 0.35 fte or €33,000 a year and halves the waiting factor; let him choose",
+            "That slack costs about 0.35 fte or €33,000 a year and halves the waiting factor; let them choose",
             "That utilisation is a bad measure and must be abolished",
             "That 80% is enough, so the board’s norm of 95% must come down",
             "That you will no longer measure utilisation, since the lead time counts and utilisation is an internal figure"
           ],
-          "answer": "That slack costs about 0.35 fte or €33,000 a year and halves the waiting factor; let him choose",
+          "answer": "That slack costs about 0.35 fte or €33,000 a year and halves the waiting factor; let them choose",
           "why": "A utilisation of 80% is a choice with a price and a payoff; the sponsor decides with both figures. Abolishing a measure or demanding a norm anticipates that decision."
         },
         {
