@@ -1815,33 +1815,128 @@ export default {
       pre: [
         {
           q: 'Which of these project goals is usable?',
-          options: ['Bring downtime on line 3 down considerably and keep the shifts happy, so the plan stays achievable', 'Introduce a new MES that records the downtime on line 3', 'Bring unplanned downtime on line 3 down from 14 to 8 hours a week by 1 April', 'Map the stop log of line 3 and improve the downtime'],
+          options: [
+            'Bring downtime on line 3 down considerably and keep the shifts happy, so the plan stays achievable',
+            'Introduce a new MES that records the downtime on line 3',
+            'Bring unplanned downtime on line 3 down from 14 to 8 hours a week by 1 April',
+            'Map the stop log of line 3 and improve the downtime',
+          ],
           answer: 'Bring unplanned downtime on line 3 down from 14 to 8 hours a week by 1 April',
           why: 'A usable goal goes from X to Y by a date. The others are a wish (considerably), a solution (a tool) or an activity (mapping), with no measurable difference.',
         },
       ],
-      teach: [
-        'Write a one-sentence goal: from X to Y by when, measured how. “Reduce unplanned stops on line 3 from 14 to 8 hours a week by 1 April, measured in the MES stop log.” (MES: the manufacturing execution system, the software on the floor that logs every stop.)\n\nIf you can’t write that sentence, you don’t have a project yet, you have a wish. Write it with the client, in their words, and read it back to them.',
-        'Baseline first: the measured starting value you compare against later. Without it nobody can say you succeeded, and every result gets disputed. In Define you fix how you measure; you measure the starting figure itself in Measure.\n\nIf the data doesn’t exist, measuring for two weeks is your first deliverable (something you hand over). Say it plainly: “I don’t know the current number yet. Let’s measure before we promise anything.” Two weeks catches a normal weekly pattern; a seasonal business may need longer.',
-        'Scope is what the project covers. Write down in scope and out of scope. Out matters more: “Line 3 only, not lines 1 and 2. Process and planning, not a new ERP system (the company-wide software for orders, stock and finance). No changes to shift patterns.”\n\nList the out-of-scope items people are likely to raise. When they come up later, you point to the list instead of having the argument again.',
-        'Scope creep is the slow widening of a project, one reasonable request at a time: “while you’re at it, could you also look at line 2?” Each one sounds small; together they eat your weeks.\n\nDon’t just say no. Say: “Good idea. It’s out of scope now, so either we swap it for something, or the sponsor adds time.” A sharp question when someone adds work: “What do we drop to make room?”',
-        'Acceptance criteria: who signs off, on what evidence, and when. “The plant manager accepts when the average over four consecutive weeks is 8 hours or less.” Four weeks guards against one lucky week.\n\nAgree this at the start. By the end the mood in the room will be different and everyone will remember the promise differently. Experts argue about stretch targets; an ambitious number motivates some teams, but a target nobody believes gets quietly ignored.\n\nIn DMAIC the charter is the phase product of Define; the tollgate approves it.',
+      parts: [
+        {
+          id: 'goal',
+          title: 'The goal in one sentence',
+          teach: [
+            'Say you want to know later whether the project succeeded. Then you must be able to check the goal with numbers. Write a one-sentence goal: from X to Y by when, measured how. “Reduce unplanned downtime on line 3 from 14 to 8 hours a week by 1 April, measured in the MES stop log.” (MES: manufacturing execution system, the software on the floor that records every stop.)',
+            'If you cannot get that sentence on paper, you do not have a project yet but a wish. Write it together with the client, in their words, and read it back aloud.',
+          ],
+          why: [
+            'A goal with a number, a date and a way of measuring cannot be read two ways. “Better” means something different to everyone; “from 14 to 8 hours” does not.',
+            'A sentence written together and read back aloud is recognised by both sides as their own. A misunderstanding comes to light before it costs money.',
+          ],
+          simpler: [
+            'Think of a recipe. “Make something tasty” is a wish. “A cake of four eggs, done after forty minutes” is a goal you can check.',
+            'Think of two friends planning a trip who read the destination back aloud. One notices he was thinking of Spain and the other of Greece. Reading aloud finds the misunderstanding before you book.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'baseline',
+          title: 'A baseline first',
+          teach: [
+            'Baseline first: the measured starting value you compare against later. Without that measurement nobody can say it worked, and every result gets disputed. In Define, the first step of DMAIC, you fix how you measure; you measure the starting number in Measure.',
+            'If the data is not there, two weeks of measuring is your first deliverable (what you hand over). Just say: “I do not know the current number yet. Let us measure first.” Two weeks catches a normal weekly pattern; a seasonal business sometimes needs longer.',
+          ],
+          why: [
+            'An estimate belongs to whoever makes it. A measured starting number belongs to nobody and so cannot be disputed. Only then can you point at a difference and say the project caused it.',
+            'A week has a rhythm: Monday differs from Friday. If you measure only a few days, you see part of that rhythm, and your starting number is wrong for the whole week.',
+          ],
+          simpler: [
+            'Think of losing weight. Without the scale on day one you cannot say later how much you lost. Someone who estimates he was heavier before gets contradicted. A measured starting weight does not.',
+            'Think of the weather: one sunny day says nothing about the climate. Only when you look for a week or longer do you see the pattern. Two weeks of measuring gives a starting number that does not hang on one chance day.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'scope',
+          title: 'In scope and out of scope',
+          teach: [
+            'Scope is what the project covers. Write down what is in scope and what is out of scope. Out matters more: “Only line 3, not lines 1 and 2. Process and planning, no new ERP system (the company-wide software for orders, stock and finance). Do not touch the shift patterns.”',
+            'Add what people will probably bring up. If it comes up later, you point at the list instead of having the discussion again.',
+          ],
+          why: [
+            'What you do not write down, people assume belongs. A boundary you draw beforehand costs a conversation; a boundary you must draw afterwards costs a fight.',
+            'A list everyone has seen belongs to everyone. If you point at it, you are not leaning on your own opinion but on an agreement the other person accepted himself.',
+          ],
+          simpler: [
+            'Think of a job to paint the kitchen. If you do not state that the hallway is excluded, the painter will soon stand in the hallway with his brush. A list of what falls outside the job prevents that.',
+            'Think of a shopping list you hung up at home. If someone asks for sweets, you point at the list instead of arguing. The scope list works like that in a project.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'creep',
+          title: 'Stopping scope creep',
+          teach: [
+            'Scope creep is the slow widening of a project, one reasonable request at a time: “while you are at it, could you also look at line 2?” Each request sounds small; together they eat your weeks.',
+            'Do not just say no. Say: “Good idea. It is outside the scope now, so either we trade it for something, or the sponsor adds time.” A sharp question when someone adds work: “What do we drop to make room?”',
+          ],
+          why: [
+            'Each request is reasonable, so nobody feels he asks too much. The costs only show when you add them up, and by then money and time are already spent.',
+            'A no makes an opponent, a trade makes a choice. If extra work costs something, the one asking must choose what it is worth to him.',
+          ],
+          simpler: [
+            'Think of a renovation where you keep adding one small thing: the skirting too, that socket too. Each request is small, but at the end the bill is far above what was agreed.',
+            'Think of a full suitcase. If you want to add something, something must come out. You do not say no, you ask what stays at home. That is how you turn extra work into a choice.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'accept',
+          title: 'Agreeing when it is done',
+          teach: [
+            'Acceptance criteria: who signs off, on what evidence, and when. “The plant manager accepts if the average over four weeks in a row is 8 hours or less.” Four weeks protects against one lucky week. Agree this at the start: at the end everyone remembers the promise differently.',
+            'On stretch targets (an extra ambitious goal) experts differ: an ambitious number motivates some teams, but a target nobody believes in is quietly ignored. The charter, the document that officially starts the project, is the product of Define; a tollgate is the moment the sponsor approves it.',
+          ],
+          why: [
+            'At the end of a project everyone wants it to have succeeded, and then the yardstick gets flexible. A yardstick fixed beforehand with evidence and a signature cannot shift any more.',
+            'A target too far away feels impossible to the team and is ignored. A target that looks just reachable gives energy. That differs per team.',
+          ],
+          simpler: [
+            'Think of an exam where you know beforehand that a six is enough and who marks it. Then nothing is left to negotiate at the end. That is how acceptance criteria work: the yardstick is fixed before the result exists.',
+            'Think of a high-jump bar. If the bar is at world-record height you do not even try. If it is just above your best jump, it drives you. A stretch target works when the bar looks reachable.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A food plant asks you to “reduce waste”. You measure first: 3.2% of output is scrapped, about 2,400 kg a week out of 75,000 kg, mostly at start-up after changeovers (switching the line to another product). Goal sentence: “Reduce scrap on the two filling lines from 3.2% to 2.0% by the end of Q2 (April to June), measured in the weekly scrap report.”\n\nIn scope: start-up after changeovers, machine settings, work instructions. Out of scope: the packaging supplier and recipes. Acceptance: the production manager signs off on four consecutive weeks at 2.0% or lower.\n\nThat saves 900 kg a week.',
+          },
+          ask: ['r2', 'r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A food plant asks you to “reduce waste”. You measure first: 3.2% of output is scrapped, about 2,400 kg a week out of 75,000 kg, mostly at start-up after changeovers (switching the line to another product). Goal sentence: “Reduce scrap on the two filling lines from 3.2% to 2.0% by the end of Q2 (April to June), measured in the weekly scrap report.”\n\nIn scope: start-up after changeovers, machine settings, work instructions. Out of scope: the packaging supplier and recipes. Acceptance: the production manager signs off on four consecutive weeks at 2.0% or lower.\n\nThat saves 900 kg a week.',
-      },
       said: 'What you hear in projects: “Let’s not pin ourselves down on a number yet.” Sometimes that’s fair caution; often it’s a way to never be measured.',
       recall: [
         {
           q: 'A food plant discusses four goal sentences. Which is the strongest?',
-          options: ['Bring scrap on the two filling lines from 3.2% to 2.0% by the end of Q2, measured in the scrap report', 'Push scrap on the two filling lines down considerably, so customers become and stay more satisfied from next quarter', 'Bring scrap on the two filling lines to zero, an ambitious target that motivates the team', 'Build a dashboard that makes scrap on the two filling lines visible weekly'],
+          options: [
+            'Bring scrap on the two filling lines from 3.2% to 2.0% by the end of Q2, measured in the scrap report',
+            'Push scrap on the two filling lines down considerably, so customers become and stay more satisfied from next quarter',
+            'Bring scrap on the two filling lines to zero, an ambitious target that motivates the team',
+            'Build a dashboard that makes scrap on the two filling lines visible weekly',
+          ],
           answer: 'Bring scrap on the two filling lines from 3.2% to 2.0% by the end of Q2, measured in the scrap report',
           why: 'A strong goal sentence has a baseline (3.2%), a target (2.0%), a date and a measure. “Considerably” is a wish, a target of zero may motivate but is not believed, and a dashboard is a solution.',
         },
         {
           q: 'Midway through the project the plant manager asks: “While you are at it, could you also look at line 2?” Why was it good that you had written down what is out of scope?',
-          options: ['The contract forbids you to do extra work, even when it is small', 'It makes the charter shorter, so the scope stays small by itself', 'You point to the list and ask to swap or add time, without reopening the discussion', 'You can turn the request down, because the list was signed by the sponsor and is therefore binding'],
+          options: [
+            'The contract forbids you to do extra work, even when it is small',
+            'It makes the charter shorter, so the scope stays small by itself',
+            'You point to the list and ask to swap or add time, without reopening the discussion',
+            'You can turn the request down, because the list was signed by the sponsor and is therefore binding',
+          ],
           answer: 'You point to the list and ask to swap or add time, without reopening the discussion',
           why: 'If it comes up later you point to the list: “Good idea, it is out of scope, so we swap it or the sponsor adds time.” That prevents scope creep, one reasonable request at a time.',
         },
@@ -1854,9 +1949,32 @@ export default {
         },
         {
           q: 'The client says: “Just put in the goal that it has to go from 14 to 8 hours, I am estimating that 14 off the cuff.” There is no measurement. What do you do?',
-          options: ['Use his estimate as the baseline, since he knows the line best', 'Skip the baseline and focus on the target and the deadline', 'Take a benchmark from a comparable factory as the baseline', 'Measure for two weeks as the first deliverable, before you promise a goal'],
+          options: [
+            'Use his estimate as the baseline, since he knows the line best',
+            'Skip the baseline and focus on the target and the deadline',
+            'Take a benchmark from a comparable factory as the baseline',
+            'Measure for two weeks as the first deliverable, before you promise a goal',
+          ],
           answer: 'Measure for two weeks as the first deliverable, before you promise a goal',
           why: 'Without a measured starting value every result gets disputed. If the data does not exist, measuring for two weeks is your first deliverable; an estimate or a benchmark from another plant is not a baseline.',
+        },
+        {
+          q: 'A project must shorten the downtime on line 3. Which things go on the list of what is out of scope? Select all that apply.',
+          kind: 'all',
+          options: ['The line 3 stop log', 'Lines 1 and 2', 'A new ERP system', 'The shift patterns'],
+          answers: ['Lines 1 and 2', 'A new ERP system', 'The shift patterns'],
+          why: 'Out of scope go the things people will probably bring up: other lines, a new system, the rosters. The stop log of line 3 is the work itself.',
+        },
+        {
+          q: 'Put the things you fix at the start of a project in the right order.',
+          kind: 'order',
+          items: [
+            'The goal in one sentence: from X to Y by when, measured how',
+            'A baseline, so you have a starting number',
+            'What is in and out of scope',
+            'Who accepts or rejects the result and on what evidence',
+          ],
+          why: 'First the goal, then the starting number you measure against, then the borders of the work, and last who signs and on what evidence. That is the order in which you decide them together.',
         },
       ],
       situation: {
@@ -1883,42 +2001,152 @@ export default {
       },
       sayIt: 'Explain to a sponsor in 60 seconds why you want a measured baseline before you commit to a target.',
       terms: [
-        { term: 'Baseline', def: 'The measured starting value that progress is compared against.' },
-        { term: 'Scope', def: 'What the project covers and, just as important, what it explicitly does not.' },
-        { term: 'Out of scope', def: 'The written list of things the project will not do, to point to when they come up.' },
-        { term: 'Scope creep', def: 'The slow widening of a project through small extra requests, without extra time or money.' },
-        { term: 'Acceptance criteria', def: 'Who signs off, on which evidence, and when the result counts as done.' },
+        {
+          term: 'Baseline',
+          def: 'The measured starting value that progress is compared against.',
+        },
+        {
+          term: 'Scope',
+          def: 'What the project covers and, just as important, what it explicitly does not.',
+        },
+        {
+          term: 'Out of scope',
+          def: 'The written list of things the project will not do, to point to when they come up.',
+        },
+        {
+          term: 'Scope creep',
+          def: 'The slow widening of a project through small extra requests, without extra time or money.',
+        },
+        {
+          term: 'Acceptance criteria',
+          def: 'Who signs off, on which evidence, and when the result counts as done.',
+        },
       ],
     },
     {
       id: 'pm.intake.charter',
       gist: 'The one-page project charter is the agreement everyone can point back to, with goal, scope, milestones and written-down assumptions.',
-      pictures: [{ id: 'pm.intake.charter.layout', after: 'example', alt: 'Table of the charter parts filled in with the press brake example: background, goal, scope, deliverables, milestones and assumptions.' }],
       title: 'The one-page charter',
       pre: [
         {
           q: 'The sponsor asks: “Why do I need a one-page charter?” What do you answer?',
-          options: ['So you can cover yourself if the project goes badly later', 'So the department’s budget for the whole year is fixed per item', 'So there is a complete overview of the risks the company runs this year', 'So it is fixed what the project delivers, within which limits and who does what'],
+          options: [
+            'So you can cover yourself if the project goes badly later',
+            'So the department’s budget for the whole year is fixed per item',
+            'So there is a complete overview of the risks the company runs this year',
+            'So it is fixed what the project delivers, within which limits and who does what',
+          ],
           answer: 'So it is fixed what the project delivers, within which limits and who does what',
           why: 'The charter is the agreement everyone can point back to: goal, scope, deliverables, milestones and roles on one page. Covering yourself, an annual budget and a risk register are other documents with other aims.',
         },
       ],
-      teach: [
-        'The project charter is the document with which the sponsor officially starts the project. The PMBOK Guide of PMI (Project Management Institute) describes it as the document that formally authorises the project and gives the project manager the authority to use the organisation’s resources.\n\nKeep it to one page. A twenty-page document nobody reads; one page hangs on the wall and gets pulled out when there is a discussion. In DMAIC it also holds a short plan for what you deliver in Measure.',
-        'A good layout: background (why now), goal (from X to Y by when), scope (in and out), deliverables (what you hand over, for example a baseline, a new way of working, a training), milestones, roles, and assumptions and risks.\n\nA milestone is a point in the plan when something must be done: “week 2: baseline ready”, “week 6: pilot on line 3 started”. Milestones make progress visible without planning every task. Plan for Measure: process map, data plan, baseline, with dates and owners.',
-        'In Lean many teams use an A3: one sheet of A3 paper that tells the whole story, from problem and current situation through causes to countermeasures and follow-up. The format comes from Toyota practice.\n\nA project charter and an A3 look alike. The difference: the charter fixes the agreement; the A3 grows with what you learn. Some Lean teams let an A3 do the job of the charter, as long as goal, scope and sponsor are on it.',
-        'An assumption is something you take as true in order to plan, without it being certain: “The stop data in the MES is reliable”, “Two operators are available four hours a week.” Write them down.\n\nIf an assumption turns out wrong, that is not a project failure but a reason to revisit the agreement. Without written assumptions it becomes an argument about who promised what.',
-        'Where experts disagree: in agile settings (working in short cycles of a few weeks, called sprints) some find a project charter too rigid; they work with a short vision document and adjust scope each sprint. Others say agile projects also need a clear goal and a sponsor.\n\nA common mistake: writing the charter without the process owner. A sharp test: have the process owner retell the charter in his own words. If he can’t, it is either unclear or not owned.',
+      parts: [
+        {
+          id: 'what',
+          title: 'What the charter is',
+          teach: [
+            'Say you start a project and the sponsor asks: what do we fix on paper? That is the project charter: the document with which the sponsor officially starts the project and gives the project manager the authority to use the organisation’s people and resources. That is how the project management handbooks describe it.',
+            'Keep it to one A4. Nobody reads twenty pages; one page hangs on the wall and gets picked up when there is a discussion. In DMAIC a short plan belongs with it for what you deliver in Measure, the step of measuring.',
+          ],
+          why: [
+            'Without an official start the project manager has no right to ask for people’s time. The document is the proof that the sponsor wants the project and has given the authority.',
+            'The shorter it is, the likelier everyone has read and remembers it. A short piece becomes an agreement you can point at, a long one an appendix nobody opens.',
+          ],
+          simpler: [
+            'Think of a building permit. Without it nobody may start, with it work may begin. The charter is such a start signal: the sponsor officially says yes and the project manager may get to work.',
+            'Think of the rule sheet of a board game. One sheet lies in the box and everyone grabs it in a quarrel. A twenty-page book stays unread. So one A4 is an agreement, and a thick report a pile of paper.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'layout',
+          title: 'The layout and the cost',
+          teach: [
+            'A good layout: background (why now), goal (from X to Y by when), scope (in and out), deliverables (what you hand over, for example a baseline, a new way of working, a training), milestones, roles, and assumptions and risks.',
+            'A milestone is a moment in the plan when something must be done: “week 2: baseline ready”, “week 6: pilot on line 3 started”. Milestones make progress visible without planning every task. Plan for Measure: process map, data plan, baseline, each with a date and an owner. Also work out the cost: weeks times days per week times the day rate.',
+          ],
+          why: [
+            'Each part answers a question that will be asked later anyway: why, what, what not, when, who, what does it cost. If you answer them up front, you need not fight later.',
+            'A plan down to the task is outdated at once, a milestone holds. It shows the sponsor where you stand without planning everything again.',
+          ],
+          simpler: [
+            'Think of an invitation to a party: where, when, who comes, what do you bring. If one of those questions is missing, you get a stream of messages. Each part of the charter answers a question like that.',
+            'Think of a train trip with three changes. You do not plan every step to the minute, but you know: ten o’clock in Utrecht, eleven in Zwolle. If you hit a milestone, you know you are on course.',
+          ],
+          pictures: [
+            {
+              id: 'pm.intake.charter.layout',
+              alt: 'Table of the charter parts filled in with the press brake example: background, goal, scope, deliverables, milestones and assumptions.',
+            },
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a metalworking company you write the charter for shorter changeover times on the press brakes (machines that bend sheet metal). Background: customers order smaller batches, so changeovers are more frequent. Goal: average changeover time from 45 to 25 minutes by 1 June, measured in the changeover log.\n\nScope: the four press brakes, not the welding department. Deliverables: baseline, standard changeover method, training of 12 operators. Milestones: week 1 process map and data plan, week 2 baseline (the delivery of Measure), week 5 pilot on press brake 1, week 10 all four.\n\nAssumption: the tooling supplier delivers quick-change parts within 4 weeks. Consultant: 6 weeks, 2 days a week, at €1,100 a day: €13,200.',
+          },
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'a3',
+          title: 'The A3 and the charter',
+          teach: [
+            'In Lean many teams use an A3: one sheet of A3 paper that tells the whole story, from problem and current situation via causes to measures and follow-up. The format comes from Toyota practice.',
+            'A charter and an A3 look alike. The difference: the charter records the agreement; the A3 grows with what you learn. Some Lean teams let an A3 do the work of the charter, as long as goal, scope and sponsor are on it.',
+          ],
+          why: [
+            'One sheet forces you to choose what really matters. The whole story in one glance, without turning pages, gives everyone the same picture.',
+            'An agreement must stay fixed, otherwise nobody can build on it. A learning story changes every week. That is why they are two things, unless the A3 also holds the agreements.',
+          ],
+          simpler: [
+            'Think of a map of a city on one large sheet. You see everything at once, the route and the main points, without turning pages. An A3 does that for a problem: from the situation to the measures on one sheet.',
+            'Think of a rental contract and a diary about living there. The contract is fixed, the diary grows every day. The charter is the contract, the A3 the diary. Sometimes the diary also holds the main agreements.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'assume',
+          title: 'Writing down assumptions',
+          teach: [
+            'An assumption is something you take as true in order to plan, without it being certain: “The stop data in the MES is reliable”, “Two operators are available four hours a week.” Write them down.',
+            'If an assumption turns out wrong, that is not a failure of the project but a reason to revisit the agreement. Without written assumptions that becomes a discussion about who had promised it.',
+          ],
+          why: [
+            'You cannot know everything before you start, so you plan on what you think. Writing it down makes visible what your plan rests on, and lets someone say: that is not right.',
+            'An assumption written down beforehand belongs to the agreement. If it changes, the agreement changes with it. If it is not there, it looks as if someone broke a promise.',
+          ],
+          simpler: [
+            'Think of a weather forecast for a picnic. You plan on dry weather, but you do not know. If you wrote down that you assumed dry weather, everyone knows why your plan tips over when it rains.',
+            'Think of an agreement with a friend where you would fetch the car. If it is broken, you say: that was an assumption. Without it, it looks as if you broke your word, with a quarrel as the result.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'test',
+          title: 'Is the charter carried?',
+          teach: [
+            'Where experts disagree: in agile environments (working in short cycles of a few weeks, sprints) some find a charter too rigid; they work with a short vision document and adjust the scope per sprint. Others say that agile projects also need a clear goal and a sponsor.',
+            'A common mistake: writing the charter without the process owner. Sharp test: have the process owner retell the charter in his own words. If he cannot, it is not clear or not carried.',
+          ],
+          why: [
+            'In short cycles the work changes often, and a fixed document soon gets older than the plans. But without a goal and a sponsor the team does not know what it works for.',
+            'Whoever can retell something in his own words has understood it and made his own picture of it. If he cannot, it was read or signed but never really shared.',
+          ],
+          simpler: [
+            'Think of a cook who changes his menu every week. A fixed menu is then too rigid, but a cook with no dish and no guest does not know what he cooks. Flexible work also needs a goal and a client.',
+            'Think of directions you explain to a friend. If he can retell them, he knows the way. If he cannot, he read them but did not understand. That is how you test whether the charter is carried.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a metalworking company you write the charter for shorter changeover times on the press brakes (machines that bend sheet metal). Background: customers order smaller batches, so changeovers are more frequent. Goal: average changeover time from 45 to 25 minutes by 1 June, measured in the changeover log.\n\nScope: the four press brakes, not the welding department. Deliverables: baseline, standard changeover method, training of 12 operators. Milestones: week 1 process map and data plan, week 2 baseline (the delivery of Measure), week 5 pilot on press brake 1, week 10 all four.\n\nAssumption: the tooling supplier delivers quick-change parts within 4 weeks. Consultant: 6 weeks, 2 days a week, at €1,100 a day: €13,200.',
-      },
       said: 'What you hear in projects: “A charter? We all know what we’re aiming for.” Until week five, when it turns out everyone meant something different.',
       recall: [
         {
           q: 'You write the charter for a DMAIC improvement project. The sponsor asks: “What do you already fix about the Measure phase?” What do you answer?',
-          options: ['A short plan: process map, data plan and baseline, each with a date and an owner', 'The causes of the problem, with the data that confirms them and an owner per cause', 'The solutions for the pilot, with the cost per solution and a date per pilot', 'The full task plan through to the roll-out, with a date and owner per task'],
+          options: [
+            'A short plan: process map, data plan and baseline, each with a date and an owner',
+            'The causes of the problem, with the data that confirms them and an owner per cause',
+            'The solutions for the pilot, with the cost per solution and a date per pilot',
+            'The full task plan through to the roll-out, with a date and owner per task',
+          ],
           answer: 'A short plan: process map, data plan and baseline, each with a date and an owner',
           why: 'Define already holds a short plan for what you deliver in Measure. Causes belong to Analyse, solutions and the full plan to Improve, once you know which way you are going.',
         },
@@ -1931,17 +2159,49 @@ export default {
         },
         {
           q: 'In week 3 no operators are freed up, while the charter lists that as an assumption. What is the advantage of that written-down assumption?',
-          options: ['The consultant is not liable for the project overrunning, since it was in the charter', 'The method requires it, so the sponsor cannot say anything about it and neither can the PMO', 'The agreement is revisited instead of turning into an argument about who promised what', 'The sponsor sees how uncertain the project is and can stop it before it starts'],
+          options: [
+            'The consultant is not liable for the project overrunning, since it was in the charter',
+            'The method requires it, so the sponsor cannot say anything about it and neither can the PMO',
+            'The agreement is revisited instead of turning into an argument about who promised what',
+            'The sponsor sees how uncertain the project is and can stop it before it starts',
+          ],
           answer: 'The agreement is revisited instead of turning into an argument about who promised what',
           why: 'An assumption that does not hold is not a failure but a reason to revisit the agreement. Without written assumptions it turns into an argument about who promised what.',
         },
         {
           kind: 'best',
           q: 'You have finished the charter and want to know whether it is carried. What is the best test?',
-          options: ['Have the sponsor sign and date it', 'Put it in the client’s project management system for everyone involved', 'Describe the tasks in it down to the day', 'Have the process owner retell it in his own words'],
+          options: [
+            'Have the sponsor sign and date it',
+            'Put it in the client’s project management system for everyone involved',
+            'Describe the tasks in it down to the day',
+            'Have the process owner retell it in his own words',
+          ],
           answer: 'Have the process owner retell it in his own words',
           close: 'Have the sponsor sign and date it',
           why: 'If the process owner can retell it, it is clear and carried. A signature wins if the question is whether the project is formally authorised, but it does not show that the people who must live with it understand it.',
+        },
+        {
+          q: 'A new sponsor asks what is true about the charter. Which statements are correct? Select all that apply.',
+          kind: 'all',
+          options: [
+            'It runs to ten pages so that nothing is missing',
+            'It officially starts the project and gives the project manager authority',
+            'It is written by the consultant without the sponsor involved',
+            'It fits on one A4 and can hang on the wall as an agreement',
+          ],
+          answers: ['It officially starts the project and gives the project manager authority', 'It fits on one A4 and can hang on the wall as an agreement'],
+          why: 'The charter officially starts the project and fits on one A4 so that everyone knows it. Nobody reads ten pages, and without the sponsor there is no start.',
+        },
+        {
+          q: 'Match each item to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Charter', 'Records the agreement with the sponsor'],
+            ['A3', 'One sheet that grows with what you learn'],
+            ['Milestone', 'Moment in the plan when something must be done'],
+          ],
+          why: 'The charter records the agreement, the A3 grows with your knowledge and a milestone shows progress without planning every task.',
         },
       ],
       situation: {
@@ -1954,10 +2214,7 @@ export default {
           'Checks ambition and sign-off with the sponsor and has the process owner read along',
         ],
         pushback: {
-          lines: [
-            '“I asked for simple. This is another consultant document.”',
-            '“I’m not promising 2.5 hours to the board. What if we don’t make it?”',
-          ],
+          lines: ['“I asked for simple. This is another consultant document.”', '“I’m not promising 2.5 hours to the board. What if we don’t make it?”'],
           model: '“It’s one page, and simple is exactly the point: if someone asks in three months what we set out to do, we point to this. On the 2.5 hours: we can call it an ambition, with the assumption that the data is right. After the baseline in week 3 we set the final number together.”',
           rubric: [
             'Acknowledges his wish for simplicity',
@@ -1968,67 +2225,218 @@ export default {
       },
       sayIt: 'Explain to a sponsor in 60 seconds what a one-page charter contains and why it is worth his time.',
       terms: [
-        { term: 'Project charter', def: 'The document with which the sponsor starts the project: background, goal, scope, deliverables, milestones, roles and assumptions.' },
-        { term: 'Deliverables', def: 'What the project concretely hands over and what can be checked, such as a baseline or a training.' },
-        { term: 'Milestone', def: 'A point in the plan when something must be done.' },
-        { term: 'Plan for Measure', def: 'The short plan in the charter for what you deliver in the Measure phase: process map, data collection plan and baseline, each with a date and an owner; the full plan follows in Improve.' },
-        { term: 'A3', def: 'One sheet of A3 paper with the whole story of an improvement, from problem to follow-up; comes from Toyota practice.' },
-        { term: 'Assumption', def: 'Something you take as true in order to plan, without it being certain.' },
+        {
+          term: 'Project charter',
+          def: 'The document with which the sponsor starts the project: background, goal, scope, deliverables, milestones, roles and assumptions.',
+        },
+        {
+          term: 'Deliverables',
+          def: 'What the project concretely hands over and what can be checked, such as a baseline or a training.',
+        },
+        {
+          term: 'Milestone',
+          def: 'A point in the plan when something must be done.',
+        },
+        {
+          term: 'Plan for Measure',
+          def: 'The short plan in the charter for what you deliver in the Measure phase: process map, data collection plan and baseline, each with a date and an owner; the full plan follows in Improve.',
+        },
+        {
+          term: 'A3',
+          def: 'One sheet of A3 paper with the whole story of an improvement, from problem to follow-up; comes from Toyota practice.',
+        },
+        {
+          term: 'Assumption',
+          def: 'Something you take as true in order to plan, without it being certain.',
+        },
       ],
     },
     {
       id: 'pm.intake.sipoc',
       gist: 'SIPOC puts the process on one page, from suppliers to customers, so everyone talks about the same boundaries.',
-      pictures: [{ id: 'pm.intake.sipoc.map', after: 'example', alt: 'Table of the five SIPOC parts filled in for the grid operator’s connection process, from supplier to customer.' }],
       title: 'Drawing boundaries with SIPOC',
       pre: [
         {
           q: 'A team has been arguing for an hour about where “the order process” starts. What helps most?',
-          options: ['Agree the start and end, with who supplies into it and who receives the result', 'First map the processes of the whole company in detail, before you continue with anything else', 'Let the sponsor decide where it starts without consultation', 'Park the topic until the pilot shows where it really sits'],
+          options: [
+            'Agree the start and end, with who supplies into it and who receives the result',
+            'First map the processes of the whole company in detail, before you continue with anything else',
+            'Let the sponsor decide where it starts without consultation',
+            'Park the topic until the pilot shows where it really sits',
+          ],
           answer: 'Agree the start and end, with who supplies into it and who receives the result',
           why: 'The gain of a SIPOC is that everyone talks about the same boundaries: where the process starts and ends, who supplies and who receives. Drawing everything in detail takes weeks and does not settle the argument.',
         },
       ],
-      teach: [
-        'SIPOC is a one-page overview of a process: Suppliers, Inputs, Process (4 to 7 main steps), Outputs and Customers. It comes from the quality world and is widely used in Six Sigma (an improvement approach that tackles variation with statistics) and Lean.\n\nThe aim is not to draw the process in detail. The aim is to agree where the process starts and ends, and who belongs to it. SIPOC draws the boundary in Define; the detailed map with times you make in Measure.',
-        'Start in the middle, with the main steps, and then set the process boundary: the first and last step that belong to the project. “From order received to order confirmation sent” is something else than “from quote to payment”.\n\nThen the edges. Who supplies what to the first step? What comes out at the end, and for whom? Suppliers and customers can be internal: planning is a customer of work preparation.',
-        'Each output has a customer requirement: what the customer needs from that output, preferably measurable. “Order confirmation within 24 hours, with a delivery date we meet.” Customer requirements show what “good” is, and so what the project must steer on.\n\nIn Six Sigma a critical customer requirement is called a CTQ (critical to quality). Ask the customer: what the department thinks the customer wants is often something else.',
-        'Many problems sit at a handover: where work passes from one department to another. That is where information gets lost, work waits in a queue, or nobody knows who owns it.\n\nA SIPOC shows those handovers at once. Mark them, and ask at each handover: who owns it, what goes with it, and how long does it sit there? Those are often your first measurement points.',
-        'Where experts disagree: some Lean consultants skip SIPOC and go straight to a value stream map, a detailed drawing of material and information flow with times. Others find SIPOC useful precisely to get a group to agree the boundaries in an hour.\n\nA common mistake is a SIPOC with twenty steps. A sharp question: “Which step falls just outside the project, and who is going to complain about it?”',
+      parts: [
+        {
+          id: 'whatis',
+          title: 'SIPOC on one page',
+          teach: [
+            'Say a team debates for an hour where “the order process” begins. SIPOC solves that. It is an overview of a process on one page: Suppliers, Inputs (what they supply), Process (4 to 7 main steps), Outputs (what comes out) and Customers. It comes from the quality world and is widely used in Six Sigma (an improvement approach that tackles variation with statistics) and Lean.',
+            'The aim is not to draw the process in detail. The aim is to agree where the process starts and ends, and who belongs to it. SIPOC draws the boundary in Define; you make the detailed map with times in Measure.',
+          ],
+          why: [
+            'People talk about “the process” as if everyone means the same, but each sees a different piece in it. Five columns force you to say what belongs and what does not.',
+            'Drawing a boundary takes an hour with a group, a detail map takes weeks. You start with the boundary because the detail map would otherwise cover the wrong piece.',
+          ],
+          simpler: [
+            'Think of a map of a city on one sheet: the access routes, the centre and the exits. You see what belongs and what does not. SIPOC does that for a process: who supplies, what happens, and who receives it.',
+            'Think of moving house: first you decide which rooms go, then you pack. Otherwise you pack the garden set while it stays. SIPOC sets the boundary, the detail map packs the room.',
+          ],
+          ask: ['r0', 'r5'],
+        },
+        {
+          id: 'build',
+          title: 'From main steps to the edges',
+          teach: [
+            'Start in the middle, with the main steps, and then set the process boundary: the first and the last step that belong to the project. “From order received to order confirmation sent” is something else than “from quote to payment”. Choose the boundaries from what the customer experiences, within what the project can influence.',
+            'Then the edges. Who supplies what to the first step? What comes out at the end, and for whom? Suppliers and customers can be internal: planning is the customer of work preparation.',
+          ],
+          why: [
+            'What the customer experiences is the real lead time, even if part of it lies outside your department. Staying within the project’s influence stops you drawing boundaries where you can change nothing.',
+            'Each step gets something from the previous one and gives something to the next. Writing that down per edge shows who depends on whom, also inside the company.',
+          ],
+          simpler: [
+            'Think of a parcel you order. For you it starts with clicking order and ends at the doorbell. What the warehouse does inside you cannot see, but you do measure the time by it. Choose the boundaries as the customer lives them.',
+            'Think of a line of people passing buckets of water. Each person gets a bucket from the previous one and passes it on. If you write down who gets and gives what, you see at once who depends on whom.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'needs',
+          title: 'Making the customer need measurable',
+          teach: [
+            'Each output has a customer requirement: what the customer needs from that output, preferably measurable. “Order confirmation within 24 hours, with a delivery date we keep.” Customer requirements show what “good” is, and so what the project must steer on.',
+            'In Six Sigma a critical customer requirement is called a CTQ (critical to quality). Ask the customer himself: what the department thinks the customer wants is often something else.',
+          ],
+          why: [
+            'Without a customer requirement “good” is an opinion of the department. With a measurable requirement you can see whether a step is good and where the project must adjust.',
+            'Whoever works with customers a lot thinks he knows what they want and bases it on the last complaint. Only the customer knows what he really needs, and that often differs from what the department thinks.',
+          ],
+          simpler: [
+            'Think of a restaurant that says: our guests want a big menu. But the guests actually want the food to arrive on time. Only when you ask what they need do you know what to steer on.',
+            'Think of a baker who thinks his customers want cheap bread, while they mostly want it fresh. The only reliable answer comes from the customer himself, not from the team in the shop.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'handover',
+          title: 'Handovers as measuring points',
+          teach: [
+            'Many problems sit at a handover: where work passes from one department to another. There information gets lost, work waits in a tray, or nobody knows who owns it.',
+            'With a SIPOC you see those handovers at once. Add them, and ask at each handover: who owns it, what goes with it, and how long does it lie there? Those are often your first measuring points.',
+          ],
+          why: [
+            'Within a department everyone knows the habits. At a handover everyone must assume what the other does, and nobody feels responsible for the piece in between.',
+            'Waiting time arises between steps, not inside them. So whoever wants to know where work lies still measures at the transition where it changes hands.',
+          ],
+          simpler: [
+            'Think of the baton in a relay race. Most mistakes happen not while running but at the handover. Work is the same: at the handover between departments the baton drops most often.',
+            'Think of traffic jams: they are not on the straight stretch of motorway but at the exit or the junction. Waiting time in a process sits in those places too, at the handover. Whoever wants to know where work gets stuck measures there.',
+          ],
+          pictures: [
+            {
+              id: 'pm.intake.sipoc.map',
+              alt: 'Table of the five SIPOC parts filled in for the grid operator’s connection process, from supplier to customer.',
+            },
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a grid operator the sponsor wants to improve “the connection process” for small business customers. In the first session one person names the application on the website as the start, another the moment work preparation gets a file. The end is “cable laid” for some, “meter in place and customer has power” for others. The fitters point out that they often drive out for nothing because the customer’s meter cupboard isn’t ready.',
+            ask: 'How do you set the process boundaries in the SIPOC, and which handover and customer requirement do you pull out?',
+            reveal: 'Choose the boundaries from the customer’s side: start at “complete application received”, end at “customer has power”. That is the lead time the customer experiences. Main steps: assess application, design, permit and material, execution, install meter.\n\nThe customer is also a supplier here: he has to get the meter cupboard ready. That handover, customer to fitter, is a known bottleneck. Customer requirement for the output: “power on the agreed date”. Measurement point: how often a fitter drives out for nothing because the meter cupboard isn’t ready.',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'trap',
+          title: 'Not too many steps',
+          teach: [
+            'Where experts disagree: some Lean consultants skip SIPOC and go straight to a value stream map, a detailed drawing of material and information flow with times. Others find SIPOC useful exactly for letting a group agree the boundaries in an hour.',
+            'A common mistake is a SIPOC with twenty steps. Sharp question: “Which step falls just outside the project, and who will complain about it?”',
+          ],
+          why: [
+            'A value stream map is detailed but takes weeks. For agreeing boundaries an hour in a group is quicker, and it keeps everyone on the same page.',
+            'A long list hides where the boundary lies, because everything looks equal. By asking who complains about the step just outside, you see which interest you shut out.',
+          ],
+          simpler: [
+            'Think of two ways to plan a garden: a detailed building drawing, or first agreeing with the neighbours where the hedge goes. The drawing is useful, but without an agreed boundary you quickly draw on someone else’s land.',
+            'Think of a map with too many streets: you no longer see a route. A boundary with a few main steps shows what belongs. Whoever falls just outside will complain, and that shows your boundary is a real choice.',
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a grid operator the sponsor wants to improve “the connection process” for small business customers. In the first session one person names the application on the website as the start, another the moment work preparation gets a file. The end is “cable laid” for some, “meter in place and customer has power” for others. The fitters point out that they often drive out for nothing because the customer’s meter cupboard isn’t ready.',
-        ask: 'How do you set the process boundaries in the SIPOC, and which handover and customer requirement do you pull out?',
-        reveal: 'Choose the boundaries from the customer’s side: start at “complete application received”, end at “customer has power”. That is the lead time the customer experiences. Main steps: assess application, design, permit and material, execution, install meter.\n\nThe customer is also a supplier here: he has to get the meter cupboard ready. That handover, customer to fitter, is a known bottleneck. Customer requirement for the output: “power on the agreed date”. Measurement point: how often a fitter drives out for nothing because the meter cupboard isn’t ready.',
-      },
       said: 'What you hear in projects: “That’s not our process, that belongs to sales.” Right at such a boundary is often where the problem sits.',
       recall: [
         {
           q: 'A colleague puts fifteen main steps in the P column of the SIPOC for the connection process. What do you say?',
-          options: ['Fine: the more detailed, the better the boundary can be drawn and the P column becomes a plan', 'Back to 4 to 7 main steps; the aim is to agree the boundaries, not to draw the process', 'Put the main steps in order of lead time, the longest first, so the bottlenecks are on top', 'Drop the P and draw a value stream map straight away, with times per step'],
+          options: [
+            'Fine: the more detailed, the better the boundary can be drawn and the P column becomes a plan',
+            'Back to 4 to 7 main steps; the aim is to agree the boundaries, not to draw the process',
+            'Put the main steps in order of lead time, the longest first, so the bottlenecks are on top',
+            'Drop the P and draw a value stream map straight away, with times per step',
+          ],
           answer: 'Back to 4 to 7 main steps; the aim is to agree the boundaries, not to draw the process',
           why: 'A SIPOC with twenty steps is a common mistake: the aim is to agree where the process starts and ends. The detailed map with times you make later, in Measure.',
         },
         {
           q: 'At a grid operator work sits for days, but nobody knows where exactly. Which first measurement point does the SIPOC point to?',
-          options: ['The first step of the process, because the lead time starts there', 'The last step, because the customer measures delivery there', 'The handovers between the departments in the process', 'The IT systems the departments work in'],
+          options: [
+            'The first step of the process, because the lead time starts there',
+            'The last step, because the customer measures delivery there',
+            'The handovers between the departments in the process',
+            'The IT systems the departments work in',
+          ],
           answer: 'The handovers between the departments in the process',
           why: 'Many problems sit at handovers: information gets lost, work waits in a queue, nobody owns it. A SIPOC shows them at once and they are often your first measurement points.',
         },
         {
           q: 'The department thinks customers mainly want a low price. How do you establish the customer requirement in the SIPOC?',
-          options: ['Ask the customer himself what he needs from the output, preferably measurable', 'Let the department write it down, because it knows the customer best', 'Read the complaints register and derive the requirement from it', 'Take over the sponsor’s requirement as the customer’s requirement'],
+          options: [
+            'Ask the customer himself what he needs from the output, preferably measurable',
+            'Let the department write it down, because it knows the customer best',
+            'Read the complaints register and derive the requirement from it',
+            'Take over the sponsor’s requirement as the customer’s requirement',
+          ],
           answer: 'Ask the customer himself what he needs from the output, preferably measurable',
           why: 'What the department thinks the customer wants is often something other than what the customer needs. A customer requirement shows what good is and so what the project must steer on; ask the customer.',
         },
         {
           kind: 'best',
           q: 'The sponsor wants to draw the SIPOC boundary along his own department. The process runs two more steps to the customer. What is the best reaction?',
-          options: ['Follow his department, because he has the mandate there and can decide about the data', 'Draw it as wide as possible, so nothing is missed and the handovers are included', 'Place the boundary where the data is already available, so you can measure directly', 'Draw the boundary from what the customer experiences, within what the project can influence'],
+          options: [
+            'Follow his department, because he has the mandate there and can decide about the data',
+            'Draw it as wide as possible, so nothing is missed and the handovers are included',
+            'Place the boundary where the data is already available, so you can measure directly',
+            'Draw the boundary from what the customer experiences, within what the project can influence',
+          ],
           answer: 'Draw the boundary from what the customer experiences, within what the project can influence',
           close: 'Follow his department, because he has the mandate there and can decide about the data',
           why: 'The customer experiences the lead time up to the last step, so the boundary starts from him. Following his department wins if the project truly has no influence on the last two steps and another owner manages them; name them as a risk then.',
+        },
+        {
+          q: 'A colleague summarises what SIPOC does for a project. Which statements about SIPOC are true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'It draws the process with times per step',
+            'It has four to seven main steps',
+            'It replaces the detailed map in Measure',
+            'It helps agree the boundaries of the project',
+          ],
+          answers: ['It has four to seven main steps', 'It helps agree the boundaries of the project'],
+          why: 'SIPOC keeps to four to seven main steps and draws the boundary. The times per step come on the detailed map in Measure.',
+        },
+        {
+          q: 'Match each letter of SIPOC to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Suppliers', 'Who supplies something to the first step'],
+            ['Inputs', 'What the first step receives'],
+            ['Outputs', 'What comes out of the process at the end'],
+            ['Customers', 'Who receives the output'],
+          ],
+          why: 'The S and the I are at the start of the process, the O and the C at the end. The P in the middle is the process itself, with four to seven main steps.',
         },
       ],
       situation: {
@@ -2055,43 +2463,150 @@ export default {
       },
       sayIt: 'Explain to a process owner in 60 seconds what a SIPOC is and why you make one with the group in the first week.',
       terms: [
-        { term: 'SIPOC', def: 'One-page process overview: Suppliers, Inputs, Process, Outputs, Customers.' },
-        { term: 'Process boundary', def: 'The first and last step that belong to the project.' },
-        { term: 'Customer requirement', def: 'What the customer needs from an output, preferably measurable.' },
-        { term: 'Handover', def: 'The moment work passes from one department or person to another.' },
+        {
+          term: 'SIPOC',
+          def: 'One-page process overview: Suppliers, Inputs, Process, Outputs, Customers.',
+        },
+        {
+          term: 'Process boundary',
+          def: 'The first and last step that belong to the project.',
+        },
+        {
+          term: 'Customer requirement',
+          def: 'What the customer needs from an output, preferably measurable.',
+        },
+        {
+          term: 'Handover',
+          def: 'The moment work passes from one department or person to another.',
+        },
       ],
     },
     {
       id: 'pm.intake.phasing',
       gist: 'Split the project into phases, each ending in a go/no-go decision, and promise a result only once you know where the problem is.',
-      pictures: [{ id: 'pm.intake.phasing.flow', after: 0, alt: 'Three phases in a row, diagnosis, pilot and roll-out, each ending in a go/no-go decision.' }],
       title: 'Phasing and change control',
       pre: [
         {
           q: 'The sponsor wants one full contract for diagnosis, pilot and roll-out in one go. What is the advantage of phases with a go/no-go in between?',
-          options: ['The firm can invoice per phase and carries less risk', 'It is mandatory under PRINCE2, even for small improvement projects', 'Less consultation is needed because phases run independently', 'After each phase the sponsor chooses again on facts whether to continue'],
+          options: [
+            'The firm can invoice per phase and carries less risk',
+            'It is mandatory under PRINCE2, even for small improvement projects',
+            'Less consultation is needed because phases run independently',
+            'After each phase the sponsor chooses again on facts whether to continue',
+          ],
           answer: 'After each phase the sponsor chooses again on facts whether to continue',
           why: 'The go/no-go decision is a moment when the sponsor chooses again whether the money and time are worth it, on what is then known. Invoicing is incidental; less consultation is rather the opposite.',
         },
       ],
-      teach: [
-        'Phasing is cutting the project into pieces, with a decision at the end of each piece. A common set-up for improvement projects: diagnosis, pilot, roll-out. PRINCE2, a widely used project method from the United Kingdom, calls this managing by stages.\n\nThe diagnostic phase often lasts two to six weeks. In it you map where the loss sits. Only then do you promise a concrete goal and an approach.',
-        'At the end of each phase comes a go/no-go decision: continue, adjust or stop. That is more than a checkpoint in a running project: it is a moment when the sponsor chooses again whether the money and time are worth it.\n\nGive three things with each decision: what we know, what the next step costs, and what it yields. So the sponsor decides on facts, not on enthusiasm. In DMAIC these are the tollgates: the sponsor approves Define, Measure, Analyse, Improve and Control one by one.',
-        'Within a phase you work with tolerance: how much time or money may deviate before you must escalate. PRINCE2 calls this managing by exception: the steering group gives the project manager, for example, 10% room on budget. Within that room he adjusts himself; as soon as he forecasts going beyond it, he reports at once.\n\nThat brings calm: the sponsor doesn’t have to decide on every small deviation, and you know exactly when to call.',
-        'A change request is a recorded request to change scope, time or budget. Someone asks “line 2 as well?”: you write down what it is, what it costs in time and money, what it yields, and what it does to the rest.\n\nThe sponsor decides. So scope creep (the scope quietly growing, one small request at a time) becomes visible and a choice. Small and quick is fine: half a page, discussed in the weekly check.',
-        'Where experts disagree: strict phasing can become slow and bureaucratic, and agile supporters prefer short cycles with a ranked priority list. Others point out that the go/no-go moments are exactly what keeps a hopeless project from running on forever.\n\nA common mistake is a diagnosis that quietly slides into implementation, without a decision. A sharp question at the end of the diagnosis: “If we didn’t continue now, what would you miss?”',
+      parts: [
+        {
+          id: 'stages',
+          title: 'The project in phases',
+          teach: [
+            'Phasing is cutting the project into pieces with a decision at the end of each piece. A common set-up for improvement projects: diagnosis, pilot, roll-out. The diagnosis maps where the loss sits. The pilot is a trial on a small scale. The roll-out is introducing it wherever it belongs. PRINCE2, a widely used project method from the United Kingdom, calls this managing by stages.',
+            'The diagnostic phase often takes two to six weeks. Only after that do you promise a concrete goal and an approach.',
+          ],
+          why: [
+            'Promising a big project in one go is a bet on what you do not yet know. Pieces with a decision in between keep the risk small, because you can stop after each piece.',
+            'Only when you know where the loss sits can you say what a solution costs and yields. Whoever promises that earlier promises on gut feeling and must take it back later.',
+          ],
+          simpler: [
+            'Think of a long hike with a break at each hut. In the hut you decide whether to go on, adjust or turn back. You need not be sure of the whole route at departure. Phases are such huts.',
+            'Think of a doctor who first does an examination before he promises a treatment. Whoever promises a cure without a diagnosis must backtrack later. That is why you promise a goal only once the diagnosis is done.',
+          ],
+          pictures: [
+            {
+              id: 'pm.intake.phasing.flow',
+              alt: 'Three phases in a row, diagnosis, pilot and roll-out, each ending in a go/no-go decision.',
+            },
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'gonogo',
+          title: 'The go/no-go decision',
+          teach: [
+            'At the end of each phase comes a go/no-go decision: go on, adjust or stop. That is more than a checkpoint in a running project: it is a moment when the sponsor chooses again whether the money and time are worth it.',
+            'Give three things with each decision: what we know, what the next step costs, and what it yields. That way the sponsor decides on facts, not on enthusiasm. In DMAIC these are the tollgates: the sponsor approves Define, Measure, Analyse, Improve and Control one by one.',
+          ],
+          why: [
+            'Without a decision work carries on at the team’s pace, not at what the sponsor wants. An explicit decision forces him to choose again and stops money from flowing out of habit.',
+            'A sponsor who is enthusiastic says yes quickly. Three fixed questions, what do we know, what does it cost, what does it yield, force him to look at the evidence instead of the mood.',
+          ],
+          simpler: [
+            'Think of a gardener who asks: shall I go on with the second border? You look at the result and your wallet and choose. Without that question he digs on until the whole garden is turned over. A go/no-go is that question.',
+            'Think of a salesman who tells you enthusiastically and you say yes at once. If you first ask what it costs and what it yields, you decide more soberly. A go/no-go forces the sponsor to ask those sober questions.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'tolerance',
+          title: 'Tolerance: room within a phase',
+          teach: [
+            'Within a phase you work with tolerance: how much time or money may deviate before you must escalate. PRINCE2 calls this managing by exception: the steering group gives the project manager, say, 10% room on the budget. Within that room he steers himself; if he sees he will go outside, he reports it at once.',
+            'That gives calm: the sponsor need not decide on every small deviation, and you know exactly when to call. Work out the upper limit as budget times 1.10. The room you still have is that upper limit minus the forecast.',
+          ],
+          why: [
+            'Deciding costs the sponsor time and attention. By agreeing a margin beforehand he leaves small deviations to the project manager and saves his attention for the big ones.',
+            'A margin fixed beforehand makes reporting objective: you need not doubt whether something is big enough to report, the limit says so.',
+          ],
+          simpler: [
+            'Think of a household budget in which you may deviate ten euros a month without discussing it. If you are under, you report nothing. If your spending goes over, you agree it with your partner.',
+            'Think of a road sign with a speed limit. You need not doubt whether you drive too fast: the limit says so. A tolerance works like that: a limit beforehand, and over the limit you report.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'change',
+          title: 'The change request',
+          teach: [
+            'A change request is a recorded request to change scope, time or budget. Someone asks “line 2 as well?”: you write down what it is, what it costs in time and money, what it yields, and what it does to the rest.',
+            'The sponsor decides. That makes scope creep (scope that grows unnoticed, one small request at a time) visible and a choice. Small and quick is fine: half a page, discussed in the weekly check.',
+          ],
+          why: [
+            'A spoken yes costs nothing at the moment itself, but the bill comes later. Writing down what it costs and what it does to the rest turns the request into a choice with a price.',
+            'Half a page is small enough to write and read, and the sponsor can decide within a week. A long procedure would push people to make the request informally.',
+          ],
+          simpler: [
+            'Think of a bar where you order rounds. Without a bill the barman keeps pouring. With a note for each round the group knows what it costs and chooses. A change request is that note.',
+            'Think of a short note on the fridge: extra guest to stay, costs two evenings of cooking, brings company. Everyone reads it in half a minute and decides. That is how small you keep a change request, so that it is actually used.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a plastics processor a four-week diagnosis is running into the causes of high scrap on the injection moulding machines. Budget for this phase: €40,000, tolerance 10%. In week 3 the production manager asks whether you could “just” include the scrap in assembly; by your estimate that costs 5 extra consulting days at €1,000. You have now spent €34,000, with €8,000 of work still planned.',
+            ask: 'Does the request fit within the tolerance, and how do you handle it?',
+            reveal: 'The upper limit is €40,000 × 1.10 = €44,000. Planned without the request: €34,000 + €8,000 = €42,000, within tolerance. With the request: €42,000 + €5,000 = €47,000, above it.\n\nSo don’t do it quietly. Write a half-page change request: what it is, €5,000 and an extra week, what it yields, and that the go/no-go date moves. Put it to the sponsor. An alternative: take assembly along as a sub-question in the next phase.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'trap',
+          title: 'Criticism of phasing',
+          teach: [
+            'Where experts disagree: strict phasing can become slow and bureaucratic, and agile followers prefer to work in short cycles with a ranked priority list. Others point out that the go/no-go moments are exactly what stops a hopeless project from running on forever.',
+            'A common mistake is a diagnosis that quietly spills over into execution, without a decision. Sharp question at the end of the diagnosis: “If we did not go on now, what would you miss?”',
+          ],
+          why: [
+            'Each phase with a decision costs discussion, so strict phasing slows things. But without such a moment nobody stops a failing project, because there is never a natural point to choose.',
+            'If everything flows on, nobody takes the decision to start and so not the decision to stop either. The question of what you would miss puts the value on the table.',
+          ],
+          simpler: [
+            'Think of a film where the projector never stops: you cannot decide whether to keep watching. Breaks give you the chance to choose. Phasing gives a project breaks, even if each break costs some time.',
+            'Think of a conversation that turns into an arrangement without anyone saying yes. Only at the question of what you would miss if we stopped now does it show what is worth it. The decision gets words.',
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a plastics processor a four-week diagnosis is running into the causes of high scrap on the injection moulding machines. Budget for this phase: €40,000, tolerance 10%. In week 3 the production manager asks whether you could “just” include the scrap in assembly; by your estimate that costs 5 extra consulting days at €1,000. You have now spent €34,000, with €8,000 of work still planned.',
-        ask: 'Does the request fit within the tolerance, and how do you handle it?',
-        reveal: 'The upper limit is €40,000 × 1.10 = €44,000. Planned without the request: €34,000 + €8,000 = €42,000, within tolerance. With the request: €42,000 + €5,000 = €47,000, above it.\n\nSo don’t do it quietly. Write a half-page change request: what it is, €5,000 and an extra week, what it yields, and that the go/no-go date moves. Put it to the sponsor. An alternative: take assembly along as a sub-question in the next phase.',
-      },
       said: 'What you hear in projects: “While you’re at it…” The most expensive four words in any project.',
       recall: [
         {
           q: 'At the end of the diagnosis the sponsor says: “You have prepared everything already, we just carry on with the pilot.” What is missing?',
-          options: ['An invoice for the completed phase before the pilot starts, with the hours of the diagnosis attached', 'An extra checkpoint with the team before the pilot starts, to go through the planning', 'A deliberate decision where the sponsor weighs what we know, what it costs and what it yields', 'An extension of scope with what the diagnosis found, so the pilot fixes more'],
+          options: [
+            'An invoice for the completed phase before the pilot starts, with the hours of the diagnosis attached',
+            'An extra checkpoint with the team before the pilot starts, to go through the planning',
+            'A deliberate decision where the sponsor weighs what we know, what it costs and what it yields',
+            'An extension of scope with what the diagnosis found, so the pilot fixes more',
+          ],
           answer: 'A deliberate decision where the sponsor weighs what we know, what it costs and what it yields',
           why: 'A go/no-go is more than a checkpoint: the sponsor chooses again whether continuing is worth the money and time, with three things attached: what we know, what the next step costs and what it yields.',
         },
@@ -2104,15 +2619,47 @@ export default {
         },
         {
           q: 'Midway through the diagnosis the production manager asks you to include assembly: 5 extra days, €5,000, which takes you above the phase tolerance. What do you do?',
-          options: ['Write a half-page change request and put it forward with time, cost and yield', 'Take it on quietly and report it at the next check', 'Refuse, because the scope is fixed after the charter and the tolerance is used up', 'Take it on and take the cost out of the next phase’s tolerance'],
+          options: [
+            'Write a half-page change request and put it forward with time, cost and yield',
+            'Take it on quietly and report it at the next check',
+            'Refuse, because the scope is fixed after the charter and the tolerance is used up',
+            'Take it on and take the cost out of the next phase’s tolerance',
+          ],
           answer: 'Write a half-page change request and put it forward with time, cost and yield',
           why: 'A change request makes scope creep visible and a choice for the sponsor: what it is, what it costs, what it yields and what it does to the rest. Taking it on quietly comes back later as a surprise.',
         },
         {
           q: 'In week 6 the team is already building the pilot, but the diagnosis was not formally closed and the sponsor has decided nothing yet. What is the risk?',
-          options: ['The diagnosis data becomes outdated before the pilot is ready and has to be collected again', 'Nobody has deliberately decided whether the pilot is worth the money and time', 'The diagnosis hours are no longer tracked separately, so pilot costs blur into them', 'The consultant cannot invoice the pilot separately'],
+          options: [
+            'The diagnosis data becomes outdated before the pilot is ready and has to be collected again',
+            'Nobody has deliberately decided whether the pilot is worth the money and time',
+            'The diagnosis hours are no longer tracked separately, so pilot costs blur into them',
+            'The consultant cannot invoice the pilot separately',
+          ],
           answer: 'Nobody has deliberately decided whether the pilot is worth the money and time',
           why: 'A diagnosis that quietly flows into execution is a common mistake: there is no go/no-go, so the sponsor has not chosen and a hopeless project can run on endlessly.',
+        },
+        {
+          q: 'A colleague doubts whether phasing with go/no-go moments is needed. Which statements about phasing are true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A diagnosis may quietly turn into execution if the team is happy',
+            'Go/no-go moments stop a hopeless project from running on forever',
+            'Phasing makes the sponsor redundant between the phases',
+            'Strict phasing can become slow and bureaucratic',
+          ],
+          answers: ['Go/no-go moments stop a hopeless project from running on forever', 'Strict phasing can become slow and bureaucratic'],
+          why: 'Both sides of the debate hold: decisions keep a project honest, but they also cost discussion. A diagnosis without a decision runs on unnoticed, and the sponsor decides exactly at the end of each phase.',
+        },
+        {
+          q: 'Match each phase to what you do in it.',
+          kind: 'match',
+          pairs: [
+            ['Diagnosis', 'Mapping where the loss sits'],
+            ['Pilot', 'A trial on a small scale'],
+            ['Roll-out', 'Introducing it wherever it belongs'],
+          ],
+          why: 'First you know where the problem sits, then you test an approach small, and only after that do you introduce it everywhere. After each phase comes a go/no-go.',
         },
       ],
       situation: {
@@ -2125,25 +2672,33 @@ export default {
           'Makes the decision light and quick, with options',
         ],
         pushback: {
-          lines: [
-            '“That decision is a formality. I just want you to carry on.”',
-            '“If we wait a week for a meeting, we lose the momentum on the floor.”',
-          ],
+          lines: ['“That decision is a formality. I just want you to carry on.”', '“If we wait a week for a meeting, we lose the momentum on the floor.”'],
           model: '“If it’s a formality, it costs us an hour. But the next phase asks for people from the team leads, and they want to know you’re behind it. On the floor I’ll carry on this week with the quick wins already in the diagnosis, so the momentum stays.”',
-          rubric: [
-            'Keeps the decision small in time',
-            'Explains what the decision means for others',
-            'Offers a way to keep the momentum',
-          ],
+          rubric: ['Keeps the decision small in time', 'Explains what the decision means for others', 'Offers a way to keep the momentum'],
         },
       },
       sayIt: 'Explain to a sponsor in 60 seconds why you want a separate go/no-go decision after the diagnosis.',
       terms: [
-        { term: 'Phasing', def: 'Cutting the project into pieces, with a decision at the end of each piece.' },
-        { term: 'Diagnostic phase', def: 'The first phase, often two to six weeks, in which you find out where the loss sits before you promise a result.' },
-        { term: 'Go/no-go decision', def: 'The decision at the end of a phase: continue, adjust or stop.' },
-        { term: 'Tolerance', def: 'How much time or money may deviate before the project manager must escalate.' },
-        { term: 'Change request', def: 'A recorded request to change scope, time or budget, with its consequences, for a decision by the sponsor.' },
+        {
+          term: 'Phasing',
+          def: 'Cutting the project into pieces, with a decision at the end of each piece.',
+        },
+        {
+          term: 'Diagnostic phase',
+          def: 'The first phase, often two to six weeks, in which you find out where the loss sits before you promise a result.',
+        },
+        {
+          term: 'Go/no-go decision',
+          def: 'The decision at the end of a phase: continue, adjust or stop.',
+        },
+        {
+          term: 'Tolerance',
+          def: 'How much time or money may deviate before the project manager must escalate.',
+        },
+        {
+          term: 'Change request',
+          def: 'A recorded request to change scope, time or budget, with its consequences, for a decision by the sponsor.',
+        },
       ],
     },
     {

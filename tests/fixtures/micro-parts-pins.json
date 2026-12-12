@@ -894,6 +894,34 @@
       "or",
       "approach",
       "debate"
+    ],
+    "pm.intake.done": [
+      "goal",
+      "baseline",
+      "scope",
+      "creep",
+      "accept"
+    ],
+    "pm.intake.charter": [
+      "what",
+      "layout",
+      "a3",
+      "assume",
+      "test"
+    ],
+    "pm.intake.sipoc": [
+      "whatis",
+      "build",
+      "needs",
+      "handover",
+      "trap"
+    ],
+    "pm.intake.phasing": [
+      "stages",
+      "gonogo",
+      "tolerance",
+      "change",
+      "trap"
     ]
   }
 }

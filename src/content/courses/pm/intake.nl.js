@@ -1813,33 +1813,128 @@ export default {
       pre: [
         {
           q: 'Welke van deze projectdoelen is bruikbaar?',
-          options: ['De stilstand op lijn 3 flink terugbrengen en de ploegen tevreden houden, zodat de planning haalbaar blijft', 'Een nieuw MES invoeren dat de stilstand op lijn 3 vastlegt', 'De ongeplande stilstand op lijn 3 voor 1 april terugbrengen van 14 naar 8 uur per week', 'Het stoplog van lijn 3 in kaart brengen en de stilstand verbeteren'],
+          options: [
+            'De stilstand op lijn 3 flink terugbrengen en de ploegen tevreden houden, zodat de planning haalbaar blijft',
+            'Een nieuw MES invoeren dat de stilstand op lijn 3 vastlegt',
+            'De ongeplande stilstand op lijn 3 voor 1 april terugbrengen van 14 naar 8 uur per week',
+            'Het stoplog van lijn 3 in kaart brengen en de stilstand verbeteren',
+          ],
           answer: 'De ongeplande stilstand op lijn 3 voor 1 april terugbrengen van 14 naar 8 uur per week',
           why: 'Een bruikbaar doel gaat van X naar Y voor een datum. De andere zijn een wens (flink verkorten), een oplossing (een tool) of een activiteit (in kaart brengen), zonder meetbaar verschil.',
         },
       ],
-      teach: [
-        'Schrijf een doel in één zin: van X naar Y voor wanneer, gemeten hoe. “Ongeplande stilstand op lijn 3 terugbrengen van 14 naar 8 uur per week voor 1 april, gemeten in het stoplog van het MES.” (MES: manufacturing execution system, de software op de vloer die elke stilstand vastlegt.)\n\nKrijg je die zin niet op papier, dan heb je nog geen project maar een wens. Schrijf hem samen met de klant, in hun woorden, en lees hem hardop terug.',
-        'Eerst een nulmeting (baseline): de gemeten beginwaarde waar je later tegen vergelijkt. Zonder die meting kan niemand zeggen dat het gelukt is, en wordt elk resultaat betwist. In Define leg je vast hoe je meet; het startgetal meet je in Measure.\n\nIs de data er niet, dan is twee weken meten je eerste deliverable (wat je oplevert). Zeg het gewoon: “Ik weet het huidige getal nog niet. Laten we eerst meten.” Twee weken vangt een normaal weekpatroon; een seizoensbedrijf heeft soms langer nodig.',
-        'Scope is wat het project omvat. Schrijf op wat erbinnen en wat buiten scope valt. Buiten is belangrijker: “Alleen lijn 3, niet lijn 1 en 2. Proces en planning, geen nieuw ERP-systeem (de bedrijfsbrede software voor orders, voorraad en financiën). Niet aan de ploegendiensten komen.”\n\nZet erbij wat mensen waarschijnlijk gaan inbrengen. Komt het later op tafel, dan wijs je naar de lijst in plaats van de discussie opnieuw te voeren.',
-        'Scope creep is het langzaam uitdijen van een project, één redelijk verzoek tegelijk: “als je toch bezig bent, kun je ook even naar lijn 2 kijken?” Elk verzoek klinkt klein; samen vreten ze je weken op.\n\nZeg niet alleen nee. Zeg: “Goed idee. Het valt nu buiten de scope, dus of we ruilen het ergens voor, of de sponsor geeft er tijd bij.” Scherpe vraag als iemand werk toevoegt: “Wat laten we vallen om ruimte te maken?”',
-        'Acceptatiecriteria: wie tekent af, op basis van welk bewijs, en wanneer. “De plantmanager accepteert als het gemiddelde over vier weken achter elkaar 8 uur of minder is.” Vier weken beschermt tegen één toevallig goede week.\n\nSpreek dit aan het begin af. Aan het eind is de sfeer anders en herinnert iedereen zich de belofte anders. Over stretch targets verschillen experts: een ambitieus getal motiveert sommige teams, maar een target waar niemand in gelooft, wordt stilletjes genegeerd.\n\nDe projectopdracht is het faseproduct van Define; de fasepoort (tollgate) keurt haar goed.',
+      parts: [
+        {
+          id: 'goal',
+          title: 'Het doel in één zin',
+          teach: [
+            'Stel, je wilt later weten of het project geslaagd is. Dan moet je het doel kunnen narekenen. Schrijf een doel in één zin: van X naar Y voor wanneer, gemeten hoe. “Ongeplande stilstand op lijn 3 terugbrengen van 14 naar 8 uur per week voor 1 april, gemeten in het stoplog van het MES.” (MES: manufacturing execution system, de software op de vloer die elke stilstand vastlegt.)',
+            'Krijg je die zin niet op papier, dan heb je nog geen project maar een wens. Schrijf hem samen met de klant, in hun woorden, en lees hem hardop terug.',
+          ],
+          why: [
+            'Een doel met getal, datum en meetmethode kan niemand verschillend lezen. “Beter” betekent voor iedereen iets anders; “van 14 naar 8 uur” niet.',
+            'Een zin die je samen opschrijft en hardop terugleest, herkennen beide kanten als hun eigen zin. Een misverstand komt zo aan het licht voordat het geld kost.',
+          ],
+          simpler: [
+            'Denk aan een recept. “Maak iets lekkers” is een wens. “Een taart van vier eieren, gaar na veertig minuten” is een doel waarmee je kunt controleren of het gelukt is.',
+            'Denk aan twee vrienden die een reis plannen en de bestemming hardop teruglezen. Dan merkt de een dat hij aan Spanje dacht en de ander aan Griekenland. Hardop teruglezen vindt het misverstand voor je boekt.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'baseline',
+          title: 'Eerst een nulmeting',
+          teach: [
+            'Eerst een nulmeting (baseline): de gemeten beginwaarde waar je later tegen vergelijkt. Zonder die meting kan niemand zeggen dat het gelukt is, en wordt elk resultaat betwist. In Define, de eerste stap van DMAIC, leg je vast hoe je meet; het startgetal meet je in Measure.',
+            'Is de data er niet, dan is twee weken meten je eerste deliverable (wat je oplevert). Zeg het gewoon: “Ik weet het huidige getal nog niet. Laten we eerst meten.” Twee weken vangt een normaal weekpatroon; een seizoensbedrijf heeft soms langer nodig.',
+          ],
+          why: [
+            'Een schatting is van degene die haar maakt. Een gemeten startgetal is van niemand en dus onbetwistbaar. Pas dan kun je een verschil aanwijzen en zeggen dat het door het project kwam.',
+            'Een week heeft een ritme: maandag is anders dan vrijdag. Meet je maar een paar dagen, dan zie je een stuk van dat ritme, en dan klopt je startgetal niet voor de hele week.',
+          ],
+          simpler: [
+            'Denk aan afvallen. Zonder de weegschaal op dag één kun je later niet zeggen hoeveel je kwijt bent. Wie schat dat hij vroeger zwaarder was, wordt tegengesproken. Een gemeten startgewicht niet.',
+            'Denk aan het weer: één zonnige dag zegt niets over het klimaat. Pas als je een week of langer kijkt, zie je het patroon. Twee weken meten geeft zo een startgetal dat niet van één toevallige dag afhangt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'scope',
+          title: 'Wat erbinnen en erbuiten valt',
+          teach: [
+            'Scope is wat het project omvat. Schrijf op wat erbinnen en wat buiten scope valt. Buiten is belangrijker: “Alleen lijn 3, niet lijn 1 en 2. Proces en planning, geen nieuw ERP-systeem (de bedrijfsbrede software voor orders, voorraad en financiën). Niet aan de ploegendiensten komen.”',
+            'Zet erbij wat mensen waarschijnlijk gaan inbrengen. Komt het later op tafel, dan wijs je naar de lijst in plaats van de discussie opnieuw te voeren.',
+          ],
+          why: [
+            'Wat je niet opschrijft, nemen mensen vanzelf aan dat erbij hoort. Een grens die je vooraf trekt kost een gesprek; een grens die je achteraf moet trekken kost een ruzie.',
+            'Een lijst die iedereen heeft gezien is van iedereen. Wijs je ernaar, dan beroep je je niet op je eigen mening maar op een afspraak waar de ander zelf mee heeft ingestemd.',
+          ],
+          simpler: [
+            'Denk aan een opdracht om de keuken te schilderen. Zet je er niet bij dat de gang niet meegaat, dan staat de schilder straks met zijn kwast in de gang. Een lijst van wat buiten de klus valt voorkomt dat.',
+            'Denk aan een boodschappenlijstje dat je thuis hebt opgehangen. Vraagt iemand om snoep, dan wijs je naar het lijstje in plaats van te ruziën. Zo werkt de scopelijst bij een project.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'creep',
+          title: 'Scope creep tegenhouden',
+          teach: [
+            'Scope creep is het langzaam uitdijen van een project, één redelijk verzoek tegelijk: “als je toch bezig bent, kun je ook even naar lijn 2 kijken?” Elk verzoek klinkt klein; samen vreten ze je weken op.',
+            'Zeg niet alleen nee. Zeg: “Goed idee. Het valt nu buiten de scope, dus of we ruilen het ergens voor, of de sponsor geeft er tijd bij.” Scherpe vraag als iemand werk toevoegt: “Wat laten we vallen om ruimte te maken?”',
+          ],
+          why: [
+            'Elk verzoek is redelijk, dus niemand voelt dat hij te veel vraagt. De kosten komen pas als je ze optelt, en dan zijn geld en tijd al verbruikt.',
+            'Een nee maakt een tegenstander, een ruil maakt een keuze. Als extra werk iets kost, moet de vrager zelf kiezen wat het hem waard is.',
+          ],
+          simpler: [
+            'Denk aan een verbouwing waar je steeds één dingetje bijvraagt: ook even de plint, ook even dat stopcontact. Elk verzoek is klein, maar aan het eind is de rekening veel hoger dan afgesproken.',
+            'Denk aan een volle koffer. Wil je er nog iets in, dan moet er iets uit. Je zegt geen nee, je vraagt wat er thuis blijft. Zo maak je van extra werk een keuze.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'accept',
+          title: 'Afspreken wanneer het af is',
+          teach: [
+            'Acceptatiecriteria: wie tekent af, op basis van welk bewijs, en wanneer. “De plantmanager accepteert als het gemiddelde over vier weken achter elkaar 8 uur of minder is.” Vier weken beschermt tegen één toevallig goede week. Spreek dit aan het begin af: aan het eind herinnert iedereen zich de belofte anders.',
+            'Over stretch targets (een extra ambitieus doel) verschillen experts: een ambitieus getal motiveert sommige teams, maar een target waar niemand in gelooft, wordt stilletjes genegeerd. De projectopdracht, het document dat het project officieel start, is het product van Define; een fasepoort (tollgate) is het moment waarop de sponsor die goedkeurt.',
+          ],
+          why: [
+            'Aan het eind van een project wil iedereen dat het geslaagd is, en dan wordt de maat soepel. Een maat die je vooraf met bewijs en handtekening vastlegt, kan niet meer verschuiven.',
+            'Een target dat te ver weg ligt, voelt voor het team onmogelijk en wordt genegeerd. Een target dat net haalbaar lijkt, geeft energie. Dat verschilt per team.',
+          ],
+          simpler: [
+            'Denk aan een proefwerk waarvan je vooraf weet dat een zes genoeg is en wie het nakijkt. Dan valt aan het eind niets te onderhandelen. Zo leg je acceptatiecriteria vast: de maat ligt vast voordat het resultaat er is.',
+            'Denk aan een hoogspringlat. Staat de lat op de hoogte van het wereldrecord, dan probeer je niet eens. Staat hij net boven je beste sprong, dan zet het je aan. Een stretch target werkt als de lat haalbaar lijkt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een voedingsmiddelenfabriek vraagt je “de verspilling terug te dringen”. Je meet eerst: 3,2% van de output gaat naar afkeur (scrap), zo’n 2.400 kg per week van de 75.000 kg, vooral bij het opstarten na omstellingen. Doelzin: “Afkeur op de twee afvullijnen terugbrengen van 3,2% naar 2,0% voor eind Q2 (april tot en met juni), gemeten in de wekelijkse afkeurrapportage.”\n\nIn scope: opstarten na omstellen, machine-instellingen, werkinstructies. Buiten scope: de verpakkingsleverancier en de recepturen. Acceptatie: de productiemanager tekent af na vier weken achter elkaar op 2,0% of lager.\n\nDat scheelt 900 kg per week.',
+          },
+          ask: ['r2', 'r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een voedingsmiddelenfabriek vraagt je “de verspilling terug te dringen”. Je meet eerst: 3,2% van de output gaat naar afkeur (scrap), zo’n 2.400 kg per week van de 75.000 kg, vooral bij het opstarten na omstellingen. Doelzin: “Afkeur op de twee afvullijnen terugbrengen van 3,2% naar 2,0% voor eind Q2 (april tot en met juni), gemeten in de wekelijkse afkeurrapportage.”\n\nIn scope: opstarten na omstellen, machine-instellingen, werkinstructies. Buiten scope: de verpakkingsleverancier en de recepturen. Acceptatie: de productiemanager tekent af na vier weken achter elkaar op 2,0% of lager.\n\nDat scheelt 900 kg per week.',
-      },
       said: 'Wat je hoort in projecten: “Laten we ons nog niet vastpinnen op een getal.” Soms is dat terechte voorzichtigheid; vaak is het een manier om nooit gemeten te worden.',
       recall: [
         {
           q: 'Een voedingsfabriek bespreekt vier doelzinnen. Welke is het sterkst?',
-          options: ['Afkeur op de twee afvullijnen terugbrengen van 3,2% naar 2,0% voor eind Q2, gemeten in de afkeurrapportage', 'Afkeur op de twee afvullijnen flink terugdringen, zodat de klanten tevredener worden en dat ook blijven, vanaf volgend kwartaal', 'Afkeur op de twee afvullijnen naar nul brengen, een ambitieus target dat het team motiveert', 'Een dashboard bouwen dat de afkeur op de twee afvullijnen wekelijks zichtbaar maakt'],
+          options: [
+            'Afkeur op de twee afvullijnen terugbrengen van 3,2% naar 2,0% voor eind Q2, gemeten in de afkeurrapportage',
+            'Afkeur op de twee afvullijnen flink terugdringen, zodat de klanten tevredener worden en dat ook blijven, vanaf volgend kwartaal',
+            'Afkeur op de twee afvullijnen naar nul brengen, een ambitieus target dat het team motiveert',
+            'Een dashboard bouwen dat de afkeur op de twee afvullijnen wekelijks zichtbaar maakt',
+          ],
           answer: 'Afkeur op de twee afvullijnen terugbrengen van 3,2% naar 2,0% voor eind Q2, gemeten in de afkeurrapportage',
           why: 'Een sterke doelzin heeft een nulmeting (3,2%), een target (2,0%), een datum en een meting. “Flink terugdringen” is een wens, een target van nul motiveert misschien maar is niet gedragen, en een dashboard is een oplossing.',
         },
         {
           q: 'Midden in het project vraagt de plantmanager: “Als je toch bezig bent, kijk je ook even naar lijn 2?” Waarom was het goed dat je had opgeschreven wat buiten scope valt?',
-          options: ['Het contract verbiedt je om extra werk te doen, ook als het klein is', 'Het maakt de projectopdracht korter, zodat de scope vanzelf klein blijft', 'Je wijst naar de lijst en vraagt te ruilen of extra tijd, zonder nieuwe discussie', 'Je kunt het verzoek afwijzen, want de lijst is door de sponsor getekend en dus bindend'],
+          options: [
+            'Het contract verbiedt je om extra werk te doen, ook als het klein is',
+            'Het maakt de projectopdracht korter, zodat de scope vanzelf klein blijft',
+            'Je wijst naar de lijst en vraagt te ruilen of extra tijd, zonder nieuwe discussie',
+            'Je kunt het verzoek afwijzen, want de lijst is door de sponsor getekend en dus bindend',
+          ],
           answer: 'Je wijst naar de lijst en vraagt te ruilen of extra tijd, zonder nieuwe discussie',
           why: 'Komt het later op tafel, dan wijs je naar de lijst: “Goed idee, het valt buiten scope, dus we ruilen het of de sponsor geeft er tijd bij.” Dat voorkomt scope creep, één redelijk verzoek tegelijk.',
         },
@@ -1852,9 +1947,32 @@ export default {
         },
         {
           q: 'De klant zegt: “Zet maar in het doel dat het van 14 naar 8 uur moet, die 14 schat ik zo.” Er is geen meting. Wat doe je?',
-          options: ['Zijn schatting als nulmeting gebruiken, want hij kent de lijn het best', 'De nulmeting overslaan en op het target focussen', 'Een benchmark van een vergelijkbare fabriek als nulmeting nemen', 'Twee weken meten als eerste deliverable, voordat je een doel belooft'],
+          options: [
+            'Zijn schatting als nulmeting gebruiken, want hij kent de lijn het best',
+            'De nulmeting overslaan en op het target focussen',
+            'Een benchmark van een vergelijkbare fabriek als nulmeting nemen',
+            'Twee weken meten als eerste deliverable, voordat je een doel belooft',
+          ],
           answer: 'Twee weken meten als eerste deliverable, voordat je een doel belooft',
           why: 'Zonder gemeten beginwaarde wordt elk resultaat betwist. Is de data er niet, dan is twee weken meten je eerste deliverable; een schatting of een benchmark van een andere fabriek is geen nulmeting.',
+        },
+        {
+          q: 'Een project moet de stilstand op lijn 3 verkorten. Welke dingen zet je in het lijstje van wat buiten scope valt? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De stilstandmeting op lijn 3', 'Lijn 1 en 2', 'Een nieuw ERP-systeem', 'De ploegendiensten'],
+          answers: ['Lijn 1 en 2', 'Een nieuw ERP-systeem', 'De ploegendiensten'],
+          why: 'Buiten scope staat wat mensen waarschijnlijk gaan inbrengen: andere lijnen, een nieuw systeem, de roosters. De stilstandmeting op lijn 3 is juist het werk zelf.',
+        },
+        {
+          q: 'Zet de dingen die je bij de start van een project vastlegt in de juiste volgorde.',
+          kind: 'order',
+          items: [
+            'Het doel in één zin: van X naar Y voor wanneer, gemeten hoe',
+            'Een nulmeting, zodat je een startgetal hebt',
+            'Wat binnen en buiten scope valt',
+            'Wie het resultaat afkeurt of goedkeurt en op welk bewijs',
+          ],
+          why: 'Eerst het doel, dan het startgetal waartegen je meet, dan de grenzen van het werk, en als laatste wie tekent en op welk bewijs. Dat is de volgorde waarin je ze samen bepaalt.',
         },
       ],
       situation: {
@@ -1881,42 +1999,152 @@ export default {
       },
       sayIt: 'Leg een sponsor in 60 seconden uit waarom je eerst een nulmeting wilt voordat je je aan een target vastlegt.',
       terms: [
-        { term: 'Nulmeting', def: 'De gemeten beginwaarde waartegen je de voortgang afzet.' },
-        { term: 'Scope', def: 'Wat het project omvat en, net zo belangrijk, wat er expliciet niet onder valt.' },
-        { term: 'Buiten scope', def: 'De opgeschreven lijst van wat het project niet doet, om naar te wijzen als het opkomt.' },
-        { term: 'Scope creep', def: 'Het langzaam uitdijen van een project door kleine extra verzoeken, zonder extra tijd of geld.' },
-        { term: 'Acceptatiecriteria', def: 'Wie aftekent, op basis van welk bewijs, en wanneer het resultaat als af geldt.' },
+        {
+          term: 'Nulmeting',
+          def: 'De gemeten beginwaarde waartegen je de voortgang afzet.',
+        },
+        {
+          term: 'Scope',
+          def: 'Wat het project omvat en, net zo belangrijk, wat er expliciet niet onder valt.',
+        },
+        {
+          term: 'Buiten scope',
+          def: 'De opgeschreven lijst van wat het project niet doet, om naar te wijzen als het opkomt.',
+        },
+        {
+          term: 'Scope creep',
+          def: 'Het langzaam uitdijen van een project door kleine extra verzoeken, zonder extra tijd of geld.',
+        },
+        {
+          term: 'Acceptatiecriteria',
+          def: 'Wie aftekent, op basis van welk bewijs, en wanneer het resultaat als af geldt.',
+        },
       ],
     },
     {
       id: 'pm.intake.charter',
       gist: 'De projectopdracht op één A4 is de afspraak waar iedereen naar terug kan wijzen, met doel, scope, mijlpalen en opgeschreven aannames.',
-      pictures: [{ id: 'pm.intake.charter.layout', after: 'example', alt: 'Tabel met de onderdelen van de projectopdracht ingevuld met het voorbeeld van de kantbanken: aanleiding, doel, scope, deliverables, mijlpalen en aannames.' }],
       title: 'De projectopdracht op één A4',
       pre: [
         {
           q: 'De sponsor vraagt: “Waarom heb ik een projectopdracht van één A4 nodig?” Wat antwoord je?',
-          options: ['Zodat jij je kunt indekken als het project later tegenvalt', 'Zodat het budget van de afdeling voor het hele jaar per post vastligt', 'Zodat het overzicht compleet is van de risico’s die het bedrijf dit jaar loopt', 'Zodat vastligt wat het project oplevert, binnen welke grenzen en wie wat doet'],
+          options: [
+            'Zodat jij je kunt indekken als het project later tegenvalt',
+            'Zodat het budget van de afdeling voor het hele jaar per post vastligt',
+            'Zodat het overzicht compleet is van de risico’s die het bedrijf dit jaar loopt',
+            'Zodat vastligt wat het project oplevert, binnen welke grenzen en wie wat doet',
+          ],
           answer: 'Zodat vastligt wat het project oplevert, binnen welke grenzen en wie wat doet',
           why: 'De projectopdracht is de afspraak waar iedereen naar terug kan wijzen: doel, scope, deliverables, mijlpalen en rollen op één pagina. Indekken, jaarbudget en risicoregister zijn andere documenten met andere doelen.',
         },
       ],
-      teach: [
-        'De projectopdracht (project charter) is het document waarmee de sponsor het project officieel start. De PMBOK Guide van PMI (Project Management Institute) beschrijft hem als het document dat het project formeel autoriseert en de projectleider de bevoegdheid geeft om mensen en middelen van de organisatie in te zetten.\n\nHoud hem op één A4. Twintig pagina’s leest niemand; één pagina hangt aan de muur en wordt gepakt als er discussie is. In DMAIC hoort er ook een korte planning bij voor wat je in Measure oplevert.',
-        'Een goede indeling: aanleiding (waarom nu), doel (van X naar Y voor wanneer), scope (erin en eruit), deliverables (wat je oplevert, bijvoorbeeld een nulmeting, een nieuwe werkwijze, een training), mijlpalen, rollen, en aannames en risico’s.\n\nEen mijlpaal is een moment in de planning waarop iets af moet zijn: “week 2: nulmeting klaar”, “week 6: pilot op lijn 3 gestart”. Mijlpalen maken voortgang zichtbaar zonder dat je elke taak hoeft te plannen. Planning voor Measure: procesmap, dataplan, nulmeting, elk met datum en eigenaar.',
-        'In Lean gebruiken veel teams een A3: één vel A3-papier dat het hele verhaal vertelt, van probleem en huidige situatie via oorzaken naar maatregelen en opvolging. Het formaat komt uit de Toyota-praktijk.\n\nEen projectopdracht en een A3 lijken op elkaar. Het verschil: de projectopdracht legt de afspraak vast; de A3 groeit mee met wat je leert. Sommige Lean-teams laten een A3 het werk van de projectopdracht doen, als doel, scope en sponsor er maar op staan.',
-        'Een aanname is iets wat je voor waar aanneemt om te kunnen plannen, zonder dat het zeker is: “De stopdata in het MES is betrouwbaar”, “Twee operators zijn vier uur per week beschikbaar.” Schrijf ze op.\n\nBlijkt een aanname niet te kloppen, dan is dat geen falen van het project maar een reden om de afspraak te herzien. Zonder opgeschreven aannames wordt dat een discussie over wie het beloofd had.',
-        'Waar experts het over oneens zijn: in agile omgevingen (werken in korte cycli van een paar weken, sprints) vinden sommigen een projectopdracht te star; zij werken met een kort visiedocument en passen de scope per sprint aan. Anderen zeggen dat ook agile projecten een duidelijk doel en een sponsor nodig hebben.\n\nEen veelgemaakte fout: de projectopdracht schrijven zonder de proceseigenaar. Scherpe test: laat de proceseigenaar de opdracht in eigen woorden navertellen. Lukt dat niet, dan is hij niet helder of niet gedragen.',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat de projectopdracht is',
+          teach: [
+            'Stel, je start een project en de sponsor vraagt: wat leggen we vast? Dat is de projectopdracht (project charter): het document waarmee de sponsor het project officieel start en de projectleider de bevoegdheid geeft om mensen en middelen van de organisatie in te zetten. Zo beschrijven de handboeken van projectmanagement hem.',
+            'Houd hem op één A4. Twintig pagina’s leest niemand; één pagina hangt aan de muur en wordt gepakt als er discussie is. In DMAIC hoort er ook een korte planning bij voor wat je in Measure, de stap van meten, oplevert.',
+          ],
+          why: [
+            'Zonder officiële start heeft de projectleider geen recht om tijd van mensen te vragen. Het document is het bewijs dat de sponsor het project wil en de bevoegdheid heeft gegeven.',
+            'Hoe korter, hoe groter de kans dat iedereen het gelezen heeft en onthoudt. Een kort stuk wordt een afspraak die je kunt aanwijzen, een lang stuk een bijlage die niemand opent.',
+          ],
+          simpler: [
+            'Denk aan een bouwvergunning. Zonder vergunning mag niemand aan de slag, met vergunning mag het. De projectopdracht is zo’n startsein: de sponsor zegt officieel ja en de projectleider mag aan het werk.',
+            'Denk aan een regelblad bij een bordspel. Eén blad hangt in de doos en iedereen pakt het bij ruzie. Een boek van twintig bladzijden blijft ongelezen. Zo is één A4 een afspraak, en een dik rapport een stapel papier.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'layout',
+          title: 'De indeling en de kosten',
+          teach: [
+            'Een goede indeling: aanleiding (waarom nu), doel (van X naar Y voor wanneer), scope (erin en eruit), deliverables (wat je oplevert, bijvoorbeeld een nulmeting, een nieuwe werkwijze, een training), mijlpalen, rollen, en aannames en risico’s.',
+            'Een mijlpaal is een moment in de planning waarop iets af moet zijn: “week 2: nulmeting klaar”, “week 6: pilot op lijn 3 gestart”. Mijlpalen maken voortgang zichtbaar zonder dat je elke taak hoeft te plannen. Planning voor Measure: procesmap, dataplan, nulmeting, elk met datum en eigenaar. Reken ook de kosten uit: weken keer dagen per week keer het dagtarief.',
+          ],
+          why: [
+            'Elk onderdeel beantwoordt een vraag die later toch gesteld wordt: waarom, wat, wat niet, wanneer, wie, wat kost het. Beantwoord je ze vooraf, dan hoef je later geen ruzie te voeren.',
+            'Een planning tot op de taak is meteen achterhaald, een mijlpaal houdt stand. Hij laat de sponsor zien waar je staat zonder dat je alles opnieuw hoeft te plannen.',
+          ],
+          simpler: [
+            'Denk aan een uitnodiging voor een feest: waar, wanneer, wie komt, wat neem je mee. Staat een van die vragen er niet op, dan krijg je een stroom berichten. Zo beantwoordt elk onderdeel van de projectopdracht een vraag.',
+            'Denk aan een treinreis met drie overstappen. Je plant niet elke stap tot op de minuut, maar je weet: om tien uur in Utrecht, om elf in Zwolle. Haal je een mijlpaal, dan weet je dat je op koers ligt.',
+          ],
+          pictures: [
+            {
+              id: 'pm.intake.charter.layout',
+              alt: 'Tabel met de onderdelen van de projectopdracht ingevuld met het voorbeeld van de kantbanken: aanleiding, doel, scope, deliverables, mijlpalen en aannames.',
+            },
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een metaalbewerker schrijf je de projectopdracht voor kortere omsteltijden (changeover times) op de kantbanken (press brakes, machines die plaatstaal buigen). Aanleiding: klanten bestellen kleinere series, dus er wordt vaker omgesteld. Doel: gemiddelde omsteltijd van 45 naar 25 minuten voor 1 juni, gemeten in het omstellog.\n\nScope: de vier kantbanken, niet de lasafdeling. Deliverables: nulmeting, standaard omstelwerkwijze, training van 12 operators. Mijlpalen: week 1 procesmap en dataplan, week 2 nulmeting (de oplevering van Measure), week 5 pilot op kantbank 1, week 10 alle vier.\n\nAanname: de gereedschapsleverancier levert snelwissel-onderdelen binnen 4 weken. Consultant: 6 weken, 2 dagen per week, à €1.100 per dag: €13.200.',
+          },
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'a3',
+          title: 'De A3 en de projectopdracht',
+          teach: [
+            'In Lean gebruiken veel teams een A3: één vel A3-papier dat het hele verhaal vertelt, van probleem en huidige situatie via oorzaken naar maatregelen en opvolging. Het formaat komt uit de Toyota-praktijk.',
+            'Een projectopdracht en een A3 lijken op elkaar. Het verschil: de projectopdracht legt de afspraak vast; de A3 groeit mee met wat je leert. Sommige Lean-teams laten een A3 het werk van de projectopdracht doen, als doel, scope en sponsor er maar op staan.',
+          ],
+          why: [
+            'Eén vel dwingt je te kiezen wat er echt toe doet. Het hele verhaal in één blik, zonder te bladeren, geeft iedereen hetzelfde beeld.',
+            'Een afspraak moet vaststaan, anders kan niemand erop bouwen. Een leerverhaal verandert juist elke week. Daarom zijn het twee dingen, tenzij de A3 de afspraken ook bevat.',
+          ],
+          simpler: [
+            'Denk aan een kaart van een stad op één groot vel. Je ziet alles tegelijk, de route en de hoofdpunten, zonder te bladeren. Een A3 doet dat voor een probleem: van de situatie tot de maatregelen op één blad.',
+            'Denk aan een huurcontract en een dagboek over het wonen. Het contract staat vast, het dagboek groeit elke dag. De projectopdracht is het contract, de A3 het dagboek. Soms bevat het dagboek ook de belangrijkste afspraken.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'assume',
+          title: 'Aannames opschrijven',
+          teach: [
+            'Een aanname is iets wat je voor waar aanneemt om te kunnen plannen, zonder dat het zeker is: “De stopdata in het MES is betrouwbaar”, “Twee operators zijn vier uur per week beschikbaar.” Schrijf ze op.',
+            'Blijkt een aanname niet te kloppen, dan is dat geen falen van het project maar een reden om de afspraak te herzien. Zonder opgeschreven aannames wordt dat een discussie over wie het beloofd had.',
+          ],
+          why: [
+            'Je kunt niet alles weten voor je begint, dus je plant op wat je denkt. Door het op te schrijven wordt zichtbaar waar je plan op rust, en kan iemand zeggen: dat klopt niet.',
+            'Een aanname die vooraf is opgeschreven hoort bij de afspraak. Verandert hij, dan verandert de afspraak mee. Staat hij er niet, dan lijkt het alsof iemand een belofte brak.',
+          ],
+          simpler: [
+            'Denk aan een weersvoorspelling voor een picknick. Je plant op droog weer, maar je weet het niet. Schrijf je op dat je van droog weer uitging, dan weet iedereen waarom je plan kantelt als het regent.',
+            'Denk aan een afspraak met een vriend waarbij jij de auto zou halen. Is die kapot, dan zeg je: dat stond als aanname. Zonder dat lijkt het of je je woord brak, met ruzie als gevolg.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'test',
+          title: 'Wordt de opdracht gedragen?',
+          teach: [
+            'Waar experts het over oneens zijn: in agile omgevingen (werken in korte cycli van een paar weken, sprints) vinden sommigen een projectopdracht te star; zij werken met een kort visiedocument en passen de scope per sprint aan. Anderen zeggen dat ook agile projecten een duidelijk doel en een sponsor nodig hebben.',
+            'Een veelgemaakte fout: de projectopdracht schrijven zonder de proceseigenaar. Scherpe test: laat de proceseigenaar de opdracht in eigen woorden navertellen. Lukt dat niet, dan is hij niet helder of niet gedragen.',
+          ],
+          why: [
+            'In korte cycli verandert het werk vaak, en een vast document wordt snel ouder dan de plannen. Maar zonder doel en sponsor weet het team niet waarvoor het werkt.',
+            'Wie iets in eigen woorden kan navertellen, heeft het begrepen en er zelf een beeld van gemaakt. Lukt dat niet, dan is het gelezen of ondertekend maar nooit echt gedeeld.',
+          ],
+          simpler: [
+            'Denk aan een kok die elke week zijn menu aanpast. Een vaste kaart is dan te stug, maar een kok zonder gerecht en zonder gast weet niet wat hij kookt. Ook flexibel werken heeft een doel en een opdrachtgever nodig.',
+            'Denk aan een routebeschrijving die je een vriend uitlegt. Kan hij hem navertellen, dan kent hij de weg. Kan hij het niet, dan las hij hem maar begreep hem niet. Zo test je of de opdracht gedragen wordt.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een metaalbewerker schrijf je de projectopdracht voor kortere omsteltijden (changeover times) op de kantbanken (press brakes, machines die plaatstaal buigen). Aanleiding: klanten bestellen kleinere series, dus er wordt vaker omgesteld. Doel: gemiddelde omsteltijd van 45 naar 25 minuten voor 1 juni, gemeten in het omstellog.\n\nScope: de vier kantbanken, niet de lasafdeling. Deliverables: nulmeting, standaard omstelwerkwijze, training van 12 operators. Mijlpalen: week 1 procesmap en dataplan, week 2 nulmeting (de oplevering van Measure), week 5 pilot op kantbank 1, week 10 alle vier.\n\nAanname: de gereedschapsleverancier levert snelwissel-onderdelen binnen 4 weken. Consultant: 6 weken, 2 dagen per week, à €1.100 per dag: €13.200.',
-      },
       said: 'Wat je hoort in projecten: “Een projectopdracht? We weten toch allemaal wat de bedoeling is.” Tot week vijf, als blijkt dat iedereen iets anders bedoelde.',
       recall: [
         {
           q: 'Je schrijft de projectopdracht voor een DMAIC-verbeterproject. De sponsor vraagt: “Wat leg je nu al vast over de Measure-fase?” Wat antwoord je?',
-          options: ['Een korte planning: procesmap, dataplan en nulmeting, elk met datum en eigenaar', 'De oorzaken van het probleem, met de data die ze bevestigt en een eigenaar per oorzaak', 'De oplossingen voor de pilot, met de kosten per oplossing en een datum per pilot', 'De volledige taakplanning tot en met de uitrol, met een datum en eigenaar per taak'],
+          options: [
+            'Een korte planning: procesmap, dataplan en nulmeting, elk met datum en eigenaar',
+            'De oorzaken van het probleem, met de data die ze bevestigt en een eigenaar per oorzaak',
+            'De oplossingen voor de pilot, met de kosten per oplossing en een datum per pilot',
+            'De volledige taakplanning tot en met de uitrol, met een datum en eigenaar per taak',
+          ],
           answer: 'Een korte planning: procesmap, dataplan en nulmeting, elk met datum en eigenaar',
           why: 'Define bevat al een korte planning voor wat je in Measure oplevert. Oorzaken horen bij Analyse, oplossingen en het volledige plan bij Improve, zodra je weet welke kant het opgaat.',
         },
@@ -1929,17 +2157,49 @@ export default {
         },
         {
           q: 'In week 3 blijken er geen operators vrij te komen, terwijl de projectopdracht dat als aanname noemt. Wat is het voordeel van die opgeschreven aanname?',
-          options: ['De consultant is niet aansprakelijk voor het uitlopen van het project, want het stond in de projectopdracht', 'De methode vereist het, dus de sponsor kan er niets van zeggen en de PMO ook niet', 'De afspraak wordt herzien in plaats van dat het een discussie wordt over wie het beloofd had', 'De sponsor ziet hoe onzeker het project is en kan het stoppen voordat het begint'],
+          options: [
+            'De consultant is niet aansprakelijk voor het uitlopen van het project, want het stond in de projectopdracht',
+            'De methode vereist het, dus de sponsor kan er niets van zeggen en de PMO ook niet',
+            'De afspraak wordt herzien in plaats van dat het een discussie wordt over wie het beloofd had',
+            'De sponsor ziet hoe onzeker het project is en kan het stoppen voordat het begint',
+          ],
           answer: 'De afspraak wordt herzien in plaats van dat het een discussie wordt over wie het beloofd had',
           why: 'Een aanname die niet klopt is geen falen maar een reden om de afspraak te herzien. Zonder opgeschreven aannames wordt het een discussie over wie wat beloofd had.',
         },
         {
           kind: 'best',
           q: 'Je hebt de projectopdracht af en wilt weten of hij gedragen wordt. Wat is de beste test?',
-          options: ['De sponsor hem laten ondertekenen en dateren', 'Hem in het projectmanagementsysteem van de klant zetten voor de betrokkenen', 'De taken tot op de dag nauwkeurig erin beschrijven', 'De proceseigenaar hem in eigen woorden laten navertellen'],
+          options: [
+            'De sponsor hem laten ondertekenen en dateren',
+            'Hem in het projectmanagementsysteem van de klant zetten voor de betrokkenen',
+            'De taken tot op de dag nauwkeurig erin beschrijven',
+            'De proceseigenaar hem in eigen woorden laten navertellen',
+          ],
           answer: 'De proceseigenaar hem in eigen woorden laten navertellen',
           close: 'De sponsor hem laten ondertekenen en dateren',
           why: 'Kan de proceseigenaar hem navertellen, dan is hij helder en gedragen. Een handtekening wint als de vraag is of het project formeel is geautoriseerd, maar zegt niet dat de mensen die ermee moeten leven hem begrijpen.',
+        },
+        {
+          q: 'Een nieuwe sponsor vraagt wat er over de projectopdracht klopt. Welke uitspraken zijn juist? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Hij beslaat tien pagina’s zodat niets ontbreekt',
+            'Hij start het project officieel en geeft de projectleider bevoegdheid',
+            'Hij wordt door de consultant geschreven zonder de sponsor erbij',
+            'Hij past op één A4 en kan als afspraak aan de muur hangen',
+          ],
+          answers: ['Hij start het project officieel en geeft de projectleider bevoegdheid', 'Hij past op één A4 en kan als afspraak aan de muur hangen'],
+          why: 'De projectopdracht start het project officieel en past op één A4 zodat iedereen hem kent. Tien pagina’s leest niemand, en zonder de sponsor is er geen start.',
+        },
+        {
+          q: 'Koppel elk onderdeel aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Projectopdracht', 'Legt de afspraak met de sponsor vast'],
+            ['A3', 'Eén vel dat meegroeit met wat je leert'],
+            ['Mijlpaal', 'Moment in de planning waarop iets af moet zijn'],
+          ],
+          why: 'De projectopdracht legt de afspraak vast, de A3 groeit mee met je kennis en een mijlpaal laat voortgang zien zonder elke taak te plannen.',
         },
       ],
       situation: {
@@ -1957,76 +2217,223 @@ export default {
             '“Die 2,5 uur ga ik niet beloven aan de directie. Wat als we het niet halen?”',
           ],
           model: '“Het is één A4, en simpel is precies de bedoeling: als iemand over drie maanden vraagt wat we zouden doen, wijzen we hiernaar. Over de 2,5 uur: we kunnen het noemen als ambitie, met de aanname dat de data klopt. Na de nulmeting in week 3 zetten we samen het definitieve getal.”',
-          rubric: [
-            'Erkent zijn wens voor eenvoud',
-            'Legt uit wat de opdracht hem later oplevert',
-            'Biedt een uitweg voor de onzekerheid via de nulmeting',
-          ],
+          rubric: ['Erkent zijn wens voor eenvoud', 'Legt uit wat de opdracht hem later oplevert', 'Biedt een uitweg voor de onzekerheid via de nulmeting'],
         },
       },
       sayIt: 'Leg een sponsor in 60 seconden uit wat er in een projectopdracht van één A4 staat en waarom die zijn tijd waard is.',
       terms: [
-        { term: 'Projectopdracht', def: 'Het document waarmee de sponsor het project start: aanleiding, doel, scope, deliverables, mijlpalen, rollen en aannames.' },
-        { term: 'Deliverables', def: 'Wat het project concreet oplevert en wat te controleren is, zoals een nulmeting of een training.' },
-        { term: 'Mijlpaal', def: 'Een moment in de planning waarop iets af moet zijn.' },
-        { term: 'Planning voor Measure', def: 'De korte planning in de projectopdracht voor wat je in de fase Measure oplevert: procesmap, dataverzamelplan en nulmeting, elk met datum en eigenaar; het volledige plan volgt in Improve.' },
-        { term: 'A3', def: 'Eén vel A3-papier met het hele verhaal van een verbetering, van probleem tot opvolging; komt uit de Toyota-praktijk.' },
-        { term: 'Aanname', def: 'Iets wat je voor waar aanneemt om te kunnen plannen, zonder dat het zeker is.' },
+        {
+          term: 'Projectopdracht',
+          def: 'Het document waarmee de sponsor het project start: aanleiding, doel, scope, deliverables, mijlpalen, rollen en aannames.',
+        },
+        {
+          term: 'Deliverables',
+          def: 'Wat het project concreet oplevert en wat te controleren is, zoals een nulmeting of een training.',
+        },
+        {
+          term: 'Mijlpaal',
+          def: 'Een moment in de planning waarop iets af moet zijn.',
+        },
+        {
+          term: 'Planning voor Measure',
+          def: 'De korte planning in de projectopdracht voor wat je in de fase Measure oplevert: procesmap, dataverzamelplan en nulmeting, elk met datum en eigenaar; het volledige plan volgt in Improve.',
+        },
+        {
+          term: 'A3',
+          def: 'Eén vel A3-papier met het hele verhaal van een verbetering, van probleem tot opvolging; komt uit de Toyota-praktijk.',
+        },
+        {
+          term: 'Aanname',
+          def: 'Iets wat je voor waar aanneemt om te kunnen plannen, zonder dat het zeker is.',
+        },
       ],
     },
     {
       id: 'pm.intake.sipoc',
       gist: 'SIPOC zet het proces op één pagina, van leveranciers tot klanten, zodat iedereen over dezelfde grenzen praat.',
-      pictures: [{ id: 'pm.intake.sipoc.map', after: 'example', alt: 'Tabel met de vijf onderdelen van SIPOC, ingevuld voor het aansluitproces van de netbeheerder, van leverancier tot klant.' }],
       title: 'Grenzen trekken met SIPOC',
       pre: [
         {
           q: 'Een team discussieert al een uur over waar “het orderproces” begint. Wat helpt het meest?',
-          options: ['Begin en eind afspreken, met wie erin levert en wie het resultaat krijgt', 'Eerst de processen van het hele bedrijf in detail in kaart brengen', 'De sponsor zonder overleg laten beslissen waar het begint', 'Het onderwerp parkeren tot de pilot laat zien waar het ligt'],
+          options: [
+            'Begin en eind afspreken, met wie erin levert en wie het resultaat krijgt',
+            'Eerst de processen van het hele bedrijf in detail in kaart brengen',
+            'De sponsor zonder overleg laten beslissen waar het begint',
+            'Het onderwerp parkeren tot de pilot laat zien waar het ligt',
+          ],
           answer: 'Begin en eind afspreken, met wie erin levert en wie het resultaat krijgt',
           why: 'De winst van een SIPOC is dat iedereen over dezelfde grenzen praat: waar het proces begint en eindigt, wie levert en wie ontvangt. Alles in detail tekenen kost weken en lost de discussie niet op.',
         },
       ],
-      teach: [
-        'SIPOC is een overzicht van een proces op één pagina: Suppliers (leveranciers), Inputs, Process (4 tot 7 hoofdstappen), Outputs en Customers (klanten). Het komt uit de kwaliteitswereld en wordt veel gebruikt in Six Sigma (een verbeteraanpak die variatie met statistiek te lijf gaat) en Lean.\n\nHet doel is niet het proces tot in detail tekenen. Het doel is afspreken waar het proces begint en eindigt, en wie erbij hoort. SIPOC trekt in Define de grens; de gedetailleerde kaart met tijden maak je in Measure.',
-        'Begin in het midden, bij de hoofdstappen, en zet dan de procesgrens: het eerste en het laatste stapje dat bij het project hoort. “Van order binnen tot orderbevestiging verstuurd” is iets anders dan “van offerte tot betaling”.\n\nDaarna de randen. Wie levert wat aan de eerste stap? Wat komt er aan het eind uit, en voor wie? Leveranciers en klanten kunnen intern zijn: de planning is klant van de werkvoorbereiding.',
-        'Bij elke output hoort een klanteis: wat de klant van die output nodig heeft, liefst meetbaar. “Orderbevestiging binnen 24 uur, met een leverdatum die we halen.” Klanteisen laten zien wat “goed” is, en dus waar het project op moet sturen.\n\nIn Six Sigma heet een kritieke klanteis een CTQ (critical to quality). Vraag het de klant zelf: wat de afdeling denkt dat de klant wil, is vaak iets anders.',
-        'Veel problemen zitten bij een overdracht (handover): waar werk van de ene afdeling naar de andere gaat. Daar raakt informatie kwijt, wacht werk in een bak, of weet niemand wie eigenaar is.\n\nMet een SIPOC zie je die overdrachten meteen. Zet ze erbij, en vraag bij elke overdracht: wie is eigenaar, wat gaat er mee, en hoe lang ligt het daar? Dat zijn vaak je eerste meetpunten.',
-        'Waar experts het over oneens zijn: sommige Lean-consultants slaan SIPOC over en gaan direct naar een waardestroomkaart (value stream map), een gedetailleerde tekening van materiaal- en informatiestroom met tijden. Anderen vinden SIPOC juist nuttig om met een groep in een uur de grenzen te laten afspreken.\n\nEen veelgemaakte fout is een SIPOC met twintig stappen. Scherpe vraag: “Welke stap valt net buiten het project, en wie gaat daarover klagen?”',
+      parts: [
+        {
+          id: 'whatis',
+          title: 'SIPOC op één pagina',
+          teach: [
+            'Stel, een team discussieert een uur over waar “het orderproces” begint. SIPOC lost dat op. Het is een overzicht van een proces op één pagina: Suppliers (leveranciers), Inputs (wat ze leveren), Process (4 tot 7 hoofdstappen), Outputs (wat eruit komt) en Customers (klanten). Het komt uit de kwaliteitswereld en wordt veel gebruikt in Six Sigma (een verbeteraanpak die variatie met statistiek te lijf gaat) en Lean.',
+            'Het doel is niet het proces tot in detail tekenen. Het doel is afspreken waar het proces begint en eindigt, en wie erbij hoort. SIPOC trekt in Define de grens; de gedetailleerde kaart met tijden maak je in Measure.',
+          ],
+          why: [
+            'Mensen praten over “het proces” alsof iedereen hetzelfde bedoelt, maar ieder ziet er een ander stuk in. Vijf kolommen dwingen je te zeggen wat erbij hoort en wat niet.',
+            'Een grens trekken kost een uur met een groep, een detailkaart kost weken. Je begint met de grens omdat de detailkaart anders over het verkeerde stuk gaat.',
+          ],
+          simpler: [
+            'Denk aan een plattegrond van een stad op één kaart: de aanvoerroutes, het centrum en de uitvalswegen. Je ziet wat erbij hoort en wat niet. SIPOC doet dat voor een proces: wie levert, wat gebeurt er, en wie krijgt het.',
+            'Denk aan een verhuizing: eerst bepaal je welke kamers meegaan, daarna pak je in. Anders pak je de tuinset in terwijl hij blijft staan. SIPOC bepaalt de grens, de detailkaart pakt de kamer in.',
+          ],
+          ask: ['r0', 'r5'],
+        },
+        {
+          id: 'build',
+          title: 'Van hoofdstappen naar randen',
+          teach: [
+            'Begin in het midden, bij de hoofdstappen, en zet dan de procesgrens: het eerste en het laatste stapje dat bij het project hoort. “Van order binnen tot orderbevestiging verstuurd” is iets anders dan “van offerte tot betaling”. Kies de grenzen vanuit wat de klant ervaart, binnen wat het project kan beïnvloeden.',
+            'Daarna de randen. Wie levert wat aan de eerste stap? Wat komt er aan het eind uit, en voor wie? Leveranciers en klanten kunnen intern zijn: de planning is klant van de werkvoorbereiding.',
+          ],
+          why: [
+            'Wat de klant ervaart is de echte doorlooptijd, ook als een deel buiten jouw afdeling ligt. Binnen de invloed van het project blijven voorkomt dat je grenzen trekt waar je niets aan kunt veranderen.',
+            'Elke stap krijgt iets van de vorige en geeft iets aan de volgende. Door dat per rand op te schrijven zie je wie afhankelijk is van wie, ook binnen het bedrijf.',
+          ],
+          simpler: [
+            'Denk aan een pakketje dat je bestelt. Voor jou begint het bij het klikken op bestellen en eindigt het bij de deurbel. Wat het magazijn intern doet zie je niet, maar je meet er wel de tijd mee. Kies de grenzen zoals de klant ze beleeft.',
+            'Denk aan een rij mensen die emmers water doorgeven. Elke persoon krijgt een emmer van de vorige en geeft hem door. Schrijf je op wie wat krijgt en geeft, dan zie je meteen wie afhankelijk is van wie.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'needs',
+          title: 'De klanteis meetbaar maken',
+          teach: [
+            'Bij elke output hoort een klanteis: wat de klant van die output nodig heeft, liefst meetbaar. “Orderbevestiging binnen 24 uur, met een leverdatum die we halen.” Klanteisen laten zien wat “goed” is, en dus waar het project op moet sturen.',
+            'In Six Sigma heet een kritieke klanteis een CTQ (critical to quality). Vraag het de klant zelf: wat de afdeling denkt dat de klant wil, is vaak iets anders.',
+          ],
+          why: [
+            'Zonder klanteis is “goed” een mening van de afdeling. Met een meetbare eis kun je zien of een stap goed is en waar het project moet bijsturen.',
+            'Wie veel met klanten werkt, denkt te weten wat ze willen en baseert zich op de laatste klacht. Alleen de klant weet wat hij echt nodig heeft, en dat wijkt vaak af van wat de afdeling denkt.',
+          ],
+          simpler: [
+            'Denk aan een restaurant dat zegt: onze gasten willen een groot menu. Maar de gasten willen eigenlijk dat het eten op tijd komt. Pas als je vraagt wat ze nodig hebben, weet je waar je op moet sturen.',
+            'Denk aan een bakker die denkt dat zijn klanten goedkoop brood willen, terwijl ze vooral willen dat het vers is. Het enige betrouwbare antwoord haal je bij de klant zelf, niet bij het team in de winkel.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'handover',
+          title: 'Overdrachten als meetpunt',
+          teach: [
+            'Veel problemen zitten bij een overdracht (handover): waar werk van de ene afdeling naar de andere gaat. Daar raakt informatie kwijt, wacht werk in een bak, of weet niemand wie eigenaar is.',
+            'Met een SIPOC zie je die overdrachten meteen. Zet ze erbij, en vraag bij elke overdracht: wie is eigenaar, wat gaat er mee, en hoe lang ligt het daar? Dat zijn vaak je eerste meetpunten.',
+          ],
+          why: [
+            'Binnen een afdeling kent iedereen de gewoonten. Bij een overdracht moet iedereen aannemen wat de ander doet, en niemand voelt zich verantwoordelijk voor het stuk ertussen.',
+            'Wachttijd ontstaat tussen stappen, niet erin. Wie wil weten waar werk blijft liggen, meet dus bij de overgang waar het van hand wisselt.',
+          ],
+          simpler: [
+            'Denk aan een stokje in een estafette. De meeste fouten gebeuren niet tijdens het rennen maar bij het doorgeven. Zo gaat het ook met werk: bij de overdracht tussen afdelingen valt het stokje het vaakst.',
+            'Denk aan files: ze staan niet op het rechte stuk snelweg maar bij de afslag of het splitsingspunt. Wachttijd in een proces zit ook op die plekken, bij de overdracht. Wie wil weten waar het werk blijft hangen, meet daar.',
+          ],
+          pictures: [
+            {
+              id: 'pm.intake.sipoc.map',
+              alt: 'Tabel met de vijf onderdelen van SIPOC, ingevuld voor het aansluitproces van de netbeheerder, van leverancier tot klant.',
+            },
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een netbeheerder wil de sponsor “het aansluitproces” verbeteren voor kleinzakelijke klanten. In de eerste sessie noemt de één de aanvraag via de website als begin, de ander het moment dat de werkvoorbereiding een dossier krijgt. Het eind is volgens sommigen “kabel ligt”, volgens anderen “meter staat en klant krijgt stroom”. De monteurs merken op dat ze vaak voor niks rijden omdat de meterkast van de klant niet klaar is.',
+            ask: 'Hoe zet je de procesgrenzen in de SIPOC, en welke overdracht en klanteis haal je eruit?',
+            reveal: 'Kies de grenzen vanuit de klant: begin bij “aanvraag compleet ontvangen”, eind bij “klant heeft stroom”. Dat is wat de klant als doorlooptijd ervaart. Hoofdstappen: aanvraag beoordelen, ontwerp, vergunning en materiaal, uitvoering, meter plaatsen.\n\nDe klant zelf is hier ook leverancier: hij moet de meterkast klaarmaken. Die overdracht, klant naar monteur, is een bekend knelpunt. Klanteis voor de output: “stroom op de afgesproken datum”. Meetpunt: hoe vaak een monteur voor niks rijdt omdat de meterkast niet klaar is.',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'trap',
+          title: 'Niet te veel stappen',
+          teach: [
+            'Waar experts het over oneens zijn: sommige Lean-consultants slaan SIPOC over en gaan direct naar een waardestroomkaart (value stream map), een gedetailleerde tekening van materiaal- en informatiestroom met tijden. Anderen vinden SIPOC juist nuttig om met een groep in een uur de grenzen te laten afspreken.',
+            'Een veelgemaakte fout is een SIPOC met twintig stappen. Scherpe vraag: “Welke stap valt net buiten het project, en wie gaat daarover klagen?”',
+          ],
+          why: [
+            'Een waardestroomkaart is gedetailleerd maar kost weken. Voor het afspreken van grenzen is een uur in groepsverband sneller, en het houdt iedereen op dezelfde pagina.',
+            'Een lange lijst verbergt waar de grens ligt, omdat alles gelijk lijkt. Door te vragen wie over de stap net buiten klaagt, zie je welk belang je buiten sluit.',
+          ],
+          simpler: [
+            'Denk aan twee manieren om een tuin te plannen: een gedetailleerde bouwtekening, of eerst met de buren afspreken waar de heg komt. De tekening is nuttig, maar zonder afgesproken grens teken je snel in andermans grond.',
+            'Denk aan een kaart met te veel straten: je ziet geen route meer. Een grens met een paar hoofdstappen laat zien wat erbij hoort. Wie net buiten valt zal klagen, en dat laat zien dat je grens een echte keuze is.',
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een netbeheerder wil de sponsor “het aansluitproces” verbeteren voor kleinzakelijke klanten. In de eerste sessie noemt de één de aanvraag via de website als begin, de ander het moment dat de werkvoorbereiding een dossier krijgt. Het eind is volgens sommigen “kabel ligt”, volgens anderen “meter staat en klant krijgt stroom”. De monteurs merken op dat ze vaak voor niks rijden omdat de meterkast van de klant niet klaar is.',
-        ask: 'Hoe zet je de procesgrenzen in de SIPOC, en welke overdracht en klanteis haal je eruit?',
-        reveal: 'Kies de grenzen vanuit de klant: begin bij “aanvraag compleet ontvangen”, eind bij “klant heeft stroom”. Dat is wat de klant als doorlooptijd ervaart. Hoofdstappen: aanvraag beoordelen, ontwerp, vergunning en materiaal, uitvoering, meter plaatsen.\n\nDe klant zelf is hier ook leverancier: hij moet de meterkast klaarmaken. Die overdracht, klant naar monteur, is een bekend knelpunt. Klanteis voor de output: “stroom op de afgesproken datum”. Meetpunt: hoe vaak een monteur voor niks rijdt omdat de meterkast niet klaar is.',
-      },
       said: 'Wat je hoort in projecten: “Dat is niet ons proces, dat is van verkoop.” Precies op zo’n grens zit vaak het probleem.',
       recall: [
         {
           q: 'Een collega zet in de SIPOC van het aansluitproces vijftien hoofdstappen in de P-kolom. Wat zeg je?',
-          options: ['Prima: hoe gedetailleerder, hoe beter de grens te trekken en de P-kolom wordt meteen een plan', 'Terug naar 4 tot 7 hoofdstappen; het doel is de grenzen afspreken, niet het proces tekenen', 'Zet de hoofdstappen op volgorde van doorlooptijd, de langste eerst, zodat de knelpunten bovenaan staan', 'Laat de P weg en teken direct een waardestroomkaart met tijden per stap'],
+          options: [
+            'Prima: hoe gedetailleerder, hoe beter de grens te trekken en de P-kolom wordt meteen een plan',
+            'Terug naar 4 tot 7 hoofdstappen; het doel is de grenzen afspreken, niet het proces tekenen',
+            'Zet de hoofdstappen op volgorde van doorlooptijd, de langste eerst, zodat de knelpunten bovenaan staan',
+            'Laat de P weg en teken direct een waardestroomkaart met tijden per stap',
+          ],
           answer: 'Terug naar 4 tot 7 hoofdstappen; het doel is de grenzen afspreken, niet het proces tekenen',
           why: 'Een SIPOC met twintig stappen is een veelgemaakte fout: het doel is afspreken waar het proces begint en eindigt. De gedetailleerde kaart met tijden maak je later, in Measure.',
         },
         {
           q: 'Bij een netbeheerder blijft werk dagenlang liggen, maar niemand weet waar precies. Welk eerste meetpunt wijst de SIPOC aan?',
-          options: ['De eerste stap van het proces, want daar begint de doorlooptijd', 'De laatste stap, want de klant meet daar de levering', 'De overdrachten tussen de afdelingen in het proces', 'De IT-systemen waarin de afdelingen werken'],
+          options: [
+            'De eerste stap van het proces, want daar begint de doorlooptijd',
+            'De laatste stap, want de klant meet daar de levering',
+            'De overdrachten tussen de afdelingen in het proces',
+            'De IT-systemen waarin de afdelingen werken',
+          ],
           answer: 'De overdrachten tussen de afdelingen in het proces',
           why: 'Veel problemen zitten bij overdrachten: informatie raakt kwijt, werk wacht in een bak, niemand is eigenaar. Een SIPOC laat ze meteen zien en ze zijn vaak je eerste meetpunten.',
         },
         {
           q: 'De afdeling denkt dat klanten vooral een lage prijs willen. Hoe stel je de klanteis in de SIPOC vast?',
-          options: ['Aan de klant zelf vragen wat hij van de output nodig heeft, liefst meetbaar', 'De afdeling het laten opschrijven, want zij kent de klant het best', 'De klachtenregistratie lezen en daar de eis uit afleiden', 'De eis van de sponsor overnemen als de eis van de klant'],
+          options: [
+            'Aan de klant zelf vragen wat hij van de output nodig heeft, liefst meetbaar',
+            'De afdeling het laten opschrijven, want zij kent de klant het best',
+            'De klachtenregistratie lezen en daar de eis uit afleiden',
+            'De eis van de sponsor overnemen als de eis van de klant',
+          ],
           answer: 'Aan de klant zelf vragen wat hij van de output nodig heeft, liefst meetbaar',
           why: 'Wat de afdeling denkt dat de klant wil, is vaak iets anders dan wat de klant nodig heeft. Een klanteis laat zien wat goed is en dus waar het project op moet sturen; vraag het de klant.',
         },
         {
           kind: 'best',
           q: 'De sponsor wil de SIPOC-grens langs zijn eigen afdeling trekken. Het proces loopt nog twee stappen door tot de klant. Wat is de beste reactie?',
-          options: ['Zijn afdeling volgen, want daar heeft hij mandaat en kan hij over de data beslissen', 'Zo breed mogelijk trekken, zodat niets wordt gemist en de overdrachten er allemaal in zitten', 'De grens leggen waar de data al beschikbaar is, zodat je direct kunt meten', 'De grens trekken vanuit wat de klant ervaart, binnen wat het project kan beïnvloeden'],
+          options: [
+            'Zijn afdeling volgen, want daar heeft hij mandaat en kan hij over de data beslissen',
+            'Zo breed mogelijk trekken, zodat niets wordt gemist en de overdrachten er allemaal in zitten',
+            'De grens leggen waar de data al beschikbaar is, zodat je direct kunt meten',
+            'De grens trekken vanuit wat de klant ervaart, binnen wat het project kan beïnvloeden',
+          ],
           answer: 'De grens trekken vanuit wat de klant ervaart, binnen wat het project kan beïnvloeden',
           close: 'Zijn afdeling volgen, want daar heeft hij mandaat en kan hij over de data beslissen',
           why: 'De klant ervaart de doorlooptijd tot en met de laatste stap, dus de grens begint bij hem. Zijn afdeling volgen wint als het project echt geen invloed heeft op de laatste twee stappen en een andere eigenaar ze beheert; benoem ze dan als risico.',
+        },
+        {
+          q: 'Een collega vat samen wat SIPOC doet voor een project. Welke uitspraken over SIPOC kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Hij tekent het proces met tijden per stap',
+            'Hij heeft vier tot zeven hoofdstappen',
+            'Hij vervangt de gedetailleerde kaart in Measure',
+            'Hij helpt de grenzen van het project af te spreken',
+          ],
+          answers: ['Hij heeft vier tot zeven hoofdstappen', 'Hij helpt de grenzen van het project af te spreken'],
+          why: 'SIPOC houdt het bij vier tot zeven hoofdstappen en trekt de grens. De tijden per stap komen op de gedetailleerde kaart in Measure.',
+        },
+        {
+          q: 'Koppel elke letter van SIPOC aan wat ze betekent.',
+          kind: 'match',
+          pairs: [
+            ['Suppliers', 'Wie iets aan de eerste stap levert'],
+            ['Inputs', 'Wat de eerste stap binnenkrijgt'],
+            ['Outputs', 'Wat er aan het eind uit het proces komt'],
+            ['Customers', 'Wie de output ontvangt'],
+          ],
+          why: 'De S en de I staan aan het begin van het proces, de O en de C aan het eind. De P in het midden is het proces zelf, met vier tot zeven hoofdstappen.',
         },
       ],
       situation: {
@@ -2053,43 +2460,150 @@ export default {
       },
       sayIt: 'Leg een proceseigenaar in 60 seconden uit wat een SIPOC is en waarom je die in de eerste week met de groep maakt.',
       terms: [
-        { term: 'SIPOC', def: 'Procesoverzicht op één pagina: Suppliers, Inputs, Process, Outputs, Customers.' },
-        { term: 'Procesgrens', def: 'Het eerste en laatste stapje dat bij het project hoort.' },
-        { term: 'Klanteis', def: 'Wat de klant van een output nodig heeft, liefst meetbaar.' },
-        { term: 'Overdracht', def: 'Het moment waarop werk van de ene afdeling of persoon naar de andere gaat.' },
+        {
+          term: 'SIPOC',
+          def: 'Procesoverzicht op één pagina: Suppliers, Inputs, Process, Outputs, Customers.',
+        },
+        {
+          term: 'Procesgrens',
+          def: 'Het eerste en laatste stapje dat bij het project hoort.',
+        },
+        {
+          term: 'Klanteis',
+          def: 'Wat de klant van een output nodig heeft, liefst meetbaar.',
+        },
+        {
+          term: 'Overdracht',
+          def: 'Het moment waarop werk van de ene afdeling of persoon naar de andere gaat.',
+        },
       ],
     },
     {
       id: 'pm.intake.phasing',
       gist: 'Knip het project in fasen met aan het eind een go/no-go-besluit, en beloof pas een resultaat als je weet waar het probleem zit.',
-      pictures: [{ id: 'pm.intake.phasing.flow', after: 0, alt: 'Drie fasen na elkaar, diagnose, pilot en uitrol, elk met een go/no-go-besluit aan het eind.' }],
       title: 'Fasering en wijzigingen',
       pre: [
         {
           q: 'De sponsor wil in één keer een volledig contract voor diagnose, pilot en uitrol. Wat is het voordeel van fasen met een go/no-go ertussen?',
-          options: ['Het bureau kan per fase factureren en heeft minder risico', 'Het is bij PRINCE2 verplicht, ook bij kleine verbeterprojecten', 'Er is minder overleg nodig omdat fasen zelfstandig lopen', 'De sponsor kiest na elke fase op feiten opnieuw of doorgaan het waard is'],
+          options: [
+            'Het bureau kan per fase factureren en heeft minder risico',
+            'Het is bij PRINCE2 verplicht, ook bij kleine verbeterprojecten',
+            'Er is minder overleg nodig omdat fasen zelfstandig lopen',
+            'De sponsor kiest na elke fase op feiten opnieuw of doorgaan het waard is',
+          ],
           answer: 'De sponsor kiest na elke fase op feiten opnieuw of doorgaan het waard is',
           why: 'Het go/no-go-besluit is een moment waarop de sponsor opnieuw kiest of het geld en de tijd het waard zijn, op wat er dan bekend is. Facturering is een bijkomstigheid; minder overleg is eerder het omgekeerde.',
         },
       ],
-      teach: [
-        'Fasering is het project opknippen in stukken met aan het eind van elk stuk een besluit. Een gangbare opzet bij verbeterprojecten: diagnose, pilot, uitrol. PRINCE2, een veelgebruikte projectmethode uit het Verenigd Koninkrijk, noemt dit managen in fasen (manage by stages).\n\nDe diagnosefase (diagnostic phase) duurt vaak twee tot zes weken. Daarin breng je in kaart waar het verlies zit. Pas daarna beloof je een concreet doel en een aanpak.',
-        'Aan het eind van elke fase volgt een go/no-go-besluit: doorgaan, bijsturen of stoppen. Dat is meer dan een checkpoint in een lopend project: het is een moment waarop de sponsor opnieuw kiest of het geld en de tijd het waard zijn.\n\nGeef bij elk besluit drie dingen mee: wat we weten, wat het vervolg kost, en wat het oplevert. Zo beslist de sponsor op feiten, niet op enthousiasme. In DMAIC zijn dit de fasepoorten (tollgates): de sponsor keurt Define, Measure, Analyse, Improve en Control een voor een goed.',
-        'Binnen een fase werk je met tolerantie: hoeveel tijd of geld er mag afwijken voordat je moet escaleren. PRINCE2 noemt dit managen bij uitzondering (manage by exception): de stuurgroep geeft de projectleider bijvoorbeeld 10% ruimte op budget. Binnen die ruimte stuurt hij zelf bij; ziet hij aankomen dat hij erbuiten gaat, dan meldt hij het meteen.\n\nDat geeft rust: de sponsor hoeft niet over elke kleine afwijking te beslissen, en jij weet precies wanneer je moet bellen.',
-        'Een wijzigingsverzoek (change request) is een vastgelegd verzoek om scope, tijd of budget te veranderen. Iemand vraagt “ook lijn 2 erbij?”: je schrijft op wat het is, wat het kost aan tijd en geld, wat het oplevert, en wat het met de rest doet.\n\nDe sponsor beslist. Zo wordt scope creep (de scope die ongemerkt groeit, verzoekje voor verzoekje) zichtbaar en een keuze. Klein en snel kan: een halve pagina, besproken in de wekelijkse check.',
-        'Waar experts het over oneens zijn: strikte fasering kan traag en bureaucratisch worden, en agile aanhangers werken liever in korte cycli met een geordende prioriteitenlijst. Anderen wijzen erop dat juist de go/no-go-momenten voorkomen dat een kansloos project eindeloos doorloopt.\n\nEen veelgemaakte fout is een diagnose die stilletjes overloopt in uitvoering, zonder besluit. Scherpe vraag aan het eind van de diagnose: “Als we nu niet verder zouden gaan, wat zou je dan missen?”',
+      parts: [
+        {
+          id: 'stages',
+          title: 'Het project in fasen',
+          teach: [
+            'Fasering is het project opknippen in stukken met aan het eind van elk stuk een besluit. Een gangbare opzet bij verbeterprojecten: diagnose, pilot, uitrol. De diagnose brengt in kaart waar het verlies zit. De pilot is een proef op kleine schaal. De uitrol is invoeren overal waar het hoort. PRINCE2, een veelgebruikte projectmethode uit het Verenigd Koninkrijk, noemt dit managen in fasen (manage by stages).',
+            'De diagnosefase (diagnostic phase) duurt vaak twee tot zes weken. Pas daarna beloof je een concreet doel en een aanpak.',
+          ],
+          why: [
+            'Een groot project in één keer beloven is een gok op wat je nog niet weet. Stukken met een besluit ertussen houden het risico klein, omdat je na elk stuk kunt stoppen.',
+            'Pas als je weet waar het verlies zit, kun je zeggen wat een oplossing kost en oplevert. Wie dat eerder belooft, belooft op gevoel en moet het later terugdraaien.',
+          ],
+          simpler: [
+            'Denk aan een lange wandeling met een pauze bij elke hut. In de hut besluit je of je verdergaat, bijstuurt of terugkeert. Je hoeft bij vertrek niet zeker te zijn van de hele route. Fasen zijn zulke hutten.',
+            'Denk aan een arts die eerst onderzoek doet voordat hij een behandeling belooft. Wie genezing belooft zonder diagnose, moet later terugkrabbelen. Zo beloof je pas een doel als de diagnose klaar is.',
+          ],
+          pictures: [
+            {
+              id: 'pm.intake.phasing.flow',
+              alt: 'Drie fasen na elkaar, diagnose, pilot en uitrol, elk met een go/no-go-besluit aan het eind.',
+            },
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'gonogo',
+          title: 'Het go/no-go-besluit',
+          teach: [
+            'Aan het eind van elke fase volgt een go/no-go-besluit: doorgaan, bijsturen of stoppen. Dat is meer dan een checkpoint in een lopend project: het is een moment waarop de sponsor opnieuw kiest of het geld en de tijd het waard zijn.',
+            'Geef bij elk besluit drie dingen mee: wat we weten, wat het vervolg kost, en wat het oplevert. Zo beslist de sponsor op feiten, niet op enthousiasme. In DMAIC zijn dit de fasepoorten (tollgates): de sponsor keurt Define, Measure, Analyse, Improve en Control een voor een goed.',
+          ],
+          why: [
+            'Zonder besluit loopt werk door op het tempo van het team, niet op wat de sponsor wil. Een expliciet besluit dwingt hem opnieuw te kiezen en voorkomt dat geld uit gewoonte blijft stromen.',
+            'Een sponsor die enthousiast is, zegt snel ja. Drie vaste vragen, wat weten we, wat kost het, wat levert het op, dwingen hem naar het bewijs te kijken in plaats van naar de sfeer.',
+          ],
+          simpler: [
+            'Denk aan een tuinman die vraagt: zal ik doorgaan met de tweede border? Je kijkt naar het resultaat en je portemonnee en kiest. Zonder die vraag graaft hij door tot de hele tuin om is. Een go/no-go is die vraag.',
+            'Denk aan een verkoper die enthousiast vertelt waarop jij meteen ja zegt. Vraag je eerst wat het kost en wat het oplevert, dan beslis je nuchterder. Een go/no-go dwingt de sponsor tot die nuchtere vragen.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'tolerance',
+          title: 'Tolerantie: ruimte binnen een fase',
+          teach: [
+            'Binnen een fase werk je met tolerantie: hoeveel tijd of geld er mag afwijken voordat je moet escaleren. PRINCE2 noemt dit managen bij uitzondering (manage by exception): de stuurgroep geeft de projectleider bijvoorbeeld 10% ruimte op budget. Binnen die ruimte stuurt hij zelf bij; ziet hij aankomen dat hij erbuiten gaat, dan meldt hij het meteen.',
+            'Dat geeft rust: de sponsor hoeft niet over elke kleine afwijking te beslissen, en jij weet precies wanneer je moet bellen. Reken de bovengrens uit als budget keer 1,10. De ruimte die je nog hebt is die bovengrens min de prognose.',
+          ],
+          why: [
+            'Beslissen kost tijd en aandacht van de sponsor. Door vooraf een marge af te spreken laat hij kleine afwijkingen aan de projectleider en bewaart hij zijn aandacht voor de grote.',
+            'Een marge die vooraf vastligt maakt het melden objectief: je hoeft niet te twijfelen of iets groot genoeg is om te melden, de grens zegt het.',
+          ],
+          simpler: [
+            'Denk aan een huishoudbudget waarin je elke maand tien euro mag afwijken zonder te overleggen. Zit je eronder, dan hoef je niets te melden. Gaat je uitgave eroverheen, dan spreek je het met je partner af.',
+            'Denk aan een verkeersbord met een snelheidslimiet. Je hoeft niet te twijfelen of je te hard rijdt: de grens zegt het. Een tolerantie werkt zo: vooraf een grens, en over de grens meld je het.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'change',
+          title: 'Het wijzigingsverzoek',
+          teach: [
+            'Een wijzigingsverzoek (change request) is een vastgelegd verzoek om scope, tijd of budget te veranderen. Iemand vraagt “ook lijn 2 erbij?”: je schrijft op wat het is, wat het kost aan tijd en geld, wat het oplevert, en wat het met de rest doet.',
+            'De sponsor beslist. Zo wordt scope creep (de scope die ongemerkt groeit, verzoekje voor verzoekje) zichtbaar en een keuze. Klein en snel kan: een halve pagina, besproken in de wekelijkse check.',
+          ],
+          why: [
+            'Een mondeling ja kost niets op het moment zelf, maar de rekening komt later. Opschrijven wat het kost en wat het met de rest doet, maakt het verzoek een keuze met een prijs.',
+            'Een halve pagina is klein genoeg om te schrijven en te lezen, en de sponsor kan binnen een week beslissen. Een lange procedure zou mensen ertoe brengen het verzoek informeel te doen.',
+          ],
+          simpler: [
+            'Denk aan een bar waar je rondjes bestelt. Zonder rekening schenkt de barman steeds door. Met een briefje bij elk rondje weet de groep wat het kost en kiest ze. Een wijzigingsverzoek is dat briefje.',
+            'Denk aan een korte notitie op de koelkast: extra logeerpartij, kost twee avonden koken, levert gezelligheid. Iedereen leest het in een halve minuut en beslist. Zo klein houd je een wijzigingsverzoek, zodat het echt gebruikt wordt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een kunststofverwerker loopt een diagnose van vier weken naar de oorzaken van hoge afkeur op de spuitgietmachines. Budget voor deze fase: €40.000, tolerantie 10%. In week 3 vraagt de productiemanager of je “even” de afkeur in de assemblage meeneemt; dat kost volgens je schatting 5 extra adviesdagen à €1.000. Je zit nu op €34.000 besteed, met nog €8.000 werk gepland.',
+            ask: 'Past het verzoek binnen de tolerantie, en hoe handel je het af?',
+            reveal: 'De bovengrens is €40.000 × 1,10 = €44.000. Gepland zonder verzoek: €34.000 + €8.000 = €42.000, binnen de tolerantie. Met het verzoek erbij: €42.000 + €5.000 = €47.000, erboven.\n\nDus niet stilletjes doen. Schrijf een wijzigingsverzoek van een halve pagina: wat het is, €5.000 en een week extra, wat het oplevert, en dat de go/no-go-datum opschuift. Leg het voor aan de sponsor. Een alternatief: neem de assemblage mee als deelvraag in de volgende fase.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'trap',
+          title: 'Kritiek op fasering',
+          teach: [
+            'Waar experts het over oneens zijn: strikte fasering kan traag en bureaucratisch worden, en agile aanhangers werken liever in korte cycli met een geordende prioriteitenlijst. Anderen wijzen erop dat juist de go/no-go-momenten voorkomen dat een kansloos project eindeloos doorloopt.',
+            'Een veelgemaakte fout is een diagnose die stilletjes overloopt in uitvoering, zonder besluit. Scherpe vraag aan het eind van de diagnose: “Als we nu niet verder zouden gaan, wat zou je dan missen?”',
+          ],
+          why: [
+            'Elke fase met een besluit kost overleg, dus strikt faseren remt. Maar zonder zo’n moment zet niemand een mislukkend project stop, omdat er nooit een natuurlijk punt is om te kiezen.',
+            'Als alles doorloopt, neemt niemand het besluit om te beginnen en dus ook niet het besluit om te stoppen. De vraag wat je zou missen dwingt de waarde op tafel.',
+          ],
+          simpler: [
+            'Denk aan een film waar de projector nooit stopt: je kunt niet beslissen of je blijft kijken. Pauzes geven je de kans om te kiezen. Fasering geeft een project pauzes, ook al kost elke pauze wat tijd.',
+            'Denk aan een gesprek dat overgaat in een afspraak zonder dat iemand ja zei. Pas bij de vraag wat je zou missen als we nu stoppen blijkt wat de moeite waard is. Het besluit krijgt woorden.',
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een kunststofverwerker loopt een diagnose van vier weken naar de oorzaken van hoge afkeur op de spuitgietmachines. Budget voor deze fase: €40.000, tolerantie 10%. In week 3 vraagt de productiemanager of je “even” de afkeur in de assemblage meeneemt; dat kost volgens je schatting 5 extra adviesdagen à €1.000. Je zit nu op €34.000 besteed, met nog €8.000 werk gepland.',
-        ask: 'Past het verzoek binnen de tolerantie, en hoe handel je het af?',
-        reveal: 'De bovengrens is €40.000 × 1,10 = €44.000. Gepland zonder verzoek: €34.000 + €8.000 = €42.000, binnen de tolerantie. Met het verzoek erbij: €42.000 + €5.000 = €47.000, erboven.\n\nDus niet stilletjes doen. Schrijf een wijzigingsverzoek van een halve pagina: wat het is, €5.000 en een week extra, wat het oplevert, en dat de go/no-go-datum opschuift. Leg het voor aan de sponsor. Een alternatief: neem de assemblage mee als deelvraag in de volgende fase.',
-      },
       said: 'Wat je hoort in projecten: “Als je toch bezig bent…” De duurste vijf woorden van elk project.',
       recall: [
         {
           q: 'Aan het eind van de diagnose zegt de sponsor: “Jullie hebben alles al voorbereid, we gaan gewoon door met de pilot.” Wat ontbreekt er?',
-          options: ['Een factuur voor de afgeronde fase voordat de pilot begint, met de uren van de diagnose', 'Een extra checkpoint met het team voordat de pilot begint, om de planning door te lopen', 'Een bewust besluit van de sponsor op basis van wat we weten, wat het kost en wat het oplevert', 'Een uitbreiding van de scope met wat de diagnose heeft gevonden, zodat de pilot meer oplost'],
+          options: [
+            'Een factuur voor de afgeronde fase voordat de pilot begint, met de uren van de diagnose',
+            'Een extra checkpoint met het team voordat de pilot begint, om de planning door te lopen',
+            'Een bewust besluit van de sponsor op basis van wat we weten, wat het kost en wat het oplevert',
+            'Een uitbreiding van de scope met wat de diagnose heeft gevonden, zodat de pilot meer oplost',
+          ],
           answer: 'Een bewust besluit van de sponsor op basis van wat we weten, wat het kost en wat het oplevert',
           why: 'Een go/no-go is meer dan een checkpoint: de sponsor kiest opnieuw of doorgaan het geld en de tijd waard is, met drie dingen erbij: wat we weten, wat het vervolg kost en wat het oplevert.',
         },
@@ -2102,15 +2616,47 @@ export default {
         },
         {
           q: 'Midden in de diagnose vraagt de productiemanager of je ook de assemblage meeneemt: 5 dagen extra, €5.000, waarmee je boven de tolerantie van de fase komt. Wat doe je?',
-          options: ['Een wijzigingsverzoek van een halve pagina schrijven en voorleggen met tijd, geld en opbrengst', 'Het verzoek stilletjes meenemen en het bij de volgende check melden', 'Het weigeren, want de scope staat vast na de projectopdracht en de tolerantie is op', 'Het meenemen en de kosten uit de tolerantie van de volgende fase halen'],
+          options: [
+            'Een wijzigingsverzoek van een halve pagina schrijven en voorleggen met tijd, geld en opbrengst',
+            'Het verzoek stilletjes meenemen en het bij de volgende check melden',
+            'Het weigeren, want de scope staat vast na de projectopdracht en de tolerantie is op',
+            'Het meenemen en de kosten uit de tolerantie van de volgende fase halen',
+          ],
           answer: 'Een wijzigingsverzoek van een halve pagina schrijven en voorleggen met tijd, geld en opbrengst',
           why: 'Een wijzigingsverzoek maakt scope creep zichtbaar en tot een keuze van de sponsor: wat het is, wat het kost, wat het oplevert en wat het met de rest doet. Stilletjes meenemen komt later als verrassing.',
         },
         {
           q: 'In week 6 bouwt het team al aan de pilot, maar de diagnose is niet formeel afgesloten en de sponsor heeft nog niets besloten. Wat is het risico?',
-          options: ['De data uit de diagnose veroudert voordat de pilot klaar is en moet opnieuw worden verzameld', 'Niemand heeft bewust besloten of de pilot het geld en de tijd waard is', 'De diagnose-uren worden niet meer apart bijgehouden, dus de pilotkosten lopen erdoorheen', 'De consultant kan de pilot niet apart factureren'],
+          options: [
+            'De data uit de diagnose veroudert voordat de pilot klaar is en moet opnieuw worden verzameld',
+            'Niemand heeft bewust besloten of de pilot het geld en de tijd waard is',
+            'De diagnose-uren worden niet meer apart bijgehouden, dus de pilotkosten lopen erdoorheen',
+            'De consultant kan de pilot niet apart factureren',
+          ],
           answer: 'Niemand heeft bewust besloten of de pilot het geld en de tijd waard is',
           why: 'Een diagnose die stilletjes overloopt in uitvoering is een veelgemaakte fout: er is geen go/no-go, dus de sponsor heeft niet gekozen en een kansloos project kan eindeloos doorlopen.',
+        },
+        {
+          q: 'Een collega twijfelt of fasering met go/no-go-momenten nodig is. Welke uitspraken over fasering kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een diagnose mag stilletjes overgaan in uitvoering als het team blij is',
+            'Go/no-go-momenten voorkomen dat een kansloos project eindeloos doorloopt',
+            'Fasering maakt de sponsor tussen de fasen overbodig',
+            'Strikte fasering kan traag en bureaucratisch worden',
+          ],
+          answers: ['Go/no-go-momenten voorkomen dat een kansloos project eindeloos doorloopt', 'Strikte fasering kan traag en bureaucratisch worden'],
+          why: 'Beide kanten van het debat kloppen: besluiten houden een project eerlijk, maar kosten ook overleg. Een diagnose zonder besluit loopt ongemerkt door, en de sponsor beslist juist aan het eind van elke fase.',
+        },
+        {
+          q: 'Koppel elke fase aan wat je erin doet.',
+          kind: 'match',
+          pairs: [
+            ['Diagnose', 'In kaart brengen waar het verlies zit'],
+            ['Pilot', 'Een proef op kleine schaal'],
+            ['Uitrol', 'Invoeren overal waar het hoort'],
+          ],
+          why: 'Eerst weet je waar het probleem zit, dan test je een aanpak klein, en pas daarna voer je haar overal in. Na elke fase volgt een go/no-go.',
         },
       ],
       situation: {
@@ -2128,20 +2674,31 @@ export default {
             '“Als we nu een week wachten op een overleg, verliezen we het momentum op de vloer.”',
           ],
           model: '“Als het een formaliteit is, kost het ons een uur. Maar de volgende fase vraagt mensen van de teamleiders, en die willen weten dat jij erachter staat. Op de vloer ga ik deze week door met de quick wins die al in de diagnose zaten, dus het momentum blijft.”',
-          rubric: [
-            'Houdt het besluit klein in tijd',
-            'Legt uit wat het besluit voor anderen betekent',
-            'Biedt een manier om het momentum te houden',
-          ],
+          rubric: ['Houdt het besluit klein in tijd', 'Legt uit wat het besluit voor anderen betekent', 'Biedt een manier om het momentum te houden'],
         },
       },
       sayIt: 'Leg een sponsor in 60 seconden uit waarom je na de diagnose een apart go/no-go-besluit wilt.',
       terms: [
-        { term: 'Fasering', def: 'Het project opknippen in stukken, met aan het eind van elk stuk een besluit.' },
-        { term: 'Diagnosefase', def: 'De eerste fase, vaak twee tot zes weken, waarin je uitzoekt waar het verlies zit voordat je een resultaat belooft.' },
-        { term: 'Go/no-go-besluit', def: 'Het besluit aan het eind van een fase: doorgaan, bijsturen of stoppen.' },
-        { term: 'Tolerantie', def: 'Hoeveel tijd of geld mag afwijken voordat de projectleider moet escaleren.' },
-        { term: 'Wijzigingsverzoek', def: 'Een vastgelegd verzoek om scope, tijd of budget te veranderen, met gevolgen, voor een besluit van de sponsor.' },
+        {
+          term: 'Fasering',
+          def: 'Het project opknippen in stukken, met aan het eind van elk stuk een besluit.',
+        },
+        {
+          term: 'Diagnosefase',
+          def: 'De eerste fase, vaak twee tot zes weken, waarin je uitzoekt waar het verlies zit voordat je een resultaat belooft.',
+        },
+        {
+          term: 'Go/no-go-besluit',
+          def: 'Het besluit aan het eind van een fase: doorgaan, bijsturen of stoppen.',
+        },
+        {
+          term: 'Tolerantie',
+          def: 'Hoeveel tijd of geld mag afwijken voordat de projectleider moet escaleren.',
+        },
+        {
+          term: 'Wijzigingsverzoek',
+          def: 'Een vastgelegd verzoek om scope, tijd of budget te veranderen, met gevolgen, voor een besluit van de sponsor.',
+        },
       ],
     },
     {
