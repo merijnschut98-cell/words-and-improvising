@@ -619,7 +619,7 @@ export default {
           id: 'terms',
           title: 'Voorwaarden die je beschermen',
           teach: [
-            'Dan de voorwaarden. Een betaalschema (payment schedule), deels vooraf en deels per mijlpaal (een afgesproken stap in het werk), beschermt een eenmanszaak tegen maanden onbetaald werk. Zonder afspraak is de wettelijke betaaltermijn tussen bedrijven 30 dagen (artikel 6:119a BW). Sinds 1 juli 2022 (voor contracten van daarvoor sinds 1 juli 2023) moet een groot bedrijf een kleine leverancier, zoals een zzp’er, binnen 30 dagen betalen; een langere afgesproken termijn is nietig.\n\nVoeg ook een annuleringsregeling toe en een plafond op wat de klant bij een fout van je kan claimen.',
+            'Dan de voorwaarden. Een betaalschema (payment schedule), deels vooraf en deels per mijlpaal (een afgesproken stap in het werk), beschermt een eenmanszaak tegen maanden onbetaald werk. Volgens de wet (artikel 6:119a BW) moet sinds 1 juli 2022 (oudere contracten: 1 juli 2023) een groot bedrijf een kleine leverancier, zoals een zzp’er, binnen 30 dagen betalen; een langere afgesproken termijn is nietig.\n\nVoeg ook een annuleringsregeling toe en een plafond op wat de klant bij een fout van je kan claimen.',
           ],
           why: [
             'Een eenmanszaak heeft weinig buffer, dus elke maand onbetaald werk knijpt de kas af. Betalen per mijlpaal houdt het risico klein voor beide kanten.',
