@@ -509,3 +509,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Trim film eng.maintenance.condition | sonnet | 35 | 7 min | 180k | 237 s to 186 s, all 14 points kept, 2 overlaps fixed; merged |
 | 2026-12-12 | Render: eng.power.motors, eng.mechanics.stress, strength | sonnet | 23 | 57 min | 116k | all guards pass, no sentence changed; uploaded, bytes verified |
 | 2026-12-12 | Render: eng.maintenance.condition, eng.quality.variation, capability | sonnet | 33 | 62 min | 120k | all guards pass, no sentence changed; uploaded, bytes verified |
+| 2026-12-12 | Render: eng.quality.spc, eng.spc.tampering, eng.switchgear.devices | sonnet | 34 | 71 min | 113k | all guards pass, no sentence changed; uploaded, bytes verified |

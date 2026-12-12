@@ -1,0 +1,233 @@
+WEBVTT
+
+1
+00:00:00.833 --> 00:00:03.039
+A lathe makes the same shaft all day.
+
+2
+00:00:03.762 --> 00:00:06.409
+SPC is statistical process control.
+
+3
+00:00:07.071 --> 00:00:11.808
+You watch the process while it runs, so you see a change before it makes bad parts.
+
+4
+00:00:12.842 --> 00:00:17.753
+These shafts must be 20 millimetres in diameter, plus or minus five hundredths.
+
+5
+00:00:18.822 --> 00:00:23.141
+Every hour the operator takes a subgroup of 5 shafts made one after another.
+
+6
+00:00:23.832 --> 00:00:25.086
+He measures all five.
+
+7
+00:00:26.113 --> 00:00:29.155
+The result goes on the control chart next to the machine.
+
+8
+00:00:29.805 --> 00:00:34.484
+That is a measurement plotted over time, with a centre line and two control limits.
+
+9
+00:00:35.546 --> 00:00:40.515
+Walter Shewhart devised the control chart in the 1920s at Bell Labs.
+
+10
+00:00:41.302 --> 00:00:43.868
+It still hangs on boards next to machines.
+
+11
+00:00:45.235 --> 00:00:47.476
+The classic is the X-bar and R chart.
+
+12
+00:00:48.308 --> 00:00:51.083
+At the top the average of the five, the X-bar.
+
+13
+00:00:51.781 --> 00:00:53.151
+At the bottom the range.
+
+14
+00:00:53.859 --> 00:00:56.297
+That is the largest value minus the smallest.
+
+15
+00:00:57.347 --> 00:00:59.565
+X-bar shows whether the centre moves.
+
+16
+00:01:00.324 --> 00:01:02.797
+The range shows whether the spread changes.
+
+17
+00:01:03.837 --> 00:01:08.075
+The control limits sit tight around the middle of the twenty millimetres here.
+
+18
+00:01:09.042 --> 00:01:12.270
+The control limits sit at three sigma of what you plot.
+
+19
+00:01:13.037 --> 00:01:15.690
+For X-bar that is three sigma of the averages,
+
+20
+00:01:15.853 --> 00:01:18.012
+worked out from the process’s own data.
+
+21
+00:01:19.009 --> 00:01:21.212
+Control limits are not spec limits.
+
+22
+00:01:21.959 --> 00:01:24.211
+Spec limits are what the customer needs.
+
+23
+00:01:24.986 --> 00:01:27.656
+Control limits are what the process normally does.
+
+24
+00:01:28.724 --> 00:01:32.486
+A point can lie inside the control limits and still be out of spec.
+
+25
+00:01:33.226 --> 00:01:35.037
+Then the process is not capable.
+
+26
+00:01:35.751 --> 00:01:39.582
+Or it lies outside the control limits and still inside spec.
+
+27
+00:01:40.300 --> 00:01:44.038
+Then something has changed, and you step in before it becomes scrap.
+
+28
+00:01:44.778 --> 00:01:47.541
+Spec limits do not belong on an X-bar chart,
+
+29
+00:01:47.669 --> 00:01:50.246
+because averages spread less than single parts.
+
+30
+00:01:51.601 --> 00:01:56.117
+Hour by hour the chart fills, and each average sits a little higher than the last.
+
+31
+00:01:56.857 --> 00:01:58.633
+All inside the control limits.
+
+32
+00:01:59.747 --> 00:02:01.755
+So it goes on until four o’clock.
+
+33
+00:02:02.509 --> 00:02:06.189
+Everything stays inside the limits, and far inside spec.
+
+34
+00:02:07.192 --> 00:02:10.536
+But seven rising in a row hardly ever happens by chance.
+
+35
+00:02:11.286 --> 00:02:13.434
+This is a trend, and the rule fires.
+
+36
+00:02:14.463 --> 00:02:16.669
+Four rules signal a special cause.
+
+37
+00:02:17.454 --> 00:02:19.555
+One point outside a control limit.
+
+38
+00:02:20.334 --> 00:02:25.176
+Seven points in a row on one side of the centre line, some plants use eight or nine.
+
+39
+00:02:25.831 --> 00:02:28.525
+Six or more points that keep rising or falling.
+
+40
+00:02:29.237 --> 00:02:32.256
+Two of three points beyond two sigma on the same side.
+
+41
+00:02:32.954 --> 00:02:34.696
+At each of them you stop and look.
+
+42
+00:02:35.751 --> 00:02:36.924
+That is the trade-off.
+
+43
+00:02:37.603 --> 00:02:39.426
+More rules catch more changes.
+
+44
+00:02:40.180 --> 00:02:42.409
+But they also give more false alarms.
+
+45
+00:02:43.765 --> 00:02:47.468
+The weak point in most plants is that the charts are filled in neatly,
+
+46
+00:02:47.573 --> 00:02:48.769
+but nobody reacts.
+
+47
+00:02:49.511 --> 00:02:51.543
+Every chart needs a reaction plan.
+
+48
+00:02:52.222 --> 00:02:55.066
+What does the operator do when a rule fires, who does he call,
+
+49
+00:02:55.252 --> 00:02:57.795
+and what happens to the parts since the last good check?
+
+50
+00:02:58.776 --> 00:03:02.288
+He stops and checks the insert, the replaceable cutting tip.
+
+51
+00:03:03.005 --> 00:03:03.376
+Worn.
+
+52
+00:03:04.041 --> 00:03:06.259
+At ten past four a new one is in.
+
+53
+00:03:07.230 --> 00:03:11.433
+Everything made since the last good check goes aside into the crate to be checked.
+
+54
+00:03:12.491 --> 00:03:14.325
+Not one shaft was out of spec.
+
+55
+00:03:15.038 --> 00:03:17.987
+The insert was changed before a single part was wrong.
+
+56
+00:03:18.966 --> 00:03:21.160
+A chart without a reaction is wallpaper.
+
+57
+00:03:21.860 --> 00:03:24.298
+So a sharp question at the board is when this
+
+58
+00:03:24.356 --> 00:03:26.609
+chart last made someone stop the machine.

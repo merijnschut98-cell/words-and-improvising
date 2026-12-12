@@ -13,9 +13,6 @@
     "eng.moulding.cavities",
     "eng.moulding.cooling",
     "eng.moulding.cycle",
-    "eng.quality.spc",
-    "eng.spc.tampering",
-    "eng.switchgear.devices",
     "eng.switchgear.protection",
     "eng.switchgear.selectivity",
     "eng.transformers.principle"
