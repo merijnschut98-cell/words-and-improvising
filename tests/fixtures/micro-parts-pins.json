@@ -2013,6 +2013,34 @@
       "ce",
       "failsafe",
       "failure"
+    ],
+    "eng.drawings.loop": [
+      "parts",
+      "feedback",
+      "faceplate",
+      "modes",
+      "delays"
+    ],
+    "eng.drawings.pid_control": [
+      "p",
+      "offset",
+      "windup",
+      "trend",
+      "tuning"
+    ],
+    "eng.drawings.tuning": [
+      "bump",
+      "lambda",
+      "zn",
+      "units",
+      "experts"
+    ],
+    "eng.drawings.loopaudit": [
+      "rank",
+      "value",
+      "patterns",
+      "structure",
+      "lasting"
     ]
   }
 }

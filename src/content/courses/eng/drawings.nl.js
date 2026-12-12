@@ -2251,17 +2251,82 @@ export default {
           why: 'Niets meet het resultaat, dus niets corrigeert als de vaat viezer is dan normaal.',
         },
       ],
-      teach: [
-        'Elke regelkring (control loop) heeft vier delen. Een sensor meet de proceswaarde (PV), zeg 72,4 °C. De regelaar (controller) vergelijkt die met het setpoint (SP), de streefwaarde, zeg 75 °C, en berekent de regelafwijking: SP − PV = 2,6 °C.\n\nEen actuator, het deel dat ingrijpt, bijvoorbeeld een stoomklep, verandert het proces. Wat de regelaar hem stuurt, is de uitgang (OP), 0 tot 100%. En het proces reageert, met enige vertraging.',
-        'Gesloten regelkring betekent terugkoppeling (feedback): meten, vergelijken, corrigeren, en weer opnieuw, vele keren per seconde.\n\nOpen sturing betekent dat het resultaat niet gemeten wordt: een timer, een vaste klepstand, een recept dat zegt “10 minuten verwarmen”. Open sturing kan niet corrigeren voor verstoringen (disturbances), veranderingen van buitenaf zoals kouder product of lagere stoomdruk.',
-        'Elk regelaarvenster (faceplate), het kleine venster op het bedieningsscherm, toont drie getallen: SP, PV en OP. Samen vertellen ze het verhaal.\n\nPV onder SP met OP op 100%: de actuator zit aan zijn maximum, helemaal open, en de kring kan niet meer; de klep is te klein of de stoomtoevoer te laag. OP op 0% en PV nog steeds boven SP: de verstoring is groter dan de actuator aankan.',
-        'Standen: AUTO, de regelaar regelt. HAND (MAN), de operator zet de uitgang zelf. CAS (cascade), het setpoint komt van een andere regelaar.\n\nOnderzoeken sinds de jaren negentig vinden steeds weer dat maar zo’n derde van de regelkringen goed presteert, en dat veel kringen in hand staan; Procestechniek: de basis geeft de getallen. “Hoeveel kringen staan er in hand, en waarom?” is een vraag waarmee je de aandacht van een engineer hebt.',
-        'De vertraging doet ertoe. Dode tijd (dead time) is de tijd voordat de PV überhaupt begint te bewegen; traagheid (lag) is hoe langzaam hij daarna volgt. Hoe langer de vertragingen, hoe rustiger de regelaar moet zijn, anders gaat de kring slingeren.\n\nIn de figuur kun je het proberen: een tankniveau met een klep, een regelaar in Hand, P of PI, en een storing op de afvoer. Een scherpe vraag bij elke kring: wat doet de PV als iemand verderop een klep opendraait?',
+      parts: [
+        {
+          id: 'parts',
+          title: 'De delen van een regelkring',
+          teach: [
+            'Elke regelkring (control loop) heeft vier delen. Een sensor meet de proceswaarde (PV), zeg 72,4 °C. De regelaar (controller) vergelijkt die met het setpoint (SP), de streefwaarde, zeg 75 °C, en berekent de regelafwijking: SP − PV = 2,6 °C.\n\nEen actuator, het deel dat ingrijpt, bijvoorbeeld een stoomklep, verandert het proces. Wat de regelaar hem stuurt, is de uitgang (OP), 0 tot 100%. En het proces reageert, met enige vertraging.',
+          ],
+          why: [
+            'Een regelkring sluit een lus: meten, vergelijken, ingrijpen. De afwijking SP − PV is alles wat de regelaar nodig heeft om te weten wat hij moet doen, en het proces reageert met vertraging.',
+          ],
+          simpler: [
+            'Denk aan de thermostaat thuis. Een voeler meet de kamertemperatuur, de thermostaat vergelijkt die met wat je hebt ingesteld, en de ketel gaat harder of zachter. Het huis warmt daarna langzaam op. Zo werken de vier delen van een regelkring samen.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'feedback',
+          title: 'Terugkoppeling of niet',
+          teach: [
+            'Gesloten regelkring betekent terugkoppeling (feedback): meten, vergelijken, corrigeren, en weer opnieuw, vele keren per seconde.\n\nOpen sturing betekent dat het resultaat niet gemeten wordt: een timer, een vaste klepstand, een recept dat zegt “10 minuten verwarmen”. Open sturing kan niet corrigeren voor verstoringen (disturbances), veranderingen van buitenaf zoals kouder product of lagere stoomdruk.',
+          ],
+          why: [
+            'Alleen een gemeten resultaat kan teruggekoppeld worden. Bij open sturing weet niets of het resultaat klopt, dus een verstoring van buitenaf blijft onopgemerkt en ongecorrigeerd.',
+          ],
+          simpler: [
+            'Denk aan een koorddanser. Met open ogen merk je meteen dat je scheef hangt en corrigeer je. Met een blinddoek een vast stappenplan afwerken laat een zijwind onopgemerkt. Het ene is terugkoppeling, het andere open sturing.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'faceplate',
+          title: 'SP, PV en OP lezen',
+          teach: [
+            'Elk regelaarvenster (faceplate), het kleine venster op het bedieningsscherm, toont drie getallen: SP, PV en OP. Samen vertellen ze het verhaal.\n\nPV onder SP met OP op 100%: de actuator zit aan zijn maximum, helemaal open, en de kring kan niet meer; de klep is te klein of de stoomtoevoer te laag. OP op 0% en PV nog steeds boven SP: de verstoring is groter dan de actuator aankan.',
+          ],
+          why: [
+            'SP, PV en OP samen laten zien of de regelaar kan wat hij vraagt. Staat OP op een grens terwijl PV naast SP zit, dan ligt het aan de actuator of het proces, niet aan de regelaar.',
+          ],
+          simpler: [
+            'Denk aan een sporthorloge dat je doel, je huidige hartslag en je inspanning laat zien. Zit je ver onder je doel terwijl je al op maximale inspanning zit, dan helpt harder proberen niet. Zo vertellen SP, PV en OP samen het verhaal van een kring.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'modes',
+          title: 'Standen van een regelaar',
+          teach: [
+            'Standen: AUTO, de regelaar regelt. HAND (MAN), de operator zet de uitgang zelf. CAS (cascade), het setpoint komt van een andere regelaar.\n\nOnderzoeken sinds de jaren negentig vinden steeds weer dat maar zo’n derde van de regelkringen goed presteert, en dat veel kringen in hand staan. “Hoeveel kringen staan er in hand, en waarom?” is een vraag waarmee je de aandacht van een engineer hebt.',
+          ],
+          why: [
+            'De stand zegt wie de uitgang bepaalt: de regelaar, de operator of een andere regelaar. Staat een kring in hand, dan corrigeert niets meer voor verstoringen, dus veel kringen in hand betekent veel onbewaakt proces.',
+          ],
+          simpler: [
+            'Denk aan een camera met een automatische en een handmatige stand. In de automatische stand kiest de camera zelf de sluitertijd. In de handmatige stand doe jij dat, en past niemand zich nog aan als het licht verandert. Zo is een regelaar in hand.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'delays',
+          title: 'Vertragingen in het proces',
+          teach: [
+            'De vertraging doet ertoe. Dode tijd (dead time) is de tijd voordat de PV überhaupt begint te bewegen; traagheid (lag) is hoe langzaam hij daarna volgt. Hoe langer de vertragingen, hoe rustiger de regelaar moet zijn, anders gaat de kring slingeren.\n\nIn de figuur kun je het proberen: een tankniveau met een klep, een regelaar in Hand, P of PI, en een storing op de afvoer. Een scherpe vraag bij elke kring: wat doet de PV als iemand verderop een klep opendraait?',
+          ],
+          why: [
+            'Een correctie werkt pas na de dode tijd en dan traag door de traagheid. Corrigeert de regelaar in die tijd te hard, dan schiet hij door en moet hij terug: de kring slingert.',
+          ],
+          simpler: [
+            'Denk aan een douche met een lange leiding. Draai je de kraan warmer, dan komt er eerst niets, en dan pas verandert het water. Wie intussen blijft draaien, brandt zich straks. Zo gaat het met een regelaar die te hard corrigeert bij een vertraging.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een melkpasteur moet het product 15 seconden op 72 °C houden. TT 401, de temperatuurtransmitter, meet 71,2 °C. TIC 401, de regelaar, heeft een setpoint van 72,5 °C, dus de regelafwijking is 1,3 °C. De uitgang stijgt van 45% naar 58%, heetwaterklep TV 401 gaat verder open, en in zo’n 40 seconden is de temperatuur 72,5.\n\nLos daarvan: als de temperatuur onder 72,0 °C zakt, stuurt een omschakelklep (divert valve) de melk terug naar de balanstank. Dat is een voedselveiligheidsfunctie, onafhankelijk van de regelkring.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een melkpasteur moet het product 15 seconden op 72 °C houden. TT 401, de temperatuurtransmitter, meet 71,2 °C. TIC 401, de regelaar, heeft een setpoint van 72,5 °C, dus de regelafwijking is 1,3 °C. De uitgang stijgt van 45% naar 58%, heetwaterklep TV 401 gaat verder open, en in zo’n 40 seconden is de temperatuur 72,5.\n\nLos daarvan: als de temperatuur onder 72,0 °C zakt, stuurt een omschakelklep (divert valve) de melk terug naar de balanstank. Dat is een voedselveiligheidsfunctie, onafhankelijk van de regelkring.',
-      },
       said: 'Wat engineers zeggen: “Die kring staat al maanden in hand op veertig procent. Niemand vertrouwt hem in automaat, dus de operators zitten er maar bovenop.”',
       recall: [
         {
@@ -2274,21 +2339,71 @@ export default {
         },
         {
           q: 'De PV zit ruim onder het SP en de uitgang staat vast op 100%. Wat zegt dat?',
-          options: ['De regelaar moet opnieuw ingeregeld worden, met meer versterking en snellere I-actie', 'De sensor is zeker kapot', 'Het setpoint is fout', 'De actuator zit aan zijn maximum: de kring kan niet harder'],
+          options: [
+            'De regelaar moet opnieuw ingeregeld worden, met meer versterking en snellere I-actie',
+            'De sensor is zeker kapot',
+            'Het setpoint is fout',
+            'De actuator zit aan zijn maximum: de kring kan niet harder',
+          ],
           answer: 'De actuator zit aan zijn maximum: de kring kan niet harder',
           why: 'De regelaar vraagt alles wat hij heeft; de grens is de klep of de toevoer.',
         },
         {
           q: 'Welke hiervan is open sturing?',
-          options: ['Een thermostaat die de temperatuur meet en de verwarming schakelt', 'Cruise control in een auto', 'Een regelaar die het niveau in een buffertank op 60% houdt', 'Een timer die een pomp 10 minuten laat draaien'],
+          options: [
+            'Een thermostaat die de temperatuur meet en de verwarming schakelt',
+            'Cruise control in een auto',
+            'Een regelaar die het niveau in een buffertank op 60% houdt',
+            'Een timer die een pomp 10 minuten laat draaien',
+          ],
           answer: 'Een timer die een pomp 10 minuten laat draaien',
           why: 'De timer meet het resultaat niet, dus kan hij niet corrigeren.',
         },
         {
           q: 'Wat betekent de stand HAND (MAN) op een regelaar?',
-          options: ['De operator zet de uitgang zelf', 'De regelaar draait op maximale versterking', 'Het setpoint komt van een andere regelaar', 'De kring is uitgeschakeld'],
+          options: [
+            'De operator zet de uitgang zelf',
+            'De regelaar draait op maximale versterking',
+            'Het setpoint komt van een andere regelaar',
+            'De kring is uitgeschakeld',
+          ],
           answer: 'De operator zet de uitgang zelf',
           why: 'In hand regelt de regelaar niet meer en houdt de operator de klepstand vast.',
+        },
+        {
+          q: 'Een kring met een lange vertraging slingert na elke correctie door. Welke aanpassing past het best?',
+          options: [
+            'Een agressievere regelaar die de afwijking sneller wegwerkt',
+            'Een rustigere regelaar die minder hard en minder snel corrigeert',
+            'Een lager setpoint, zodat de afwijking kleiner wordt',
+            'Een kring in hand, zodat de vertraging wegvalt',
+          ],
+          answer: 'Een rustigere regelaar die minder hard en minder snel corrigeert',
+          why: 'Een correctie werkt pas na de vertraging. Corrigeert de regelaar in die tussentijd hard door, dan telt hij zijn eigen correcties op en schiet door. Rustiger corrigeren laat het effect eerst aankomen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de weg van het signaal door een regelkring op volgorde.',
+          kind: 'order',
+          items: [
+            'De sensor meet de proceswaarde (PV)',
+            'De regelaar vergelijkt PV met het setpoint',
+            'De regelaar stuurt een uitgang (OP) naar de actuator',
+            'Het proces reageert, met vertraging',
+          ],
+          why: 'Eerst meten, dan vergelijken, dan ingrijpen via de uitgang, en dan reageert het proces, waarna de sensor opnieuw meet.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Dode tijd', 'De tijd voordat de PV begint te bewegen'],
+            ['Traagheid (lag)', 'Hoe langzaam de PV daarna volgt'],
+            ['Verstoring', 'Een verandering van buitenaf, zoals kouder product'],
+            ['Setpoint', 'De streefwaarde voor de proceswaarde'],
+          ],
+          why: 'Dode tijd is de wachttijd, traagheid de langzame volging, een verstoring komt van buiten en het setpoint is de streefwaarde.',
         },
       ],
       situation: {
@@ -2318,22 +2433,92 @@ export default {
       pre: [
         {
           q: 'Een regelaar heeft alleen P-actie (hij reageert evenredig met de afwijking), geen I. Waar komt de proceswaarde na een verstoring tot rust?',
-          options: ['Op het setpoint, want P blijft corrigeren tot de afwijking nul is', 'Iets naast het setpoint: een blijvende afwijking', 'Hij slingert rond het setpoint en komt niet tot rust', 'Ver van het setpoint: P kan de verstoring niet bijsturen'],
+          options: [
+            'Op het setpoint, want P blijft corrigeren tot de afwijking nul is',
+            'Iets naast het setpoint: een blijvende afwijking',
+            'Hij slingert rond het setpoint en komt niet tot rust',
+            'Ver van het setpoint: P kan de verstoring niet bijsturen',
+          ],
           answer: 'Iets naast het setpoint: een blijvende afwijking',
           why: 'P heeft een afwijking nodig om uitgang te geven, dus er blijft altijd een kleine afwijking over.',
         },
       ],
-      teach: [
-        'Een PID-regelaar combineert drie acties, P, I, D. Elk kijkt op een eigen manier naar de afwijking (error), het verschil tussen setpoint en proceswaarde.\n\nP (proportioneel): de uitgang verandert evenredig met de huidige afwijking. De versterking (gain) bepaalt hoeveel: met een versterking van 2 geeft een afwijking van 5% 10% meer uitgang. Meer versterking betekent een sterkere, snellere reactie.',
-        'Alleen P laat een blijvende afwijking achter, de offset: die gaat nooit weg, omdat P een afwijking nodig heeft om uitgang te geven. Te veel versterking laat de kring slingeren (oscillate), op en neer gaan.\n\nI (integrerend): telt de afwijking op in de tijd en blijft duwen tot de afwijking nul is. Dat haalt de offset weg. Te veel I geeft doorschot, de waarde schiet voorbij het setpoint, en langzaam slingeren.',
-        'Integrator-windup: als de actuator lang tegen zijn grens zit, blijft de I-term groeien, en daarna schiet de kring flink door. Moderne regelaars hebben anti-windup die dat groeien stopt.\n\nD (differentiërend): reageert op hoe snel de afwijking verandert, en remt dus af vóór het doorschieten. Hij is gevoelig voor ruis op de meting, dus de meeste industriële kringen draaien PI, met D uit.',
-        'Op een trend: een trage kring kruipt in minuten naar het setpoint zonder doorschot. Een agressieve kring schiet door en slingert daarna langzaam uit. Een instabiele kring slingert steeds harder.\n\nMaar slingeren ligt niet altijd aan de inregeling (tuning): een plakkende klep (stiction, van static friction) geeft een zaagtand op de uitgang en blokvormige stappen in de proceswaarde. Check de klep voordat je opnieuw inregelt.',
-        'Inregelen is de versterking en de integratietijd kiezen. Engineers discussiëren over de methode: de klassieke regels van Ziegler-Nichols (1942) mikken erop dat elke slinger een kwart is van de vorige, en dat is agressief. Veel procesfabrieken kiezen nu voor lambda-tuning, waarbij je kiest hoe snel de kring tot rust moet komen; de volgende les rekent beide uit.\n\nIn de praktijk draaien veel kringen nog op de fabrieksinstellingen. Een scherpe vraag: wanneer is deze kring voor het laatst ingeregeld, en is de klep eerst getest?',
+      parts: [
+        {
+          id: 'p',
+          title: 'P: evenredig reageren',
+          teach: [
+            'Een PID-regelaar combineert drie acties, P, I, D. Elk kijkt op een eigen manier naar de afwijking (error), het verschil tussen setpoint en proceswaarde.\n\nP (proportioneel): de uitgang verandert evenredig met de huidige afwijking. De versterking (gain) bepaalt hoeveel: de verandering van de uitgang is de versterking maal de verandering van de afwijking. Meer versterking betekent een sterkere, snellere reactie.',
+          ],
+          why: [
+            'P duwt evenredig met de afwijking: meer versterking is een sterkere duw. Duw je te sterk, dan schiet de waarde voorbij het setpoint en moet de regelaar terugduwen.',
+          ],
+          simpler: [
+            'Denk aan een elastiek waaraan je trekt. Hoe verder je het uitrekt, hoe harder het terugtrekt. P werkt zo: hoe groter de afwijking, hoe groter de uitgang. De versterking bepaalt hoe stug het elastiek is.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'offset',
+          title: 'I haalt de afwijking weg',
+          teach: [
+            'Alleen P laat een blijvende afwijking achter, de offset: die gaat nooit weg, omdat P een afwijking nodig heeft om uitgang te geven. Te veel versterking laat de kring slingeren (oscillate), op en neer gaan.\n\nI (integrerend): telt de afwijking op in de tijd en blijft duwen tot de afwijking nul is. Dat haalt de offset weg. Te veel I geeft doorschot, de waarde schiet voorbij het setpoint, en langzaam slingeren.',
+          ],
+          why: [
+            'P heeft een afwijking nodig om uitgang te geven, dus er blijft een restafwijking. I telt de afwijking op in de tijd en blijft duwen tot die nul is, maar te veel I schiet door.',
+          ],
+          simpler: [
+            'Denk aan de vlotter in een stortbak. Het vlotterventiel sluit pas als het water bijna op niveau is, dus er blijft een klein tekort. Een geduldige hand die het ventiel verder dichtdraait tot het tekort weg is, doet wat I doet.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'windup',
+          title: 'Windup en D',
+          teach: [
+            'Integrator-windup: als de actuator lang tegen zijn grens zit, blijft de I-term groeien, en daarna schiet de kring flink door. Moderne regelaars hebben anti-windup die dat groeien stopt.\n\nD (differentiërend): reageert op hoe snel de afwijking verandert, en remt dus af vóór het doorschieten. Hij is gevoelig voor ruis op de meting, dus de meeste industriële kringen draaien PI, met D uit.',
+          ],
+          why: [
+            'Zit de actuator tegen zijn grens, dan kan I de afwijking niet wegwerken en blijft groeien. Bij de omslag duwt die opgebouwde waarde de kring voorbij het setpoint. D remt vooruit, maar versterkt ook ruis.',
+          ],
+          simpler: [
+            'Denk aan een klemmende deur waar je steeds harder tegen duwt. De deur beweegt niet, dus je kracht blijft groeien. Geeft de deur dan mee, dan val je erdoorheen. Dat is windup: de opgebouwde kracht schiet door als de blokkade weg is.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'trend',
+          title: 'Gedrag op een trend',
+          teach: [
+            'Op een trend: een trage kring kruipt in minuten naar het setpoint zonder doorschot. Een agressieve kring schiet door en slingert daarna langzaam uit. Een instabiele kring slingert steeds harder.\n\nMaar slingeren ligt niet altijd aan de inregeling (tuning): een plakkende klep (stiction, van static friction) geeft een zaagtand op de uitgang en blokvormige stappen in de proceswaarde. Check de klep voordat je opnieuw inregelt.',
+          ],
+          why: [
+            'Elk gedrag op een trend heeft een oorzaak: te trage, te agressieve of instabiele inregeling, of een klep die blijft hangen. Een zaagtand en blokstappen wijzen op de klep, niet op de inregeling.',
+          ],
+          simpler: [
+            'Denk aan een kind op een schommel. Een zacht duwtje geeft een rustige beweging. Te hard duwen laat de schommel doorschieten en uitzwaaien. Duw je op het verkeerde moment, dan zwaait de schommel hoger en hoger. Zo zien trage, agressieve en instabiele kringen eruit.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een PI-niveauregeling op een buffertank, setpoint 60%. De trend laat het niveau elke 4 minuten slingeren tussen 52 en 68%, met de uitgang tussen 20 en 80%.\n\nDe regeltechnicus zet de kring in hand op 50%: het slingeren stopt, dus de kring veroorzaakt het zelf. Daarna een kleptest: uitgang van 50 naar 51%, niets beweegt; naar 53%, de klep springt.\n\nDe oplossing is de klep (de pakking, de afdichting om de klepsteel, en de positioner, die de klep in de stand zet die de regelaar vraagt), niet een nieuwe inregeling.',
+          },
+          ask: ['r2', 'r3', 'c1'],
+        },
+        {
+          id: 'tuning',
+          title: 'Inregelen kiezen',
+          teach: [
+            'Inregelen is de versterking en de integratietijd kiezen. Engineers discussiëren over de methode: de klassieke regels van Ziegler-Nichols mikken erop dat elke slinger een kwart is van de vorige, en dat is agressief. Veel procesfabrieken kiezen nu voor lambda-tuning, waarbij je kiest hoe snel de kring tot rust moet komen.\n\nIn de praktijk draaien veel kringen nog op de fabrieksinstellingen. Een scherpe vraag: wanneer is deze kring voor het laatst ingeregeld, en is de klep eerst getest?',
+          ],
+          why: [
+            'Inregelen kiest hoe hard en hoe snel de regelaar reageert. Ziegler-Nichols zoekt de grens van stabiliteit op, lambda-tuning kiest de gewenste snelheid zelf. Een klep die slecht werkt, maakt elke inregeling waardeloos.',
+          ],
+          simpler: [
+            'Denk aan een gitaar stemmen. Je draait aan een pin tot de toon klopt. Een gitaar met een gebroken snaar stem je niet goed, hoe lang je ook draait. Zo moet de klep eerst werken voordat je een kring opnieuw inregelt.',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een PI-niveauregeling op een buffertank, setpoint 60%. De trend laat het niveau elke 4 minuten slingeren tussen 52 en 68%, met de uitgang tussen 20 en 80%.\n\nDe regeltechnicus zet de kring in hand op 50%: het slingeren stopt, dus de kring veroorzaakt het zelf. Daarna een kleptest: uitgang van 50 naar 51%, niets beweegt; naar 53%, de klep springt. Dat is zo’n 2 tot 3% stiction.\n\nDe oplossing is de klep (de pakking, de afdichting om de klepsteel, en de positioner, die de klep in de stand zet die de regelaar vraagt), niet een nieuwe inregeling.',
-      },
       said: 'Wat engineers zeggen: “Voordat je aan de inregeling zit: zet hem in hand en geef de klep een stapje. Heel vaak is het een plakkende klep, niet de PID.”',
       recall: [
         {
@@ -2352,7 +2537,12 @@ export default {
         },
         {
           q: 'De proceswaarde slingert met steeds grotere uitslagen. Wat is het meest waarschijnlijk?',
-          options: ['De kring is te traag en heeft veel meer versterking nodig om bij te komen', 'De kring is instabiel: versterking of I-actie is te hoog', 'Er ontbreekt I-actie: dat geeft een blijvende offset', 'De meting wijkt constant af van de werkelijke waarde'],
+          options: [
+            'De kring is te traag en heeft veel meer versterking nodig om bij te komen',
+            'De kring is instabiel: versterking of I-actie is te hoog',
+            'Er ontbreekt I-actie: dat geeft een blijvende offset',
+            'De meting wijkt constant af van de werkelijke waarde',
+          ],
           answer: 'De kring is instabiel: versterking of I-actie is te hoog',
           why: 'Groeiende uitslagen betekenen dat de kring overreageert op zijn eigen correcties.',
         },
@@ -2361,6 +2551,53 @@ export default {
           options: ['Een plakkende klep (stiction)', 'Te weinig I-actie', 'Ruis op het signaal van de sensor', 'Een te hoog setpoint'],
           answer: 'Een plakkende klep (stiction)',
           why: 'De uitgang bouwt op tot de klep losschiet en springt; daarna begint het opnieuw.',
+        },
+        {
+          q: 'Waarom draaien veel industriële kringen als PI, met D uit?',
+          options: [
+            'D haalt de blijvende afwijking weg die in deze kringen niet voorkomt',
+            'D werkt in deze kringen in hand maar niet in automaat',
+            'D reageert op hoe snel de afwijking verandert en versterkt dus ruis op de meting',
+            'D laat deze kringen doorschieten, en dat willen operators niet',
+          ],
+          answer: 'D reageert op hoe snel de afwijking verandert en versterkt dus ruis op de meting',
+          why: 'D kijkt naar de helling van de afwijking. Ruis op de meting heeft veel helling, dus D maakt er grote uitgangssprongen van. Dat geeft een onrustige klep, en daarom staat D vaak uit.',
+        },
+        {
+          q: 'Veel procesfabrieken kiezen voor lambda-tuning. Wat kies je daarbij zelf?',
+          options: [
+            'Hoe groot de kritische versterking van de kring is',
+            'Hoe groot de blijvende afwijking van de kring mag zijn',
+            'Hoe snel de kring tot rust moet komen',
+            'Hoe lang de dode tijd van de klep mag zijn',
+          ],
+          answer: 'Hoe snel de kring tot rust moet komen',
+          why: 'Bij lambda-tuning kies je zelf λ, de gewenste afregeltijd. De rest volgt uit het proces: hoe sneller je kiest, hoe harder de regelaar moet reageren.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij doet.',
+          kind: 'match',
+          pairs: [
+            ['P', 'Reageert op de huidige afwijking'],
+            ['I', 'Telt de afwijking op in de tijd'],
+            ['D', 'Reageert op hoe snel de afwijking verandert'],
+            ['Anti-windup', 'Stopt het groeien van de I-term tegen de grens'],
+          ],
+          why: 'P kijkt naar nu, I naar het verleden, D naar de verandering en anti-windup houdt I in toom als de actuator vastzit.',
+        },
+        {
+          q: 'Welke beelden op een trend wijzen op een kring die te agressief of instabiel is? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De waarde kruipt in minuten naar het setpoint',
+            'De uitgang toont een zaagtand',
+            'De waarde schiet door en zwaait langzaam uit',
+            'De PV slingert met een groter wordende uitslag',
+          ],
+          answers: ['De waarde schiet door en zwaait langzaam uit', 'De PV slingert met een groter wordende uitslag'],
+          why: 'Doorschieten met uitzwaaien is agressief, groeiende uitslagen zijn instabiel. Kruipen is traag en een zaagtand wijst op een klep die blijft hangen.',
         },
       ],
       situation: {
@@ -2390,51 +2627,174 @@ export default {
       pre: [
         {
           q: 'Een regeltechnicus wil een temperatuurkring goed inregelen. Wat doet ze eerst, nadat ze de klep heeft gecheckt?',
-          options: ['De instellingen overnemen van een vergelijkbare kring elders', 'De versterking opvoeren tot de operators beginnen te klagen', 'De integratietijd verkorten tot de kring rustig is', 'In hand de uitgang een stap geven en de PV vastleggen'],
+          options: [
+            'De instellingen overnemen van een vergelijkbare kring elders',
+            'De versterking opvoeren tot de operators beginnen te klagen',
+            'De integratietijd verkorten tot de kring rustig is',
+            'In hand de uitgang een stap geven en de PV vastleggen',
+          ],
           answer: 'In hand de uitgang een stap geven en de PV vastleggen',
           why: 'Die staptest levert de procesversterking, dode tijd en tijdconstante die de inregelmethodes nodig hebben.',
         },
       ],
-      teach: [
-        'Inregelen begint met een staptest (bump test): de kring in hand, de uitgang een paar procent verzet, de PV vastgelegd. Er komen drie getallen uit. Procesversterking (process gain): de PV-verandering gedeeld door de uitgangsverandering, beide in % van het bereik. Dode tijd: tot de PV begint te bewegen. Tijdconstante: vanaf dan tot hij 63% van zijn eindverandering heeft gemaakt.\n\nProcestechniek: de basis legt dode tijd en tijdconstante uit; samen met de versterking vormen ze een eenvoudig procesmodel.',
-        'Lambda-tuning voor een PI-regelaar: je kiest λ (lambda), hoe snel de kring tot rust moet komen, vaak één tot drie tijdconstanten en nooit korter dan de dode tijd.\n\nDan is de regelaarversterking Kc = τ / (Kp × (λ + θ)), met τ de tijdconstante, Kp de procesversterking en θ de dode tijd. De integratietijd Ti is gelijk aan τ. Een zo ingeregelde kring voert een setpointwijziging uit in zo’n 4λ, zonder doorschot. Niveaukringen op tanks vragen andere formules.',
-        'Ziegler-Nichols (1942) werkt anders: verhoog een P-versterking tot de kring blijvend slingert. Die kritische versterking is Ku, de slingertijd Pu. Voor PI: Kc = 0,45 × Ku en Ti = Pu / 1,2.\n\nDe instellingen mikken erop dat elke slinger een kwart is van de vorige: snel, maar met doorschot. En een draaiende fabriek blijvend laten slingeren is riskant. Veel praktijkmensen noemen het een slechte keuze voor productieprocessen; het blijft nuttige geschiedenis.',
-        'De eenhedenval. Sommige regelaars vragen een proportionele band (proportional band) in plaats van een versterking: PB = 100 / Kc, in %, dus versterking 2 is een band van 50%. De integratie kan staan in minuten, seconden, of herhalingen per minuut (repeats per minute), wat 1 / Ti is.\n\nInstellingen overnemen tussen twee DCS-merken zonder om te rekenen is een klassieke fout, net als PID-vormen (ideaal, serie, parallel) door elkaar halen zodra D aanstaat.',
-        'Waar experts over discussiëren: inregelen op setpointwijzigingen of op verstoringen, waar de meeste proceskringen vooral mee te maken hebben; strak regelen of rustig regelen, zoals bij middelende niveauregeling in Procestechniek: de basis.\n\nDe meeste DCS’en hebben een autotuner die de staptest voor je doet, maar die heeft nog steeds een werkende klep en een rustig proces tijdens de test nodig. Een scherpe vraag: op welke staptest is deze inregeling gebaseerd, en hoe snel moet deze kring zijn?',
+      parts: [
+        {
+          id: 'bump',
+          title: 'De staptest',
+          teach: [
+            'Inregelen begint met een staptest (bump test): de kring in hand, de uitgang een paar procent verzet, de PV vastgelegd. Er komen drie getallen uit. Procesversterking (process gain): de PV-verandering gedeeld door de uitgangsverandering, beide in % van het bereik. Dode tijd: tot de PV begint te bewegen. Tijdconstante: vanaf dan tot hij 63% van zijn eindverandering heeft gemaakt.',
+          ],
+          why: [
+            'Je zet de kring in hand zodat de regelaar niet meecorrigeert: dan zie je puur hoe het proces op een stap reageert. Die reactie geeft de versterking, de dode tijd en de tijdconstante.',
+          ],
+          simpler: [
+            'Denk aan kloppen op een muur om te horen hoe hol die is. Je geeft een korte tik en luistert naar wat terugkomt. Een staptest is zo’n tik op het proces: je verzet de uitgang een beetje en kijkt hoe de PV antwoordt.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'lambda',
+          title: 'Lambda-tuning',
+          teach: [
+            'Lambda-tuning voor een PI-regelaar: je kiest λ (lambda), hoe snel de kring tot rust moet komen, vaak één tot drie tijdconstanten en nooit korter dan de dode tijd.\n\nDan is de regelaarversterking Kc = τ / (Kp × (λ + θ)), met τ de tijdconstante, Kp de procesversterking en θ de dode tijd. De integratietijd Ti is gelijk aan τ. Een zo ingeregelde kring voert een setpointwijziging uit in zo’n 4λ, zonder doorschot. Niveaukringen op tanks vragen andere formules.',
+          ],
+          why: [
+            'De regelaar neemt het procesgedrag over: een grotere λ geeft minder versterking en dus een tragere, rustigere kring. Zo bepaal je zelf hoe snel de kring tot rust komt, zonder doorschot.',
+          ],
+          simpler: [
+            'Denk aan een wandeling met een groep. Je kiest zelf het tempo waarop je wilt aankomen. Een rustig tempo vraagt minder inspanning per stap en geeft minder kans op struikelen. Zo kies je bij lambda-tuning hoe snel de kring moet zijn en volgt de rest daaruit.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'zn',
+          title: 'Ziegler-Nichols',
+          teach: [
+            'Ziegler-Nichols (1942) werkt anders: verhoog een P-versterking tot de kring blijvend slingert. Die kritische versterking is Ku, de slingertijd Pu. Voor PI: Kc = 0,45 × Ku en Ti = Pu / 1,2.\n\nDe instellingen mikken erop dat elke slinger een kwart is van de vorige: snel, maar met doorschot. En een draaiende fabriek blijvend laten slingeren is riskant. Veel praktijkmensen noemen het een slechte keuze voor productieprocessen; het blijft nuttige geschiedenis.',
+          ],
+          why: [
+            'Ziegler-Nichols zoekt de grens van stabiliteit op en neemt een vast deel daarvan. Je moet de kring dus laten slingeren, en de gekozen instellingen laten de kring daarna doorschieten.',
+          ],
+          simpler: [
+            'Denk aan een duikplank waarop je veert tot de plank blijft meeveren. Zo vind je de grens: nog net stabiel veren. Ziegler-Nichols doet dat met een regelaar. In een draaiende fabriek wil je zo’n grens liever niet opzoeken.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'units',
+          title: 'De eenhedenval',
+          teach: [
+            'De eenhedenval. Sommige regelaars vragen een proportionele band (proportional band) in plaats van een versterking: PB = 100 / Kc, in %, dus versterking 2 is een band van 50%. De integratie kan staan in minuten, seconden, of herhalingen per minuut (repeats per minute), wat 1 / Ti is.\n\nInstellingen overnemen tussen twee DCS-merken zonder om te rekenen is een klassieke fout, net als PID-vormen (ideaal, serie, parallel) door elkaar halen zodra D aanstaat.',
+          ],
+          why: [
+            'Merken schrijven dezelfde instelling anders op: band of versterking, minuten of seconden. Neem je het getal over zonder de eenheid, dan krijgt de kring een versterking of tijd die ver naast de bedoelde ligt.',
+          ],
+          simpler: [
+            'Denk aan een recept uit het buitenland met een temperatuur in Fahrenheit. Lees je het getal alsof het Celsius is, dan wordt het veel te koud. Hetzelfde getal betekent iets anders in een andere eenheid, ook bij een regelaar van een ander merk.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'experts',
+          title: 'Waar experts over discussiëren',
+          teach: [
+            'Waar experts over discussiëren: inregelen op setpointwijzigingen of op verstoringen, waar de meeste proceskringen vooral mee te maken hebben; strak regelen of rustig regelen.\n\nDe meeste DCS’en hebben een autotuner die de staptest voor je doet, maar die heeft nog steeds een werkende klep en een rustig proces tijdens de test nodig. Een scherpe vraag: op welke staptest is deze inregeling gebaseerd, en hoe snel moet deze kring zijn?',
+          ],
+          why: [
+            'Een autotuner automatiseert de staptest, niet het oordeel. Staat de klep te plakken of beweegt het proces tijdens de test, dan meet hij ruis en rekent daar netjes verkeerde instellingen uit.',
+          ],
+          simpler: [
+            'Denk aan een stuurautomaat op een boot. Die houdt de koers, maar alleen als het roer vrij beweegt en de wind niet net wegvalt. Een autotuner is zo’n hulp: die neemt het werk over, niet het oordeel over de omstandigheden.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een temperatuurkring, bereik 0–150 °C. Staptest in hand: uitgang van 40 naar 45%. De temperatuur begint na 20 seconden te bewegen en komt 7,5 °C hoger tot rust: 5% van het bereik, dus de procesversterking is 1,0. Na 80 seconden had hij 63% van die stijging gemaakt, dus de tijdconstante is 60 seconden. De technicus kiest λ = 60 seconden voor een rustige kring en vult Kc = 0,75 en Ti = 60 s in.',
+            ask: 'Past dit bij een rustige kring, en wat verwacht je van een setpointwijziging?',
+            reveal: 'Ja: Kc = 60 / (1,0 × (60 + 20)) = 0,75 en Ti is gelijk aan τ. Een setpointwijziging is in zo’n 240 seconden klaar, zonder doorschot.\n\nWil de technicus het sneller, dan kiest hij een kleinere λ, maar nooit korter dan de dode tijd van 20 seconden.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een temperatuurkring, bereik 0–150 °C. Staptest in hand: uitgang van 40 naar 45%. De temperatuur begint na 20 seconden te bewegen en komt 7,5 °C hoger tot rust; 80 seconden na de stap had hij 63% van die stijging gemaakt. De technicus wil een rustige kring: λ = 60 seconden.',
-        ask: 'Wat zijn de procesversterking, dode tijd en tijdconstante, en welke PI-instellingen geeft lambda-tuning?',
-        reveal: 'PV-verandering: 7,5 / 150 = 5% van het bereik, voor een uitgangsstap van 5%, dus Kp = 1,0. Dode tijd θ = 20 s. Tijdconstante τ = 80 − 20 = 60 s.\n\nKc = 60 / (1,0 × (60 + 20)) = 0,75; Ti = 60 s. Als proportionele band: 100 / 0,75 = 133%. Verwacht dat een setpointwijziging in zo’n 4 × 60 = 240 seconden tot rust komt, zonder doorschot.',
-      },
       said: 'Wat regeltechnici zeggen: “Geef me eerst een schone stap. Zonder versterking, dode tijd en tau is elke inregeling een gok met decimalen.”',
       recall: [
         {
-          q: 'Bij een staptest gaat de uitgang 4% omhoog en stijgt de PV met 6% van zijn bereik. Wat is de procesversterking Kp?',
-          number: 1.5,
-          tolerance: 0.02,
-          unit: '',
-          hint: 'Deel de PV-verandering door de uitgangsverandering, beide in % van het bereik.',
-          why: 'Kp = 6 / 4 = 1,5.',
+          q: 'Waarom doe je een staptest met de kring in hand en niet in automaat?',
+          options: [
+            'In automaat mag de uitgang niet verzet worden',
+            'In hand is de PV-meting nauwkeuriger dan in automaat',
+            'In automaat duurt een staptest te lang voor de operators',
+            'In automaat corrigeert de regelaar mee, dus je ziet het proces niet zuiver reageren',
+          ],
+          answer: 'In automaat corrigeert de regelaar mee, dus je ziet het proces niet zuiver reageren',
+          why: 'Een staptest meet hoe het proces zelf op een uitgangsstap reageert. Corrigeert de regelaar mee, dan meet je een mengsel van proces en regelaar, en kloppen versterking en tijden niet.',
         },
         {
           q: 'Een engineer regelt een PI-kring opnieuw in met lambda-tuning en verhoogt λ, terwijl de procesgetallen gelijk blijven. Wat gebeurt er?',
-          options: ['Kc stijgt en de kring regelt sneller uit', 'Kc daalt en de kring regelt trager uit', 'Kc blijft gelijk en de kring regelt trager uit', 'Kc daalt, maar de kring regelt sneller uit'],
+          options: [
+            'Kc stijgt en de kring regelt sneller uit',
+            'Kc daalt en de kring regelt trager uit',
+            'Kc blijft gelijk en de kring regelt trager uit',
+            'Kc daalt, maar de kring regelt sneller uit',
+          ],
           answer: 'Kc daalt en de kring regelt trager uit',
           why: 'Kc = τ / (Kp × (λ + θ)): een grotere λ maakt Kc kleiner, en de kring regelt uit in ongeveer 4λ, dus trager. Ti blijft gelijk aan τ.',
         },
         {
-          q: 'Een regelaar staat op een proportionele band van 50%. Welke versterking is dat?',
-          options: ['Een versterking van 0,5', 'Een versterking van 5', 'Een versterking van 50', 'Een versterking van 2'],
-          answer: 'Een versterking van 2',
-          why: 'Versterking = 100 / PB = 100 / 50 = 2.',
+          q: 'Iemand neemt de instellingen van een regelaar van het ene DCS-merk over in een ander merk, zonder om te rekenen. Wat kan er mis gaan?',
+          options: [
+            'Het ene merk rekent met een versterking en het andere met een proportionele band, dus hetzelfde getal betekent iets anders',
+            'De regelaar neemt de instellingen niet over omdat de merken niet samenwerken',
+            'De dode tijd van het proces verandert omdat het DCS-merk anders is',
+            'De sensor meet een andere proceswaarde omdat het merk anders is',
+          ],
+          answer: 'Het ene merk rekent met een versterking en het andere met een proportionele band, dus hetzelfde getal betekent iets anders',
+          why: 'Een merk schrijft de instelling als versterking, een ander als proportionele band, en tijden in minuten, seconden of herhalingen per minuut. Hetzelfde getal levert dan een heel andere kring.',
         },
         {
           q: 'Wat is het belangrijkste bezwaar van de Ziegler-Nichols-methode met kritische versterking op een draaiende fabriek?',
-          options: ['Hij laat de kring blijvend slingeren en geeft agressieve instellingen', 'Hij is bedoeld voor niveaukringen, zoals die op buffertanks en andere vaten', 'Hij heeft vooraf een volledig dynamisch model van de fabriek nodig', 'Hij negeert de procesversterking van de kring volledig, anders dan lambda-tuning'],
+          options: [
+            'Hij laat de kring blijvend slingeren en geeft agressieve instellingen',
+            'Hij is bedoeld voor niveaukringen, zoals die op buffertanks en andere vaten',
+            'Hij heeft vooraf een volledig dynamisch model van de fabriek nodig',
+            'Hij negeert de procesversterking van de kring volledig, anders dan lambda-tuning',
+          ],
           answer: 'Hij laat de kring blijvend slingeren en geeft agressieve instellingen',
           why: 'Ku vinden betekent de kring met opzet laten slingeren, en de regels mikken op kwart-amplitude-uitdemping, wat doorschiet.',
+        },
+        {
+          q: 'Een DCS-autotuner doet de staptest voor je. Wat heeft hij nog steeds nodig om goede instellingen te geven?',
+          options: [
+            'Een werkende klep en een rustig proces tijdens de test',
+            'De instellingen van een vergelijkbare kring in een andere fabriek',
+            'Een operator die de uitgang tijdens de test met de hand bijstuurt',
+            'Een versterking die hoog genoeg is om de kring te laten slingeren',
+          ],
+          answer: 'Een werkende klep en een rustig proces tijdens de test',
+          why: 'De autotuner automatiseert de test, niet het oordeel. Plakt de klep of beweegt het proces tijdens de test, dan meet hij dat mee en rekent hij daar nette maar verkeerde instellingen uit.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk getal uit een staptest aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Procesversterking', 'PV-verandering gedeeld door uitgangsverandering'],
+            ['Dode tijd', 'De tijd tot de PV begint te bewegen'],
+            ['Tijdconstante', 'De tijd vanaf dan tot 63% van de eindverandering'],
+            ['Proportionele band', 'Een manier om de versterking te schrijven, als 100 gedeeld door Kc'],
+          ],
+          why: 'De staptest levert versterking, dode tijd en tijdconstante. De proportionele band is geen testuitkomst maar een andere schrijfwijze van de versterking.',
+        },
+        {
+          q: 'Zet de stappen van het inregelen met lambda-tuning op volgorde.',
+          kind: 'order',
+          items: [
+            'De klep controleren',
+            'De kring in hand zetten en de uitgang een stap geven',
+            'Dode tijd en tijdconstante uit de PV aflezen',
+            'λ kiezen en Kc en Ti berekenen',
+          ],
+          why: 'Eerst de klep, want een plakkende klep bederft elke test. Dan de stap, dan aflezen, en dan pas λ kiezen en uitrekenen.',
         },
       ],
       situation: {
@@ -2464,51 +2824,180 @@ export default {
       pre: [
         {
           q: 'Een kring blijft slingeren, ook nadat je hem in hand op een vaste uitgang hebt gezet. Wat zegt dat?',
-          options: ['De inregeling is te agressief voor deze kring', 'De klep plakt en springt in stapjes', 'Het slingeren komt van buiten deze kring', 'De dode tijd in de kring is te lang voor deze regelaar'],
+          options: [
+            'De inregeling is te agressief voor deze kring',
+            'De klep plakt en springt in stapjes',
+            'Het slingeren komt van buiten deze kring',
+            'De dode tijd in de kring is te lang voor deze regelaar',
+          ],
           answer: 'Het slingeren komt van buiten deze kring',
           why: 'In hand grijpt deze kring niet meer in, dus wat nog slingert, wordt van elders aangeduwd.',
         },
       ],
-      teach: [
-        'Een fabriek heeft honderden kringen en niemand kan ze allemaal inregelen. Een kringaudit (loop audit) rangschikt ze op een paar getallen uit de historian, de database die elke meting in de tijd bewaart: aandeel tijd in normale stand, tijd met de uitgang vast op 0 of 100%, slingeren, de spreiding van de afwijking, en klepslag en omkeringen.\n\nVeel DCS-leveranciers verkopen software voor regelkwaliteitsbewaking (control performance monitoring) die dit dagelijks doet. Procestechniek: de basis noemt het grote onderzoek naar hoeveel kringen in hand staan.',
-        'Rangschik daarna op waarde, niet op aantal. Kringen op de bottleneck, kringen die een kwaliteitsgrootheid bepalen zoals het vocht uit een droger, en kringen die energie sturen komen eerst.\n\nMinder spreiding betaalt zich uit als je het setpoint dichter naar een grens kunt schuiven: squeeze and shift, in Procestechniek: de basis. Tien kringen gerepareerd waar het geld zit, verslaan honderd willekeurig ingeregelde.',
-        'Diagnose uit het patroon. Slingert hij in hand nog: een verstoring of een andere kring. Alleen in automaat: inregeling of stiction. Veel kringen in één gebied die met dezelfde periode slingeren: één bron die zich verspreidt; zoek de kring die als eerste begint.\n\nKlepdimensionering zie je ook in de data: een klep die alleen tussen 5 en 15% open werkt, is waarschijnlijk te groot en regelt grof; een klep die vaak op 100% staat, is waarschijnlijk te klein.',
-        'Soms is de opbouw het probleem, niet de inregeling. Een lange dode tijd ten opzichte van de tijdconstante vraagt rustig inregelen of dodetijdcompensatie, zoals een Smith-predictor, een model dat het vertraagde effect voorspelt. Een grote verstoring die je kunt meten vraagt voorwaartskoppeling (feedforward); een snelle binnenverstoring cascade; meerdere kringen die elkaar beïnvloeden modelgebaseerde regeling (MPC).\n\nProcestechniek: de basis legt cascade, verhouding en voorwaartskoppeling uit; hier leer je zien wanneer je er een nodig hebt.',
-        'Verbeteringen slijten. Een eenmalige inregelactie ziet er maanden goed uit, dan slijten kleppen, veranderen producten en gaan kringen terug in hand. Wat blijft: een KPI voor kringgezondheid (loop health KPI), zoals het aandeel belangrijke kringen in normale stand, maandelijks besproken; een eigenaar, meestal een regeltechnicus; klepwerk ingepland in het CMMS, het onderhoudssysteem.\n\nEen scherpe vraag: wie is na het project eigenaar van de kringprestaties, en naar welk getal kijkt die elke maand?',
+      parts: [
+        {
+          id: 'rank',
+          title: 'Kringen op cijfers rangschikken',
+          teach: [
+            'Een fabriek heeft honderden kringen en niemand kan ze allemaal inregelen. Een kringaudit (loop audit) rangschikt ze op een paar getallen uit de historian, de database die elke meting in de tijd bewaart: aandeel tijd in normale stand, tijd met de uitgang vast op 0 of 100%, slingeren, de spreiding van de afwijking, en klepslag en omkeringen.\n\nVeel DCS-leveranciers verkopen software voor regelkwaliteitsbewaking (control performance monitoring) die dit dagelijks doet.',
+          ],
+          why: [
+            'Niemand regelt honderden kringen met de hand na, dus laat je de historian kijken: wie staat in hand, zit tegen een grens of slingert. Die cijfers sorteren het werk.',
+          ],
+          simpler: [
+            'Denk aan de spoedeisende hulp. Niet iedereen kan tegelijk geholpen worden, dus kijkt een verpleegkundige snel naar een paar tekenen en bepaalt wie het hardst hulp nodig heeft. Een kringaudit doet dat met een paar cijfers uit de historian.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'value',
+          title: 'Op waarde rangschikken',
+          teach: [
+            'Rangschik daarna op waarde, niet op aantal. Kringen op de bottleneck, kringen die een kwaliteitsgrootheid bepalen zoals het vocht uit een droger, en kringen die energie sturen komen eerst.\n\nMinder spreiding betaalt zich uit als je het setpoint dichter naar een grens kunt schuiven: squeeze and shift. Tien kringen gerepareerd waar het geld zit, verslaan honderd willekeurig ingeregelde.',
+          ],
+          why: [
+            'Tijd en geld zijn beperkt, dus de volgorde telt: kringen die de bottleneck, de kwaliteit of de energie sturen leveren per reparatie het meest op. Minder spreiding laat het setpoint dichter naar een grens schuiven.',
+          ],
+          simpler: [
+            'Denk aan wieden in een grote tuin. Je begint niet bij het hoekje dat niemand ziet, maar bij het pad en het groentebed. Daar levert het meeste op. Zo begin je bij kringen die geld verdienen: de bottleneck, de kwaliteit en de energie.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'patterns',
+          title: 'Het patroon lezen',
+          teach: [
+            'Diagnose uit het patroon. Slingert hij in hand nog: een verstoring of een andere kring. Alleen in automaat: inregeling of stiction. Veel kringen in één gebied die met dezelfde periode slingeren: één bron die zich verspreidt; zoek de kring die als eerste begint.\n\nKlepdimensionering zie je ook in de data: een klep die alleen tussen 5 en 15% open werkt, is waarschijnlijk te groot en regelt grof; een klep die vaak op 100% staat, is waarschijnlijk te klein.',
+          ],
+          why: [
+            'Het patroon wijst de oorzaak aan: slingert een kring in hand nog, dan komt het van buiten, slingert hij alleen in automaat, dan zit het in de kring. Eén gedeelde periode wijst op één bron.',
+          ],
+          simpler: [
+            'Denk aan rimpels in een vijver. Zie je overal dezelfde golven, dan is er ergens een steen in gevallen, en je zoekt waar ze beginnen. Zo is het met veel kringen die dezelfde periode slingeren: je zoekt de bron die als eerste begint.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'structure',
+          title: 'Als de opbouw het probleem is',
+          teach: [
+            'Soms is de opbouw het probleem, niet de inregeling. Een lange dode tijd ten opzichte van de tijdconstante vraagt rustig inregelen of dodetijdcompensatie, zoals een Smith-predictor, een model dat het vertraagde effect voorspelt. Een grote verstoring die je kunt meten vraagt voorwaartskoppeling (feedforward); een snelle binnenverstoring cascade; meerdere kringen die elkaar beïnvloeden modelgebaseerde regeling (MPC).',
+          ],
+          why: [
+            'Een lange dode tijd of een meetbare grote verstoring los je niet op met afstellen. Dan verander je de opbouw: een model dat de vertraging voorspelt, voorwaartskoppeling of cascade.',
+          ],
+          simpler: [
+            'Denk aan een paraplu. Je pakt hem als je de wolken ziet aankomen, niet pas als je nat bent. Voorwaartskoppeling doet hetzelfde met een verstoring die je kunt meten: de regelaar grijpt in voordat de PV beweegt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'lasting',
+          title: 'Verbetering vasthouden',
+          teach: [
+            'Verbeteringen slijten. Een eenmalige inregelactie ziet er maanden goed uit, dan slijten kleppen, veranderen producten en gaan kringen terug in hand. Wat blijft: een KPI voor kringgezondheid (loop health KPI), zoals het aandeel belangrijke kringen in normale stand, maandelijks besproken; een eigenaar, meestal een regeltechnicus; klepwerk ingepland in het CMMS, het onderhoudssysteem.\n\nEen scherpe vraag: wie is na het project eigenaar van de kringprestaties, en naar welk getal kijkt die elke maand?',
+          ],
+          why: [
+            'Een kring is geen eenmalige reparatie: kleppen slijten en producten veranderen. Wat blijft werken is een getal dat iemand elke maand bekijkt, een eigenaar en ingepland klepwerk.',
+          ],
+          simpler: [
+            'Denk aan een garage die je grondig opruimt. Na maanden ligt alles weer overal, tenzij iemand de baas is en er een vaste plek voor alles is. Een kringverbetering blijft ook alleen staan met een eigenaar en een cijfer dat iemand bekijkt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een audit van 240 kringen bij een melkpoederfabriek: 58 in hand, 24% van de kringen. Van de kringen staan er 31 meer dan 30% van de tijd tegen een grens en 44 slingeren. Bovenaan de waarderangschikking staat het uitlaatvocht van de droger: spec hoogstens 4,0%, standaardafwijking 0,4%, gedraaid op 2,8% om drie standaardafwijkingen marge te houden. Inregelen plus een klepreparatie halveert de standaardafwijking naar 0,2%, en het setpoint kan dan naar 3,4%.',
+            ask: 'Waarom pak je eerst de droger aan en niet de kringen in hand, en wat levert het op?',
+            reveal: 'Het setpoint gaat van 2,8 naar 3,4%: 0,6 procentpunt meer vocht, verkocht als poeder tegen poederprijs. Bij 10 ton per uur is dat grofweg 60 kg per uur extra verkoopbaar product.\n\nDe 58 kringen in hand komen op de tweede plaats: ze zijn een symptoom, de droger is het geld.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een audit van 240 kringen bij een melkpoederfabriek: 58 in hand, 31 meer dan 30% van de tijd tegen een grens, 44 slingerend. Bovenaan de waarderangschikking staat het uitlaatvocht van de droger: spec hoogstens 4,0%, standaardafwijking 0,4%, gedraaid op 2,8% om drie standaardafwijkingen marge te houden, zoals bij squeeze and shift (Procestechniek: de basis). Inregelen plus een klepreparatie zou de standaardafwijking kunnen halveren.',
-        ask: 'Welk deel van de kringen staat in hand, en waar kan het vochtsetpoint heen als de spreiding halveert en de marge drie standaardafwijkingen blijft?',
-        reveal: 'In hand: 58 / 240 = 24%.\n\nNieuwe spreiding 0,2%, dus setpoint 4,0 − 3 × 0,2 = 3,4%: 0,6 procentpunt meer vocht, verkocht als poeder tegen poederprijs. Bij 10 ton per uur is dat grofweg 60 kg per uur extra verkoopbaar product. De 58 kringen in hand komen op de tweede plaats: ze zijn een symptoom, de droger is het geld.',
-      },
       said: 'Wat regeltechnici zeggen: “Kom niet met een lijst van 240 kringen. Kom met de tien die geld kosten, met hun trends.”',
       recall: [
         {
-          q: 'Een kringaudit vindt 75 van de 300 kringen in hand. Welk deel is dat, in %?',
-          number: 25,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Deel de kringen in hand door alle kringen in de audit.',
-          why: '75 / 300 = 25%.',
+          q: 'Waarom kijkt een kringaudit naar het aandeel tijd dat een kring in normale stand staat?',
+          options: [
+            'Een kring in hand regelt niet meer, dus hoe vaker in hand, hoe minder de kring bijdraagt',
+            'Een kring in normale stand verbruikt meer energie dan een kring in hand',
+            'Een kring in normale stand moet vaker onderhouden worden dan een kring in hand',
+            'Een kring in normale stand is minder veilig dan een kring in hand',
+          ],
+          answer: 'Een kring in hand regelt niet meer, dus hoe vaker in hand, hoe minder de kring bijdraagt',
+          why: 'In hand corrigeert de regelaar niet meer en houdt de operator de klepstand vast. Een kring die vaak in hand staat, laat verstoringen dus onbewaakt, en dat zie je terug in dit cijfer.',
         },
         {
-          q: 'De uitlaatvochtigheid van een droger heeft een maximumspec. Inregelen en een klepreparatie halveren de standaardafwijking. Wat is de waarde daarvan?',
-          options: ['Het setpoint kan dichter naar de specgrens, met dezelfde marge in standaardafwijkingen', 'Het setpoint kan verder weg van de grens, voor meer veiligheid', 'Het setpoint blijft waar het is; een kleinere standaardafwijking levert niets op', 'Het setpoint kan op de specgrens zelf, zonder marge'],
-          answer: 'Het setpoint kan dichter naar de specgrens, met dezelfde marge in standaardafwijkingen',
-          why: 'Minder variatie laat je het setpoint naar de grens schuiven met dezelfde marge in standaardafwijkingen: knijpen en schuiven. Bij een droger betekent dat meer vocht dat als product wordt verkocht.',
+          q: 'Een audit vindt veel kringen met slechte cijfers. Welke pak je het eerst aan?',
+          options: [
+            'De kringen op de bottleneck, op een kwaliteitsgrootheid en op energie',
+            'De kringen die de meeste alarmen geven op het scherm van de operator',
+            'De kringen met de oudste regelaars in de fabriek',
+            'De kringen die het gemakkelijkst opnieuw in te regelen zijn',
+          ],
+          answer: 'De kringen op de bottleneck, op een kwaliteitsgrootheid en op energie',
+          why: 'Per reparatie levert een kring die de bottleneck, de kwaliteit of de energie stuurt het meeste op. Rangschikken op waarde, niet op aantal of gemak, zet het werk in de juiste volgorde.',
         },
         {
           q: 'Veel kringen in één gebied slingeren met dezelfde periode. Waar zoek je eerst naar?',
-          options: ['De kring met de meeste alarmen op het overzichtsscherm van de operator', 'Een nieuwe inregeling voor de kringen in dat gebied', 'Eén bron die het verspreidt: de kring die eerst begint', 'De oudste regelklep ergens in dat deel van de fabriek'],
+          options: [
+            'De kring met de meeste alarmen op het overzichtsscherm van de operator',
+            'Een nieuwe inregeling voor de kringen in dat gebied',
+            'Eén bron die het verspreidt: de kring die eerst begint',
+            'De oudste regelklep ergens in dat deel van de fabriek',
+          ],
           answer: 'Eén bron die het verspreidt: de kring die eerst begint',
           why: 'Een gedeelde periode wijst op één oorzaak, vaak een kring of plakkende klep, waarvan het slingeren overslaat op de rest.',
         },
         {
           q: 'Voor welke situatie in een kringaudit kies je voorwaartskoppeling in plaats van het opnieuw inregelen van de kring?',
-          options: ['Een klep die plakt en dan springt', 'Een grote verstoring die je vroeg kunt meten', 'Een kring die al sinds vorig jaar in hand staat', 'Een kring met een lange dode tijd ten opzichte van de tijdconstante'],
+          options: [
+            'Een klep die plakt en dan springt',
+            'Een grote verstoring die je vroeg kunt meten',
+            'Een kring die al sinds vorig jaar in hand staat',
+            'Een kring met een lange dode tijd ten opzichte van de tijdconstante',
+          ],
           answer: 'Een grote verstoring die je vroeg kunt meten',
           why: 'Voorwaartskoppeling corrigeert voor een gemeten verstoring voordat de PV beweegt; terugkoppeling alleen kan pas achteraf reageren.',
+        },
+        {
+          q: 'Een inregelactie ziet er maanden goed uit, en daarna gaan kringen weer in hand. Wat houdt de verbetering vast?',
+          options: [
+            'Een nieuwe, nog zwaardere inregelactie in het volgende jaar',
+            'Een KPI voor kringgezondheid, een eigenaar en ingepland klepwerk',
+            'Operators vragen de kringen in automaat te laten staan',
+            'Een nieuwe versie van de regelaar met een autotuner',
+          ],
+          answer: 'Een KPI voor kringgezondheid, een eigenaar en ingepland klepwerk',
+          why: 'Kleppen slijten en producten veranderen, dus een eenmalige actie slijt. Wat blijft is een getal dat iemand elke maand bekijkt, een eigenaar die erop stuurt en klepwerk dat ingepland is.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk beeld in de data aan de waarschijnlijke diagnose.',
+          kind: 'match',
+          pairs: [
+            ['Slingert nog in hand', 'Een verstoring of een andere kring'],
+            ['Slingert alleen in automaat', 'De inregeling of een klep die blijft hangen'],
+            ['Klep werkt tussen 5 en 15% open', 'Waarschijnlijk te groot en regelt grof'],
+            ['Klep staat vaak op 100%', 'Waarschijnlijk te klein'],
+          ],
+          why: 'In hand slingeren wijst naar buiten de kring, in automaat naar de kring zelf. Een klep die weinig opent is te groot, een die vaak vol staat te klein.',
+        },
+        {
+          q: 'Welke maatregelen houden een verbetering van de kringprestaties op lange termijn vast? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een KPI voor kringgezondheid die maandelijks besproken wordt',
+            'Een eigenaar voor de kringprestaties',
+            'Een eenmalige inregelactie door een externe partij',
+            'Klepwerk ingepland in het onderhoudssysteem',
+            'De operators vragen kringen niet in hand te zetten',
+          ],
+          answers: [
+            'Een KPI voor kringgezondheid die maandelijks besproken wordt',
+            'Een eigenaar voor de kringprestaties',
+            'Klepwerk ingepland in het onderhoudssysteem',
+          ],
+          why: 'Een KPI, een eigenaar en ingepland klepwerk blijven werken. Een eenmalige actie slijt en een verzoek aan operators lost niet op waarom kringen in hand gaan.',
         },
       ],
       situation: {

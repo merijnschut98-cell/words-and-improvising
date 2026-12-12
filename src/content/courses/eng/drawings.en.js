@@ -2245,17 +2245,82 @@ export default {
           why: 'Nothing measures the result, so nothing corrects when the dishes are dirtier than usual.',
         },
       ],
-      teach: [
-        'Every control loop has four parts. A sensor measures the process value (PV), say 72.4 °C. The controller compares it with the setpoint (SP), the target, say 75 °C, and computes the error: SP − PV = 2.6 °C.\n\nAn actuator, the part that acts, for example a steam valve, changes the process. What the controller sends it is the output (OP), 0 to 100%. And the process responds, with some delay.',
-        'Closed loop means feedback: measure, compare, correct, and again, many times a second.\n\nOpen loop means no measurement of the result: a timer, a fixed valve position, a recipe that says “heat for 10 minutes”. Open loop can’t correct for disturbances, outside changes such as colder product or lower steam pressure.',
-        'Every controller faceplate, its small window on the control screen, shows three numbers: SP, PV and OP. Together they tell the story.\n\nPV below SP with OP at 100%: the actuator is saturated, fully open, and the loop can’t do more; the valve is too small or the steam supply is low. OP at 0% and PV still above SP: the disturbance is bigger than the actuator can handle.',
-        'Modes: AUTO, the controller acts. MAN (manual), the operator sets the output by hand. CAS (cascade), the setpoint comes from another controller.\n\nSurveys since the 1990s keep finding that only about a third of loops perform well, and that many run in manual; Process engineering basics gives the numbers. “How many loops run in manual, and why?” is a question that gets an engineer’s attention.',
-        'The delay matters. Dead time is the time before the PV starts to move at all; lag is how slowly it then follows. The longer the delays, the gentler the controller must be, or the loop swings.\n\nIn the figure you can try it: a tank level with a valve, a controller in Hand, P or PI, and a disturbance on the outlet. A sharp question on any loop: what happens to the PV when someone opens a valve downstream?',
+      parts: [
+        {
+          id: 'parts',
+          title: 'The parts of a control loop',
+          teach: [
+            'Every control loop has four parts. A sensor measures the process value (PV), say 72.4 °C. The controller compares it with the setpoint (SP), the target, say 75 °C, and computes the error: SP − PV = 2.6 °C.\n\nAn actuator, the part that acts, for example a steam valve, changes the process. What the controller sends it is the output (OP), 0 to 100%. And the process responds, with some delay.',
+          ],
+          why: [
+            'A control loop closes a circle: measure, compare, act. The error SP − PV is all the controller needs to know what to do, and the process reacts with a delay.',
+          ],
+          simpler: [
+            'Think of the thermostat at home. A sensor measures the room temperature, the thermostat compares it with what you have set, and the boiler works harder or softer. The house then warms up slowly. The four parts of a control loop work together in the same way.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'feedback',
+          title: 'Feedback or not',
+          teach: [
+            'Closed loop means feedback: measure, compare, correct, and again, many times a second.\n\nOpen loop means no measurement of the result: a timer, a fixed valve position, a recipe that says “heat for 10 minutes”. Open loop can’t correct for disturbances, outside changes such as colder product or lower steam pressure.',
+          ],
+          why: [
+            'Only a measured result can be fed back. With open control nothing knows whether the result is right, so a disturbance from outside goes unnoticed and uncorrected.',
+          ],
+          simpler: [
+            'Think of a tightrope walker. With open eyes you notice straight away that you lean and correct. Working through a fixed routine blindfold leaves a side wind unnoticed. The former is feedback, the latter open control.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'faceplate',
+          title: 'Reading SP, PV and OP',
+          teach: [
+            'Every controller faceplate, its small window on the control screen, shows three numbers: SP, PV and OP. Together they tell the story.\n\nPV below SP with OP at 100%: the actuator is saturated, fully open, and the loop can’t do more; the valve is too small or the steam supply is low. OP at 0% and PV still above SP: the disturbance is bigger than the actuator can handle.',
+          ],
+          why: [
+            'SP, PV and OP together show whether the controller can do what it asks. If OP is at a limit while PV is off SP, the cause is the actuator or the process, not the controller.',
+          ],
+          simpler: [
+            'Think of a sports watch that shows your target, your current heart rate and your effort. If you are far below your target while already at maximum effort, trying harder does not help. SP, PV and OP tell the story of a loop together in the same way.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'modes',
+          title: 'Controller modes',
+          teach: [
+            'Modes: AUTO, the controller acts. MAN (manual), the operator sets the output by hand. CAS (cascade), the setpoint comes from another controller.\n\nSurveys since the 1990s keep finding that only about a third of loops perform well, and that many run in manual. “How many loops run in manual, and why?” is a question that gets an engineer’s attention.',
+          ],
+          why: [
+            'The mode says who sets the output: the controller, the operator or another controller. If a loop is in manual, nothing corrects disturbances any more, so many loops in manual means much unguarded process.',
+          ],
+          simpler: [
+            'Think of a camera with an automatic and a manual mode. In automatic mode the camera picks the shutter time itself. In manual mode you do that, and nobody adjusts any more when the light changes. A controller in manual is like that.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'delays',
+          title: 'Delays in the process',
+          teach: [
+            'The delay matters. Dead time is the time before the PV starts to move at all; lag is how slowly it then follows. The longer the delays, the gentler the controller must be, or the loop swings.\n\nIn the figure you can try it: a tank level with a valve, a controller in Hand, P or PI, and a disturbance on the outlet. A sharp question on any loop: what happens to the PV when someone opens a valve downstream?',
+          ],
+          why: [
+            'A correction only works after the dead time and then slowly through the lag. If the controller corrects too hard meanwhile, it overshoots and has to go back: the loop swings.',
+          ],
+          simpler: [
+            'Think of a shower with a long pipe. If you turn the tap warmer, nothing happens for a while, and only then does the water change. Whoever keeps turning meanwhile will scald soon after. A controller that corrects too hard with a delay does the same.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A milk pasteuriser must hold product at 72 °C for 15 seconds. TT 401, the temperature transmitter, reads 71.2 °C. TIC 401, the controller, has a setpoint of 72.5 °C, so the error is 1.3 °C. The output rises from 45% to 58%, hot-water valve TV 401 opens further, and in about 40 seconds the temperature reaches 72.5.\n\nSeparately, if the temperature drops below 72.0 °C, a divert valve sends the milk back to the balance tank. That is a food safety function, independent of the control loop.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A milk pasteuriser must hold product at 72 °C for 15 seconds. TT 401, the temperature transmitter, reads 71.2 °C. TIC 401, the controller, has a setpoint of 72.5 °C, so the error is 1.3 °C. The output rises from 45% to 58%, hot-water valve TV 401 opens further, and in about 40 seconds the temperature reaches 72.5.\n\nSeparately, if the temperature drops below 72.0 °C, a divert valve sends the milk back to the balance tank. That is a food safety function, independent of the control loop.',
-      },
       said: 'What engineers say: “That loop’s been in manual at forty percent for months. Nobody trusts it in auto, so the operators just babysit it.”',
       recall: [
         {
@@ -2268,21 +2333,71 @@ export default {
         },
         {
           q: 'PV sits well below SP and the output is stuck at 100%. What does that tell you?',
-          options: ['The controller needs retuning with a higher gain and faster integral', 'The sensor is broken for sure', 'The setpoint is wrong', 'The actuator is saturated: the loop can’t push harder'],
+          options: [
+            'The controller needs retuning with a higher gain and faster integral',
+            'The sensor is broken for sure',
+            'The setpoint is wrong',
+            'The actuator is saturated: the loop can’t push harder',
+          ],
           answer: 'The actuator is saturated: the loop can’t push harder',
           why: 'The controller is asking for everything it has; the limit is the valve or the supply.',
         },
         {
           q: 'Which of these is open-loop control?',
-          options: ['A thermostat measuring the temperature and switching the heating', 'A cruise control in a car', 'A level controller holding a tank at 60%', 'A timer running a pump for 10 minutes'],
+          options: [
+            'A thermostat measuring the temperature and switching the heating',
+            'A cruise control in a car',
+            'A level controller holding a tank at 60%',
+            'A timer running a pump for 10 minutes',
+          ],
           answer: 'A timer running a pump for 10 minutes',
           why: 'The timer doesn’t measure the result, so it can’t correct.',
         },
         {
           q: 'What does MAN mode mean on a controller?',
-          options: ['The operator sets the output directly', 'The controller runs on maximum gain', 'The setpoint comes from another controller', 'The loop is shut down'],
+          options: [
+            'The operator sets the output directly',
+            'The controller runs on maximum gain',
+            'The setpoint comes from another controller',
+            'The loop is shut down',
+          ],
           answer: 'The operator sets the output directly',
           why: 'In manual, the controller stops acting and the operator holds the valve position.',
+        },
+        {
+          q: 'A loop with a long delay keeps swinging after each correction. Which change fits best?',
+          options: [
+            'A more aggressive controller that removes the error faster',
+            'A gentler controller that corrects less hard and less fast',
+            'A lower setpoint, so the error gets smaller',
+            'The loop in manual, so the delay disappears',
+          ],
+          answer: 'A gentler controller that corrects less hard and less fast',
+          why: 'A correction only works after the delay. If the controller keeps correcting hard in the meantime, it stacks its own corrections and overshoots. Correcting gently lets the effect arrive first.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the path of the signal through a control loop in order.',
+          kind: 'order',
+          items: [
+            'The sensor measures the process value (PV)',
+            'The controller compares PV with the setpoint',
+            'The controller sends an output (OP) to the actuator',
+            'The process reacts, with a delay',
+          ],
+          why: 'First measure, then compare, then act through the output, and then the process reacts, after which the sensor measures again.',
+        },
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Dead time', 'The time before the PV starts to move'],
+            ['Lag', 'How slowly the PV follows after that'],
+            ['Disturbance', 'A change from outside, such as colder product'],
+            ['Setpoint', 'The target for the process value'],
+          ],
+          why: 'Dead time is the wait, lag the slow following, a disturbance comes from outside and the setpoint is the target.',
         },
       ],
       situation: {
@@ -2312,22 +2427,92 @@ export default {
       pre: [
         {
           q: 'A controller has only P action (it reacts in proportion to the error), no I. Where does the process value settle after a disturbance?',
-          options: ['At the setpoint, because P keeps correcting until the error is zero', 'Slightly away from the setpoint: an offset', 'It oscillates around the setpoint and does not settle', 'Far from the setpoint: P cannot correct a disturbance'],
+          options: [
+            'At the setpoint, because P keeps correcting until the error is zero',
+            'Slightly away from the setpoint: an offset',
+            'It oscillates around the setpoint and does not settle',
+            'Far from the setpoint: P cannot correct a disturbance',
+          ],
           answer: 'Slightly away from the setpoint: an offset',
           why: 'P needs an error to produce output, so a small error always remains.',
         },
       ],
-      teach: [
-        'A PID controller combines three actions, P, I, D. Each looks at the error, the gap between setpoint and process value, in its own way.\n\nP (proportional): the output changes in proportion to the current error. The gain sets how much: with a gain of 2, an error of 5% gives 10% more output. More gain means a stronger, faster reaction.',
-        'Pure P leaves an offset: a steady error that never goes away, because P needs some error to produce output. Too much gain makes the loop oscillate, swing up and down.\n\nI (integral): adds up the error over time and keeps pushing until the error is zero. It removes the offset. Too much I gives overshoot, the value shooting past the setpoint, and slow swinging.',
-        'Integral windup: if the actuator sits at its limit for a long time, the I term keeps growing, and the loop overshoots badly afterwards. Modern controllers have anti-windup that stops the growth.\n\nD (derivative): reacts to how fast the error is changing, so it brakes before overshoot. It’s sensitive to noise on the measurement, so most industrial loops run PI, with D switched off.',
-        'On a trend: a sluggish loop crawls to setpoint over minutes without overshoot. An aggressive loop overshoots and then swings, slowly dying out. An unstable loop swings bigger and bigger.\n\nBut oscillation isn’t always tuning: a sticking valve (stiction, from static friction) gives a sawtooth on the output and square-ish steps in the process value. Check the valve before you retune.',
-        'Tuning is choosing the gain and the integral time. Engineers argue about methods: the classic Ziegler-Nichols rules (1942) aim for each swing to be a quarter of the one before, which is aggressive. Many process plants now prefer lambda tuning, where you choose how fast the loop should settle; the next lesson works both out.\n\nIn practice many loops still run on factory defaults. A sharp question: when was this loop last tuned, and was the valve tested first?',
+      parts: [
+        {
+          id: 'p',
+          title: 'P: reacting in proportion',
+          teach: [
+            'A PID controller combines three actions, P, I, D. Each looks at the error, the gap between setpoint and process value, in its own way.\n\nP (proportional): the output changes in proportion to the current error. The gain sets how much: the change in output is the gain times the change in error. More gain means a stronger, faster reaction.',
+          ],
+          why: [
+            'P pushes in proportion to the error: more gain is a stronger push. Push too strongly and the value overshoots the setpoint and the controller must push back.',
+          ],
+          simpler: [
+            'Think of a rubber band you pull on. The further you stretch it, the harder it pulls back. P works like that: the bigger the error, the bigger the output. The gain decides how stiff the band is.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'offset',
+          title: 'I removes the offset',
+          teach: [
+            'Pure P leaves an offset: a steady error that never goes away, because P needs some error to produce output. Too much gain makes the loop oscillate, swing up and down.\n\nI (integral): adds up the error over time and keeps pushing until the error is zero. It removes the offset. Too much I gives overshoot, the value shooting past the setpoint, and slow swinging.',
+          ],
+          why: [
+            'P needs some error to give output, so a lasting error remains. I adds up the error over time and keeps pushing until it is zero, but too much I overshoots.',
+          ],
+          simpler: [
+            'Think of the float in a cistern. The float valve only closes when the water is almost at level, so a small shortfall remains. A patient hand that turns the valve further shut until the shortfall is gone does what I does.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'windup',
+          title: 'Windup and D',
+          teach: [
+            'Integral windup: if the actuator sits at its limit for a long time, the I term keeps growing, and the loop overshoots badly afterwards. Modern controllers have anti-windup that stops the growth.\n\nD (derivative): reacts to how fast the error is changing, so it brakes before overshoot. It’s sensitive to noise on the measurement, so most industrial loops run PI, with D switched off.',
+          ],
+          why: [
+            'If the actuator is at its limit, I cannot remove the error and keeps growing. At the turn that built-up value pushes the loop past the setpoint. D brakes ahead, but also amplifies noise.',
+          ],
+          simpler: [
+            'Think of a jammed door that you push harder and harder against. It does not move, so your force keeps growing. When the door finally gives way, you fall through. That is windup: the built-up force overshoots when the blockage is gone.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'trend',
+          title: 'Behaviour on a trend',
+          teach: [
+            'On a trend: a sluggish loop crawls to setpoint over minutes without overshoot. An aggressive loop overshoots and then swings, slowly dying out. An unstable loop swings bigger and bigger.\n\nBut oscillation isn’t always tuning: a sticking valve (stiction, from static friction) gives a sawtooth on the output and square-ish steps in the process value. Check the valve before you retune.',
+          ],
+          why: [
+            'Each behaviour on a trend has a cause: tuning that is too slow, too aggressive or unstable, or a valve that sticks. A sawtooth and block steps point at the valve, not at the tuning.',
+          ],
+          simpler: [
+            'Think of a child on a swing. A soft push gives a calm movement. Pushing too hard makes the swing overshoot and then die out. Push at the wrong moment and it swings higher and higher. Sluggish, aggressive and unstable loops look like that.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A PI level loop on a buffer tank, setpoint 60%. The trend shows the level swinging between 52 and 68% every 4 minutes, with the output swinging between 20 and 80%.\n\nThe control engineer puts the loop in manual at 50%: the swinging stops, so the loop itself causes it. Next, valve test: step the output from 50 to 51%, nothing moves; to 53%, the valve jumps.\n\nThe fix is the valve (packing, the seal around the valve stem, and the positioner, which sets the valve to the controller’s signal), not new tuning.',
+          },
+          ask: ['r2', 'r3', 'c1'],
+        },
+        {
+          id: 'tuning',
+          title: 'Choosing a tuning',
+          teach: [
+            'Tuning is choosing the gain and the integral time. Engineers argue about methods: the classic Ziegler-Nichols rules aim for each swing to be a quarter of the one before, which is aggressive. Many process plants now prefer lambda tuning, where you choose how fast the loop should settle.\n\nIn practice many loops still run on factory defaults. A sharp question: when was this loop last tuned, and was the valve tested first?',
+          ],
+          why: [
+            'Tuning chooses how hard and how fast the controller reacts. Ziegler-Nichols finds the edge of stability, lambda tuning picks the desired speed itself. A valve that works badly makes any tuning worthless.',
+          ],
+          simpler: [
+            'Think of tuning a guitar. You turn a peg until the note is right. A guitar with a broken string cannot be tuned properly, however long you turn. In the same way the valve must work before you tune a loop again.',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A PI level loop on a buffer tank, setpoint 60%. The trend shows the level swinging between 52 and 68% every 4 minutes, with the output swinging between 20 and 80%.\n\nThe control engineer puts the loop in manual at 50%: the swinging stops, so the loop itself causes it. Next, valve test: step the output from 50 to 51%, nothing moves; to 53%, the valve jumps. That’s about 2 to 3% stiction.\n\nThe fix is the valve (packing, the seal around the valve stem, and the positioner, which sets the valve to the controller’s signal), not new tuning.',
-      },
       said: 'What engineers say: “Before you touch the tuning, put it in manual and step the valve. Very often it’s a sticky valve, not the PID.”',
       recall: [
         {
@@ -2346,7 +2531,12 @@ export default {
         },
         {
           q: 'The process value swings with ever larger amplitude. What is most likely?',
-          options: ['The loop is too sluggish and needs a lot more gain to catch up', 'The loop is unstable: gain or integral action is too high', 'Integral action is missing: that gives a permanent offset', 'The measurement is constantly off from the actual value'],
+          options: [
+            'The loop is too sluggish and needs a lot more gain to catch up',
+            'The loop is unstable: gain or integral action is too high',
+            'Integral action is missing: that gives a permanent offset',
+            'The measurement is constantly off from the actual value',
+          ],
           answer: 'The loop is unstable: gain or integral action is too high',
           why: 'Growing swings mean the loop over-reacts to its own corrections.',
         },
@@ -2355,6 +2545,53 @@ export default {
           options: ['A sticking valve (stiction)', 'Too little integral action', 'Noise on the sensor', 'A setpoint that is too high'],
           answer: 'A sticking valve (stiction)',
           why: 'The output builds up until the valve breaks free and jumps; then it repeats.',
+        },
+        {
+          q: 'Why do many industrial loops run as PI, with D off?',
+          options: [
+            'D removes the lasting error, which does not occur in these loops',
+            'D works in these loops in manual but not in automatic',
+            'D reacts to how fast the error changes and so amplifies noise on the measurement',
+            'D makes these loops overshoot, and operators do not want that',
+          ],
+          answer: 'D reacts to how fast the error changes and so amplifies noise on the measurement',
+          why: 'D looks at the slope of the error. Noise on the measurement has a lot of slope, so D turns it into big output jumps. That makes a restless valve, and that is why D is often off.',
+        },
+        {
+          q: 'Many process plants choose lambda tuning. What do you choose yourself with it?',
+          options: [
+            'How large the ultimate gain of the loop is',
+            'How large the lasting error of the loop may be',
+            'How fast the loop should settle',
+            'How long the dead time of the valve may be',
+          ],
+          answer: 'How fast the loop should settle',
+          why: 'With lambda tuning you choose λ, the desired settling time, yourself. The rest follows from the process: the faster you choose, the harder the controller must react.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it does.',
+          kind: 'match',
+          pairs: [
+            ['P', 'Reacts to the current error'],
+            ['I', 'Adds up the error over time'],
+            ['D', 'Reacts to how fast the error changes'],
+            ['Anti-windup', 'Stops the I term growing at the limit'],
+          ],
+          why: 'P looks at now, I at the past, D at the change and anti-windup keeps I in check when the actuator is stuck.',
+        },
+        {
+          q: 'Which pictures on a trend point to a loop that is too aggressive or unstable? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The value crawls to the setpoint over minutes',
+            'The output shows a sawtooth',
+            'The value overshoots and swings out slowly',
+            'The PV swings with a growing amplitude',
+          ],
+          answers: ['The value overshoots and swings out slowly', 'The PV swings with a growing amplitude'],
+          why: 'Overshooting with dying swings is aggressive, growing swings are unstable. Crawling is sluggish and a sawtooth points to a valve that sticks.',
         },
       ],
       situation: {
@@ -2384,51 +2621,174 @@ export default {
       pre: [
         {
           q: 'A control engineer wants to tune a temperature loop properly. What does she do first, after checking the valve?',
-          options: ['Copy the settings from a similar loop elsewhere', 'Raise the gain until the operators start to complain', 'Shorten the integral time until the loop is calm', 'Step the output in manual and record the PV'],
+          options: [
+            'Copy the settings from a similar loop elsewhere',
+            'Raise the gain until the operators start to complain',
+            'Shorten the integral time until the loop is calm',
+            'Step the output in manual and record the PV',
+          ],
           answer: 'Step the output in manual and record the PV',
           why: 'That bump test gives the process gain, dead time and time constant that the tuning rules need.',
         },
       ],
-      teach: [
-        'Tuning starts with a bump test: the loop in manual, the output stepped by a few percent, the PV recorded. Three numbers come out. Process gain: the PV change divided by the output change, both in % of range. Dead time: until the PV starts to move. Time constant: from then until it has made 63% of its final change.\n\nProcess engineering basics explains dead time and time constant; together with the gain they form a simple process model.',
-        'Lambda tuning for a PI controller: you choose λ (lambda), how fast the loop should settle, often one to three time constants and never shorter than the dead time.\n\nThen the controller gain is Kc = τ / (Kp × (λ + θ)), with τ the time constant, Kp the process gain and θ the dead time. The integral time Ti equals τ. A loop tuned this way finishes a setpoint change in about 4λ, without overshoot. Level loops on tanks need other formulas.',
-        'Ziegler–Nichols (1942) works differently: raise a P-only gain until the loop swings steadily. That ultimate gain is Ku, the swing period Pu. For PI: Kc = 0.45 × Ku and Ti = Pu / 1.2.\n\nThe settings aim for each swing to be a quarter of the last: fast, but with overshoot. And driving a live plant into steady oscillation is risky. Many practitioners call it a poor choice for production processes; it remains useful history.',
-        'The units trap. Some controllers take a proportional band instead of a gain: PB = 100 / Kc, in %, so gain 2 is a band of 50%. The integral can be set as minutes, seconds, or repeats per minute, which is 1 / Ti.\n\nCopying settings between two DCS brands without converting is a classic mistake, as is mixing up PID forms (ideal, series, parallel) once D is used.',
-        'What experts argue about: tune for setpoint changes or for disturbances, which most process loops mainly face; tight control or smooth control, as with averaging level control in Process engineering basics.\n\nMost DCSs offer an autotuner that does the bump test for you, but it still needs a working valve and a steady process during the test. A sharp question: which bump test was this tuning based on, and how fast does this loop need to be?',
+      parts: [
+        {
+          id: 'bump',
+          title: 'The bump test',
+          teach: [
+            'Tuning starts with a bump test: the loop in manual, the output stepped by a few percent, the PV recorded. Three numbers come out. Process gain: the PV change divided by the output change, both in % of range. Dead time: until the PV starts to move. Time constant: from then until it has made 63% of its final change.',
+          ],
+          why: [
+            'You put the loop in manual so the controller does not correct along: then you see purely how the process reacts to a step. That reaction gives the gain, the dead time and the time constant.',
+          ],
+          simpler: [
+            'Think of knocking on a wall to hear how hollow it is. You give a short tap and listen to what comes back. A bump test is such a tap on the process: you move the output a little and watch how the PV answers.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'lambda',
+          title: 'Lambda tuning',
+          teach: [
+            'Lambda tuning for a PI controller: you choose λ (lambda), how fast the loop should settle, often one to three time constants and never shorter than the dead time.\n\nThen the controller gain is Kc = τ / (Kp × (λ + θ)), with τ the time constant, Kp the process gain and θ the dead time. The integral time Ti equals τ. A loop tuned this way finishes a setpoint change in about 4λ, without overshoot. Level loops on tanks need other formulas.',
+          ],
+          why: [
+            'The controller takes over from the process behaviour: a larger λ gives less gain and so a slower, calmer loop. That way you decide how fast the loop settles, without overshoot.',
+          ],
+          simpler: [
+            'Think of a walk with a group. You choose the pace at which you want to arrive. A calm pace needs less effort per step and gives less chance of stumbling. With lambda tuning you likewise choose how fast the loop should be and the rest follows.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'zn',
+          title: 'Ziegler-Nichols',
+          teach: [
+            'Ziegler–Nichols (1942) works differently: raise a P-only gain until the loop swings steadily. That ultimate gain is Ku, the swing period Pu. For PI: Kc = 0.45 × Ku and Ti = Pu / 1.2.\n\nThe settings aim for each swing to be a quarter of the last: fast, but with overshoot. And driving a live plant into steady oscillation is risky. Many practitioners call it a poor choice for production processes; it remains useful history.',
+          ],
+          why: [
+            'Ziegler-Nichols finds the edge of stability and takes a fixed share of it. So you must let the loop swing, and the settings it picks then let the loop overshoot.',
+          ],
+          simpler: [
+            'Think of a diving board where you bounce until it keeps bouncing along. That is how you find the limit: just barely steady bouncing. Ziegler-Nichols does that with a controller. In a running plant you would rather not look for such a limit.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'units',
+          title: 'The units trap',
+          teach: [
+            'The units trap. Some controllers take a proportional band instead of a gain: PB = 100 / Kc, in %, so gain 2 is a band of 50%. The integral can be set as minutes, seconds, or repeats per minute, which is 1 / Ti.\n\nCopying settings between two DCS brands without converting is a classic mistake, as is mixing up PID forms (ideal, series, parallel) once D is used.',
+          ],
+          why: [
+            'Brands write the same setting differently: band or gain, minutes or seconds. If you copy the number without the unit, the loop gets a gain or time far from the intended one.',
+          ],
+          simpler: [
+            'Think of a foreign instruction with a temperature in Fahrenheit. If you read the number as Celsius, it ends up far too cold. The same number means something different in another unit, also on a controller of another brand.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'experts',
+          title: 'What experts argue about',
+          teach: [
+            'What experts argue about: tune for setpoint changes or for disturbances, which most process loops mainly face; tight control or smooth control.\n\nMost DCSs offer an autotuner that does the bump test for you, but it still needs a working valve and a steady process during the test. A sharp question: which bump test was this tuning based on, and how fast does this loop need to be?',
+          ],
+          why: [
+            'An autotuner automates the bump test, not the judgement. If the valve sticks or the process moves during the test, it measures noise and neatly works out wrong settings from it.',
+          ],
+          simpler: [
+            'Think of an autopilot on a boat. It holds the course, but only if the rudder moves freely and the wind does not just drop. An autotuner is such an aid: it takes over the work, not the judgement about the conditions.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A temperature loop, range 0–150 °C. Bump test in manual: output from 40 to 45%. The temperature starts to move after 20 seconds and settles 7.5 °C higher: 5% of range, so the process gain is 1.0. After 80 seconds it had made 63% of that rise, so the time constant is 60 seconds. The engineer chooses λ = 60 seconds for a calm loop and enters Kc = 0.75 and Ti = 60 s.',
+            ask: 'Does this fit a calm loop, and what do you expect from a setpoint change?',
+            reveal: 'Yes: Kc = 60 / (1.0 × (60 + 20)) = 0.75 and Ti equals τ. A setpoint change settles in about 240 seconds, without overshoot.\n\nIf the engineer wants it faster, a smaller λ is chosen, but never shorter than the dead time of 20 seconds.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A temperature loop, range 0–150 °C. Bump test in manual: output from 40 to 45%. The temperature starts to move after 20 seconds and settles 7.5 °C higher; it reached 63% of that rise 80 seconds after the step. The engineer wants a calm loop: λ = 60 seconds.',
-        ask: 'What are the process gain, dead time and time constant, and what PI settings does lambda tuning give?',
-        reveal: 'PV change: 7.5 / 150 = 5% of range, for a 5% output step, so Kp = 1.0. Dead time θ = 20 s. Time constant τ = 80 − 20 = 60 s.\n\nKc = 60 / (1.0 × (60 + 20)) = 0.75; Ti = 60 s. As a proportional band: 100 / 0.75 = 133%. Expect a setpoint change to settle in about 4 × 60 = 240 seconds, without overshoot.',
-      },
       said: 'What control engineers say: “Give me a clean bump first. Without gain, dead time and tau, any tuning is a guess with decimals.”',
       recall: [
         {
-          q: 'In a bump test the output goes up 4% and the PV rises by 6% of its range. What is the process gain Kp?',
-          number: 1.5,
-          tolerance: 0.02,
-          unit: '',
-          hint: 'Divide the PV change by the output change, both in % of range.',
-          why: 'Kp = 6 / 4 = 1.5.',
+          q: 'Why do you do a bump test with the loop in manual and not in automatic?',
+          options: [
+            'In automatic the output may not be changed',
+            'In manual the PV measurement is more accurate than in automatic',
+            'In automatic a bump test takes too long for the operators',
+            'In automatic the controller corrects along, so you do not see the process react cleanly',
+          ],
+          answer: 'In automatic the controller corrects along, so you do not see the process react cleanly',
+          why: 'A bump test measures how the process itself reacts to an output step. If the controller corrects along, you measure a mix of process and controller, and gain and times are wrong.',
         },
         {
           q: 'An engineer retunes a PI loop by lambda tuning and raises λ, with the process numbers unchanged. What happens?',
-          options: ['Kc rises and the loop settles faster', 'Kc falls and the loop settles slower', 'Kc stays the same and the loop settles slower', 'Kc falls, but the loop settles faster'],
+          options: [
+            'Kc rises and the loop settles faster',
+            'Kc falls and the loop settles slower',
+            'Kc stays the same and the loop settles slower',
+            'Kc falls, but the loop settles faster',
+          ],
           answer: 'Kc falls and the loop settles slower',
           why: 'Kc = τ / (Kp × (λ + θ)): a larger λ makes Kc smaller, and the loop settles in about 4λ, so slower. Ti stays equal to τ.',
         },
         {
-          q: 'A controller is set with a proportional band of 50%. What gain is that?',
-          options: ['A gain of 0.5', 'A gain of 5', 'A gain of 50', 'A gain of 2'],
-          answer: 'A gain of 2',
-          why: 'Gain = 100 / PB = 100 / 50 = 2.',
+          q: 'Someone copies the settings of a controller from one DCS brand into another, without converting. What can go wrong?',
+          options: [
+            'One brand works with a gain and the other with a proportional band, so the same number means something different',
+            'The controller does not take over the settings because the brands do not work together',
+            'The dead time of the process changes because the DCS brand is different',
+            'The sensor measures a different process value because the brand is different',
+          ],
+          answer: 'One brand works with a gain and the other with a proportional band, so the same number means something different',
+          why: 'One brand writes the setting as a gain, another as a proportional band, and times in minutes, seconds or repeats per minute. The same number then gives a very different loop.',
         },
         {
           q: 'What is the main caveat of the Ziegler–Nichols ultimate gain method on a running plant?',
-          options: ['It forces steady swinging and gives aggressive settings', 'It is meant for level loops, such as those on buffer tanks', 'It needs a full dynamic model of the whole plant before use', 'It ignores the process gain of the loop entirely, unlike lambda'],
+          options: [
+            'It forces steady swinging and gives aggressive settings',
+            'It is meant for level loops, such as those on buffer tanks',
+            'It needs a full dynamic model of the whole plant before use',
+            'It ignores the process gain of the loop entirely, unlike lambda',
+          ],
           answer: 'It forces steady swinging and gives aggressive settings',
           why: 'Finding Ku means making the loop oscillate on purpose, and the rules aim for quarter-amplitude decay, which overshoots.',
+        },
+        {
+          q: 'A DCS autotuner does the bump test for you. What does it still need to give good settings?',
+          options: [
+            'A working valve and a steady process during the test',
+            'The settings of a comparable loop in another plant',
+            'An operator who adjusts the output by hand during the test',
+            'A gain high enough to make the loop swing',
+          ],
+          answer: 'A working valve and a steady process during the test',
+          why: 'The autotuner automates the test, not the judgement. If the valve sticks or the process moves during the test, it measures that too and works out tidy but wrong settings from it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each number from a bump test to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Process gain', 'PV change divided by output change'],
+            ['Dead time', 'The time until the PV starts to move'],
+            ['Time constant', 'The time from then until 63% of the final change'],
+            ['Proportional band', 'A way to write the gain, as 100 divided by Kc'],
+          ],
+          why: 'The bump test gives gain, dead time and time constant. The proportional band is not a test result but another way to write the gain.',
+        },
+        {
+          q: 'Put the steps of tuning with lambda tuning in order.',
+          kind: 'order',
+          items: [
+            'Check the valve',
+            'Put the loop in manual and give the output a step',
+            'Read the dead time and time constant from the PV',
+            'Choose λ and work out Kc and Ti',
+          ],
+          why: 'First the valve, because a sticking valve spoils any test. Then the step, then reading, and only then choosing λ and working it out.',
         },
       ],
       situation: {
@@ -2458,51 +2818,176 @@ export default {
       pre: [
         {
           q: 'A loop keeps oscillating even after you put it in manual with a fixed output. What does that tell you?',
-          options: ['The tuning is too aggressive for this loop', 'The valve is sticking and jumps in steps', 'The swing comes from outside this loop', 'The dead time in the loop is too long for this controller'],
+          options: [
+            'The tuning is too aggressive for this loop',
+            'The valve is sticking and jumps in steps',
+            'The swing comes from outside this loop',
+            'The dead time in the loop is too long for this controller',
+          ],
           answer: 'The swing comes from outside this loop',
           why: 'In manual this loop no longer acts, so what still swings is pushed in from elsewhere.',
         },
       ],
-      teach: [
-        'A plant has hundreds of loops and nobody can tune them all. A loop audit ranks them on a few numbers from the historian, the database that stores every measurement over time: share of time in normal mode, time with the output stuck at 0 or 100%, oscillation, the spread of the error, and valve travel and reversals.\n\nMany DCS suppliers sell control performance monitoring software that does this daily. Process engineering basics quotes the big survey of how many loops run in manual.',
-        'Then rank by value, not by count. Loops on the bottleneck, loops that set a quality variable such as dryer moisture, and loops that steer energy come first.\n\nLess variation pays when it lets you move the setpoint closer to a limit: squeeze and shift, in Process engineering basics. Ten loops fixed where the money is beat a hundred tuned at random.',
-        'Diagnose from the pattern. Still swinging in manual: a disturbance or another loop. Swinging only in auto: tuning or stiction. Many loops in one area swinging with the same period: one source spreading; find the loop that starts first.\n\nValve sizing shows in the data too: a valve that only ever works between 5 and 15% open is probably oversized and controls coarsely; one often at 100% is probably too small.',
-        'Sometimes the structure, not the tuning, is the problem. A long dead time compared with the time constant means slow tuning or dead-time compensation, such as a Smith predictor, a model that predicts the delayed effect. A big disturbance you can measure calls for feedforward; a fast inner disturbance for cascade; several interacting loops for MPC (model predictive control).\n\nProcess engineering basics explains cascade, ratio and feedforward; here you learn to spot when one is needed.',
-        'Fixes decay. A one-off tuning blitz looks good for months, then valves wear, products change and loops go back to manual. What lasts: a loop health KPI, such as the share of key loops in normal mode, reviewed monthly; an owner, usually a control engineer; valve work planned in the CMMS, the maintenance system.\n\nA sharp question: who owns loop performance after the project, and which number do they look at every month?',
+      parts: [
+        {
+          id: 'rank',
+          title: 'Ranking loops on numbers',
+          teach: [
+            'A plant has hundreds of loops and nobody can tune them all. A loop audit ranks them on a few numbers from the historian, the database that stores every measurement over time: share of time in normal mode, time with the output stuck at 0 or 100%, oscillation, the spread of the error, and valve travel and reversals.\n\nMany DCS suppliers sell control performance monitoring software that does this daily.',
+          ],
+          why: [
+            'Nobody checks hundreds of loops by hand, so you let the historian look: who is in manual, sits at a limit or swings. Those numbers sort the work.',
+          ],
+          simpler: [
+            'Think of an emergency room. Not everybody can be helped at the same time, so a nurse quickly looks at a few signs and decides who needs help most urgently. A loop audit does that with a few numbers from the historian.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'value',
+          title: 'Ranking by value',
+          teach: [
+            'Then rank by value, not by count. Loops on the bottleneck, loops that set a quality variable such as dryer moisture, and loops that steer energy come first.\n\nLess variation pays when it lets you move the setpoint closer to a limit: squeeze and shift. Ten loops fixed where the money is beat a hundred tuned at random.',
+          ],
+          why: [
+            'Time and money are limited, so the order counts: loops that steer the bottleneck, quality or energy return the most per repair. Less variation lets the setpoint move closer to a limit.',
+          ],
+          simpler: [
+            'Think of weeding a large garden. You do not start at the corner nobody sees, but at the path and the vegetable bed. That pays most. In the same way you start with loops that earn money: the bottleneck, the quality and the energy.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'patterns',
+          title: 'Reading the pattern',
+          teach: [
+            'Diagnose from the pattern. Still swinging in manual: a disturbance or another loop. Swinging only in auto: tuning or stiction. Many loops in one area swinging with the same period: one source spreading; find the loop that starts first.\n\nValve sizing shows in the data too: a valve that only ever works between 5 and 15% open is probably oversized and controls coarsely; one often at 100% is probably too small.',
+          ],
+          why: [
+            'The pattern points at the cause: if a loop still swings in manual, it comes from outside; if it swings in automatic only, it sits in the loop. One shared period points at one source.',
+          ],
+          simpler: [
+            'Think of ripples in a pond. If you see the same waves everywhere, a stone fell in somewhere, and you look for where they begin. It is the same with many loops swinging with the same period: you look for the source that starts first.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'structure',
+          title: 'When the structure is the problem',
+          teach: [
+            'Sometimes the structure, not the tuning, is the problem. A long dead time compared with the time constant means slow tuning or dead-time compensation, such as a Smith predictor, a model that predicts the delayed effect. A big disturbance you can measure calls for feedforward; a fast inner disturbance for cascade; several interacting loops for MPC (model predictive control).',
+          ],
+          why: [
+            'A long dead time or a big measurable disturbance is not solved by tuning. Then you change the structure: a model that predicts the delay, feedforward or cascade.',
+          ],
+          simpler: [
+            'Think of an umbrella. You take it when you see the clouds coming, not when you are already wet. Feedforward does the same with a disturbance you can measure: the controller acts before the PV moves.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'lasting',
+          title: 'Making it last',
+          teach: [
+            'Fixes decay. A one-off tuning blitz looks good for months, then valves wear, products change and loops go back to manual. What lasts: a loop health KPI, such as the share of key loops in normal mode, reviewed monthly; an owner, usually a control engineer; valve work planned in the CMMS, the maintenance system.\n\nA sharp question: who owns loop performance after the project, and which number do they look at every month?',
+          ],
+          why: [
+            'A loop is not a one-off repair: valves wear and products change. What keeps working is a number somebody reviews monthly, an owner and planned valve work.',
+          ],
+          simpler: [
+            'Think of a garage you tidy up thoroughly. After months everything lies everywhere again, unless somebody is in charge and there is a fixed place for everything. A loop improvement also only stays with an owner and a number somebody reviews.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'An audit of 240 loops at a dairy powder plant: 58 in manual, 24% of the loops. Of the loops, 31 sit at a limit more than 30% of the time and 44 oscillate. Top of the value ranking is the dryer’s outlet moisture: spec at most 4.0%, standard deviation 0.4%, run at 2.8% to keep three standard deviations of margin. Tuning plus a valve repair halves the standard deviation to 0.2%, and the setpoint can then go to 3.4%.',
+            ask: 'Why do you tackle the dryer first and not the loops in manual, and what does it yield?',
+            reveal: 'The setpoint goes from 2.8 to 3.4%: 0.6 percentage points more moisture, sold as powder at powder prices. At 10 tonnes an hour that is roughly 60 kg an hour of extra saleable product.\n\nThe 58 loops in manual come second: they are a symptom, the dryer is the money.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'An audit of 240 loops at a dairy powder plant: 58 in manual, 31 saturated more than 30% of the time, 44 oscillating. Top of the value ranking is the dryer’s outlet moisture: spec at most 4.0%, standard deviation 0.4%, run at 2.8% to keep three standard deviations of margin, as in squeeze and shift (Process engineering basics). Tuning plus a valve repair could halve the standard deviation.',
-        ask: 'What share of loops is in manual, and where can the moisture setpoint go if the spread halves and the margin stays three standard deviations?',
-        reveal: 'In manual: 58 / 240 = 24%.\n\nNew spread 0.2%, so setpoint 4.0 − 3 × 0.2 = 3.4%: 0.6 percentage points more moisture, sold as powder at powder prices. At 10 tonnes an hour that is roughly 60 kg an hour of extra saleable product. The 58 loops in manual come second: they are a symptom, the dryer is the money.',
-      },
       said: 'What control engineers say: “Don’t bring me a list of 240 loops. Bring me the ten that cost money, with their trends.”',
       recall: [
         {
-          q: 'A loop audit finds 75 of 300 loops in manual. What share is that, in %?',
-          number: 25,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the loops in manual by all loops in the audit.',
-          why: '75 / 300 = 25%.',
+          q: 'Why does a loop audit look at the share of time a loop is in normal mode?',
+          options: [
+            'A loop in manual no longer controls, so the more often in manual, the less the loop contributes',
+            'A loop in normal mode uses more energy than a loop in manual',
+            'A loop in normal mode must be maintained more often than a loop in manual',
+            'A loop in normal mode is less safe than a loop in manual',
+          ],
+          answer: 'A loop in manual no longer controls, so the more often in manual, the less the loop contributes',
+          why: 'In manual the controller no longer corrects and the operator holds the valve position. A loop often in manual therefore leaves disturbances unguarded, and that shows in this number.',
         },
         {
-          q: 'A dryer’s outlet moisture has a maximum spec. Tuning and a valve repair halve the standard deviation. What is the value of that?',
-          options: ['The setpoint can move closer to the spec limit, with the same margin in standard deviations', 'The setpoint can move farther from the limit, to be safer', 'The setpoint stays where it is; a smaller standard deviation saves nothing', 'The setpoint can go right on the spec limit, with no margin left'],
-          answer: 'The setpoint can move closer to the spec limit, with the same margin in standard deviations',
-          why: 'Less variation lets you move the setpoint toward the limit while keeping the same margin of standard deviations: squeeze and shift. For a dryer that means more moisture sold as product.',
+          q: 'An audit finds many loops with poor numbers. Which do you tackle first?',
+          options: [
+            'The loops on the bottleneck, on a quality variable and on energy',
+            'The loops that give the most alarms on the operator screen',
+            'The loops with the oldest controllers in the plant',
+            'The loops that are easiest to tune again',
+          ],
+          answer: 'The loops on the bottleneck, on a quality variable and on energy',
+          why: 'Per repair a loop that steers the bottleneck, quality or energy returns the most. Ranking by value, not by count or ease, puts the work in the right order.',
         },
         {
           q: 'Many loops in one area swing with the same period. What do you look for first?',
-          options: ['The loop with the most alarms on the operator’s overview screen', 'A new tuning for the loops in that area', 'One source spreading it: the loop that starts first', 'The oldest control valve anywhere in that part of the plant'],
+          options: [
+            'The loop with the most alarms on the operator’s overview screen',
+            'A new tuning for the loops in that area',
+            'One source spreading it: the loop that starts first',
+            'The oldest control valve anywhere in that part of the plant',
+          ],
           answer: 'One source spreading it: the loop that starts first',
           why: 'A shared period points to one root, often a loop or a sticking valve, whose swing spreads to the others.',
         },
         {
           q: 'In a loop audit, which situation calls for feedforward rather than retuning the loop?',
-          options: ['A valve that sticks and then jumps', 'A big disturbance you can measure early', 'A loop that has been in manual since last year', 'A loop with a long dead time compared to its time constant'],
+          options: [
+            'A valve that sticks and then jumps',
+            'A big disturbance you can measure early',
+            'A loop that has been in manual since last year',
+            'A loop with a long dead time compared to its time constant',
+          ],
           answer: 'A big disturbance you can measure early',
           why: 'Feedforward corrects for a measured disturbance before the PV moves; feedback alone can only react after.',
+        },
+        {
+          q: 'A tuning blitz looks good for months, and then loops go back to manual. What keeps the improvement?',
+          options: [
+            'A new, even heavier tuning blitz next year',
+            'A loop health KPI, an owner and planned valve work',
+            'Asking operators to leave the loops in automatic',
+            'A new version of the controller with an autotuner',
+          ],
+          answer: 'A loop health KPI, an owner and planned valve work',
+          why: 'Valves wear and products change, so a one-off action decays. What lasts is a number somebody reviews monthly, an owner who steers on it and valve work that is planned.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each pattern in the data to the likely diagnosis.',
+          kind: 'match',
+          pairs: [
+            ['Still swings in manual', 'A disturbance or another loop'],
+            ['Swings in automatic only', 'The tuning or a sticking valve'],
+            ['Valve works between 5 and 15% open', 'Probably oversized and controls coarsely'],
+            ['Valve is often at 100%', 'Probably too small'],
+          ],
+          why: 'Swinging in manual points outside the loop, in automatic at the loop itself. A valve that opens little is too large, one often fully open too small.',
+        },
+        {
+          q: 'Which measures keep an improvement in loop performance lasting for the long term? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A loop health KPI that is reviewed monthly',
+            'An owner for loop performance',
+            'A one-off tuning blitz by an outside party',
+            'Valve work planned in the maintenance system',
+            'Asking operators not to put loops in manual',
+          ],
+          answers: ['A loop health KPI that is reviewed monthly', 'An owner for loop performance', 'Valve work planned in the maintenance system'],
+          why: 'A KPI, an owner and planned valve work keep working. A one-off action decays and a request to operators does not solve why loops go to manual.',
         },
       ],
       situation: {
