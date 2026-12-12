@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.836 --> 00:00:02.856
+A team works items across a board.
+
+2
+00:00:03.579 --> 00:00:07.921
+Here it is about the promise you make a customer, and how you steer on it every day.
+
+3
+00:00:09.236 --> 00:00:13.648
+A service level expectation is, by the Kanban Guide, an expectation.
+
+4
+00:00:14.349 --> 00:00:17.147
+It says how long an item takes, with a probability,
+
+5
+00:00:17.263 --> 00:00:19.585
+say eighty-five percent within eight days.
+
+6
+00:00:20.630 --> 00:00:23.010
+You take it from your own data with a percentile.
+
+7
+00:00:23.708 --> 00:00:26.228
+The eighty-fifth percentile of cycle times is the
+
+8
+00:00:26.274 --> 00:00:28.805
+time within which eighty-five percent were done.
+
+9
+00:00:29.743 --> 00:00:31.983
+That tells a customer more than an average.
+
+10
+00:00:33.277 --> 00:00:36.342
+With the SLE you steer daily on work item age.
+
+11
+00:00:37.021 --> 00:00:40.899
+If an item nears the limit, say seven of eight days, discuss it now.
+
+12
+00:00:41.925 --> 00:00:43.492
+Similar to a control chart,
+
+13
+00:00:43.597 --> 00:00:47.219
+where you step in before the product falls outside specification.
+
+14
+00:00:48.214 --> 00:00:52.974
+A cumulative flow diagram shows the items per step per day as stacked bands.
+
+15
+00:00:53.737 --> 00:00:55.966
+A band getting thicker is your bottleneck.
+
+16
+00:00:56.971 --> 00:01:00.605
+If arrivals and done drift apart, work in progress is growing.
+
+17
+00:01:01.614 --> 00:01:04.029
+That touches on conservation of flow.
+
+18
+00:01:04.716 --> 00:01:08.896
+What starts must on average also finish, a condition for Little's law.
+
+19
+00:01:10.175 --> 00:01:13.809
+Utilisation is the share of time people or machines are busy.
+
+20
+00:01:14.531 --> 00:01:17.468
+In the simplest queueing model waiting time shoots up.
+
+21
+00:01:18.218 --> 00:01:21.051
+At eighty percent utilisation the factor is four,
+
+22
+00:01:21.179 --> 00:01:23.640
+at ninety nine and at ninety-five nineteen.
+
+23
+00:01:24.600 --> 00:01:26.585
+Those numbers hold only for that model,
+
+24
+00:01:26.702 --> 00:01:29.349
+but Donald Reinertsen showed product development
+
+25
+00:01:29.430 --> 00:01:31.961
+at high utilisation gets stuck in queues.
+
+26
+00:01:33.033 --> 00:01:36.458
+A team at a hundred percent has no room for the unexpected.
+
+27
+00:01:37.509 --> 00:01:41.445
+As a Lean consultant you know this as the reason for buffers and heijunka,
+
+28
+00:01:41.619 --> 00:01:44.173
+though knowledge work varies far more than on a line.
+
+29
+00:01:45.140 --> 00:01:48.565
+Experts argue whether to plan well below a hundred percent,
+
+30
+00:01:48.786 --> 00:01:51.062
+or reduce variation with smaller work.
+
+31
+00:01:51.784 --> 00:01:53.433
+Ask your team what your SLE is.
+
+32
+00:01:54.809 --> 00:01:58.954
+A machine-software team at a sorting-machine maker finished twenty items,
+
+33
+00:01:59.174 --> 00:02:01.043
+on average in eight working days.
+
+34
+00:02:01.782 --> 00:02:03.396
+But what can the customer count on?
+
+35
+00:02:04.383 --> 00:02:06.264
+Sort the times from short to long.
+
+36
+00:02:06.920 --> 00:02:09.892
+The seventeenth item of the twenty took eleven days,
+
+37
+00:02:10.055 --> 00:02:14.142
+so the SLE becomes eighty-five percent within eleven working days.
+
+38
+00:02:15.189 --> 00:02:19.380
+One item has been nine days in testing on the machine, near that limit.
+
+39
+00:02:20.112 --> 00:02:21.180
+Discuss it today.
+
+40
+00:02:21.901 --> 00:02:23.689
+What holds it up, can someone help?
+
+41
+00:02:24.746 --> 00:02:28.391
+Look at the tail too, fourteen, eighteen and twenty-five days.
+
+42
+00:02:29.155 --> 00:02:30.130
+What did those share?
+
+43
+00:02:30.822 --> 00:02:32.830
+That is often the real improvement.

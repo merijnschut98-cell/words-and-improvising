@@ -1,0 +1,209 @@
+WEBVTT
+
+1
+00:00:00.833 --> 00:00:02.760
+IT used to have two camps.
+
+2
+00:00:03.529 --> 00:00:07.441
+Developers built software, and operators kept the systems running.
+
+3
+00:00:08.455 --> 00:00:11.252
+One side wanted fast change, the other calm.
+
+4
+00:00:11.902 --> 00:00:13.609
+Code was thrown over the wall.
+
+5
+00:00:14.553 --> 00:00:16.155
+DevOps removes that wall.
+
+6
+00:00:16.798 --> 00:00:20.547
+It is one team that builds and runs, and automates what recurs.
+
+7
+00:00:21.628 --> 00:00:24.101
+The word appeared around two thousand and nine,
+
+8
+00:00:24.229 --> 00:00:27.898
+when Patrick Debois organised the first DevOpsDays in Ghent.
+
+9
+00:00:29.253 --> 00:00:32.620
+The heart of DevOps is the pipeline, an automated conveyor.
+
+10
+00:00:33.354 --> 00:00:36.848
+Every change goes through the same steps, from developer to user.
+
+11
+00:00:37.885 --> 00:00:40.706
+It starts with version control, usually Git.
+
+12
+00:00:41.478 --> 00:00:44.938
+It keeps every version of the code and shows who changed what.
+
+13
+00:00:46.044 --> 00:00:50.665
+Saving a change is a commit, a small package of changes with a short explanation.
+
+14
+00:00:51.963 --> 00:00:54.529
+After a commit the pipeline starts itself.
+
+15
+00:00:55.214 --> 00:00:56.445
+Step one is the build.
+
+16
+00:00:57.211 --> 00:00:59.533
+The code becomes something a computer can run.
+
+17
+00:01:00.510 --> 00:01:01.230
+Step two.
+
+18
+00:01:01.948 --> 00:01:05.036
+Automated tests check that everything still works.
+
+19
+00:01:06.186 --> 00:01:06.976
+Step three.
+
+20
+00:01:07.621 --> 00:01:11.986
+The result is stored as an artefact, a fixed package that no longer changes.
+
+21
+00:01:13.043 --> 00:01:13.809
+Step four.
+
+22
+00:01:14.497 --> 00:01:19.420
+The artefact is installed on a test environment, and later on the real systems.
+
+23
+00:01:20.509 --> 00:01:25.560
+If a step fails, like a red test, the conveyor stops and the team is told at once.
+
+24
+00:01:26.918 --> 00:01:29.565
+For a Lean consultant this is a familiar picture.
+
+25
+00:01:30.315 --> 00:01:33.136
+A pipeline works like standard work for software,
+
+26
+00:01:33.311 --> 00:01:35.668
+with the same route and a predictable outcome.
+
+27
+00:01:36.643 --> 00:01:38.280
+Stopping at a fault is jidoka,
+
+28
+00:01:38.396 --> 00:01:42.076
+the Toyota idea that a machine stops as soon as something goes wrong.
+
+29
+00:01:42.755 --> 00:01:44.717
+That way you pass on no faults.
+
+30
+00:01:45.772 --> 00:01:47.757
+Small commits are like small batches.
+
+31
+00:01:48.512 --> 00:01:52.111
+There is less work in between, and you see sooner what goes wrong.
+
+32
+00:01:53.102 --> 00:01:56.005
+In proposals this is often called CI/CD,
+
+33
+00:01:56.121 --> 00:01:58.942
+continuous integration and continuous delivery.
+
+34
+00:01:59.670 --> 00:02:01.388
+Those come in the next lessons.
+
+35
+00:02:02.469 --> 00:02:04.977
+In factories you hear that DevOps is not for them,
+
+36
+00:02:05.174 --> 00:02:06.974
+because they are no software company.
+
+37
+00:02:07.633 --> 00:02:11.139
+But the MES tracks orders and production on the floor,
+
+38
+00:02:11.325 --> 00:02:15.261
+and the label software and the links with the ERP keep changing too.
+
+39
+00:02:16.217 --> 00:02:19.561
+The sharp question is how a change reaches the floor today,
+
+40
+00:02:19.804 --> 00:02:21.766
+and which steps are done by hand.
+
+41
+00:02:22.489 --> 00:02:25.066
+Every manual step brings errors and waiting.
+
+42
+00:02:26.385 --> 00:02:30.704
+In an example, a dairy plant has its supplier change the label software,
+
+43
+00:02:30.878 --> 00:02:33.096
+so that the best-before date gets larger.
+
+44
+00:02:34.131 --> 00:02:38.287
+At nine o'clock the developer makes a commit with the note larger date on label.
+
+45
+00:02:38.972 --> 00:02:42.919
+A minute later the pipeline starts, and the build takes three minutes.
+
+46
+00:02:43.969 --> 00:02:46.825
+The automated tests take eight minutes and check among
+
+47
+00:02:46.883 --> 00:02:49.843
+other things that the date is still in the right format.
+
+48
+00:02:50.935 --> 00:02:54.650
+At twelve past nine artefact four point seven point one is stored.
+
+49
+00:02:55.396 --> 00:02:58.380
+At quarter past nine it is on the test environment,
+
+50
+00:02:58.496 --> 00:03:00.980
+where the quality department prints a test label.
+
+51
+00:03:01.943 --> 00:03:05.612
+In total it takes fifteen minutes from commit to test environment,
+
+52
+00:03:05.775 --> 00:03:07.493
+without a single manual step.

@@ -1,0 +1,217 @@
+WEBVTT
+
+1
+00:00:00.836 --> 00:00:05.491
+A line is a row of stations, workplaces that each do one fixed part of the work.
+
+2
+00:00:06.218 --> 00:00:07.936
+The product passes them in order.
+
+3
+00:00:08.953 --> 00:00:12.646
+How is such a line set up, and what happens when one station stops?
+
+4
+00:00:14.009 --> 00:00:17.527
+In a paced line everything moves at a fixed rhythm, the takt.
+
+5
+00:00:18.306 --> 00:00:20.059
+That is the time you have per product,
+
+6
+00:00:20.106 --> 00:00:23.763
+for example 60 seconds if the customer needs 60 an hour.
+
+7
+00:00:24.479 --> 00:00:28.470
+A conveyor moves the product on and every station must finish in time.
+
+8
+00:00:29.101 --> 00:00:30.877
+This is how car assembly works.
+
+9
+00:00:31.938 --> 00:00:36.292
+In an unpaced line each station passes its product on when it is done.
+
+10
+00:00:36.963 --> 00:00:40.840
+Usually that is on pallets, flat carriers the product lies on,
+
+11
+00:00:40.991 --> 00:00:42.732
+over a belt that keeps running.
+
+12
+00:00:43.414 --> 00:00:45.701
+There are small queues between the stations.
+
+13
+00:00:46.776 --> 00:00:50.015
+A cell is a compact group of machines, often in a U shape,
+
+14
+00:00:50.166 --> 00:00:52.743
+with one to a few operators who walk with the work.
+
+15
+00:00:53.456 --> 00:00:58.378
+Cells suit smaller numbers and many variants, paced lines high and stable volumes.
+
+16
+00:00:59.797 --> 00:01:04.569
+A free assembly line has four stations of about 40 seconds a product each.
+
+17
+00:01:05.287 --> 00:01:07.365
+Station 3 is a press-fit unit,
+
+18
+00:01:07.527 --> 00:01:10.813
+a small press that drives a bearing tightly into a housing.
+
+19
+00:01:11.523 --> 00:01:15.435
+It jams a few times per shift, each time for about 4 minutes.
+
+20
+00:01:16.152 --> 00:01:19.031
+Between the stations there is room for 1 product.
+
+21
+00:01:20.090 --> 00:01:23.399
+A hard-linked line has stations without buffers between them.
+
+22
+00:01:24.069 --> 00:01:28.329
+On the floor you see one stack light go red and the rest go yellow, waiting.
+
+23
+00:01:29.045 --> 00:01:33.596
+Within a minute or two stations 1 and 2 stand still and station 4 waits.
+
+24
+00:01:34.611 --> 00:01:37.397
+The team wants to speed up stations 1 and 2.
+
+25
+00:01:38.082 --> 00:01:39.069
+That helps nothing.
+
+26
+00:01:39.809 --> 00:01:43.443
+They are blocked, they cannot pass their product on to station 3.
+
+27
+00:01:44.404 --> 00:01:48.560
+At each station ask what happens here when the station next to it stops.
+
+28
+00:01:49.348 --> 00:01:53.329
+If the answer is that everything stops, the availabilities multiply.
+
+29
+00:01:54.096 --> 00:01:57.265
+Availability is the share of time a station can run.
+
+30
+00:01:57.953 --> 00:02:02.562
+Eight stations at 95% give about 66% for the line.
+
+31
+00:02:03.557 --> 00:02:06.332
+A buffer is a small queue between two stations.
+
+32
+00:02:07.092 --> 00:02:10.760
+When a station stops, the buffer before it takes what still arrives.
+
+33
+00:02:11.498 --> 00:02:14.273
+The buffer after it keeps the next station going.
+
+34
+00:02:14.979 --> 00:02:18.032
+Here that is about 6 places before and 6 after,
+
+35
+00:02:18.160 --> 00:02:21.039
+for a stop of 4 minutes and 40 seconds a product.
+
+36
+00:02:22.093 --> 00:02:24.473
+Size a buffer on the stop you want to bridge.
+
+37
+00:02:25.164 --> 00:02:29.703
+A stop of 3 minutes at a cycle of 30 seconds needs room for 6 pieces.
+
+38
+00:02:30.438 --> 00:02:34.978
+Buffers cost space and stock and they hide problems, so place them deliberately.
+
+39
+00:02:35.664 --> 00:02:37.916
+Production wants big buffers for output,
+
+40
+00:02:38.056 --> 00:02:41.005
+improvers want small ones so problems stay visible.
+
+41
+00:02:41.973 --> 00:02:43.691
+Then tackle the stops themselves,
+
+42
+00:02:43.807 --> 00:02:46.709
+because buffers absorb stops and do not remove them.
+
+43
+00:02:47.369 --> 00:02:50.364
+And check whether station 3 is also the slowest,
+
+44
+00:02:50.457 --> 00:02:52.686
+because then it needs the most protection.
+
+45
+00:02:53.974 --> 00:02:55.263
+Where do you inspect on a line?
+
+46
+00:02:55.962 --> 00:02:59.538
+Right after the step that carries the risk, so you learn fast.
+
+47
+00:03:00.592 --> 00:03:03.912
+Also inspect before an expensive or irreversible step,
+
+48
+00:03:04.121 --> 00:03:06.257
+like painting or welding a housing shut.
+
+49
+00:03:07.033 --> 00:03:11.201
+You stop a faulty product before you put more value into it or close it for good.
+
+50
+00:03:12.240 --> 00:03:14.028
+And inspect before the bottleneck,
+
+51
+00:03:14.179 --> 00:03:17.279
+the slowest station that sets the output of the whole line.
+
+52
+00:03:17.954 --> 00:03:21.158
+Then that station never wastes time on a faulty product.
+
+53
+00:03:22.231 --> 00:03:25.111
+An end test also catches faults, but late.
+
+54
+00:03:25.900 --> 00:03:27.781
+By then all the work is already in.

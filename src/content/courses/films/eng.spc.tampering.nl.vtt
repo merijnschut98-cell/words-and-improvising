@@ -1,0 +1,241 @@
+WEBVTT
+
+1
+00:00:00.829 --> 00:00:03.453
+Een operator meet elke as die van de machine komt,
+
+2
+00:00:03.697 --> 00:00:06.042
+en verzet de correctie als er een afwijking is.
+
+3
+00:00:06.710 --> 00:00:07.859
+Met de beste bedoelingen.
+
+4
+00:00:08.518 --> 00:00:10.898
+Wat doet dat met de spreiding, en wat kun je beter doen?
+
+5
+00:00:12.208 --> 00:00:16.109
+Overbijsturen is een stabiel proces bijstellen op toevallige variatie.
+
+6
+00:00:16.802 --> 00:00:18.846
+Na elk onderdeel verzet de operator de
+
+7
+00:00:18.892 --> 00:00:21.040
+instelling met de afwijking van dat onderdeel.
+
+8
+00:00:22.009 --> 00:00:24.447
+Maar elke afwijking is vooral toevallige ruis.
+
+9
+00:00:25.136 --> 00:00:28.119
+Wie daarop corrigeert, zet er een tweede ruis bovenop.
+
+10
+00:00:28.759 --> 00:00:31.511
+Dat is overbijsturen (tampering), in het Engels tampering.
+
+11
+00:00:32.501 --> 00:00:34.904
+Op de kaart zie je een zigzag van stuk tot stuk.
+
+12
+00:00:35.593 --> 00:00:37.671
+En er is meer spreiding dan de meetstudie verklaart.
+
+13
+00:00:38.674 --> 00:00:40.938
+Operators doen het met de beste bedoelingen,
+
+14
+00:00:41.216 --> 00:00:45.593
+zeker bij een krappe tolerantie en een digitale uitlezing met drie decimalen.
+
+15
+00:00:46.256 --> 00:00:48.740
+Zoals de slijper die zegt dat hij hem op nominaal houdt.
+
+16
+00:00:50.039 --> 00:00:51.885
+Het trechterexperiment (funnel experiment) laat het zien.
+
+17
+00:00:52.597 --> 00:00:55.569
+Statisticus Lloyd Nelson bedacht het, en W.
+
+18
+00:00:56.248 --> 00:01:00.985
+Edwards Deming maakte het bekend in zijn boek Out of the Crisis uit 1986.
+
+19
+00:01:01.723 --> 00:01:03.615
+Knikkers vallen door een trechter op een doel.
+
+20
+00:01:04.561 --> 00:01:07.505
+Blijft de trechter stil, dan landen ze in een wolk rond het doel.
+
+21
+00:01:08.125 --> 00:01:09.356
+Dat is de gewone spreiding.
+
+22
+00:01:10.315 --> 00:01:13.810
+Verzet je de trechter na elke worp om de laatste misser te corrigeren,
+
+23
+00:01:14.054 --> 00:01:17.026
+dan stijgt de standaardafwijking met zo’n 41 procent.
+
+24
+00:01:18.012 --> 00:01:21.100
+De variantie, sigma in het kwadraat, verdubbelt.
+
+25
+00:01:21.786 --> 00:01:24.259
+Dat doet ook de operator die na elk stuk bijstelt.
+
+26
+00:01:25.294 --> 00:01:27.755
+Andere regels in het experiment zijn nog erger.
+
+27
+00:01:28.394 --> 00:01:32.214
+Hang je de trechter boven de laatste landingsplek, dan dwaalt het patroon weg.
+
+28
+00:01:33.526 --> 00:01:35.685
+De regel is alleen bijstellen op een signaal.
+
+29
+00:01:36.391 --> 00:01:39.363
+Een regelkaart vertelt je wanneer een verschuiving echt is.
+
+30
+00:01:40.018 --> 00:01:42.119
+Tussen signalen laat je de machine met rust.
+
+31
+00:01:43.092 --> 00:01:47.005
+Voor bekend verloop, zoals slijtage van gereedschap of slijpschijf,
+
+32
+00:01:47.260 --> 00:01:48.967
+plan je slijtagecompensatie (wear compensation).
+
+33
+00:01:49.645 --> 00:01:51.851
+Een vaste correctie na een vast aantal stuks,
+
+34
+00:01:52.141 --> 00:01:55.101
+of bijstellen als het gemiddelde een afgesproken lijn passeert.
+
+35
+00:01:55.794 --> 00:01:59.219
+Zo vang je het voorspelbare deel op zonder achter ruis aan te jagen.
+
+36
+00:02:00.192 --> 00:02:01.864
+Zo wordt de afspraak voor de slijper.
+
+37
+00:02:02.506 --> 00:02:03.354
+Niet bijstellen,
+
+38
+00:02:03.598 --> 00:02:05.362
+tenzij de kaart een signaal geeft of het
+
+39
+00:02:05.386 --> 00:02:07.742
+gemiddelde van vijf stuks een vaste lijn passeert.
+
+40
+00:02:08.409 --> 00:02:11.254
+Plus een geplande correctie voor slijtage van de schijf.
+
+41
+00:02:11.939 --> 00:02:14.319
+Leg het uit met de trechter, niet als verwijt.
+
+42
+00:02:15.610 --> 00:02:17.514
+Een reactieplan (reaction plan) maakt van een signaal een actie.
+
+43
+00:02:18.220 --> 00:02:19.835
+Wie doet wat, en hoe snel.
+
+44
+00:02:20.533 --> 00:02:24.365
+Stoppen of niet, wat je checkt, wie je belt en hoe je het vastlegt.
+
+45
+00:02:25.046 --> 00:02:29.516
+Je checkt het gereedschap, de materiaalpartij, de temperatuur en de instelling.
+
+46
+00:02:30.484 --> 00:02:33.120
+Het plan zegt ook wat er gebeurt met de verdachte delen (suspect parts).
+
+47
+00:02:33.764 --> 00:02:36.674
+Dat is alles wat sinds de laatste goede controle is gemaakt,
+
+48
+00:02:36.907 --> 00:02:39.461
+want de oorzaak kan op elk moment daarna zijn begonnen.
+
+49
+00:02:40.078 --> 00:02:41.901
+Houd ze apart en controleer ze.
+
+50
+00:02:42.615 --> 00:02:46.365
+Zonder reactieplan verzamelen kaarten punten en komt niemand in beweging.
+
+51
+00:02:47.682 --> 00:02:50.550
+Automatische terugkoppeling volgt dezelfde logica.
+
+52
+00:02:51.241 --> 00:02:54.353
+Een meting in de machine past de correctie van de CNC aan.
+
+53
+00:02:54.979 --> 00:02:56.232
+Dat heeft filtering nodig.
+
+54
+00:02:56.998 --> 00:03:01.213
+Stel bij op een trend of op het gemiddelde van meerdere stuks, niet op één meting.
+
+55
+00:03:02.212 --> 00:03:04.615
+Scherpe vraag aan de automatiseringsengineer.
+
+56
+00:03:05.274 --> 00:03:07.898
+Wat is de correctieregel, hoe vaak grijpt hij in,
+
+57
+00:03:08.200 --> 00:03:11.369
+en heeft iemand de spreiding vergeleken met de correctie uitgeschakeld?
+
+58
+00:03:12.355 --> 00:03:13.307
+Check na twee weken.
+
+59
+00:03:14.003 --> 00:03:16.267
+Was overbijsturen de grootste extra bron,
+
+60
+00:03:16.476 --> 00:03:19.262
+dan zakt de standaardafwijking met ruwweg 30 procent.

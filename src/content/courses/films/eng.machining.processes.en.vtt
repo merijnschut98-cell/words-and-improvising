@@ -1,0 +1,273 @@
+WEBVTT
+
+1
+00:00:00.834 --> 00:00:05.814
+Machining is making a part by cutting material away, in small curls called chips.
+
+2
+00:00:06.613 --> 00:00:09.550
+You start with a bar, plate or casting that is too big,
+
+3
+00:00:09.737 --> 00:00:12.268
+and cut until the shape on the drawing is left.
+
+4
+00:00:13.317 --> 00:00:17.033
+It is the opposite of casting, where you push material into a mould.
+
+5
+00:00:17.802 --> 00:00:19.811
+Machining is precise and flexible,
+
+6
+00:00:19.938 --> 00:00:23.630
+but every gram that comes off costs machine time and becomes scrap.
+
+7
+00:00:24.658 --> 00:00:28.791
+Follow this gearbox shaft, a steel bar 55 millimetres thick.
+
+8
+00:00:29.509 --> 00:00:33.711
+The routing, the list of steps and machines, says where it goes, in order.
+
+9
+00:00:34.722 --> 00:00:35.825
+Step one: sawing.
+
+10
+00:00:36.529 --> 00:00:38.770
+The blade comes down through the clamped bar.
+
+11
+00:00:39.506 --> 00:00:41.549
+In 1 minute it has the right length.
+
+12
+00:00:42.913 --> 00:00:46.780
+Step two: the CNC lathe, a lathe controlled by a computer.
+
+13
+00:00:47.522 --> 00:00:49.832
+The chuck grips the shaft and spins it.
+
+14
+00:00:50.915 --> 00:00:55.141
+That is turning: the part spins, and a fixed cutting tool moves along it.
+
+15
+00:00:56.211 --> 00:01:00.484
+That is how you make everything round: shafts, bushes, flanges, threads,
+
+16
+00:01:00.623 --> 00:01:01.738
+grooves and bores.
+
+17
+00:01:02.464 --> 00:01:05.317
+Here the tool turns the shaft to 50 millimetres,
+
+18
+00:01:05.502 --> 00:01:07.476
+with shoulders where the diameter steps.
+
+19
+00:01:08.268 --> 00:01:09.731
+That takes 6 minutes.
+
+20
+00:01:10.799 --> 00:01:16.801
+On the 35 millimetre bearing seat, 0.2 millimetres is left on purpose, for grinding.
+
+21
+00:01:17.843 --> 00:01:20.351
+Many modern lathes also have driven tools.
+
+22
+00:01:21.127 --> 00:01:24.088
+Those are small cutters and drills with their own motor.
+
+23
+00:01:24.790 --> 00:01:28.679
+That way you make a flat or a cross hole without moving to another machine.
+
+24
+00:01:29.357 --> 00:01:31.470
+A cross hole runs straight through the part.
+
+25
+00:01:32.866 --> 00:01:35.025
+No machine makes a size exactly.
+
+26
+00:01:35.770 --> 00:01:39.404
+So the drawing gives a tolerance: how far a size may deviate.
+
+27
+00:01:40.464 --> 00:01:44.575
+Turning holds about 0.02 millimetres, plus or minus.
+
+28
+00:01:45.324 --> 00:01:51.559
+So this 50 millimetre shoulder may come out between 49.98 and 50.02.
+
+29
+00:01:52.854 --> 00:01:56.163
+Step three: the machining centre, for what is not round.
+
+30
+00:01:56.892 --> 00:01:58.494
+Here it is the other way round.
+
+31
+00:01:59.265 --> 00:02:00.635
+In milling the cutter spins.
+
+32
+00:02:01.702 --> 00:02:04.953
+The part is clamped on the table, and moves under the cutter.
+
+33
+00:02:05.695 --> 00:02:07.378
+That is how you make flat faces,
+
+34
+00:02:07.483 --> 00:02:11.117
+pockets, slots and contours: recesses and curved outlines.
+
+35
+00:02:12.178 --> 00:02:16.358
+Here it mills a keyway: a slot 10 millimetres wide, in 3 minutes.
+
+36
+00:02:17.390 --> 00:02:20.083
+A key, a small steel block, sits in it.
+
+37
+00:02:20.843 --> 00:02:23.362
+That way a gear or pulley turns with the shaft.
+
+38
+00:02:24.424 --> 00:02:28.047
+A normal milling machine moves in three directions, the axes.
+
+39
+00:02:28.807 --> 00:02:32.523
+Left and right is X, front and back is Y, up and down is Z.
+
+40
+00:02:33.247 --> 00:02:38.041
+Five-axis machines also tilt the part or the head, for shapes like pump impellers.
+
+41
+00:02:39.379 --> 00:02:43.506
+Drilling makes round holes, mostly on the same machine, with a spinning drill.
+
+42
+00:02:44.177 --> 00:02:48.531
+A drilled hole comes out a few hundredths to a tenth of a millimetre too big.
+
+43
+00:02:49.524 --> 00:02:51.893
+For an accurate hole you drill slightly small.
+
+44
+00:02:52.556 --> 00:02:57.049
+A reamer then takes off the last 0.1 to 0.3 millimetres.
+
+45
+00:02:58.086 --> 00:03:00.465
+For a thread you use a tap, a cutting screw.
+
+46
+00:03:01.144 --> 00:03:05.033
+Holes deeper than about five times the diameter get slow and risky.
+
+47
+00:03:05.742 --> 00:03:07.591
+Chips jam and drills break.
+
+48
+00:03:08.913 --> 00:03:12.036
+Step four: 3 days at an outside heat treater.
+
+49
+00:03:12.770 --> 00:03:16.427
+It heats the steel and cools it fast, so that it becomes hard.
+
+50
+00:03:17.455 --> 00:03:21.240
+Hard steel wears much less, and that is what you want under a bearing.
+
+51
+00:03:21.921 --> 00:03:23.929
+But hardening warps the shaft slightly.
+
+52
+00:03:24.651 --> 00:03:26.648
+So the final size comes after.
+
+53
+00:03:27.976 --> 00:03:30.101
+Step five: the cylindrical grinder.
+
+54
+00:03:30.817 --> 00:03:34.335
+The shaft turns between two centres against a grinding wheel.
+
+55
+00:03:35.308 --> 00:03:39.511
+In grinding hard grains take off tiny amounts, like fine sandpaper.
+
+56
+00:03:40.226 --> 00:03:44.406
+That works on hardened steel too, where ordinary tools soon wear out.
+
+57
+00:03:45.485 --> 00:03:48.689
+That is how the last 0.2 millimetres comes off.
+
+58
+00:03:49.384 --> 00:03:54.922
+Grinding holds 0.005 millimetres or better: four times tighter than turning.
+
+59
+00:03:55.912 --> 00:04:01.740
+The bearing seat is a standard size class, k6, and allows only 16 micrometres.
+
+60
+00:04:02.489 --> 00:04:04.834
+Grinding is slow and needs its own machine,
+
+61
+00:04:04.962 --> 00:04:08.677
+so you grind only where the drawing demands it, such as bearing seats.
+
+62
+00:04:10.037 --> 00:04:11.906
+Look again at the finished shaft.
+
+63
+00:04:12.639 --> 00:04:14.497
+The round parts come from the lathe,
+
+64
+00:04:15.487 --> 00:04:18.447
+the keyway from the cutter, the hole from drill and reamer,
+
+65
+00:04:19.449 --> 00:04:21.249
+and the bearing seat from the grinder.
+
+66
+00:04:22.296 --> 00:04:24.757
+All the cutting together takes 14 minutes.
+
+67
+00:04:25.482 --> 00:04:28.606
+But the lead time, the calendar time from start to finish,
+
+68
+00:04:28.768 --> 00:04:32.390
+is about 6 days: mostly hardening, transport and waiting.

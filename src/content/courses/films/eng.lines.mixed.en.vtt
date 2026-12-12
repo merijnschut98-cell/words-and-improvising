@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.827 --> 00:00:03.323
+A line that builds several variants mixed has
+
+2
+00:00:03.370 --> 00:00:05.715
+a different work content at each station.
+
+3
+00:00:06.418 --> 00:00:09.808
+We look at station five, and at what the sequence does to it.
+
+4
+00:00:11.201 --> 00:00:15.648
+On a mixed line each variant has its own work content at each station.
+
+5
+00:00:16.319 --> 00:00:18.235
+The seconds of work on that product.
+
+6
+00:00:19.017 --> 00:00:20.178
+At station 5.
+
+7
+00:00:20.935 --> 00:00:26.148
+Small 100, medium 120, large 160 seconds.
+
+8
+00:00:27.203 --> 00:00:29.885
+Balancing is spreading the work so each station
+
+9
+00:00:29.954 --> 00:00:33.193
+sits just under the takt of 120 seconds.
+
+10
+00:00:33.942 --> 00:00:36.682
+On a mixed line you do that on the weighted average.
+
+11
+00:00:37.373 --> 00:00:42.320
+With shares of 0.5, 0.3 and 0.2 for 100,
+
+12
+00:00:42.470 --> 00:00:48.066
+120 and 160 seconds it comes to 118 seconds.
+
+13
+00:00:48.813 --> 00:00:50.078
+On paper it fits.
+
+14
+00:00:51.144 --> 00:00:53.965
+But the operator handles each cycle as it comes.
+
+15
+00:00:54.759 --> 00:00:57.174
+A large one is 40 seconds over takt.
+
+16
+00:00:57.925 --> 00:01:00.508
+Two in a row put him 80 seconds behind.
+
+17
+00:01:01.562 --> 00:01:03.756
+A small one gives back only 20.
+
+18
+00:01:04.465 --> 00:01:08.076
+The operator drifts into the next station and calls for help.
+
+19
+00:01:08.835 --> 00:01:09.648
+What would you do now?
+
+20
+00:01:10.966 --> 00:01:12.905
+The order matters as much as the mix.
+
+21
+00:01:13.675 --> 00:01:18.783
+A sequencing rule spreads heavy variants, for example never two heavy ones in a row.
+
+22
+00:01:19.437 --> 00:01:21.910
+The planner builds the sequence with those rules,
+
+23
+00:01:22.096 --> 00:01:24.732
+so the line sees a predictable mix every hour.
+
+24
+00:01:25.429 --> 00:01:30.027
+After every large one at least two small ones win back 40 seconds together.
+
+25
+00:01:30.744 --> 00:01:34.575
+Planning often wants to build variants grouped, for material or testing.
+
+26
+00:01:35.313 --> 00:01:36.915
+Ask why they release groups.
+
+27
+00:01:38.014 --> 00:01:42.357
+A floater, an extra operator, helps wherever a heavy cycle runs over.
+
+28
+00:01:43.376 --> 00:01:46.139
+In time, variant work moves to a sub-assembly.
+
+29
+00:01:46.846 --> 00:01:51.177
+A side station that builds a module, which goes onto the line in one go.
+
+30
+00:01:52.164 --> 00:01:54.672
+There is no room at the line for every variant.
+
+31
+00:01:55.474 --> 00:01:57.448
+So kits, or sequenced supply.
+
+32
+00:01:58.169 --> 00:02:00.561
+Parts come in the same order as the products.
+
+33
+00:02:01.344 --> 00:02:05.082
+On the floor you see a screen at each station with the next variant.
+
+34
+00:02:05.825 --> 00:02:08.681
+The sharp question is then balanced at which mix.

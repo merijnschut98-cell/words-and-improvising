@@ -1,0 +1,249 @@
+WEBVTT
+
+1
+00:00:00.825 --> 00:00:04.610
+The steel next to the weld is the HAZ, the heat-affected zone.
+
+2
+00:00:05.296 --> 00:00:07.711
+It gets hot in seconds and then cools.
+
+3
+00:00:08.488 --> 00:00:10.230
+How fast decides what you get.
+
+4
+00:00:11.320 --> 00:00:13.654
+Engineers measure it with t8/5.
+
+5
+00:00:14.356 --> 00:00:19.488
+That is the time in seconds the weld takes to cool from 800 to 500 degrees.
+
+6
+00:00:20.543 --> 00:00:23.445
+If t8/5 is short, martensite forms.
+
+7
+00:00:24.248 --> 00:00:27.359
+That is a hard, brittle kind of steel that cracks easily.
+
+8
+00:00:28.385 --> 00:00:33.052
+If t8/5 is very long, the HAZ goes soft and loses toughness.
+
+9
+00:00:34.105 --> 00:00:37.263
+More heat input and preheating lengthen t8/5.
+
+10
+00:00:37.959 --> 00:00:41.418
+Thick plate shortens it, because the mass draws the heat away.
+
+11
+00:00:42.743 --> 00:00:47.387
+How quickly a steel hardens is summed up in the carbon equivalent, CEV for short.
+
+12
+00:00:48.166 --> 00:00:48.897
+You add up.
+
+13
+00:00:49.586 --> 00:00:50.619
+First the carbon.
+
+14
+00:00:51.306 --> 00:00:53.477
+Then the manganese divided by 6.
+
+15
+00:00:54.250 --> 00:00:58.488
+Then chromium, molybdenum and vanadium together divided by 5.
+
+16
+00:00:59.230 --> 00:01:02.678
+And finally nickel and copper together divided by 15.
+
+17
+00:01:03.651 --> 00:01:06.600
+You read the contents in percent from the mill certificate.
+
+18
+00:01:07.362 --> 00:01:11.147
+The method is in EN 1011-2, method A.
+
+19
+00:01:12.184 --> 00:01:14.866
+A hydrogen crack needs three things at once.
+
+20
+00:01:15.611 --> 00:01:18.061
+Hydrogen, a hard structure and stress.
+
+21
+00:01:19.130 --> 00:01:21.173
+Remove one and the crack does not come.
+
+22
+00:01:21.842 --> 00:01:26.266
+You can do that with dry low-hydrogen filler, with preheat or with less clamping.
+
+23
+00:01:27.265 --> 00:01:28.937
+The crack can come days later.
+
+24
+00:01:29.627 --> 00:01:33.888
+So testing waits out a hold time, often 16 to 48 hours.
+
+25
+00:01:34.649 --> 00:01:37.319
+EN 1011-2 sets the preheat.
+
+26
+00:01:38.082 --> 00:01:42.087
+It does that from CEV and thickness, hydrogen and heat input.
+
+27
+00:01:43.440 --> 00:01:49.338
+Austenitic stainless steel, such as 304 and 316, does not harden.
+
+28
+00:01:50.028 --> 00:01:51.735
+It has no hydrogen cracking.
+
+29
+00:01:52.738 --> 00:01:56.012
+But it expands about 40 percent more than plain steel.
+
+30
+00:01:56.702 --> 00:01:59.662
+And it conducts heat poorly, so it distorts a lot.
+
+31
+00:02:00.754 --> 00:02:02.693
+Keep the interpass temperature low.
+
+32
+00:02:03.367 --> 00:02:07.117
+That is the temperature of the weld just before the next pass goes on.
+
+33
+00:02:07.804 --> 00:02:11.206
+A maximum around 150 degrees is common.
+
+34
+00:02:12.155 --> 00:02:15.614
+The heat tint, the blue and brown colouring beside the weld,
+
+35
+00:02:15.765 --> 00:02:17.773
+must come off by pickling or brushing.
+
+36
+00:02:18.510 --> 00:02:20.077
+Otherwise it rusts there.
+
+37
+00:02:20.745 --> 00:02:22.846
+Pipe is purged inside with argon.
+
+38
+00:02:24.159 --> 00:02:25.924
+Aluminium conducts heat well.
+
+39
+00:02:26.634 --> 00:02:31.150
+It has an oxide skin that only melts at about 2,050 degrees,
+
+40
+00:02:31.255 --> 00:02:34.378
+far above the metal at 660 degrees.
+
+41
+00:02:35.109 --> 00:02:37.187
+Brush and degrease just before welding.
+
+42
+00:02:37.899 --> 00:02:39.199
+Moisture gives pores.
+
+43
+00:02:40.221 --> 00:02:45.724
+Heat-treated alloys such as 6082-T6 lose a lot of strength in the HAZ.
+
+44
+00:02:46.406 --> 00:02:50.547
+Designers count on about half the yield strength there, per Eurocode 9.
+
+45
+00:02:51.534 --> 00:02:54.994
+An extra weld to be safe makes an aluminium frame weaker.
+
+46
+00:02:55.670 --> 00:02:59.478
+For every difficult material ask which standard sets the preheat.
+
+47
+00:03:00.230 --> 00:03:01.553
+And who calculated it.
+
+48
+00:03:02.958 --> 00:03:08.345
+A crane builder welds beam flanges of 40 millimetres S355.
+
+49
+00:03:09.045 --> 00:03:15.117
+The mill certificate gives carbon 0.17 percent and manganese 1.50 percent.
+
+50
+00:03:15.885 --> 00:03:20.320
+Chromium, molybdenum and vanadium together 0.10 percent.
+
+51
+00:03:21.099 --> 00:03:24.245
+Nickel and copper together 0.30 percent.
+
+52
+00:03:25.337 --> 00:03:33.347
+The CEV is 0.17 plus 1.50 divided by 6, plus 0.10 divided by 5,
+
+53
+00:03:33.475 --> 00:03:36.610
+plus 0.30 divided by 15.
+
+54
+00:03:37.577 --> 00:03:40.525
+What is the CEV, and what does it mean for this thick plate?
+
+55
+00:03:41.567 --> 00:03:50.437
+The CEV is 0.17 plus 0.25 plus 0.02 plus 0.02, so 0.46.
+
+56
+00:03:51.172 --> 00:03:53.958
+That is high for S355.
+
+57
+00:03:54.691 --> 00:04:00.055
+With 40 millimetre plate EN 1011-2 will almost certainly call for preheat.
+
+58
+00:04:01.101 --> 00:04:04.131
+Preheating costs burners, gas and time per beam.
+
+59
+00:04:04.773 --> 00:04:07.420
+EN 1011-2 lets you trade.
+
+60
+00:04:08.138 --> 00:04:10.680
+A lower-hydrogen wire or a higher heat input
+
+61
+00:04:10.750 --> 00:04:13.548
+within the WPS can lower the preheat temperature.
+
+62
+00:04:14.565 --> 00:04:17.351
+Ask the welding engineer to show the calculation.

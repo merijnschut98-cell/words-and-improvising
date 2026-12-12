@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.829 --> 00:00:04.231
+A cell sets self-piercing rivets in an aluminium tailgate.
+
+2
+00:00:05.004 --> 00:00:06.850
+How do you know every rivet sits right?
+
+3
+00:00:07.587 --> 00:00:09.700
+First we look at the rivets themselves.
+
+4
+00:00:10.825 --> 00:00:13.449
+A blind rivet is a hollow rivet with a mandrel.
+
+5
+00:00:14.146 --> 00:00:17.397
+You push it through a pre-drilled hole and pull the mandrel back.
+
+6
+00:00:18.085 --> 00:00:22.125
+The far end upsets into a collar and at a set force the mandrel snaps.
+
+7
+00:00:22.917 --> 00:00:25.274
+Ideal if you can only reach one side.
+
+8
+00:00:26.301 --> 00:00:30.782
+The quality depends on the hole, the size and the burr, the sharp drilled edge.
+
+9
+00:00:31.457 --> 00:00:34.104
+And on the grip, the total thickness of the sheets.
+
+10
+00:00:34.899 --> 00:00:38.928
+It must fall within the range of the rivet, otherwise it sits loose.
+
+11
+00:00:40.291 --> 00:00:44.552
+A self-piercing rivet cuts through the top sheet and flares out in the bottom one,
+
+12
+00:00:44.715 --> 00:00:45.714
+without piercing it.
+
+13
+00:00:46.779 --> 00:00:50.750
+In a sawn and etched joint, a cross-section, you judge three measures.
+
+14
+00:00:51.537 --> 00:00:55.241
+The head height is how far the head sits above or below the sheet surface.
+
+15
+00:00:56.009 --> 00:00:59.573
+The interlock is how far the flared leg hooks into the bottom sheet.
+
+16
+00:01:00.599 --> 00:01:04.500
+The third measure is the residual thickness of the bottom sheet under the rivet.
+
+17
+00:01:05.574 --> 00:01:07.919
+The interlock mainly decides the strength.
+
+18
+00:01:08.686 --> 00:01:11.960
+Head height and residual thickness mainly decide the corrosion.
+
+19
+00:01:13.278 --> 00:01:15.356
+You can only saw a few times a shift.
+
+20
+00:01:16.107 --> 00:01:19.532
+So the tool records the force-displacement curve for every rivet.
+
+21
+00:01:20.288 --> 00:01:23.156
+That is the press force against the travel of the punch.
+
+22
+00:01:23.861 --> 00:01:26.195
+A good joint has a fixed shape with cutting,
+
+23
+00:01:26.323 --> 00:01:29.643
+flaring, the formed anvil and a steep rise at the end.
+
+24
+00:01:30.672 --> 00:01:33.261
+The controller lays every curve over a window,
+
+25
+00:01:33.377 --> 00:01:35.954
+a band around the good curves from the validation.
+
+26
+00:01:36.646 --> 00:01:40.048
+Outside it the cell stops or the part goes to a repair spot.
+
+27
+00:01:41.145 --> 00:01:43.014
+You monitor clinching in the same way.
+
+28
+00:01:43.745 --> 00:01:45.904
+On top of that you measure the bottom thickness,
+
+29
+00:01:46.113 --> 00:01:48.563
+which is how thin the button is pressed at the bottom.
+
+30
+00:01:49.239 --> 00:01:52.281
+It is the standard check of a clinch point without breaking it.
+
+31
+00:01:53.348 --> 00:01:57.528
+If the mean slowly creeps away, that is usually wear of the punch or die,
+
+32
+00:01:57.772 --> 00:01:59.072
+or a new sheet batch.
+
+33
+00:01:59.738 --> 00:02:02.568
+Treat that trend like a control chart in SPC.
+
+34
+00:02:03.520 --> 00:02:07.839
+In the example the window runs from 36 to 44 kilonewtons.
+
+35
+00:02:08.602 --> 00:02:14.407
+The mean stands at 42.8 and climbs 0.4 kilonewtons per 1,000 rivets.
+
+36
+00:02:15.154 --> 00:02:20.250
+After 3,000 rivets it hits the upper limit, and the cell sets 3,000 a shift,
+
+37
+00:02:20.355 --> 00:02:21.969
+so that is within one shift.
+
+38
+00:02:22.697 --> 00:02:24.833
+The first rejects come even earlier.
+
+39
+00:02:25.843 --> 00:02:29.721
+Right now you can inspect the die and punch and check the sheet batch.
+
+40
+00:02:30.430 --> 00:02:33.182
+Make a cross-section to see head height and interlock.
+
+41
+00:02:33.896 --> 00:02:37.089
+And record after how many rivets the die gets changed.

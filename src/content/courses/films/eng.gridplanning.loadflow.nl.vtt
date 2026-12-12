@@ -1,0 +1,221 @@
+WEBVTT
+
+1
+00:00:00.834 --> 00:00:03.249
+Een stuk net, van onderstation tot fabriek.
+
+2
+00:00:04.264 --> 00:00:08.119
+Een loadflow (load flow) rekent, voor al het verbruik en alle opwek op één moment,
+
+3
+00:00:08.397 --> 00:00:11.915
+de stroom door elke kabel en trafo en de spanning op elk punt.
+
+4
+00:00:12.888 --> 00:00:15.593
+Per kabel en trafo krijg je twee getallen terug.
+
+5
+00:00:16.279 --> 00:00:19.367
+De belasting (loading) is de stroom in procent van wat hij mag dragen,
+
+6
+00:00:19.681 --> 00:00:21.608
+en de spanning staat in procent van nominaal.
+
+7
+00:00:22.252 --> 00:00:24.713
+Rood is boven 100 procent of buiten de band.
+
+8
+00:00:26.003 --> 00:00:26.676
+Belastbaarheid (rating)
+
+9
+00:00:26.711 --> 00:00:30.125
+is de stroom die een kabel of trafo continu draagt zonder te warm te worden.
+
+10
+00:00:30.777 --> 00:00:32.890
+Bij een kabel hangt dat af van de doorsnede,
+
+11
+00:00:33.110 --> 00:00:36.523
+de grondsoort, de grondtemperatuur en de kabels ernaast.
+
+12
+00:00:37.523 --> 00:00:40.948
+Als vuistregel draagt een gangbare aluminium middenspanningskabel
+
+13
+00:00:40.983 --> 00:00:45.058
+voor 10 of 20 kilovolt grofweg 250 tot 300 ampère.
+
+14
+00:00:45.747 --> 00:00:50.925
+Op 10 kilovolt is dat zo’n 4 tot 5 megavoltampère, ongeveer evenveel megawatt.
+
+15
+00:00:51.920 --> 00:00:54.219
+Bij een bekend vermogen hoort een bekende stroom.
+
+16
+00:00:54.914 --> 00:00:59.511
+2,5 megavoltampère op 10 kilovolt is zo’n 144 ampère.
+
+17
+00:01:00.179 --> 00:01:02.245
+Dat getal heb je nodig om een aanvraag naast
+
+18
+00:01:02.304 --> 00:01:03.987
+de belastbaarheid van de kabel te leggen.
+
+19
+00:01:05.268 --> 00:01:06.743
+Deze kabel is een streng (feeder),
+
+20
+00:01:06.998 --> 00:01:09.901
+één uitgaande route uit het onderstation met netstations erop.
+
+21
+00:01:10.824 --> 00:01:14.226
+De stationstrafo draagt de som van strengen die niet tegelijk pieken.
+
+22
+00:01:14.904 --> 00:01:17.633
+Eén streng met een bedrijventerrein of drie zonneparken
+
+23
+00:01:17.691 --> 00:01:20.315
+zit op 100 procent terwijl de rest op 40 zit.
+
+24
+00:01:21.296 --> 00:01:25.661
+Groen op de capaciteitskaart van het station is dus geen ruimte op jouw adres.
+
+25
+00:01:26.309 --> 00:01:28.348
+Kijk ook naar de streng en de spanning aan het eind.
+
+26
+00:01:29.660 --> 00:01:31.843
+Stroom door de weerstand van de kabel kost spanning.
+
+27
+00:01:32.541 --> 00:01:35.838
+Een lange, zwaarbelaste streng eindigt op een winteravond laag.
+
+28
+00:01:36.840 --> 00:01:39.208
+Bij invoeding (feed-in), stroom op het net zetten,
+
+29
+00:01:39.533 --> 00:01:42.389
+loopt een straat vol zonnepanelen op een zonnige middag op.
+
+30
+00:01:43.347 --> 00:01:45.692
+Bij de klant moet het gemiddelde over tien minuten
+
+31
+00:01:45.727 --> 00:01:49.651
+vrijwel altijd tussen 207 en 253 volt blijven,
+
+32
+00:01:49.918 --> 00:01:51.718
+volgens EN 50160.
+
+33
+00:01:52.452 --> 00:01:56.110
+Dat is 230 volt plus of min 10 procent, de spanningsband (voltage band).
+
+34
+00:01:57.119 --> 00:01:59.646
+Te hoog, en omvormers schakelen zich af.
+
+35
+00:02:00.343 --> 00:02:03.385
+De planner verdeelt de band over middenspanning en laagspanning.
+
+36
+00:02:04.364 --> 00:02:05.908
+Er zijn twee slechtste momenten.
+
+37
+00:02:06.568 --> 00:02:11.653
+Voor afname is dat de winteravondpiek, met warmtepompen, laadpalen en weinig zon.
+
+38
+00:02:12.350 --> 00:02:15.775
+Voor invoeding is het een zonnige voorjaarsmiddag met weinig verbruik.
+
+39
+00:02:16.738 --> 00:02:19.710
+Dat geeft afnamecongestie en invoedingscongestie.
+
+40
+00:02:20.399 --> 00:02:24.335
+Vraag in elk overleg wat hier maatgevend is, afname of invoeding.
+
+41
+00:02:25.637 --> 00:02:26.369
+Een voorbeeld.
+
+42
+00:02:27.118 --> 00:02:32.528
+Een streng van 10 kilovolt mag 300 ampère dragen en piekt op een winteravond op 210.
+
+43
+00:02:33.217 --> 00:02:37.153
+Het onderstation heeft 80 megavoltampère en piekt op 45.
+
+44
+00:02:38.217 --> 00:02:42.571
+Een fabriek van voedingsmiddelen aan het eind vraagt er 2,5 megavoltampère bij,
+
+45
+00:02:42.942 --> 00:02:43.975
+vooral ’s avonds.
+
+46
+00:02:44.651 --> 00:02:47.217
+Sales zegt dat het station amper half vol is.
+
+47
+00:02:48.211 --> 00:02:50.812
+Die fabriek vraagt zo’n 144 ampère.
+
+48
+00:02:51.520 --> 00:02:56.698
+De streng komt dan op 354 ampère, 118 procent van wat hij mag dragen.
+
+49
+00:02:57.373 --> 00:02:59.614
+De streng is de beperking, niet het station.
+
+50
+00:03:00.339 --> 00:03:02.115
+Controleer daarna de spanning aan het eind.
+
+51
+00:03:03.135 --> 00:03:04.250
+Er zijn drie opties.
+
+52
+00:03:04.917 --> 00:03:08.435
+Het normaal openpunt verleggen, de open schakelaar naar de buurstreng,
+
+53
+00:03:08.737 --> 00:03:10.084
+zodat die een deel overneemt.
+
+54
+00:03:10.794 --> 00:03:12.431
+Een eigen kabel vanaf het station.
+
+55
+00:03:13.156 --> 00:03:18.172
+Of tot de verzwaring non-firm aanbieden, dus terugregelbaar, of buiten de avondpiek.

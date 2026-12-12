@@ -1,0 +1,217 @@
+WEBVTT
+
+1
+00:00:00.833 --> 00:00:02.354
+This is a machining centre.
+
+2
+00:00:03.135 --> 00:00:06.548
+It is a CNC milling machine that changes its own tools.
+
+3
+00:00:07.314 --> 00:00:09.590
+Behind a door with a window sits the table,
+
+4
+00:00:09.752 --> 00:00:12.109
+with the workpiece held in a vice or a fixture.
+
+5
+00:00:12.840 --> 00:00:15.940
+Above the table sits the spindle, which turns the tool.
+
+6
+00:00:16.927 --> 00:00:20.468
+At the side sits the magazine, with dozens of tools in holders.
+
+7
+00:00:21.235 --> 00:00:22.768
+The program calls up a tool.
+
+8
+00:00:23.431 --> 00:00:26.577
+The tool changer puts it in the spindle in a few seconds,
+
+9
+00:00:26.751 --> 00:00:28.504
+and the next operation begins.
+
+10
+00:00:29.860 --> 00:00:33.250
+This is a vertical machining centre, the most common kind.
+
+11
+00:00:33.982 --> 00:00:35.677
+The spindle stands upright.
+
+12
+00:00:36.438 --> 00:00:37.645
+There are three axes.
+
+13
+00:00:38.403 --> 00:00:41.584
+X is left-right, Y is front-back and Z is up-down.
+
+14
+00:00:42.298 --> 00:00:46.048
+Usually the table moves in X and Y, and the spindle in Z.
+
+15
+00:00:47.085 --> 00:00:51.566
+On a horizontal machining centre the spindle lies flat and the table turns,
+
+16
+00:00:51.671 --> 00:00:53.796
+so you reach four sides of a block.
+
+17
+00:00:54.508 --> 00:00:58.374
+You see those in series and heavy work, often with two pallets.
+
+18
+00:00:59.097 --> 00:01:02.801
+The operator clamps one workpiece while the other is being machined.
+
+19
+00:01:04.137 --> 00:01:06.993
+As an example we make the cover of a pump housing,
+
+20
+00:01:07.133 --> 00:01:12.172
+from an aluminium block of 100 by 80 by 25 millimetres in a vice.
+
+21
+00:01:12.891 --> 00:01:16.212
+The CAM software, the program that plans the route of the tool,
+
+22
+00:01:16.316 --> 00:01:18.406
+predicts the time of every operation.
+
+23
+00:01:19.407 --> 00:01:21.021
+There are two kinds of cutters.
+
+24
+00:01:21.789 --> 00:01:23.902
+The first, T1, is the face mill.
+
+25
+00:01:24.573 --> 00:01:27.208
+That is a wide disc with inserts all around it.
+
+26
+00:01:28.271 --> 00:01:31.034
+In a few passes it makes the top of the block flat.
+
+27
+00:01:31.813 --> 00:01:33.003
+That takes 1 minute.
+
+28
+00:01:33.737 --> 00:01:36.140
+The sizes still to come count from that face.
+
+29
+00:01:37.520 --> 00:01:40.318
+Then T2, an end mill of 10 millimetres.
+
+30
+00:01:41.096 --> 00:01:44.741
+That is a slim rod with cutting edges on its side and its tip.
+
+31
+00:01:45.448 --> 00:01:47.700
+It makes slots, sides and pockets.
+
+32
+00:01:48.783 --> 00:01:50.025
+It rough-mills a pocket.
+
+33
+00:01:50.793 --> 00:01:54.288
+That is a recess with a floor, like a small tray in the workpiece.
+
+34
+00:01:55.018 --> 00:01:58.338
+Here 60 by 40 millimetres and 8 millimetres deep.
+
+35
+00:01:59.080 --> 00:02:00.496
+That takes 3 minutes.
+
+36
+00:02:01.555 --> 00:02:05.526
+End mills are often made of solid carbide and have a few cutting edges,
+
+37
+00:02:05.734 --> 00:02:06.895
+which you call teeth.
+
+38
+00:02:07.564 --> 00:02:09.897
+The more teeth, the faster it can feed.
+
+39
+00:02:10.619 --> 00:02:12.628
+But the less room there is for the chips.
+
+40
+00:02:13.988 --> 00:02:18.766
+T3, a cutter of 8 millimetres, finishes the pocket and the outer contour.
+
+41
+00:02:19.453 --> 00:02:20.904
+The contour is the outline.
+
+42
+00:02:21.625 --> 00:02:25.236
+The cutter runs its side along the outside or the inside of the shape.
+
+43
+00:02:25.957 --> 00:02:27.257
+That takes 2 minutes.
+
+44
+00:02:28.335 --> 00:02:31.110
+A round cutter never makes a sharp inside corner.
+
+45
+00:02:31.798 --> 00:02:34.863
+The corner gets at least as round as the cutter’s radius.
+
+46
+00:02:35.637 --> 00:02:39.410
+A cutter of 10 millimetres leaves a radius of 5 millimetres,
+
+47
+00:02:39.631 --> 00:02:41.582
+this one of 8 a radius of 4.
+
+48
+00:02:42.291 --> 00:02:46.251
+If the drawing wants it sharper, it becomes a smaller and slower cutter.
+
+49
+00:02:46.986 --> 00:02:48.495
+Or spark erosion, EDM.
+
+50
+00:02:49.762 --> 00:02:52.385
+T4 and T5 make the four holes.
+
+51
+00:02:53.160 --> 00:02:57.525
+First spotting, which means making a short starting dimple, and then drilling.
+
+52
+00:02:58.201 --> 00:02:59.403
+That takes 1 minute.
+
+53
+00:03:00.425 --> 00:03:02.654
+Together the program takes 7 minutes.
+
+54
+00:03:03.411 --> 00:03:07.323
+With a minute for loading and unloading, that is 8 minutes per part.

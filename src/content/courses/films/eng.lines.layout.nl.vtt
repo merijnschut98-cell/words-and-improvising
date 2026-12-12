@@ -1,0 +1,229 @@
+WEBVTT
+
+1
+00:00:00.834 --> 00:00:04.793
+Een lijn is een rij stations, werkplekken die elk één vast deel van het werk doen.
+
+2
+00:00:05.505 --> 00:00:07.316
+Het product gaat er op volgorde langs.
+
+3
+00:00:08.267 --> 00:00:11.695
+Hoe is zo’n lijn ingericht, en wat gebeurt er als één station stilvalt?
+
+4
+00:00:13.007 --> 00:00:16.304
+In een getakte lijn (paced line) beweegt alles op een vast ritme, de takt.
+
+5
+00:00:16.975 --> 00:00:18.740
+Dat is de tijd die je per product hebt,
+
+6
+00:00:18.891 --> 00:00:22.316
+bijvoorbeeld 60 seconden als de klant er 60 per uur nodig heeft.
+
+7
+00:00:22.995 --> 00:00:26.861
+Een transportband schuift het product door en elk station moet op tijd klaar zijn.
+
+8
+00:00:27.544 --> 00:00:29.181
+Zo werkt autoassemblage.
+
+9
+00:00:30.213 --> 00:00:33.557
+In een vrije lijn geeft elk station zijn product door als het klaar is.
+
+10
+00:00:34.240 --> 00:00:37.840
+Meestal gaat dat op pallets, platte dragers waar het product op ligt,
+
+11
+00:00:38.141 --> 00:00:39.372
+over een band die doorloopt.
+
+12
+00:00:40.096 --> 00:00:42.337
+Er zijn kleine wachtrijen tussen de stations.
+
+13
+00:00:43.341 --> 00:00:46.696
+Een cel (cell) is een compacte groep machines, vaak in een U-vorm,
+
+14
+00:00:46.987 --> 00:00:49.634
+met één tot een paar operators die met het werk meelopen.
+
+15
+00:00:50.337 --> 00:00:53.379
+Cellen passen bij kleinere aantallen en veel varianten,
+
+16
+00:00:53.681 --> 00:00:56.282
+getakte lijnen bij hoge en stabiele volumes.
+
+17
+00:00:57.589 --> 00:01:02.047
+Een vrije assemblagelijn heeft vier stations van elk zo’n 40 seconden per product.
+
+18
+00:01:02.733 --> 00:01:04.533
+Station 3 is een inpers-unit,
+
+19
+00:01:04.834 --> 00:01:07.597
+een kleine pers die een lager strak in een behuizing drukt.
+
+20
+00:01:08.268 --> 00:01:11.379
+Hij loopt een paar keer per dienst vast, telkens zo’n 4 minuten.
+
+21
+00:01:12.041 --> 00:01:14.305
+Tussen de stations is plek voor 1 product.
+
+22
+00:01:15.285 --> 00:01:18.338
+Een star gekoppelde (hard-linked) lijn heeft stations zonder buffers ertussen.
+
+23
+00:01:19.012 --> 00:01:22.878
+Op de vloer zie je dan één signaalzuil rood worden en de rest geel, wachten.
+
+24
+00:01:23.594 --> 00:01:27.658
+Binnen een minuut of twee staan station 1 en 2 stil en wacht station 4.
+
+25
+00:01:28.610 --> 00:01:31.153
+Het team wil station 1 en 2 sneller maken.
+
+26
+00:01:31.794 --> 00:01:32.525
+Dat helpt niks.
+
+27
+00:01:33.246 --> 00:01:36.138
+Ze zijn blocked, ze kunnen hun product niet kwijt aan station 3.
+
+28
+00:01:37.092 --> 00:01:40.587
+Vraag bij elk station wat hier gebeurt als het station ernaast stilvalt.
+
+29
+00:01:41.310 --> 00:01:43.226
+Is het antwoord dat dan alles stilstaat,
+
+30
+00:01:43.447 --> 00:01:45.606
+dan vermenigvuldigen de beschikbaarheden zich.
+
+31
+00:01:46.329 --> 00:01:49.289
+Beschikbaarheid is het deel van de tijd dat een station kan draaien.
+
+32
+00:01:49.943 --> 00:01:54.320
+Acht stations van 95% geven zo’n 66% voor de lijn.
+
+33
+00:01:55.311 --> 00:01:57.946
+Een buffer is een kleine wachtrij tussen twee stations.
+
+34
+00:01:58.609 --> 00:02:02.104
+Valt een station stil, dan vangt de buffer ervoor op wat er nog aankomt.
+
+35
+00:02:02.809 --> 00:02:05.143
+De buffer erna houdt het volgende station aan de gang.
+
+36
+00:02:05.796 --> 00:02:08.652
+Hier zijn dat zo’n 6 plekken ervoor en 6 erna,
+
+37
+00:02:09.001 --> 00:02:12.031
+bij een stop van 4 minuten en 40 seconden per product.
+
+38
+00:02:13.036 --> 00:02:15.288
+Reken een buffer op de stop die je wilt overbruggen.
+
+39
+00:02:15.990 --> 00:02:20.239
+Een stop van 3 minuten bij een cyclus van 30 seconden vraagt plek voor 6 stuks.
+
+40
+00:02:20.947 --> 00:02:24.140
+Buffers kosten ruimte en voorraad en ze verstoppen problemen,
+
+41
+00:02:24.441 --> 00:02:25.544
+dus leg ze bewust neer.
+
+42
+00:02:26.184 --> 00:02:28.518
+Productie wil grote buffers voor output,
+
+43
+00:02:28.738 --> 00:02:31.571
+verbeteraars willen kleine zodat problemen zichtbaar worden.
+
+44
+00:02:32.511 --> 00:02:36.644
+Pak daarna de storingen zelf aan, want buffers vangen stops op en halen ze niet weg.
+
+45
+00:02:37.358 --> 00:02:39.668
+En check of station 3 ook het langzaamst is,
+
+46
+00:02:39.936 --> 00:02:41.759
+want dan heeft het de meeste bescherming nodig.
+
+47
+00:02:43.069 --> 00:02:44.346
+Waar inspecteer je op een lijn?
+
+48
+00:02:44.980 --> 00:02:48.254
+Direct na de stap die het risico geeft, zodat je snel leert.
+
+49
+00:02:49.261 --> 00:02:52.233
+Inspecteer ook vóór een dure of onomkeerbare stap,
+
+50
+00:02:52.489 --> 00:02:54.579
+zoals lakken of een behuizing dichtlassen.
+
+51
+00:02:55.247 --> 00:02:57.012
+Je houdt een fout product tegen voordat je er
+
+52
+00:02:57.035 --> 00:02:59.287
+meer waarde in stopt of het voorgoed dichtmaakt.
+
+53
+00:03:00.290 --> 00:03:01.985
+En inspecteer vóór de bottleneck,
+
+54
+00:03:02.368 --> 00:03:05.363
+het langzaamste station dat de output van de hele lijn bepaalt.
+
+55
+00:03:06.049 --> 00:03:08.533
+Dan verspilt dat station nooit tijd aan een fout product.
+
+56
+00:03:09.516 --> 00:03:11.804
+Een eindtest vangt ook fouten, maar laat.
+
+57
+00:03:12.492 --> 00:03:13.653
+Dan zit al het werk er al in.

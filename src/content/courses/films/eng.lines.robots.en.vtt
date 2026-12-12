@@ -1,0 +1,213 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.608
+Choosing a robot is more than looking at its reach.
+
+2
+00:00:04.310 --> 00:00:05.320
+Which type fits?
+
+3
+00:00:06.077 --> 00:00:06.983
+What may it carry?
+
+4
+00:00:07.719 --> 00:00:10.030
+How fast is it really, and how do we guard it?
+
+5
+00:00:11.382 --> 00:00:15.608
+This articulated robot has six axes, like a human arm with shoulder,
+
+6
+00:00:15.817 --> 00:00:16.827
+elbow and wrist.
+
+7
+00:00:17.585 --> 00:00:22.937
+It usually reaches 0.7 to 3 metres and lifts from a few kilos to over a tonne.
+
+8
+00:00:23.909 --> 00:00:27.833
+Typical jobs are welding and palletising, stacking boxes on a pallet.
+
+9
+00:00:28.615 --> 00:00:31.820
+Also machine loading, filling and emptying a machine.
+
+10
+00:00:32.783 --> 00:00:37.206
+A SCARA robot has four axes and swings very fast in a horizontal plane.
+
+11
+00:00:37.863 --> 00:00:40.891
+Picking and placing small parts, or driving screws.
+
+12
+00:00:41.985 --> 00:00:46.606
+A delta robot hangs above a belt on three thin arms and picks light products,
+
+13
+00:00:46.838 --> 00:00:48.591
+like biscuits, very fast.
+
+14
+00:00:49.661 --> 00:00:51.971
+A cobot is built to work next to people.
+
+15
+00:00:52.660 --> 00:00:55.806
+It limits force and speed and stops on contact.
+
+16
+00:00:56.588 --> 00:00:59.978
+Most lift 3 to 20 kilos, a few about 30.
+
+17
+00:01:01.335 --> 00:01:03.576
+At the end of the wrist sits the flange.
+
+18
+00:01:04.317 --> 00:01:05.583
+A round mounting plate.
+
+19
+00:01:06.642 --> 00:01:09.127
+What is bolted on is called end-of-arm tooling.
+
+20
+00:01:09.904 --> 00:01:10.612
+Here a gripper.
+
+21
+00:01:11.640 --> 00:01:15.924
+The payload is what the robot may carry at its flange, including the gripper,
+
+22
+00:01:16.145 --> 00:01:18.606
+and it holds for weight close to the flange.
+
+23
+00:01:19.293 --> 00:01:23.577
+A team wants a robot to take castings of 6 kilos out of a machine,
+
+24
+00:01:23.740 --> 00:01:26.828
+and the integrator proposes a robot of 10 kilos.
+
+25
+00:01:27.610 --> 00:01:30.396
+With a gripper of 4 kilos that makes 10 kilos.
+
+26
+00:01:31.495 --> 00:01:34.606
+On a 10 kilo robot that is 100 percent,
+
+27
+00:01:34.757 --> 00:01:40.249
+and because of the casting’s shape the weight sits 150 millimetres off the flange.
+
+28
+00:01:40.954 --> 00:01:45.761
+The payload diagram in the datasheet, the maker’s technical sheet, then allows less.
+
+29
+00:01:46.543 --> 00:01:47.820
+Ask for that diagram,
+
+30
+00:01:47.994 --> 00:01:51.709
+and look at a robot from the 20 kilo class or a lighter gripper.
+
+31
+00:01:53.021 --> 00:01:55.529
+Speeds in the datasheet are peak values.
+
+32
+00:01:56.324 --> 00:02:01.339
+By the datasheet the motion takes 4 seconds, and the target cycle is 12 seconds.
+
+33
+00:02:02.119 --> 00:02:03.454
+That looks like plenty.
+
+34
+00:02:04.507 --> 00:02:07.375
+A real cycle also has speeding up and braking,
+
+35
+00:02:07.479 --> 00:02:09.836
+a slow last approach to place precisely,
+
+36
+00:02:10.010 --> 00:02:15.130
+and 0.2 to 0.5 seconds each time the gripper opens or closes.
+
+37
+00:02:15.890 --> 00:02:18.247
+Then waiting for the machine door or the belt.
+
+38
+00:02:19.024 --> 00:02:21.555
+Together that is often 7 to 9 seconds.
+
+39
+00:02:22.645 --> 00:02:23.968
+On the floor you hear it.
+
+40
+00:02:24.743 --> 00:02:28.215
+A fast swish, a pause while placing, the click of the gripper.
+
+41
+00:02:28.954 --> 00:02:33.215
+When an engineer says the robot waits for the door, the machine sets the pace,
+
+42
+00:02:33.389 --> 00:02:34.167
+not the robot.
+
+43
+00:02:34.933 --> 00:02:37.522
+Put the real cycle next to the target cycle,
+
+44
+00:02:37.696 --> 00:02:40.842
+and next to the machine cycle the robot must keep up with.
+
+45
+00:02:42.139 --> 00:02:44.461
+Industrial robots work behind guarding.
+
+46
+00:02:45.184 --> 00:02:48.981
+A fence with safeguarded doors, where an open door stops the robot.
+
+47
+00:02:49.796 --> 00:02:50.690
+A light curtain.
+
+48
+00:02:51.419 --> 00:02:55.668
+Or an area scanner that slows or stops it when someone walks into a zone.
+
+49
+00:02:56.631 --> 00:03:00.753
+Every cell needs a risk assessment, a written check of how it can hurt someone.
+
+50
+00:03:01.415 --> 00:03:05.780
+Also a CE marking, the European declaration that it meets the safety rules.
+
+51
+00:03:06.518 --> 00:03:09.510
+Collaborative is about the application, not the robot.
+
+52
+00:03:10.323 --> 00:03:12.308
+A cobot with a knife is not safe.
+
+53
+00:03:13.035 --> 00:03:18.956
+The standards are ISO 10218 part 1 for the robot and part 2 for the cell.

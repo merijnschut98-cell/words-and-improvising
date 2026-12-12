@@ -1,0 +1,2694 @@
+{
+  "base": "https://ysybqtdzcutmyabfwijl.supabase.co/storage/v1/object/public/films",
+  "pattern": "{base}/{id}/{lang}.mp4",
+  "films": {
+    "eng.mechanics.fatigue": {
+      "poster": "src/content/courses/films/eng.mechanics.fatigue.jpg",
+      "nl": {
+        "dur": 265,
+        "bytes": 5092424,
+        "scenes": [
+          0,
+          52.24,
+          94.44,
+          126.65,
+          162.23,
+          216.12
+        ],
+        "vtt": "src/content/courses/films/eng.mechanics.fatigue.nl.vtt"
+      },
+      "en": {
+        "dur": 298,
+        "bytes": 5649776,
+        "scenes": [
+          0,
+          62.85,
+          108.22,
+          143.16,
+          184,
+          243.75
+        ],
+        "vtt": "src/content/courses/films/eng.mechanics.fatigue.en.vtt"
+      }
+    },
+    "eng.mechanics.heattreat": {
+      "poster": "src/content/courses/films/eng.mechanics.heattreat.jpg",
+      "nl": {
+        "dur": 295.9,
+        "bytes": 5422909,
+        "scenes": [
+          0,
+          55.31,
+          102.29,
+          138.59,
+          174.04,
+          213.3,
+          250.42
+        ],
+        "vtt": "src/content/courses/films/eng.mechanics.heattreat.nl.vtt"
+      },
+      "en": {
+        "dur": 322.9,
+        "bytes": 5808045,
+        "scenes": [
+          0,
+          61.61,
+          111.94,
+          152.82,
+          192.84,
+          234.37,
+          277.06
+        ],
+        "vtt": "src/content/courses/films/eng.mechanics.heattreat.en.vtt"
+      }
+    },
+    "eng.power.drives": {
+      "poster": "src/content/courses/films/eng.power.drives.jpg",
+      "nl": {
+        "dur": 288.9,
+        "bytes": 4942947,
+        "scenes": [
+          0,
+          35.95,
+          65.85,
+          95.3,
+          124.86,
+          158.85,
+          195.34,
+          224.79,
+          253.68
+        ],
+        "vtt": "src/content/courses/films/eng.power.drives.nl.vtt"
+      },
+      "en": {
+        "dur": 308.6,
+        "bytes": 5246764,
+        "scenes": [
+          0,
+          37.72,
+          71.64,
+          102.63,
+          135.04,
+          173.47,
+          213,
+          241.96,
+          273.81
+        ],
+        "vtt": "src/content/courses/films/eng.power.drives.en.vtt"
+      }
+    },
+    "eng.power.hydraulics": {
+      "poster": "src/content/courses/films/eng.power.hydraulics.jpg",
+      "nl": {
+        "dur": 284,
+        "bytes": 4499526,
+        "scenes": [
+          0,
+          46.87,
+          84.13,
+          120.78,
+          161.32,
+          214.77,
+          252.71
+        ],
+        "vtt": "src/content/courses/films/eng.power.hydraulics.nl.vtt"
+      },
+      "en": {
+        "dur": 314.1,
+        "bytes": 4883746,
+        "scenes": [
+          0,
+          53.03,
+          95.36,
+          136.36,
+          179.85,
+          238.23,
+          276.81
+        ],
+        "vtt": "src/content/courses/films/eng.power.hydraulics.en.vtt"
+      }
+    },
+    "eng.process.batch": {
+      "poster": "src/content/courses/films/eng.process.batch.jpg",
+      "nl": {
+        "dur": 279.2,
+        "bytes": 4491831,
+        "scenes": [
+          0,
+          36.28,
+          85.9,
+          109.99,
+          152.29,
+          185.43,
+          220.48,
+          249.6
+        ],
+        "vtt": "src/content/courses/films/eng.process.batch.nl.vtt"
+      },
+      "en": {
+        "dur": 299.8,
+        "bytes": 4748775,
+        "scenes": [
+          0,
+          39.4,
+          92.1,
+          117.98,
+          161.68,
+          198.06,
+          239.4,
+          268.57
+        ],
+        "vtt": "src/content/courses/films/eng.process.batch.en.vtt"
+      }
+    },
+    "eng.gridops.outage": {
+      "poster": "src/content/courses/films/eng.gridops.outage.jpg",
+      "nl": {
+        "dur": 296,
+        "bytes": 4496749,
+        "scenes": [
+          0,
+          49.19,
+          84.88,
+          116.1,
+          155.68,
+          203.45,
+          251.93
+        ],
+        "vtt": "src/content/courses/films/eng.gridops.outage.nl.vtt"
+      },
+      "en": {
+        "dur": 315.5,
+        "bytes": 4724281,
+        "scenes": [
+          0,
+          52.6,
+          91.94,
+          122.86,
+          166.89,
+          219.48,
+          271.57
+        ],
+        "vtt": "src/content/courses/films/eng.gridops.outage.en.vtt"
+      }
+    },
+    "eng.switchgear.automation": {
+      "poster": "src/content/courses/films/eng.switchgear.automation.jpg",
+      "nl": {
+        "dur": 303.6,
+        "bytes": 4408163,
+        "scenes": [
+          0,
+          57.03,
+          97.43,
+          140.66,
+          190.15,
+          234.41,
+          268.4
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.automation.nl.vtt"
+      },
+      "en": {
+        "dur": 323.6,
+        "bytes": 4647219,
+        "scenes": [
+          0,
+          68.19,
+          109.37,
+          155.19,
+          210.02,
+          253.49,
+          289.11
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.automation.en.vtt"
+      }
+    },
+    "pm.plan.schedule": {
+      "poster": "src/content/courses/films/pm.plan.schedule.jpg",
+      "nl": {
+        "dur": 290.1,
+        "bytes": 4492791,
+        "scenes": [
+          0,
+          59.55,
+          112.88,
+          159.88,
+          193.8,
+          237.72
+        ],
+        "vtt": "src/content/courses/films/pm.plan.schedule.nl.vtt"
+      },
+      "en": {
+        "dur": 305.2,
+        "bytes": 4687860,
+        "scenes": [
+          0,
+          61.72,
+          115.82,
+          165.29,
+          202.05,
+          248.8
+        ],
+        "vtt": "src/content/courses/films/pm.plan.schedule.en.vtt"
+      }
+    },
+    "pm.field.lifecycle": {
+      "poster": "src/content/courses/films/pm.field.lifecycle.jpg",
+      "nl": {
+        "dur": 287.9,
+        "bytes": 6444749,
+        "scenes": [
+          0,
+          17.78,
+          43.02,
+          70.49,
+          94.27,
+          120.88,
+          143.03,
+          171.72,
+          200.76,
+          228.92,
+          251.89
+        ],
+        "vtt": "src/content/courses/films/pm.field.lifecycle.nl.vtt"
+      },
+      "en": {
+        "dur": 307.1,
+        "bytes": 6581481,
+        "scenes": [
+          0,
+          19.26,
+          45.13,
+          75.57,
+          101.82,
+          130.19,
+          155.18,
+          185.85,
+          217.7,
+          248.03,
+          271.87
+        ],
+        "vtt": "src/content/courses/films/pm.field.lifecycle.en.vtt"
+      }
+    },
+    "eng.power.air": {
+      "poster": "src/content/courses/films/eng.power.air.jpg",
+      "nl": {
+        "dur": 230.6,
+        "bytes": 4170616,
+        "scenes": [
+          0,
+          19.25,
+          32.88,
+          54.77,
+          82.29,
+          113.73,
+          153.14,
+          193.62
+        ],
+        "vtt": "src/content/courses/films/eng.power.air.nl.vtt"
+      },
+      "en": {
+        "dur": 250.8,
+        "bytes": 4521363,
+        "scenes": [
+          0,
+          20.1,
+          36.35,
+          60.89,
+          91.32,
+          125.38,
+          167.25,
+          211.66
+        ],
+        "vtt": "src/content/courses/films/eng.power.air.en.vtt"
+      }
+    },
+    "pm.field.people": {
+      "poster": "src/content/courses/films/pm.field.people.jpg",
+      "nl": {
+        "dur": 138.1,
+        "bytes": 3067159,
+        "scenes": [
+          0,
+          17.57,
+          34.85,
+          51.87,
+          69.15,
+          87.17,
+          101.73
+        ],
+        "vtt": "src/content/courses/films/pm.field.people.nl.vtt"
+      },
+      "en": {
+        "dur": 153.6,
+        "bytes": 3270008,
+        "scenes": [
+          0,
+          20.2,
+          39.71,
+          57.49,
+          75.85,
+          97.01,
+          113.14
+        ],
+        "vtt": "src/content/courses/films/pm.field.people.en.vtt"
+      }
+    },
+    "pm.field.portfolio": {
+      "poster": "src/content/courses/films/pm.field.portfolio.jpg",
+      "nl": {
+        "dur": 88.4,
+        "bytes": 1961129,
+        "scenes": [
+          0,
+          17.65,
+          39.79,
+          62.08
+        ],
+        "vtt": "src/content/courses/films/pm.field.portfolio.nl.vtt"
+      },
+      "en": {
+        "dur": 97.4,
+        "bytes": 2090098,
+        "scenes": [
+          0,
+          20.29,
+          44.4,
+          69.38
+        ],
+        "vtt": "src/content/courses/films/pm.field.portfolio.en.vtt"
+      }
+    },
+    "pm.field.it": {
+      "poster": "src/content/courses/films/pm.field.it.jpg",
+      "nl": {
+        "dur": 144,
+        "bytes": 2921600,
+        "scenes": [
+          0,
+          20.71,
+          41.09,
+          61.33,
+          81.99,
+          102.83
+        ],
+        "vtt": "src/content/courses/films/pm.field.it.nl.vtt"
+      },
+      "en": {
+        "dur": 159.5,
+        "bytes": 3208996,
+        "scenes": [
+          0,
+          23.55,
+          47.08,
+          68.83,
+          93.37,
+          116.27
+        ],
+        "vtt": "src/content/courses/films/pm.field.it.en.vtt"
+      }
+    },
+    "eng.field.making": {
+      "poster": "src/content/courses/films/eng.field.making.jpg",
+      "nl": {
+        "dur": 205.7,
+        "bytes": 3890896,
+        "scenes": [
+          0,
+          22.07,
+          38.07,
+          54.55,
+          74.99,
+          94.05,
+          112.02,
+          128.41
+        ],
+        "vtt": "src/content/courses/films/eng.field.making.nl.vtt"
+      },
+      "en": {
+        "dur": 227.9,
+        "bytes": 4306762,
+        "scenes": [
+          0,
+          24.65,
+          43.72,
+          62.13,
+          84.44,
+          106.74,
+          127.25,
+          146.24
+        ],
+        "vtt": "src/content/courses/films/eng.field.making.en.vtt"
+      }
+    },
+    "eng.field.digital": {
+      "poster": "src/content/courses/films/eng.field.digital.jpg",
+      "nl": {
+        "dur": 179.1,
+        "bytes": 3583344,
+        "scenes": [
+          0,
+          23.26,
+          45.14,
+          65.94,
+          83.89,
+          103.12,
+          122.46
+        ],
+        "vtt": "src/content/courses/films/eng.field.digital.nl.vtt"
+      },
+      "en": {
+        "dur": 198.2,
+        "bytes": 3874070,
+        "scenes": [
+          0,
+          27.32,
+          52.34,
+          76.19,
+          96.07,
+          117.51,
+          138.79
+        ],
+        "vtt": "src/content/courses/films/eng.field.digital.en.vtt"
+      }
+    },
+    "eng.field.energy": {
+      "poster": "src/content/courses/films/eng.field.energy.jpg",
+      "nl": {
+        "dur": 237.9,
+        "bytes": 4983548,
+        "scenes": [
+          0,
+          21.11,
+          42.48,
+          63.83,
+          88.75,
+          110.49,
+          133.87,
+          155.43,
+          174.92
+        ],
+        "vtt": "src/content/courses/films/eng.field.energy.nl.vtt"
+      },
+      "en": {
+        "dur": 257.3,
+        "bytes": 5161105,
+        "scenes": [
+          0,
+          23.34,
+          46.82,
+          69.79,
+          96.84,
+          121.39,
+          145.79,
+          170.68,
+          193.23
+        ],
+        "vtt": "src/content/courses/films/eng.field.energy.en.vtt"
+      }
+    },
+    "eng.machining.intro": {
+      "poster": "src/content/courses/films/eng.machining.intro.jpg",
+      "nl": {
+        "dur": 210.7,
+        "bytes": 3946523,
+        "scenes": [
+          0,
+          36.68,
+          54.92,
+          73.28,
+          89.84,
+          115.53,
+          136.89,
+          162.65
+        ],
+        "vtt": "src/content/courses/films/eng.machining.intro.nl.vtt"
+      },
+      "en": {
+        "dur": 226.8,
+        "bytes": 4137859,
+        "scenes": [
+          0,
+          39.78,
+          59.81,
+          79.11,
+          97.85,
+          124.38,
+          145.6,
+          176.21
+        ],
+        "vtt": "src/content/courses/films/eng.machining.intro.en.vtt"
+      }
+    },
+    "eng.moulding.intro": {
+      "poster": "src/content/courses/films/eng.moulding.intro.jpg",
+      "en": {
+        "dur": 206.6,
+        "bytes": 3698061,
+        "scenes": [
+          0,
+          27.7,
+          47.93,
+          67.83,
+          88.43,
+          108.04,
+          125.53,
+          151.43
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.intro.en.vtt"
+      },
+      "nl": {
+        "dur": 189.4,
+        "bytes": 3463830,
+        "scenes": [
+          0,
+          25.48,
+          44.29,
+          60.88,
+          80.01,
+          97.37,
+          114.84,
+          138.39
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.intro.nl.vtt"
+      }
+    },
+    "eng.field.run": {
+      "poster": "src/content/courses/films/eng.field.run.jpg",
+      "nl": {
+        "dur": 158,
+        "bytes": 3074542,
+        "scenes": [
+          0,
+          24.79,
+          46.54,
+          67.6,
+          89.83,
+          110.93
+        ],
+        "vtt": "src/content/courses/films/eng.field.run.nl.vtt"
+      },
+      "en": {
+        "dur": 173.9,
+        "bytes": 3278706,
+        "scenes": [
+          0,
+          28.76,
+          52.19,
+          76.34,
+          100.05,
+          122.81
+        ],
+        "vtt": "src/content/courses/films/eng.field.run.en.vtt"
+      }
+    },
+    "eng.field.better": {
+      "poster": "src/content/courses/films/eng.field.better.jpg",
+      "nl": {
+        "dur": 160.1,
+        "bytes": 3306947,
+        "scenes": [
+          0,
+          23.67,
+          43.65,
+          67.75,
+          89.08,
+          110.5
+        ],
+        "vtt": "src/content/courses/films/eng.field.better.nl.vtt"
+      },
+      "en": {
+        "dur": 176.7,
+        "bytes": 3581939,
+        "scenes": [
+          0,
+          26.1,
+          48.52,
+          75.26,
+          99.22,
+          122.69
+        ],
+        "vtt": "src/content/courses/films/eng.field.better.en.vtt"
+      }
+    },
+    "eng.machining.cnc": {
+      "poster": "src/content/courses/films/eng.machining.cnc.jpg",
+      "nl": {
+        "dur": 248.6,
+        "bytes": 4700185,
+        "scenes": [
+          0,
+          20.71,
+          35.21,
+          67.27,
+          82.59,
+          107.36,
+          142.1,
+          157.97,
+          171.2,
+          214.95
+        ],
+        "vtt": "src/content/courses/films/eng.machining.cnc.nl.vtt"
+      },
+      "en": {
+        "dur": 268.2,
+        "bytes": 5016208,
+        "scenes": [
+          0,
+          20.14,
+          36.18,
+          72.02,
+          88.77,
+          116.08,
+          152.39,
+          170.72,
+          185.18,
+          230.34
+        ],
+        "vtt": "src/content/courses/films/eng.machining.cnc.en.vtt"
+      }
+    },
+    "eng.machining.gcode": {
+      "poster": "src/content/courses/films/eng.machining.gcode.jpg",
+      "nl": {
+        "dur": 262.2,
+        "bytes": 4399214,
+        "scenes": [
+          0,
+          41.82,
+          83.42,
+          126.84,
+          162.04,
+          234.72
+        ],
+        "vtt": "src/content/courses/films/eng.machining.gcode.nl.vtt"
+      },
+      "en": {
+        "dur": 292.9,
+        "bytes": 4855053,
+        "scenes": [
+          0,
+          44.24,
+          88.87,
+          139.33,
+          179.41,
+          260.2
+        ],
+        "vtt": "src/content/courses/films/eng.machining.gcode.en.vtt"
+      }
+    },
+    "eng.machining.offsets": {
+      "poster": "src/content/courses/films/eng.machining.offsets.jpg",
+      "en": {
+        "dur": 254.2,
+        "bytes": 4212413,
+        "scenes": [
+          0,
+          44.03,
+          87.05,
+          130.41,
+          165.89,
+          214.61
+        ],
+        "vtt": "src/content/courses/films/eng.machining.offsets.en.vtt"
+      },
+      "nl": {
+        "dur": 235.8,
+        "bytes": 3959199,
+        "scenes": [
+          0,
+          41.94,
+          80.11,
+          120.6,
+          153.46,
+          200.71
+        ],
+        "vtt": "src/content/courses/films/eng.machining.offsets.nl.vtt"
+      }
+    },
+    "eng.machining.cam": {
+      "poster": "src/content/courses/films/eng.machining.cam.jpg",
+      "nl": {
+        "dur": 247.7,
+        "bytes": 3709698,
+        "scenes": [
+          0,
+          38.77,
+          69.16,
+          110.94,
+          151.6,
+          198.78
+        ],
+        "vtt": "src/content/courses/films/eng.machining.cam.nl.vtt"
+      },
+      "en": {
+        "dur": 269.1,
+        "bytes": 3930266,
+        "scenes": [
+          0,
+          40.46,
+          74.59,
+          117.18,
+          159.31,
+          211.02
+        ],
+        "vtt": "src/content/courses/films/eng.machining.cam.en.vtt"
+      }
+    },
+    "eng.joining.spotwear": {
+      "poster": "src/content/courses/films/eng.joining.spotwear.jpg",
+      "nl": {
+        "dur": 147.8,
+        "bytes": 2782496,
+        "scenes": [
+          0,
+          10.57,
+          40.34,
+          89.78
+        ],
+        "vtt": "src/content/courses/films/eng.joining.spotwear.nl.vtt"
+      },
+      "en": {
+        "dur": 161.3,
+        "bytes": 2995510,
+        "scenes": [
+          0,
+          11.26,
+          45.62,
+          99.71
+        ],
+        "vtt": "src/content/courses/films/eng.joining.spotwear.en.vtt"
+      }
+    },
+    "eng.joining.spot": {
+      "poster": "src/content/courses/films/eng.joining.spot.jpg",
+      "nl": {
+        "dur": 238.2,
+        "bytes": 5106317,
+        "scenes": [
+          0,
+          42.67,
+          70.02,
+          110.15,
+          131.48,
+          170.78
+        ],
+        "vtt": "src/content/courses/films/eng.joining.spot.nl.vtt"
+      },
+      "en": {
+        "dur": 260.3,
+        "bytes": 5529541,
+        "scenes": [
+          0,
+          46.13,
+          75.26,
+          120.17,
+          142.64,
+          184.27
+        ],
+        "vtt": "src/content/courses/films/eng.joining.spot.en.vtt"
+      }
+    },
+    "pm.devops.pipeline": {
+      "poster": "src/content/courses/films/pm.devops.pipeline.jpg",
+      "nl": {
+        "dur": 180.4,
+        "bytes": 3821119,
+        "scenes": [
+          0,
+          27.64,
+          49.96,
+          82.97,
+          139.01
+        ],
+        "vtt": "src/content/courses/films/pm.devops.pipeline.nl.vtt"
+      },
+      "en": {
+        "dur": 189.2,
+        "bytes": 3872861,
+        "scenes": [
+          0,
+          28.83,
+          51.53,
+          86.5,
+          145.95
+        ],
+        "vtt": "src/content/courses/films/pm.devops.pipeline.en.vtt"
+      }
+    },
+    "pm.agile.forecast": {
+      "poster": "src/content/courses/films/pm.agile.forecast.jpg",
+      "nl": {
+        "dur": 174.6,
+        "bytes": 3874887,
+        "scenes": [
+          0,
+          27.77,
+          51.23,
+          75.83,
+          116.04
+        ],
+        "vtt": "src/content/courses/films/pm.agile.forecast.nl.vtt"
+      },
+      "en": {
+        "dur": 183.6,
+        "bytes": 3963842,
+        "scenes": [
+          0,
+          28.77,
+          54.16,
+          79.37,
+          121.38
+        ],
+        "vtt": "src/content/courses/films/pm.agile.forecast.en.vtt"
+      }
+    },
+    "pm.agile.flowsteer": {
+      "poster": "src/content/courses/films/pm.agile.flowsteer.jpg",
+      "nl": {
+        "dur": 146.3,
+        "bytes": 3231914,
+        "scenes": [
+          0,
+          8.15,
+          31.48,
+          65.55,
+          108.56
+        ],
+        "vtt": "src/content/courses/films/pm.agile.flowsteer.nl.vtt"
+      },
+      "en": {
+        "dur": 154.6,
+        "bytes": 3345830,
+        "scenes": [
+          0,
+          8.81,
+          32.84,
+          69.74,
+          114.38
+        ],
+        "vtt": "src/content/courses/films/pm.agile.flowsteer.en.vtt"
+      }
+    },
+    "pm.agile.board": {
+      "poster": "src/content/courses/films/pm.agile.board.jpg",
+      "nl": {
+        "dur": 112.8,
+        "bytes": 2737755,
+        "scenes": [
+          0,
+          30.74,
+          69.39
+        ],
+        "vtt": "src/content/courses/films/pm.agile.board.nl.vtt"
+      },
+      "en": {
+        "dur": 116.9,
+        "bytes": 2781046,
+        "scenes": [
+          0,
+          31.4,
+          70.18
+        ],
+        "vtt": "src/content/courses/films/pm.agile.board.en.vtt"
+      }
+    },
+    "pm.agile.flowmetrics": {
+      "poster": "src/content/courses/films/pm.agile.flowmetrics.jpg",
+      "nl": {
+        "dur": 134.9,
+        "bytes": 3337010,
+        "scenes": [
+          0,
+          8.04,
+          43.28,
+          96.91
+        ],
+        "vtt": "src/content/courses/films/pm.agile.flowmetrics.nl.vtt"
+      },
+      "en": {
+        "dur": 149.5,
+        "bytes": 3590720,
+        "scenes": [
+          0,
+          8.91,
+          47.12,
+          105.72
+        ],
+        "vtt": "src/content/courses/films/pm.agile.flowmetrics.en.vtt"
+      }
+    },
+    "pm.agile.wip": {
+      "poster": "src/content/courses/films/pm.agile.wip.jpg",
+      "nl": {
+        "dur": 116,
+        "bytes": 2983668,
+        "scenes": [
+          0,
+          8.32,
+          41.01,
+          89.4
+        ],
+        "vtt": "src/content/courses/films/pm.agile.wip.nl.vtt"
+      },
+      "en": {
+        "dur": 123.9,
+        "bytes": 3104934,
+        "scenes": [
+          0,
+          9.94,
+          46.48,
+          94.58
+        ],
+        "vtt": "src/content/courses/films/pm.agile.wip.en.vtt"
+      }
+    },
+    "eng.moulding.tooling": {
+      "poster": "src/content/courses/films/eng.moulding.tooling.jpg",
+      "nl": {
+        "dur": 232.9,
+        "bytes": 4038499,
+        "scenes": [
+          0,
+          53.78,
+          88.68,
+          133.82,
+          199.82
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.tooling.nl.vtt"
+      },
+      "en": {
+        "dur": 237.2,
+        "bytes": 3989312,
+        "scenes": [
+          0,
+          52.47,
+          87.58,
+          134.72,
+          203.97
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.tooling.en.vtt"
+      }
+    },
+    "eng.moulding.mouldparts": {
+      "poster": "src/content/courses/films/eng.moulding.mouldparts.jpg",
+      "nl": {
+        "dur": 169.2,
+        "bytes": 3182076,
+        "scenes": [
+          0,
+          11.51,
+          62.05,
+          122.47
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.mouldparts.nl.vtt"
+      },
+      "en": {
+        "dur": 168.8,
+        "bytes": 3110629,
+        "scenes": [
+          0,
+          12.15,
+          61.97,
+          122.08
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.mouldparts.en.vtt"
+      }
+    },
+    "eng.moulding.polymers": {
+      "poster": "src/content/courses/films/eng.moulding.polymers.jpg",
+      "nl": {
+        "dur": 157.9,
+        "bytes": 3121694,
+        "scenes": [
+          0,
+          10.74,
+          71.25,
+          104.12
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.polymers.nl.vtt"
+      },
+      "en": {
+        "dur": 166.1,
+        "bytes": 3148048,
+        "scenes": [
+          0,
+          11.24,
+          72.91,
+          106.07
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.polymers.en.vtt"
+      }
+    },
+    "eng.moulding.machine": {
+      "poster": "src/content/courses/films/eng.moulding.machine.jpg",
+      "nl": {
+        "dur": 196.5,
+        "bytes": 4185820,
+        "scenes": [
+          0,
+          51.97,
+          88.18,
+          159.39
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.machine.nl.vtt"
+      },
+      "en": {
+        "dur": 208.4,
+        "bytes": 4325805,
+        "scenes": [
+          0,
+          55.95,
+          93.14,
+          168.8
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.machine.en.vtt"
+      }
+    },
+    "eng.moulding.screw": {
+      "poster": "src/content/courses/films/eng.moulding.screw.jpg",
+      "nl": {
+        "dur": 147.6,
+        "bytes": 3173133,
+        "scenes": [
+          0,
+          15.41,
+          46.19,
+          91.54
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.screw.nl.vtt"
+      },
+      "en": {
+        "dur": 156.1,
+        "bytes": 3296467,
+        "scenes": [
+          0,
+          16.45,
+          47.8,
+          94.75
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.screw.en.vtt"
+      }
+    },
+    "eng.moulding.warpage": {
+      "poster": "src/content/courses/films/eng.moulding.warpage.jpg",
+      "nl": {
+        "dur": 184.8,
+        "bytes": 3087582,
+        "scenes": [
+          0,
+          9.43,
+          45.43,
+          73.25,
+          149.06
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.warpage.nl.vtt"
+      },
+      "en": {
+        "dur": 199.3,
+        "bytes": 3301518,
+        "scenes": [
+          0,
+          10.36,
+          50.34,
+          80.7,
+          163.28
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.warpage.en.vtt"
+      }
+    },
+    "eng.moulding.setup": {
+      "poster": "src/content/courses/films/eng.moulding.setup.jpg",
+      "nl": {
+        "dur": 214,
+        "bytes": 4588980,
+        "scenes": [
+          0,
+          41.36,
+          93.41,
+          131.56,
+          152.49
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.setup.nl.vtt"
+      },
+      "en": {
+        "dur": 229.6,
+        "bytes": 4810592,
+        "scenes": [
+          0,
+          44.57,
+          99.86,
+          141.4,
+          164.25
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.setup.en.vtt"
+      }
+    },
+    "eng.moulding.fillers": {
+      "poster": "src/content/courses/films/eng.moulding.fillers.jpg",
+      "nl": {
+        "dur": 210.2,
+        "bytes": 3170660,
+        "scenes": [
+          0,
+          11.17,
+          43.94,
+          85.24,
+          114.42
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.fillers.nl.vtt"
+      },
+      "en": {
+        "dur": 215.1,
+        "bytes": 3181555,
+        "scenes": [
+          0,
+          11.12,
+          43.53,
+          84.31,
+          113.88
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.fillers.en.vtt"
+      }
+    },
+    "eng.moulding.defects": {
+      "poster": "src/content/courses/films/eng.moulding.defects.jpg",
+      "nl": {
+        "dur": 190.5,
+        "bytes": 3435091,
+        "scenes": [
+          0,
+          38.22,
+          70.61,
+          125.52,
+          155.86
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.defects.nl.vtt"
+      },
+      "en": {
+        "dur": 201.7,
+        "bytes": 3579599,
+        "scenes": [
+          0,
+          42.7,
+          74.61,
+          133.04,
+          165.52
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.defects.en.vtt"
+      }
+    },
+    "eng.machining.cutting": {
+      "poster": "src/content/courses/films/eng.machining.cutting.jpg",
+      "nl": {
+        "dur": 210.4,
+        "bytes": 5318182,
+        "scenes": [
+          0,
+          39.45,
+          66.18,
+          122.53,
+          177.09
+        ],
+        "vtt": "src/content/courses/films/eng.machining.cutting.nl.vtt"
+      },
+      "en": {
+        "dur": 230.8,
+        "bytes": 5662321,
+        "scenes": [
+          0,
+          44.24,
+          76.24,
+          139.43,
+          197.01
+        ],
+        "vtt": "src/content/courses/films/eng.machining.cutting.en.vtt"
+      }
+    },
+    "eng.machining.processes": {
+      "poster": "src/content/courses/films/eng.machining.processes.jpg",
+      "nl": {
+        "dur": 263.5,
+        "bytes": 5029331,
+        "scenes": [
+          0,
+          44.1,
+          94.43,
+          112,
+          158.82,
+          186.53,
+          202.88,
+          240.33
+        ],
+        "vtt": "src/content/courses/films/eng.machining.processes.nl.vtt"
+      },
+      "en": {
+        "dur": 274.1,
+        "bytes": 5190238,
+        "scenes": [
+          0,
+          42.48,
+          92.43,
+          112.42,
+          158.98,
+          188.48,
+          207.54,
+          249.6
+        ],
+        "vtt": "src/content/courses/films/eng.machining.processes.en.vtt"
+      }
+    },
+    "eng.machining.turncell": {
+      "poster": "src/content/courses/films/eng.machining.turncell.jpg",
+      "nl": {
+        "dur": 184,
+        "bytes": 3333158,
+        "scenes": [
+          0,
+          9.11,
+          81.02
+        ],
+        "vtt": "src/content/courses/films/eng.machining.turncell.nl.vtt"
+      },
+      "en": {
+        "dur": 203.6,
+        "bytes": 3632557,
+        "scenes": [
+          0,
+          10.41,
+          90.14
+        ],
+        "vtt": "src/content/courses/films/eng.machining.turncell.en.vtt"
+      }
+    },
+    "eng.machining.turnfinish": {
+      "poster": "src/content/courses/films/eng.machining.turnfinish.jpg",
+      "nl": {
+        "dur": 173.8,
+        "bytes": 3878850,
+        "scenes": [
+          0,
+          10.65,
+          107.8,
+          139.34
+        ],
+        "vtt": "src/content/courses/films/eng.machining.turnfinish.nl.vtt"
+      },
+      "en": {
+        "dur": 188.1,
+        "bytes": 4115273,
+        "scenes": [
+          0,
+          11.44,
+          115.91,
+          149.3
+        ],
+        "vtt": "src/content/courses/films/eng.machining.turnfinish.en.vtt"
+      }
+    },
+    "eng.machining.mill": {
+      "poster": "src/content/courses/films/eng.machining.mill.jpg",
+      "nl": {
+        "dur": 177.7,
+        "bytes": 4074052,
+        "scenes": [
+          0,
+          28.91,
+          60.89,
+          93.06,
+          126.75,
+          160.26
+        ],
+        "vtt": "src/content/courses/films/eng.machining.mill.nl.vtt"
+      },
+      "en": {
+        "dur": 189.2,
+        "bytes": 4268977,
+        "scenes": [
+          0,
+          29.44,
+          63.7,
+          97.08,
+          133.59,
+          169.36
+        ],
+        "vtt": "src/content/courses/films/eng.machining.mill.en.vtt"
+      }
+    },
+    "eng.machining.millfeeds": {
+      "poster": "src/content/courses/films/eng.machining.millfeeds.jpg",
+      "nl": {
+        "dur": 173.2,
+        "bytes": 3406457,
+        "scenes": [
+          0,
+          9.65,
+          38.74,
+          68.74,
+          100.75,
+          132.92
+        ],
+        "vtt": "src/content/courses/films/eng.machining.millfeeds.nl.vtt"
+      },
+      "en": {
+        "dur": 190.4,
+        "bytes": 3654478,
+        "scenes": [
+          0,
+          11.07,
+          42.32,
+          76.16,
+          109.68,
+          146.23
+        ],
+        "vtt": "src/content/courses/films/eng.machining.millfeeds.en.vtt"
+      }
+    },
+    "eng.machining.millstrategy": {
+      "poster": "src/content/courses/films/eng.machining.millstrategy.jpg",
+      "nl": {
+        "dur": 184,
+        "bytes": 4474001,
+        "scenes": [
+          0,
+          9.4,
+          38.37,
+          66.85,
+          99.44,
+          127.2
+        ],
+        "vtt": "src/content/courses/films/eng.machining.millstrategy.nl.vtt"
+      },
+      "en": {
+        "dur": 202.2,
+        "bytes": 4787426,
+        "scenes": [
+          0,
+          10.67,
+          41.19,
+          71.66,
+          105.79,
+          137.81
+        ],
+        "vtt": "src/content/courses/films/eng.machining.millstrategy.en.vtt"
+      }
+    },
+    "eng.machining.fiveaxis": {
+      "poster": "src/content/courses/films/eng.machining.fiveaxis.jpg",
+      "nl": {
+        "dur": 175,
+        "bytes": 3530806,
+        "scenes": [
+          0,
+          9.5,
+          31.65,
+          64.74,
+          94.53,
+          124.96
+        ],
+        "vtt": "src/content/courses/films/eng.machining.fiveaxis.nl.vtt"
+      },
+      "en": {
+        "dur": 191.7,
+        "bytes": 3759136,
+        "scenes": [
+          0,
+          10.7,
+          35.3,
+          70.71,
+          104.12,
+          137.44
+        ],
+        "vtt": "src/content/courses/films/eng.machining.fiveaxis.en.vtt"
+      }
+    },
+    "eng.machining.drill": {
+      "poster": "src/content/courses/films/eng.machining.drill.jpg",
+      "nl": {
+        "dur": 156.5,
+        "bytes": 2918938,
+        "scenes": [
+          0,
+          38.14,
+          69.68,
+          86.54,
+          113.11
+        ],
+        "vtt": "src/content/courses/films/eng.machining.drill.nl.vtt"
+      },
+      "en": {
+        "dur": 170.3,
+        "bytes": 3062673,
+        "scenes": [
+          0,
+          39.71,
+          76.38,
+          94.44,
+          121.88
+        ],
+        "vtt": "src/content/courses/films/eng.machining.drill.en.vtt"
+      }
+    },
+    "eng.machining.holes": {
+      "poster": "src/content/courses/films/eng.machining.holes.jpg",
+      "nl": {
+        "dur": 173.1,
+        "bytes": 2959018,
+        "scenes": [
+          0,
+          9.03,
+          21.61,
+          51.23,
+          81.36,
+          107.14,
+          126.05
+        ],
+        "vtt": "src/content/courses/films/eng.machining.holes.nl.vtt"
+      },
+      "en": {
+        "dur": 191.9,
+        "bytes": 3190801,
+        "scenes": [
+          0,
+          8.99,
+          24.35,
+          58.78,
+          93.68,
+          122.61,
+          142.69
+        ],
+        "vtt": "src/content/courses/films/eng.machining.holes.en.vtt"
+      }
+    },
+    "eng.machining.deephole": {
+      "poster": "src/content/courses/films/eng.machining.deephole.jpg",
+      "nl": {
+        "dur": 178.3,
+        "bytes": 3714818,
+        "scenes": [
+          0,
+          12.3,
+          29.71,
+          46.45,
+          59.89,
+          87.82,
+          112.26
+        ],
+        "vtt": "src/content/courses/films/eng.machining.deephole.nl.vtt"
+      },
+      "en": {
+        "dur": 197.3,
+        "bytes": 4023220,
+        "scenes": [
+          0,
+          13.82,
+          32.21,
+          50.43,
+          64.92,
+          94.72,
+          123.69
+        ],
+        "vtt": "src/content/courses/films/eng.machining.deephole.en.vtt"
+      }
+    },
+    "eng.machining.tools": {
+      "poster": "src/content/courses/films/eng.machining.tools.jpg",
+      "nl": {
+        "dur": 201.7,
+        "bytes": 3990030,
+        "scenes": [
+          0,
+          26.49,
+          42.77,
+          68.79,
+          87.78,
+          99.86,
+          118.6,
+          136.43,
+          166.5
+        ],
+        "vtt": "src/content/courses/films/eng.machining.tools.nl.vtt"
+      },
+      "en": {
+        "dur": 215.9,
+        "bytes": 4158604,
+        "scenes": [
+          0,
+          27.88,
+          45.34,
+          72.94,
+          93.38,
+          105.99,
+          125.41,
+          144.51,
+          176.22
+        ],
+        "vtt": "src/content/courses/films/eng.machining.tools.en.vtt"
+      }
+    },
+    "eng.joining.bolting": {
+      "poster": "src/content/courses/films/eng.joining.bolting.jpg",
+      "nl": {
+        "dur": 184.4,
+        "bytes": 3183215,
+        "scenes": [
+          0,
+          16.31,
+          51.06,
+          82.29,
+          107.56,
+          149.11
+        ],
+        "vtt": "src/content/courses/films/eng.joining.bolting.nl.vtt"
+      },
+      "en": {
+        "dur": 193.4,
+        "bytes": 3267616,
+        "scenes": [
+          0,
+          17.3,
+          53.88,
+          86.7,
+          111.3,
+          156.33
+        ],
+        "vtt": "src/content/courses/films/eng.joining.bolting.en.vtt"
+      }
+    },
+    "eng.joining.jointdesign": {
+      "poster": "src/content/courses/films/eng.joining.jointdesign.jpg",
+      "nl": {
+        "dur": 145.3,
+        "bytes": 2018659,
+        "scenes": [
+          0,
+          42.23,
+          74.56,
+          109.43
+        ],
+        "vtt": "src/content/courses/films/eng.joining.jointdesign.nl.vtt"
+      },
+      "en": {
+        "dur": 156.4,
+        "bytes": 2106690,
+        "scenes": [
+          0,
+          45.6,
+          81.42,
+          118.58
+        ],
+        "vtt": "src/content/courses/films/eng.joining.jointdesign.en.vtt"
+      }
+    },
+    "eng.joining.bonding": {
+      "poster": "src/content/courses/films/eng.joining.bonding.jpg",
+      "nl": {
+        "dur": 181.4,
+        "bytes": 2654799,
+        "scenes": [
+          0,
+          53.71,
+          81.69,
+          135.29
+        ],
+        "vtt": "src/content/courses/films/eng.joining.bonding.nl.vtt"
+      },
+      "en": {
+        "dur": 186.5,
+        "bytes": 2701771,
+        "scenes": [
+          0,
+          59.48,
+          88.09,
+          140.92
+        ],
+        "vtt": "src/content/courses/films/eng.joining.bonding.en.vtt"
+      }
+    },
+    "eng.joining.rivets": {
+      "poster": "src/content/courses/films/eng.joining.rivets.jpg",
+      "nl": {
+        "dur": 149.6,
+        "bytes": 1968581,
+        "scenes": [
+          0,
+          36.21,
+          69.22
+        ],
+        "vtt": "src/content/courses/films/eng.joining.rivets.nl.vtt"
+      },
+      "en": {
+        "dur": 158.9,
+        "bytes": 2042569,
+        "scenes": [
+          0,
+          39.86,
+          72.84
+        ],
+        "vtt": "src/content/courses/films/eng.joining.rivets.en.vtt"
+      }
+    },
+    "eng.joining.weldcell": {
+      "poster": "src/content/courses/films/eng.joining.weldcell.jpg",
+      "nl": {
+        "dur": 143.8,
+        "bytes": 3270956,
+        "scenes": [
+          0,
+          28.19,
+          92.34
+        ],
+        "vtt": "src/content/courses/films/eng.joining.weldcell.nl.vtt"
+      },
+      "en": {
+        "dur": 158.3,
+        "bytes": 3512344,
+        "scenes": [
+          0,
+          30.95,
+          101.61
+        ],
+        "vtt": "src/content/courses/films/eng.joining.weldcell.en.vtt"
+      }
+    },
+    "eng.joining.fixturing": {
+      "poster": "src/content/courses/films/eng.joining.fixturing.jpg",
+      "nl": {
+        "dur": 150.5,
+        "bytes": 2230045,
+        "scenes": [
+          0,
+          40.68,
+          67.74
+        ],
+        "vtt": "src/content/courses/films/eng.joining.fixturing.nl.vtt"
+      },
+      "en": {
+        "dur": 169.1,
+        "bytes": 2435595,
+        "scenes": [
+          0,
+          45.71,
+          76.58
+        ],
+        "vtt": "src/content/courses/films/eng.joining.fixturing.en.vtt"
+      }
+    },
+    "eng.lines.linebasics": {
+      "poster": "src/content/courses/films/eng.lines.linebasics.jpg",
+      "nl": {
+        "dur": 145.8,
+        "bytes": 2891544,
+        "scenes": [
+          0,
+          44.33,
+          84.18
+        ],
+        "vtt": "src/content/courses/films/eng.lines.linebasics.nl.vtt"
+      },
+      "en": {
+        "dur": 154,
+        "bytes": 2987801,
+        "scenes": [
+          0,
+          46.8,
+          89.94
+        ],
+        "vtt": "src/content/courses/films/eng.lines.linebasics.en.vtt"
+      }
+    },
+    "eng.lines.layout": {
+      "poster": "src/content/courses/films/eng.lines.layout.jpg",
+      "nl": {
+        "dur": 195.3,
+        "bytes": 3874181,
+        "scenes": [
+          0,
+          12.57,
+          57.16,
+          162.64
+        ],
+        "vtt": "src/content/courses/films/eng.lines.layout.nl.vtt"
+      },
+      "en": {
+        "dur": 209.4,
+        "bytes": 4068620,
+        "scenes": [
+          0,
+          13.57,
+          59.36,
+          173.54
+        ],
+        "vtt": "src/content/courses/films/eng.lines.layout.en.vtt"
+      }
+    },
+    "eng.lines.buffers": {
+      "poster": "src/content/courses/films/eng.lines.buffers.jpg",
+      "nl": {
+        "dur": 180,
+        "bytes": 3397694,
+        "scenes": [
+          0,
+          17.73,
+          84.91
+        ],
+        "vtt": "src/content/courses/films/eng.lines.buffers.nl.vtt"
+      },
+      "en": {
+        "dur": 193.6,
+        "bytes": 3585207,
+        "scenes": [
+          0,
+          17.61,
+          89.36
+        ],
+        "vtt": "src/content/courses/films/eng.lines.buffers.en.vtt"
+      }
+    },
+    "eng.lines.robotbasics": {
+      "poster": "src/content/courses/films/eng.lines.robotbasics.jpg",
+      "nl": {
+        "dur": 128.6,
+        "bytes": 3445627,
+        "scenes": [
+          0,
+          29.93,
+          79.37
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robotbasics.nl.vtt"
+      },
+      "en": {
+        "dur": 137,
+        "bytes": 3555420,
+        "scenes": [
+          0,
+          30.76,
+          82.95
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robotbasics.en.vtt"
+      }
+    },
+    "eng.lines.robots": {
+      "poster": "src/content/courses/films/eng.lines.robots.jpg",
+      "nl": {
+        "dur": 190.5,
+        "bytes": 4228405,
+        "scenes": [
+          0,
+          10.17,
+          58.04,
+          105.04,
+          152.17
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robots.nl.vtt"
+      },
+      "en": {
+        "dur": 200.6,
+        "bytes": 4343404,
+        "scenes": [
+          0,
+          10.95,
+          60.9,
+          112.59,
+          161.7
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robots.en.vtt"
+      }
+    },
+    "eng.lines.robotcell": {
+      "poster": "src/content/courses/films/eng.lines.robotcell.jpg",
+      "nl": {
+        "dur": 189.9,
+        "bytes": 4217027,
+        "scenes": [
+          0,
+          9.89,
+          89.24,
+          111.61
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robotcell.nl.vtt"
+      },
+      "en": {
+        "dur": 200.4,
+        "bytes": 4422741,
+        "scenes": [
+          0,
+          9.76,
+          92.95,
+          115.01
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robotcell.en.vtt"
+      }
+    },
+    "eng.lines.errors": {
+      "poster": "src/content/courses/films/eng.lines.errors.jpg",
+      "nl": {
+        "dur": 148.7,
+        "bytes": 3307567,
+        "scenes": [
+          0,
+          23.42,
+          68.88
+        ],
+        "vtt": "src/content/courses/films/eng.lines.errors.nl.vtt"
+      },
+      "en": {
+        "dur": 157.8,
+        "bytes": 3452657,
+        "scenes": [
+          0,
+          24.91,
+          73.34
+        ],
+        "vtt": "src/content/courses/films/eng.lines.errors.en.vtt"
+      }
+    },
+    "eng.lines.pokayoke": {
+      "poster": "src/content/courses/films/eng.lines.pokayoke.jpg",
+      "nl": {
+        "dur": 170.6,
+        "bytes": 3901621,
+        "scenes": [
+          0,
+          11.28,
+          62.28
+        ],
+        "vtt": "src/content/courses/films/eng.lines.pokayoke.nl.vtt"
+      },
+      "en": {
+        "dur": 177.1,
+        "bytes": 3975607,
+        "scenes": [
+          0,
+          12.61,
+          62.15
+        ],
+        "vtt": "src/content/courses/films/eng.lines.pokayoke.en.vtt"
+      }
+    },
+    "eng.lines.linechange": {
+      "poster": "src/content/courses/films/eng.lines.linechange.jpg",
+      "nl": {
+        "dur": 115.5,
+        "bytes": 2780921,
+        "scenes": [
+          0,
+          10.99,
+          50.29,
+          93.36
+        ],
+        "vtt": "src/content/courses/films/eng.lines.linechange.nl.vtt"
+      },
+      "en": {
+        "dur": 122.6,
+        "bytes": 2912041,
+        "scenes": [
+          0,
+          11.47,
+          50.07,
+          98.56
+        ],
+        "vtt": "src/content/courses/films/eng.lines.linechange.en.vtt"
+      }
+    },
+    "eng.lines.mixed": {
+      "poster": "src/content/courses/films/eng.lines.mixed.jpg",
+      "nl": {
+        "dur": 118.7,
+        "bytes": 2890443,
+        "scenes": [
+          0,
+          10.06,
+          61.47
+        ],
+        "vtt": "src/content/courses/films/eng.lines.mixed.nl.vtt"
+      },
+      "en": {
+        "dur": 130.4,
+        "bytes": 3088415,
+        "scenes": [
+          0,
+          10.77,
+          70.55
+        ],
+        "vtt": "src/content/courses/films/eng.lines.mixed.en.vtt"
+      }
+    },
+    "eng.lines.sequencing": {
+      "poster": "src/content/courses/films/eng.lines.sequencing.jpg",
+      "nl": {
+        "dur": 139.3,
+        "bytes": 3528867,
+        "scenes": [
+          0,
+          12.24,
+          94.87
+        ],
+        "vtt": "src/content/courses/films/eng.lines.sequencing.nl.vtt"
+      },
+      "en": {
+        "dur": 145,
+        "bytes": 3643017,
+        "scenes": [
+          0,
+          13.09,
+          99.15
+        ],
+        "vtt": "src/content/courses/films/eng.lines.sequencing.en.vtt"
+      }
+    },
+    "eng.lines.plc": {
+      "poster": "src/content/courses/films/eng.lines.plc.jpg",
+      "nl": {
+        "dur": 164.5,
+        "bytes": 2851710,
+        "scenes": [
+          0,
+          49.59,
+          97.14
+        ],
+        "vtt": "src/content/courses/films/eng.lines.plc.nl.vtt"
+      },
+      "en": {
+        "dur": 175.7,
+        "bytes": 2951039,
+        "scenes": [
+          0,
+          52.96,
+          103.96
+        ],
+        "vtt": "src/content/courses/films/eng.lines.plc.en.vtt"
+      }
+    },
+    "eng.lines.oee_auto": {
+      "poster": "src/content/courses/films/eng.lines.oee_auto.jpg",
+      "nl": {
+        "dur": 196.6,
+        "bytes": 4647210,
+        "scenes": [
+          0,
+          10.35,
+          58.8,
+          118.22,
+          142.72
+        ],
+        "vtt": "src/content/courses/films/eng.lines.oee_auto.nl.vtt"
+      },
+      "en": {
+        "dur": 204.9,
+        "bytes": 4765725,
+        "scenes": [
+          0,
+          11.65,
+          60.46,
+          122.53,
+          149.22
+        ],
+        "vtt": "src/content/courses/films/eng.lines.oee_auto.en.vtt"
+      }
+    },
+    "eng.power.motors": {
+      "poster": "src/content/courses/films/eng.power.motors.jpg",
+      "nl": {
+        "dur": 228.8,
+        "bytes": 5337549,
+        "scenes": [
+          0,
+          39.91,
+          72.16,
+          102.61,
+          134.69,
+          183.95
+        ],
+        "vtt": "src/content/courses/films/eng.power.motors.nl.vtt"
+      },
+      "en": {
+        "dur": 246.9,
+        "bytes": 5611903,
+        "scenes": [
+          0,
+          38.93,
+          74.66,
+          114.38,
+          147.86,
+          202.24
+        ],
+        "vtt": "src/content/courses/films/eng.power.motors.en.vtt"
+      }
+    },
+    "eng.mechanics.stress": {
+      "poster": "src/content/courses/films/eng.mechanics.stress.jpg",
+      "nl": {
+        "dur": 166.6,
+        "bytes": 2592251,
+        "scenes": [
+          0,
+          8.5,
+          50.47,
+          106.82
+        ],
+        "vtt": "src/content/courses/films/eng.mechanics.stress.nl.vtt"
+      },
+      "en": {
+        "dur": 183.1,
+        "bytes": 2756030,
+        "scenes": [
+          0,
+          9.21,
+          55.16,
+          121.27
+        ],
+        "vtt": "src/content/courses/films/eng.mechanics.stress.en.vtt"
+      }
+    },
+    "eng.mechanics.strength": {
+      "poster": "src/content/courses/films/eng.mechanics.strength.jpg",
+      "nl": {
+        "dur": 251.7,
+        "bytes": 4081444,
+        "scenes": [
+          0,
+          45.18,
+          80.74,
+          106.06,
+          134.88,
+          182.66
+        ],
+        "vtt": "src/content/courses/films/eng.mechanics.strength.nl.vtt"
+      },
+      "en": {
+        "dur": 283.9,
+        "bytes": 4474864,
+        "scenes": [
+          0,
+          50.97,
+          93.3,
+          122.65,
+          156.88,
+          209.04
+        ],
+        "vtt": "src/content/courses/films/eng.mechanics.strength.en.vtt"
+      }
+    },
+    "eng.maintenance.condition": {
+      "poster": "src/content/courses/films/eng.maintenance.condition.jpg",
+      "nl": {
+        "dur": 196.9,
+        "bytes": 3015037,
+        "scenes": [
+          0,
+          7.56,
+          37.01,
+          60.63,
+          91.7,
+          125.93,
+          160.15
+        ],
+        "vtt": "src/content/courses/films/eng.maintenance.condition.nl.vtt"
+      },
+      "en": {
+        "dur": 216.5,
+        "bytes": 3241655,
+        "scenes": [
+          0,
+          9.19,
+          42.96,
+          69.76,
+          102.35,
+          136.84,
+          175.53
+        ],
+        "vtt": "src/content/courses/films/eng.maintenance.condition.en.vtt"
+      }
+    },
+    "eng.quality.variation": {
+      "poster": "src/content/courses/films/eng.quality.variation.jpg",
+      "nl": {
+        "dur": 195.1,
+        "bytes": 3612603,
+        "scenes": [
+          0,
+          11.36,
+          84,
+          157.32
+        ],
+        "vtt": "src/content/courses/films/eng.quality.variation.nl.vtt"
+      },
+      "en": {
+        "dur": 202.4,
+        "bytes": 3634754,
+        "scenes": [
+          0,
+          12.5,
+          91.33,
+          165
+        ],
+        "vtt": "src/content/courses/films/eng.quality.variation.en.vtt"
+      }
+    },
+    "eng.quality.capability": {
+      "poster": "src/content/courses/films/eng.quality.capability.jpg",
+      "nl": {
+        "dur": 199.7,
+        "bytes": 3940546,
+        "scenes": [
+          0,
+          10.98,
+          56.03,
+          133.42
+        ],
+        "vtt": "src/content/courses/films/eng.quality.capability.nl.vtt"
+      },
+      "en": {
+        "dur": 208.4,
+        "bytes": 4023600,
+        "scenes": [
+          0,
+          11.33,
+          58.1,
+          139.61
+        ],
+        "vtt": "src/content/courses/films/eng.quality.capability.en.vtt"
+      }
+    },
+    "eng.quality.spc": {
+      "poster": "src/content/courses/films/eng.quality.spc.jpg",
+      "nl": {
+        "dur": 192.2,
+        "bytes": 3374744,
+        "scenes": [
+          0,
+          40.16,
+          99.41,
+          146.04
+        ],
+        "vtt": "src/content/courses/films/eng.quality.spc.nl.vtt"
+      },
+      "en": {
+        "dur": 208.3,
+        "bytes": 3540841,
+        "scenes": [
+          0,
+          44.81,
+          111.17,
+          163.35
+        ],
+        "vtt": "src/content/courses/films/eng.quality.spc.en.vtt"
+      }
+    },
+    "eng.spc.tampering": {
+      "poster": "src/content/courses/films/eng.spc.tampering.jpg",
+      "nl": {
+        "dur": 201,
+        "bytes": 3586460,
+        "scenes": [
+          0,
+          11.8,
+          49.63,
+          93.11,
+          135.18,
+          167.25
+        ],
+        "vtt": "src/content/courses/films/eng.spc.tampering.nl.vtt"
+      },
+      "en": {
+        "dur": 205.9,
+        "bytes": 3539876,
+        "scenes": [
+          0,
+          13.09,
+          50.59,
+          97.2,
+          139.5,
+          171.94
+        ],
+        "vtt": "src/content/courses/films/eng.spc.tampering.en.vtt"
+      }
+    },
+    "eng.switchgear.devices": {
+      "poster": "src/content/courses/films/eng.switchgear.devices.jpg",
+      "nl": {
+        "dur": 190.8,
+        "bytes": 3194873,
+        "scenes": [
+          0,
+          13.77,
+          43.58,
+          75.69,
+          113.51,
+          162.65
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.devices.nl.vtt"
+      },
+      "en": {
+        "dur": 193.6,
+        "bytes": 3175747,
+        "scenes": [
+          0,
+          13.47,
+          44.72,
+          77.56,
+          117.51,
+          169.12
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.devices.en.vtt"
+      }
+    },
+    "eng.switchgear.protection": {
+      "poster": "src/content/courses/films/eng.switchgear.protection.jpg",
+      "nl": {
+        "dur": 208,
+        "bytes": 3852769,
+        "scenes": [
+          0,
+          21.9,
+          39.59,
+          76.28,
+          105.14,
+          139.5,
+          172.32
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.protection.nl.vtt"
+      },
+      "en": {
+        "dur": 206.6,
+        "bytes": 3774551,
+        "scenes": [
+          0,
+          22.14,
+          42.01,
+          75.62,
+          104.84,
+          141.43,
+          174.52
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.protection.en.vtt"
+      }
+    },
+    "eng.gridbasics.load": {
+      "poster": "src/content/courses/films/eng.gridbasics.load.jpg",
+      "nl": {
+        "dur": 197,
+        "bytes": 3966848,
+        "scenes": [
+          0,
+          11.7,
+          44.74,
+          90.56,
+          132.57,
+          168.71
+        ],
+        "vtt": "src/content/courses/films/eng.gridbasics.load.nl.vtt"
+      },
+      "en": {
+        "dur": 214.3,
+        "bytes": 4205487,
+        "scenes": [
+          0,
+          14.59,
+          48.81,
+          98.62,
+          145.04,
+          185.69
+        ],
+        "vtt": "src/content/courses/films/eng.gridbasics.load.en.vtt"
+      }
+    },
+    "eng.switchgear.selectivity": {
+      "poster": "src/content/courses/films/eng.switchgear.selectivity.jpg",
+      "nl": {
+        "dur": 154.1,
+        "bytes": 2622902,
+        "scenes": [
+          0,
+          12.56,
+          84.05
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.selectivity.nl.vtt"
+      },
+      "en": {
+        "dur": 161.7,
+        "bytes": 2692030,
+        "scenes": [
+          0,
+          14.67,
+          88.86
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.selectivity.en.vtt"
+      }
+    },
+    "eng.gridplanning.loadflow": {
+      "poster": "src/content/courses/films/eng.gridplanning.loadflow.jpg",
+      "nl": {
+        "dur": 199.9,
+        "bytes": 4240163,
+        "scenes": [
+          0,
+          25.57,
+          64.83,
+          89.22,
+          145.2
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.loadflow.nl.vtt"
+      },
+      "en": {
+        "dur": 211.3,
+        "bytes": 4414787,
+        "scenes": [
+          0,
+          27.58,
+          68.72,
+          94.98,
+          152.3
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.loadflow.en.vtt"
+      }
+    },
+    "eng.gridplanning.redundancy": {
+      "poster": "src/content/courses/films/eng.gridplanning.redundancy.jpg",
+      "nl": {
+        "dur": 182.5,
+        "bytes": 4072915,
+        "scenes": [
+          0,
+          10.84,
+          61.81,
+          90.9,
+          133.65
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.redundancy.nl.vtt"
+      },
+      "en": {
+        "dur": 193.9,
+        "bytes": 4292608,
+        "scenes": [
+          0,
+          11.25,
+          67.5,
+          97.2,
+          141.78
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.redundancy.en.vtt"
+      }
+    },
+    "eng.gridplanning.flex": {
+      "poster": "src/content/courses/films/eng.gridplanning.flex.jpg",
+      "nl": {
+        "dur": 170.1,
+        "bytes": 3817222,
+        "scenes": [
+          0,
+          27.05,
+          49.63,
+          83.33,
+          110.21,
+          143.88
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.flex.nl.vtt"
+      },
+      "en": {
+        "dur": 180.7,
+        "bytes": 3977908,
+        "scenes": [
+          0,
+          29.79,
+          50.62,
+          83.85,
+          111.8,
+          150.82
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.flex.en.vtt"
+      }
+    },
+    "eng.gridplanning.storage": {
+      "poster": "src/content/courses/films/eng.gridplanning.storage.jpg",
+      "nl": {
+        "dur": 190.2,
+        "bytes": 4318105,
+        "scenes": [
+          0,
+          11.79,
+          60.29,
+          131.24
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.storage.nl.vtt"
+      },
+      "en": {
+        "dur": 207.5,
+        "bytes": 4658518,
+        "scenes": [
+          0,
+          14.08,
+          66.55,
+          141.6
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.storage.en.vtt"
+      }
+    },
+    "eng.gridbasics.path": {
+      "poster": "src/content/courses/films/eng.gridbasics.path.jpg",
+      "nl": {
+        "dur": 198.9,
+        "bytes": 4658420,
+        "scenes": [
+          0,
+          11.03,
+          44.37,
+          90.93,
+          150.31,
+          174.17
+        ],
+        "vtt": "src/content/courses/films/eng.gridbasics.path.nl.vtt"
+      },
+      "en": {
+        "dur": 216.8,
+        "bytes": 4943533,
+        "scenes": [
+          0,
+          12.74,
+          48.53,
+          98.61,
+          162.22,
+          188.69
+        ],
+        "vtt": "src/content/courses/films/eng.gridbasics.path.en.vtt"
+      }
+    },
+    "eng.gridbasics.congestion": {
+      "poster": "src/content/courses/films/eng.gridbasics.congestion.jpg",
+      "nl": {
+        "dur": 208.4,
+        "bytes": 3990767,
+        "scenes": [
+          0,
+          31.62,
+          68.92,
+          107.41,
+          130.32,
+          169.65
+        ],
+        "vtt": "src/content/courses/films/eng.gridbasics.congestion.nl.vtt"
+      },
+      "en": {
+        "dur": 223.5,
+        "bytes": 4262136,
+        "scenes": [
+          0,
+          33.73,
+          73.91,
+          115.76,
+          141.59,
+          181.96
+        ],
+        "vtt": "src/content/courses/films/eng.gridbasics.congestion.en.vtt"
+      }
+    },
+    "eng.joining.metallurgy": {
+      "poster": "src/content/courses/films/eng.joining.metallurgy.jpg",
+      "nl": {
+        "dur": 234.4,
+        "bytes": 4129540,
+        "scenes": [
+          0,
+          37.58,
+          94.49,
+          131.01,
+          167.03
+        ],
+        "vtt": "src/content/courses/films/eng.joining.metallurgy.nl.vtt"
+      },
+      "en": {
+        "dur": 259.1,
+        "bytes": 4451268,
+        "scenes": [
+          0,
+          42.32,
+          103.01,
+          143.73,
+          182.52
+        ],
+        "vtt": "src/content/courses/films/eng.joining.metallurgy.en.vtt"
+      }
+    },
+    "eng.joining.arc": {
+      "poster": "src/content/courses/films/eng.joining.arc.jpg",
+      "nl": {
+        "dur": 254.2,
+        "bytes": 6435738,
+        "scenes": [
+          0,
+          43.29,
+          76.62,
+          124.82,
+          163.63,
+          203.63,
+          233.89
+        ],
+        "vtt": "src/content/courses/films/eng.joining.arc.nl.vtt"
+      },
+      "en": {
+        "dur": 268.9,
+        "bytes": 6708871,
+        "scenes": [
+          0,
+          45.85,
+          79.7,
+          128.42,
+          169.88,
+          213.46,
+          246.58
+        ],
+        "vtt": "src/content/courses/films/eng.joining.arc.en.vtt"
+      }
+    },
+    "eng.moulding.cavities": {
+      "poster": "src/content/courses/films/eng.moulding.cavities.jpg",
+      "nl": {
+        "dur": 215.4,
+        "bytes": 3361109,
+        "scenes": [
+          0,
+          8.6,
+          37.88,
+          72.47,
+          100.17,
+          130.33,
+          178.05
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.cavities.nl.vtt"
+      },
+      "en": {
+        "dur": 228.4,
+        "bytes": 3473236,
+        "scenes": [
+          0,
+          8.47,
+          38.81,
+          72.75,
+          100.23,
+          130.08,
+          184.94
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.cavities.en.vtt"
+      }
+    },
+    "eng.moulding.cooling": {
+      "poster": "src/content/courses/films/eng.moulding.cooling.jpg",
+      "nl": {
+        "dur": 181.6,
+        "bytes": 3626426,
+        "scenes": [
+          0,
+          9.56,
+          40.51,
+          72.82,
+          86.11,
+          102.85,
+          148.44
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.cooling.nl.vtt"
+      },
+      "en": {
+        "dur": 191.2,
+        "bytes": 3709357,
+        "scenes": [
+          0,
+          10.33,
+          43.02,
+          76.83,
+          90.6,
+          108.19,
+          155.98
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.cooling.en.vtt"
+      }
+    },
+    "eng.moulding.cycle": {
+      "poster": "src/content/courses/films/eng.moulding.cycle.jpg",
+      "nl": {
+        "dur": 235.1,
+        "bytes": 4424007,
+        "scenes": [
+          0,
+          13.33,
+          48.72,
+          97.16,
+          135.23,
+          170.99,
+          200
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.cycle.nl.vtt"
+      },
+      "en": {
+        "dur": 250.2,
+        "bytes": 4581969,
+        "scenes": [
+          0,
+          15.13,
+          52.07,
+          103.73,
+          144.34,
+          184.75,
+          214.56
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.cycle.en.vtt"
+      }
+    },
+    "eng.transformers.principle": {
+      "poster": "src/content/courses/films/eng.transformers.principle.jpg",
+      "nl": {
+        "dur": 305.7,
+        "bytes": 6216833,
+        "scenes": [
+          0,
+          24.31,
+          57.68,
+          90.56,
+          126.21,
+          163.63,
+          191.1,
+          220.46,
+          253.91
+        ],
+        "vtt": "src/content/courses/films/eng.transformers.principle.nl.vtt"
+      },
+      "en": {
+        "dur": 327.2,
+        "bytes": 6512711,
+        "scenes": [
+          0,
+          27.83,
+          64.43,
+          100.06,
+          140.22,
+          178.06,
+          207.14,
+          236.66,
+          272.72
+        ],
+        "vtt": "src/content/courses/films/eng.transformers.principle.en.vtt"
+      }
+    }
+  }
+}

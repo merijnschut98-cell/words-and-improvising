@@ -1,0 +1,7 @@
+{
+  "about": "Clarity standard rule 3 (docs/superpowers/specs/2026-12-12-clarity-standard.md): lessons whose text points at something the learner was not shown (\"dezelfde formule\" with no formula before it, \"zie hierboven\", \"as mentioned earlier\"), as \"<lang> <lessonId>\". A ratchet: a lesson leaves this list in the commit that fixes it; none is ever added. When it is empty, this file stays as the guard's empty list.",
+  "lessons": [
+    "en eng.spc.ppk",
+    "nl eng.spc.ppk"
+  ]
+}

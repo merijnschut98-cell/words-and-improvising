@@ -1,0 +1,181 @@
+WEBVTT
+
+1
+00:00:00.834 --> 00:00:02.994
+Een motorsteun hangt aan vier M10 bouten.
+
+2
+00:00:03.696 --> 00:00:06.413
+Elke bout krijgt nominaal 25 kilonewton,
+
+3
+00:00:06.726 --> 00:00:09.547
+min de spreiding blijft minstens 18,75 over.
+
+4
+00:00:10.208 --> 00:00:13.146
+De trekkracht wisselt tussen nul en 10 kilonewton en
+
+5
+00:00:13.181 --> 00:00:16.443
+de spanningsdoorsnede is 58 vierkante millimeter.
+
+6
+00:00:17.428 --> 00:00:20.505
+Een aangedraaide verbinding is een systeem van twee veren.
+
+7
+00:00:21.149 --> 00:00:24.435
+De bout wordt uitgerekt en de geklemde delen worden samengedrukt.
+
+8
+00:00:25.403 --> 00:00:27.005
+De verspanningsdriehoek (joint diagram) tekent dat.
+
+9
+00:00:27.682 --> 00:00:28.843
+Kracht tegen vervorming,
+
+10
+00:00:29.099 --> 00:00:32.837
+met een steile lijn voor de stijve delen en een vlakkere lijn voor de slankere bout.
+
+11
+00:00:33.806 --> 00:00:35.420
+Komt er van buiten een trekkracht bij,
+
+12
+00:00:35.640 --> 00:00:38.275
+dan rekt de bout iets verder en ontspannen de delen iets.
+
+13
+00:00:38.923 --> 00:00:41.349
+Hoeveel elk krijgt, hangt af van hun stijfheid.
+
+14
+00:00:42.639 --> 00:00:44.009
+Dat deel heet de krachtfactor (load factor).
+
+15
+00:00:44.670 --> 00:00:47.596
+Dat is de stijfheid van de bout gedeeld door beide stijfheden samen.
+
+16
+00:00:48.298 --> 00:00:53.023
+Bij 0,2 komt van 10 kilonewton trekkracht maar 2 kilonewton extra in de bout.
+
+17
+00:00:54.033 --> 00:00:56.634
+De andere 8 kilonewton haalt klemkracht weg.
+
+18
+00:00:57.320 --> 00:01:01.291
+Van de 18,75 kilonewton voorspanning blijft de restklemkracht (residual clamp load)
+
+19
+00:01:01.337 --> 00:01:01.825
+over,
+
+20
+00:01:02.115 --> 00:01:04.205
+hier 10,75 kilonewton.
+
+21
+00:01:04.932 --> 00:01:07.440
+Boven nul dus, en de verbinding blijft dicht.
+
+22
+00:01:08.417 --> 00:01:11.842
+Gaan de delen open, dan ziet de bout de volle wisselende kracht,
+
+23
+00:01:12.121 --> 00:01:13.723
+en wordt de amplitude veel groter.
+
+24
+00:01:14.988 --> 00:01:16.973
+Bouten breken bijna altijd door vermoeiing.
+
+25
+00:01:17.678 --> 00:01:19.954
+Een wisselende belasting laat een scheurtje groeien
+
+26
+00:01:19.977 --> 00:01:22.206
+in de eerste gedragen draadgang onder de moer.
+
+27
+00:01:23.152 --> 00:01:24.313
+De spanningsamplitude (stress amplitude)
+
+28
+00:01:24.394 --> 00:01:27.007
+is de helft van de slag tussen hoogste en laagste spanning.
+
+29
+00:01:27.661 --> 00:01:32.188
+Hier is dat 17 megapascal, ruim onder de 50 die de draad verdraagt.
+
+30
+00:01:33.177 --> 00:01:35.603
+Die grens stijgt nauwelijks met de sterkteklasse,
+
+31
+00:01:35.917 --> 00:01:37.670
+dus een sterkere bout helpt hier niet.
+
+32
+00:01:38.625 --> 00:01:40.618
+Daarom is een lage krachtfactor goud waard.
+
+33
+00:01:41.314 --> 00:01:44.228
+Een lange slanke bout met een grote klemlengte (clamp length) rekt makkelijk mee.
+
+34
+00:01:44.903 --> 00:01:48.548
+Zo krijgt hij minder wisselende kracht en verliest minder voorspanning door zetting.
+
+35
+00:01:49.829 --> 00:01:54.005
+De Duitse rekenrichtlijn VDI 2230 werkt dit stap voor stap uit.
+
+36
+00:01:54.720 --> 00:01:57.576
+Van de nodige klemkracht en zetting naar aanhaalfactor,
+
+37
+00:01:57.971 --> 00:02:01.477
+krachtfactor, toelaatbare voorspanning en de vermoeiingscheck.
+
+38
+00:02:02.409 --> 00:02:03.535
+Een manager weegt af.
+
+39
+00:02:04.230 --> 00:02:07.376
+Een betere aandraaimethode kost gereedschap en validatie,
+
+40
+00:02:07.644 --> 00:02:09.838
+een grotere bout kost gewicht en ruimte,
+
+41
+00:02:10.093 --> 00:02:12.264
+en een sterkere klasse helpt niet tegen vermoeiing.
+
+42
+00:02:13.237 --> 00:02:13.771
+Let op,
+
+43
+00:02:14.073 --> 00:02:17.904
+klasse twaalf punt negen kan na galvanisch verzinken bros worden door waterstof.
+
+44
+00:02:18.892 --> 00:02:21.655
+De goede vraag is welke restklemkracht we nodig hebben,
+
+45
+00:02:21.910 --> 00:02:23.617
+en wat de amplitude in de bout is.

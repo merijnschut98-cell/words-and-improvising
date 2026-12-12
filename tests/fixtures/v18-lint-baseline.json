@@ -1,0 +1,156 @@
+{
+  "eng.flow": {},
+  "eng.quality": {
+    "absolute": 36,
+    "offtopic": 35,
+    "shortstem": 20,
+    "length": 7,
+    "definition": 6,
+    "nobody": 2,
+    "echo": 2
+  },
+  "eng.mechanics": {
+    "absolute": 36,
+    "offtopic": 27,
+    "shortstem": 6,
+    "echo": 3,
+    "length": 4,
+    "definition": 3
+  },
+  "eng.maintenance": {
+    "absolute": 32,
+    "offtopic": 24,
+    "shortstem": 9,
+    "definition": 6,
+    "echo": 1
+  },
+  "eng.drawings": {},
+  "eng.safety": {
+    "offtopic": 32
+  },
+  "eng.power": {
+    "absolute": 15,
+    "offtopic": 15,
+    "echo": 5,
+    "definition": 1,
+    "shortstem": 1
+  },
+  "eng.improve": {
+    "offtopic": 2
+  },
+  "eng.spc": {
+    "offtopic": 17,
+    "absolute": 1
+  },
+  "eng.reliability": {},
+  "eng.machining": {
+    "length": 9,
+    "offtopic": 61,
+    "definition": 18,
+    "shortstem": 24,
+    "echo": 4
+  },
+  "eng.joining": {
+    "length": 66,
+    "offtopic": 49,
+    "absolute": 32,
+    "shortstem": 15,
+    "definition": 8
+  },
+  "eng.moulding": {
+    "length": 68,
+    "absolute": 27,
+    "echo": 12,
+    "offtopic": 62,
+    "shortstem": 23,
+    "definition": 6
+  },
+  "eng.lines": {
+    "absolute": 44,
+    "offtopic": 63,
+    "length": 58,
+    "echo": 7,
+    "shortstem": 29,
+    "definition": 14
+  },
+  "eng.cost": {},
+  "eng.itbasics": {},
+  "eng.ot": {
+    "offtopic": 27
+  },
+  "eng.cyber": {},
+  "eng.industry40": {},
+  "eng.process": {},
+  "eng.fluids": {},
+  "eng.gridbasics": {
+    "offtopic": 1
+  },
+  "eng.transformers": {
+    "offtopic": 21
+  },
+  "eng.switchgear": {
+    "absolute": 52,
+    "offtopic": 30,
+    "definition": 15,
+    "shortstem": 25,
+    "echo": 7,
+    "length": 2
+  },
+  "eng.gridops": {
+    "absolute": 0,
+    "echo": 0,
+    "offtopic": 9,
+    "definition": 0,
+    "shortstem": 0,
+    "nobody": 0
+  },
+  "eng.gridplanning": {
+    "absolute": 49,
+    "offtopic": 30,
+    "shortstem": 13,
+    "echo": 1,
+    "definition": 5,
+    "length": 1
+  },
+  "pm.stuck": {
+    "offtopic": 37
+  },
+  "pm.lead": {
+    "offtopic": 14
+  },
+  "pm.perform": {},
+  "pm.negotiate": {},
+  "pm.outside": {
+    "offtopic": 32
+  },
+  "pm.portfolio": {
+    "offtopic": 24
+  },
+  "pm.consult": {
+    "offtopic": 1
+  },
+  "pm.agile": {
+    "offtopic": 44,
+    "absolute": 25,
+    "definition": 17,
+    "shortstem": 32,
+    "echo": 7,
+    "length": 1
+  },
+  "pm.devops": {
+    "absolute": 72,
+    "offtopic": 24,
+    "definition": 27,
+    "shortstem": 37,
+    "nobody": 3,
+    "echo": 1
+  },
+  "pm.itproject": {
+    "absolute": 0,
+    "offtopic": 13,
+    "definition": 0,
+    "shortstem": 0,
+    "echo": 0,
+    "nobody": 0
+  }
+}

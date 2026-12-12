@@ -1,0 +1,2421 @@
+{
+  "about": "Part ids of split lessons that are live (design 5.3), append only: { \"<lessonId>\": [\"push\", \"kwh\", ...] }. A removed part id stays in the list as a tombstone with a leading minus (\"-old\"), so it is never reused.",
+  "lessons": {
+    "eng.gridbasics.basics": [
+      "push",
+      "kwh",
+      "ac",
+      "phases",
+      "connection",
+      "peak"
+    ],
+    "eng.gridbasics.load": [
+      "kva",
+      "simul",
+      "heatpump",
+      "solar",
+      "argue",
+      "station"
+    ],
+    "eng.gridbasics.voltage": [
+      "drop",
+      "band",
+      "rise",
+      "levers",
+      "field"
+    ],
+    "eng.gridbasics.profile": [
+      "quarter",
+      "curve",
+      "numbers",
+      "traps",
+      "future"
+    ],
+    "eng.gridbasics.levels": [
+      "why",
+      "levels",
+      "dso",
+      "border"
+    ],
+    "eng.gridbasics.path": [
+      "substation",
+      "ring",
+      "street",
+      "connection",
+      "field"
+    ],
+    "eng.gridbasics.balance": [
+      "frequency",
+      "reserves",
+      "brp",
+      "disturb",
+      "local"
+    ],
+    "eng.gridbasics.backbone": [
+      "ring",
+      "offshore",
+      "dc",
+      "abroad",
+      "higher"
+    ],
+    "speak.voice.pace": [
+      "words",
+      "nerves",
+      "pause",
+      "measure",
+      "listen"
+    ],
+    "speak.voice.pause": [
+      "swap",
+      "keypoint",
+      "read",
+      "free",
+      "compare"
+    ],
+    "speak.voice.chunk": [
+      "groups",
+      "vary",
+      "wait",
+      "standup",
+      "example"
+    ],
+    "speak.voice.silence": [
+      "silence",
+      "online",
+      "profile",
+      "answer",
+      "announce"
+    ],
+    "eng.gridbasics.roles": [
+      "tasks",
+      "outage",
+      "monopoly",
+      "owners",
+      "work"
+    ],
+    "eng.gridbasics.law": [
+      "act",
+      "codes",
+      "duties",
+      "unbundling",
+      "codechange"
+    ],
+    "eng.gridbasics.contract": [
+      "link",
+      "tariff",
+      "waitlist",
+      "need",
+      "price"
+    ],
+    "eng.gridbasics.regulation": [
+      "revenue",
+      "method",
+      "invest",
+      "efficiency",
+      "saving"
+    ],
+    "eng.gridbasics.congestion": [
+      "what",
+      "waiting",
+      "slow",
+      "hours",
+      "flex",
+      "first"
+    ],
+    "eng.gridbasics.scarcity": [
+      "future",
+      "map",
+      "study",
+      "queue",
+      "check"
+    ],
+    "eng.gridbasics.options": [
+      "profile",
+      "battery",
+      "hub",
+      "pooling",
+      "together"
+    ],
+    "eng.gridbasics.transition": [
+      "peak",
+      "solar",
+      "plan",
+      "dilemma",
+      "workload"
+    ],
+    "eng.transformers.principle": [
+      "ratio",
+      "rating",
+      "losses",
+      "nameplate",
+      "taps"
+    ],
+    "eng.transformers.station": [
+      "kiosk",
+      "sizing",
+      "impedance",
+      "vector",
+      "trouble"
+    ],
+    "eng.transformers.losses": [
+      "balance",
+      "ecodesign",
+      "capital",
+      "amorphous",
+      "tenders"
+    ],
+    "eng.transformers.voltage": [
+      "band",
+      "taps",
+      "inverters",
+      "remedies",
+      "field"
+    ],
+    "eng.transformers.ageing": [
+      "paper",
+      "inertia",
+      "profile",
+      "oil",
+      "sealed"
+    ],
+    "eng.transformers.loading": [
+      "rating",
+      "rate",
+      "limits",
+      "data",
+      "traps"
+    ],
+    "eng.transformers.dga": [
+      "gases",
+      "duval",
+      "paper",
+      "practice",
+      "debate"
+    ],
+    "eng.transformers.health": [
+      "index",
+      "score",
+      "methods",
+      "choices",
+      "data"
+    ],
+    "eng.transformers.cables": [
+      "families",
+      "joints",
+      "weak",
+      "causes",
+      "debate"
+    ],
+    "eng.transformers.faults": [
+      "rings",
+      "switch",
+      "locate",
+      "repair",
+      "digging"
+    ],
+    "eng.transformers.diagnostics": [
+      "pd",
+      "tandelta",
+      "online",
+      "rates",
+      "traps"
+    ],
+    "eng.transformers.rating": [
+      "rating",
+      "square",
+      "drying",
+      "dynamic",
+      "weak"
+    ],
+    "eng.transformers.connections": [
+      "steps",
+      "size",
+      "wait",
+      "terms",
+      "improve"
+    ],
+    "eng.transformers.standard": [
+      "catalogue",
+      "sizes",
+      "buying",
+      "cost",
+      "discipline"
+    ],
+    "eng.transformers.procurement": [
+      "spec",
+      "criteria",
+      "fat",
+      "delivery",
+      "prices"
+    ],
+    "eng.transformers.wave": [
+      "waves",
+      "bundling",
+      "capacity",
+      "materials",
+      "speed"
+    ],
+    "eng.gridops.request": [
+      "size",
+      "offer",
+      "term",
+      "large",
+      "capacity"
+    ],
+    "eng.gridops.chain": [
+      "chain",
+      "wait",
+      "ready",
+      "commission"
+    ],
+    "eng.gridops.data": [
+      "kinds",
+      "errors",
+      "asbuilt",
+      "twin",
+      "clean"
+    ],
+    "eng.gridops.promise": [
+      "queues",
+      "little",
+      "date",
+      "failure",
+      "sequence"
+    ],
+    "eng.gridops.workload": [
+      "scale",
+      "priority",
+      "bundling",
+      "standard"
+    ],
+    "eng.gridops.switching": [
+      "script",
+      "rules",
+      "roles",
+      "approval",
+      "bottleneck"
+    ],
+    "eng.gridops.crews": [
+      "layers",
+      "notice",
+      "breakin",
+      "compliance",
+      "traps"
+    ],
+    "eng.gridops.fieldlean": [
+      "wrench",
+      "sampling",
+      "waste",
+      "contractors",
+      "start"
+    ],
+    "eng.gridops.outage": [
+      "detect",
+      "lv",
+      "ring",
+      "restore",
+      "numbers"
+    ],
+    "eng.gridops.control": [
+      "incoming",
+      "triage",
+      "phases",
+      "message",
+      "compensation"
+    ],
+    "eng.gridops.assets": [
+      "risk",
+      "matrix",
+      "standard",
+      "effect",
+      "replace"
+    ],
+    "eng.gridops.learn": [
+      "register",
+      "pareto",
+      "repeat",
+      "planned",
+      "review"
+    ],
+    "eng.gridops.cmbasics": [
+      "what",
+      "redispatch",
+      "contract",
+      "regulated",
+      "cycle"
+    ],
+    "eng.gridops.cmstudy": [
+      "shortage",
+      "voluntary",
+      "mandatory",
+      "outcome",
+      "reliable"
+    ],
+    "eng.gridops.cmdesk": [
+      "forecast",
+      "deploy",
+      "baseline",
+      "incdec",
+      "link"
+    ],
+    "eng.gridops.cmvalue": [
+      "bridge",
+      "reliable",
+      "contract",
+      "reserve",
+      "kpi"
+    ],
+    "eng.fluids.flow": [
+      "head",
+      "drop",
+      "speed",
+      "laminar",
+      "fittings"
+    ],
+    "eng.fluids.friction": [
+      "equation",
+      "factor",
+      "rough",
+      "minor",
+      "measure"
+    ],
+    "eng.fluids.valves": [
+      "kv",
+      "authority",
+      "survey",
+      "hammer",
+      "choice"
+    ],
+    "eng.fluids.sizing": [
+      "fifth",
+      "economic",
+      "power",
+      "thick",
+      "retrofit"
+    ],
+    "eng.fluids.pumps": [
+      "centrifugal",
+      "displacement",
+      "curves",
+      "bep",
+      "throttle"
+    ],
+    "eng.fluids.speed": [
+      "laws",
+      "throttle",
+      "static",
+      "extras",
+      "profile"
+    ],
+    "eng.fluids.cavitation": [
+      "boiling",
+      "bubbles",
+      "npsh",
+      "fixes",
+      "margin"
+    ],
+    "eng.fluids.pumpsystem": [
+      "efficiency",
+      "specific",
+      "options",
+      "parallel",
+      "measure"
+    ],
+    "eng.fluids.transfer": [
+      "modes",
+      "conduct",
+      "films",
+      "bare",
+      "insulate"
+    ],
+    "eng.fluids.heat": [
+      "types",
+      "duty",
+      "flow",
+      "approach",
+      "clean"
+    ],
+    "eng.fluids.lmtd": [
+      "lmtd",
+      "uvalues",
+      "fouling",
+      "rating",
+      "traps"
+    ],
+    "eng.fluids.recovery": [
+      "regen",
+      "cost",
+      "cleaning",
+      "sources",
+      "loops"
+    ],
+    "eng.fluids.steam": [
+      "latent",
+      "trap",
+      "fail",
+      "flash",
+      "numbers"
+    ],
+    "eng.fluids.cooling": [
+      "ways",
+      "evaporation",
+      "blowdown",
+      "chiller",
+      "waste"
+    ],
+    "eng.fluids.steamloss": [
+      "price",
+      "boilerhouse",
+      "distribution",
+      "return",
+      "balance"
+    ],
+    "eng.fluids.audit": [
+      "weekend",
+      "baseline",
+      "priority",
+      "law",
+      "stick"
+    ],
+    "eng.switchgear.devices": [
+      "breaker",
+      "faultlevel",
+      "loadbreak",
+      "disconnector",
+      "capability"
+    ],
+    "eng.switchgear.ratings": [
+      "basics",
+      "faultvalues",
+      "making",
+      "rule",
+      "practice"
+    ],
+    "eng.switchgear.interruption": [
+      "arc",
+      "dc",
+      "life",
+      "practice"
+    ],
+    "eng.switchgear.faultlevel": [
+      "sources",
+      "typetest",
+      "knobs",
+      "retrofit",
+      "practice"
+    ],
+    "eng.switchgear.installations": [
+      "fields",
+      "rmu",
+      "sf6",
+      "arc",
+      "practice"
+    ],
+    "eng.switchgear.automation": [
+      "remote",
+      "indicators",
+      "selfheal",
+      "keystations",
+      "practice"
+    ],
+    "eng.switchgear.substation": [
+      "rails",
+      "couplers",
+      "battery",
+      "tripcircuit",
+      "practice"
+    ],
+    "eng.switchgear.sf6": [
+      "dates",
+      "exceptions",
+      "installed",
+      "mixed",
+      "register"
+    ],
+    "eng.switchgear.protection": [
+      "chain",
+      "overcurrent",
+      "earthfault",
+      "settings",
+      "practice"
+    ],
+    "eng.switchgear.selectivity": [
+      "nearest",
+      "grading",
+      "backup",
+      "fuses"
+    ],
+    "eng.switchgear.shortcircuit": [
+      "ohm",
+      "factor",
+      "impedance",
+      "sources",
+      "customers"
+    ],
+    "eng.switchgear.studies": [
+      "blinding",
+      "island",
+      "ridethrough",
+      "practice"
+    ],
+    "eng.switchgear.safety": [
+      "rules",
+      "why",
+      "standards",
+      "skilled",
+      "practice"
+    ],
+    "eng.switchgear.earthing": [
+      "indicator",
+      "detector",
+      "earthing",
+      "rating",
+      "practice"
+    ],
+    "eng.switchgear.bei": [
+      "sector",
+      "actions",
+      "handover",
+      "repeat",
+      "practice"
+    ],
+    "eng.switchgear.customer": [
+      "station",
+      "protection",
+      "inspection",
+      "old",
+      "practice"
+    ],
+    "eng.power.basics": [
+      "kwh",
+      "chain",
+      "phases",
+      "factor",
+      "plate"
+    ],
+    "eng.power.energy": [
+      "profile",
+      "peak",
+      "congestion",
+      "intensity",
+      "order"
+    ],
+    "eng.power.reactive": [
+      "triangle",
+      "causes",
+      "code",
+      "bank",
+      "detune"
+    ],
+    "eng.power.baseline": [
+      "iso",
+      "model",
+      "baseline",
+      "mv",
+      "traps"
+    ],
+    "eng.power.motors": [
+      "field",
+      "slip",
+      "torque",
+      "ie",
+      "wear"
+    ],
+    "eng.power.sizing": [
+      "load",
+      "oversize",
+      "ie",
+      "payback",
+      "system"
+    ],
+    "eng.power.protect": [
+      "failures",
+      "relay",
+      "unbalance",
+      "megger",
+      "starts"
+    ],
+    "eng.power.motorpolicy": [
+      "lcc",
+      "inventory",
+      "policy",
+      "rewind",
+      "standard"
+    ],
+    "eng.power.drives": [
+      "dol",
+      "soft",
+      "vfd",
+      "side",
+      "servo"
+    ],
+    "eng.power.vfd": [
+      "loadtype",
+      "affinity",
+      "throttle",
+      "constant",
+      "mistakes"
+    ],
+    "eng.power.harmonics": [
+      "source",
+      "effects",
+      "ieee",
+      "cable",
+      "measure"
+    ],
+    "eng.power.drivesystem": [
+      "standard",
+      "sizing",
+      "regen",
+      "sto",
+      "emc"
+    ],
+    "eng.power.air": [
+      "cost",
+      "leaks",
+      "pressure",
+      "quality",
+      "misuse"
+    ],
+    "eng.power.hydraulics": [
+      "force",
+      "pump",
+      "accumulator",
+      "dirt",
+      "heat"
+    ],
+    "eng.power.airsystem": [
+      "specific",
+      "unloaded",
+      "receiver",
+      "quality",
+      "heat"
+    ],
+    "eng.power.fluidsafety": [
+      "rules",
+      "stored",
+      "dump",
+      "whip",
+      "choice"
+    ],
+    "eng.gridplanning.demand": [
+      "factor",
+      "group",
+      "categories",
+      "levels",
+      "pitfalls"
+    ],
+    "eng.gridplanning.loadflow": [
+      "question",
+      "rating",
+      "voltage",
+      "feeder",
+      "moments"
+    ],
+    "eng.gridplanning.forecast": [
+      "layers",
+      "scenarios",
+      "promises",
+      "exceedance",
+      "pitfalls"
+    ],
+    "eng.gridplanning.timeseries": [
+      "series",
+      "draws",
+      "hosting",
+      "value",
+      "risk"
+    ],
+    "eng.gridplanning.criteria": [
+      "checks",
+      "structure",
+      "voltage",
+      "shortcircuit",
+      "pitfalls"
+    ],
+    "eng.gridplanning.structures": [
+      "ring",
+      "reserve",
+      "openpoint",
+      "restoration",
+      "pitfall"
+    ],
+    "eng.gridplanning.redundancy": [
+      "n1",
+      "firm",
+      "levels",
+      "nonfirm",
+      "pitfalls"
+    ],
+    "eng.gridplanning.riskdesign": [
+      "risk",
+      "voll",
+      "sum",
+      "limits",
+      "debate"
+    ],
+    "eng.gridplanning.plan": [
+      "plan",
+      "review",
+      "april",
+      "money",
+      "pitfall"
+    ],
+    "eng.gridplanning.investment": [
+      "scenarios",
+      "bottlenecks",
+      "queue",
+      "leadtime",
+      "noregret"
+    ],
+    "eng.gridplanning.prioritise": [
+      "criteria",
+      "npv",
+      "bundling",
+      "scarcity",
+      "pitfalls"
+    ],
+    "eng.gridplanning.execution": [
+      "chain",
+      "standard",
+      "contractors",
+      "permits",
+      "rework"
+    ],
+    "eng.gridplanning.alternatives": [
+      "why",
+      "clipping",
+      "rights",
+      "groups",
+      "limits"
+    ],
+    "eng.gridplanning.flex": [
+      "hours",
+      "market",
+      "curtail",
+      "contracts",
+      "limits"
+    ],
+    "eng.gridplanning.storage": [
+      "units",
+      "helps",
+      "worse",
+      "contracts",
+      "control"
+    ],
+    "eng.gridplanning.deferral": [
+      "value",
+      "cost",
+      "risk",
+      "regulation",
+      "start"
+    ],
+    "speak.voice.pitch": [
+      "melody",
+      "comfort",
+      "flat",
+      "siren",
+      "listen"
+    ],
+    "speak.voice.stress": [
+      "meaning",
+      "how",
+      "twice",
+      "bold",
+      "compare"
+    ],
+    "speak.voice.endings": [
+      "fall",
+      "rise",
+      "five",
+      "standup",
+      "request"
+    ],
+    "speak.voice.melody": [
+      "nerves",
+      "weight",
+      "dutch",
+      "two",
+      "profile"
+    ],
+    "pm.portfolio.programme": [
+      "seams",
+      "dependencies",
+      "board"
+    ],
+    "pm.portfolio.msp": [
+      "roles",
+      "vision",
+      "tranches",
+      "benefits"
+    ],
+    "pm.portfolio.dependencies": [
+      "register",
+      "merge",
+      "interfaces"
+    ],
+    "pm.portfolio.tranches": [
+      "saturation",
+      "review",
+      "closure"
+    ],
+    "pm.portfolio.prioritise": [
+      "value",
+      "line",
+      "saynot"
+    ],
+    "pm.portfolio.capacity": [
+      "matrix",
+      "availability",
+      "switching",
+      "conflicts"
+    ],
+    "pm.portfolio.costofdelay": [
+      "cod",
+      "cd3",
+      "limits"
+    ],
+    "pm.portfolio.balance": [
+      "mandatory",
+      "buckets",
+      "zombies"
+    ],
+    "pm.portfolio.governance": [
+      "authority",
+      "meeting",
+      "escalate",
+      "mandate"
+    ],
+    "pm.portfolio.gates": [
+      "stagegate",
+      "authority",
+      "criteria",
+      "people"
+    ],
+    "pm.portfolio.boardroom": [
+      "a4",
+      "prewire",
+      "questions"
+    ],
+    "pm.portfolio.assurance": [
+      "independent",
+      "gateway",
+      "pmo"
+    ],
+    "pm.portfolio.benefits": [
+      "levels",
+      "owner",
+      "follow"
+    ],
+    "pm.portfolio.benefitsmap": [
+      "read",
+      "backwards",
+      "negative",
+      "phases"
+    ],
+    "pm.portfolio.tracking": [
+      "register",
+      "rampup",
+      "pnl"
+    ],
+    "pm.portfolio.realism": [
+      "iron",
+      "outside",
+      "review"
+    ],
+    "pm.consult.proposal": [
+      "first",
+      "phase",
+      "needs",
+      "options"
+    ],
+    "pm.consult.pricing": [
+      "forms",
+      "fixed",
+      "extra",
+      "discount",
+      "case"
+    ],
+    "pm.consult.valuefee": [
+      "worth",
+      "talk",
+      "share",
+      "critique",
+      "case"
+    ],
+    "pm.consult.bid": [
+      "risk",
+      "shift",
+      "terms",
+      "floor",
+      "case"
+    ],
+    "pm.consult.trust": [
+      "equation",
+      "reliable",
+      "intimacy",
+      "self",
+      "case"
+    ],
+    "pm.consult.roles": [
+      "block",
+      "schein",
+      "offered",
+      "case"
+    ],
+    "pm.consult.resistance": [
+      "what",
+      "forms",
+      "steps",
+      "case"
+    ],
+    "pm.consult.humble": [
+      "mess",
+      "levels",
+      "how",
+      "limits"
+    ],
+    "pm.consult.independence": [
+      "independent",
+      "badnews",
+      "conflict",
+      "secret"
+    ],
+    "pm.consult.data": [
+      "personal",
+      "minimum",
+      "works",
+      "share"
+    ],
+    "pm.consult.dilemmas": [
+      "what",
+      "steps",
+      "cases",
+      "peer"
+    ],
+    "pm.consult.walkaway": [
+      "when",
+      "steps",
+      "leave",
+      "codes",
+      "protect"
+    ],
+    "pm.consult.account": [
+      "source",
+      "followup",
+      "adjacent",
+      "broaden"
+    ],
+    "pm.consult.practice": [
+      "capacity",
+      "position",
+      "cases",
+      "network",
+      "no"
+    ],
+    "pm.consult.thought": [
+      "pov",
+      "build",
+      "cost",
+      "case"
+    ],
+    "pm.consult.scale": [
+      "maister",
+      "leverage",
+      "concentration",
+      "fake",
+      "choice"
+    ],
+    "pm.intake.ask": [
+      "layers",
+      "dig",
+      "cost",
+      "kpi",
+      "people",
+      "hypo"
+    ],
+    "pm.intake.firsttalk": [
+      "shape",
+      "morepies",
+      "talk",
+      "resist",
+      "leave"
+    ],
+    "pm.intake.problemstatement": [
+      "statement",
+      "strict",
+      "gemba",
+      "isisnot",
+      "traps"
+    ],
+    "pm.intake.issuetree": [
+      "hypo",
+      "tree",
+      "pick",
+      "request",
+      "bias"
+    ],
+    "pm.intake.stakeholders": [
+      "roles",
+      "map",
+      "ask",
+      "resist",
+      "blind"
+    ],
+    "pm.intake.start": [
+      "twotracks",
+      "kickoff",
+      "floor",
+      "rhythm",
+      "resist"
+    ],
+    "pm.intake.contracting": [
+      "meaning",
+      "wants",
+      "half",
+      "hard",
+      "limits"
+    ],
+    "pm.intake.coalition": [
+      "core",
+      "informal",
+      "or",
+      "approach",
+      "debate"
+    ],
+    "pm.intake.done": [
+      "goal",
+      "baseline",
+      "scope",
+      "creep",
+      "accept"
+    ],
+    "pm.intake.charter": [
+      "what",
+      "layout",
+      "a3",
+      "assume",
+      "test"
+    ],
+    "pm.intake.sipoc": [
+      "whatis",
+      "build",
+      "needs",
+      "handover",
+      "trap"
+    ],
+    "pm.intake.phasing": [
+      "stages",
+      "gonogo",
+      "tolerance",
+      "change",
+      "trap"
+    ],
+    "pm.intake.value": [
+      "what",
+      "costs",
+      "benefits",
+      "payback",
+      "trap"
+    ],
+    "pm.intake.proposal": [
+      "what",
+      "scq",
+      "approach",
+      "price",
+      "trap"
+    ],
+    "pm.intake.no": [
+      "flags",
+      "hidden",
+      "reshape",
+      "pushback",
+      "checkpoint"
+    ],
+    "pm.intake.sensitivity": [
+      "sens",
+      "correct",
+      "npv",
+      "tell",
+      "range"
+    ],
+    "pm.approach.route": [
+      "phases",
+      "products",
+      "start",
+      "gates",
+      "example"
+    ],
+    "pm.approach.takeover": [
+      "start",
+      "questions",
+      "documents",
+      "check",
+      "missing"
+    ],
+    "pm.approach.tailor": [
+      "size",
+      "merge",
+      "minimum",
+      "nosponsor",
+      "example"
+    ],
+    "pm.approach.clientroute": [
+      "client",
+      "ask",
+      "contract",
+      "change",
+      "example"
+    ],
+    "pm.approach.families": [
+      "four",
+      "predagile",
+      "lean",
+      "dmaic",
+      "framework",
+      "example"
+    ],
+    "pm.approach.dmaic": [
+      "case",
+      "define",
+      "analyse",
+      "control",
+      "gate",
+      "size"
+    ],
+    "pm.approach.choose": [
+      "five",
+      "read",
+      "hybrid",
+      "imposed",
+      "people",
+      "example"
+    ],
+    "pm.approach.translate": [
+      "language",
+      "tailor",
+      "theatre",
+      "pmo",
+      "experts",
+      "example"
+    ],
+    "pm.approach.toolfamilies": [
+      "pays",
+      "families",
+      "brands",
+      "human",
+      "example"
+    ],
+    "pm.approach.board": [
+      "buckets",
+      "card",
+      "labels",
+      "meeting",
+      "example"
+    ],
+    "pm.approach.toolchoice": [
+      "five",
+      "rules",
+      "oneper",
+      "grid",
+      "bend",
+      "example"
+    ],
+    "pm.approach.toolcost": [
+      "sprawl",
+      "residency",
+      "integration",
+      "ownership",
+      "ai",
+      "example"
+    ],
+    "pm.approach.systems": [
+      "jobs",
+      "record",
+      "codes",
+      "names",
+      "example"
+    ],
+    "pm.approach.guest": [
+      "four",
+      "items",
+      "read",
+      "hours",
+      "calendar",
+      "example"
+    ],
+    "pm.approach.recordof": [
+      "home",
+      "double",
+      "report",
+      "mismatch",
+      "example"
+    ],
+    "pm.approach.landscape": [
+      "owner",
+      "pmo",
+      "vendor",
+      "change",
+      "questions",
+      "example"
+    ],
+    "pm.analyse.funnel": [
+      "phase",
+      "funnel",
+      "fishbone",
+      "whys"
+    ],
+    "pm.analyse.choose": [
+      "notes",
+      "matrix",
+      "depth",
+      "timebox"
+    ],
+    "pm.analyse.delivery": [
+      "light",
+      "risks",
+      "fitgap",
+      "gate"
+    ],
+    "pm.analyse.outside": [
+      "system",
+      "several",
+      "outside",
+      "accept"
+    ],
+    "pm.analyse.pareto": [
+      "chart",
+      "build",
+      "vital",
+      "knee"
+    ],
+    "pm.analyse.split": [
+      "categories",
+      "build",
+      "stratify"
+    ],
+    "pm.analyse.weighted": [
+      "unit",
+      "weigh",
+      "second",
+      "flat"
+    ],
+    "pm.analyse.rescope": [
+      "narrow",
+      "goal",
+      "people",
+      "flat"
+    ],
+    "pm.analyse.hypothesis": [
+      "hypothesis",
+      "two",
+      "proof",
+      "lists"
+    ],
+    "pm.analyse.evidence": [
+      "compare",
+      "scatter",
+      "median",
+      "shift"
+    ],
+    "pm.analyse.traps": [
+      "third",
+      "onoff",
+      "pvalue",
+      "expert"
+    ],
+    "pm.analyse.tollgate": [
+      "burden",
+      "trial",
+      "uncertainty",
+      "hippo"
+    ],
+    "pm.analyse.valueadd": [
+      "classes",
+      "calc",
+      "care"
+    ],
+    "pm.analyse.waiting": [
+      "mostly",
+      "rank",
+      "batch",
+      "cap"
+    ],
+    "pm.analyse.constraint": [
+      "find",
+      "kingman",
+      "lift",
+      "expert"
+    ],
+    "pm.analyse.future": [
+      "local",
+      "space",
+      "case"
+    ],
+    "pm.measure.walk": [
+      "walk",
+      "eight",
+      "office",
+      "system"
+    ],
+    "pm.measure.map": [
+      "lanes",
+      "totals",
+      "source"
+    ],
+    "pm.measure.vsm": [
+      "choose",
+      "width",
+      "data",
+      "exceptions"
+    ],
+    "pm.measure.exposes": [
+      "political",
+      "owner",
+      "detail",
+      "signoff"
+    ],
+    "pm.measure.baseline": [
+      "what",
+      "definition",
+      "before"
+    ],
+    "pm.measure.plan": [
+      "table",
+      "amount",
+      "test"
+    ],
+    "pm.measure.delivery": [
+      "deliver",
+      "criteria",
+      "hidden"
+    ],
+    "pm.measure.people": [
+      "council",
+      "observer",
+      "stable"
+    ],
+    "pm.measure.flowbasics": [
+      "times",
+      "wip",
+      "takt",
+      "fpy"
+    ],
+    "pm.measure.little": [
+      "law",
+      "pce",
+      "rty",
+      "sponsor"
+    ],
+    "pm.measure.metrics": [
+      "primary",
+      "balancing",
+      "percentile",
+      "existing"
+    ],
+    "pm.measure.money": [
+      "inventory",
+      "capacity",
+      "promise"
+    ],
+    "pm.measure.trust": [
+      "ways",
+      "check",
+      "result"
+    ],
+    "pm.measure.agree": [
+      "coding",
+      "threshold",
+      "fix",
+      "measured"
+    ],
+    "pm.measure.capability": [
+      "share",
+      "sigma",
+      "cpk",
+      "stable",
+      "small"
+    ],
+    "pm.measure.challenge": [
+      "test",
+      "msa",
+      "finding",
+      "trail"
+    ],
+    "pm.run.status": [
+      "colours",
+      "melon",
+      "news",
+      "people"
+    ],
+    "pm.run.steerco": [
+      "gate",
+      "pack",
+      "nemawashi",
+      "agenda"
+    ],
+    "pm.run.earned": [
+      "values",
+      "read",
+      "count",
+      "light"
+    ],
+    "pm.run.exception": [
+      "bounds",
+      "eac",
+      "assumption",
+      "report"
+    ],
+    "pm.run.scope": [
+      "creep",
+      "goal",
+      "price",
+      "plating"
+    ],
+    "pm.run.change": [
+      "process",
+      "mandate",
+      "triage"
+    ],
+    "pm.run.replan": [
+      "baseline",
+      "reserves",
+      "levers"
+    ],
+    "pm.run.rescope": [
+      "case",
+      "sunk",
+      "kill",
+      "ask"
+    ],
+    "pm.run.rhythm": [
+      "three",
+      "agenda",
+      "minutes",
+      "people"
+    ],
+    "pm.run.team": [
+      "power",
+      "capacity",
+      "manager"
+    ],
+    "pm.run.conflict": [
+      "interests",
+      "team",
+      "talk",
+      "client"
+    ],
+    "pm.run.workstreams": [
+      "split",
+      "seams",
+      "misses",
+      "system"
+    ],
+    "pm.run.issues": [
+      "risk",
+      "log",
+      "old",
+      "health"
+    ],
+    "pm.run.decisions": [
+      "note",
+      "log",
+      "escalate",
+      "people"
+    ],
+    "pm.run.tiers": [
+      "rule",
+      "boards",
+      "feedback"
+    ],
+    "pm.run.multiparty": [
+      "joint",
+      "matrix",
+      "penalty",
+      "default"
+    ],
+    "pm.plan.wbs": [
+      "result",
+      "tree",
+      "package",
+      "team",
+      "push"
+    ],
+    "pm.plan.scope": [
+      "a4",
+      "out",
+      "accept",
+      "assume",
+      "sign"
+    ],
+    "pm.plan.products": [
+      "whatis",
+      "steps",
+      "describe",
+      "external",
+      "tailor"
+    ],
+    "pm.plan.control": [
+      "baseline",
+      "tolerance",
+      "change",
+      "rolling",
+      "detail"
+    ],
+    "pm.plan.schedule": [
+      "depend",
+      "path",
+      "slack",
+      "mile",
+      "gantt"
+    ],
+    "pm.plan.method": [
+      "plan",
+      "rounds",
+      "hybrid",
+      "pilot",
+      "choose"
+    ],
+    "pm.plan.network": [
+      "diagram",
+      "forward",
+      "backward",
+      "free",
+      "check"
+    ],
+    "pm.plan.compress": [
+      "two",
+      "cheapest",
+      "baseline",
+      "scope"
+    ],
+    "pm.plan.estimate": [
+      "range",
+      "fallacy",
+      "effort",
+      "buffer",
+      "people"
+    ],
+    "pm.plan.techniques": [
+      "fast",
+      "bottomup",
+      "outside",
+      "mix"
+    ],
+    "pm.plan.spread": [
+      "sigma",
+      "variance",
+      "confidence",
+      "weak",
+      "enough"
+    ],
+    "pm.plan.chain": [
+      "chain",
+      "buffer",
+      "feeding",
+      "fever",
+      "critics"
+    ],
+    "pm.plan.risk": [
+      "whatis",
+      "score",
+      "alive",
+      "premortem",
+      "people"
+    ],
+    "pm.plan.raci": [
+      "letters",
+      "owner",
+      "sponsor",
+      "conflict",
+      "pitfalls"
+    ],
+    "pm.plan.capacity": [
+      "why",
+      "histogram",
+      "leveling",
+      "scarce",
+      "enough"
+    ],
+    "pm.plan.riskvalue": [
+      "emv",
+      "respons",
+      "positive",
+      "reserve",
+      "enough"
+    ],
+    "pm.land.training": [
+      "write",
+      "twi",
+      "timing",
+      "check"
+    ],
+    "pm.land.standardwork": [
+      "what",
+      "base",
+      "tempo",
+      "wip"
+    ],
+    "pm.land.skills": [
+      "matrix",
+      "iluo",
+      "three",
+      "plan"
+    ],
+    "pm.land.sdca": [
+      "two",
+      "living",
+      "route"
+    ],
+    "pm.land.change": [
+      "adopt",
+      "models",
+      "adkar",
+      "people"
+    ],
+    "pm.land.resistance": [
+      "forms",
+      "meaning",
+      "honest"
+    ],
+    "pm.land.communication": [
+      "plan",
+      "bosses",
+      "repeat"
+    ],
+    "pm.land.handover": [
+      "owner",
+      "steps",
+      "support"
+    ],
+    "pm.land.sustain": [
+      "dip",
+      "checks",
+      "return"
+    ],
+    "pm.land.lsw": [
+      "what",
+      "time",
+      "gemba"
+    ],
+    "pm.land.tiered": [
+      "ladder",
+      "escalate",
+      "short"
+    ],
+    "pm.land.audits": [
+      "design",
+      "findings",
+      "fatigue"
+    ],
+    "pm.land.benefits": [
+      "chain",
+      "owner",
+      "claim"
+    ],
+    "pm.land.savings": [
+      "kinds",
+      "check",
+      "people",
+      "claim"
+    ],
+    "pm.land.hansei": [
+      "aar",
+      "a3",
+      "line",
+      "point"
+    ],
+    "pm.land.yokoten": [
+      "copy",
+      "model",
+      "ready"
+    ],
+    "pm.close.results": [
+      "baseline",
+      "noise",
+      "money",
+      "honest"
+    ],
+    "pm.close.runchart": [
+      "median",
+      "shift",
+      "trend",
+      "limits"
+    ],
+    "pm.close.attribution": [
+      "confounder",
+      "did",
+      "parallel",
+      "normalise",
+      "credit"
+    ],
+    "pm.close.claim": [
+      "annualise",
+      "oneoff",
+      "net",
+      "range",
+      "verdict"
+    ],
+    "pm.close.acceptance": [
+      "criteria",
+      "signoff",
+      "open",
+      "outcome"
+    ],
+    "pm.close.closeout": [
+      "checklist",
+      "invoice",
+      "archive",
+      "lastday"
+    ],
+    "pm.close.stop": [
+      "closing",
+      "safe",
+      "sunk",
+      "money"
+    ],
+    "pm.close.registers": [
+      "lists",
+      "risks",
+      "decisions",
+      "closure"
+    ],
+    "pm.close.retro": [
+      "format",
+      "safety",
+      "action",
+      "blame"
+    ],
+    "pm.close.yourself": [
+      "reflect",
+      "feedback",
+      "casus",
+      "growth"
+    ],
+    "pm.close.formats": [
+      "phases",
+      "checkin",
+      "choose",
+      "close",
+      "tension"
+    ],
+    "pm.close.lessonbank": [
+      "record",
+      "build",
+      "loops",
+      "stories"
+    ],
+    "pm.close.report": [
+      "page",
+      "pyramid",
+      "next",
+      "room"
+    ],
+    "pm.close.followup": [
+      "grow",
+      "contact",
+      "proposal",
+      "trust"
+    ],
+    "pm.close.evaluation": [
+      "talk",
+      "nps",
+      "limits",
+      "loop"
+    ],
+    "pm.close.exit": [
+      "choice",
+      "process",
+      "dependency",
+      "conflict",
+      "extend"
+    ],
+    "pm.formats.catalogue": [
+      "kinds",
+      "regular",
+      "planned",
+      "workshop",
+      "output"
+    ],
+    "pm.formats.kickoff": [
+      "kinds",
+      "agenda",
+      "preread",
+      "result"
+    ],
+    "pm.formats.system": [
+      "jobs",
+      "cadence",
+      "replace",
+      "hybrid",
+      "exceptions"
+    ],
+    "pm.formats.governance": [
+      "invite",
+      "prewire",
+      "load",
+      "audit",
+      "chair"
+    ],
+    "pm.formats.workshop": [
+      "three",
+      "design",
+      "arc",
+      "roles",
+      "agenda"
+    ],
+    "pm.formats.brownpaper": [
+      "what",
+      "bounds",
+      "prep",
+      "draw",
+      "validate"
+    ],
+    "pm.formats.design": [
+      "size",
+      "remote",
+      "tworole",
+      "format"
+    ],
+    "pm.formats.facilitation": [
+      "contract",
+      "neutral",
+      "iaf",
+      "safety",
+      "owner"
+    ],
+    "pm.formats.diverge": [
+      "two",
+      "blocking",
+      "silent",
+      "when"
+    ],
+    "pm.formats.session": [
+      "board",
+      "steps",
+      "after",
+      "room"
+    ],
+    "pm.formats.decide": [
+      "forms",
+      "weight",
+      "crowd",
+      "fixed"
+    ],
+    "pm.formats.legitimacy": [
+      "theatre",
+      "mandate",
+      "prewire",
+      "loop",
+      "question"
+    ],
+    "pm.formats.floor": [
+      "walk",
+      "talk",
+      "event",
+      "when"
+    ],
+    "pm.formats.interviews": [
+      "who",
+      "guide",
+      "notes",
+      "theme",
+      "playback"
+    ],
+    "pm.formats.demo": [
+      "review",
+      "feedback",
+      "choose",
+      "floor"
+    ],
+    "pm.formats.kaizenevent": [
+      "cost",
+      "sponsor",
+      "follow",
+      "no",
+      "inspection"
+    ],
+    "eng.mechanics.forces": [
+      "weight",
+      "moment",
+      "balance",
+      "kinds",
+      "lift",
+      "motor"
+    ],
+    "eng.mechanics.stress": [
+      "sigma",
+      "strain",
+      "modulus",
+      "stiff",
+      "shape",
+      "rod"
+    ],
+    "eng.mechanics.bending": [
+      "moment",
+      "section",
+      "torsion",
+      "deflect",
+      "check"
+    ],
+    "eng.mechanics.calccheck": [
+      "fem",
+      "mises",
+      "bc",
+      "singular",
+      "hand"
+    ],
+    "eng.mechanics.strength": [
+      "curve",
+      "names",
+      "ductile",
+      "safety",
+      "cert",
+      "console"
+    ],
+    "eng.mechanics.testing": [
+      "setup",
+      "report",
+      "hardness",
+      "place",
+      "convert"
+    ],
+    "eng.mechanics.toughness": [
+      "charpy",
+      "grades",
+      "transition",
+      "risk",
+      "hydrogen"
+    ],
+    "eng.mechanics.traceability": [
+      "docs",
+      "heat",
+      "read",
+      "mixup",
+      "action"
+    ],
+    "eng.mechanics.fatigue": [
+      "cycles",
+      "marks",
+      "curve",
+      "notch",
+      "real",
+      "shaft"
+    ],
+    "eng.mechanics.fracture": [
+      "types",
+      "ductile",
+      "fatigue",
+      "aid",
+      "lab"
+    ],
+    "eng.mechanics.snlife": [
+      "range",
+      "mean",
+      "slope",
+      "miner",
+      "marin"
+    ],
+    "eng.mechanics.weldfatigue": [
+      "weak",
+      "fat",
+      "hotspot",
+      "treat",
+      "plan"
+    ],
+    "eng.mechanics.materials": [
+      "steel",
+      "stainless",
+      "aluminium",
+      "cast",
+      "galvanic"
+    ],
+    "eng.mechanics.heattreat": [
+      "hardness",
+      "quench",
+      "temper",
+      "anneal",
+      "surface",
+      "gears"
+    ],
+    "eng.mechanics.designation": [
+      "usage",
+      "composition",
+      "number",
+      "aluminium",
+      "order"
+    ],
+    "eng.mechanics.selection": [
+      "function",
+      "stiffness",
+      "machining",
+      "swap",
+      "approval"
+    ],
+    "eng.machining.processes": [
+      "turn",
+      "mill",
+      "drill",
+      "grind",
+      "route"
+    ],
+    "eng.machining.cutting": [
+      "speed",
+      "feed",
+      "trade",
+      "floor",
+      "pass"
+    ],
+    "eng.machining.turnfinish": [
+      "groove",
+      "chips",
+      "slender",
+      "shaft"
+    ],
+    "eng.machining.turncell": [
+      "cell",
+      "axes",
+      "night",
+      "wins",
+      "flange"
+    ],
+    "eng.machining.mill": [
+      "centre",
+      "cutters",
+      "shapes",
+      "lid"
+    ],
+    "eng.machining.millfeeds": [
+      "speed",
+      "engage",
+      "floor",
+      "pocket"
+    ],
+    "eng.machining.millstrategy": [
+      "climb",
+      "thin",
+      "troch",
+      "pocket"
+    ],
+    "eng.machining.fiveaxis": [
+      "machine",
+      "sim",
+      "pay",
+      "housing"
+    ],
+    "eng.machining.drill": [
+      "drill",
+      "walk",
+      "rpm",
+      "holes",
+      "plate"
+    ],
+    "eng.machining.holes": [
+      "h7",
+      "fit",
+      "ream",
+      "tap",
+      "plate"
+    ],
+    "eng.machining.deephole": [
+      "ld",
+      "peck",
+      "gun",
+      "block"
+    ],
+    "eng.machining.holequality": [
+      "tol",
+      "calc",
+      "causes",
+      "manager",
+      "pump"
+    ],
+    "eng.machining.cnc": [
+      "cnc",
+      "zero",
+      "first",
+      "master",
+      "flange"
+    ],
+    "eng.machining.gcode": [
+      "words",
+      "modal",
+      "codes",
+      "read",
+      "slot"
+    ],
+    "eng.machining.offsets": [
+      "three",
+      "split",
+      "crash",
+      "auto",
+      "cell"
+    ],
+    "eng.machining.cam": [
+      "post",
+      "sim",
+      "trial",
+      "manage",
+      "toolshop"
+    ],
+    "eng.machining.toolbasics": [
+      "material",
+      "insert",
+      "code",
+      "group",
+      "shaft"
+    ],
+    "eng.machining.tools": [
+      "wear",
+      "life",
+      "coolant",
+      "mgmt",
+      "insertlife"
+    ],
+    "eng.machining.toollife": [
+      "taylor",
+      "speed",
+      "end",
+      "mgmt",
+      "turning"
+    ],
+    "eng.machining.toolcost": [
+      "pieces",
+      "levers",
+      "std",
+      "sister"
+    ],
+    "eng.machining.fixtures": [
+      "hold",
+      "dof",
+      "force",
+      "change",
+      "error",
+      "housing"
+    ],
+    "eng.machining.quality": [
+      "ra",
+      "meas",
+      "holes",
+      "temp",
+      "errors",
+      "shaft"
+    ],
+    "eng.machining.metrology": [
+      "res",
+      "grr",
+      "judge",
+      "why",
+      "shaft"
+    ],
+    "eng.machining.capable": [
+      "growth",
+      "counter",
+      "cpk",
+      "loop",
+      "bore"
+    ],
+    "eng.process.types": [
+      "bricks",
+      "batch",
+      "continuous",
+      "residence"
+    ],
+    "eng.process.diagrams": [
+      "three",
+      "streams",
+      "asbuilt",
+      "value"
+    ],
+    "eng.process.buffers": [
+      "rules",
+      "swing",
+      "level",
+      "time"
+    ],
+    "eng.process.continuous": [
+      "choice",
+      "interface",
+      "campaign",
+      "trace"
+    ],
+    "eng.process.variables": [
+      "pressure",
+      "massflow",
+      "meters",
+      "leveltemp"
+    ],
+    "eng.process.loops": [
+      "loop",
+      "deadtime",
+      "manual"
+    ],
+    "eng.process.strategies": [
+      "cascade",
+      "ratio",
+      "split",
+      "fail"
+    ],
+    "eng.process.variability": [
+      "squeeze",
+      "giveaway",
+      "base",
+      "shift"
+    ],
+    "eng.process.mass": [
+      "balance",
+      "yield",
+      "volume",
+      "close"
+    ],
+    "eng.process.energy": [
+      "sensible",
+      "latent",
+      "power",
+      "evap"
+    ],
+    "eng.process.blending": [
+      "mix",
+      "recycle",
+      "purge",
+      "rework"
+    ],
+    "eng.process.pinch": [
+      "sankey",
+      "target",
+      "rules",
+      "batch"
+    ],
+    "eng.process.batch": [
+      "cycle",
+      "levers",
+      "bottleneck",
+      "reports"
+    ],
+    "eng.process.scaleup": [
+      "cube",
+      "heat",
+      "mixing",
+      "stirrer"
+    ],
+    "eng.process.scheduling": [
+      "week",
+      "volume",
+      "order",
+      "plan"
+    ],
+    "eng.process.debottleneck": [
+      "profile",
+      "options",
+      "utilities",
+      "proven"
+    ],
+    "eng.drawings.views": [
+      "projection",
+      "section",
+      "scale",
+      "stamp"
+    ],
+    "eng.drawings.assembly": [
+      "lines",
+      "types",
+      "list",
+      "notes"
+    ],
+    "eng.drawings.callouts": [
+      "thread",
+      "holes",
+      "roughness",
+      "weld",
+      "az"
+    ],
+    "eng.drawings.change": [
+      "steps",
+      "effectivity",
+      "model",
+      "default"
+    ],
+    "eng.drawings.dims": [
+      "writing",
+      "general",
+      "chain",
+      "fits"
+    ],
+    "eng.drawings.gdt": [
+      "frame",
+      "datum",
+      "symbols",
+      "basic"
+    ],
+    "eng.drawings.gdtsymbols": [
+      "families",
+      "zones",
+      "runout",
+      "profile",
+      "modifiers"
+    ],
+    "eng.drawings.gps": [
+      "rules",
+      "envelope",
+      "general",
+      "measure",
+      "dispute"
+    ],
+    "eng.drawings.pid": [
+      "what",
+      "lines",
+      "valves",
+      "tags",
+      "asbuilt"
+    ],
+    "eng.drawings.plc": [
+      "what",
+      "hmi",
+      "interlock",
+      "change",
+      "bypass"
+    ],
+    "eng.drawings.electrical": [
+      "types",
+      "refs",
+      "contacts",
+      "selfhold",
+      "use"
+    ],
+    "eng.drawings.sis": [
+      "layers",
+      "sif",
+      "ce",
+      "failsafe",
+      "failure"
+    ],
+    "eng.drawings.loop": [
+      "parts",
+      "feedback",
+      "faceplate",
+      "modes",
+      "delays"
+    ],
+    "eng.drawings.pid_control": [
+      "p",
+      "offset",
+      "windup",
+      "trend",
+      "tuning"
+    ],
+    "eng.drawings.tuning": [
+      "bump",
+      "lambda",
+      "zn",
+      "units",
+      "experts"
+    ],
+    "eng.drawings.loopaudit": [
+      "rank",
+      "value",
+      "patterns",
+      "structure",
+      "lasting"
+    ]
+  }
+}

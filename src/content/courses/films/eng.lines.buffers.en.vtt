@@ -1,0 +1,209 @@
+WEBVTT
+
+1
+00:00:00.839 --> 00:00:02.406
+This is a line for gearboxes.
+
+2
+00:00:03.137 --> 00:00:06.516
+Press B, station B, takes 30 seconds a product.
+
+3
+00:00:07.261 --> 00:00:11.986
+Its stops mostly last less than 3 minutes and come about every 20 minutes.
+
+4
+00:00:12.722 --> 00:00:16.658
+Leak tester C after it is the bottleneck, at 36 seconds.
+
+5
+00:00:18.021 --> 00:00:18.996
+Press B stops.
+
+6
+00:00:19.773 --> 00:00:21.665
+A buffer decouples two stations,
+
+7
+00:00:21.886 --> 00:00:24.858
+each can work on for a while when the other stands still.
+
+8
+00:00:25.515 --> 00:00:27.628
+C works on from the buffer before it.
+
+9
+00:00:28.384 --> 00:00:32.414
+For a stop of 3 minutes, at 36 seconds a product for C,
+
+10
+00:00:32.530 --> 00:00:36.187
+that buffer must hold 5 products and be full when B stops.
+
+11
+00:00:37.286 --> 00:00:40.247
+Station A has a product done but cannot get rid of it,
+
+12
+00:00:40.398 --> 00:00:42.406
+because the place after it is full.
+
+13
+00:00:43.078 --> 00:00:44.134
+Then A is blocked.
+
+14
+00:00:44.933 --> 00:00:48.323
+So the stations before a stopped station soon get blocked.
+
+15
+00:00:49.405 --> 00:00:53.073
+If the stop lasts longer than 3 minutes, the buffer is empty.
+
+16
+00:00:53.796 --> 00:00:56.223
+C is ready to work, but nothing arrives.
+
+17
+00:00:57.015 --> 00:01:00.405
+Then C is starved, and the station after it soon is too.
+
+18
+00:01:01.358 --> 00:01:04.295
+The size of a buffer follows from the stop you want to bridge
+
+19
+00:01:04.365 --> 00:01:07.384
+and from the cycle time of the station that keeps working.
+
+20
+00:01:08.120 --> 00:01:12.602
+A stop of 4 minutes at a cycle of 30 seconds needs room for 8 products.
+
+21
+00:01:13.647 --> 00:01:15.621
+Do not size on the longest failure.
+
+22
+00:01:16.335 --> 00:01:21.303
+Usual is a stop duration that most stops stay under, say 80 to 90 percent of them,
+
+23
+00:01:21.431 --> 00:01:22.511
+from machine data.
+
+24
+00:01:23.249 --> 00:01:28.438
+A failure of two hours calls for a repair, not for a buffer of 240 pieces.
+
+25
+00:01:29.790 --> 00:01:32.379
+A buffer only works if it can fill up again.
+
+26
+00:01:33.047 --> 00:01:37.470
+After a stop the station before it must run faster than the station after it,
+
+27
+00:01:37.610 --> 00:01:39.038
+or the buffer never recovers.
+
+28
+00:01:39.806 --> 00:01:42.500
+That difference in output is the spare capacity.
+
+29
+00:01:43.544 --> 00:01:44.403
+An example.
+
+30
+00:01:45.076 --> 00:01:52.587
+Upstream at 25 seconds makes 144 an hour, downstream at 30 seconds 120 an hour.
+
+31
+00:01:53.304 --> 00:01:56.706
+Those 24 an hour of spare capacity refill the buffer,
+
+32
+00:01:56.868 --> 00:01:59.260
+and 12 places are full after half an hour.
+
+33
+00:01:59.967 --> 00:02:03.206
+A second stop within that half hour is not fully absorbed.
+
+34
+00:02:04.222 --> 00:02:05.348
+Back to the gearboxes.
+
+35
+00:02:06.100 --> 00:02:10.152
+How long before that buffer is full again after a stop, and is that fast enough?
+
+36
+00:02:10.792 --> 00:02:14.043
+B makes 120 an hour, C 100.
+
+37
+00:02:14.759 --> 00:02:17.173
+With those 20 an hour of spare capacity the
+
+38
+00:02:17.231 --> 00:02:20.157
+5 places are full again after 15 minutes.
+
+39
+00:02:21.203 --> 00:02:25.928
+A stop every 20 minutes leaves about 17 minutes of running between stops.
+
+40
+00:02:26.693 --> 00:02:30.826
+So the buffer is full again just in time, with about 2 minutes to spare.
+
+41
+00:02:31.514 --> 00:02:34.996
+If the stops come every 10 minutes, a bigger buffer helps little,
+
+42
+00:02:35.206 --> 00:02:36.495
+because it never fills.
+
+43
+00:02:37.256 --> 00:02:39.067
+Then tackle the stops at B.
+
+44
+00:02:39.972 --> 00:02:41.564
+Protect the bottleneck first.
+
+45
+00:02:42.347 --> 00:02:45.459
+Every minute it stands still is lost for the whole line.
+
+46
+00:02:46.156 --> 00:02:49.372
+So keep the buffer before it full, then it is never starved.
+
+47
+00:02:50.072 --> 00:02:53.694
+Keep the buffer after it nearly empty, then it is never blocked.
+
+48
+00:02:54.482 --> 00:02:58.023
+A stop of the bottleneck itself is lost, whatever buffers you have.
+
+49
+00:02:59.058 --> 00:03:01.368
+The first places of a buffer yield the most.
+
+50
+00:03:02.116 --> 00:03:04.601
+Every extra place gives less output but just
+
+51
+00:03:04.705 --> 00:03:07.821
+as much floor space and just as much WIP.
+
+52
+00:03:08.448 --> 00:03:11.873
+That is all the products in the line, in stations and buffers.

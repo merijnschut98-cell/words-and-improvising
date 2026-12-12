@@ -1,0 +1,293 @@
+WEBVTT
+
+1
+00:00:00.826 --> 00:00:01.917
+Dit is een trekbank.
+
+2
+00:00:02.599 --> 00:00:06.651
+Onderin zit een vaste klem, bovenin een dwarsbalk die langzaam omhoog loopt.
+
+3
+00:00:07.370 --> 00:00:09.483
+Daartussen klemmen we een ronde staaf van staal.
+
+4
+00:00:10.418 --> 00:00:12.844
+Bij een trekproef (tensile test) trek je de staaf uit tot hij breekt.
+
+5
+00:00:13.516 --> 00:00:16.221
+De machine meet de kracht en hoeveel langer de staaf wordt,
+
+6
+00:00:16.488 --> 00:00:18.531
+en tekent daaruit de lijn van spanning tegen rek.
+
+7
+00:00:19.533 --> 00:00:23.550
+Spanning is de kracht gedeeld door de doorsnede van de staaf, in megapascal.
+
+8
+00:00:24.245 --> 00:00:28.065
+Rek is hoeveel de staaf langer wordt, gedeeld door zijn oorspronkelijke lengte.
+
+9
+00:00:28.760 --> 00:00:31.082
+Zo vergelijk je dikke en dunne staven eerlijk.
+
+10
+00:00:32.080 --> 00:00:33.682
+In het begin loopt de lijn recht omhoog.
+
+11
+00:00:34.339 --> 00:00:37.435
+Dat is het elastische gebied en de staaf gedraagt zich als een veer.
+
+12
+00:00:38.067 --> 00:00:40.185
+Haal je de kracht weg, dan veert hij terug.
+
+13
+00:00:40.907 --> 00:00:44.343
+Op de kaart is dit stuk uitgerekt, want echt staal rekt hier veel minder.
+
+14
+00:00:45.589 --> 00:00:46.553
+Dan buigt de lijn af.
+
+15
+00:00:47.229 --> 00:00:48.796
+Dat punt is de vloeigrens (yield strength).
+
+16
+00:00:49.472 --> 00:00:51.446
+Daar begint het materiaal blijvend te vervormen.
+
+17
+00:00:52.390 --> 00:00:55.915
+Haal je de kracht nu weg, dan zakt de lijn evenwijdig aan het rechte stuk terug.
+
+18
+00:00:56.653 --> 00:00:58.975
+Er blijft rek over en de staaf is langer gebleven.
+
+19
+00:00:59.973 --> 00:01:04.094
+Europese constructiestaalsoorten dragen hun minimale vloeigrens in de naam.
+
+20
+00:01:04.739 --> 00:01:11.786
+S235 vloeit bij 235 megapascal of meer en S355 bij 355.
+
+21
+00:01:12.821 --> 00:01:16.710
+Dat geldt voor plaat tot 16 millimeter dik, dikkere plaat zit iets lager.
+
+22
+00:01:17.412 --> 00:01:19.885
+Een ontwerper houdt de spanning onder de vloeigrens.
+
+23
+00:01:21.143 --> 00:01:23.337
+Trek je door, dan stijgt de spanning nog verder.
+
+24
+00:01:23.960 --> 00:01:27.140
+Over de hele meetlengte wordt de staaf gelijkmatig dunner en langer.
+
+25
+00:01:28.064 --> 00:01:30.401
+Het hoogste punt van de lijn is de treksterkte (tensile strength).
+
+26
+00:01:31.093 --> 00:01:33.194
+Dat is de grootste spanning die het materiaal haalt.
+
+27
+00:01:34.208 --> 00:01:35.439
+Daarna snoert de staaf in.
+
+28
+00:01:36.096 --> 00:01:39.591
+Op één plek wordt hij zichtbaar dunner en alle verdere rek gaat naar die hals.
+
+29
+00:01:40.546 --> 00:01:41.602
+Dan breekt hij in de hals.
+
+30
+00:01:42.275 --> 00:01:45.212
+Maar voor een ontwerp is de vloeigrens de grens en niet de breuk.
+
+31
+00:01:46.495 --> 00:01:48.086
+Bouten hebben een sterkteklasse.
+
+32
+00:01:48.821 --> 00:01:50.806
+Op de kop staat bijvoorbeeld acht punt acht.
+
+33
+00:01:51.799 --> 00:01:54.922
+Het eerste getal maal honderd is de treksterkte in megapascal.
+
+34
+00:01:55.617 --> 00:01:57.486
+Bij acht punt acht is dat 800.
+
+35
+00:01:58.510 --> 00:02:02.574
+Het tweede getal maal tien is de vloeigrens als percentage van de treksterkte.
+
+36
+00:02:03.286 --> 00:02:06.699
+Dat is hier 80 procent, dus 640 megapascal.
+
+37
+00:02:07.665 --> 00:02:08.907
+Dat zijn nominale waarden.
+
+38
+00:02:09.585 --> 00:02:12.162
+Vervang een gebroken bout dus nooit door wat er in de la ligt,
+
+39
+00:02:12.348 --> 00:02:14.043
+want een lagere klasse vloeit eerder.
+
+40
+00:02:15.278 --> 00:02:16.810
+Het staal dat we trokken is taai (ductile).
+
+41
+00:02:17.464 --> 00:02:19.960
+Het rekt flink uit voor het breekt en dat geeft een waarschuwing.
+
+42
+00:02:20.654 --> 00:02:22.964
+Een onderdeel buigt, snoert in of zakt door.
+
+43
+00:02:23.983 --> 00:02:25.434
+Nu een staaf grijs gietijzer.
+
+44
+00:02:26.083 --> 00:02:26.861
+Die is bros (brittle).
+
+45
+00:02:27.555 --> 00:02:30.434
+De lijn stopt bijna meteen en hij breekt zonder in te snoeren,
+
+46
+00:02:30.794 --> 00:02:31.781
+dus zonder waarschuwing.
+
+47
+00:02:32.769 --> 00:02:34.509
+Kou maakt sommige staalsoorten bros.
+
+48
+00:02:35.193 --> 00:02:39.302
+Dat meet de kerfslagproef, waarbij een slingerhamer een staafje met een kerf breekt.
+
+49
+00:02:39.958 --> 00:02:43.573
+Hoe minder hoog de hamer doorzwaait, hoe meer energie het staafje opnam.
+
+50
+00:02:44.568 --> 00:02:48.202
+Een gangbare eis is minstens 27 joule bij min 20 graden.
+
+51
+00:02:48.867 --> 00:02:50.539
+Dan blijft het staal ook in de winter taai.
+
+52
+00:02:51.514 --> 00:02:54.475
+Die waarde staat op het materiaalcertificaat van de partij,
+
+53
+00:02:54.823 --> 00:02:56.739
+vaak een certificaat drie punt één.
+
+54
+00:02:57.407 --> 00:02:58.842
+Daarop staan de gemeten waarden.
+
+55
+00:02:59.490 --> 00:03:01.824
+Vraag erom bij veiligheidskritische onderdelen.
+
+56
+00:03:03.058 --> 00:03:03.931
+Hoeveel marge heb je?
+
+57
+00:03:04.630 --> 00:03:07.904
+De veiligheidsfactor (safety factor) is de vloeigrens gedeeld door de werkspanning,
+
+58
+00:03:08.252 --> 00:03:09.575
+de spanning bij normaal gebruik.
+
+59
+00:03:10.255 --> 00:03:16.095
+Een console van S235 met een werkspanning van 120 megapascal komt op bijna twee.
+
+60
+00:03:16.745 --> 00:03:18.370
+Prima bij een rustige belasting.
+
+61
+00:03:19.395 --> 00:03:21.961
+Na een proceswijziging verdubbelt de belasting.
+
+62
+00:03:22.618 --> 00:03:26.182
+Dat is boven de vloeigrens, dus de console gaat blijvend verbuigen.
+
+63
+00:03:27.152 --> 00:03:31.308
+Overstappen op S355 geeft een factor van bijna anderhalf.
+
+64
+00:03:32.022 --> 00:03:34.692
+Hij houdt het, maar de marge is krap als de last trilt.
+
+65
+00:03:35.415 --> 00:03:39.246
+Een dikkere console in S235 herstelt de oude marge.
+
+66
+00:03:40.252 --> 00:03:45.047
+Gangbaar is zo'n 1,5 bij goed bekende rustige lasten en 3 of meer bij onzekere.
+
+67
+00:03:45.744 --> 00:03:47.834
+Voor hijsen geldt 4 tot 7 tegen breuk.
+
+68
+00:03:48.805 --> 00:03:50.721
+De factor dekt het onbekende af,
+
+69
+00:03:50.930 --> 00:03:54.053
+zoals spreiding in het materiaal of een belasting die niemand voorzag.
+
+70
+00:03:54.774 --> 00:03:57.549
+Het is geen reservecapaciteit voor extra belasting.
+
+71
+00:03:58.561 --> 00:04:01.138
+Een factor twee tegen breuk is geen twee tegen vloeien.
+
+72
+00:04:01.813 --> 00:04:05.656
+Experts praten minder over het getal dan over waar het tegen afgezet is.
+
+73
+00:04:06.316 --> 00:04:10.031
+Vraag dus altijd veiligheidsfactor tegen wat, en op welke belasting?

@@ -1,0 +1,241 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.713
+Hier begint in een onderstation een streng.
+
+2
+00:00:03.410 --> 00:00:06.394
+Dat is een uitgaande middenspanningskabel van 10 kilovolt.
+
+3
+00:00:07.436 --> 00:00:09.096
+Een graafmachine raakt de kabel.
+
+4
+00:00:09.788 --> 00:00:13.317
+Dat geeft een kortsluiting, en de stroom springt naar duizenden ampère.
+
+5
+00:00:14.323 --> 00:00:16.123
+Drie delen schakelen de fout af,
+
+6
+00:00:16.424 --> 00:00:21.080
+namelijk meettransformatoren, een beveiligingsrelais en de vermogensschakelaar.
+
+7
+00:00:22.326 --> 00:00:24.741
+Om elke kabel zit een stroomtransformator (current transformer).
+
+8
+00:00:25.430 --> 00:00:29.528
+Bij 400 op 1 ampère wordt 400 ampère in de kabel 1 ampère.
+
+9
+00:00:30.523 --> 00:00:31.881
+Een spanningstransformator (voltage transformer)
+
+10
+00:00:31.916 --> 00:00:33.925
+maakt van 10 kilovolt zo’n 100 volt.
+
+11
+00:00:34.956 --> 00:00:38.729
+Zo krijgt het relais veilige standaardwaarden, 1 of 5 ampère.
+
+12
+00:00:39.987 --> 00:00:43.469
+Het beveiligingsrelais (protection relay) in de deur, met schermpje en lampjes,
+
+13
+00:00:43.736 --> 00:00:45.954
+vergelijkt stroom en spanning met zijn instellingen.
+
+14
+00:00:46.937 --> 00:00:49.468
+Ziet het een fout, dan geeft het een uitschakelsignaal.
+
+15
+00:00:50.159 --> 00:00:53.085
+Het relais beslist in enkele tientallen milliseconden,
+
+16
+00:00:53.457 --> 00:00:55.106
+plus de ingestelde vertraging.
+
+17
+00:00:55.820 --> 00:00:58.815
+De vermogensschakelaar opent in nog eens enkele tientallen.
+
+18
+00:00:59.800 --> 00:01:03.387
+Digitale relais leggen gebeurtenissen en foutstromen vast,
+
+19
+00:01:03.619 --> 00:01:05.035
+handig na een uitschakeling.
+
+20
+00:01:05.687 --> 00:01:10.284
+Via testaansluitingen injecteren monteurs teststroom, vaak om de paar jaar.
+
+21
+00:01:10.899 --> 00:01:13.572
+Hoe vaak dat nog moet bij relais die zichzelf controleren,
+
+22
+00:01:13.932 --> 00:01:15.430
+daarover verschillen experts.
+
+23
+00:01:16.695 --> 00:01:18.018
+Overstroombeveiliging (overcurrent protection)
+
+24
+00:01:18.042 --> 00:01:22.384
+schakelt af als de stroom een ingestelde tijd boven een ingestelde waarde blijft.
+
+25
+00:01:23.371 --> 00:01:25.821
+Een grafiek van hoe snel een beveiliging afschakelt
+
+26
+00:01:25.867 --> 00:01:27.934
+bij elke stroom toont meestal twee trappen.
+
+27
+00:01:28.603 --> 00:01:32.329
+Een lage met vertraging, voor overbelasting en fouten ver weg.
+
+28
+00:01:33.060 --> 00:01:36.195
+En een hoge, direct, voor zware kortsluiting dichtbij.
+
+29
+00:01:37.185 --> 00:01:41.283
+De lage trap ligt boven de hoogste normale belasting en onder de laagste foutstroom.
+
+30
+00:01:41.962 --> 00:01:44.272
+Dat is de stroom van een fout aan het eind van de streng.
+
+31
+00:01:45.578 --> 00:01:46.251
+Een voorbeeld.
+
+32
+00:01:47.001 --> 00:01:49.451
+De maximale belasting is 300 ampère,
+
+33
+00:01:49.822 --> 00:01:52.411
+de kleinste foutstroom aan het eind 2.000 ampère,
+
+34
+00:01:52.736 --> 00:01:55.209
+en de stroomtransformator is 400 op 1.
+
+35
+00:01:56.159 --> 00:02:00.826
+Trap één staat op 450 ampère, 1,5 keer de maximale belasting,
+
+36
+00:02:01.151 --> 00:02:03.009
+met 0,5 seconde vertraging.
+
+37
+00:02:03.979 --> 00:02:07.273
+Trap twee staat op 4.000 ampère, zonder vertraging.
+
+38
+00:02:08.298 --> 00:02:13.290
+Een fout aan het eind van 2.000 ampère schakelt af op trap één, na 0,5 seconde.
+
+39
+00:02:13.988 --> 00:02:16.426
+Een fout vlak bij het onderstation van 12.000
+
+40
+00:02:16.484 --> 00:02:18.667
+ampère schakelt direct af op trap twee.
+
+41
+00:02:19.930 --> 00:02:20.999
+Aardfoutbeveiliging (earth-fault protection)
+
+42
+00:02:21.045 --> 00:02:22.659
+kijkt naar stroom die naar aarde weglekt,
+
+43
+00:02:22.845 --> 00:02:25.132
+gemeten als de som van de drie fasestromen.
+
+44
+00:02:25.799 --> 00:02:26.739
+Gezond is die nul.
+
+45
+00:02:27.713 --> 00:02:31.172
+Hoe groot die lekstroom wordt, hangt af van hoe het sterpunt (star point) geaard is.
+
+46
+00:02:31.854 --> 00:02:35.427
+Dat is het gemeenschappelijke punt van de drie wikkelingen in de transformator.
+
+47
+00:02:36.402 --> 00:02:38.445
+Nederlandse middenspanningsnetten verschillen,
+
+48
+00:02:38.736 --> 00:02:42.254
+want ze zijn geaard via een weerstand, een spoel of helemaal niet.
+
+49
+00:02:42.921 --> 00:02:47.182
+Met spoel of zonder aarding is de stroom klein, dus moeten relais gevoelig zijn.
+
+50
+00:02:47.874 --> 00:02:51.439
+Vaak zijn ze ook richtingsgevoelig, ze zien welke kant hij op gaat.
+
+51
+00:02:52.750 --> 00:02:54.782
+Instellingen zijn een engineeringproduct.
+
+52
+00:02:55.480 --> 00:02:58.359
+Ze hebben een eigenaar en een versie, als een tekening.
+
+53
+00:02:59.342 --> 00:03:03.801
+Een verkeerde instelling geeft onterechte uitschakelingen, of erger, geen.
+
+54
+00:03:04.446 --> 00:03:06.861
+Verandert het net, controleer de instellingen.
+
+55
+00:03:07.547 --> 00:03:10.809
+Omvormers van een zon- of windpark leveren zelf foutstroom,
+
+56
+00:03:11.158 --> 00:03:14.537
+en verbergen soms een deel van een fout voor een relais richting onderstation.
+
+57
+00:03:15.532 --> 00:03:17.750
+Een typische fout is een instelling die ter
+
+58
+00:03:17.773 --> 00:03:20.432
+plaatse is aangepast en nooit is vastgelegd.
+
+59
+00:03:21.101 --> 00:03:23.574
+Vraag dus wie eigenaar is van deze instellingen,
+
+60
+00:03:23.829 --> 00:03:26.360
+en wanneer ze voor het laatst tegen het net zijn gecontroleerd.

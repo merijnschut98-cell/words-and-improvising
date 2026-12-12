@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.833 --> 00:00:01.901
+Een bord toont wat er loopt.
+
+2
+00:00:02.585 --> 00:00:05.012
+Maar hoe snel loopt het, en wat hangt waarmee samen?
+
+3
+00:00:05.653 --> 00:00:07.195
+Dat meet je met een paar kengetallen.
+
+4
+00:00:08.450 --> 00:00:10.261
+De Kanban Guide noemt vier flowmaten.
+
+5
+00:00:10.947 --> 00:00:14.174
+Eerst de WIP en de throughput, hoeveel items er per week afkomen.
+
+6
+00:00:15.148 --> 00:00:18.027
+De work item age is hoe lang een onaf item al onderweg is.
+
+7
+00:00:19.006 --> 00:00:22.001
+En de cycle time is begin tot klaar van een afgerond item,
+
+8
+00:00:22.234 --> 00:00:24.811
+volgens je afspraken in de Definition of Workflow.
+
+9
+00:00:25.831 --> 00:00:27.015
+Een valkuil in woorden.
+
+10
+00:00:27.705 --> 00:00:32.164
+In Lean is cyclustijd de tijd per stuk op een station, zoals vijfenveertig seconden.
+
+11
+00:00:32.817 --> 00:00:35.139
+Kanban bedoelt wat de fabriek doorlooptijd noemt.
+
+12
+00:00:36.141 --> 00:00:40.366
+Met lead time bedoelen veel teams de tijd vanaf de aanvraag, wachten inbegrepen.
+
+13
+00:00:41.065 --> 00:00:42.412
+Spreek af welke je bedoelt.
+
+14
+00:00:43.717 --> 00:00:44.646
+De wet van Little (Little’s law),
+
+15
+00:00:44.867 --> 00:00:47.816
+bewezen door John Little in negentienhonderdeenenzestig,
+
+16
+00:00:48.013 --> 00:00:50.358
+zegt dat de gemiddelde cycle time de gemiddelde
+
+17
+00:00:50.416 --> 00:00:52.413
+WIP is gedeeld door de gemiddelde throughput.
+
+18
+00:00:53.428 --> 00:00:56.795
+Twaalf items onderweg en drie per week af geven gemiddeld vier weken.
+
+19
+00:00:57.455 --> 00:00:59.916
+Het geldt voor gemiddelden, niet voor één item.
+
+20
+00:01:00.901 --> 00:01:04.663
+Halveer de WIP bij gelijke throughput, en de gemiddelde cycle time halveert.
+
+21
+00:01:05.318 --> 00:01:06.603
+Daarom werken WIP-limieten.
+
+22
+00:01:07.551 --> 00:01:09.760
+Voorwaarde is dat het systeem stabiel is.
+
+23
+00:01:10.426 --> 00:01:13.689
+Wat binnenkomt gaat er gemiddeld uit, en de WIP blijft ongeveer gelijk.
+
+24
+00:01:14.370 --> 00:01:16.042
+Een groeiende stapel breekt het.
+
+25
+00:01:17.017 --> 00:01:20.430
+Vacanti benadrukt dat het een verband tussen gemiddelden achteraf is,
+
+26
+00:01:20.767 --> 00:01:21.974
+en geen voorspelmachine.
+
+27
+00:01:22.941 --> 00:01:25.141
+Hier lijken Lean en Kanban het meest op elkaar.
+
+28
+00:01:25.827 --> 00:01:28.474
+Minder werk tegelijk geeft kortere doorlooptijden.
+
+29
+00:01:29.452 --> 00:01:32.087
+Een typische fout is alleen het gemiddelde melden.
+
+30
+00:01:32.759 --> 00:01:36.041
+Kijk naar de spreiding, en vraag waar de klok begint en eindigt.
+
+31
+00:01:37.339 --> 00:01:39.220
+Een meubelfabrikant meet acht weken.
+
+32
+00:01:39.894 --> 00:01:43.469
+Gemiddeld twaalf items onderweg, drie per week af en drie per week binnen.
+
+33
+00:01:44.112 --> 00:01:44.852
+Dat is stabiel.
+
+34
+00:01:45.829 --> 00:01:48.882
+Dat geeft vier weken, en gemeten is het vier komma twee.
+
+35
+00:01:49.549 --> 00:01:50.187
+Dat klopt.
+
+36
+00:01:50.865 --> 00:01:52.501
+Maar voor kleine wensen is het te lang.
+
+37
+00:01:53.514 --> 00:01:56.613
+De WIP-limiet gaat naar zes, met nog steeds drie per week af.
+
+38
+00:01:57.286 --> 00:01:59.016
+Dan wordt het twee weken, de helft.
+
+39
+00:02:00.018 --> 00:02:02.177
+Bewaak wel dat de throughput drie per week blijft,
+
+40
+00:02:02.386 --> 00:02:04.186
+en dat geen werk buiten het bord om loopt.
+
+41
+00:02:05.142 --> 00:02:08.066
+Komen er meer dan drie per week binnen, dan groeit de rij vóór het bord.
+
+42
+00:02:08.751 --> 00:02:11.255
+Dat zie je in de lead time, niet in de cycle time.
+
+43
+00:02:11.911 --> 00:02:13.188
+Meet na vier weken opnieuw.

@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.816 --> 00:00:04.937
+This is a robot welding cell, a guarded space in which a robot welds.
+
+2
+00:00:05.993 --> 00:00:10.648
+At its heart is a robot arm with six axes, with a MAG torch on its wrist.
+
+3
+00:00:11.664 --> 00:00:14.369
+Behind it stand the power source and the wire feeder.
+
+4
+00:00:15.083 --> 00:00:17.881
+The power source delivers the welding current and the wire
+
+5
+00:00:17.939 --> 00:00:21.027
+feeder pushes the wire from a spool or drum to the torch.
+
+6
+00:00:21.990 --> 00:00:23.627
+The robot follows a program.
+
+7
+00:00:24.294 --> 00:00:25.768
+That is a series of points,
+
+8
+00:00:25.966 --> 00:00:30.053
+with the settings per weld such as wire feed speed and travel speed.
+
+9
+00:00:31.362 --> 00:00:33.475
+The workpiece sits in a welding fixture,
+
+10
+00:00:33.580 --> 00:00:37.853
+a clamping jig with stops and clamps that holds all parts in the right place.
+
+11
+00:00:38.872 --> 00:00:43.271
+The fixture often stands on a positioner, a rotating or tilting table.
+
+12
+00:00:43.954 --> 00:00:48.087
+It turns the workpiece so the robot can weld flat as much as possible,
+
+13
+00:00:48.308 --> 00:00:50.328
+the easiest and fastest position.
+
+14
+00:00:51.297 --> 00:00:55.024
+Many cells have two stations, a turntable with two sides.
+
+15
+00:00:55.759 --> 00:00:59.416
+The operator loads one side while the robot welds on the other.
+
+16
+00:01:00.422 --> 00:01:02.953
+Take a cell that welds frames for bed bases.
+
+17
+00:01:03.703 --> 00:01:08.486
+The robot welds 6 minutes per frame, the operator needs 4 minutes to load,
+
+18
+00:01:08.684 --> 00:01:11.598
+and turning the table takes 0.3 minutes.
+
+19
+00:01:12.619 --> 00:01:15.208
+With one station the robot waits while loading.
+
+20
+00:01:15.918 --> 00:01:19.238
+That is 10 minutes per frame, so 6 frames an hour.
+
+21
+00:01:20.253 --> 00:01:23.782
+With two stations the operator loads while the robot welds.
+
+22
+00:01:24.510 --> 00:01:29.038
+That is 6.3 minutes per frame, and 9.5 frames an hour.
+
+23
+00:01:30.044 --> 00:01:33.690
+That is about 59 percent more output from the same robot.
+
+24
+00:01:34.464 --> 00:01:36.403
+If loading takes longer than welding,
+
+25
+00:01:36.601 --> 00:01:40.653
+the robot waits for the operator and a second station no longer helps.
+
+26
+00:01:42.037 --> 00:01:44.928
+Next to the robot stands a torch cleaning station.
+
+27
+00:01:45.632 --> 00:01:48.546
+There the robot has the spatter cleared from the gas nozzle,
+
+28
+00:01:48.732 --> 00:01:51.205
+anti-spatter sprayed on and the wire cut to length.
+
+29
+00:01:51.928 --> 00:01:55.539
+Without that cleaning the gas flow gets disturbed and you get porosity,
+
+30
+00:01:55.632 --> 00:01:57.107
+gas bubbles in the weld.
+
+31
+00:01:58.155 --> 00:02:00.489
+Welding gives fumes and bright UV light.
+
+32
+00:02:01.234 --> 00:02:04.785
+Fume extraction above the cell or at the torch removes the fumes,
+
+33
+00:02:05.028 --> 00:02:08.116
+and welding curtains or solid panels keep the light in.
+
+34
+00:02:09.056 --> 00:02:09.892
+Then safety.
+
+35
+00:02:10.628 --> 00:02:14.470
+A fence around the cell, and doors with a switch that stops the robot.
+
+36
+00:02:15.266 --> 00:02:19.829
+At the loading station stands a light curtain, a curtain of invisible light beams.
+
+37
+00:02:20.643 --> 00:02:23.918
+If someone breaks a beam, motion on that side stops.
+
+38
+00:02:24.998 --> 00:02:27.134
+A consultant measures three things here.
+
+39
+00:02:27.843 --> 00:02:30.362
+How much of the cycle time does the arc really burn?
+
+40
+00:02:31.032 --> 00:02:32.669
+How long does the operator load?
+
+41
+00:02:33.395 --> 00:02:36.600
+And does the robot wait for the human, or the human for the robot?

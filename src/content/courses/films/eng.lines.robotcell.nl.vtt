@@ -1,0 +1,233 @@
+WEBVTT
+
+1
+00:00:00.831 --> 00:00:02.886
+Een cel ontwerp je rond zijn cyclus.
+
+2
+00:00:03.571 --> 00:00:07.332
+We kijken naar het wisselen bij de machine, naar de aanvoer van onderdelen,
+
+3
+00:00:07.576 --> 00:00:09.050
+en naar de afstand tot het lichtscherm.
+
+4
+00:00:10.321 --> 00:00:11.912
+Zet elke beweging op een rij.
+
+5
+00:00:12.581 --> 00:00:14.845
+Pakken, verplaatsen, neerzetten.
+
+6
+00:00:15.534 --> 00:00:17.159
+De grijper open en dicht.
+
+7
+00:00:17.843 --> 00:00:19.259
+Wachten op de machinedeur.
+
+8
+00:00:19.911 --> 00:00:22.803
+Meestal bepaalt de machine het tempo, niet de robot.
+
+9
+00:00:23.834 --> 00:00:25.610
+Meestal bepaalt de machine het tempo.
+
+10
+00:00:26.290 --> 00:00:27.567
+De robot wacht op de deur.
+
+11
+00:00:28.215 --> 00:00:31.454
+De vraag is hoe lang de machine stilstaat terwijl de robot wisselt.
+
+12
+00:00:32.450 --> 00:00:34.180
+De draaibank draait 40 seconden.
+
+13
+00:00:34.855 --> 00:00:37.943
+De robot opent de deur en haalt het klare product eruit.
+
+14
+00:00:38.618 --> 00:00:41.753
+Hij zet het op de afvoer, pakt een ruw stuk en legt het in.
+
+15
+00:00:42.416 --> 00:00:45.945
+Met een enkele grijper staat de draaibank elke keer 20 seconden stil.
+
+16
+00:00:46.642 --> 00:00:49.730
+Samen 60 seconden, dus 60 stuks per uur.
+
+17
+00:00:50.680 --> 00:00:51.621
+Een dubbele grijper (double gripper)
+
+18
+00:00:51.656 --> 00:00:54.419
+komt aan met een ruw stuk in de hand en wisselt in één bezoek.
+
+19
+00:00:55.073 --> 00:00:56.896
+De draaibank staat dan 8 seconden stil.
+
+20
+00:00:57.588 --> 00:01:02.127
+De cyclus wordt 48 seconden per stuk, dus 75 per uur,
+
+21
+00:01:02.475 --> 00:01:05.285
+25 procent meer uit dezelfde draaibank.
+
+22
+00:01:05.942 --> 00:01:09.599
+Check of de afvoer en het volgende ruwe stuk in de 40 seconden passen,
+
+23
+00:01:09.936 --> 00:01:10.981
+en check de payload.
+
+24
+00:01:11.986 --> 00:01:14.912
+De aanvoer van onderdelen is vaak lastiger dan de robot.
+
+25
+00:01:15.621 --> 00:01:17.757
+Hij moet elk onderdeel op een bekende plek vinden.
+
+26
+00:01:18.474 --> 00:01:22.410
+In trays of laden, op een band met een stopper, of uit een trilpot.
+
+27
+00:01:23.390 --> 00:01:26.269
+Een trilpot (vibratory bowl feeder) schudt kleine onderdelen langs een spiraalbaan,
+
+28
+00:01:26.537 --> 00:01:28.395
+zodat ze er in één stand uitkomen.
+
+29
+00:01:29.677 --> 00:01:31.953
+Losse onderdelen in een bak vragen een camera.
+
+30
+00:01:32.636 --> 00:01:36.212
+Een 3D-camera kijkt in de bak en vertelt de robot waar hij moet pakken.
+
+31
+00:01:36.886 --> 00:01:38.322
+Dat kost tijd en geld.
+
+32
+00:01:39.322 --> 00:01:41.249
+De grijper ontwerp je per product.
+
+33
+00:01:41.936 --> 00:01:44.049
+Let op de vingervorm en de grijpkracht,
+
+34
+00:01:44.339 --> 00:01:47.184
+en op een sensor die bevestigt dat hij het product vasthoudt.
+
+35
+00:01:47.866 --> 00:01:50.734
+Vraag hoeveel vingersets het assortiment nodig heeft.
+
+36
+00:01:52.035 --> 00:01:53.823
+De open voorkant heeft een lichtscherm (light curtain).
+
+37
+00:01:54.503 --> 00:01:55.420
+Een rij lichtstralen.
+
+38
+00:01:56.109 --> 00:01:58.594
+Onderbreekt een hand een straal, dan stopt de robot.
+
+39
+00:01:59.645 --> 00:02:00.458
+Maar niet meteen.
+
+40
+00:02:01.125 --> 00:02:04.070
+De stoptijd (stopping time) loopt van straal onderbroken tot robot stil.
+
+41
+00:02:04.759 --> 00:02:06.535
+Hij groeit met snelheid en payload,
+
+42
+00:02:06.837 --> 00:02:09.229
+dus meet hem op de echte robot met de echte grijper.
+
+43
+00:02:10.218 --> 00:02:11.600
+Intussen beweegt de hand door.
+
+44
+00:02:12.256 --> 00:02:14.508
+Daarom hangt het scherm op een veiligheidsafstand (safety distance).
+
+45
+00:02:15.252 --> 00:02:20.314
+Volgens ISO 13855 is S gelijk aan K maal T plus C.
+
+46
+00:02:20.961 --> 00:02:24.804
+K is de naderingssnelheid van een hand, 2.000 millimeter per seconde.
+
+47
+00:02:25.809 --> 00:02:30.813
+C is een toeslag voor vingers die erdoor reiken, 8 maal de resolutie d min 14.
+
+48
+00:02:31.522 --> 00:02:33.658
+Die regel geldt tot 40 millimeter.
+
+49
+00:02:34.346 --> 00:02:38.003
+Een scherm van 30 millimeter geeft een C van 128.
+
+50
+00:02:38.739 --> 00:02:42.884
+Bij 0,15 seconde stoptijd komt S op 428 millimeter.
+
+51
+00:02:43.858 --> 00:02:45.948
+Komt S boven de 500 millimeter uit,
+
+52
+00:02:46.249 --> 00:02:49.871
+dan reken je opnieuw met K gelijk aan 1.600 millimeter per seconde.
+
+53
+00:02:50.540 --> 00:02:52.386
+Maar nooit onder de 500 millimeter.
+
+54
+00:02:53.072 --> 00:02:55.638
+Een scherm van 14 millimeter heeft een C van nul.
+
+55
+00:02:56.601 --> 00:03:00.665
+Robotbesturingen hebben ook veilige zones, safety-rated zones.
+
+56
+00:03:01.355 --> 00:03:03.422
+Dat zijn grenzen voor waar de arm mag komen,
+
+57
+00:03:03.584 --> 00:03:06.231
+bewaakt door gecertificeerde veiligheidssoftware.
+
+58
+00:03:06.945 --> 00:03:08.199
+Zo kan de cel kleiner.

@@ -1,0 +1,197 @@
+WEBVTT
+
+1
+00:00:00.830 --> 00:00:04.208
+Een bout door twee stalen platen, met sluitringen en een moer.
+
+2
+00:00:05.147 --> 00:00:08.758
+Aandraaien rekt de bout een fractie van een millimeter, als een stijve veer.
+
+3
+00:00:09.682 --> 00:00:10.843
+Die spanning heet voorspanning (preload).
+
+4
+00:00:11.536 --> 00:00:15.402
+Zij klemt de platen op elkaar en houdt de verbinding bij elkaar, niet het moment.
+
+5
+00:00:16.711 --> 00:00:20.574
+Het aanhaalmoment (torque) is de draaikracht op de sleutel, in newtonmeter.
+
+6
+00:00:21.223 --> 00:00:26.726
+50 newtonmeter is een duw van 200 newton op een sleutel van 25 centimeter.
+
+7
+00:00:27.681 --> 00:00:29.701
+Een M10 heeft een draad van 10 millimeter.
+
+8
+00:00:30.388 --> 00:00:34.161
+Klasse acht punt acht op de kop is 800 megapascal treksterkte.
+
+9
+00:00:34.861 --> 00:00:39.273
+De vloeigrens, waarboven hij blijvend rekt, ligt op 80% daarvan.
+
+10
+00:00:40.283 --> 00:00:45.519
+Zo’n 49 newtonmeter geeft een M10 ongeveer 25 kilonewton voorspanning,
+
+11
+00:00:45.763 --> 00:00:47.191
+ruwweg 2,5 ton.
+
+12
+00:00:47.884 --> 00:00:50.206
+Bij 37 kilonewton gaat hij vloeien.
+
+13
+00:00:51.455 --> 00:00:53.176
+Het moment is een indirecte maat.
+
+14
+00:00:53.863 --> 00:00:56.533
+Grofweg 50% gaat naar wrijving onder de kop,
+
+15
+00:00:56.801 --> 00:01:00.284
+40% naar wrijving in de draad en maar 10% rekt de bout.
+
+16
+00:01:01.240 --> 00:01:04.724
+Olie, coating, vuil of roest verandert de wrijving.
+
+17
+00:01:05.392 --> 00:01:09.757
+Hetzelfde moment geeft dan 25 tot 30% meer of minder voorspanning.
+
+18
+00:01:10.443 --> 00:01:14.077
+Een geoliede bout op een droog moment kan zelfs voorbij zijn vloeigrens rekken.
+
+19
+00:01:15.061 --> 00:01:17.859
+Zelfs onder goede omstandigheden spreidt de voorspanning bij
+
+20
+00:01:17.917 --> 00:01:21.481
+aandraaien op moment zo’n 25% naar boven en naar beneden.
+
+21
+00:01:22.702 --> 00:01:24.850
+Voor handwerk is er de klikmomentsleutel.
+
+22
+00:01:25.509 --> 00:01:28.179
+Pulsgereedschap draait met lucht in korte stoten aan.
+
+23
+00:01:28.872 --> 00:01:31.438
+Een schroefspindel (nutrunner) regelt en logt moment en hoek.
+
+24
+00:01:32.454 --> 00:01:36.030
+In de autoassemblage staat het resultaat van veiligheidsverbindingen,
+
+25
+00:01:36.367 --> 00:01:39.525
+zoals wielen en remmen, per auto opgeslagen.
+
+26
+00:01:40.502 --> 00:01:42.069
+Nauwkeuriger is moment-hoek (torque-angle).
+
+27
+00:01:42.756 --> 00:01:46.738
+Eerst een laag moment dat de delen tegen elkaar trekt, dan een vaste hoek verder.
+
+28
+00:01:47.989 --> 00:01:49.626
+Een audit meet het losbreekmoment (breakaway torque),
+
+29
+00:01:49.917 --> 00:01:53.399
+het moment waarbij een bout verder gaat draaien, met een gekalibreerde sleutel.
+
+30
+00:01:54.388 --> 00:01:56.489
+Of een verfstreep over bout en onderdeel.
+
+31
+00:01:57.159 --> 00:01:59.679
+Is de streep gebroken, dan draaide de bout nog.
+
+32
+00:02:00.674 --> 00:02:05.470
+Een stoelframe met vier bouten staat op 50 newtonmeter, plus of min 10%.
+
+33
+00:02:06.170 --> 00:02:09.409
+Het losbreekmoment ligt normaal dicht daarbij, vaak iets erboven.
+
+34
+00:02:10.047 --> 00:02:13.015
+De audit vindt één keer 31, en dat is een probleem.
+
+35
+00:02:13.962 --> 00:02:16.875
+Het log toont vier keer goed, maar twee keer dezelfde bout,
+
+36
+00:02:17.061 --> 00:02:19.743
+want een al vaste bout nog eens aandraaien geeft direct goed.
+
+37
+00:02:20.430 --> 00:02:22.694
+En de vierde bout was op gevoel aangedraaid.
+
+38
+00:02:23.657 --> 00:02:28.197
+De oplossing is positiebewaking, zodat elke boutpositie maar één keer telt.
+
+39
+00:02:29.509 --> 00:02:33.340
+Trillingen laten de verbinding zijdelings schuiven, en dan draait de moer terug.
+
+40
+00:02:34.358 --> 00:02:35.136
+Of door zetting (settling).
+
+41
+00:02:35.856 --> 00:02:38.619
+Ruwe vlakken of verf onder de kop worden platgedrukt.
+
+42
+00:02:39.606 --> 00:02:41.626
+Of er was vanaf het begin te weinig voorspanning.
+
+43
+00:02:42.598 --> 00:02:44.281
+Het middel is de juiste voorspanning.
+
+44
+00:02:45.002 --> 00:02:47.638
+Langere bouten rekken meer, dus zetting kost minder.
+
+45
+00:02:48.305 --> 00:02:50.441
+Ook helpen flenskoppen en geen verf.
+
+46
+00:02:51.434 --> 00:02:53.396
+Veerringen helpen niet in trillingsproeven.
+
+47
+00:02:54.103 --> 00:02:57.598
+Schroefdraadborging, een lijm die in de draad uithardt, wel.
+
+48
+00:02:58.580 --> 00:03:00.995
+Een goede vraag is welke voorspanning we nodig hebben,
+
+49
+00:03:01.250 --> 00:03:02.701
+en hoe we weten dat we die halen.

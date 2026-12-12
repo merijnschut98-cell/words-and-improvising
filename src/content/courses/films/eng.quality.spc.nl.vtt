@@ -1,0 +1,253 @@
+WEBVTT
+
+1
+00:00:00.829 --> 00:00:02.861
+Een draaibank maakt de hele dag dezelfde as.
+
+2
+00:00:03.529 --> 00:00:06.223
+SPC is statistische procesbeheersing.
+
+3
+00:00:06.917 --> 00:00:08.682
+Je bewaakt het proces terwijl het draait,
+
+4
+00:00:08.925 --> 00:00:11.862
+zodat je een verandering ziet voordat er slechte delen van komen.
+
+5
+00:00:12.820 --> 00:00:16.605
+Deze assen moeten 20 millimeter dik zijn, plus-min vijf honderdste.
+
+6
+00:00:17.626 --> 00:00:19.542
+Elk uur neemt de operator een steekproef (subgroup)
+
+7
+00:00:19.600 --> 00:00:22.061
+van 5 assen die direct na elkaar gemaakt zijn.
+
+8
+00:00:22.762 --> 00:00:23.865
+Hij meet ze alle vijf.
+
+9
+00:00:24.869 --> 00:00:27.319
+De uitkomst gaat op de regelkaart (control chart) naast de machine.
+
+10
+00:00:27.985 --> 00:00:32.165
+Dat is een meting uitgezet in de tijd, met een middellijn en twee regelgrenzen.
+
+11
+00:00:33.151 --> 00:00:36.634
+Walter Shewhart bedacht de regelkaart in de jaren twintig bij Bell Labs.
+
+12
+00:00:37.310 --> 00:00:39.249
+Hij hangt nog steeds op borden naast machines.
+
+13
+00:00:40.596 --> 00:00:42.976
+De klassieker is de X-bar- en R-kaart (X-bar/R chart).
+
+14
+00:00:43.678 --> 00:00:46.314
+Bovenaan het gemiddelde van de vijf, de X-bar.
+
+15
+00:00:46.968 --> 00:00:47.932
+Onderaan de range.
+
+16
+00:00:48.603 --> 00:00:50.356
+Dat is de grootste waarde min de kleinste.
+
+17
+00:00:51.366 --> 00:00:53.247
+X-bar laat zien of het midden verschuift.
+
+18
+00:00:53.930 --> 00:00:56.217
+De range laat zien of de spreiding verandert.
+
+19
+00:00:57.219 --> 00:00:58.136
+De regelgrenzen (control limits)
+
+20
+00:00:58.171 --> 00:01:00.853
+liggen hier strak rond het midden van de twintig millimeter.
+
+21
+00:01:01.817 --> 00:01:04.789
+De regelgrenzen liggen op drie sigma van wat je uitzet.
+
+22
+00:01:05.468 --> 00:01:08.115
+Bij X-bar zijn dat drie sigma van de gemiddelden,
+
+23
+00:01:08.382 --> 00:01:10.599
+berekend uit de eigen data van het proces.
+
+24
+00:01:11.578 --> 00:01:13.540
+Regelgrenzen zijn geen specgrenzen.
+
+25
+00:01:14.257 --> 00:01:16.370
+Specgrenzen zijn wat de klant nodig heeft.
+
+26
+00:01:17.065 --> 00:01:19.515
+Regelgrenzen zijn wat het proces normaal doet.
+
+27
+00:01:20.529 --> 00:01:23.594
+Een punt kan binnen de regelgrenzen liggen en toch buiten spec.
+
+28
+00:01:24.263 --> 00:01:25.877
+Dan is het proces niet capabel.
+
+29
+00:01:26.530 --> 00:01:29.258
+Of het ligt buiten de regelgrenzen en nog binnen spec.
+
+30
+00:01:29.948 --> 00:01:33.187
+Dan is er iets veranderd, en grijp je in voordat het afkeur wordt.
+
+31
+00:01:33.896 --> 00:01:36.114
+Specgrenzen horen niet op een X-bar-kaart,
+
+32
+00:01:36.357 --> 00:01:38.551
+want gemiddelden spreiden minder dan losse delen.
+
+33
+00:01:39.842 --> 00:01:43.964
+Uur na uur vult de kaart zich, en elk gemiddelde ligt iets hoger dan het vorige.
+
+34
+00:01:44.687 --> 00:01:46.254
+Allemaal binnen de regelgrenzen.
+
+35
+00:01:47.258 --> 00:01:48.651
+Zo gaat het door tot vier uur.
+
+36
+00:01:49.331 --> 00:01:51.780
+Alles blijft binnen de grenzen, en ver binnen spec.
+
+37
+00:01:52.758 --> 00:01:55.452
+Maar zeven keer op rij omhoog gebeurt bijna nooit bij toeval.
+
+38
+00:01:56.094 --> 00:01:58.183
+Dit is een trend, en de regel gaat af.
+
+39
+00:01:59.154 --> 00:02:01.511
+Vier regels signaleren een speciale oorzaak.
+
+40
+00:02:02.224 --> 00:02:04.105
+Eén punt buiten een regelgrens.
+
+41
+00:02:04.789 --> 00:02:07.192
+Zeven punten op rij aan één kant van de middellijn,
+
+42
+00:02:07.413 --> 00:02:09.421
+sommige fabrieken nemen er acht of negen.
+
+43
+00:02:10.092 --> 00:02:12.495
+Zes of meer punten die steeds stijgen of dalen.
+
+44
+00:02:13.184 --> 00:02:16.191
+Twee van de drie punten voorbij twee sigma aan dezelfde kant.
+
+45
+00:02:16.906 --> 00:02:18.636
+Bij elk daarvan stop je en kijk je.
+
+46
+00:02:19.590 --> 00:02:20.554
+Dat is de afweging.
+
+47
+00:02:21.278 --> 00:02:23.020
+Meer regels vangen meer veranderingen.
+
+48
+00:02:23.691 --> 00:02:25.200
+Maar ze geven ook meer loos alarm.
+
+49
+00:02:26.447 --> 00:02:30.290
+Het zwakke punt in de meeste fabrieken is dat de kaarten keurig worden ingevuld,
+
+50
+00:02:30.603 --> 00:02:31.787
+maar niemand reageert.
+
+51
+00:02:32.480 --> 00:02:34.500
+Elke kaart heeft een reactieplan (reaction plan) nodig.
+
+52
+00:02:35.263 --> 00:02:38.421
+Wat doet de operator als een regel afgaat, wie belt hij,
+
+53
+00:02:38.734 --> 00:02:41.184
+en wat gebeurt er met de delen sinds de laatste goede meting?
+
+54
+00:02:42.182 --> 00:02:45.817
+Hij stopt en kijkt naar de wisselplaat, het verwisselbare snijpuntje.
+
+55
+00:02:46.515 --> 00:02:47.223
+Versleten.
+
+56
+00:02:47.965 --> 00:02:49.521
+Om tien over vier zit er een nieuwe in.
+
+57
+00:02:50.521 --> 00:02:52.971
+Alles wat sinds de laatste goede meting is gemaakt,
+
+58
+00:02:53.168 --> 00:02:55.269
+gaat apart in de krat om gecontroleerd te worden.
+
+59
+00:02:56.265 --> 00:02:58.506
+Geen enkele as is buiten spec geweest.
+
+60
+00:02:59.200 --> 00:03:02.184
+De wisselplaat is verwisseld voordat er één deel fout was.
+
+61
+00:03:03.172 --> 00:03:04.855
+Een kaart zonder reactie is behang.
+
+62
+00:03:05.531 --> 00:03:08.155
+Een scherpe vraag bij het bord is dus wanneer deze kaart
+
+63
+00:03:08.202 --> 00:03:10.524
+voor het laatst iemand de machine heeft laten stilzetten.

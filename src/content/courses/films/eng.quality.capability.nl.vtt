@@ -1,0 +1,209 @@
+WEBVTT
+
+1
+00:00:00.834 --> 00:00:04.630
+In het rek liggen 50 gemeten boringen, tussen de twee specgrenzen.
+
+2
+00:00:05.273 --> 00:00:08.071
+De vraag is of de spreiding in de tolerantie past,
+
+3
+00:00:08.397 --> 00:00:10.139
+en of het proces in het midden zit.
+
+4
+00:00:11.404 --> 00:00:15.096
+Procesgeschiktheid (capability) zegt of een proces binnen de tolerantie kan blijven.
+
+5
+00:00:15.774 --> 00:00:19.199
+Je vergelijkt de spreiding van het proces met de breedte van de tolerantie.
+
+6
+00:00:20.185 --> 00:00:23.273
+Cp is de tolerantiebreedte gedeeld door zes sigma,
+
+7
+00:00:23.610 --> 00:00:27.801
+want drie sigma aan weerszijden bevat 99,7 procent van de delen.
+
+8
+00:00:28.475 --> 00:00:32.979
+Gebruikt de spreiding driekwart van de tolerantie, dan is de Cp 1,33.
+
+9
+00:00:33.961 --> 00:00:34.681
+Een voorbeeld.
+
+10
+00:00:35.424 --> 00:00:39.035
+Een boring van 30 millimeter met een tolerantie van 0,04.
+
+11
+00:00:39.695 --> 00:00:42.737
+Vijftig gemeten delen geven een gemiddelde en een sigma.
+
+12
+00:00:43.698 --> 00:00:46.334
+Zes sigma neemt maar een klein deel van de tolerantie in.
+
+13
+00:00:47.020 --> 00:00:51.339
+De Cp van deze boring is 1,67, dus de spreiding is prima.
+
+14
+00:00:52.300 --> 00:00:55.180
+Cp kijkt alleen naar de breedte, niet naar waar het midden zit.
+
+15
+00:00:56.472 --> 00:00:58.481
+Cpk telt het centreren mee.
+
+16
+00:00:59.132 --> 00:01:02.336
+Het is de afstand van het gemiddelde tot de dichtstbijzijnde specgrens,
+
+17
+00:01:02.510 --> 00:01:03.636
+gedeeld door drie sigma.
+
+18
+00:01:04.642 --> 00:01:08.137
+Schuif hetzelfde proces een kwart van de tolerantie naar de bovengrens.
+
+19
+00:01:08.827 --> 00:01:10.801
+Dan blijft er te weinig over voor drie sigma.
+
+20
+00:01:11.455 --> 00:01:17.512
+De Cpk zakt naar 0,67, terwijl Cp op 1,33 blijft, en je maakt afkeur.
+
+21
+00:01:18.157 --> 00:01:20.351
+Cpk is nooit hoger dan Cp.
+
+22
+00:01:21.040 --> 00:01:24.140
+Ze zijn alleen gelijk als het proces precies in het midden zit.
+
+23
+00:01:25.103 --> 00:01:25.950
+Terug naar de boring.
+
+24
+00:01:26.646 --> 00:01:31.360
+Het gemiddelde zit dicht tegen de bovengrens, dus de Cpk is 1,17.
+
+25
+00:01:32.026 --> 00:01:34.483
+Dat is niet geschikt tegen een doel van 1,33.
+
+26
+00:01:35.485 --> 00:01:37.888
+Een kleine offset zet het gemiddelde terug naar het midden.
+
+27
+00:01:38.582 --> 00:01:40.730
+Dan is de Cpk 1,67.
+
+28
+00:01:41.394 --> 00:01:43.391
+Eén offset, geen investering.
+
+29
+00:01:44.409 --> 00:01:48.078
+Als doel is 1,33 het gangbare minimum voor lopende productie.
+
+30
+00:01:48.762 --> 00:01:53.209
+Gecentreerd zijn dat vier sigma, met zo’n 63 ppm buiten de spec.
+
+31
+00:01:53.891 --> 00:01:54.901
+Dat is delen per miljoen.
+
+32
+00:01:55.586 --> 00:01:59.742
+Voor nieuwe processen en veiligheidskenmerken vragen klanten 1,67,
+
+33
+00:02:00.056 --> 00:02:02.633
+vijf sigma, met minder dan 1 ppm.
+
+34
+00:02:03.577 --> 00:02:07.466
+Bij een Cpk van 1,0 zijn dat zo’n 2.700 ppm.
+
+35
+00:02:08.135 --> 00:02:10.213
+Onder de 1,0 maak je elke dag afkeur en heb
+
+36
+00:02:10.248 --> 00:02:12.477
+je meestal honderd procent controle nodig.
+
+37
+00:02:13.856 --> 00:02:16.909
+Cp en Cpk gebruiken de korte-termijnspreiding.
+
+38
+00:02:17.588 --> 00:02:21.129
+Dat is de spreiding binnen kleine groepjes delen die direct na elkaar gemaakt zijn.
+
+39
+00:02:22.080 --> 00:02:25.483
+Ppk gebruikt de totale spreiding van alle gemeten delen,
+
+40
+00:02:25.785 --> 00:02:28.037
+inclusief het verloop tussen uren en dagen.
+
+41
+00:02:28.701 --> 00:02:33.751
+Klanten vragen hem bij een opstartstudie, vaak met een Ppk van minstens 1,67.
+
+42
+00:02:34.719 --> 00:02:39.235
+Ligt de Ppk veel lager dan de Cpk, dan zwerft het proces in de tijd.
+
+43
+00:02:39.947 --> 00:02:41.909
+En geen van deze getallen zegt iets als het
+
+44
+00:02:41.932 --> 00:02:43.964
+proces niet stabiel was tijdens de meting.
+
+45
+00:02:44.952 --> 00:02:48.388
+Het verschil tussen Cp en Cpk vertelt je de oplossing.
+
+46
+00:02:49.138 --> 00:02:53.561
+Cp hoog en Cpk laag betekent centreren, vaak met één offset.
+
+47
+00:02:54.265 --> 00:02:56.715
+Allebei laag betekent dat de spreiding omlaag moet.
+
+48
+00:02:57.400 --> 00:03:01.452
+Dat vraagt om opspanning, machine of methode, en dat kost echt geld.
+
+49
+00:03:02.457 --> 00:03:05.464
+Een Cpk uit 30 delen heeft een grote foutmarge.
+
+50
+00:03:06.151 --> 00:03:09.274
+Voor een machinestudie willen klanten meestal minstens 50 delen.
+
+51
+00:03:09.955 --> 00:03:14.146
+Voor een processtudie zo’n 100 of meer, in 25 steekproeven.
+
+52
+00:03:14.802 --> 00:03:17.994
+De scherpe vraag is dus hoeveel stuks, over hoeveel dagen.

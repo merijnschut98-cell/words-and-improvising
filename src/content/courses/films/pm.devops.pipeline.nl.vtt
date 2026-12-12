@@ -1,0 +1,217 @@
+WEBVTT
+
+1
+00:00:00.808 --> 00:00:02.445
+Vroeger had IT twee kampen.
+
+2
+00:00:03.131 --> 00:00:07.171
+Ontwikkelaars bouwden software, en beheerders hielden de systemen draaiend.
+
+3
+00:00:08.191 --> 00:00:10.919
+De een wilde snel veranderen, de ander wilde rust.
+
+4
+00:00:11.585 --> 00:00:13.013
+Code werd over de muur gegooid.
+
+5
+00:00:13.993 --> 00:00:15.266
+DevOps haalt die muur weg.
+
+6
+00:00:15.990 --> 00:00:19.932
+Het is één team dat bouwt en draait, en alles automatiseert wat vaak terugkomt.
+
+7
+00:00:20.952 --> 00:00:23.158
+Het woord ontstond rond tweeduizend negen,
+
+8
+00:00:23.472 --> 00:00:26.758
+toen Patrick Debois in Gent de eerste DevOpsDays organiseerde.
+
+9
+00:00:28.060 --> 00:00:31.822
+Het hart van DevOps is de pipeline, een automatische lopende band.
+
+10
+00:00:32.557 --> 00:00:36.493
+Elke wijziging doorloopt dezelfde stappen, van ontwikkelaar tot gebruiker.
+
+11
+00:00:37.462 --> 00:00:39.829
+Het begint bij versiebeheer (version control), meestal Git.
+
+12
+00:00:40.496 --> 00:00:43.664
+Dat bewaart elke versie van de code en laat zien wie wat veranderde.
+
+13
+00:00:44.681 --> 00:00:46.527
+Een wijziging opslaan heet een commit,
+
+14
+00:00:46.899 --> 00:00:49.059
+een pakketje veranderingen met een korte uitleg.
+
+15
+00:00:50.398 --> 00:00:52.511
+Na een commit start de pipeline vanzelf.
+
+16
+00:00:53.216 --> 00:00:54.365
+Stap één is de build.
+
+17
+00:00:55.049 --> 00:00:57.220
+De code wordt iets wat een computer kan draaien.
+
+18
+00:00:58.190 --> 00:00:58.887
+Stap twee.
+
+19
+00:00:59.621 --> 00:01:02.466
+Automatische tests controleren of alles nog werkt.
+
+20
+00:01:03.485 --> 00:01:04.100
+Stap drie.
+
+21
+00:01:04.816 --> 00:01:08.976
+Het resultaat wordt bewaard als artefact, een vast pakket dat niet meer verandert.
+
+22
+00:01:09.988 --> 00:01:10.661
+Stap vier.
+
+23
+00:01:11.387 --> 00:01:16.089
+Het artefact wordt geïnstalleerd op een testomgeving, en later op de echte systemen.
+
+24
+00:01:17.052 --> 00:01:19.327
+Faalt een stap, zoals een rode test,
+
+25
+00:01:19.583 --> 00:01:22.102
+dan stopt de band en krijgt het team direct een melding.
+
+26
+00:01:23.373 --> 00:01:25.625
+Voor een Lean-consultant is dit een bekend beeld.
+
+27
+00:01:26.352 --> 00:01:28.964
+Een pipeline werkt als standaardwerk voor software,
+
+28
+00:01:29.266 --> 00:01:31.994
+met dezelfde route en een voorspelbare uitkomst.
+
+29
+00:01:33.002 --> 00:01:34.801
+Stoppen bij een fout is jidoka,
+
+30
+00:01:35.197 --> 00:01:38.517
+de Toyota-gedachte dat een machine stopt zodra er iets misgaat.
+
+31
+00:01:39.228 --> 00:01:40.575
+Zo geef je geen fouten door.
+
+32
+00:01:41.519 --> 00:01:43.527
+Kleine commits lijken op kleine series.
+
+33
+00:01:44.214 --> 00:01:47.430
+Er is minder tussenvoorraad, en je ziet sneller wat er fout gaat.
+
+34
+00:01:48.423 --> 00:01:53.811
+In offertes heet dit vaak CI/CD, continuous integration en continuous delivery.
+
+35
+00:01:54.502 --> 00:01:56.151
+Die komen in de volgende lessen.
+
+36
+00:01:57.119 --> 00:01:59.453
+In fabrieken hoor je dat DevOps niets voor hen is,
+
+37
+00:01:59.661 --> 00:02:01.252
+want ze zijn geen softwarebedrijf.
+
+38
+00:02:01.933 --> 00:02:04.847
+Maar het MES houdt orders en productie op de vloer bij,
+
+39
+00:02:05.207 --> 00:02:09.433
+en ook de software voor etiketten en de koppelingen met het ERP veranderen steeds.
+
+40
+00:02:10.403 --> 00:02:13.097
+De scherpe vraag is hoe een wijziging nu op de vloer komt,
+
+41
+00:02:13.421 --> 00:02:14.791
+en welke stappen met de hand gaan.
+
+42
+00:02:15.446 --> 00:02:18.128
+Elke handmatige stap geeft fouten en wachttijd.
+
+43
+00:02:19.440 --> 00:02:21.286
+In een voorbeeld laat een zuivelfabriek de
+
+44
+00:02:21.309 --> 00:02:24.073
+leverancier de software voor de etiketten aanpassen,
+
+45
+00:02:24.340 --> 00:02:26.314
+zodat de houdbaarheidsdatum groter wordt.
+
+46
+00:02:27.335 --> 00:02:31.526
+Om negen uur doet de ontwikkelaar een commit met de uitleg datum op etiket groter.
+
+47
+00:02:32.196 --> 00:02:35.320
+Een minuut later start de pipeline, en de build duurt drie minuten.
+
+48
+00:02:36.300 --> 00:02:39.319
+De automatische tests duren acht minuten en controleren
+
+49
+00:02:39.342 --> 00:02:41.838
+onder meer of de datum nog in het juiste formaat staat.
+
+50
+00:02:42.827 --> 00:02:46.519
+Om twaalf over negen wordt artefact vier punt zeven punt één bewaard.
+
+51
+00:02:47.213 --> 00:02:49.802
+Om kwart over negen staat het op de testomgeving,
+
+52
+00:02:50.000 --> 00:02:52.519
+waar de kwaliteitsafdeling een proefetiket print.
+
+53
+00:02:53.545 --> 00:02:56.993
+In totaal duurt het vijftien minuten van commit tot testomgeving,
+
+54
+00:02:57.284 --> 00:02:58.755
+zonder één handmatige stap.

@@ -1,0 +1,245 @@
+WEBVTT
+
+1
+00:00:00.830 --> 00:00:02.537
+A CNC lathe up close.
+
+2
+00:00:03.296 --> 00:00:06.570
+The chuck spins a steel shaft and the tool stands still.
+
+3
+00:00:07.237 --> 00:00:09.454
+It cuts with a small carbide insert.
+
+4
+00:00:10.238 --> 00:00:14.877
+That is a replaceable tip of very hard tungsten carbide, clamped in a holder.
+
+5
+00:00:15.863 --> 00:00:20.495
+The cutting speed, Vc, is how fast the material passes the cutting edge.
+
+6
+00:00:21.180 --> 00:00:22.922
+You measure it in metres per minute.
+
+7
+00:00:23.622 --> 00:00:25.747
+The tool and the material decide it.
+
+8
+00:00:26.799 --> 00:00:31.986
+Carbide runs at about 150 to 300 metres per minute in steel,
+
+9
+00:00:32.218 --> 00:00:35.422
+and 300 to 1,000 or more in aluminium.
+
+10
+00:00:36.034 --> 00:00:38.205
+Titanium stays at 40 to 80.
+
+11
+00:00:38.959 --> 00:00:43.359
+Older tools of HSS, high-speed steel, run at about 30 in steel.
+
+12
+00:00:44.660 --> 00:00:47.412
+But the spindle turns in revolutions per minute.
+
+13
+00:00:48.178 --> 00:00:51.916
+That spindle speed follows from the cutting speed and the diameter.
+
+14
+00:00:52.608 --> 00:00:55.732
+A workpiece of 50 millimetres at 200 metres
+
+15
+00:00:55.778 --> 00:01:00.468
+per minute turns at about 1,273 revolutions.
+
+16
+00:01:01.505 --> 00:01:02.643
+The thinner the workpiece,
+
+17
+00:01:02.806 --> 00:01:06.243
+the faster the spindle has to turn for the same cutting speed.
+
+18
+00:01:06.987 --> 00:01:11.027
+That is why you hear a lathe speed up when the tool moves towards the centre.
+
+19
+00:01:11.741 --> 00:01:15.363
+The control holds Vc constant, up to a set maximum speed.
+
+20
+00:01:16.673 --> 00:01:19.529
+As the shaft turns, the tool slides along it.
+
+21
+00:01:20.276 --> 00:01:22.970
+The feed is how far it advances while it cuts.
+
+22
+00:01:23.730 --> 00:01:28.861
+In turning you measure that in millimetres per revolution, for example 0.25.
+
+23
+00:01:29.601 --> 00:01:32.932
+In milling you count per tooth of the cutter, say 0.1.
+
+24
+00:01:33.915 --> 00:01:36.875
+The depth of cut, ap, is how deep the tool goes in.
+
+25
+00:01:37.565 --> 00:01:40.015
+That is the step in the shaft, in millimetres.
+
+26
+00:01:41.083 --> 00:01:44.462
+The metal that comes off per minute follows from cutting speed,
+
+27
+00:01:44.613 --> 00:01:45.995
+depth of cut and feed.
+
+28
+00:01:46.718 --> 00:01:48.761
+All three raise that volume equally.
+
+29
+00:01:49.438 --> 00:01:53.049
+But the cutting speed also decides most of the heat and the wear.
+
+30
+00:01:54.043 --> 00:01:59.384
+In the example a shaft of 60 millimetres is rough turned over 200 millimetres,
+
+31
+00:01:59.558 --> 00:02:04.434
+with carbide at 220 metres per minute and a feed of 0.3.
+
+32
+00:02:05.075 --> 00:02:10.090
+The spindle then turns at 1,167 revolutions and
+
+33
+00:02:10.125 --> 00:02:13.515
+the tool advances 350 millimetres per minute.
+
+34
+00:02:14.287 --> 00:02:15.506
+That is the feed rate.
+
+35
+00:02:16.295 --> 00:02:18.466
+One cut takes 34 seconds.
+
+36
+00:02:19.856 --> 00:02:21.261
+Why not simply cut faster?
+
+37
+00:02:22.003 --> 00:02:26.008
+The cycle time gets shorter, but the edge runs hotter and wears faster.
+
+38
+00:02:26.755 --> 00:02:29.367
+How long a cutting edge lasts is its tool life.
+
+39
+00:02:30.097 --> 00:02:31.502
+Rule of thumb for carbide.
+
+40
+00:02:32.211 --> 00:02:34.452
+20 percent faster roughly halves it.
+
+41
+00:02:35.505 --> 00:02:38.152
+More feed costs less tool life than more speed.
+
+42
+00:02:38.865 --> 00:02:40.305
+But the surface gets rougher.
+
+43
+00:02:41.319 --> 00:02:44.941
+That is why engineers raise the feed and the depth of cut first,
+
+44
+00:02:45.127 --> 00:02:46.880
+and only then the cutting speed.
+
+45
+00:02:47.611 --> 00:02:49.236
+Roughing removes most of the metal.
+
+46
+00:02:49.946 --> 00:02:53.812
+A separate, calmer finishing cut gives the final size and the surface.
+
+47
+00:02:54.873 --> 00:02:58.530
+In the example the feed goes up to 0.4 when roughing.
+
+48
+00:02:59.241 --> 00:03:03.874
+A cut then takes 26 seconds, about 8.6 seconds shorter.
+
+49
+00:03:04.915 --> 00:03:08.410
+With 3 roughing cuts per part and 5,000 parts a year,
+
+50
+00:03:08.537 --> 00:03:11.718
+that saves about 36 hours of machine time a year.
+
+51
+00:03:12.405 --> 00:03:16.097
+The finishing cut stays at 0.15 for the surface.
+
+52
+00:03:17.446 --> 00:03:20.360
+On the floor a good cut sounds like an even hiss.
+
+53
+00:03:21.115 --> 00:03:22.926
+A high whine or scream is chatter.
+
+54
+00:03:23.612 --> 00:03:26.282
+That is a vibration that leaves a wavy surface.
+
+55
+00:03:27.353 --> 00:03:28.886
+The chips tell you a lot too.
+
+56
+00:03:29.580 --> 00:03:33.481
+They should break into short curls, in the shape of a 6 or a 9.
+
+57
+00:03:34.169 --> 00:03:36.630
+Long strings wrap themselves round the part.
+
+58
+00:03:37.728 --> 00:03:40.619
+Engineers often argue about the values from the tool
+
+59
+00:03:40.677 --> 00:03:43.289
+supplier’s catalogue against what always worked.
+
+60
+00:03:44.063 --> 00:03:46.722
+A good question is who set the current values.
+
+61
+00:03:47.486 --> 00:03:49.030
+And when they were last tested.

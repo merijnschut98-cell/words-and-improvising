@@ -1,0 +1,221 @@
+WEBVTT
+
+1
+00:00:00.827 --> 00:00:03.439
+Een huis in Tilburg krijgt stroom na een hele reis.
+
+2
+00:00:04.123 --> 00:00:05.783
+Die begint bij de hoogspanningslijn,
+
+3
+00:00:06.097 --> 00:00:10.184
+loopt via een onderstation en een ring van netstations, en eindigt bij de meter.
+
+4
+00:00:11.460 --> 00:00:12.528
+Eerst het onderstation.
+
+5
+00:00:13.239 --> 00:00:16.107
+TenneT levert 150 kilovolt aan het onderstation (substation),
+
+6
+00:00:16.292 --> 00:00:18.637
+een omheind terrein met grote transformatoren.
+
+7
+00:00:19.592 --> 00:00:22.738
+Hier staan er twee, van 150 naar 10 kilovolt.
+
+8
+00:00:23.490 --> 00:00:26.973
+Elders komt er ook 110 kilovolt binnen, of gaat er 20 uit.
+
+9
+00:00:27.961 --> 00:00:31.572
+Ze voeden de MS-rail, een dikke koperen staaf op 10 kilovolt.
+
+10
+00:00:32.304 --> 00:00:35.195
+Alle kabels sluiten daarop aan en vertrekken alle kanten op.
+
+11
+00:00:36.130 --> 00:00:39.102
+Hier komen het landelijke en het regionale net samen.
+
+12
+00:00:40.073 --> 00:00:43.509
+En hier ligt vaak de capaciteit voor een hele stad of regio vast.
+
+13
+00:00:44.765 --> 00:00:46.621
+Kabels op middenspanning liggen in ringen.
+
+14
+00:00:47.295 --> 00:00:51.579
+Deze kabel van 10 kilovolt gaat langs 12 netstations en terug naar het onderstation.
+
+15
+00:00:52.574 --> 00:00:55.964
+De ring wordt op één punt open bedreven, het normaal openpunt (normally open point).
+
+16
+00:00:56.669 --> 00:00:59.177
+Dat is de schakelaar in een MS-ring die openstaat.
+
+17
+00:00:59.883 --> 00:01:01.984
+Je sluit hem om een deel van de andere kant te voeden,
+
+18
+00:01:02.310 --> 00:01:04.400
+en zo krijgt elke helft van één kant stroom.
+
+19
+00:01:05.360 --> 00:01:07.578
+Een gesloten ring zou een veel ingewikkelder
+
+20
+00:01:07.613 --> 00:01:09.679
+beveiliging vragen om een fout te vinden.
+
+21
+00:01:10.677 --> 00:01:13.452
+Valt de kabel tussen netstation 6 en 7 uit,
+
+22
+00:01:13.684 --> 00:01:15.635
+dan schakelt het onderstation die helft af.
+
+23
+00:01:16.315 --> 00:01:20.181
+De bedrijfsvoerders openen de schakelaars aan beide kanten van het kapotte stuk.
+
+24
+00:01:21.160 --> 00:01:22.832
+Dan sluiten ze het normaal openpunt,
+
+25
+00:01:23.157 --> 00:01:25.897
+en krijgt netstation 7 weer stroom van de andere kant.
+
+26
+00:01:26.621 --> 00:01:30.046
+Zo hebben de meeste klanten weer stroom terwijl de kabel gerepareerd wordt.
+
+27
+00:01:31.347 --> 00:01:32.671
+Dit is netstation 7.
+
+28
+00:01:33.353 --> 00:01:36.395
+Een netstation (distribution substation), ook wel wijktrafo of trafohuisje,
+
+29
+00:01:36.674 --> 00:01:39.159
+is het stenen gebouwtje of de groene kast in je straat.
+
+30
+00:01:40.149 --> 00:01:44.189
+Binnen eerst de schakelinstallatie voor de ring, die hier binnenkomt en doorgaat.
+
+31
+00:01:45.196 --> 00:01:50.746
+Dan de transformator, van 10 kilovolt naar 400 volt, hier 400 kilovoltampère.
+
+32
+00:01:51.455 --> 00:01:54.834
+Meestal is die 400 of 630 kilovoltampère,
+
+33
+00:01:55.123 --> 00:01:58.072
+bij oudere 250 en bij sommige nieuwe 1.000.
+
+34
+00:01:59.063 --> 00:02:02.867
+Dan het laagspanningsrek, met een zekering per kabel die de straat in gaat.
+
+35
+00:02:03.537 --> 00:02:04.662
+Hier zijn dat er zes.
+
+36
+00:02:05.695 --> 00:02:09.119
+Bij kantoren en grote klanten staat de middenspanningsapparatuur
+
+37
+00:02:09.178 --> 00:02:10.919
+vaak in een aparte MS-ruimte (MV room).
+
+38
+00:02:11.930 --> 00:02:15.680
+Planners rekenen met zo’n 2 kilovoltampère piekbelasting per woning.
+
+39
+00:02:16.380 --> 00:02:21.221
+Een transformator van 630 kilovoltampère voedt dus ruwweg 300 woningen,
+
+40
+00:02:21.558 --> 00:02:22.824
+nog zonder marge voor groei.
+
+41
+00:02:23.851 --> 00:02:26.742
+Warmtepompen en elektrische auto’s verhogen die piek.
+
+42
+00:02:27.424 --> 00:02:29.409
+Daarom zijn netstations vaak een knelpunt.
+
+43
+00:02:30.706 --> 00:02:34.544
+Kabels op laagspanning lopen door de straten, elk voor tientallen woningen.
+
+44
+00:02:35.221 --> 00:02:36.719
+Deze voedt er 35.
+
+45
+00:02:37.822 --> 00:02:40.910
+Naar elk huis loopt een aansluitkabel tot aan de hoofdzekering (main fuse),
+
+46
+00:02:41.178 --> 00:02:43.546
+de zekering die de hele aansluiting beveiligt.
+
+47
+00:02:44.189 --> 00:02:46.264
+Hier is dat 3 keer 25 ampère.
+
+48
+00:02:47.290 --> 00:02:49.113
+Daarna de meter in de meterkast.
+
+49
+00:02:49.798 --> 00:02:53.339
+Tot en met de meter is alles van de netbeheerder, daarna van de eigenaar.
+
+50
+00:02:54.601 --> 00:02:57.538
+In het veld wordt het openpunt vaak nog met de hand geschakeld,
+
+51
+00:02:57.782 --> 00:02:59.512
+en dan rijdt een monteur eerst naar het station.
+
+52
+00:03:00.519 --> 00:03:04.269
+Nieuwere stations krijgen afstandsbediening en kortsluitverklikkers.
+
+53
+00:03:04.939 --> 00:03:07.853
+Dat zijn kastjes die laten zien langs welk stuk de foutstroom ging.
+
+54
+00:03:08.827 --> 00:03:12.693
+Daarom duurt herstel in het ene gebied 30 minuten en in het andere 2 uur.
+
+55
+00:03:13.642 --> 00:03:17.241
+Vraag dus waar het openpunt zit, en of we het op afstand kunnen schakelen.
