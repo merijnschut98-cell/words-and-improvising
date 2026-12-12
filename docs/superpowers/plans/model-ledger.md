@@ -559,3 +559,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Review pm.measure micro lessons | sonnet | 28 | 10 min | 189k | 8 simpler pictures, 3 whys, Hawthorne softened (Levitt and List), 1.5 sigma shift as convention, AIAG wording |
 | 2026-12-12 | pm.run as micro lessons (clarity, why, simpler) | sonnet | 94 | 42 min | 190k | done; review running |
 | 2026-12-12 | pm.plan as micro lessons (clarity, why, simpler) | sonnet | 99 | 46 min | 211k | done; review running |
+| 2026-12-12 | Review pm.run micro lessons | sonnet | 60 | - | - | 36 simpler pictures (16 duplicates), 11 whys, faded examples no longer give away pinned recall answers, Arkes and Blumer corrected, pronouns |
