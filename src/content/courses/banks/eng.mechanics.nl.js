@@ -306,7 +306,7 @@ export default {
       id: "b28",
       topic: "failure",
       level: 3,
-      source: { lesson: "eng.mechanics.snlife", quote: "Een verspaand oppervlak verliest meestal 15 tot 30%, meer bij sterker staal; een ruw gesmeed oppervlak soms meer dan de helft." },
+      source: { lesson: "eng.mechanics.snlife", quote: "Een verspaand oppervlak verliest meestal 10 tot 30%, meer bij sterker staal; een ruw gesmeed oppervlak soms meer dan de helft." },
       kind: "best",
       q: "Een lab geeft de vermoeiingsgrens van een staal als 380 MPa, gemeten aan gepolijste proefstaven. Een krukas van hetzelfde staal is een ruw smeedstuk met een schilferige huid en veel groter dan de staven. Wat is de beste manier om het labgetal te gebruiken?",
       options: ["Verlaag hem een beetje voor de grootte; het oppervlak van een smeedstuk telt minder dan dat van een staaf","Gebruik hem zoals hij is: het is een eigenschap van het staal, dus hetzelfde staal heeft dezelfde grens","Verhoog hem een beetje, want een groter onderdeel heeft meer materiaal om de last te delen","Zie 380 MPa als bovengrens: verlaag hem voor het ruwe oppervlak en de grootte, misschien met de helft"],

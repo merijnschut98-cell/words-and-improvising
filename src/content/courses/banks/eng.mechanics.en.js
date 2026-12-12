@@ -306,7 +306,7 @@ export default {
       id: "b28",
       topic: "failure",
       level: 3,
-      source: { lesson: "eng.mechanics.snlife", quote: "A machined surface typically loses 15 to 30%, more in stronger steels; a rough forged surface can lose more than half." },
+      source: { lesson: "eng.mechanics.snlife", quote: "A machined surface typically loses 10 to 30%, more in stronger steels; a rough forged surface can lose more than half." },
       kind: "best",
       q: "A lab gives the endurance limit of a steel as 380 MPa, measured on polished test bars. A crank of the same steel is a rough forging with a scaly skin and is much larger than the bars. What is the best way to use the lab figure?",
       options: ["Reduce it a little for the size; the surface of a forging matters less than that of a bar","Use it as it is: it is a property of the steel, so the same steel has the same limit","Raise it a little, since a larger part has more material to share the load","Treat 380 MPa as an upper limit: cut it for the rough surface and the size, maybe by half"],

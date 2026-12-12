@@ -1934,6 +1934,123 @@
       "follow",
       "no",
       "inspection"
+    ],
+    "eng.mechanics.forces": [
+      "weight",
+      "moment",
+      "balance",
+      "kinds",
+      "lift",
+      "motor"
+    ],
+    "eng.mechanics.stress": [
+      "sigma",
+      "strain",
+      "modulus",
+      "stiff",
+      "shape",
+      "rod"
+    ],
+    "eng.mechanics.bending": [
+      "moment",
+      "section",
+      "torsion",
+      "deflect",
+      "check"
+    ],
+    "eng.mechanics.calccheck": [
+      "fem",
+      "mises",
+      "bc",
+      "singular",
+      "hand"
+    ],
+    "eng.mechanics.strength": [
+      "curve",
+      "names",
+      "ductile",
+      "safety",
+      "cert",
+      "console"
+    ],
+    "eng.mechanics.testing": [
+      "setup",
+      "report",
+      "hardness",
+      "place",
+      "convert"
+    ],
+    "eng.mechanics.toughness": [
+      "charpy",
+      "grades",
+      "transition",
+      "risk",
+      "hydrogen"
+    ],
+    "eng.mechanics.traceability": [
+      "docs",
+      "heat",
+      "read",
+      "mixup",
+      "action"
+    ],
+    "eng.mechanics.fatigue": [
+      "cycles",
+      "marks",
+      "curve",
+      "notch",
+      "real",
+      "shaft"
+    ],
+    "eng.mechanics.fracture": [
+      "types",
+      "ductile",
+      "fatigue",
+      "aid",
+      "lab"
+    ],
+    "eng.mechanics.snlife": [
+      "range",
+      "mean",
+      "slope",
+      "miner",
+      "marin"
+    ],
+    "eng.mechanics.weldfatigue": [
+      "weak",
+      "fat",
+      "hotspot",
+      "treat",
+      "plan"
+    ],
+    "eng.mechanics.materials": [
+      "steel",
+      "stainless",
+      "aluminium",
+      "cast",
+      "galvanic"
+    ],
+    "eng.mechanics.heattreat": [
+      "hardness",
+      "quench",
+      "temper",
+      "anneal",
+      "surface",
+      "gears"
+    ],
+    "eng.mechanics.designation": [
+      "usage",
+      "composition",
+      "number",
+      "aluminium",
+      "order"
+    ],
+    "eng.mechanics.selection": [
+      "function",
+      "stiffness",
+      "machining",
+      "swap",
+      "approval"
     ]
   }
 }
