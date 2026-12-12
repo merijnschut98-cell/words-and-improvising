@@ -689,7 +689,7 @@ export default {
             'Toonhoogte is hoe hoog of laag je stem klinkt. Melodie is hoe die toonhoogte tijdens het praten omhoog en omlaag beweegt.\n\nJe praat altijd met een melodie, ook als je dat niet merkt. Ze vertelt de luisteraar wat nieuw is, wat belangrijk is en of je klaar bent met je zin.',
           ],
           why: [
-            'De luisteraar hoort aan je melodie wat telt en of je klaar bent, nog voor hij je woorden heeft verwerkt.',
+            'Een hogere toon komt van sneller trillende stembanden. Je spant ze tijdens het praten steeds een beetje meer of minder aan, en zo ontstaat de melodie.',
           ],
           ask: ['r0'],
         },
@@ -700,7 +700,7 @@ export default {
             'Je comfortabele toonhoogte is de plek waar je stem zonder inspanning werkt. Je vindt haar met een zacht “mm-hm”, zoals je instemmend knikt. Houd het laatste “mm” een paar seconden vast, ontspannen, op de toon die vanzelf komt.\n\nEr is geen goede toon. Een lage stem is niet beter dan een hoge. Het is je eigen uitgangspunt, waar je later naar terugkeert. De app meet hier alleen hoeveel je het volhoudt; de toon beoordeel je zelf, met je oren.',
           ],
           why: [
-            'Op je eigen toon klinkt je stem het ruimst. Wie die kent, merkt sneller wanneer hij ervan wegdrijft.',
+            'Op je eigen toon hoeven je stembanden en keel niet te spannen of te rekken. Daarom klinkt je stem daar ontspannen en kost praten het minste moeite.',
           ],
           voice: {
             kind: 'hold',
@@ -718,7 +718,7 @@ export default {
             'Een vlakke stem blijft bijna op één toon. Het klinkt rustig, maar de luisteraar hoort niet wat telt en haakt sneller af. Een levendige stem beweegt: hoger bij wat nieuw of belangrijk is, lager bij wat af is.\n\nLevendig is niet overdreven. Als je iets aan een vriend vertelt, beweegt je stem vanzelf. Voor een groep durven we dat vaak niet, en dan gaan we voorlezen.',
           ],
           why: [
-            'Beweging laat horen waar de luisteraar op moet letten. Zonder beweging klinkt elk woord even belangrijk.',
+            'Je hoofd let vooral op wat verandert. Een stem op één toon geeft niets om op te letten, een sprong in toon trekt de aandacht naar dat woord.',
           ],
           ask: ['r2', 'c0'],
         },
@@ -729,7 +729,7 @@ export default {
             'Zeg zacht “oe”, als een sirene. Begin op je laagste comfortabele toon, glijd langzaam omhoog naar je hoogste zonder te knijpen, en glijd weer terug. Het gaat om een vloeiende lijn, niet om hoe hoog je komt.\n\nDe app laat zien hoeveel halve tonen je stem bewoog: je bereik. Dat getal is alleen om later mee te vergelijken. Doet het pijn of word je schor, stop dan.',
           ],
           why: [
-            'Zo leer je je bereik kennen zonder woorden. Dat bereik gebruik je straks om te laten horen wat telt.',
+            'Een glijdende lijn loopt langs elke toon die je stem kan maken. Zo zie je waar je bereik begint en eindigt, zonder dat woorden of klemtonen je afleiden.',
           ],
           voice: {
             kind: 'glide',
@@ -758,10 +758,9 @@ export default {
           pairs: [
             ['Toonhoogte', 'Hoe hoog of laag je stem klinkt'],
             ['Melodie', 'Hoe je toon tijdens het praten omhoog en omlaag beweegt'],
-            ['Vlakke stem', 'Een stem die bijna op één toon blijft'],
-            ['Bereik', 'Het verschil tussen je laagste en je hoogste toon'],
+            ['Wat melodie vertelt', 'Wat nieuw of belangrijk is en of je zin af is'],
           ],
-          why: 'Toonhoogte is de hoogte op één moment, melodie is de beweging erin. Bereik is hoe ver die beweging kan gaan.',
+          why: 'Toonhoogte is de hoogte op één moment, melodie is de beweging erin. Die beweging vertelt de luisteraar wat telt en of je klaar bent.',
         },
         {
           q: 'Wat is je comfortabele toonhoogte?',
@@ -857,12 +856,12 @@ export default {
       parts: [
         {
           id: 'meaning',
-          title: 'Eén zin, vijf betekenissen',
+          title: 'Eén zin, vier betekenissen',
           teach: [
             'Neem de zin: “Ik stuur het rapport morgen.” Leg je de nadruk op “ik”, dan klinkt het alsof een ander het niet doet. Op “stuur”: niet brengen. Op “rapport”: niet de offerte. Op “morgen”: niet vandaag.\n\nDezelfde woorden, een andere boodschap. De luisteraar hoort de klemtoon als antwoord op een vraag die hij zich stelt: wie, wat, wanneer.',
           ],
           why: [
-            'Waar jij de nadruk legt, bepaalt wat de luisteraar hoort. Zet je haar op het verkeerde woord, dan begrijpt hij iets anders.',
+            'De klemtoon wijst het woord aan dat nieuw is of tegenover iets anders staat. De luisteraar hoort dus vanzelf mee wat jij uitsluit: een ander woord met klemtoon laat een andere tegenstelling horen.',
           ],
           ask: ['r0'],
         },
@@ -870,10 +869,10 @@ export default {
           id: 'how',
           title: 'Klemtoon met hoogte, lengte en volume',
           teach: [
-            'Je kunt een woord op drie manieren laten opvallen. Je zet het op een andere toon, meestal hoger of met een sprong. Je rekt het iets uit. Of je zegt het iets luider.\n\nGebruik vooral de eerste twee. Alleen harder gaan klinkt snel als boos worden, en je stem raakt er moe van. Een lichte stijging op de klinker van het kernwoord, een fractie langer: dat is meestal genoeg.',
+            'Je kunt een woord op drie manieren laten opvallen. Je zet het op een andere toon, meestal hoger of met een sprong. Je rekt het iets uit. Of je zegt het iets luider.\n\nGebruik vooral de eerste twee. Alleen harder gaan kan snel klinken als boos worden, en kost je stem meer moeite. Een lichte stijging op de klinker van het kernwoord, een fractie langer: dat is meestal genoeg.',
           ],
           why: [
-            'Met hoogte en lengte laat je een woord opvallen zonder te schreeuwen. Dat houdt je stem rustig en je boodschap vriendelijk.',
+            'Luisteraars horen klemtoon vooral aan een toonsprong en aan lengte. Volume alleen is een zwak signaal, en luider praten kost je stem meer moeite.',
           ],
           ask: ['r1'],
         },
@@ -884,7 +883,7 @@ export default {
             'Lees de tekst twee keer. De eerste keer vlak, alsof je een lijst voorleest. De tweede keer met klemtoon op de woorden die tellen: “vrijdag”, “plan”, “direct”.\n\nTik na de eerste opname op “Opnieuw” en neem de tweede op. De app vergelijkt de twee: je ziet of je stem meer bewoog. Of het beter klonk, hoor je zelf bij het terugluisteren.',
           ],
           why: [
-            'Het verschil tussen vlak en met melodie hoor je pas als je beide achter elkaar opneemt. Dan oefen je met je eigen stem.',
+            'Terwijl je praat, let je op je woorden en hoor je je eigen toon slecht. Pas twee opnames achter elkaar laten het verschil horen.',
           ],
           voice: {
             kind: 'read',
@@ -903,7 +902,7 @@ export default {
             'Nu staan de kernwoorden vet. Geef alleen die woorden klemtoon, de rest blijft rustig. Een woord dat vet staat, maakt de zin niet luider: het krijgt een kleine sprong in toon, en iets meer tijd.\n\nStaat alles vet, dan valt niets meer op. Kies bij je eigen teksten ook per zin maar één of twee woorden.',
           ],
           why: [
-            'Klemtoon werkt alleen als de meeste woorden het zonder doen. Oefen dat verschil met een tekst waar het al is aangegeven.',
+            'Een toonsprong valt alleen op tegen een rustige achtergrond. Hoe minder woorden je markeert, hoe groter het verschil dat de luisteraar hoort.',
           ],
           voice: {
             kind: 'read',
@@ -1030,10 +1029,10 @@ export default {
           id: 'fall',
           title: 'Dalen klinkt als een besluit',
           teach: [
-            'Aan het einde van een mededeling, een besluit of een verzoek laat je je stem zakken. Het laatste woord landt lager dan het begin. Dat klinkt als: dit is af, ik sta erachter.\n\nHet gaat om de laatste twee of drie lettergrepen, niet om de hele zin. Een zin die op de laatste stap blijft hangen, klinkt alsof er nog iets komt.',
+            'Aan het einde van een mededeling, een besluit of een verzoek laat je je stem zakken. Het laatste woord landt lager dan het begin. Dat klinkt als: dit is af, ik sta erachter.\n\nHet gaat om de laatste twee of drie lettergrepen, niet om de hele zin. Een zin die op de laatste woorden hoog blijft hangen, klinkt alsof er nog iets komt.',
           ],
           why: [
-            'Je einde zegt of je zin af is. Een dalend einde laat horen dat je erachter staat.',
+            'Je toon daalt van nature naarmate je uitademt. Een dalend einde gaat met die beweging mee, dus de luisteraar hoort een stem die tot rust komt: de zin is af.',
           ],
           ask: ['r0'],
         },
@@ -1041,10 +1040,10 @@ export default {
           id: 'rise',
           title: 'Stijgen klinkt als een vraag',
           teach: [
-            'Een stijgend einde hoort bij een vraag, bij een opsomming waarin nog iets komt, en bij twijfel. Gebruik je het bij een besluit of verzoek, dan hoort de luisteraar: weet je het zeker?\n\nOok een woordje als “denk ik” of “oké?” erachter maakt van een besluit een vraag. Dat gebeurt vooral als je zenuwachtig bent of iemand wilt plezieren. Een stijging is niet fout: bij een echte vraag hoort ze juist. Het gaat erom dat je haar kiest.',
+            'Een stijgend einde hoort bij een vraag, bij een opsomming waarin nog iets komt, en bij twijfel. Gebruik je het bij een besluit of verzoek, dan hoort de luisteraar: weet je het zeker?\n\nOok een woordje als “denk ik” of “oké?” erachter maakt van een besluit een vraag. Dat kan gebeuren als je zenuwachtig bent of iemand wilt plezieren. Een stijging is niet fout: bij een echte vraag hoort ze juist. Het gaat erom dat je haar kiest.',
           ],
           why: [
-            'Als je einde stijgt terwijl je iets besluit, hoort de luisteraar twijfel die je niet voelt. Zo ondermijn je jezelf.',
+            'Een stijgende toon is niet af: de stem komt niet tot rust. Luisteraars kennen dat van vragen en opsommingen, waarop nog iets volgt, en horen het daarom ook zo bij jouw besluit.',
           ],
           ask: ['r1'],
         },
@@ -1055,7 +1054,7 @@ export default {
             'Lees de vijf zinnen. Na elke streep houd je een tel stil. Laat op het laatste woord van elke zin je stem zakken, alsof je een punt zet.\n\nDe app telt na afloop hoeveel zinseinden dalend, stijgend of vlak waren. Dat werkt het best met een pauze tussen de zinnen, en het is een schatting, geen oordeel. Luister terug of elk einde afgerond klinkt.',
           ],
           why: [
-            'Een zin die zakt, klinkt af. Met vijf korte zinnen oefen je dat gevoel zonder over de inhoud na te denken.',
+            'Een spiergewoonte groeit door herhaling. Vijf korte zinnen achter elkaar laten je stem steeds opnieuw landen, zonder dat je over de inhoud hoeft na te denken.',
           ],
           voice: {
             kind: 'read',
@@ -1085,7 +1084,7 @@ export default {
             'Nu zonder tekst. Doe een verzoek aan een collega dat je deze week echt moet doen, in twee of drie korte zinnen. Maak elke zin af met een dalend einde en laat tussen de zinnen een kleine stilte.\n\nHoor je bij het terugluisteren een stijging op de zin die een mededeling is? Zeg die zin dan nog een keer, met een rustige landing.',
           ],
           why: [
-            'Een verzoek met een dalend einde klinkt als een afspraak. Een met een stijging klinkt als een vraag om toestemming.',
+            'Een dalend einde sluit de zin af, dus er valt niets meer te onderhandelen. Een stijgend einde laat hem open, en de ander vult die opening in als: jij beslist.',
           ],
           voice: {
             kind: 'free',
@@ -1150,10 +1149,10 @@ export default {
           q: 'Zet de stappen van je oefening in de goede volgorde.',
           kind: 'order',
           items: [
-            'Zeg je zin met een rustige pauze ervoor',
-            'Laat je stem op het laatste woord zakken',
+            'Zeg de zin',
+            'Laat je stem op het laatste woord zakken, alsof je een punt zet',
             'Houd een tel stil',
-            'Luister of het einde afgerond klonk',
+            'Luister terug of het einde afgerond klonk',
           ],
           why: 'Eerst de zin, dan de landing, dan de stilte waarin hij blijft hangen, en pas daarna terugluisteren.',
         },
@@ -1209,10 +1208,10 @@ export default {
           id: 'nerves',
           title: 'Zenuwen tillen je stem op',
           teach: [
-            'Spanning spant je schouders, nek en stembanden aan, en je ademt hoger. Daardoor stijgt je toon vaak, en je klinkt dunner en strakker. Je merkt het zelf nauwelijks.\n\nJe kunt terug naar je eigen toon met een korte reset. Adem langzaam uit, laat je schouders zakken, neem even een zacht “mm-hm” op je comfortabele toon uit de eerste les, en begin je eerste zin daarop. Het eerste zinnetje zet de toon voor de rest.',
+            'Spanning spant je schouders, nek en stembanden aan, en je ademt hoger. Daardoor stijgt je toon bij veel mensen, en je klinkt dunner en strakker. Je merkt het niet altijd zelf.\n\nJe kunt terug naar je eigen toon met een korte reset. Adem langzaam uit, laat je schouders zakken, neem even een zacht “mm-hm” op je comfortabele toon uit het niveau Basis, en begin je eerste zin daarop. Het eerste zinnetje zet de toon voor de rest.',
           ],
           why: [
-            'Een hoge, strakke stem klinkt onzeker. Met een korte reset begin je op je eigen toon, en dat kalmeert ook jezelf.',
+            'Spanning maakt de spieren rond je stembanden strakker. Strakkere stembanden trillen sneller, en sneller trillen is een hogere toon. Een rustige uitademing en een zacht “mm-hm” laten die spanning zakken.',
           ],
           ask: ['r0'],
         },
@@ -1223,7 +1222,7 @@ export default {
             'Er zijn twee soorten melodie. Voor gewicht, zoals een besluit, slecht nieuws of een afspraak, ga je wat lager, trager en met minder beweging. Voor energie, zoals een kick-off of een compliment, beweeg je meer en praat je wat sneller en hoger.\n\nBeide zijn goed. Fout gaat het als de melodie niet bij de boodschap past: een slecht bericht met een opgewekte stem klinkt vals, een kick-off op één lage toon klinkt als een begrafenis.',
           ],
           why: [
-            'De melodie moet bij de boodschap passen. Een verkeerde melodie wint het altijd van je woorden.',
+            'Lager en trager klinkt zoals mensen klinken als ze kalm of ernstig zijn, sneller en hoger zoals bij opwinding. Een luisteraar leest die toon als het gevoel bij de boodschap, dus de twee moeten kloppen.',
           ],
           ask: ['r1'],
         },
@@ -1231,10 +1230,10 @@ export default {
           id: 'dutch',
           title: 'Nederlandse en Engelse melodie',
           teach: [
-            'Elke taal heeft eigen melodie. Nederlands bewegt in zinnen met een duidelijke landing; Engels gebruikt in veel soorten Engels meer en grotere bewegingen, en een stijging betekent daar niet altijd een vraag.\n\nNederlanders klinken in het Engels daardoor vaak vlakker dan ze bedoelen, en Engelse collega’s kunnen je directe, vlakke toon als afstandelijk horen. Luister naar hoe collega’s in jouw team praten, en geef in het Engels iets meer beweging op je kernwoorden.',
+            'Elke taal heeft eigen melodie. Nederlands bewegt in zinnen met een duidelijke landing. Brits Engels gebruikt gemiddeld een groter toonbereik, en in veel soorten Engels betekent een stijging niet altijd een vraag.\n\nDaardoor kun je in het Engels vlakker klinken dan je bedoelt, en kunnen Engelse collega’s je directe, vlakke toon soms als afstandelijk horen. Luister naar hoe collega’s in jouw team praten, en geef in het Engels iets meer beweging op je kernwoorden.',
           ],
           why: [
-            'In een internationaal team horen anderen je melodie anders dan jij hem bedoelt. Wie dat weet, kan hem bijsturen.',
+            'Je neemt de toongewoonten van je moedertaal onbewust mee in een andere taal. Onderzoek wijst erop dat Nederlands gemiddeld een smaller toonbereik gebruikt dan Brits Engels.',
           ],
           ask: ['r2'],
         },
@@ -1245,7 +1244,7 @@ export default {
             'Lees de boodschap twee keer. De eerste keer voor gewicht: lager, trager, weinig beweging, dalende einden. De tweede keer voor energie: meer beweging, een tikje sneller, een levendige toon.\n\nDe app vergelijkt de twee opnames: je ziet of je stem meer bewoog en sneller ging. Luister terug en beoordeel zelf welke versie bij welke boodschap past.',
           ],
           why: [
-            'Pas als je dezelfde woorden op twee manieren hoort, hoor je wat melodie doet. Daarna kies je hem bewust.',
+            'Als de woorden gelijk blijven, kan het verschil alleen in toon, tempo en beweging zitten. Daardoor hoor je wat melodie met dezelfde boodschap doet.',
           ],
           voice: {
             kind: 'read',
@@ -1290,10 +1289,10 @@ export default {
           pairs: [
             ['Een besluit of slecht nieuws', 'Lager, trager, weinig beweging'],
             ['Een kick-off of compliment', 'Meer beweging en een levendige toon'],
-            ['Een echte vraag', 'Stijgend einde'],
-            ['Een afspraak', 'Dalend einde'],
+            ['Een slecht bericht met een opgewekte stem', 'Klinkt vals'],
+            ['Een kick-off op één lage toon', 'Klinkt als een begrafenis'],
           ],
-          why: 'Gewicht vraagt rust, energie vraagt beweging. De einden zeggen of het een vraag of een besluit is.',
+          why: 'Gewicht vraagt rust, energie vraagt beweging. Past de melodie niet bij de boodschap, dan klinkt het vals of levenloos.',
         },
         {
           q: 'Wat kan er misgaan als je Engels spreekt met de melodie van je Nederlands? Kies alle juiste antwoorden.',

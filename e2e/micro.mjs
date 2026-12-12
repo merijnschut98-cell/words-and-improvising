@@ -246,7 +246,7 @@ const helpSection = (width, { scheme = 'light', reduced = false, shot = false } 
 
 // Each section returns its list of errors; smoke.mjs turns every section into one step.
 // Topic 2 of the speaking module (pitch), the real lesson "Wat toonhoogte is": two parts are recorded as done, so it
-// resumes at the third (a teach part with its why). Five segments, two done, the why before the explanation, no
+// resumes at the third (a teach part with its why). Five segments, two done, the why fold after the explanation and closed, no
 // horizontal scroll, and a tap on "Verder" after the questions moves on without losing the done parts.
 const pitchSection = (width) => async ({ browser, server }) => {
   const errors = [];
@@ -264,9 +264,12 @@ const pitchSection = (width) => async ({ browser, server }) => {
   check(await page.locator('.part-bar li').count() === 5, 'five parts in the bar');
   check(await page.locator('.part-bar .part-done').count() === 2, 'two parts are done');
   await page.locator('.teach-card').waitFor();
-  check(await page.locator('.teach-card .why').count() === 1 && await page.locator('.teach-card .why').isVisible(), 'the why is visible on the "Vlak of levendig" part');
-  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); return kids.indexOf('why') < kids.indexOf('teach-text'); });
-  check(order, 'the why stands before the explanation');
+  check(await page.locator('.teach-card .why').count() === 1 && await page.locator('.teach-card .why').isVisible(), 'the why fold is visible on the "Vlak of levendig" part');
+  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); return kids.indexOf('why') > kids.indexOf('teach-text'); });
+  check(order, 'the why fold stands after the explanation');
+  const wbtn = page.locator('.why-btn');
+  const wpanel = page.locator(`[id="${await wbtn.getAttribute('aria-controls')}"]`);
+  check(await wbtn.getAttribute('aria-expanded') === 'false' && !(await wpanel.isVisible()), 'the why fold is closed at first');
   await noOverflow(page, 'pitch lesson at the third part', check);
   await ctx.close();
   return errors;
@@ -275,7 +278,7 @@ const pitchSection = (width) => async ({ browser, server }) => {
 export const microSections = [
   ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
   { name: 'micro lessons: reduced motion shows the finish moment settled', run: reducedSection },
-  ...[320, 390].map((w) => ({ name: `speaking topic 2 (pitch) at ${w} px: five parts, two done, the why first, no horizontal scroll`, run: pitchSection(w) })),
+  ...[320, 390].map((w) => ({ name: `speaking topic 2 (pitch) at ${w} px: five parts, two done, the why fold after the text, no horizontal scroll`, run: pitchSection(w) })),
   ...[320, 390].map((w) => ({ name: `the why at ${w} px: visible on the voltage band part, unfolds by tap and keyboard, no horizontal scroll`, run: whySection(w) })),
   { name: 'the why in dark mode with reduced motion: the depth opens without animating', run: whySection(390, { scheme: 'dark', reduced: true }) },
   ...[320, 390].map((w) => ({ name: `Snap ik niet at ${w} px: a tap shows the simpler text or "Genoteerd" and records the flag, offline too`, run: helpSection(w, { shot: true }) })),

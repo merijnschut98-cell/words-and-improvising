@@ -677,7 +677,7 @@ export default {
             'Pitch is how high or low your voice sounds. Melody is how that pitch moves up and down while you talk.\n\nYou always talk with a melody, even if you do not notice it. It tells the listener what is new, what matters and whether you have finished your sentence.',
           ],
           why: [
-            'The listener hears from your melody what matters and whether you are done, before he has even processed your words.',
+            'A higher pitch comes from vocal folds that vibrate faster. While you talk you keep tightening and relaxing them a little, and that is how the melody arises.',
           ],
           ask: ['r0'],
         },
@@ -688,7 +688,7 @@ export default {
             'Your comfortable pitch is where your voice works without effort. You find it with a soft “mm-hm”, the way you nod in agreement. Hold the last “mm” for a few seconds, relaxed, on the note that comes by itself.\n\nThere is no right note. A low voice is not better than a high one. It is your own starting point, which you come back to later. Here the app only measures how long you hold it; you judge the note yourself, with your ears.',
           ],
           why: [
-            'On your own note your voice sounds its fullest. Once you know it, you notice sooner when you drift away from it.',
+            'On your own note your vocal folds and throat do not have to tighten or stretch. That is why your voice sounds relaxed there and talking costs the least effort.',
           ],
           voice: {
             kind: 'hold',
@@ -706,7 +706,7 @@ export default {
             'A flat voice stays almost on one note. It sounds calm, but the listener cannot hear what matters and drifts off sooner. A lively voice moves: higher on what is new or important, lower on what is finished.\n\nLively is not overdone. When you tell a friend something, your voice moves by itself. In front of a group we often do not dare, and we start reading aloud.',
           ],
           why: [
-            'Movement shows the listener where to pay attention. Without it every word sounds equally important.',
+            'Your brain pays most attention to what changes. A voice on one note gives it nothing to notice, while a jump in pitch pulls attention to that word.',
           ],
           ask: ['r2', 'c0'],
         },
@@ -717,7 +717,7 @@ export default {
             'Say a soft “oo”, like a siren. Start on your lowest comfortable note, glide slowly up to your highest without squeezing, and glide back down. It is about a smooth line, not about how high you get.\n\nThe app shows how many semitones your voice moved: your range. That number is only for comparing with yourself later. If it hurts or you get hoarse, stop.',
           ],
           why: [
-            'This way you get to know your range without words. You use that range later to show what matters.',
+            'A gliding line passes through every note your voice can make. So you see where your range starts and ends, without words or stress distracting you.',
           ],
           voice: {
             kind: 'glide',
@@ -746,10 +746,9 @@ export default {
           pairs: [
             ['Pitch', 'How high or low your voice sounds'],
             ['Melody', 'How your pitch moves up and down while you talk'],
-            ['Flat voice', 'A voice that stays almost on one note'],
-            ['Range', 'The difference between your lowest and your highest note'],
+            ['What melody tells', 'What is new or important and whether your sentence is finished'],
           ],
-          why: 'Pitch is the height at one moment, melody is the movement in it. Range is how far that movement can go.',
+          why: 'Pitch is the height at one moment, melody is the movement in it. That movement tells the listener what matters and whether you are done.',
         },
         {
           q: 'What is your comfortable pitch?',
@@ -845,12 +844,12 @@ export default {
       parts: [
         {
           id: 'meaning',
-          title: 'One sentence, five meanings',
+          title: 'One sentence, four meanings',
           teach: [
             'Take the sentence: “I am sending the report tomorrow.” Stress “I” and it sounds as if someone else is not doing it. Stress “sending”: not bringing it. “Report”: not the quote. “Tomorrow”: not today.\n\nThe same words, a different message. The listener hears the stress as the answer to a question he is asking himself: who, what, when.',
           ],
           why: [
-            'Where you put the stress decides what the listener hears. Put it on the wrong word and he understands something else.',
+            'Stress points to the word that is new or set against something else. So the listener also hears what you rule out: stress on another word brings out another contrast.',
           ],
           ask: ['r0'],
         },
@@ -858,10 +857,10 @@ export default {
           id: 'how',
           title: 'Stress with pitch, length and volume',
           teach: [
-            'You can make a word stand out in three ways. You put it on a different note, usually higher or with a jump. You stretch it slightly. Or you say it a little louder.\n\nUse mostly the first two. Going louder alone quickly sounds like getting angry, and it tires your voice. A slight rise on the vowel of the key word, a fraction longer: that is usually enough.',
+            'You can make a word stand out in three ways. You put it on a different note, usually higher or with a jump. You stretch it slightly. Or you say it a little louder.\n\nUse mostly the first two. Going louder alone can quickly sound like getting angry, and it costs your voice more effort. A slight rise on the vowel of the key word, a fraction longer: that is usually enough.',
           ],
           why: [
-            'With pitch and length you make a word stand out without shouting. That keeps your voice calm and your message friendly.',
+            'Listeners hear stress mainly through a jump in pitch and through length. Volume alone is a weak signal, and talking louder costs your voice more effort.',
           ],
           ask: ['r1'],
         },
@@ -872,7 +871,7 @@ export default {
             'Read the text twice. The first time flat, as if reading a list. The second time with stress on the words that matter: “Friday”, “plan”, “right away”.\n\nAfter the first take tap “Again” and record the second. The app compares the two: you see whether your voice moved more. Whether it sounded better, you hear yourself when you listen back.',
           ],
           why: [
-            'You only hear the difference between flat and with melody when you record both one after the other. Then you practise with your own voice.',
+            'While you talk you attend to your words and hear your own pitch poorly. Only two takes one after the other let you hear the difference.',
           ],
           voice: {
             kind: 'read',
@@ -891,7 +890,7 @@ export default {
             'Now the key words are in bold. Give only those words stress, and keep the rest calm. A bold word does not make the sentence louder: it gets a small jump in pitch, and a little more time.\n\nIf everything is bold, nothing stands out. In your own texts, also choose only one or two words per sentence.',
           ],
           why: [
-            'Stress only works when most words do without. Practise that difference with a text where it is already marked.',
+            'A jump in pitch only stands out against a calm background. The fewer words you mark, the bigger the difference the listener hears.',
           ],
           voice: {
             kind: 'read',
@@ -1018,10 +1017,10 @@ export default {
           id: 'fall',
           title: 'Falling sounds like a decision',
           teach: [
-            'At the end of a statement, a decision or a request, you let your voice drop. The last word lands lower than the start. That sounds like: this is finished, I stand behind it.\n\nIt is about the last two or three syllables, not the whole sentence. A sentence that hangs on its last step sounds as if more is coming.',
+            'At the end of a statement, a decision or a request, you let your voice drop. The last word lands lower than the start. That sounds like: this is finished, I stand behind it.\n\nIt is about the last two or three syllables, not the whole sentence. A sentence that hangs high on its last words sounds as if more is coming.',
           ],
           why: [
-            'Your ending says whether your sentence is finished. A falling end shows that you stand behind it.',
+            'Your pitch naturally drops as you breathe out. A falling end goes along with that movement, so the listener hears a voice come to rest: the sentence is finished.',
           ],
           ask: ['r0'],
         },
@@ -1029,10 +1028,10 @@ export default {
           id: 'rise',
           title: 'Rising sounds like a question',
           teach: [
-            'A rising end belongs to a question, to a list where more is coming, and to doubt. If you use it on a decision or a request, the listener hears: are you sure?\n\nA small word like “I think” or “okay?” tacked on does the same. That happens mostly when you are nervous or want to please someone. A rise is not wrong: it belongs with a real question. What matters is that you choose it.',
+            'A rising end belongs to a question, to a list where more is coming, and to doubt. If you use it on a decision or a request, the listener hears: are you sure?\n\nA small word like “I think” or “okay?” tacked on does the same. That can happen when you are nervous or want to please someone. A rise is not wrong: it belongs with a real question. What matters is that you choose it.',
           ],
           why: [
-            'If your end rises while you decide something, the listener hears doubt you do not feel. That undermines you.',
+            'A rising tone is not finished: the voice does not come to rest. Listeners know it from questions and lists, where something follows, so they hear it that way in your decision too.',
           ],
           ask: ['r1'],
         },
@@ -1043,7 +1042,7 @@ export default {
             'Read the five sentences. After each bar you hold still for a count. On the last word of each sentence let your voice drop, as if you put in a full stop.\n\nAfterwards the app counts how many sentence ends were falling, rising or level. That works best with a pause between sentences, and it is an estimate, not a verdict. Listen back to hear whether each end sounds finished.',
           ],
           why: [
-            'A sentence that drops sounds finished. With five short sentences you practise that feel without thinking about content.',
+            'A habit of the muscles grows through repetition. Five short sentences in a row let your voice land again and again, without you having to think about the content.',
           ],
           voice: {
             kind: 'read',
@@ -1073,7 +1072,7 @@ export default {
             'Now without text. Make a request to a colleague that you really have to make this week, in two or three short sentences. End each sentence with a falling end and leave a small silence between the sentences.\n\nDo you hear a rise on a sentence that is a statement? Say that sentence once more, with a calm landing.',
           ],
           why: [
-            'A request with a falling end sounds like an appointment. One with a rise sounds like asking for permission.',
+            'A falling end closes the sentence, so there is nothing left to negotiate. A rising end leaves it open, and the other person fills that opening in as: you decide.',
           ],
           voice: {
             kind: 'free',
@@ -1138,8 +1137,8 @@ export default {
           q: 'Put the steps of your exercise in the right order.',
           kind: 'order',
           items: [
-            'Say your sentence after a calm pause',
-            'Let your voice drop on the last word',
+            'Say the sentence',
+            'Let your voice drop on the last word, as if you put in a full stop',
             'Hold still for a count',
             'Listen whether the end sounded finished',
           ],
@@ -1197,10 +1196,10 @@ export default {
           id: 'nerves',
           title: 'Nerves lift your voice',
           teach: [
-            'Tension tightens your shoulders, neck and vocal folds, and you breathe higher. Your pitch often rises as a result, and you sound thinner and tighter. You hardly notice it yourself.\n\nYou can go back to your own note with a short reset. Breathe out slowly, let your shoulders drop, take a soft “mm-hm” on your comfortable note from the first lesson, and start your first sentence on it. The first sentence sets the tone for the rest.',
+            'Tension tightens your shoulders, neck and vocal folds, and you breathe higher. In many people your pitch rises as a result, and you sound thinner and tighter. You do not always notice it yourself.\n\nYou can go back to your own note with a short reset. Breathe out slowly, let your shoulders drop, take a soft “mm-hm” on your comfortable note from the Basic level, and start your first sentence on it. The first sentence sets the tone for the rest.',
           ],
           why: [
-            'A high, tight voice sounds unsure. With a short reset you start on your own note, and that calms you too.',
+            'Tension tightens the muscles around your vocal folds. Tighter folds vibrate faster, and faster vibration is a higher pitch. A slow breath out and a soft “mm-hm” let that tension drop.',
           ],
           ask: ['r0'],
         },
@@ -1211,7 +1210,7 @@ export default {
             'There are two kinds of melody. For weight, such as a decision, bad news or an agreement, you go a little lower, slower and with less movement. For energy, such as a kick-off or a compliment, you move more and speak a little faster and higher.\n\nBoth are good. It goes wrong when the melody does not fit the message: bad news in a cheerful voice sounds false, a kick-off on one low note sounds like a funeral.',
           ],
           why: [
-            'The melody must fit the message. A wrong melody always beats your words.',
+            'Lower and slower sounds the way people sound when they are calm or serious, faster and higher the way they sound when excited. A listener reads that tone as the feeling behind the message, so the two have to match.',
           ],
           ask: ['r1'],
         },
@@ -1219,10 +1218,10 @@ export default {
           id: 'dutch',
           title: 'Dutch and English melody',
           teach: [
-            'Every language has its own melody. Dutch moves in sentences with a clear landing; in many kinds of English there are more and bigger movements, and a rise does not always mean a question.\n\nDutch speakers therefore often sound flatter in English than they mean to, and English colleagues may hear your direct, flat tone as distant. Listen to how colleagues in your team speak, and in English give your key words a little more movement.',
+            'Every language has its own melody. Dutch moves in sentences with a clear landing. British English on average uses a wider pitch range, and in many kinds of English a rise does not always mean a question.\n\nSo in English you can sound flatter than you mean to, and English colleagues may sometimes hear your direct, flat tone as distant. Listen to how colleagues in your team speak, and in English give your key words a little more movement.',
           ],
           why: [
-            'In an international team others hear your melody differently from how you mean it. Once you know that, you can adjust it.',
+            'You carry the pitch habits of your first language into another one without noticing. Research suggests that Dutch uses a narrower pitch range than British English on average.',
           ],
           ask: ['r2'],
         },
@@ -1233,7 +1232,7 @@ export default {
             'Read the message twice. The first time for weight: lower, slower, little movement, falling ends. The second time for energy: more movement, a touch faster, a lively tone.\n\nThe app compares the two takes: you see whether your voice moved more and went faster. Listen back and judge yourself which version fits which message.',
           ],
           why: [
-            'Only when you hear the same words in two ways do you hear what melody does. After that you choose it on purpose.',
+            'When the words stay the same, any difference has to lie in pitch, pace and movement. So you hear what melody does to one and the same message.',
           ],
           voice: {
             kind: 'read',
@@ -1278,10 +1277,10 @@ export default {
           pairs: [
             ['A decision or bad news', 'Lower, slower, little movement'],
             ['A kick-off or compliment', 'More movement and a lively tone'],
-            ['A real question', 'Rising end'],
-            ['An agreement', 'Falling end'],
+            ['A bad message in a cheerful voice', 'Sounds false'],
+            ['A kick-off on one low note', 'Sounds like a funeral'],
           ],
-          why: 'Weight asks for calm, energy asks for movement. The endings say whether it is a question or a decision.',
+          why: 'Weight asks for calm, energy asks for movement. If the melody does not fit the message, it sounds false or lifeless.',
         },
         {
           q: 'What can go wrong if you speak English with the melody of your Dutch? Choose all that apply.',
