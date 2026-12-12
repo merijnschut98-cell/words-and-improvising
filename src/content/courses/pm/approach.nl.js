@@ -2646,32 +2646,112 @@ export default {
     {
       id: 'pm.approach.systems',
       gist: 'In een groot bedrijf heeft elk systeem één taak; bij tegenspraak heeft het systeem van vastlegging het laatste woord.',
-      pictures: [{ id: 'pm.approach.systems.map', after: 1, alt: 'Tabel met de systemen van een grote klant en de taak van elk: ERP, planning, PPM, PLM, ITSM en rapportage.' }],
       title: 'De systemen van een grote klant',
       pre: [
         {
           q: 'Je wilt weten hoeveel uren er tot nu toe op jouw project zijn geboekt. In welk soort systeem van de klant kijk je?',
-          options: ['Het ITSM-systeem, waar incidenten en wijzigingen staan', 'Het PLM-systeem, waar tekeningen en onderdelen worden beheerd', 'Het ERP-systeem, waar uren en kosten per projectnummer staan', 'Het PPM-systeem, waar projecten en capaciteit worden getoond'],
+          options: [
+            'Het ITSM-systeem, waar incidenten en wijzigingen staan',
+            'Het PLM-systeem, waar tekeningen en onderdelen worden beheerd',
+            'Het ERP-systeem, waar uren en kosten per projectnummer staan',
+            'Het PPM-systeem, waar projecten en capaciteit worden getoond',
+          ],
           answer: 'Het ERP-systeem, waar uren en kosten per projectnummer staan',
           why: 'Geboekte uren en kosten horen thuis in het ERP, onder een projectnummer. ITSM, PLM en PPM bewaren andere feiten: wijzigingen, tekeningen en de portfoliolijst.',
         },
       ],
-      teach: [
-        'Een grote klant heeft veel systemen, en elk heeft één taak. ERP (enterprise resource planning): geld, uren en materiaal, per projectnummer. Planning voor grote projecten: grote planningen met veel afhankelijkheden. PPM (project and portfolio management): welke projecten er zijn, wat ze vragen en wie er capaciteit voor heeft.\n\nHet zijn families, zoals bij je eigen tools: leer de taak, niet de merknaam.',
-        'PLM (product lifecycle management): productgegevens zoals tekeningen, onderdelen en technische wijzigingen. ITSM (IT service management): incidenten, wijzigingen en verzoeken in de IT, zie de les Incident, probleem, wijziging. Rapportage: tools als Power BI die cijfers uit andere systemen tonen.\n\nIn de sector tref je vaak Primavera P6 voor grote planningen, Clarity voor PPM en Polarion voor eisen en traceerbaarheid. Dat is wat gebruikelijk is, niet wat elke klant heeft.',
-        'Een systeem van vastlegging (system of record) is het systeem waarin een officieel feit staat en dat telt als de bronnen elkaar tegenspreken. Uren staan officieel in het ERP, een wijziging in de ITSM, een tekening in het PLM.\n\nJe eigen bord is handig voor het dagelijkse werk, maar het is zelden de plek waar een controller of auditor kijkt. Vraag dus altijd: “In welk systeem staat dit getal officieel?”\n\nIn Measure zijn klantsystemen je databron: de nulmeting komt uit het systeem van vastlegging, niet uit je bord.',
-        'Eén project heeft meerdere sleutels. Het projectnummer of de WBS-code (project or WBS code) koppelt uren en kosten in het ERP aan jouw project; de WBS is de opdeling van het werk uit de les Het werk opdelen.\n\nBoekt iemand uren op de verkeerde code, dan ziet jouw project er goedkoper uit dan het is en komt de rekening elders terecht. Vraag in de eerste week naar je codes en geef ze door aan het team.',
-        'Welke bedrijven gebruiken wat? Alleen waar een bron het toont. Volgens een Siemens-casus gebruikt ASML Teamcenter voor lifecycle management en NX voor ontwerp. Volgens SAP bereidde Enexis zich in 2020 voor op SAP S/4HANA; volgens Enexis zelf is ServiceNow het platform voor medewerkersworkflows; volgens Mendix bouwde Enexis meer dan honderd apps in Mendix, waaronder een projectmanagementapp gekoppeld aan SAP.\n\nBronnen van leveranciers zijn reclame: lees ze als aanwijzing, niet als bewijs.',
+      parts: [
+        {
+          id: 'jobs',
+          title: 'Eén systeem, één taak',
+          teach: [
+            'Een sponsor vraagt wat je project tot nu toe kost. Dat staat niet in je bord. Een grote klant heeft veel systemen, en elk heeft één taak. ERP (enterprise resource planning): geld, uren en materiaal, per projectnummer. Planning voor grote projecten: grote planningen met veel afhankelijkheden. PPM (project and portfolio management): welke projecten er zijn, wat ze vragen en wie er capaciteit voor heeft.\n\nHet zijn families, zoals bij je eigen tools: leer de taak, niet de merknaam.',
+            'PLM (product lifecycle management): productgegevens zoals tekeningen, onderdelen en technische wijzigingen. ITSM (IT service management): incidenten, wijzigingen en verzoeken in de IT, zoals een storing of een geplande aanpassing. Rapportage: tools als Power BI die cijfers uit andere systemen tonen.',
+          ],
+          why: [
+            'Een systeem is gebouwd rond één soort gegeven en één groep gebruikers. De controller wil geld strak bewaken, de ontwerper wil versies van tekeningen. Eén systeem voor alles zou voor niemand goed passen.',
+            'Productgegevens veranderen met versies, IT-werk loopt via aanvragen en toestemmingen, en een rapport haalt alleen op. Elke soort gegeven vraagt eigen regels, dus krijgt hij een eigen systeem.',
+          ],
+          simpler: [
+            'Denk aan een ziekenhuis met een balie voor de kassa, een apotheek voor medicijnen en een archief voor dossiers. Je vraagt de apotheek niet wat een behandeling kost. Elk loket doet één ding.',
+            'Denk aan een stad met een gemeentehuis, een bibliotheek en een brandweerkazerne. Je weet bij welk gebouw je moet zijn voor je vraag. Zo weet je bij een klant welk systeem je vraag beantwoordt.',
+          ],
+          pictures: [
+            {
+              id: 'pm.approach.systems.map',
+              alt: 'Tabel met de systemen van een grote klant en de taak van elk: ERP, planning, PPM, PLM, ITSM en rapportage.',
+            },
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'record',
+          title: 'Het systeem van vastlegging',
+          teach: [
+            'Stel: je bord zegt dat de uren op budget zijn, het ERP zegt van niet. Wie heeft gelijk? Een systeem van vastlegging (system of record) is het systeem waarin een officieel feit staat en dat telt als de bronnen elkaar tegenspreken. Uren staan officieel in het ERP, een wijziging in de ITSM, een tekening in het PLM.',
+            'Je eigen bord is handig voor het dagelijkse werk, maar het is zelden de plek waar een controller of auditor kijkt. Vraag dus altijd: “In welk systeem staat dit getal officieel?”\n\nIn Measure zijn klantsystemen je databron: de nulmeting komt uit het systeem van vastlegging, niet uit je bord.',
+          ],
+          why: [
+            'Een organisatie moet één antwoord hebben op de vraag wat een feit is, anders kiest elke afdeling haar eigen waarheid. Het systeem van vastlegging is dat antwoord, vooraf aangewezen.',
+            'Een controller kijkt naar wat hij kan controleren en bewaren. Een bord kan iedereen zonder spoor aanpassen, dus telt het niet als officieel bewijs.',
+          ],
+          simpler: [
+            'Denk aan een geboorteakte. Je vertelt thuis dat je op een bepaalde dag bent geboren, maar bij de gemeente telt alleen wat in het register staat. Het register beslist als er twijfel is.',
+            'Denk aan je eigen notitieboekje met uitgaven naast het bankafschrift. Het boekje is handig onderweg, maar bij een discussie met de belastingdienst laat je het afschrift zien.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'codes',
+          title: 'Projectnummer en WBS-code',
+          teach: [
+            'Eén project heeft meerdere sleutels. Het projectnummer of de WBS-code (project or WBS code) koppelt uren en kosten in het ERP aan jouw project. De WBS is de opdeling van het werk in kleine stukken (work breakdown structure).\n\nBoekt iemand uren op de verkeerde code, dan ziet jouw project er goedkoper uit dan het is en komt de rekening elders terecht. Vraag in de eerste week naar je codes en geef ze door aan het team.',
+          ],
+          why: [
+            'Het ERP telt per code. Een uur dat op een andere code wordt geboekt, verdwijnt uit jouw som en verschijnt in een andere, zonder dat iemand het ziet.',
+          ],
+          simpler: [
+            'Denk aan een restaurant waar twee gezelschappen eten. Zet de ober een gerecht op de verkeerde bon, dan lijkt de ene rekening goedkoper en betaalt de ander te veel. De code is het tafelnummer.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'names',
+          title: 'Wie gebruikt wat, en bron',
+          teach: [
+            'In de sector tref je vaak Primavera P6 voor grote planningen, Clarity voor PPM en Polarion voor eisen en traceerbaarheid. Dat is wat gebruikelijk is, niet wat elke klant heeft.',
+            'Welke bedrijven gebruiken wat? Alleen waar een bron het toont. Volgens een Siemens-casus gebruikt ASML Teamcenter voor lifecycle management en NX voor ontwerp. Volgens SAP bereidde Enexis zich in 2020 voor op SAP S/4HANA; volgens Enexis zelf is ServiceNow het platform voor medewerkersworkflows; volgens Mendix bouwde Enexis meer dan honderd apps in Mendix, waaronder een projectmanagementapp gekoppeld aan SAP.\n\nBronnen van leveranciers zijn reclame: lees ze als aanwijzing, niet als bewijs.',
+          ],
+          why: [
+            'Een sector gebruikt vaak dezelfde pakketten omdat ze op dezelfde eisen zijn gebouwd. Een bepaalde klant kan toch anders hebben gekozen, dus een gebruikelijk pakket is een vraag, geen aanname.',
+            'Een leverancier schrijft om te verkopen en laat dus weg wat tegenvalt. Zo’n bron zegt wat mogelijk is, niet wat bij die klant dagelijks werkt.',
+          ],
+          simpler: [
+            'Denk aan fietsen in Nederland: de meeste mensen hebben er een, maar je weet niet of de buurman er een heeft. Je vraagt het hem in plaats van het aan te nemen.',
+            'Denk aan een folder van een autodealer. Hij vertelt waarom zijn auto’s goed zijn en zwijgt over wat tegenvalt. Je gebruikt hem als aanwijzing en vraagt de eigenaar hoe de auto echt rijdt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'example',
+          title: 'Eén project in vier systemen',
+          example: {
+            kind: 'worked',
+            text: 'Een project bij een netbeheerder: “snellere werkvoorbereiding voor laagspanningsaansluitingen”. Je ziet het in vier systemen.\n\nIn het ERP staat het onder een projectnummer, met geplande en geboekte uren. In het PPM-systeem is het één regel in de portfoliolijst, met status oranje en een sponsor. In het ITSM staat een wijzigingsverzoek voor de nieuwe checklist in het planningssysteem, gepland voor over drie weken. Op het takenbord van het team staan de 24 taken.\n\nVier systemen, vier antwoorden op vier vragen: wat kost het, hoe staat het in het portfolio, wanneer verandert er iets in de productie, en wie doet vandaag wat.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een project bij een netbeheerder: “snellere werkvoorbereiding voor laagspanningsaansluitingen”. Je ziet het in vier systemen.\n\nIn het ERP staat het onder een projectnummer, met geplande en geboekte uren. In het PPM-systeem is het één regel in de portfoliolijst, met status oranje en een sponsor. In het ITSM staat een wijzigingsverzoek voor de nieuwe checklist in het planningssysteem, gepland voor over drie weken. Op het takenbord van het team staan de 24 taken.\n\nVier systemen, vier antwoorden op vier vragen: wat kost het, hoe staat het in het portfolio, wanneer verandert er iets in de productie, en wie doet vandaag wat.',
-      },
       said: 'Wat je hoort in projecten: “Dat staat in het systeem.” “In welk systeem dan?”',
       recall: [
         {
           q: 'Wat is een systeem van vastlegging?',
-          options: ['Het systeem dat bij tegenspraak het laatste woord heeft', 'Het systeem dat het team dagelijks het meest gebruikt', 'Het systeem dat de consultant zelf heeft meegebracht naar de klant', 'Het systeem met de nieuwste gegevens van de afgelopen week'],
+          options: [
+            'Het systeem dat bij tegenspraak het laatste woord heeft',
+            'Het systeem dat het team dagelijks het meest gebruikt',
+            'Het systeem dat de consultant zelf heeft meegebracht naar de klant',
+            'Het systeem met de nieuwste gegevens van de afgelopen week',
+          ],
           answer: 'Het systeem dat bij tegenspraak het laatste woord heeft',
           why: 'Bij een meningsverschil telt het systeem van vastlegging, niet je eigen bord en niet het systeem dat het vaakst wordt geopend of het meest actueel is.',
         },
@@ -2683,36 +2763,102 @@ export default {
         },
         {
           q: 'Iemand boekt uren op de verkeerde projectcode. Wat is het gevolg?',
-          options: ['Jouw project lijkt goedkoper dan het is en de kosten landen elders', 'De uren verdwijnen uit het ERP tot de controller ze terugzet', 'De sponsor krijgt een melding en de uren worden vanzelf verplaatst', 'Niets, want het ERP telt de uren aan het eind van de maand om'],
+          options: [
+            'Jouw project lijkt goedkoper dan het is en de kosten landen elders',
+            'De uren verdwijnen uit het ERP tot de controller ze terugzet',
+            'De sponsor krijgt een melding en de uren worden vanzelf verplaatst',
+            'Niets, want het ERP telt de uren aan het eind van de maand om',
+          ],
           answer: 'Jouw project lijkt goedkoper dan het is en de kosten landen elders',
           why: 'De code koppelt uren aan een project; een verkeerde code verplaatst de kosten. Het ERP corrigeert dat niet vanzelf en meldt het niet aan de sponsor.',
         },
         {
           q: 'Waarom lees je een bron van een leverancier over een klant als aanwijzing en niet als bewijs?',
-          options: ['Leveranciers mogen volgens de regels geen klantnamen noemen', 'Een casus beschrijft een andere klant en zegt hier dus niets', 'Informatie over een klant is pas geldig als het PMO haar heeft bevestigd', 'De leverancier heeft er belang bij: zo’n bron is reclame'],
+          options: [
+            'Leveranciers mogen volgens de regels geen klantnamen noemen',
+            'Een casus beschrijft een andere klant en zegt hier dus niets',
+            'Informatie over een klant is pas geldig als het PMO haar heeft bevestigd',
+            'De leverancier heeft er belang bij: zo’n bron is reclame',
+          ],
           answer: 'De leverancier heeft er belang bij: zo’n bron is reclame',
           why: 'Zo’n bron is reclame: de leverancier heeft er belang bij hoe de klant eruitziet, dus controleer het bij de klant zelf.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke twee gegevens staan officieel in het ERP? Kies alle juiste antwoorden.',
+          options: [
+            'Een nieuwe tekeningrevisie van een onderdeel',
+            'De uren die mensen op het project hebben geboekt',
+            'Een wijzigingsverzoek voor de planning in de IT',
+            'De portfoliostatus van het project',
+            'De kosten van het project per projectnummer',
+          ],
+          answers: [
+            'De uren die mensen op het project hebben geboekt',
+            'De kosten van het project per projectnummer',
+          ],
+          why: 'Het ERP bewaart geld, uren en materiaal per projectnummer. Een tekeningrevisie hoort in het PLM, een wijzigingsverzoek in het ITSM en de portfoliostatus in het PPM-systeem.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk systeem in het voorbeeld aan de vraag die het beantwoordt.',
+          pairs: [
+            ['ERP', 'Wat kost het?'],
+            ['PPM-systeem', 'Hoe staat het in het portfolio?'],
+            ['ITSM', 'Wanneer verandert er iets in de productie?'],
+            ['Takenbord', 'Wie doet vandaag wat?'],
+          ],
+          why: 'Elk systeem heeft één taak: het ERP kosten, het PPM-systeem de portfoliostand, het ITSM geplande wijzigingen en het bord het dagelijkse werk.',
         },
       ],
       situation: {
         scene: 'Je begint bij een grote netbeheerder. Je vraagt de IT-medewerker om “toegang tot alle systemen”. Hij antwoordt: “Welke dan? We hebben er tientallen.”',
         ask: 'Wat antwoord je?',
         model: '“Ik zoek er een paar, per taak. Leestoegang tot het ERP om geboekte uren te zien, tot het portfoliosysteem waar mijn project staat, en lid zijn van het takenbord van het team. Met welke projectnummers werk ik? Dat helpt me de rest niet nodig te hebben.”',
-        rubric: ['Vraagt per taak in plaats van alles', 'Noemt de families die hij echt nodig heeft', 'Vraagt naar de projectnummers'],
+        rubric: [
+          'Vraagt per taak in plaats van alles',
+          'Noemt de families die hij echt nodig heeft',
+          'Vraagt naar de projectnummers',
+        ],
         pushback: {
-          lines: ['“Voor leestoegang tot het ERP moet je een formulier invullen en je manager moet tekenen.”', '“Dat duurt een week, en dan moet je nog het gesprek met de beveiliging.”'],
+          lines: [
+            '“Voor leestoegang tot het ERP moet je een formulier invullen en je manager moet tekenen.”',
+            '“Dat duurt een week, en dan moet je nog het gesprek met de beveiliging.”',
+          ],
           model: '“Dan start ik het formulier vandaag, zodat het in de week loopt. Intussen vraag ik een collega van het PMO om me de geboekte uren als export te mailen, zodat ik niet hoef te wachten. Zou jij het gesprek met de beveiliging willen inplannen terwijl het formulier loopt?”',
-          rubric: ['Accepteert het proces zonder te klagen', 'Zoekt een tijdelijke weg om verder te kunnen', 'Vraagt hulp op een concreet punt'],
+          rubric: [
+            'Accepteert het proces zonder te klagen',
+            'Zoekt een tijdelijke weg om verder te kunnen',
+            'Vraagt hulp op een concreet punt',
+          ],
         },
       },
       sayIt: 'Leg in 60 seconden uit welke soorten systemen een grote klant heeft en wat een systeem van vastlegging is.',
       terms: [
-        { term: 'Systeem van vastlegging', def: 'Het systeem waarin een officieel feit staat en dat telt als bronnen elkaar tegenspreken.' },
-        { term: 'ERP', def: 'Enterprise resource planning: het systeem voor geld, uren en materiaal, per projectnummer.' },
-        { term: 'PPM', def: 'Project- en portfoliomanagement: het systeem dat alle projecten, hun vraag en de beschikbare capaciteit toont.' },
-        { term: 'PLM', def: 'Product lifecycle management: het systeem voor tekeningen, onderdelen en technische wijzigingen.' },
-        { term: 'ITSM', def: 'IT service management: het systeem voor incidenten, wijzigingen en verzoeken in de IT.' },
-        { term: 'Projectnummer', def: 'De code in het ERP waaronder uren en kosten van jouw project worden geboekt, vaak een WBS-code.' },
+        {
+          term: 'Systeem van vastlegging',
+          def: 'Het systeem waarin een officieel feit staat en dat telt als bronnen elkaar tegenspreken.',
+        },
+        {
+          term: 'ERP',
+          def: 'Enterprise resource planning: het systeem voor geld, uren en materiaal, per projectnummer.',
+        },
+        {
+          term: 'PPM',
+          def: 'Project- en portfoliomanagement: het systeem dat alle projecten, hun vraag en de beschikbare capaciteit toont.',
+        },
+        {
+          term: 'PLM',
+          def: 'Product lifecycle management: het systeem voor tekeningen, onderdelen en technische wijzigingen.',
+        },
+        {
+          term: 'ITSM',
+          def: 'IT service management: het systeem voor incidenten, wijzigingen en verzoeken in de IT.',
+        },
+        {
+          term: 'Projectnummer',
+          def: 'De code in het ERP waaronder uren en kosten van jouw project worden geboekt, vaak een WBS-code.',
+        },
       ],
     },
     {
@@ -2722,27 +2868,107 @@ export default {
       pre: [
         {
           q: 'Je mag als externe meekijken in de systemen van de klant. Wat vraag je als eerste?',
-          options: ['Schrijfrechten, zodat je zelf kaarten kunt aanpassen als het team traag is', 'Een eigen bord naast het backlogbord om je eigen plan bij te houden', 'Toegang tot de wijzigingskalender om je wijzigingen direct in te plannen', 'Leestoegang en de projectcode waaronder jouw project staat'],
+          options: [
+            'Schrijfrechten, zodat je zelf kaarten kunt aanpassen als het team traag is',
+            'Een eigen bord naast het backlogbord om je eigen plan bij te houden',
+            'Toegang tot de wijzigingskalender om je wijzigingen direct in te plannen',
+            'Leestoegang en de projectcode waaronder jouw project staat',
+          ],
           answer: 'Leestoegang en de projectcode waaronder jouw project staat',
           why: 'Als gast begin je met lezen en met de sleutel die jouw project vindbaar maakt. Schrijfrechten, een tweede bord en de wijzigingskalender komen later of zijn niet nodig.',
         },
       ],
-      teach: [
-        'Als gast doe je vier dingen. Je vraagt leestoegang en je projectcode. Je sluit aan bij het backlogbord van het team in de stijl van Jira en leest het. Je haalt geboekte tegenover geplande uren uit het ERP. En je meldt wat jij verandert op de wijzigingskalender van de klant.\n\nGeen klikvolgorde: het gaat om wat je leest en wat je daarmee doet.',
-        'Een backlogbord bevat werkitems (work items) van verschillende soorten: een epic is een groot stuk werk, een feature een deel daarvan, een story een kleine behoefte van een gebruiker en een bug een fout. Zie de les Epics voor het grote werk en User stories voor de kleine.\n\nElk item heeft een status van een werkitem (work item state), zoals To do, In progress, Blocked en Done; de namen verschillen per team.',
-        'Filter op jouw epic en lees drie dingen: hoeveel items in totaal, hoeveel gedaan, en wat geblokkeerd is en waarom. Vier geblokkeerde items met dezelfde oorzaak zijn één probleem, geen vier.\n\nKoppel een item aan je eigen plan met een gedeelde code in de titel of een link. Zo hoef je niets over te typen: het bord is de bron voor de taken, jouw plan voor de data.',
-        'Uit het ERP haal je de geboekte uren (booked hours): wat mensen op jouw project hebben geschreven. Zet ze naast de geplande uren en naast hoeveel werk klaar is. Als 78% van de uren is geboekt bij 40% klaar werk, loopt het budget voor op de voortgang.\n\nLet op: geboekte uren lopen soms achter, omdat mensen ze later invullen, of staan op de verkeerde code.',
-        'Wijzigingen aan live systemen lopen bij veel klanten via een wijzigingskalender (change calendar): een plek waar geplande wijzigingen en hun tijdsloten staan, zodat niet twee dingen tegelijk de productie raken. Jij meldt je wijziging aan via hun proces; de les Incident, probleem, wijziging legt de woorden uit.\n\nPlan je werk om hun sloten heen, niet andersom.',
+      parts: [
+        {
+          id: 'four',
+          title: 'Vier dingen als gast',
+          teach: [
+            'Je leidt een verbeterproject bij een netbeheerder en krijgt gasttoegang tot hun systemen. Als gast doe je vier dingen. Je vraagt leestoegang en je projectcode. Je sluit aan bij het backlogbord van het team en leest het. Je haalt geboekte tegenover geplande uren uit het ERP. En je meldt wat jij verandert op de wijzigingskalender van de klant.\n\nGeen klikvolgorde: het gaat om wat je leest en wat je daarmee doet.',
+          ],
+          why: [
+            'Elk van de vier geeft een ander deel van het beeld: het bord zegt hoe ver het werk is, het ERP wat het kost en de kalender wanneer er iets mag veranderen. Samen laten ze zien of het project klopt.',
+          ],
+          simpler: [
+            'Denk aan een bezoeker in een ziekenhuis: je meldt je bij de balie, kijkt op het bord in de gang, vraagt de verpleging hoe het gaat en volgt de bezoektijden. Je hoeft niets te veranderen, maar je moet weten waar je kijkt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'items',
+          title: 'Soorten werkitems',
+          teach: [
+            'Een backlogbord bevat werkitems (work items) van verschillende soorten: een epic is een groot stuk werk, een feature een deel daarvan, een story een kleine behoefte van een gebruiker en een bug een fout. Stel: “Snellere werkvoorbereiding” is de epic, daaronder hangen features en stories.\n\nElk item heeft een status van een werkitem (work item state), zoals To do, In progress, Blocked en Done; de namen verschillen per team.',
+          ],
+          why: [
+            'Een groot werkpakket kun je niet in één keer overzien. Door het in lagen te knippen, kun je op elk niveau volgen hoe ver het is en waar het vastzit.',
+          ],
+          simpler: [
+            'Denk aan een boek: het boek is de epic, een hoofdstuk een feature en een alinea een story. Een drukfout is een bug. Met die lagen weet je waar je bent als iemand zegt dat het boek bijna af is.',
+          ],
+          ask: ['r0', 'r6'],
+        },
+        {
+          id: 'read',
+          title: 'Het bord lezen',
+          teach: [
+            'Filter op jouw epic en lees drie dingen: hoeveel items in totaal, hoeveel gedaan, en wat geblokkeerd is en waarom. Vier geblokkeerde items met dezelfde oorzaak zijn één probleem, geen vier.\n\nKoppel een item aan je eigen plan met een gedeelde code in de titel of een link. Zo hoef je niets over te typen: het bord is de bron voor de taken, jouw plan voor de data.',
+          ],
+          why: [
+            'Een blokkade is een oorzaak, geen item. Haal je de oorzaak weg, dan komen alle items die erop wachten tegelijk vrij, terwijl vier losse oplossingen alleen werk geven.',
+          ],
+          simpler: [
+            'Denk aan een file op de snelweg. Vier auto’s staan stil door één kapotte auto vooraan. Je belt niet vier keer de wegenwacht, maar zorgt dat die ene auto wegkomt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'hours',
+          title: 'Geboekte uren naast voortgang',
+          teach: [
+            'Uit het ERP haal je de geboekte uren (booked hours): wat mensen op jouw project hebben geschreven. Zet ze naast de geplande uren en naast hoeveel werk klaar is. Als 78% van de uren is geboekt bij 40% klaar werk, loopt het budget voor op de voortgang.\n\nLet op: geboekte uren lopen soms achter, omdat mensen ze later invullen, of staan op de verkeerde code.',
+          ],
+          why: [
+            'Uren en voortgang komen uit twee bronnen en horen gelijk op te lopen. Loopt het ene ver voor op het andere, dan kost het werk meer dan gepland of is er iets niet meegeteld.',
+          ],
+          simpler: [
+            'Denk aan een benzinemeter en een routekaart. Is driekwart van de benzine op en pas de helft van de route gereden, dan klopt er iets: je rijdt zwaarder dan gedacht, of de meter loopt voor.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'calendar',
+          title: 'De wijzigingskalender',
+          teach: [
+            'Wijzigingen aan live systemen lopen bij veel klanten via een wijzigingskalender (change calendar): een plek waar geplande wijzigingen en hun tijdsloten staan, zodat niet twee dingen tegelijk de productie raken. Jij meldt je wijziging aan via hun proces. Een wijziging is een geplande aanpassing aan een systeem dat in gebruik is.\n\nPlan je werk om hun sloten heen, niet andersom.',
+          ],
+          why: [
+            'Een live systeem draagt het werk van veel mensen. Raken twee wijzigingen het tegelijk, dan weet niemand welke de storing veroorzaakte, dus plant men er één tegelijk.',
+          ],
+          simpler: [
+            'Denk aan de planning van wegwerkzaamheden. De gemeente laat niet twee wegen tegelijk afsluiten waar het verkeer omheen moet. Wie werk wil doen, meldt het en krijgt een slot.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'example',
+          title: 'Een epic, uren en één oorzaak',
+          example: {
+            kind: 'worked',
+            text: 'Je leidt een verbeterproject bij een netbeheerder. Je epic in het backlogbord heeft 31 items: 12 gedaan, 15 bezig of te doen en 4 geblokkeerd. Alle 4 wachten op dezelfde testomgeving.\n\nIn het ERP zijn 310 van de 400 geplande uren geboekt, en je schat 40% van het werk klaar.\n\nSamen zeggen ze: de voortgang (12 van 31, ongeveer 39%) klopt met je schatting, maar de uren (78%) lopen ver voor. Eén oorzaak, de testomgeving, houdt 4 items tegen. Haal die weg en herplan: dat is je boodschap aan de sponsor.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Je leidt een verbeterproject bij een netbeheerder. Je epic in het backlogbord heeft 31 items: 12 gedaan, 15 bezig of te doen en 4 geblokkeerd. Alle 4 wachten op dezelfde testomgeving.\n\nIn het ERP zijn 310 van de 400 geplande uren geboekt, en je schat 40% van het werk klaar.\n\nSamen zeggen ze: de voortgang (12 van 31, ongeveer 39%) klopt met je schatting, maar de uren (78%) lopen ver voor. Eén oorzaak, de testomgeving, houdt 4 items tegen. Haal die weg en herplan: dat is je boodschap aan de sponsor.',
-      },
       said: 'Wat je hoort in projecten: “Het staat op geel in Jira, maar in het ERP loopt het anders.”',
       recall: [
         {
           q: 'Op een backlogbord staat het item “Snellere werkvoorbereiding” met 31 onderliggende items. Wat voor soort werkitem is dat?',
-          options: ['Een epic: een groot stuk werk met features en stories eronder', 'Een story: een kleine behoefte van een gebruiker', 'Een bug: een fout die hersteld moet worden', 'Een feature: een deel van een epic met een eigen datum'],
+          options: [
+            'Een epic: een groot stuk werk met features en stories eronder',
+            'Een story: een kleine behoefte van een gebruiker',
+            'Een bug: een fout die hersteld moet worden',
+            'Een feature: een deel van een epic met een eigen datum',
+          ],
           answer: 'Een epic: een groot stuk werk met features en stories eronder',
           why: 'Een epic bundelt veel kleinere items tot één groot resultaat. Een story is klein, een bug is een fout en een feature is een deel van een epic.',
         },
@@ -2756,35 +2982,106 @@ export default {
         },
         {
           q: 'Je leest als gast in het ERP dat 310 van de 400 geplande uren zijn geboekt, terwijl het backlogbord 40% van het werk klaar laat zien. Wat zegt dat?',
-          options: ['Het project ligt voor op schema omdat er al zoveel uren zijn geboekt', 'De uren lopen voor op de voortgang; zoek de oorzaak en herplan', 'Het budget is nog ruim, want de geboekte uren liggen onder de 400 geplande uren', 'Waarschijnlijk foute boekingen; wacht tot de controller de uren heeft gecorrigeerd'],
+          options: [
+            'Het project ligt voor op schema omdat er al zoveel uren zijn geboekt',
+            'De uren lopen voor op de voortgang; zoek de oorzaak en herplan',
+            'Het budget is nog ruim, want de geboekte uren liggen onder de 400 geplande uren',
+            'Waarschijnlijk foute boekingen; wacht tot de controller de uren heeft gecorrigeerd',
+          ],
           answer: 'De uren lopen voor op de voortgang; zoek de oorzaak en herplan',
           why: '78% van de uren voor 40% werk betekent dat het budget sneller opgaat dan het werk klaar komt. Veel uren is geen voortgang. Foute boekingen zijn één mogelijke oorzaak, maar je zoekt de oorzaak uit en herplant in plaats van te wachten.',
         },
         {
           q: 'Vier geblokkeerde items wachten op dezelfde testomgeving. Hoe lees je dat?',
-          options: ['Als vier problemen die ieder een eigen oplossing nodig hebben', 'Als één probleem met één oorzaak, dat je gericht kunt oplossen', 'Als teken dat het team te traag werkt en versterking nodig heeft', 'Als vier meldingen die je afzonderlijk bij de sponsor neerlegt'],
+          options: [
+            'Als vier problemen die ieder een eigen oplossing nodig hebben',
+            'Als één probleem met één oorzaak, dat je gericht kunt oplossen',
+            'Als teken dat het team te traag werkt en versterking nodig heeft',
+            'Als vier meldingen die je afzonderlijk bij de sponsor neerlegt',
+          ],
           answer: 'Als één probleem met één oorzaak, dat je gericht kunt oplossen',
           why: 'Eén oorzaak achter meerdere blokkades is de snelste winst. Vier aparte oplossingen of meldingen laten de gedeelde oorzaak intact, en trage mensen zijn het probleem niet.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke drie dingen doe je als gast in de systemen van de klant? Kies alle juiste antwoorden.',
+          options: [
+            'Je bouwt een eigen bord naast dat van het team',
+            'Je vraagt leestoegang en je projectcode',
+            'Je haalt geboekte tegenover geplande uren uit het ERP',
+            'Je kopieert het backlogbord naar een spreadsheet',
+            'Je meldt je wijziging op de wijzigingskalender',
+          ],
+          answers: [
+            'Je vraagt leestoegang en je projectcode',
+            'Je haalt geboekte tegenover geplande uren uit het ERP',
+            'Je meldt je wijziging op de wijzigingskalender',
+          ],
+          why: 'Als gast lees je wat er al is en meld je wat jij verandert. Een eigen bord of een kopie in een spreadsheet maakt een tweede bron naast het systeem van de klant.',
+        },
+        {
+          q: 'Je wilt volgende week een wijziging doorvoeren in een systeem dat de klant dagelijks gebruikt. Wat doe je?',
+          options: [
+            'De wijziging in het weekend doorvoeren als niemand aan het werk is',
+            'Het team vragen of ze er last van hebben en daarna beginnen',
+            'De wijziging aanmelden op de wijzigingskalender en een vrij tijdslot afspreken',
+            'De wijziging eerst doorvoeren en pas melden als er een storing komt',
+          ],
+          answer: 'De wijziging aanmelden op de wijzigingskalender en een vrij tijdslot afspreken',
+          why: 'De kalender zorgt dat niet twee wijzigingen tegelijk de productie raken. Jij plant om hun tijdsloten heen en meldt via hun proces, ook buiten werktijd.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke soort werkitem aan wat het is.',
+          pairs: [
+            ['Epic', 'Een groot stuk werk'],
+            ['Feature', 'Een deel van een epic'],
+            ['Story', 'Een kleine behoefte van een gebruiker'],
+            ['Bug', 'Een fout'],
+          ],
+          why: 'De lagen lopen van groot naar klein: een epic bevat features, een feature stories, en een bug is een fout die hersteld moet worden.',
         },
       ],
       situation: {
         scene: 'Je zit bij een netbeheerder als gast. Een productowner van het team zegt: “Je mag niets in ons Jira aanpassen. Als je iets wilt, vraag je het aan mij.”',
         ask: 'Wat zeg je?',
         model: '“Prima, dat is duidelijk. Ik lees alleen mee en filter op mijn epic. Als ik een item mis of een blokkade zie, mail ik jou in plaats van zelf te veranderen. Mag ik elke vrijdag vijf minuten met je doornemen wat er geblokkeerd staat? Dan hoef je niet te gokken wat ik nodig heb.”',
-        rubric: ['Accepteert de grens van de gast', 'Zegt hoe hij toch zijn informatie krijgt', 'Stelt een klein vast gesprek voor'],
+        rubric: [
+          'Accepteert de grens van de gast',
+          'Zegt hoe hij toch zijn informatie krijgt',
+          'Stelt een klein vast gesprek voor',
+        ],
         pushback: {
-          lines: ['“Straks begin je over onze werkwijze en maak je het ingewikkeld.”', '“Ik heb geen tijd voor een wekelijks gesprek.”'],
+          lines: [
+            '“Straks begin je over onze werkwijze en maak je het ingewikkeld.”',
+            '“Ik heb geen tijd voor een wekelijks gesprek.”',
+          ],
           model: '“Ik begin niet over jullie werkwijze; ik wil alleen weten wat er geblokkeerd staat. Vijf minuten per week, of een mail als het makkelijker is. Alles wat ik van jullie nodig heb, past op één regel per item.”',
           rubric: ['Stelt gerust over de werkwijze', 'Maakt de vraag klein', 'Biedt een lichter alternatief'],
         },
       },
       sayIt: 'Leg in 60 seconden uit wat je als gast in de systemen van een klant doet en wat je er uitleest.',
       terms: [
-        { term: 'Werkitem', def: 'Eén stuk werk op een backlogbord, zoals een epic, feature, story of bug.' },
-        { term: 'Epic', def: 'Een groot stuk werk dat uit meerdere features en stories bestaat.' },
-        { term: 'Status van een werkitem', def: 'Waar een item in zijn loop staat, zoals To do, In progress, Blocked of Done.' },
-        { term: 'Geboekte uren', def: 'De uren die mensen op een projectnummer hebben geschreven, te vinden in het ERP.' },
-        { term: 'Wijzigingskalender', def: 'Het overzicht van geplande wijzigingen aan live systemen en hun tijdsloten.' },
+        {
+          term: 'Werkitem',
+          def: 'Eén stuk werk op een backlogbord, zoals een epic, feature, story of bug.',
+        },
+        {
+          term: 'Epic',
+          def: 'Een groot stuk werk dat uit meerdere features en stories bestaat.',
+        },
+        {
+          term: 'Status van een werkitem',
+          def: 'Waar een item in zijn loop staat, zoals To do, In progress, Blocked of Done.',
+        },
+        {
+          term: 'Geboekte uren',
+          def: 'De uren die mensen op een projectnummer hebben geschreven, te vinden in het ERP.',
+        },
+        {
+          term: 'Wijzigingskalender',
+          def: 'Het overzicht van geplande wijzigingen aan live systemen en hun tijdsloten.',
+        },
       ],
     },
     {
@@ -2794,29 +3091,101 @@ export default {
       pre: [
         {
           q: 'Jouw bord zegt groen, het PMO-rapport zegt rood en de stuurgroep is overmorgen. Wat doe je als eerste?',
-          options: ['Nagaan uit welk systeem elk getal komt en hoe het daar wordt geteld', 'Het PMO-rapport overnemen en je bord daaraan aanpassen om discussie te voorkomen', 'De sponsor vragen welk van de twee getallen hij gelooft', 'Een week wachten tot het rapport weer ververst is en dan opnieuw vergelijken'],
+          options: [
+            'Nagaan uit welk systeem elk getal komt en hoe het daar wordt geteld',
+            'Het PMO-rapport overnemen en je bord daaraan aanpassen om discussie te voorkomen',
+            'De sponsor vragen welk van de twee getallen hij gelooft',
+            'Een week wachten tot het rapport weer ververst is en dan opnieuw vergelijken',
+          ],
           answer: 'Nagaan uit welk systeem elk getal komt en hoe het daar wordt geteld',
           why: 'Eerst uitzoeken waarom ze verschillen: bron, moment en definitie. Pas dan beslis je welk getal officieel telt; het overnemen van rood of kiezen op geloof beantwoordt dat niet.',
         },
       ],
-      teach: [
-        'Maak onderscheid tussen je werktool (working tool) en het systeem van vastlegging. Het bord is voor het dagelijkse werk van het team; het systeem van de klant bewaart de officiële cijfers, zoals uren, kosten en de portfoliostatus.\n\nEén regel: een feit heeft één thuis. Het andere systeem toont het, krijgt het via een koppeling of export, of wordt volgens een afspraak bijgewerkt.',
-        'Voorkom dubbele invoer (double entry): hetzelfde getal twee keer typen. Het kost uren en geeft verschillen. Stel vast welk systeem de bron is, wie het voedt en wat het afsluitmoment (cut-off) is: de datum waarop de cijfers voor de rapportage vastliggen.\n\nWerk de PMO-tool altijd bij vóór dat moment, niet erna, anders staat je project een maand verkeerd.',
-        'Is de PMO-tool verplicht? Soms hangt budgetvrijgave of rapportage eraan, en dan voldoe je, met het minimum aan velden. Vraag of je een export kunt krijgen van het sjabloon dat je uit je bord kunt vullen.\n\nZo blijft je werktool voor het team en voldoe je aan de eis zonder dat het team in twee systemen werkt.',
-        'Power BI komt hier alleen voor als bron die je leest, niet als iets dat je ontwerpt. Een rapport lees je goed: welke pagina, welk filter, welke datum? Dan volg je elk getal terug: uit welk systeem komt het, wat is het verversmoment (refresh time), de laatste keer dat de gegevens zijn geladen, en wat is de definitie van een getal (metric definition): wat telt als klaar, welke uren tellen mee?\n\nEen dashboard laat zien wat iemand erin voert; hoe je er een ontwerpt, hoort bij het vak Prestaties.',
-        'De uitzondering: je bord zegt groen en het PMO-rapport zegt rood. Er zijn drie gewone oorzaken. Het rapport is niet ververst. Het rapport telt “klaar” anders dan jij. Uren zijn op een andere code geboekt.\n\nControleer ze in die volgorde, het goedkoopst eerst. Over de datakant staat meer in de les Waarom twee rapporten verschillen in de module IT-fundamenten in Engineering.',
+      parts: [
+        {
+          id: 'home',
+          title: 'Eén thuis voor elk feit',
+          teach: [
+            'Je bord zegt dat 18 van 20 taken klaar zijn, het systeem van de klant telt anders. Maak onderscheid tussen je werktool (working tool) en het systeem van vastlegging. Het bord is voor het dagelijkse werk van het team; het systeem van de klant bewaart de officiële cijfers, zoals uren, kosten en de portfoliostatus.\n\nEén regel: een feit heeft één thuis. Het andere systeem toont het, krijgt het via een koppeling of export, of wordt volgens een afspraak bijgewerkt.',
+          ],
+          why: [
+            'Staat een feit op twee plekken, dan wordt het op twee momenten bijgewerkt en lopen ze uiteen. Een vaste thuisplek geeft één bron, en elk ander systeem verwijst ernaar.',
+          ],
+          simpler: [
+            'Denk aan het paspoort. Je adres staat officieel in het bevolkingsregister, niet op elke pas die je bij je hebt. De rest toont of verwijst ernaar. Verhuis je, dan pas je één plek aan.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'double',
+          title: 'Dubbele invoer voorkomen',
+          teach: [
+            'Voorkom dubbele invoer (double entry): hetzelfde getal twee keer typen. Het kost uren en geeft verschillen. Stel vast welk systeem de bron is, wie het voedt en wat het afsluitmoment (cut-off) is: de datum waarop de cijfers voor de rapportage vastliggen.\n\nWerk de PMO-tool altijd bij vóór dat moment, niet erna, anders staat je project een maand verkeerd.',
+            'Is de PMO-tool verplicht? Soms hangt budgetvrijgave of rapportage eraan, en dan voldoe je, met het minimum aan velden. Vraag of je een export kunt krijgen van het sjabloon dat je uit je bord kunt vullen.\n\nZo blijft je werktool voor het team en voldoe je aan de eis zonder dat het team in twee systemen werkt.',
+          ],
+          why: [
+            'Elke keer overtypen is een kans op een tikfout en een moment waarop het ene systeem achterloopt. Een bron, een voeder en een vast afsluitmoment halen die kansen weg.',
+            'Een verplichte tool is een eis van de klant, geen keuze van jou. Het doel is de eis te halen met zo weinig extra werk als kan, zodat het team zijn eigen bord blijft gebruiken.',
+          ],
+          simpler: [
+            'Denk aan een gezin dat de boodschappen op de koelkastlijst zet en dan overschrijft in een app. Elke keer overtypen kost tijd en soms vergeet je iets. Spreek af welke lijst telt.',
+            'Denk aan een belastingformulier terwijl je al een boekhouding hebt. Je vult de verplichte vakken in op basis van je boekhouding, in plaats van alles opnieuw te bedenken.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'report',
+          title: 'Een rapport lezen',
+          teach: [
+            'Power BI komt hier alleen voor als bron die je leest, niet als iets dat je ontwerpt. Een rapport lees je goed: welke pagina, welk filter, welke datum? Een dashboard laat zien wat iemand erin voert.',
+            'Volg elk getal terug. Uit welk systeem komt het? Wat is het verversmoment (refresh time), de laatste keer dat de gegevens zijn geladen? En wat is de definitie van een getal (metric definition): wat telt als klaar, welke uren tellen mee?',
+          ],
+          why: [
+            'Een rapport is een weergave van gegevens op een bepaald moment, met een bepaald filter. Wie die twee niet kent, leest een getal zonder te weten waar het over gaat.',
+            'Hetzelfde getal kan uit een ander systeem komen, van een andere dag zijn of met een andere telregel zijn gemaakt. Pas als je die drie kent, kun je praten over de inhoud in plaats van over het getal.',
+          ],
+          simpler: [
+            'Denk aan een foto in de krant. Je vraagt waar hij is genomen, wanneer en wat er buiten beeld ligt. Zonder dat lees je de foto verkeerd. Een rapport is zo’n foto van de gegevens.',
+            'Denk aan twee mensen die het over een uur hebben, de een van werkuren en de ander van factureerbare uren. Ze lijken het oneens over het getal, maar ze tellen anders. Eerst de definitie, dan het getal.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'mismatch',
+          title: 'Bord groen, rapport rood',
+          teach: [
+            'De uitzondering: je bord zegt groen en het PMO-rapport zegt rood. Er zijn drie gewone oorzaken. Het rapport is niet ververst. Het rapport telt “klaar” anders dan jij. Uren zijn op een andere code geboekt.\n\nControleer ze in die volgorde, het goedkoopst eerst.',
+          ],
+          why: [
+            'Het verversmoment controleer je in een minuut, een definitie vraagt een gesprek en een boeking uitzoeken kost uren. Begin bij wat het snelst uit te sluiten is, dan hoef je de rest vaak niet meer.',
+          ],
+          simpler: [
+            'Denk aan een lamp die niet brandt. Eerst kijk je of de stekker erin zit, dan of de gloeilamp stuk is, en pas dan haal je de bedrading uit de muur. Je begint bij wat het goedkoopst te controleren is.',
+          ],
+          ask: ['r3', 'r6'],
+        },
+        {
+          id: 'example',
+          title: 'Verschil tussen bord en rapport',
+          example: {
+            kind: 'faded',
+            text: 'Je bord zegt dat jouw project groen is: 18 van 20 taken zijn klaar. Het PMO-rapport, in Power BI, zegt rood: 60% klaar en uren 15% boven plan. Het rapport ververst elke maandagochtend en je leest het donderdag. Het rapport telt een taak pas als klaar na acceptatie door de klant. Sinds vorige week boeken twee collega’s van een ander project hun uren op de code van jouw project.',
+            ask: 'Welke drie oorzaken kunnen het verschil verklaren, en hoe controleer je ze?',
+            reveal: 'Verversmoment: het rapport is drie dagen oud, dus taken van deze week staan er nog niet in; check de datum van de laatste verversing. Definitie: jij telt “klaar” bij afronding, het rapport na acceptatie; laat zien hoeveel van de 18 nog op acceptatie wachten. Code: twee collega’s van een ander project boeken op jouw code, dus jouw uren lijken te hoog; vraag de boekingen van de afgelopen weken op. Geen van de drie is een fout van iemand; het zijn drie verschillen in bron, moment en definitie. Leg ze vast en spreek af welk getal officieel telt.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Je bord zegt dat jouw project groen is: 18 van 20 taken zijn klaar. Het PMO-rapport, in Power BI, zegt rood: 60% klaar en uren 15% boven plan. Het rapport ververst elke maandagochtend en je leest het donderdag. Het rapport telt een taak pas als klaar na acceptatie door de klant. Sinds vorige week boeken twee collega’s van een ander project hun uren op de code van jouw project.',
-        ask: 'Welke drie oorzaken kunnen het verschil verklaren, en hoe controleer je ze?',
-        reveal: 'Verversmoment: het rapport is drie dagen oud, dus taken van deze week staan er nog niet in; check de datum van de laatste verversing. Definitie: jij telt “klaar” bij afronding, het rapport na acceptatie; laat zien hoeveel van de 18 nog op acceptatie wachten. Code: twee collega’s van een ander project boeken op jouw code, dus jouw uren lijken te hoog; vraag de boekingen van de afgelopen weken op. Geen van de drie is een fout van iemand; het zijn drie verschillen in bron, moment en definitie. Leg ze vast en spreek af welk getal officieel telt.',
-      },
       said: 'Wat je hoort in projecten: “Mijn bord zegt groen, dat rapport klopt niet.”',
       recall: [
         {
           q: 'Vier teamleiders typen elke maand hun cijfers uit het bord over in het PMO-systeem. Wat is de eerste stap om die dubbele invoer weg te nemen?',
-          options: ['Het bord afschaffen en het team in het PMO-systeem laten werken', 'Een extra controle toevoegen waarbij twee mensen de invoer vergelijken', 'Het PMO vragen de cijfers voortaan uit het bord over te nemen', 'Vaststellen welk systeem de bron is, wie het voedt en wat het afsluitmoment is'],
+          options: [
+            'Het bord afschaffen en het team in het PMO-systeem laten werken',
+            'Een extra controle toevoegen waarbij twee mensen de invoer vergelijken',
+            'Het PMO vragen de cijfers voortaan uit het bord over te nemen',
+            'Vaststellen welk systeem de bron is, wie het voedt en wat het afsluitmoment is',
+          ],
           answer: 'Vaststellen welk systeem de bron is, wie het voedt en wat het afsluitmoment is',
           why: 'Elk feit krijgt één thuis; daarvoor stel je bron, voeding en afsluitmoment vast. Het bord afschaffen of controleren verplaatst het probleem, en het PMO kan geen cijfers overnemen zonder afspraak.',
         },
@@ -2830,35 +3199,106 @@ export default {
         },
         {
           q: 'Je opent een Power BI-rapport van het PMO waarin jouw project op rood staat. Welke vraag stel je als eerste over het getal?',
-          options: ['Wie heeft het rapport gebouwd en in welke tool is het gemaakt?', 'Uit welk systeem komt het, wanneer is het ververst en wat telt mee?', 'Welke kleuren en grenzen gebruikt het rapport voor groen en rood?', 'Wie is de eigenaar van het rapport en wie kan het aanpassen?'],
+          options: [
+            'Wie heeft het rapport gebouwd en in welke tool is het gemaakt?',
+            'Uit welk systeem komt het, wanneer is het ververst en wat telt mee?',
+            'Welke kleuren en grenzen gebruikt het rapport voor groen en rood?',
+            'Wie is de eigenaar van het rapport en wie kan het aanpassen?',
+          ],
           answer: 'Uit welk systeem komt het, wanneer is het ververst en wat telt mee?',
           why: 'Je leest het rapport als bron, dus je volgt elk getal naar herkomst, verversmoment en definitie. Bouwer, kleurgrenzen en eigenaar zijn nuttige feiten, maar verklaren niet waarom het getal rood is.',
         },
         {
           q: 'Bord en rapport verschillen: 18 van 20 taken klaar tegenover 60% in het rapport. Je wilt eerst de goedkoopste verklaring uitsluiten. Welke is dat?',
-          options: ['Of het rapport “klaar” anders telt dan jouw bord', 'Of er uren op een andere projectcode zijn geboekt', 'Het verversmoment van het rapport: hoe oud zijn de gegevens?', 'Of er taken ten onrechte als klaar zijn aangevinkt op het bord'],
+          options: [
+            'Of het rapport “klaar” anders telt dan jouw bord',
+            'Of er uren op een andere projectcode zijn geboekt',
+            'Het verversmoment van het rapport: hoe oud zijn de gegevens?',
+            'Of er taken ten onrechte als klaar zijn aangevinkt op het bord',
+          ],
           answer: 'Het verversmoment van het rapport: hoe oud zijn de gegevens?',
           why: 'Een verouderd rapport is de eenvoudigste oorzaak en kost één blik; daarna volgen de definitie van klaar en de projectcode. Je eigen aanvinkfouten controleer je pas als de andere drie geen verklaring geven.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het betekent.',
+          pairs: [
+            ['Werktool', 'De tool waarin het team dagelijks werkt, zoals het bord'],
+            ['Dubbele invoer', 'Hetzelfde getal twee keer typen'],
+            ['Afsluitmoment', 'De datum waarop de cijfers voor de rapportage vastliggen'],
+            ['Systeem van vastlegging', 'Waar het officiële cijfer staat'],
+          ],
+          why: 'Het bord is je werktool, het systeem van vastlegging bewaart het officiële cijfer, dubbele invoer is het overtypen ertussen en het afsluitmoment bepaalt wanneer de cijfers vastliggen.',
+        },
+        {
+          q: 'Je bord zegt dat 18 van 20 taken klaar zijn, maar het systeem van de klant telt het anders. Welke telt als officieel?',
+          options: [
+            'Het bord van het team, want dat is het meest actueel',
+            'Het gemiddelde van het bord en het systeem van de klant',
+            'Het bord, zolang het team het eens is over de taken',
+            'Het systeem van vastlegging, want dat bewaart de officiële cijfers',
+          ],
+          answer: 'Het systeem van vastlegging, want dat bewaart de officiële cijfers',
+          why: 'Het systeem van vastlegging bewaart de officiële cijfers en heeft het laatste woord als bronnen verschillen. Je bord blijft je werktool voor het dagelijkse werk.',
+        },
+        {
+          kind: 'all',
+          q: 'Je bord zegt groen en het PMO-rapport rood. Welke drie oorzaken zijn gewoon? Kies alle juiste antwoorden.',
+          options: [
+            'Het bord bevat te weinig kaarten',
+            'Het rapport is niet ververst',
+            'Het rapport telt klaar anders dan jij',
+            'Uren zijn op een andere code geboekt',
+            'Het PMO heeft het rapport met opzet verkeerd gemaakt',
+          ],
+          answers: ['Het rapport is niet ververst', 'Het rapport telt klaar anders dan jij', 'Uren zijn op een andere code geboekt'],
+          why: 'De gewone verklaringen zijn het verversmoment, de definitie van klaar en een andere boekingscode. Opzet of te weinig kaarten komen pas later aan bod.',
         },
       ],
       situation: {
         scene: 'Je zit bij een netbeheerder. De PMO-medewerker zegt: “Je project staat rood in ons rapport. Je moet het bijwerken in onze tool, vandaag nog.” Op jouw bord staat alles groen en het team heeft geen tijd voor dubbel werk.',
         ask: 'Wat zeg je?',
         model: '“Ik werk het vandaag bij, dat is verstandig. Maar ik wil ook weten waarom ons beeld verschilt: volgens mij telt jullie rapport een taak pas als klaar na acceptatie. Kunnen we de definitie naast elkaar leggen? Dan kan ik een export voor jullie sjabloon maken uit ons bord, en hoeft het team niet dubbel in te voeren.”',
-        rubric: ['Voldoet aan de eis van vandaag', 'Zoekt de oorzaak van het verschil in de definitie', 'Stelt een export voor tegen dubbel werk'],
+        rubric: [
+          'Voldoet aan de eis van vandaag',
+          'Zoekt de oorzaak van het verschil in de definitie',
+          'Stelt een export voor tegen dubbel werk',
+        ],
         pushback: {
-          lines: ['“Wij hebben onze definitie niet voor jou bedacht. Jij moet je aanpassen.”', '“Een export maken kost mij tijd die ik niet heb.”'],
+          lines: [
+            '“Wij hebben onze definitie niet voor jou bedacht. Jij moet je aanpassen.”',
+            '“Een export maken kost mij tijd die ik niet heb.”',
+          ],
           model: '“Ik pas me aan, dat is niet de vraag. Ik wil alleen precies weten wanneer jullie een taak als klaar tellen, zodat mijn getal hetzelfde meet. De export maak ik zelf; ik heb alleen jullie veldnamen nodig. Dat scheelt jullie het overtypen elke week.”',
-          rubric: ['Past zich aan zonder te vechten', 'Neemt het werk van de export zelf op zich', 'Vraagt alleen om de veldnamen'],
+          rubric: [
+            'Past zich aan zonder te vechten',
+            'Neemt het werk van de export zelf op zich',
+            'Vraagt alleen om de veldnamen',
+          ],
         },
       },
       sayIt: 'Leg in 60 seconden uit wat in je werktool leeft en wat in het systeem van vastlegging, en hoe je een verschil tussen twee rapporten uitzoekt.',
       terms: [
-        { term: 'Werktool', def: 'De tool waarin het team dagelijks werkt, zoals het bord; niet noodzakelijk het systeem van vastlegging.' },
-        { term: 'Dubbele invoer', def: 'Hetzelfde getal in twee systemen typen, wat uren kost en verschillen geeft.' },
-        { term: 'Afsluitmoment', def: 'De datum waarop de cijfers voor de rapportage vastliggen.' },
-        { term: 'Verversmoment', def: 'Het tijdstip waarop een rapport of datawarehouse voor het laatst nieuwe data kreeg.' },
-        { term: 'Definitie van een getal', def: 'De afspraak over wat een getal precies telt, zoals wat “klaar” is of welke uren meetellen.' },
+        {
+          term: 'Werktool',
+          def: 'De tool waarin het team dagelijks werkt, zoals het bord; niet noodzakelijk het systeem van vastlegging.',
+        },
+        {
+          term: 'Dubbele invoer',
+          def: 'Hetzelfde getal in twee systemen typen, wat uren kost en verschillen geeft.',
+        },
+        {
+          term: 'Afsluitmoment',
+          def: 'De datum waarop de cijfers voor de rapportage vastliggen.',
+        },
+        {
+          term: 'Verversmoment',
+          def: 'Het tijdstip waarop een rapport of datawarehouse voor het laatst nieuwe data kreeg.',
+        },
+        {
+          term: 'Definitie van een getal',
+          def: 'De afspraak over wat een getal precies telt, zoals wat “klaar” is of welke uren meetellen.',
+        },
       ],
     },
     {
@@ -2868,41 +3308,131 @@ export default {
       pre: [
         {
           q: 'Twee managers van de klant noemen elk een ander getal voor “uren op project X” uit hetzelfde rapport. De stuurgroep is overmorgen. Wat helpt het meest om dit op te lossen?',
-          options: ['Uitzoeken wie de data-eigenaar is en wie de definitie bepaalt', 'Het rapport laten herbouwen met een gedeelde filterinstelling voor beide managers', 'Het getal laten bevestigen door degene die het rapport heeft gebouwd', 'De twee getallen naast elkaar in het rapport zetten met een toelichting'],
+          options: [
+            'Uitzoeken wie de data-eigenaar is en wie de definitie bepaalt',
+            'Het rapport laten herbouwen met een gedeelde filterinstelling voor beide managers',
+            'Het getal laten bevestigen door degene die het rapport heeft gebouwd',
+            'De twee getallen naast elkaar in het rapport zetten met een toelichting',
+          ],
           answer: 'Uitzoeken wie de data-eigenaar is en wie de definitie bepaalt',
           why: 'Een geschil over een getal gaat vrijwel altijd over de definitie; wie die bezit, beslist. Herbouwen, de bouwer vragen of beide getallen tonen laat de definitie ongemoeid.',
         },
       ],
-      teach: [
-        'Wat een senior weegt: wie is de data-eigenaar (data owner)? Per soort gegevens is het iemand anders: de controller bezit uren en kosten, de IT-eigenaar het systeem, een businessmanager de definities. Een geschil over een getal gaat bijna altijd over de definitie.\n\nZoek de eigenaar voordat het geschil ontstaat, en schrijf de definitie op waar iedereen haar ziet.',
-        'Het PMO bepaalt vaak hoe jij wordt gemeten: welke kengetallen, welk sjabloon, wat “groen” is. Onderhandel dat vroeg en niet na de eerste rode status. Hoe het PMO en een onafhankelijke toetsing samenwerken, staat in de les Onafhankelijke toetsing en het PMO.\n\nAssurance is die onafhankelijke controle dat het project doet wat het zegt; ook jouw tools moeten die controle kunnen doorstaan.',
-        'Leveranciersrisico (vendor risk): tools veranderen, worden samengevoegd of verdwijnen. Een voorbeeld, volgens Microsoft zelf: Project for the web is in 2025 uitgefaseerd en de gebruikers zijn naar Planner gestuurd; Project Online volgde in 2026.\n\nLeg je plan dus niet vast aan één product zonder plan B. Schrijf op welke functie je nodig hebt en wanneer je zou verhuizen; dat is goedkoper dan een noodverhuizing.',
-        'In technische bedrijven verschuift een technische wijziging (engineering change) in het PLM-systeem jouw plan: een nieuwe tekeningrevisie of een ander onderdeel betekent andere levertijden en extra werk. Vraag hoe wijzigingen jou bereiken: wie meldt ze, met welke doorlooptijd, en waar kun je je abonneren?\n\nZonder die route hoor je het pas als de monteur het merkt.',
-        'De geloofwaardige vragen per rol. Aan de controller: welke uren en kosten tellen officieel en wanneer is het afsluitmoment? Aan het PMO: wat betekent “groen” hier, en wat gebeurt er bij rood? Aan de IT-eigenaar: wat verandert er in de komende maanden aan de systemen, en wat kost een koppeling?\n\nZo laat je zien dat je het landschap begrijpt en niet alleen je eigen bord.',
+      parts: [
+        {
+          id: 'owner',
+          title: 'De data-eigenaar',
+          teach: [
+            'Stel: bij de klant wordt “klaar” in drie systemen anders geteld. Wat een senior weegt: wie is de data-eigenaar (data owner)? Per soort gegevens is het iemand anders: de controller bezit uren en kosten, de IT-eigenaar het systeem, een businessmanager de definities. Een geschil over een getal gaat bijna altijd over de definitie.\n\nZoek de eigenaar voordat het geschil ontstaat, en schrijf de definitie op waar iedereen haar ziet.',
+          ],
+          why: [
+            'Wie een gegeven bezit, mag bepalen wat het betekent. Is dat niet vooraf gezegd, dan beslist in een geschil wie het hardst roept en niet wie erover gaat.',
+          ],
+          simpler: [
+            'Denk aan een clubkas met een penningmeester. Wie wil weten wat contributie betekent, vraagt het hem, niet de leden die er elk een eigen idee over hebben. Hij heeft het laatste woord.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'pmo',
+          title: 'Het PMO en de assurance',
+          teach: [
+            'Het PMO bepaalt vaak hoe jij wordt gemeten: welke kengetallen, welk sjabloon, wat “groen” is. Onderhandel dat vroeg en niet na de eerste rode status.\n\nAssurance is een onafhankelijke controle dat het project doet wat het zegt; ook jouw tools moeten die controle kunnen doorstaan.',
+          ],
+          why: [
+            'Wie meet, bepaalt wat telt. Een maatstaf die je pas na een rode status leert kennen, voelt als een nieuwe regel midden in het spel, en dan krijg je discussie in plaats van sturing.',
+          ],
+          simpler: [
+            'Denk aan een wedstrijd waarvan de scheidsrechter de regels vooraf uitlegt of pas na de eerste fout. Vooraf kun je erop sturen, achteraf krijg je ruzie. Spreek de maatstaf af voor het fluitsignaal.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'vendor',
+          title: 'Leveranciersrisico',
+          teach: [
+            'Leveranciersrisico (vendor risk): tools veranderen, worden samengevoegd of verdwijnen. Een voorbeeld, volgens Microsoft zelf: Project for the web is in 2025 uitgefaseerd en de gebruikers zijn naar Planner gestuurd; Project Online volgde in 2026.\n\nLeg je plan dus niet vast aan één product zonder plan B. Schrijf op welke functie je nodig hebt en wanneer je zou verhuizen; dat is goedkoper dan een noodverhuizing.',
+          ],
+          why: [
+            'Een leverancier beslist over zijn producten, niet de klant en niet jij. Wordt een product uitgefaseerd, dan moet iedereen die ervan afhangt verhuizen op een moment dat hij niet koos.',
+          ],
+          simpler: [
+            'Denk aan een huurhuis. De huisbaas kan de woning verkopen, en dan moet je weg. Wie weet wat hij in een huis nodig heeft en welke andere woningen passen, verhuist rustig.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'change',
+          title: 'Technische wijzigingen bereiken je',
+          teach: [
+            'In technische bedrijven verschuift een technische wijziging (engineering change) in het PLM-systeem jouw plan: een nieuwe tekeningrevisie of een ander onderdeel betekent andere levertijden en extra werk. Vraag hoe wijzigingen jou bereiken: wie meldt ze, met welke doorlooptijd, en waar kun je je abonneren?\n\nZonder die route hoor je het pas als de monteur het merkt.',
+          ],
+          why: [
+            'Een ontwerpwijziging begint bij de ontwerper en bereikt de planning alleen als iemand de schakel legt. Zonder vaste route ontdek je haar pas wanneer onderdelen niet passen of niet leverbaar zijn.',
+          ],
+          simpler: [
+            'Denk aan een kok die het recept halverwege verandert zonder de inkoper te bellen. De inkoper bestelt nog de oude ingrediënten. Pas aan tafel blijkt het mis. Een afgesproken route voorkomt dat.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'questions',
+          title: 'Vragen per rol',
+          teach: [
+            'De geloofwaardige vragen per rol. Aan de controller: welke uren en kosten tellen officieel en wanneer is het afsluitmoment? Aan het PMO: wat betekent “groen” hier, en wat gebeurt er bij rood? Aan de IT-eigenaar: wat verandert er in de komende maanden aan de systemen, en wat kost een koppeling?\n\nZo laat je zien dat je het landschap begrijpt en niet alleen je eigen bord.',
+          ],
+          why: [
+            'Elke rol bewaakt één deel van het landschap en kent daar het antwoord op. Een vraag aan de verkeerde persoon geeft een gok of een doorverwijzing; een goed gerichte vraag laat zien dat je weet wie wat beheert.',
+          ],
+          simpler: [
+            'Denk aan een verhuizing: de makelaar vraag je naar de prijs, de aannemer naar de verbouwing en de buurman naar de buurt. Wie dezelfde vraag aan alle drie stelt, krijgt drie halve antwoorden.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'example',
+          title: 'Een systeem dat wordt vervangen',
+          example: {
+            kind: 'faded',
+            text: 'Je project bij een netbeheerder loopt van week 1 tot en met week 26. De IT-eigenaar meldt dat het portfoliosysteem aan het begin van week 15 wordt vervangen. Het PMO zegt: “Daar merk jij niets van.” Je rapporteert wekelijks vanuit het oude systeem en je plan hangt aan een koppeling met het ERP.',
+            ask: 'Welke risico’s zie je voor het project en welke vragen stel je?',
+            reveal: 'Twaalf van de zesentwintig weken lopen op het nieuwe systeem. Risico’s: de koppeling met het ERP werkt niet meer, historische gegevens en definities verschuiven, en de rapportage valt rond de overgang weg. Vragen: wie is de data-eigenaar van mijn gegevens bij de migratie, worden mijn projectcodes en baselines overgenomen, welke datum is het afsluitmoment rond de overstap, en wat is het plan B voor de rapportage? Leg ze vast in je risicolijst met een eigenaar bij de klant en vraag een testrapportage vóór week 15.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Je project bij een netbeheerder loopt van week 1 tot en met week 26. De IT-eigenaar meldt dat het portfoliosysteem aan het begin van week 15 wordt vervangen. Het PMO zegt: “Daar merk jij niets van.” Je rapporteert wekelijks vanuit het oude systeem en je plan hangt aan een koppeling met het ERP.',
-        ask: 'Welke risico’s zie je voor het project en welke vragen stel je?',
-        reveal: 'Twaalf van de zesentwintig weken lopen op het nieuwe systeem. Risico’s: de koppeling met het ERP werkt niet meer, historische gegevens en definities verschuiven, en de rapportage valt rond de overgang weg. Vragen: wie is de data-eigenaar van mijn gegevens bij de migratie, worden mijn projectcodes en baselines overgenomen, welke datum is het afsluitmoment rond de overstap, en wat is het plan B voor de rapportage? Leg ze vast in je risicolijst met een eigenaar bij de klant en vraag een testrapportage vóór week 15.',
-      },
       said: 'Wat je hoort in projecten: “Die koppeling regelt IT wel, daar hoef jij je niet druk over te maken.”',
       recall: [
         {
           q: 'In week twee van een project merk je dat “klaar” bij de klant in drie systemen anders wordt geteld. Het is nog geen geschil. Waarom zoek je nu al de data-eigenaar?',
-          options: ['Zij betalen de tool en zijn daarom eigenaar van de gegevens', 'Zij kunnen een getal sneller laten verversen in het systeem dan de IT-eigenaar', 'De data-eigenaar bepaalt de definitie en kan een geschil beslechten', 'Het PMO overlegt bij voorkeur met data-eigenaren over de meetmethode'],
+          options: [
+            'Zij betalen de tool en zijn daarom eigenaar van de gegevens',
+            'Zij kunnen een getal sneller laten verversen in het systeem dan de IT-eigenaar',
+            'De data-eigenaar bepaalt de definitie en kan een geschil beslechten',
+            'Het PMO overlegt bij voorkeur met data-eigenaren over de meetmethode',
+          ],
           answer: 'De data-eigenaar bepaalt de definitie en kan een geschil beslechten',
           why: 'Een geschil gaat bijna altijd over de definitie; zoek de eigenaar vóór het geschil en leg de definitie vast. Wie betaalt of ververst, bepaalt niet wat een getal betekent.',
         },
         {
           q: 'Je project van 26 weken gebruikt een planningstool die de leverancier over vier maanden gaat uitfaseren. Wat doe je?',
-          options: ['Wachten op de aankondiging van de leverancier over de opvolger', 'Opschrijven welke functie je nodig hebt en een verhuisdatum plannen', 'Nu al de gegevens naar een spreadsheet halen', 'De sponsor vragen bij de leverancier te lobbyen voor verlenging'],
+          options: [
+            'Wachten op de aankondiging van de leverancier over de opvolger',
+            'Opschrijven welke functie je nodig hebt en een verhuisdatum plannen',
+            'Nu al de gegevens naar een spreadsheet halen',
+            'De sponsor vragen bij de leverancier te lobbyen voor verlenging',
+          ],
           answer: 'Opschrijven welke functie je nodig hebt en een verhuisdatum plannen',
           why: 'Een geplande verhuizing is goedkoper dan een noodverhuizing; leg de benodigde functie en het verhuismoment vast. Wachten of lobbyen laat je plan van één product afhangen.',
         },
         {
           q: 'In een fabriek verschuift een technische wijziging in het PLM regelmatig de levertijd van onderdelen. Wat vraag je om je plan daartegen te beschermen?',
-          options: ['Welke technische wijzigingen vorig jaar zijn doorgevoerd en wat ze kostten', 'Hoe wijzigingen jou bereiken: wie meldt ze, hoe vroeg en waar abonneer je je', 'Wie in het PLM de rechten heeft om een technische wijziging goed te keuren', 'Welke tekeningen al met de leveranciers zijn afgestemd en vastgelegd'],
+          options: [
+            'Welke technische wijzigingen vorig jaar zijn doorgevoerd en wat ze kostten',
+            'Hoe wijzigingen jou bereiken: wie meldt ze, hoe vroeg en waar abonneer je je',
+            'Wie in het PLM de rechten heeft om een technische wijziging goed te keuren',
+            'Welke tekeningen al met de leveranciers zijn afgestemd en vastgelegd',
+          ],
           answer: 'Hoe wijzigingen jou bereiken: wie meldt ze, hoe vroeg en waar abonneer je je',
           why: 'Zonder meldroute hoor je een wijziging pas als de monteur het merkt; vraag wie meldt, met welke doorlooptijd en waar je je abonneert. Geschiedenis, rechten en afstemming zeggen niet hoe wijzigingen jou bereiken.',
         },
@@ -2914,6 +3444,30 @@ export default {
           why: 'Week 15 tot en met 26 is 26 − 15 + 1 = 12 weken.',
           hint: 'Tel vanaf de eerste week op het nieuwe systeem tot en met de laatste projectweek.',
         },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het betekent.',
+          pairs: [
+            ['Data-eigenaar', 'Beslist wat een gegeven betekent'],
+            ['PMO', 'Bepaalt hoe jij wordt gemeten'],
+            ['Assurance', 'Onafhankelijke controle of het project doet wat het zegt'],
+            ['Leveranciersrisico', 'Een tool die verandert of verdwijnt terwijl je ervan afhangt'],
+          ],
+          why: 'Elk begrip hoort bij een eigen rol of risico: de data-eigenaar de betekenis, het PMO de maatstaf, assurance de onafhankelijke controle en leveranciersrisico de afhankelijkheid van een product.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke twee vragen stel je aan de controller? Kies alle juiste antwoorden.',
+          options: [
+            'Wat betekent groen hier, en wat gebeurt er bij rood?',
+            'Welke uren en kosten tellen officieel?',
+            'Wat verandert er de komende maanden aan de systemen?',
+            'Wanneer is het afsluitmoment?',
+            'Wat kost een koppeling?',
+          ],
+          answers: ['Welke uren en kosten tellen officieel?', 'Wanneer is het afsluitmoment?'],
+          why: 'De controller bezit uren en kosten en kent het afsluitmoment. De betekenis van groen hoort bij het PMO, de komende veranderingen en de kosten van een koppeling bij de IT-eigenaar.',
+        },
       ],
       situation: {
         scene: 'Je zit bij een netbeheerder. De IT-eigenaar meldt dat het portfoliosysteem halverwege je project wordt vervangen. Het PMO zegt: “Daar merk jij niets van, wij regelen dat.”',
@@ -2921,17 +3475,32 @@ export default {
         model: '“Fijn dat jullie het regelen. Mag ik drie dingen weten, zodat ik mijn project erop kan voorbereiden? Wordt mijn projectcode overgenomen, wanneer is het afsluitmoment rond de overstap, en kan ik vooraf een testrapport zien? Dan zet ik het als risico in mijn lijst en hoef ik jullie later niet te storen.”',
         rubric: ['Waardeert dat het PMO het regelt', 'Stelt drie concrete vragen', 'Zet het als risico in de eigen lijst'],
         pushback: {
-          lines: ['“Je overdrijft. Bij de vorige overstap merkte niemand er iets van.”', '“We hebben nu geen tijd voor jouw vragen, de planning is vol.”'],
+          lines: [
+            '“Je overdrijft. Bij de vorige overstap merkte niemand er iets van.”',
+            '“We hebben nu geen tijd voor jouw vragen, de planning is vol.”',
+          ],
           model: '“Dan is het mooi als het weer zo gaat. Ik vraag alleen om drie antwoorden op één A4, wanneer het jullie uitkomt, zodat ik het project kan beschermen. Gaat het soepel, dan heeft het ons allebei alleen een kwartier gekost.”',
           rubric: ['Gaat niet in discussie over overdrijven', 'Maakt de vraag klein en flexibel', 'Zet kosten naast mogelijke winst'],
         },
       },
       sayIt: 'Leg in 60 seconden uit welke vragen je als senior stelt aan de controller, het PMO en de IT-eigenaar over het toollandschap.',
       terms: [
-        { term: 'Data-eigenaar', def: 'Persoon of afdeling die beslist wat een gegeven betekent en zorgt dat het klopt.' },
-        { term: 'Leveranciersrisico', def: 'Het risico dat een tool verandert, wordt samengevoegd of verdwijnt terwijl je project ervan afhangt.' },
-        { term: 'Technische wijziging', def: 'Een wijziging in een tekening, onderdeel of ontwerp die planning en levertijden kan verschuiven.' },
-        { term: 'Assurance', def: 'Een onafhankelijke toets die beslissers vertrouwen geeft dat een programma op koers ligt en eerlijk rapporteert.' },
+        {
+          term: 'Data-eigenaar',
+          def: 'Persoon of afdeling die beslist wat een gegeven betekent en zorgt dat het klopt.',
+        },
+        {
+          term: 'Leveranciersrisico',
+          def: 'Het risico dat een tool verandert, wordt samengevoegd of verdwijnt terwijl je project ervan afhangt.',
+        },
+        {
+          term: 'Technische wijziging',
+          def: 'Een wijziging in een tekening, onderdeel of ontwerp die planning en levertijden kan verschuiven.',
+        },
+        {
+          term: 'Assurance',
+          def: 'Een onafhankelijke toets die beslissers vertrouwen geeft dat een programma op koers ligt en eerlijk rapporteert.',
+        },
       ],
     },
   ],

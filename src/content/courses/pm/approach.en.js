@@ -2649,32 +2649,112 @@ export default {
     {
       id: 'pm.approach.systems',
       gist: 'In a large company each system has one job; the system of record has the last word when sources disagree.',
-      pictures: [{ id: 'pm.approach.systems.map', after: 1, alt: 'Table of a large client’s systems and the job of each: ERP, planning, PPM, PLM, ITSM and reporting.' }],
       title: 'A large client’s systems',
       pre: [
         {
           q: 'You want to know how many hours have been booked on your project so far. In which kind of client system do you look?',
-          options: ['The ITSM system, where incidents and changes sit', 'The PLM system, where drawings and parts are managed', 'The ERP system, where hours and costs sit', 'The PPM system, where projects and capacity are shown'],
+          options: [
+            'The ITSM system, where incidents and changes sit',
+            'The PLM system, where drawings and parts are managed',
+            'The ERP system, where hours and costs sit',
+            'The PPM system, where projects and capacity are shown',
+          ],
           answer: 'The ERP system, where hours and costs sit',
           why: 'Booked hours and costs belong in the ERP, under a project number. ITSM, PLM and PPM keep other facts: changes, drawings and the portfolio list.',
         },
       ],
-      teach: [
-        'A large client has many systems, and each has one job. ERP (enterprise resource planning): money, hours and materials, per project number. Planning for large projects: big schedules with many dependencies. PPM (project and portfolio management): which projects exist, what they ask for and who has capacity for them.\n\nThey are families, as with your own tools: learn the job, not the brand name.',
-        'PLM (product lifecycle management): product data such as drawings, parts and engineering changes. ITSM (IT service management): incidents, changes and requests in IT, see the lesson Incident, problem, change. Reporting: tools such as Power BI that show figures from other systems.\n\nIn the sector you often meet Primavera P6 for large schedules, Clarity for PPM and Polarion for requirements and traceability. That is what is common, not what every client has.',
-        'A system of record is the system in which an official fact sits and that counts when sources contradict each other. Hours officially sit in the ERP, a change in the ITSM, a drawing in the PLM.\n\nYour own board is handy for daily work, but it is rarely where a controller or auditor looks. So always ask: “In which system does this figure officially sit?”\n\nIn Measure the client’s systems are your data source: the baseline comes from the system of record, not from your board.',
-        'One project has several keys. The project code or WBS code ties hours and costs in the ERP to your project; the WBS is the breakdown of the work from the lesson Breaking the work down.\n\nIf someone books hours on the wrong code, your project looks cheaper than it is and the bill lands elsewhere. In the first week, ask for your codes and pass them on to the team.',
-        'Which companies use what? Only where a source shows it. According to a Siemens case study, ASML uses Teamcenter for lifecycle management and NX for design. According to SAP, Enexis was preparing for SAP S/4HANA in 2020; according to Enexis itself, ServiceNow is the platform for employee workflows; according to Mendix, Enexis built more than a hundred apps in Mendix, including a project management app linked to SAP.\n\nSuppliers’ sources are advertising: read them as a pointer, not as proof.',
+      parts: [
+        {
+          id: 'jobs',
+          title: 'One system, one job',
+          teach: [
+            'A sponsor asks what your project has cost so far. That is not in your board. A large client has many systems, and each has one job. ERP (enterprise resource planning): money, hours and materials, per project number. Planning for large projects: big schedules with many dependencies. PPM (project and portfolio management): which projects exist, what they ask for and who has capacity for them.\n\nThey are families, as with your own tools: learn the job, not the brand name.',
+            'PLM (product lifecycle management): product data such as drawings, parts and engineering changes. ITSM (IT service management): incidents, changes and requests in IT, such as an outage or a planned adjustment. Reporting: tools such as Power BI that show figures from other systems.',
+          ],
+          why: [
+            'A system is built around one kind of data and one group of users. The controller wants money guarded tightly, the designer wants versions of drawings. One system for everything would suit nobody well.',
+            'Product data changes with versions, IT work runs through requests and approvals, and a report only retrieves. Each kind of data needs its own rules, so it gets its own system.',
+          ],
+          simpler: [
+            'Think of a hospital with a desk for payments, a pharmacy for medicines and an archive for files. You do not ask the pharmacy what a treatment costs. Each counter does one thing.',
+            'Think of a town with a town hall, a library and a fire station. You know which building to go to for your question. In the same way you know which system answers your question at a client.',
+          ],
+          pictures: [
+            {
+              id: 'pm.approach.systems.map',
+              alt: 'Table of a large client’s systems and the job of each: ERP, planning, PPM, PLM, ITSM and reporting.',
+            },
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'record',
+          title: 'The system of record',
+          teach: [
+            'Say your board shows the hours on budget, and the ERP says otherwise. Who is right? A system of record is the system in which an official fact sits and that counts when sources contradict each other. Hours officially sit in the ERP, a change in the ITSM, a drawing in the PLM.',
+            'Your own board is handy for daily work, but it is rarely where a controller or auditor looks. So always ask: “In which system does this figure officially sit?”\n\nIn Measure the client’s systems are your data source: the baseline comes from the system of record, not from your board.',
+          ],
+          why: [
+            'An organisation needs one answer to what a fact is, otherwise each department picks its own truth. The system of record is that answer, appointed in advance.',
+            'A controller looks at what he can check and keep. Anyone can change a board without a trace, so it does not count as official proof.',
+          ],
+          simpler: [
+            'Think of a birth certificate. At home you say you were born on a certain day, but at the town hall only what is in the register counts. The register decides when there is doubt.',
+            'Think of your own notebook of spending next to the bank statement. The notebook is handy on the road, but in a discussion with the tax office you show the statement.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'codes',
+          title: 'Project code and WBS code',
+          teach: [
+            'One project has several keys. The project code or WBS code ties hours and costs in the ERP to your project. The WBS is the breakdown of the work into small pieces (work breakdown structure).\n\nIf someone books hours on the wrong code, your project looks cheaper than it is and the bill lands elsewhere. In the first week, ask for your codes and pass them on to the team.',
+          ],
+          why: [
+            'The ERP counts per code. An hour booked on another code vanishes from your sum and shows up in another, without anyone seeing it.',
+          ],
+          simpler: [
+            'Think of a restaurant where two parties are dining. If the waiter puts a dish on the wrong bill, one bill looks cheaper and the other party pays too much. The code is the table number.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'names',
+          title: 'Who uses what, and sources',
+          teach: [
+            'In the sector you often meet Primavera P6 for large schedules, Clarity for PPM and Polarion for requirements and traceability. That is what is common, not what every client has.',
+            'Which companies use what? Only where a source shows it. According to a Siemens case study, ASML uses Teamcenter for lifecycle management and NX for design. According to SAP, Enexis was preparing for SAP S/4HANA in 2020; according to Enexis itself, ServiceNow is the platform for employee workflows; according to Mendix, Enexis built more than a hundred apps in Mendix, including a project management app linked to SAP.\n\nSuppliers’ sources are advertising: read them as a pointer, not as proof.',
+          ],
+          why: [
+            'A sector often uses the same packages because they are built for the same needs. A particular client may still have chosen differently, so a common package is a question, not an assumption.',
+            'A supplier writes to sell and so leaves out what disappoints. Such a source says what is possible, not what works daily at that client.',
+          ],
+          simpler: [
+            'Think of bicycles in the Netherlands: most people have one, but you do not know whether your neighbour does. You ask him instead of assuming.',
+            'Think of a car dealer’s brochure. It tells you why its cars are good and stays silent about what disappoints. You use it as a pointer and ask an owner how the car really drives.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'example',
+          title: 'One project in four systems',
+          example: {
+            kind: 'worked',
+            text: 'A project at a grid operator: “faster work preparation for low-voltage connections”. You see it in four systems.\n\nIn the ERP it sits under a project number, with planned and booked hours. In the PPM system it is one line in the portfolio list, with status amber and a sponsor. In the ITSM there is a change request for the new checklist in the planning system, scheduled three weeks out. On the team’s task board are the 24 tasks.\n\nFour systems, four answers to four questions: what does it cost, how does it stand in the portfolio, when does something change in production, and who does what today.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A project at a grid operator: “faster work preparation for low-voltage connections”. You see it in four systems.\n\nIn the ERP it sits under a project number, with planned and booked hours. In the PPM system it is one line in the portfolio list, with status amber and a sponsor. In the ITSM there is a change request for the new checklist in the planning system, scheduled three weeks out. On the team’s task board are the 24 tasks.\n\nFour systems, four answers to four questions: what does it cost, how does it stand in the portfolio, when does something change in production, and who does what today.',
-      },
       said: 'What you hear in projects: “That is in the system.” “Which system?”',
       recall: [
         {
           q: 'What is a system of record?',
-          options: ['The system with the last word when sources disagree', 'The system the team uses most during the working day', 'The system the consultant brought along to the client', 'The system with the newest data of the past week'],
+          options: [
+            'The system with the last word when sources disagree',
+            'The system the team uses most during the working day',
+            'The system the consultant brought along to the client',
+            'The system with the newest data of the past week',
+          ],
           answer: 'The system with the last word when sources disagree',
           why: 'When there is disagreement, the system of record counts, not your own board and not the system opened most often or most up to date.',
         },
@@ -2686,15 +2766,52 @@ export default {
         },
         {
           q: 'Someone books hours on the wrong project code. What is the consequence?',
-          options: ['Your project looks cheaper than it is and the costs land elsewhere', 'The hours vanish from the ERP until the controller puts them back', 'The sponsor gets an alert and the hours are moved automatically', 'Nothing, because the ERP converts the hours at the end of the month'],
+          options: [
+            'Your project looks cheaper than it is and the costs land elsewhere',
+            'The hours vanish from the ERP until the controller puts them back',
+            'The sponsor gets an alert and the hours are moved automatically',
+            'Nothing, because the ERP converts the hours at the end of the month',
+          ],
           answer: 'Your project looks cheaper than it is and the costs land elsewhere',
           why: 'The code links hours to a project; a wrong code moves the costs. The ERP does not correct that by itself and does not tell the sponsor.',
         },
         {
           q: 'Why do you read a supplier’s source about a client as a pointer and not as proof?',
-          options: ['Suppliers are not allowed under the rules to name clients', 'A case study describes another client, so it says nothing here', 'Information about a client is valid once the PMO has confirmed it', 'The supplier has an interest: such a source is advertising'],
+          options: [
+            'Suppliers are not allowed under the rules to name clients',
+            'A case study describes another client, so it says nothing here',
+            'Information about a client is valid once the PMO has confirmed it',
+            'The supplier has an interest: such a source is advertising',
+          ],
           answer: 'The supplier has an interest: such a source is advertising',
           why: 'Such a source is advertising: the supplier has an interest in how the client looks, so check it with the client itself.',
+        },
+        {
+          kind: 'all',
+          q: 'Which two facts officially sit in the ERP? Select all that apply.',
+          options: [
+            'A new drawing revision of a part',
+            'The hours people have booked on the project',
+            'A change request for the planning in IT',
+            'The portfolio status of the project',
+            'The costs of the project per project number',
+          ],
+          answers: [
+            'The hours people have booked on the project',
+            'The costs of the project per project number',
+          ],
+          why: 'The ERP keeps money, hours and materials per project number. A drawing revision belongs in the PLM, a change request in the ITSM and the portfolio status in the PPM system.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each system in the example to the question it answers.',
+          pairs: [
+            ['ERP', 'What does it cost?'],
+            ['PPM system', 'How does it stand in the portfolio?'],
+            ['ITSM', 'When does something change in production?'],
+            ['Task board', 'Who does what today?'],
+          ],
+          why: 'Each system has one job: the ERP costs, the PPM system the portfolio position, the ITSM planned changes and the board the daily work.',
         },
       ],
       situation: {
@@ -2703,19 +2820,40 @@ export default {
         model: '“I need a few, by job. Read access to the ERP to see booked hours, to the portfolio system where my project sits, and membership of the team’s task board. Which project numbers do I work with? That means I do not need the rest.”',
         rubric: ['Asks per job instead of everything', 'Names the families he really needs', 'Asks about the project numbers'],
         pushback: {
-          lines: ['“For read access to the ERP you have to fill in a form and your manager has to sign.”', '“That takes a week, and then you still need the conversation with security.”'],
+          lines: [
+            '“For read access to the ERP you have to fill in a form and your manager has to sign.”',
+            '“That takes a week, and then you still need the conversation with security.”',
+          ],
           model: '“Then I start the form today so it runs during the week. Meanwhile I ask a PMO colleague to send me the booked hours as an export so I need not wait. Could you schedule the conversation with security while the form runs?”',
           rubric: ['Accepts the process without complaining', 'Finds a temporary way to carry on', 'Asks for help on a concrete point'],
         },
       },
       sayIt: 'Explain in 60 seconds which kinds of systems a large client has and what a system of record is.',
       terms: [
-        { term: 'System of record', def: 'The system in which an official fact sits and that counts when sources contradict each other.' },
-        { term: 'ERP', def: 'Enterprise resource planning: the system for money, hours and materials, per project number.' },
-        { term: 'PPM', def: 'Project and portfolio management: the system that shows all projects, their demand and the available capacity.' },
-        { term: 'PLM', def: 'Product lifecycle management: the system for drawings, parts and engineering changes.' },
-        { term: 'ITSM', def: 'IT service management: the system for incidents, changes and requests in IT.' },
-        { term: 'Project code', def: 'The code in the ERP under which hours and costs of your project are booked, often a WBS code.' },
+        {
+          term: 'System of record',
+          def: 'The system in which an official fact sits and that counts when sources contradict each other.',
+        },
+        {
+          term: 'ERP',
+          def: 'Enterprise resource planning: the system for money, hours and materials, per project number.',
+        },
+        {
+          term: 'PPM',
+          def: 'Project and portfolio management: the system that shows all projects, their demand and the available capacity.',
+        },
+        {
+          term: 'PLM',
+          def: 'Product lifecycle management: the system for drawings, parts and engineering changes.',
+        },
+        {
+          term: 'ITSM',
+          def: 'IT service management: the system for incidents, changes and requests in IT.',
+        },
+        {
+          term: 'Project code',
+          def: 'The code in the ERP under which hours and costs of your project are booked, often a WBS code.',
+        },
       ],
     },
     {
@@ -2725,27 +2863,107 @@ export default {
       pre: [
         {
           q: 'As an outsider you may look into the client’s systems. What do you ask first?',
-          options: ['Write rights, so you can change cards yourself when the team is slow', 'A board of your own next to the backlog board to keep your own plan', 'Access to the change calendar to schedule your changes straight away', 'Read access and the project code your project sits under'],
+          options: [
+            'Write rights, so you can change cards yourself when the team is slow',
+            'A board of your own next to the backlog board to keep your own plan',
+            'Access to the change calendar to schedule your changes straight away',
+            'Read access and the project code your project sits under',
+          ],
           answer: 'Read access and the project code your project sits under',
           why: 'As a guest you start with reading and with the key that makes your project findable. Write rights, a second board and the change calendar come later or are not needed.',
         },
       ],
-      teach: [
-        'As a guest you do four things. You ask for read access and your project code. You join the team’s backlog board in the style of Jira and read it. You take booked against planned hours from the ERP. And you report what you change on the client’s change calendar.\n\nNo click order: it is about what you read and what you do with it.',
-        'A backlog board contains work items of different kinds: an epic is a large piece of work, a feature part of that, a story a small need of a user and a bug a defect. See the lesson Epics for the large work and User stories for the small.\n\nEach item has a work item state, such as To do, In progress, Blocked and Done; the names differ per team.',
-        'Filter on your epic and read three things: how many items in total, how many done, and what is blocked and why. Four blocked items with the same cause are one problem, not four.\n\nLink an item to your own plan with a shared code in the title or a link. That way you retype nothing: the board is the source for the tasks, your plan for the dates.',
-        'From the ERP you take the booked hours: what people have written down on your project. Put them next to the planned hours and next to how much work is done. If 78% of the hours are booked at 40% done, the budget runs ahead of progress.\n\nNote: booked hours sometimes lag, because people fill them in later, or sit on the wrong code.',
-        'Changes to live systems go through a change calendar at many clients: a place where planned changes and their time slots sit, so two things do not hit production at once. You report your change through their process; the lesson Incident, problem, change explains the words.\n\nPlan your work around their slots, not the other way round.',
+      parts: [
+        {
+          id: 'four',
+          title: 'Four things as a guest',
+          teach: [
+            'You lead an improvement project at a grid operator and get guest access to their systems. As a guest you do four things. You ask for read access and your project code. You join the team’s backlog board and read it. You take booked against planned hours from the ERP. And you report what you change on the client’s change calendar.\n\nNo click order: it is about what you read and what you do with it.',
+          ],
+          why: [
+            'Each of the four gives a different part of the picture: the board says how far the work is, the ERP what it costs and the calendar when something may change. Together they show whether the project adds up.',
+          ],
+          simpler: [
+            'Think of a visitor in a hospital: you report at the desk, look at the board in the hall, ask the nurse how it is going and follow visiting hours. You do not change anything, but you must know where to look.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'items',
+          title: 'Kinds of work items',
+          teach: [
+            'A backlog board contains work items of different kinds: an epic is a large piece of work, a feature part of that, a story a small need of a user and a bug a defect. Say “Faster work preparation” is the epic, with features and stories hanging under it.\n\nEach item has a work item state, such as To do, In progress, Blocked and Done; the names differ per team.',
+          ],
+          why: [
+            'A large piece of work cannot be overseen in one go. Cut into layers, you can follow at each level how far it is and where it is stuck.',
+          ],
+          simpler: [
+            'Think of a book: the book is the epic, a chapter a feature and a paragraph a story. A misprint is a bug. With those layers you know where you are when someone says the book is nearly done.',
+          ],
+          ask: ['r0', 'r6'],
+        },
+        {
+          id: 'read',
+          title: 'Reading the board',
+          teach: [
+            'Filter on your epic and read three things: how many items in total, how many done, and what is blocked and why. Four blocked items with the same cause are one problem, not four.\n\nLink an item to your own plan with a shared code in the title or a link. That way you retype nothing: the board is the source for the tasks, your plan for the dates.',
+          ],
+          why: [
+            'A blockage is a cause, not an item. Remove the cause and all items waiting on it come free at once, whereas four separate fixes only give you work.',
+          ],
+          simpler: [
+            'Think of a traffic jam on the motorway. Four cars stand still because of one broken-down car at the front. You do not call the breakdown service four times, you get that one car out of the way.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'hours',
+          title: 'Booked hours against progress',
+          teach: [
+            'From the ERP you take the booked hours: what people have written down on your project. Put them next to the planned hours and next to how much work is done. If 78% of the hours are booked at 40% done, the budget runs ahead of progress.\n\nNote: booked hours sometimes lag, because people fill them in later, or sit on the wrong code.',
+          ],
+          why: [
+            'Hours and progress come from two sources and should run level. If one runs far ahead of the other, the work costs more than planned or something has not been counted.',
+          ],
+          simpler: [
+            'Think of a fuel gauge and a route map. If three quarters of the fuel is gone and only half the route is driven, something is off: you are driving heavier than you thought, or the gauge runs ahead.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'calendar',
+          title: 'The change calendar',
+          teach: [
+            'Changes to live systems go through a change calendar at many clients: a place where planned changes and their time slots sit, so two things do not hit production at once. You report your change through their process. A change is a planned adjustment to a system that is in use.\n\nPlan your work around their slots, not the other way round.',
+          ],
+          why: [
+            'A live system carries the work of many people. If two changes hit it at once, nobody knows which caused the outage, so one is planned at a time.',
+          ],
+          simpler: [
+            'Think of the planning of roadworks. The council does not close two roads at once when the traffic must go round. Whoever wants to do work reports it and gets a slot.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'example',
+          title: 'An epic, hours and one cause',
+          example: {
+            kind: 'worked',
+            text: 'You lead an improvement project at a grid operator. Your epic on the backlog board has 31 items: 12 done, 15 in progress or to do and 4 blocked. All 4 wait on the same test environment.\n\nIn the ERP, 310 of the 400 planned hours are booked, and you estimate 40% of the work done.\n\nTogether they say: progress (12 of 31, about 39%) matches your estimate, but the hours (78%) run far ahead. One cause, the test environment, holds 4 items back. Remove it and re-plan: that is your message to the sponsor.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'You lead an improvement project at a grid operator. Your epic on the backlog board has 31 items: 12 done, 15 in progress or to do and 4 blocked. All 4 wait on the same test environment.\n\nIn the ERP, 310 of the 400 planned hours are booked, and you estimate 40% of the work done.\n\nTogether they say: progress (12 of 31, about 39%) matches your estimate, but the hours (78%) run far ahead. One cause, the test environment, holds 4 items back. Remove it and re-plan: that is your message to the sponsor.',
-      },
       said: 'What you hear in projects: “It is yellow in Jira, but it runs differently in the ERP.”',
       recall: [
         {
           q: 'On a backlog board the item “Faster job preparation” has 31 items under it. What kind of work item is that?',
-          options: ['An epic: a large piece of work made up of features and stories', 'A story: a small need of a user, written in one sentence', 'A bug: an error that a user has reported and that must be fixed', 'A feature: a part of an epic with a date of its own'],
+          options: [
+            'An epic: a large piece of work made up of features and stories',
+            'A story: a small need of a user, written in one sentence',
+            'A bug: an error that a user has reported and that must be fixed',
+            'A feature: a part of an epic with a date of its own',
+          ],
           answer: 'An epic: a large piece of work made up of features and stories',
           why: 'An epic bundles many smaller items into one large result. A story is small, a bug is an error and a feature is a part of an epic.',
         },
@@ -2759,15 +2977,64 @@ export default {
         },
         {
           q: 'As a guest you read in the ERP that 310 of the 400 planned hours are booked, while the backlog board shows 40% of the work done. What does that say?',
-          options: ['The project is ahead of schedule because so many hours are already booked', 'The hours are ahead of the progress; look for the cause and re-plan', 'The budget is still ample, because the booked hours are below the 400 planned', 'Probably wrong bookings; wait until the controller has corrected the hours'],
+          options: [
+            'The project is ahead of schedule because so many hours are already booked',
+            'The hours are ahead of the progress; look for the cause and re-plan',
+            'The budget is still ample, because the booked hours are below the 400 planned',
+            'Probably wrong bookings; wait until the controller has corrected the hours',
+          ],
           answer: 'The hours are ahead of the progress; look for the cause and re-plan',
           why: '78% of the hours for 40% of the work means the budget is going faster than the work is finishing. Many hours is not progress. Wrong bookings are one possible cause, but you look for the cause and re-plan rather than wait.',
         },
         {
           q: 'Four blocked items wait on the same test environment. How do you read that?',
-          options: ['As four problems that need a solution of their own', 'As one problem with one cause that you can solve', 'As a sign that the team works too slowly and needs reinforcement', 'As four reports that you put to the sponsor separately'],
+          options: [
+            'As four problems that need a solution of their own',
+            'As one problem with one cause that you can solve',
+            'As a sign that the team works too slowly and needs reinforcement',
+            'As four reports that you put to the sponsor separately',
+          ],
           answer: 'As one problem with one cause that you can solve',
           why: 'One cause behind several blockages is the quickest win. Four separate solutions or reports leave the shared cause intact, and slow people are not the problem.',
+        },
+        {
+          kind: 'all',
+          q: 'Which three things do you do as a guest in the client’s systems? Select all that apply.',
+          options: [
+            'You build a board of your own next to the team’s',
+            'You ask for read access and your project code',
+            'You take booked against planned hours from the ERP',
+            'You copy the backlog board to a spreadsheet',
+            'You report your change on the change calendar',
+          ],
+          answers: [
+            'You ask for read access and your project code',
+            'You take booked against planned hours from the ERP',
+            'You report your change on the change calendar',
+          ],
+          why: 'As a guest you read what is there and report what you change. A board of your own or a copy in a spreadsheet makes a second source next to the client’s system.',
+        },
+        {
+          q: 'Next week you want to make a change in a system the client uses daily. What do you do?',
+          options: [
+            'Make the change at the weekend when nobody is at work',
+            'Ask the team whether they mind and then start',
+            'Report the change on the change calendar and agree a free time slot',
+            'Make the change first and report it if an outage comes',
+          ],
+          answer: 'Report the change on the change calendar and agree a free time slot',
+          why: 'The calendar makes sure two changes do not hit production at once. You plan around their time slots and report through their process, also outside working hours.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each kind of work item to what it is.',
+          pairs: [
+            ['Epic', 'A large piece of work'],
+            ['Feature', 'A part of an epic'],
+            ['Story', 'A small need of a user'],
+            ['Bug', 'A defect'],
+          ],
+          why: 'The layers run from large to small: an epic contains features, a feature stories, and a bug is a defect that must be fixed.',
         },
       ],
       situation: {
@@ -2776,18 +3043,36 @@ export default {
         model: '“Fine, that is clear. I only read along and filter on my epic. If I miss an item or see a blockage, I email you instead of changing it myself. May I go through what is blocked with you for five minutes every Friday? Then you need not guess what I need.”',
         rubric: ['Accepts the guest’s boundary', 'Says how he still gets his information', 'Proposes a small fixed conversation'],
         pushback: {
-          lines: ['“Next you start about our way of working and make it complicated.”', '“I have no time for a weekly conversation.”'],
+          lines: [
+            '“Next you start about our way of working and make it complicated.”',
+            '“I have no time for a weekly conversation.”',
+          ],
           model: '“I am not starting on your way of working; I only want to know what is blocked. Five minutes a week, or an email if that is easier. Everything I need from you fits on one line per item.”',
           rubric: ['Reassures about the way of working', 'Makes the request small', 'Offers a lighter alternative'],
         },
       },
       sayIt: 'Explain in 60 seconds what you do as a guest in a client’s systems and what you read from them.',
       terms: [
-        { term: 'Work item', def: 'One piece of work on a backlog board, such as an epic, feature, story or bug.' },
-        { term: 'Epic', def: 'A large piece of work made up of several features and stories.' },
-        { term: 'Work item state', def: 'Where an item stands in its course, such as To do, In progress, Blocked or Done.' },
-        { term: 'Booked hours', def: 'The hours people have written on a project code, found in the ERP.' },
-        { term: 'Change calendar', def: 'The overview of planned changes to live systems and their time slots.' },
+        {
+          term: 'Work item',
+          def: 'One piece of work on a backlog board, such as an epic, feature, story or bug.',
+        },
+        {
+          term: 'Epic',
+          def: 'A large piece of work made up of several features and stories.',
+        },
+        {
+          term: 'Work item state',
+          def: 'Where an item stands in its course, such as To do, In progress, Blocked or Done.',
+        },
+        {
+          term: 'Booked hours',
+          def: 'The hours people have written on a project code, found in the ERP.',
+        },
+        {
+          term: 'Change calendar',
+          def: 'The overview of planned changes to live systems and their time slots.',
+        },
       ],
     },
     {
@@ -2797,29 +3082,101 @@ export default {
       pre: [
         {
           q: 'Your board says green, the PMO report says red and the steering group meets the day after tomorrow. What do you do first?',
-          options: ['Find out which system each figure comes from and how it is counted there', 'Adopt the PMO report and adjust your board to it to avoid discussion', 'Ask the sponsor which of the two figures he believes', 'Wait a week until the report has refreshed again and then compare once more'],
+          options: [
+            'Find out which system each figure comes from and how it is counted there',
+            'Adopt the PMO report and adjust your board to it to avoid discussion',
+            'Ask the sponsor which of the two figures he believes',
+            'Wait a week until the report has refreshed again and then compare once more',
+          ],
           answer: 'Find out which system each figure comes from and how it is counted there',
           why: 'First find out why they differ: source, moment and definition. Only then do you decide which figure counts officially; adopting red or choosing on belief does not answer that.',
         },
       ],
-      teach: [
-        'Distinguish your working tool from the system of record. The board is for the team’s daily work; the client’s system keeps the official figures, such as hours, costs and portfolio status.\n\nOne rule: a fact has one home. The other system shows it, receives it through a link or export, or is updated according to an agreement.',
-        'Prevent double entry: typing the same figure twice. It costs hours and gives differences. Establish which system is the source, who feeds it and what the cut-off is: the date on which the figures for reporting are fixed.\n\nAlways update the PMO tool before that moment, not after, otherwise your project is wrong for a month.',
-        'Is the PMO tool mandatory? Sometimes budget release or reporting depends on it, and then you comply, with the minimum of fields. Ask whether you can get an export of the template that you can fill from your board.\n\nThat way your working tool stays for the team and you meet the requirement without the team working in two systems.',
-        'Power BI appears here only as a source you read, not as something you design. Read a report well: which page, which filter, which date? Then trace each figure back: which system does it come from, what is the refresh time, the last time the data was loaded, and what is the metric definition: what counts as done, which hours count?\n\nA dashboard shows what someone feeds it; how to design one belongs to the Performance subject.',
-        'The exception: your board says green and the PMO report says red. There are three common causes. The report has not been refreshed. The report counts “done” differently from you. Hours were booked on another code.\n\nCheck them in that order, cheapest first. More on the data side is in the lesson Why two reports disagree in the module IT fundamentals in Engineering.',
+      parts: [
+        {
+          id: 'home',
+          title: 'One home for every fact',
+          teach: [
+            'Your board says 18 of 20 tasks are done, the client’s system counts differently. Distinguish your working tool from the system of record. The board is for the team’s daily work; the client’s system keeps the official figures, such as hours, costs and portfolio status.\n\nOne rule: a fact has one home. The other system shows it, receives it through a link or export, or is updated according to an agreement.',
+          ],
+          why: [
+            'If a fact sits in two places, it is updated at two moments and they drift apart. A fixed home gives one source, and every other system points to it.',
+          ],
+          simpler: [
+            'Think of the passport. Your address officially sits in the population register, not on every card you carry. The rest shows it or points to it. If you move, you change one place.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'double',
+          title: 'Preventing double entry',
+          teach: [
+            'Prevent double entry: typing the same figure twice. It costs hours and gives differences. Establish which system is the source, who feeds it and what the cut-off is: the date on which the figures for reporting are fixed.\n\nAlways update the PMO tool before that moment, not after, otherwise your project is wrong for a month.',
+            'Is the PMO tool mandatory? Sometimes budget release or reporting depends on it, and then you comply, with the minimum of fields. Ask whether you can get an export of the template that you can fill from your board.\n\nThat way your working tool stays for the team and you meet the requirement without the team working in two systems.',
+          ],
+          why: [
+            'Each retyping is a chance of a typo and a moment when one system lags behind. One source, one feeder and a fixed cut-off remove those chances.',
+            'A mandatory tool is the client’s requirement, not your choice. The aim is to meet it with as little extra work as possible, so the team keeps using its own board.',
+          ],
+          simpler: [
+            'Think of a family that puts the shopping on the fridge list and then copies it into an app. Each retyping costs time and sometimes you forget something. Agree which list counts.',
+            'Think of a tax form when you already keep books. You fill in the compulsory boxes from your books, instead of working everything out again.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'report',
+          title: 'Reading a report',
+          teach: [
+            'Power BI appears here only as a source you read, not as something you design. Read a report well: which page, which filter, which date? A dashboard shows what someone feeds it.',
+            'Trace each figure back. Which system does it come from? What is the refresh time, the last time the data was loaded? And what is the metric definition: what counts as done, which hours count?',
+          ],
+          why: [
+            'A report is a view of data at a certain moment, with a certain filter. Whoever does not know those two reads a figure without knowing what it is about.',
+            'The same figure may come from another system, be from another day or use another counting rule. Only when you know those three can you talk about the content instead of the figure.',
+          ],
+          simpler: [
+            'Think of a photo in the newspaper. You ask where it was taken, when and what lies outside the frame. Without that you read the photo wrongly. A report is such a photo of the data.',
+            'Think of two people who talk about an hour, one meaning working hours and the other billable hours. They seem to disagree about the figure, but they count differently. First the definition, then the figure.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'mismatch',
+          title: 'Board green, report red',
+          teach: [
+            'The exception: your board says green and the PMO report says red. There are three common causes. The report has not been refreshed. The report counts “done” differently from you. Hours were booked on another code.\n\nCheck them in that order, cheapest first.',
+          ],
+          why: [
+            'The refresh time you check in a minute, a definition needs a conversation and tracing a booking costs hours. Start with what can be ruled out fastest, and you often need not look at the rest.',
+          ],
+          simpler: [
+            'Think of a lamp that does not light. First you check whether the plug is in, then whether the bulb is broken, and only then do you pull the wiring out of the wall. You start with what is cheapest to check.',
+          ],
+          ask: ['r3', 'r6'],
+        },
+        {
+          id: 'example',
+          title: 'Difference between board and report',
+          example: {
+            kind: 'faded',
+            text: 'Your board says your project is green: 18 of 20 tasks are done. The PMO report, in Power BI, says red: 60% done and hours 15% over plan. The report refreshes every Monday morning and you read it on Thursday. The report counts a task as done only after acceptance by the client. Since last week two colleagues from another project have been booking their hours on your project’s code.',
+            ask: 'Which three causes can explain the difference, and how do you check them?',
+            reveal: 'Refresh time: the report is three days old, so tasks of this week are not in it; check the date of the last refresh. Definition: you count “done” at completion, the report after acceptance; show how many of the 18 still await acceptance. Code: two colleagues of another project book on your code, so your hours look too high; ask for the bookings of the past weeks. None of the three is anyone’s mistake; they are three differences in source, moment and definition. Record them and agree which figure counts officially.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Your board says your project is green: 18 of 20 tasks are done. The PMO report, in Power BI, says red: 60% done and hours 15% over plan. The report refreshes every Monday morning and you read it on Thursday. The report counts a task as done only after acceptance by the client. Since last week two colleagues from another project have been booking their hours on your project’s code.',
-        ask: 'Which three causes can explain the difference, and how do you check them?',
-        reveal: 'Refresh time: the report is three days old, so tasks of this week are not in it; check the date of the last refresh. Definition: you count “done” at completion, the report after acceptance; show how many of the 18 still await acceptance. Code: two colleagues of another project book on your code, so your hours look too high; ask for the bookings of the past weeks. None of the three is anyone’s mistake; they are three differences in source, moment and definition. Record them and agree which figure counts officially.',
-      },
       said: 'What you hear in projects: “My board says green, that report is wrong.”',
       recall: [
         {
           q: 'Four team leaders retype their figures from the board into the PMO system every month. What is the first step to remove that double entry?',
-          options: ['Abolish the board and have the team work in the PMO system', 'Add an extra check in which two people compare the entry', 'Ask the PMO to take over the figures from the board from now on', 'Determine which system is the source, who feeds it and what the cut-off is'],
+          options: [
+            'Abolish the board and have the team work in the PMO system',
+            'Add an extra check in which two people compare the entry',
+            'Ask the PMO to take over the figures from the board from now on',
+            'Determine which system is the source, who feeds it and what the cut-off is',
+          ],
           answer: 'Determine which system is the source, who feeds it and what the cut-off is',
           why: 'Each fact gets one home; for that you fix source, feeding and cut-off. Abolishing the board or checking just moves the problem, and the PMO cannot take over figures without an agreement.',
         },
@@ -2833,35 +3190,106 @@ export default {
         },
         {
           q: 'You open a PMO Power BI report in which your project is red. Which question do you ask first about the figure?',
-          options: ['Who built the report and in which tool was it made?', 'Which system is it from, when was it refreshed and what counts?', 'Which colours and thresholds does the report use for green and red?', 'Who owns the report and who can change it?'],
+          options: [
+            'Who built the report and in which tool was it made?',
+            'Which system is it from, when was it refreshed and what counts?',
+            'Which colours and thresholds does the report use for green and red?',
+            'Who owns the report and who can change it?',
+          ],
           answer: 'Which system is it from, when was it refreshed and what counts?',
           why: 'You read the report as a source, so you trace each figure to its origin, refresh time and definition. Builder, colour thresholds and owner are useful facts, but do not explain why the figure is red.',
         },
         {
           q: 'Board and report differ: 18 of 20 tasks done against 60% in the report. You want to rule out the cheapest explanation first. Which is it?',
-          options: ['Whether the report counts “done” differently from your board', 'Whether hours were booked on another project code', 'The refresh time of the report: how old is the data?', 'Whether tasks on the board were ticked off as done by mistake'],
+          options: [
+            'Whether the report counts “done” differently from your board',
+            'Whether hours were booked on another project code',
+            'The refresh time of the report: how old is the data?',
+            'Whether tasks on the board were ticked off as done by mistake',
+          ],
           answer: 'The refresh time of the report: how old is the data?',
           why: 'An outdated report is the simplest cause and costs one glance; the definition of done and the project code follow. You check your own ticking errors only when the other three give no explanation.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each concept to what it means.',
+          pairs: [
+            ['Working tool', 'The tool in which the team works daily, such as the board'],
+            ['Double entry', 'Typing the same figure twice'],
+            ['Cut-off', 'The date on which the figures for reporting are fixed'],
+            ['System of record', 'Where the official figure sits'],
+          ],
+          why: 'The board is your working tool, the system of record keeps the official figure, double entry is the retyping in between and the cut-off decides when the figures are fixed.',
+        },
+        {
+          q: 'Your board says 18 of 20 tasks are done, but the client’s system counts it differently. Which one counts as official?',
+          options: [
+            'The team’s board, because it is the most current',
+            'The average of the board and the client’s system',
+            'The board, as long as the team agrees about the tasks',
+            'The system of record, because it keeps the official figures',
+          ],
+          answer: 'The system of record, because it keeps the official figures',
+          why: 'The system of record keeps the official figures and has the last word when sources differ. Your board stays your working tool for daily work.',
+        },
+        {
+          kind: 'all',
+          q: 'Your board says green and the PMO report red. Which three causes are common? Select all that apply.',
+          options: [
+            'The board has too few cards',
+            'The report has not been refreshed',
+            'The report counts done differently from you',
+            'Hours were booked on another code',
+            'The PMO made the report wrong on purpose',
+          ],
+          answers: [
+            'The report has not been refreshed',
+            'The report counts done differently from you',
+            'Hours were booked on another code',
+          ],
+          why: 'The common explanations are the refresh time, the definition of done and another booking code. Intent or too few cards come up only later.',
         },
       ],
       situation: {
         scene: 'You are at a grid operator. The PMO employee says: “Your project is red in our report. You must update it in our tool, today.” On your board everything is green and the team has no time for double work.',
         ask: 'What do you say?',
         model: '“I will update it today, that is sensible. But I also want to know why our pictures differ: I think your report only counts a task as done after acceptance. Can we put the definitions side by side? Then I can make an export for your template from our board, and the team need not enter things twice.”',
-        rubric: ['Meets today’s requirement', 'Looks for the cause of the difference in the definition', 'Proposes an export against double work'],
+        rubric: [
+          'Meets today’s requirement',
+          'Looks for the cause of the difference in the definition',
+          'Proposes an export against double work',
+        ],
         pushback: {
-          lines: ['“We did not invent our definition for you. You must adapt.”', '“Making an export costs me time I do not have.”'],
+          lines: [
+            '“We did not invent our definition for you. You must adapt.”',
+            '“Making an export costs me time I do not have.”',
+          ],
           model: '“I adapt, that is not the question. I only want to know exactly when you count a task as done, so my figure measures the same thing. I make the export myself; I only need your field names. That saves you the retyping every week.”',
           rubric: ['Adapts without fighting', 'Takes the work of the export on himself', 'Asks only for the field names'],
         },
       },
       sayIt: 'Explain in 60 seconds what lives in your working tool and what in the system of record, and how you find out a difference between two reports.',
       terms: [
-        { term: 'Working tool', def: 'The tool in which the team works daily, such as the board; not necessarily the system of record.' },
-        { term: 'Double entry', def: 'Typing the same figure into two systems, which costs hours and produces differences.' },
-        { term: 'Cut-off', def: 'The date on which the figures for reporting are fixed.' },
-        { term: 'Refresh time', def: 'The moment a report or data warehouse last received new data.' },
-        { term: 'Metric definition', def: 'The agreement on what exactly a figure counts, such as what “done” is or which hours count.' },
+        {
+          term: 'Working tool',
+          def: 'The tool in which the team works daily, such as the board; not necessarily the system of record.',
+        },
+        {
+          term: 'Double entry',
+          def: 'Typing the same figure into two systems, which costs hours and produces differences.',
+        },
+        {
+          term: 'Cut-off',
+          def: 'The date on which the figures for reporting are fixed.',
+        },
+        {
+          term: 'Refresh time',
+          def: 'The moment a report or data warehouse last received new data.',
+        },
+        {
+          term: 'Metric definition',
+          def: 'The agreement on what exactly a figure counts, such as what “done” is or which hours count.',
+        },
       ],
     },
     {
@@ -2871,41 +3299,131 @@ export default {
       pre: [
         {
           q: 'Two client managers quote a different figure for “hours on project X” from the same report. The steering group meets the day after tomorrow. What helps most to resolve this?',
-          options: ['Find out who the data owner is and who sets the definition', 'Have the report rebuilt with a shared filter setting for both managers', 'Have the figure confirmed by the person who built the report', 'Put the two figures side by side in the report with an explanation'],
+          options: [
+            'Find out who the data owner is and who sets the definition',
+            'Have the report rebuilt with a shared filter setting for both managers',
+            'Have the figure confirmed by the person who built the report',
+            'Put the two figures side by side in the report with an explanation',
+          ],
           answer: 'Find out who the data owner is and who sets the definition',
           why: 'A dispute over a figure is almost always about the definition; whoever owns it decides. Rebuilding, asking the builder or showing both figures leaves the definition untouched.',
         },
       ],
-      teach: [
-        'What a senior weighs: who is the data owner? It differs per kind of data: the controller owns hours and costs, the IT owner the system, a business manager the definitions. A dispute about a figure is almost always about the definition.\n\nFind the owner before the dispute arises, and write the definition where everybody can see it.',
-        'The PMO often decides how you are measured: which indicators, which template, what “green” is. Negotiate that early and not after the first red status. How the PMO and independent review work together is in the lesson Independent assurance and the PMO.\n\nAssurance is that independent check that the project does what it says; your tools must be able to withstand it too.',
-        'Vendor risk: tools change, merge or disappear. An example, according to Microsoft itself: Project for the web was retired in 2025 and its users were sent to Planner; Project Online followed in 2026.\n\nSo do not tie your plan to one product without a plan B. Write down which function you need and when you would move; that is cheaper than an emergency move.',
-        'In technical companies an engineering change in the PLM system shifts your plan: a new drawing revision or a different part means other lead times and extra work. Ask how changes reach you: who reports them, with what lead time, and where can you subscribe?\n\nWithout that route you hear about it only when the fitter notices.',
-        'The credible questions per role. To the controller: which hours and costs count officially and when is the cut-off? To the PMO: what does “green” mean here, and what happens at red? To the IT owner: what changes in the systems over the coming months, and what does an integration cost?\n\nThat shows you understand the landscape and not only your own board.',
+      parts: [
+        {
+          id: 'owner',
+          title: 'The data owner',
+          teach: [
+            'Say at the client “done” is counted differently in three systems. What a senior weighs: who is the data owner? It differs per kind of data: the controller owns hours and costs, the IT owner the system, a business manager the definitions. A dispute about a figure is almost always about the definition.\n\nFind the owner before the dispute arises, and write the definition where everybody can see it.',
+          ],
+          why: [
+            'Whoever owns a piece of data may decide what it means. If that is not said in advance, a dispute is settled by whoever shouts loudest and not by whoever is responsible.',
+          ],
+          simpler: [
+            'Think of a club treasury with a treasurer. Whoever wants to know what membership fee means asks him, not the members who each have their own idea. He has the last word.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'pmo',
+          title: 'The PMO and assurance',
+          teach: [
+            'The PMO often decides how you are measured: which indicators, which template, what “green” is. Negotiate that early and not after the first red status.\n\nAssurance is an independent check that the project does what it says; your tools must be able to withstand it too.',
+          ],
+          why: [
+            'Whoever measures decides what counts. A measure you learn only after a red status feels like a new rule in the middle of the game, and then you get discussion instead of steering.',
+          ],
+          simpler: [
+            'Think of a match where the referee explains the rules beforehand or only after the first foul. Beforehand you can steer by them, afterwards you get a row. Agree the measure before the whistle.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'vendor',
+          title: 'Vendor risk',
+          teach: [
+            'Vendor risk: tools change, merge or disappear. An example, according to Microsoft itself: Project for the web was retired in 2025 and its users were sent to Planner; Project Online followed in 2026.\n\nSo do not tie your plan to one product without a plan B. Write down which function you need and when you would move; that is cheaper than an emergency move.',
+          ],
+          why: [
+            'A vendor decides about its products, not the client and not you. If a product is retired, everyone who depends on it must move at a moment they did not choose.',
+          ],
+          simpler: [
+            'Think of a rented house. The landlord can sell the home, and then you must leave. Whoever knows what he needs in a house and which other homes fit moves calmly.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'change',
+          title: 'Engineering changes reach you',
+          teach: [
+            'In technical companies an engineering change in the PLM system shifts your plan: a new drawing revision or a different part means other lead times and extra work. Ask how changes reach you: who reports them, with what lead time, and where can you subscribe?\n\nWithout that route you hear about it only when the fitter notices.',
+          ],
+          why: [
+            'A design change starts with the designer and reaches the planning only if somebody makes the link. Without a fixed route you find out only when parts do not fit or cannot be delivered.',
+          ],
+          simpler: [
+            'Think of a cook who changes the recipe halfway without phoning the buyer. The buyer still orders the old ingredients. Only at the table does it go wrong. An agreed route prevents that.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'questions',
+          title: 'Questions per role',
+          teach: [
+            'The credible questions per role. To the controller: which hours and costs count officially and when is the cut-off? To the PMO: what does “green” mean here, and what happens at red? To the IT owner: what changes in the systems over the coming months, and what does an integration cost?\n\nThat shows you understand the landscape and not only your own board.',
+          ],
+          why: [
+            'Each role guards one part of the landscape and knows the answer there. A question to the wrong person gets a guess or a referral; a well aimed question shows you know who manages what.',
+          ],
+          simpler: [
+            'Think of a house move: you ask the estate agent about the price, the builder about the renovation and the neighbour about the area. Whoever asks all three the same question gets three half answers.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'example',
+          title: 'A system that gets replaced',
+          example: {
+            kind: 'faded',
+            text: 'Your project at a grid operator runs from week 1 through week 26. The IT owner announces that the portfolio system will be replaced at the start of week 15. The PMO says: “You will not notice a thing.” You report weekly from the old system and your plan depends on a link with the ERP.',
+            ask: 'Which risks do you see for the project and which questions do you ask?',
+            reveal: 'Twelve of the twenty-six weeks run on the new system. Risks: the link with the ERP stops working, historical data and definitions shift, and reporting drops out around the switch. Questions: who is the data owner of my data during the migration, are my project codes and baselines carried over, what date is the cut-off around the switch, and what is plan B for reporting? Put them in your risk list with an owner at the client and ask for a test report before week 15.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Your project at a grid operator runs from week 1 through week 26. The IT owner announces that the portfolio system will be replaced at the start of week 15. The PMO says: “You will not notice a thing.” You report weekly from the old system and your plan depends on a link with the ERP.',
-        ask: 'Which risks do you see for the project and which questions do you ask?',
-        reveal: 'Twelve of the twenty-six weeks run on the new system. Risks: the link with the ERP stops working, historical data and definitions shift, and reporting drops out around the switch. Questions: who is the data owner of my data during the migration, are my project codes and baselines carried over, what date is the cut-off around the switch, and what is plan B for reporting? Put them in your risk list with an owner at the client and ask for a test report before week 15.',
-      },
       said: 'What you hear in projects: “IT will sort out that link, you need not worry about it.”',
       recall: [
         {
           q: 'In week two of a project you notice that “done” is counted differently in three client systems. It is not yet a dispute. Why do you look for the data owner now?',
-          options: ['They pay for the tool and therefore decide about the data', 'They can make the report refresh faster than IT can', 'The data owner sets the definition and can settle a dispute', 'The PMO talks to data owners first about the measuring method'],
+          options: [
+            'They pay for the tool and therefore decide about the data',
+            'They can make the report refresh faster than IT can',
+            'The data owner sets the definition and can settle a dispute',
+            'The PMO talks to data owners first about the measuring method',
+          ],
           answer: 'The data owner sets the definition and can settle a dispute',
           why: 'A dispute is almost always about the definition; find the owner before the dispute and record the definition. Whoever pays or refreshes does not decide what a figure means.',
         },
         {
           q: 'Your 26-week project uses a scheduling tool the supplier will retire in four months. What do you do?',
-          options: ['Wait for the supplier’s announcement about the successor', 'Write down the function you need and plan a date to move', 'Move the data to a spreadsheet already now', 'Ask the sponsor to lobby the supplier for an extension'],
+          options: [
+            'Wait for the supplier’s announcement about the successor',
+            'Write down the function you need and plan a date to move',
+            'Move the data to a spreadsheet already now',
+            'Ask the sponsor to lobby the supplier for an extension',
+          ],
           answer: 'Write down the function you need and plan a date to move',
           why: 'A planned move is cheaper than an emergency move; fix the function you need and the moving date. Waiting or lobbying leaves your plan hanging on one product.',
         },
         {
           q: 'In a factory an engineering change in the PLM regularly shifts the lead time of parts. What do you ask to protect your plan against that?',
-          options: ['Which engineering changes were made last year and what they cost', 'How changes reach you: who reports them, how early, and where you subscribe', 'Who has the rights in the PLM to approve a change of revision', 'Which drawings have already been agreed with suppliers'],
+          options: [
+            'Which engineering changes were made last year and what they cost',
+            'How changes reach you: who reports them, how early, and where you subscribe',
+            'Who has the rights in the PLM to approve a change of revision',
+            'Which drawings have already been agreed with suppliers',
+          ],
           answer: 'How changes reach you: who reports them, how early, and where you subscribe',
           why: 'Without a reporting route you only hear about a change when the fitter notices; ask who reports, with what lead time and where you subscribe. History, rights and agreement do not say how changes reach you.',
         },
@@ -2917,6 +3435,30 @@ export default {
           why: 'Weeks 15 through 26 is 26 − 15 + 1 = 12 weeks.',
           hint: 'Count from the first week on the new system through the last project week.',
         },
+        {
+          kind: 'match',
+          q: 'Match each concept to what it means.',
+          pairs: [
+            ['Data owner', 'Decides what a piece of data means'],
+            ['PMO', 'Decides how you are measured'],
+            ['Assurance', 'Independent check of whether the project does what it says'],
+            ['Vendor risk', 'A tool that changes or disappears while you depend on it'],
+          ],
+          why: 'Each concept belongs to a role or risk of its own: the data owner the meaning, the PMO the measure, assurance the independent check and vendor risk the dependence on a product.',
+        },
+        {
+          kind: 'all',
+          q: 'Which two questions do you ask the controller? Select all that apply.',
+          options: [
+            'What does green mean here, and what happens at red?',
+            'Which hours and costs count officially?',
+            'What changes in the systems over the coming months?',
+            'When is the cut-off?',
+            'What does an integration cost?',
+          ],
+          answers: ['Which hours and costs count officially?', 'When is the cut-off?'],
+          why: 'The controller owns hours and costs and knows the cut-off. The meaning of green belongs to the PMO, the coming changes and the cost of an integration to the IT owner.',
+        },
       ],
       situation: {
         scene: 'You are at a grid operator. The IT owner announces that the portfolio system will be replaced halfway through your project. The PMO says: “You will not notice a thing, we will take care of it.”',
@@ -2924,17 +3466,32 @@ export default {
         model: '“Good that you are taking care of it. May I know three things so I can prepare my project for it? Will my project code be carried over, when is the cut-off around the switch, and can I see a test report beforehand? Then I put it in my list as a risk and need not disturb you later.”',
         rubric: ['Appreciates that the PMO is handling it', 'Asks three concrete questions', 'Puts it as a risk in his own list'],
         pushback: {
-          lines: ['“You are exaggerating. At the last switch nobody noticed anything.”', '“We have no time for your questions now, the schedule is full.”'],
+          lines: [
+            '“You are exaggerating. At the last switch nobody noticed anything.”',
+            '“We have no time for your questions now, the schedule is full.”',
+          ],
           model: '“Then it is good if it goes like that again. I only ask for three answers on one A4, whenever it suits you, so I can protect the project. If it goes smoothly, it has cost us both only a quarter of an hour.”',
           rubric: ['Does not argue about exaggerating', 'Makes the request small and flexible', 'Sets cost against possible gain'],
         },
       },
       sayIt: 'Explain in 60 seconds which questions you ask as a senior of the controller, the PMO and the IT owner about the tool landscape.',
       terms: [
-        { term: 'Data owner', def: 'Person or department that decides what a piece of data means and makes sure it is right.' },
-        { term: 'Vendor risk', def: 'The risk that a tool changes, merges or disappears while your project depends on it.' },
-        { term: 'Engineering change', def: 'A change in a drawing, part or design that can shift planning and lead times.' },
-        { term: 'Assurance', def: 'An independent check that gives decision makers confidence a programme is on track and reports honestly.' },
+        {
+          term: 'Data owner',
+          def: 'Person or department that decides what a piece of data means and makes sure it is right.',
+        },
+        {
+          term: 'Vendor risk',
+          def: 'The risk that a tool changes, merges or disappears while your project depends on it.',
+        },
+        {
+          term: 'Engineering change',
+          def: 'A change in a drawing, part or design that can shift planning and lead times.',
+        },
+        {
+          term: 'Assurance',
+          def: 'An independent check that gives decision makers confidence a programme is on track and reports honestly.',
+        },
       ],
     },
   ],
