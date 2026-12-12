@@ -1731,6 +1731,35 @@
       "hotspot",
       "treat",
       "plan"
+    ],
+    "eng.mechanics.materials": [
+      "steel",
+      "stainless",
+      "aluminium",
+      "cast",
+      "galvanic"
+    ],
+    "eng.mechanics.heattreat": [
+      "hardness",
+      "quench",
+      "temper",
+      "anneal",
+      "surface",
+      "gears"
+    ],
+    "eng.mechanics.designation": [
+      "usage",
+      "composition",
+      "number",
+      "aluminium",
+      "order"
+    ],
+    "eng.mechanics.selection": [
+      "function",
+      "stiffness",
+      "machining",
+      "swap",
+      "approval"
     ]
   }
 }

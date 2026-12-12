@@ -41,6 +41,7 @@
     "eng.mechanics.forces#r2": "3 kN support sum (6 kN / 2), now: how a load close to one support shifts the support forces (that support carries almost all of it)",
     "eng.mechanics.stress#r1": "3 mm elongation sum (210 MPa / 210,000 x 3,000 mm), now: what it tells you when a steel bar springs back to its old length after loading (the stress stayed in the elastic range)",
     "eng.mechanics.strength#r1": "900 MPa bolt yield sum (class 10.9: 10 x 100 x 90%), now: what swapping a 10.9 bolt for an 8.8 bolt lowers (the tensile strength and the yield strength)",
-    "eng.mechanics.fatigue#r0": "960,000 cycles per day sum (1,000 rpm x 60 x 16), now: why a bending shaft collects millions of load cycles (each turn swaps tension and compression at the edge)"
+    "eng.mechanics.fatigue#r0": "960,000 cycles per day sum (1,000 rpm x 60 x 16), now: why a bending shaft collects millions of load cycles (each turn swaps tension and compression at the edge)",
+    "eng.mechanics.materials#r0": "2.7 kg aluminium weight sum (7.85 kg of steel x 2,700 / 7,850), now: why an aluminium part of the same shape weighs less (its density is about a third of steel)"
   }
 }

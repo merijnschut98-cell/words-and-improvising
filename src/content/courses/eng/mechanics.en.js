@@ -2646,15 +2646,94 @@ export default {
           why: 'Aluminium (2,700 kg/m³) is about a third as dense as steel (7,850 kg/m³).',
         },
       ],
+      parts: [
+        {
+          id: 'steel',
+          title: 'Carbon steel, the workhorse',
+          teach: [
+            'Carbon steel is the workhorse: iron with a little carbon, strong, stiff, cheap and weldable, with a density (mass per volume) of about 7,850 kg/m³. More carbon means harder and stronger, but harder to weld.\n\nIt rusts, so it is painted, galvanised (zinc-coated) or oiled. Structural grades such as S235 and S355 go into frames; medium-carbon and alloy grades such as C45 or 42CrMo4 into shafts and gears.',
+          ],
+          why: [
+            'A little carbon in iron makes it strong and stiff, and more carbon makes it harder but harder to weld. Iron combines with oxygen and moisture into rust, so steel always needs a protective layer.',
+          ],
+          simpler: [
+            'Think of an iron garden fence: strong and cheap, but without paint it soon turns brown. Carbon steel is such a fence: it carries a lot, but you must protect it with paint, zinc or oil.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'stainless',
+          title: 'Stainless steel',
+          teach: [
+            'Stainless steel contains at least about 10.5% chromium, which forms a thin, invisible oxide layer that protects it. 304 (1.4301 in the European numbering) is the general grade; 316 (1.4401) adds molybdenum for better resistance to chlorides: salt and many cleaning and disinfecting agents. That is why food and pharma plants often specify it.\n\nStainless costs more, machines harder, and can still corrode: as pitting (small deep holes) or in crevices, narrow gaps where the oxide layer can’t repair itself.',
+          ],
+          why: [
+            'The chromium in stainless steel forms a thin oxide layer that seals the steel. A damaged layer repairs itself while oxygen can reach it. Chlorides break the layer, and in narrow crevices no oxygen gets in.',
+          ],
+          simpler: [
+            'Think of a scraped knee that closes by itself. Stainless steel repairs its protective film when air can reach it. If the spot is sealed off, in a narrow crevice, it cannot repair and the steel is still attacked.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'aluminium',
+          title: 'Aluminium',
+          teach: [
+            'Aluminium weighs about a third of steel (2,700 kg/m³) and is about a third as stiff. Alloys such as 6082 or 7075 can match mild steel in strength. It machines fast and doesn’t rust.\n\nBut it has no endurance limit for fatigue, loses strength next to welds, and is attacked by strong alkaline cleaners such as caustic soda (sodium hydroxide). Its oxide layer protects it in neutral conditions, not in strong lye.',
+          ],
+          why: [
+            'Aluminium has a low density and so little weight, but also little stiffness. The oxide layer keeps moisture out, except in strong caustic. Without a fatigue limit and with strength loss next to welds it does not suit every load.',
+          ],
+          simpler: [
+            'Think of a crate of apples and a crate of potatoes: the same size, but the potatoes weigh much more. Aluminium is the crate of apples next to steel: light, but also less stiff and with its own weak spots.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'cast',
+          title: 'Cast iron and plastics',
+          teach: [
+            'Cast iron is iron with a lot of carbon, poured into moulds. It is cheap, casts into complex shapes and damps vibration well, so it is used for machine beds and pump housings, but grey cast iron is brittle.\n\nPlastics such as PA (nylon), POM (acetal) and PE-UHMW (ultra-high-molecular-weight polyethylene) are used for wear strips and guides: light and quiet, but far less stiff than metal. Under a constant load they show creep: they keep slowly deforming over weeks or months. Heat speeds it up.',
+          ],
+          why: [
+            'Cast iron holds a lot of carbon in flakes that absorb vibration, but those flakes also let it break without stretching. Plastic chains slowly slide past each other under a constant load, and heat speeds that up: creep.',
+          ],
+          simpler: [
+            'Think of a table on a thick carpet: the carpet dampens the shaking. Cast iron does that in a machine. Think also of a washing line that slowly sags under wet laundry: plastic sags like that under a fixed load.',
+          ],
+          ask: ['r2', 'r5'],
+        },
+        {
+          id: 'galvanic',
+          title: 'Galvanic corrosion',
+          teach: [
+            'Galvanic corrosion: put two different metals in contact in a wet environment and they form a battery. The less noble metal, the one that gives up electrons more easily, corrodes fast: aluminium or zinc against stainless steel, for example.\n\nOn site you see white powder around stainless bolts in an aluminium frame. The fix is to break the circuit: insulating washers and sleeves, sealant, or keeping it dry. The sharp question: which metals touch here, and does it get wet?',
+          ],
+          why: [
+            'Two different metals with moisture between them form a battery. The less noble metal gives up electrons and dissolves, the noble metal stays whole. Remove the moisture or the contact and the current stops.',
+          ],
+          simpler: [
+            'Think of a potato battery: different metal nails in a wet potato give current. With an aluminium frame and stainless bolts the same happens, and the aluminium dissolves instead of the potato.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A food client is choosing the frame material for a new washdown machine, cleaned daily with chlorinated foam and sometimes with caustic soda. Painted carbon steel: paint flakes can end up in food, not acceptable in the product zone. Aluminium: light, but caustic cleaners attack it.\n\nStainless 304: common, but chlorides in the foam can cause pitting over time. Stainless 316: better against chlorides, but noticeably more expensive than 304 (the gap moves with nickel and molybdenum prices). The engineer picks 316 in the splash zone and 304 for the parts away from the product. For the plastic guides and wear strips, the module Injection moulding explains how polymers behave.',
+          },
+          ask: ['r3', 'c0'],
+        },
+      ],
       said: 'What engineers say: “With chlorinated foam every day, 304 will pit in the splash zone. Spec 316 there, 304 is fine underneath.”',
       recall: [
         {
-          q: 'A steel part weighs 7.85 kg. Steel has a density of 7,850 kg/m³, aluminium 2,700 kg/m³. What does the same part in aluminium weigh, in kg?',
-          number: 2.7,
-          tolerance: 0.05,
-          unit: 'kg',
-          hint: 'Find the volume from the steel mass and density, then use the aluminium density.',
-          why: 'The volume is 7.85 / 7,850 = 0.001 m³; × 2,700 = 2.7 kg.',
+          q: 'Why does an aluminium part with the same shape as a steel part weigh a lot less?',
+          options: [
+            'Aluminium is softer, so there is less material in it',
+            'The density of aluminium is about a third of that of steel',
+            'Aluminium parts get a thinner wall',
+            'Aluminium contains many air inclusions',
+          ],
+          answer: 'The density of aluminium is about a third of that of steel',
+          why: 'With the same shape you have the same volume. Aluminium has a density of about 2,700 kg/m³ against 7,850 for steel, so it weighs about a third.',
         },
         {
           q: 'Why do food plants often specify 316 rather than 304 stainless steel?',
@@ -2683,6 +2762,49 @@ export default {
           ],
           answer: 'Galvanic corrosion: wet contact with stainless attacks the aluminium',
           why: 'Two different metals plus moisture form a cell; the less noble one corrodes.',
+        },
+        {
+          q: 'What is true about aluminium as a construction material? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Caustic soda does not attack aluminium',
+            'It weighs about a third of steel and is about a third as stiff',
+            'Aluminium rusts just like steel',
+            'It has no true fatigue limit',
+            'Next to a weld it loses part of its strength',
+          ],
+          answers: [
+            'It weighs about a third of steel and is about a third as stiff',
+            'It has no true fatigue limit',
+            'Next to a weld it loses part of its strength',
+          ],
+          why: 'Aluminium weighs about a third of steel and is about a third as stiff, has no true fatigue limit and loses strength next to welds. It does not rust, but strong caustic attacks it.',
+        },
+        {
+          q: 'A pump on a new machine bed shakes the whole workshop. The bed must absorb that and not be too expensive. What is the best material?',
+          kind: 'best',
+          options: [
+            'PE-UHMW, because it is light and quiet',
+            'Aluminium, because it is light',
+            'Hardened tool steel, because it is hard and strong',
+            'Grey cast iron, because it damps vibration',
+          ],
+          answer: 'Grey cast iron, because it damps vibration',
+          close: 'Aluminium, because it is light',
+          why: 'Grey cast iron is cheap, can be cast in complex shapes and damps vibration well, hence the machine beds. Aluminium is light but damps less.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each material to its weak spot.',
+          kind: 'match',
+          pairs: [
+            ['Carbon steel', 'Rusts without protection'],
+            ['Stainless 304', 'Pitting by chlorides'],
+            ['Aluminium', 'Is attacked by caustic soda'],
+            ['PE-UHMW', 'Creep under a constant load'],
+          ],
+          why: 'Carbon steel rusts, 304 stainless pits in chlorides, aluminium dissolves in strong caustic, and plastics like PE-UHMW creep under a constant load.',
         },
       ],
       situation: {
@@ -2722,17 +2844,6 @@ export default {
           def: 'Fast corrosion of the less noble metal when two different metals touch in a wet environment.',
         },
       ],
-      teach: [
-        'Carbon steel is the workhorse: iron with a little carbon, strong, stiff, cheap and weldable, with a density (mass per volume) of about 7,850 kg/m³. More carbon means harder and stronger, but harder to weld.\n\nIt rusts, so it is painted, galvanised (zinc-coated) or oiled. Structural grades such as S235 and S355 go into frames; medium-carbon and alloy grades such as C45 or 42CrMo4 into shafts and gears.',
-        'Stainless steel contains at least about 10.5% chromium, which forms a thin, invisible oxide layer that protects it. 304 (1.4301 in the European numbering) is the general grade; 316 (1.4401) adds molybdenum for better resistance to chlorides: salt and many cleaning and disinfecting agents. That is why food and pharma plants often specify it.\n\nStainless costs more, machines harder, and can still corrode: as pitting (small deep holes) or in crevices, narrow gaps where the oxide layer can’t repair itself.',
-        'Aluminium weighs about a third of steel (2,700 kg/m³) and is about a third as stiff. Alloys such as 6082 or 7075 can match mild steel in strength. It machines fast and doesn’t rust.\n\nBut it has no endurance limit for fatigue, loses strength next to welds, and is attacked by strong alkaline cleaners such as caustic soda (sodium hydroxide). Its oxide layer protects it in neutral conditions, not in strong lye.',
-        'Cast iron is iron with a lot of carbon, poured into moulds. It is cheap, casts into complex shapes and damps vibration well, so it is used for machine beds and pump housings, but grey cast iron is brittle.\n\nPlastics such as PA (nylon), POM (acetal) and PE-UHMW (ultra-high-molecular-weight polyethylene) are used for wear strips and guides: light and quiet, but far less stiff than metal. Under a constant load they show creep: they keep slowly deforming over weeks or months. Heat speeds it up.',
-        'Galvanic corrosion: put two different metals in contact in a wet environment and they form a battery. The less noble metal, the one that gives up electrons more easily, corrodes fast: aluminium or zinc against stainless steel, for example.\n\nOn site you see white powder around stainless bolts in an aluminium frame. The fix is to break the circuit: insulating washers and sleeves, sealant, or keeping it dry. The sharp question: which metals touch here, and does it get wet?',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A food client is choosing the frame material for a new washdown machine, cleaned daily with chlorinated foam and sometimes with caustic soda. Painted carbon steel: paint flakes can end up in food, not acceptable in the product zone. Aluminium: light, but caustic cleaners attack it.\n\nStainless 304: common, but chlorides in the foam can cause pitting over time. Stainless 316: better against chlorides, but noticeably more expensive than 304 (the gap moves with nickel and molybdenum prices). The engineer picks 316 in the splash zone and 304 for the parts away from the product. For the plastic guides and wear strips, the module Injection moulding explains how polymers behave.',
-      },
     },
     {
       id: 'eng.mechanics.heattreat',
@@ -2750,6 +2861,88 @@ export default {
           ],
           answer: 'It becomes very hard and brittle',
           why: 'Fast cooling from the hardening temperature traps a hard, brittle structure; tempering is needed afterwards.',
+        },
+      ],
+      parts: [
+        {
+          id: 'hardness',
+          title: 'Measuring hardness',
+          teach: [
+            'Hardness is a material’s resistance to being dented. A tester presses a hard ball, diamond or cone into the surface and measures the dent. Three common scales: Brinell (HB) for softer steels and castings, Vickers (HV) for any material and thin layers, Rockwell C (HRC) for hardened steel.\n\nMild steel is about 120 HB; a hardened tool steel 60 HRC or more. Hardness tracks strength and wear resistance, and the test is quick and cheap, so it is a common incoming check.',
+          ],
+          why: [
+            'A hard indenter presses a small dent into the surface. The harder the material, the smaller the dent. The scale depends on the indenter: a large ball for soft steel, a diamond cone for hardened steel.',
+          ],
+          simpler: [
+            'Think of a marble that you press into butter and into hard cheese. In the butter it sinks deep, in the cheese it makes a tiny dent. A hardness tester does that with steel and measures the size.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'quench',
+          title: 'Hardening by quenching',
+          teach: [
+            'Steel with enough carbon, roughly 0.3% or more, can be hardened. Heat it to roughly 800 to 900 °C, until its internal structure changes, then cool it very fast. That fast cooling is quenching: plunging the part into water, oil or a polymer solution. The steel becomes very hard, but also brittle.\n\nQuenching also causes distortion and sometimes quench cracks, especially at sharp corners and sudden changes in thickness.',
+          ],
+          why: [
+            'Heated steel changes its structure. Cool slowly and it returns soft, cool fast and a hard, brittle form freezes in. The quick shrinking causes distortion and sometimes cracks.',
+          ],
+          simpler: [
+            'Think of caramel: warm it is liquid, but cool it quickly and it turns hard and brittle. Quenching makes steel hard in the same way, and brittle too.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'temper',
+          title: 'Tempering',
+          teach: [
+            'Then comes tempering: reheating to typically 150 to 650 °C, which trades some hardness back for toughness, the ability to take a blow without cracking. Low tempering keeps it hard (tools); high tempering makes it tough (shafts).\n\nQuench and temper together is how shafts, gears and tools get their properties. A quenched part that is never tempered can crack by itself, sometimes days later.',
+          ],
+          why: [
+            'Quenched steel is full of stress and too brittle. Heating it again releases part of that stress and makes the structure a bit softer. You trade some hardness for toughness, and the higher you temper, the tougher it gets.',
+          ],
+          simpler: [
+            'Think of a blacksmith who warms a knife again after hardening. The knife stays sharp but no longer snaps at the slightest tap. Tempering makes hardened steel usable.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'anneal',
+          title: 'Annealing and stress relieving',
+          teach: [
+            'Annealing does the opposite: heating and then cooling slowly makes steel soft and easy to machine or form. Stress relieving is a gentler treatment, for steel typically around 550 to 650 °C, that removes internal stresses after welding or rough machining, so parts don’t warp (bend out of shape) later. The module Welding and joining explains what welding heat does to the steel.\n\nYou see the need when a welded frame moves after machining: the stresses locked in by welding are released as material is cut away.',
+          ],
+          why: [
+            'Cooling slowly gives the atoms time to find their soft rest form. Stress relieving releases the frozen stress of welds. Machine without it and the stress is released and the part bends.',
+          ],
+          simpler: [
+            'Think of a glassblower who lets a vase cool slowly. If it cools too fast the vase cracks from the stress. Steel after welding gets a calm cooling in the same way, so the stress disappears.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'surface',
+          title: 'Surface hardening',
+          teach: [
+            'Case hardening gives a hard skin, the case, on a tough core: carburising (adding carbon to the surface at about 900 °C, then quenching), nitriding (nitrogen into the surface at around 500 °C, little distortion) and induction hardening (heating only the surface with an electric coil, then quenching). Gears and bearing seats use it.\n\nA drawing note like “58–62 HRC, case depth 0.8–1.2 mm” is a spec to check, not decoration. The sharp question to a supplier: “Show me the hardness profile and furnace record for this batch.”',
+          ],
+          why: [
+            'Wear and fatigue start at the surface, but a blow must be absorbed by the core. So you harden only the outer layer and leave the core tough. A gear gets a hard skin and a tough middle.',
+          ],
+          simpler: [
+            'Think of a loaf with a hard crust and a soft crumb. The crust resists scratching, the crumb absorbs a squeeze. Surface hardening gives steel such a crust on a tough core.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'gears',
+          title: 'Gears that wear too fast',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Gear teeth from a new supplier wear out within weeks. The drawing says “carburised and hardened, 58–62 HRC, case depth 0.8–1.2 mm”. The incoming hardness check measures 48 HRC at the surface.\n\nPossible causes: the carburising was skipped or too short, the surface lost carbon in the furnace, or the quench was too slow. Actions: quarantine the stock, cut one gear and measure the hardness profile in HV from the surface inward to see the real case depth, and ask the supplier for the furnace records and heat-treatment certificate for that batch.',
+          },
+          ask: ['r5', 'c0'],
         },
       ],
       said: 'What engineers say: “The drawing says 58 to 62 HRC, we measure 48. At 48 that gear is just soft; it was never going to last. Cut one and check the case depth.”',
@@ -2793,6 +2986,49 @@ export default {
           answer: 'Case hardening, such as carburising or induction hardening',
           why: 'Case hardening hardens only the surface layer, leaving the core tough.',
         },
+        {
+          q: 'Which statements about hardening are true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Quenched steel is tough',
+            'Steel with enough carbon can be hardened',
+            'Quenching causes distortion and sometimes hardening cracks',
+            'Steel without carbon becomes the hardest',
+            'A quenched part that is not tempered can crack by itself',
+          ],
+          answers: [
+            'Steel with enough carbon can be hardened',
+            'Quenching causes distortion and sometimes hardening cracks',
+            'A quenched part that is not tempered can crack by itself',
+          ],
+          why: 'Steel with enough carbon becomes hard by quenching, but also brittle: it can distort, crack, or even break by itself without tempering.',
+        },
+        {
+          q: 'At incoming inspection a shaft that should be “hardened, 60 HRC” reads 120 HB. What is the best conclusion?',
+          kind: 'best',
+          options: [
+            'The shaft is probably not hardened: hold it and ask questions',
+            'A Brinell tester is not suited for hardened steel',
+            'That is normal for hardened steel',
+            'The shaft is too hard and must be tempered again',
+          ],
+          answer: 'The shaft is probably not hardened: hold it and ask questions',
+          close: 'A Brinell tester is not suited for hardened steel',
+          why: '120 HB belongs to plain structural steel, not to hardened steel of 60 HRC. So the shaft is probably not hardened. Holding it and asking questions is the logical step.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of quench and temper in the right order.',
+          kind: 'order',
+          items: [
+            'Heat the steel to roughly 800 to 900 °C',
+            'Quench quickly in water or oil',
+            'Temper at a lower temperature',
+            'Check the hardness',
+          ],
+          why: 'You heat the steel, quench it quickly, temper it for toughness and finally check the hardness.',
+        },
       ],
       situation: {
         scene: 'You’re at a machine builder. A supplier proposes dropping the nitriding step on a set of guide shafts “to save cost and two weeks of lead time”.',
@@ -2831,17 +3067,6 @@ export default {
           def: 'Hardening only the surface layer: carburising, nitriding or induction hardening.',
         },
       ],
-      teach: [
-        'Hardness is a material’s resistance to being dented. A tester presses a hard ball, diamond or cone into the surface and measures the dent. Three common scales: Brinell (HB) for softer steels and castings, Vickers (HV) for any material and thin layers, Rockwell C (HRC) for hardened steel.\n\nMild steel is about 120 HB; a hardened tool steel 60 HRC or more. Hardness tracks strength and wear resistance, and the test is quick and cheap, so it is a common incoming check.',
-        'Steel with enough carbon, roughly 0.3% or more, can be hardened. Heat it to roughly 800 to 900 °C, until its internal structure changes, then cool it very fast. That fast cooling is quenching: plunging the part into water, oil or a polymer solution. The steel becomes very hard, but also brittle.\n\nQuenching also causes distortion and sometimes quench cracks, especially at sharp corners and sudden changes in thickness.',
-        'Then comes tempering: reheating to typically 150 to 650 °C, which trades some hardness back for toughness, the ability to take a blow without cracking. Low tempering keeps it hard (tools); high tempering makes it tough (shafts).\n\nQuench and temper together is how shafts, gears and tools get their properties. A quenched part that is never tempered can crack by itself, sometimes days later.',
-        'Annealing does the opposite: heating and then cooling slowly makes steel soft and easy to machine or form. Stress relieving is a gentler treatment, for steel typically around 550 to 650 °C, that removes internal stresses after welding or rough machining, so parts don’t warp (bend out of shape) later. The module Welding and joining explains what welding heat does to the steel.\n\nYou see the need when a welded frame moves after machining: the stresses locked in by welding are released as material is cut away.',
-        'Case hardening gives a hard skin, the case, on a tough core: carburising (adding carbon to the surface at about 900 °C, then quenching), nitriding (nitrogen into the surface at around 500 °C, little distortion) and induction hardening (heating only the surface with an electric coil, then quenching). Gears and bearing seats use it.\n\nA drawing note like “58–62 HRC, case depth 0.8–1.2 mm” is a spec to check, not decoration. The sharp question to a supplier: “Show me the hardness profile and furnace record for this batch.”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Gear teeth from a new supplier wear out within weeks. The drawing says “carburised and hardened, 58–62 HRC, case depth 0.8–1.2 mm”. The incoming hardness check measures 48 HRC at the surface.\n\nPossible causes: the carburising was skipped or too short, the surface lost carbon in the furnace, or the quench was too slow. Actions: quarantine the stock, cut one gear and measure the hardness profile in HV from the surface inward to see the real case depth, and ask the supplier for the furnace records and heat-treatment certificate for that batch.',
-      },
     },
     {
       id: 'eng.mechanics.designation',
@@ -2860,23 +3085,102 @@ export default {
           why: 'After the plus sign comes the delivery condition; N means normalised, a heat treatment that gives an even, fine structure.',
         },
       ],
+      parts: [
+        {
+          id: 'usage',
+          title: 'Names by use',
+          teach: [
+            'EN 10027-1 sets how European steel names are built. Steels named by use start with a letter: S structural steel, E engineering steel, P for pressure equipment. The number is the minimum yield strength in MPa for the thinnest products: S355, P265.\n\nThe quality grade follows: JR, J0, J2 or K2 for the impact test. After a plus sign comes the delivery condition, how the steel is supplied: +N normalised, +AR as rolled, +QT quenched and tempered.',
+          ],
+          why: [
+            'A name by use says what you do with the steel and which yield strength you get at minimum. The letter gives the purpose, the number the minimum yield strength, and the class and condition say how it is delivered.',
+          ],
+          simpler: [
+            'Think of a postcode: letters and digits together point to a place. A steel name works like that: each letter and each digit says something about the purpose, the strength or the delivery.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'composition',
+          title: 'Names by composition',
+          teach: [
+            'Steels named by chemistry tell you their composition. Unalloyed: C45 is carbon steel with 0.45% carbon. Low-alloyed: 42CrMo4 has 0.42% carbon; the 4 belongs to chromium, divided by a factor of 4: about 1% chromium, plus some molybdenum. The factor is 4 for Cr, Ni, Mn and Si, 10 for Mo, V and Cu, 100 for P, S and N.\n\nHigh-alloyed starts with X: X5CrNi18-10 has 0.05% carbon, 18% chromium, 10% nickel, in plain percent.',
+          ],
+          why: [
+            'Here the name tells what is in the steel. The number before the letters is carbon in hundredths of a percent. The number after the elements is divided by a factor per element: it is not the percentage itself.',
+          ],
+          simpler: [
+            'Think of the ingredients list on a packet. You read what is in it, and often in order from most to least. A steel name by composition is such a list, in letters and digits.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'number',
+          title: 'The material number',
+          teach: [
+            'EN 10027-2 gives every steel a material number: 1.0577 for S355J2, 1.7225 for 42CrMo4, 1.4301 for X5CrNi18-10, which the US calls 304. The number is short, unambiguous and easy to search in a stock system.\n\nAmerican names such as AISI 4140 or 316L are common on the floor. 4140 is close to 42CrMo4, but close is not identical: chemistry ranges and test requirements differ.',
+          ],
+          why: [
+            'Each steel grade gets a short, unambiguous number. That number is easy to search in a stock system, while names differ per standard or supplier. An American name is close but not identical.',
+          ],
+          simpler: [
+            'Think of an ISBN of a book: a number that points to the same book anywhere in the world, even if the title differs. A material number points to a single steel grade in the same way.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'aluminium',
+          title: 'Aluminium: alloy and temper',
+          teach: [
+            'Aluminium has its own system: EN AW-6082 is a wrought alloy (AW) of the 6000 series, aluminium with magnesium and silicon. The temper designation after it says how it was treated: O annealed and soft, T6 solution heat treated and artificially aged, the strong condition.\n\nWelding destroys T6 locally: next to the weld the alloy can lose a large part of its strength. The module Welding and joining explains the heat-affected zone.',
+          ],
+          why: [
+            'The series says which element makes the alloy strong, the temper how it was treated. T6 is solution treated and artificially aged, and so strong. The heat of welding breaks that condition locally.',
+          ],
+          simpler: [
+            'Think of an egg: raw or hard-boiled, the same egg in another state. The same alloy is soft when annealed and strong after ageing. The heat of welding makes the strong state weaker again around the weld.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'order',
+          title: 'Grade, condition and size',
+          teach: [
+            'Name, number and condition belong together. 42CrMo4 annealed and 42CrMo4+QT are the same steel, but the first is soft for machining and the second has roughly one and a half times the yield strength, or more.\n\nA common failure: an order says only “42CrMo4”, and the stockholder delivers whatever is on the rack. Also, S355 meets 355 MPa only up to 16 mm thick; at 16 to 40 mm the minimum is 345. The sharp question: “Grade, condition and size: are all three on the order?”',
+          ],
+          why: [
+            'The same name can be a soft or a strong material, and the minimum yield strength drops with thicker plate. So grade, condition and size together make the order. If one is missing, the dealer sends what is in stock.',
+          ],
+          simpler: [
+            'Think of ordering a sweater: model, size and colour all belong in the order. Without a size you get what the warehouse has. For steel, grade, condition and size belong together on the order.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A drawing for a drive shaft says: “42CrMo4+QT (1.7225), Ø80”. That is 0.42% carbon, about 1% chromium, some molybdenum and quenched and tempered. The standard gives a tensile strength of 900 to 1,100 MPa for it. A steel dealer offers “AISI 4140, annealed, Ø80” from stock, to save cost and lead time. Annealed steel is soft, well below 900 MPa.',
+            ask: 'Is this offer an equivalent replacement, and what do you ask the steel dealer?',
+            reveal: 'No. The composition is close, but annealed is soft and the shaft is designed for at least 900 MPa. Such a shaft would bend or wear fast.\n\nAsk for 4140 in condition +QT with a certificate, or 42CrMo4+QT itself. Or have the workshop harden and temper it with a certificate. Engineering approves every replacement in writing.',
+          },
+          ask: ['r1'],
+        },
+      ],
       said: 'What engineers say: “4140 annealed is not 42CrMo4 QT. Same family, a lot weaker. Send it to the heat treater or don’t use it.”',
       recall: [
         {
-          q: 'In the low-alloy steel 34CrNiMo6 the 6 belongs to chromium, with a factor of 4. About how much chromium does it contain, in %?',
-          number: 1.5,
-          tolerance: 0.05,
-          unit: '%',
-          hint: 'Divide the number after the element symbols by the factor that belongs to chromium.',
-          why: '6 / 4 = 1.5% chromium.',
+          q: 'In the low-alloy steel 34CrNiMo6 the 6 belongs to chromium, with factor 4. About how much chromium does it contain?',
+          options: ['About 6%', 'About 1.5%', 'About 0.6%', 'About 24%'],
+          answer: 'About 1.5%',
+          why: 'The number after the elements is divided by the factor of chromium, so 6 by 4. That is about 1.5% chromium, not 6%.',
         },
         {
-          q: 'A bracket is made of S355 plate 30 mm thick. For 16 to 40 mm the standard gives a minimum yield strength of 345 MPa. The working stress is 230 MPa. What is the safety factor against yield?',
-          number: 1.5,
-          tolerance: 0.02,
-          unit: '',
-          hint: 'Use the table value for this thickness, not the number in the name, and divide it by the working stress.',
-          why: '345 / 230 = 1.5. With the name’s 355 you would think 1.54.',
+          q: 'A bracket is made of S355 plate 30 mm thick. Which yield strength do you use for the calculation?',
+          options: [
+            '355 MPa, because that is in the name',
+            'Well above 355 MPa, because thicker plate is stronger',
+            '345 MPa, from the table for 16 to 40 mm',
+            'Any value, because the yield strength does not depend on thickness',
+          ],
+          answer: '345 MPa, from the table for 16 to 40 mm',
+          why: 'The number in the name applies to the thinnest products. For 16 to 40 mm thickness the standard gives a minimum of 345 MPa. That is what you use for the bracket.',
         },
         {
           q: 'What does “+QT” behind a steel name mean?',
@@ -2899,6 +3203,46 @@ export default {
           ],
           answer: 'A stainless steel: 17% chromium, 12% nickel, 2% molybdenum',
           why: 'X marks a high-alloyed steel with plain percentages; the 2 at the start is 0.02% carbon. It is 1.4404, known as 316L.',
+        },
+        {
+          q: 'A designer chooses EN AW-6082-T6 for a welded aluminium frame. What is true about the name and the welding? Select all that apply.',
+          kind: 'all',
+          options: [
+            'T6 means annealed and soft',
+            'It is a wrought alloy from the 6000 series with magnesium and silicon',
+            'AW stands for a casting alloy',
+            'T6 is the strong temper: solution treated and artificially aged',
+            'Welding can strongly lower the strength next to the weld',
+          ],
+          answers: [
+            'It is a wrought alloy from the 6000 series with magnesium and silicon',
+            'T6 is the strong temper: solution treated and artificially aged',
+            'Welding can strongly lower the strength next to the weld',
+          ],
+          why: 'EN AW-6082 is a wrought alloy with magnesium and silicon. T6 is the strong temper, and welding lowers the strength next to the weld.',
+        },
+        {
+          q: 'A buyer searches the stock system for 42CrMo4 and finds nothing under that name. Why does the material number 1.7225 help more?',
+          options: [
+            'The number is short and unambiguous, so easy to search',
+            'The number also tells the delivery condition and the size',
+            'The number is a price code of the steel dealer',
+            'The number replaces the quality grade',
+          ],
+          answer: 'The number is short and unambiguous, so easy to search',
+          why: 'EN 10027-2 gives each steel a short, unambiguous number that is easy to search, while names differ per standard or supplier. The condition and size are not in it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each first letter of a steel name to its use.',
+          kind: 'match',
+          pairs: [
+            ['S', 'Structural steel'],
+            ['E', 'Engineering steel'],
+            ['P', 'Steel for pressure equipment'],
+          ],
+          why: 'S stands for structural steel, E for engineering steel and P for pressure equipment. The number after it is the minimum yield strength in MPa.',
         },
       ],
       situation: {
@@ -2934,19 +3278,6 @@ export default {
           def: 'The letters after an aluminium alloy, such as O or T6, that say how it was treated.',
         },
       ],
-      teach: [
-        'EN 10027-1 sets how European steel names are built. Steels named by use start with a letter: S structural steel, E engineering steel, P for pressure equipment. The number is the minimum yield strength in MPa for the thinnest products: S355, P265.\n\nThe quality grade follows: JR, J0, J2 or K2 for the impact test. After a plus sign comes the delivery condition, how the steel is supplied: +N normalised, +AR as rolled, +QT quenched and tempered.',
-        'Steels named by chemistry tell you their composition. Unalloyed: C45 is carbon steel with 0.45% carbon. Low-alloyed: 42CrMo4 has 0.42% carbon; the 4 belongs to chromium, divided by a factor of 4: about 1% chromium, plus some molybdenum. The factor is 4 for Cr, Ni, Mn and Si, 10 for Mo, V and Cu, 100 for P, S and N.\n\nHigh-alloyed starts with X: X5CrNi18-10 has 0.05% carbon, 18% chromium, 10% nickel, in plain percent.',
-        'EN 10027-2 gives every steel a material number: 1.0577 for S355J2, 1.7225 for 42CrMo4, 1.4301 for X5CrNi18-10, which the US calls 304. The number is short, unambiguous and easy to search in a stock system.\n\nAmerican names such as AISI 4140 or 316L are common on the floor. 4140 is close to 42CrMo4, but close is not identical: chemistry ranges and test requirements differ.',
-        'Aluminium has its own system: EN AW-6082 is a wrought alloy (AW) of the 6000 series, aluminium with magnesium and silicon. The temper designation after it says how it was treated: O annealed and soft, T6 solution heat treated and artificially aged, the strong condition.\n\nWelding destroys T6 locally: next to the weld the alloy can lose a large part of its strength. The module Welding and joining explains the heat-affected zone.',
-        'Name, number and condition belong together. 42CrMo4 annealed and 42CrMo4+QT are the same steel, but the first is soft for machining and the second has roughly one and a half times the yield strength, or more.\n\nA common failure: an order says only “42CrMo4”, and the stockholder delivers whatever is on the rack. Also, S355 meets 355 MPa only up to 16 mm thick; at 16 to 40 mm the minimum is 345. The sharp question: “Grade, condition and size: are all three on the order?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A drawing for a drive shaft says: “42CrMo4+QT (1.7225), Ø80”. To save cost and lead time, a stockholder offers “AISI 4140, annealed, Ø80” from stock. For this size the standard gives 42CrMo4+QT a tensile strength of 900 to 1,100 MPa.',
-        ask: 'What does each part of the drawing’s name mean, and what is wrong with the offer?',
-        reveal: '42: 0.42% carbon; Cr with 4 / 4 = about 1% chromium; Mo: molybdenum; +QT: quenched and tempered; 1.7225: its material number.\n\nThe offer is close in chemistry, but annealed means soft: below the 900 MPa the shaft was designed for, with a much lower yield strength. Either the shop has it hardened and tempered with a certificate, or it orders 42CrMo4+QT. Engineering approves any substitution in writing.',
-      },
     },
     {
       id: 'eng.mechanics.selection',
@@ -2965,23 +3296,107 @@ export default {
           why: 'Aluminium weighs about a third of steel and machines much faster, so the cost per part can come out lower.',
         },
       ],
+      parts: [
+        {
+          id: 'function',
+          title: 'Choosing by function and cost',
+          teach: [
+            'Material choice starts from the function: strength, stiffness, wear, corrosion, temperature, weight. Then the process: can it be machined, welded, formed and heat treated in your shop? Then supply: standard sizes, lead time, more than one source. Then cost per part, not per kg.\n\nMichael Ashby’s method, from his book on materials selection, ranks materials on such combinations, for example strength per kg or stiffness per euro.',
+          ],
+          why: [
+            'The price per kilo says little about the price per part. A lighter material or one that machines faster can make the part cheaper, even if the kilo costs more. Function and process come before price.',
+          ],
+          simpler: [
+            'Think of getting a pizza: the pizza itself is cheap, but the delivery counts. You look at the total price per pizza, not at the price of the dough. With material you look at the price per part in the same way.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A machined bracket is made of S355: 2.4 kg, steel at € 1.50 per kg, machining 12 minutes at a machine hourly rate of € 80. That is € 3.60 material plus € 16.00 machining: € 19.60 per piece. The proposal: the same shape in aluminium EN AW-6082-T6. It weighs 0.83 kg at € 5.00 per kg, € 4.15, and machines in 6 minutes for € 8.00. Together € 12.15 per piece.',
+            ask: 'Is the switch a good idea, and what must you check before you make it?',
+            reveal: 'Aluminium is € 7.45 per piece cheaper. But with the same shape it is a third as stiff, has no fatigue limit and must be isolated from stainless bolts.\n\nCheck deflection, the load cycles and corrosion, and approve it as a design change. Only then is the saving real.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'stiffness',
+          title: 'Stiffness per kilo',
+          teach: [
+            'Specific stiffness, E divided by density, is almost the same for steel, aluminium and titanium: about 26 GPa per 1,000 kg/m³. So for a rod in tension, aluminium gives no weight gain at equal stiffness.\n\nIn bending, it does: stiffness grows with thickness cubed, so an aluminium plate about 44% thicker matches steel at about half the weight. Shape and load case decide, not the material alone.',
+          ],
+          why: [
+            'Steel, aluminium and titanium have almost the same stiffness per kilo. In tension aluminium gives no gain. In bending the thickness counts to the third power: a slightly thicker aluminium plate is as stiff and still lighter.',
+          ],
+          simpler: [
+            'Think of a bamboo cane: hollow, light and still firm. The shape does the work. A slightly thicker aluminium plate can match steel in bending in the same way, while a tension bar gives no gain.',
+          ],
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'machining',
+          title: 'Machinability and weldability',
+          teach: [
+            'Machinability is how easily a material cuts: tool life, speed, chips. Free-cutting steels with added sulphur, such as 11SMnPb30, cut fast but weld poorly. 303 stainless machines better than 304, but resists corrosion worse and is not meant for welding.\n\nWeldability is how easily a steel welds without cracking; it falls with carbon and alloy content. The module Welding and joining explains the carbon equivalent that engineers use for it.',
+          ],
+          why: [
+            'Additions that make cutting easier, like sulphur, also make the material weaker for welding and corrosion. More carbon and alloy make steel harder and more prone to cracks when welded.',
+          ],
+          simpler: [
+            'Think of a saw in soft cheese and in oak. In the cheese it goes easily, in the wood with difficulty. What helps the saw can make the material weaker: sulphur in steel cuts nicely but welds badly.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'swap',
+          title: 'Replacing a material',
+          teach: [
+            'Material substitution, swapping one material for another in an existing part, is a favourite of cost-down projects. Check all functions, not just strength: stiffness, fatigue, corrosion, temperature, wear, and the downstream processes such as heat treatment, welding procedure and coating.\n\nAn equivalent grade from another standard, such as AISI 4140 for 42CrMo4, is close but rarely identical. Treat every substitution as a design change.',
+          ],
+          why: [
+            'Another material changes more than the strength. The behaviour in stiffness, fatigue, corrosion, temperature and wear changes too, and so do the processes after it. A table that says two grades are equivalent does not check that.',
+          ],
+          simpler: [
+            'Think of replacing cream with milk in a cookbook: it looks the same, but the sauce gets thinner and the taste changes. With steel you replace more than just the name in the same way.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'approval',
+          title: 'Approval and recording',
+          teach: [
+            'In automotive and other regulated sectors the customer must approve a material change, often through a new PPAP (production part approval process) submission; the module Quality basics explains PPAP. Elsewhere it goes through engineering change control, with a test where a property is critical.\n\nExperts argue about how much testing is enough. A sound minimum: compare the data sheets per function, run the critical test, and document the decision. The sharp question: “Which functions did we check, and who signed off?”',
+          ],
+          why: [
+            'A change must be checked by whoever carries the consequences. With a regulated customer that goes through approval, elsewhere through engineering change control. You record the decision so the reasoning can be followed later.',
+          ],
+          simpler: [
+            'Think of a renovation for which you ask the council for permission. The drawing goes along, then the signature. For a material change, have the customer or engineering agree before you start in the same way.',
+          ],
+          ask: ['r4'],
+        },
+      ],
       said: 'What engineers say: “Cheaper per part, sure. Now show me the deflection and the fatigue check before it goes on the machine.”',
       recall: [
         {
-          q: 'A steel part weighs 1.8 kg at €2.50 per kg and machines in 10 minutes at a machine hour rate of €72. What does it cost per part, in euros?',
-          number: 16.5,
-          tolerance: 0.05,
-          unit: '€',
-          hint: 'Material: mass times price per kg. Machining: minutes as a share of an hour, times the hour rate. Add both.',
-          why: '1.8 × 2.50 = €4.50; 10 / 60 × 72 = €12.00; total €16.50.',
+          q: 'A machine part costs € 19.60 in steel and € 12.15 in aluminium per piece, but the aluminium version is a third as stiff. What decides the choice?',
+          options: [
+            'The piece price, because it is lower than for steel',
+            'Whether stiffness, fatigue and corrosion suffice for the function',
+            'The weight, because a lighter part is better',
+            'The price per kilo, because aluminium costs more than steel',
+          ],
+          answer: 'Whether stiffness, fatigue and corrosion suffice for the function',
+          why: 'The piece price is only one function. Stiffness, fatigue and corrosion must suffice for the part, otherwise a cheap version is an expensive mistake.',
         },
         {
-          q: 'A steel cover plate is 4 mm thick. An aluminium plate must have the same bending stiffness. Bending stiffness goes with E × thickness³; E is 210,000 MPa for steel and 70,000 MPa for aluminium. How thick must the aluminium plate be, in mm?',
-          number: 5.77,
-          tolerance: 0.05,
-          unit: 'mm',
-          hint: 'The thickness ratio is the cube root of the ratio of the two E values.',
-          why: '4 × (210,000 / 70,000)^(1/3) = 4 × 1.442 = 5.77 mm; at about half the steel plate’s weight.',
+          q: 'A steel cover plate is made in aluminium with the same bending stiffness. What happens to the thickness?',
+          options: [
+            'About 44% thicker, and then still about half the weight',
+            'About three times as thick as the steel plate',
+            'Equally thick, because the shape stays the same',
+            'About 10% thicker than the steel plate',
+          ],
+          answer: 'About 44% thicker, and then still about half the weight',
+          why: 'Bending stiffness goes with E × thickness³. Aluminium is about a third as stiff, so the thickness grows with about the cube root of three: roughly 44%. The weight is then still about half.',
         },
         {
           q: 'To speed up machining, someone proposes 303 stainless instead of 316 for parts in a washdown zone that are welded to the frame. What is the answer?',
@@ -3004,6 +3419,48 @@ export default {
           ],
           answer: 'As a design change: check functions, test, approve',
           why: 'Equivalent grades are close, not identical; a substitution needs engineering review, tests on critical properties and customer approval where required.',
+        },
+        {
+          q: 'Which steps belong to a material change for a regulated customer? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Following the equivalence table without checking',
+            'Comparing the datasheets per function',
+            'Informing the customer afterwards',
+            'Doing the critical test',
+            'Recording the decision with a signature',
+          ],
+          answers: [
+            'Comparing the datasheets per function',
+            'Doing the critical test',
+            'Recording the decision with a signature',
+          ],
+          why: 'You compare the datasheets per function, do the critical test and record the decision. The customer approves the change beforehand, not afterwards.',
+        },
+        {
+          q: 'A designer wants to make a steel tension bar in aluminium to save weight, at equal stiffness. What is the best reaction?',
+          kind: 'best',
+          options: [
+            'Take the same cross-section in aluminium, then it is three times lighter',
+            'Take a thinner cross-section in aluminium, because it is stronger',
+            'Keep the cross-section and check the stiffness afterwards',
+            'Expect little gain: the specific stiffness is almost equal',
+          ],
+          answer: 'Expect little gain: the specific stiffness is almost equal',
+          close: 'Keep the cross-section and check the stiffness afterwards',
+          why: 'In tension E divided by density is almost equal for steel and aluminium. The same cross-section in aluminium is far less stiff, and for equal stiffness you need more cross-section.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each material or property to what goes with it.',
+          kind: 'match',
+          pairs: [
+            ['Free-cutting steel 11SMnPb30', 'Cuts fast, welds badly'],
+            ['Stainless 303', 'Machines better than 304, less corrosion resistant'],
+            ['Steel with much carbon', 'Harder to weld'],
+          ],
+          why: 'Free-cutting steel cuts fast but welds badly, 303 machines better than 304 but is less corrosion resistant, and more carbon makes welding harder.',
         },
       ],
       situation: {
@@ -3043,19 +3500,6 @@ export default {
           def: 'Production part approval process: the automotive procedure to get customer approval for a new or changed part.',
         },
       ],
-      teach: [
-        'Material choice starts from the function: strength, stiffness, wear, corrosion, temperature, weight. Then the process: can it be machined, welded, formed and heat treated in your shop? Then supply: standard sizes, lead time, more than one source. Then cost per part, not per kg.\n\nMichael Ashby’s method, from his book on materials selection, ranks materials on such combinations, for example strength per kg or stiffness per euro.',
-        'Specific stiffness, E divided by density, is almost the same for steel, aluminium and titanium: about 26 GPa per 1,000 kg/m³. So for a rod in tension, aluminium gives no weight gain at equal stiffness.\n\nIn bending, it does: stiffness grows with thickness cubed, so an aluminium plate about 44% thicker matches steel at about half the weight. Shape and load case decide, not the material alone.',
-        'Machinability is how easily a material cuts: tool life, speed, chips. Free-cutting steels with added sulphur, such as 11SMnPb30, cut fast but weld poorly. 303 stainless machines better than 304, but resists corrosion worse and is not meant for welding.\n\nWeldability is how easily a steel welds without cracking; it falls with carbon and alloy content. The module Welding and joining explains the carbon equivalent that engineers use for it.',
-        'Material substitution, swapping one material for another in an existing part, is a favourite of cost-down projects. Check all functions, not just strength: stiffness, fatigue, corrosion, temperature, wear, and the downstream processes such as heat treatment, welding procedure and coating.\n\nAn equivalent grade from another standard, such as AISI 4140 for 42CrMo4, is close but rarely identical. Treat every substitution as a design change.',
-        'In automotive and other regulated sectors the customer must approve a material change, often through a new PPAP (production part approval process) submission; the module Quality basics explains PPAP. Elsewhere it goes through engineering change control, with a test where a property is critical.\n\nExperts argue about how much testing is enough. A sound minimum: compare the data sheets per function, run the critical test, and document the decision. The sharp question: “Which functions did we check, and who signed off?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A machined bracket is made of S355: 2.4 kg, steel at €1.50 per kg, machining 12 minutes at a machine hour rate of €80. The proposal: the same shape in aluminium EN AW-6082-T6. It weighs 2.4 × 2,700 / 7,850 = 0.83 kg, at €5.00 per kg, and machines in 6 minutes.',
-        ask: 'What does each version cost per part, and what must be checked before the switch?',
-        reveal: 'Steel: 2.4 × 1.50 = €3.60 material + 12 / 60 × 80 = €16.00 machining = €19.60. Aluminium: 0.83 × 5.00 = €4.15 + 6 / 60 × 80 = €8.00 = €12.15. Aluminium is about €7.45 cheaper per part.\n\nBut it is a third as stiff with the same shape, has no endurance limit in fatigue, and needs insulation from stainless bolts. Check deflection, the load cycles, and corrosion, then approve it as a design change.',
-      },
     },
   ],
 };

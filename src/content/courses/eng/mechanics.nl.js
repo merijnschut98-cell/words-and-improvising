@@ -2651,15 +2651,94 @@ export default {
           why: 'Aluminium (2.700 kg/m³) heeft ongeveer een derde van de dichtheid van staal (7.850 kg/m³).',
         },
       ],
+      parts: [
+        {
+          id: 'steel',
+          title: 'Koolstofstaal, het werkpaard',
+          teach: [
+            'Koolstofstaal is het werkpaard: ijzer met een beetje koolstof, sterk, stijf, goedkoop en lasbaar, met een dichtheid (density, massa per volume) van zo’n 7.850 kg/m³. Meer koolstof betekent harder en sterker, maar lastiger te lassen.\n\nHet roest, dus het wordt geverfd, verzinkt (met een zinklaag) of geolied. Constructiestaal zoals S235 en S355 gaat in frames; middelkoolstof- en gelegeerd staal zoals C45 of 42CrMo4 in assen en tandwielen.',
+          ],
+          why: [
+            'Een beetje koolstof in ijzer maakt het sterk en stijf, en meer koolstof maakt het harder maar lastiger te lassen. IJzer verbindt zich met zuurstof en vocht tot roest, dus staal heeft altijd een beschermlaag nodig.',
+          ],
+          simpler: [
+            'Denk aan een tuinhek van ijzer: sterk en goedkoop, maar zonder verf wordt het snel bruin. Koolstofstaal is zo’n hek: het draagt veel, maar je moet het beschermen met verf, zink of olie.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'stainless',
+          title: 'Roestvast staal',
+          teach: [
+            'Roestvast staal (rvs) bevat minstens zo’n 10,5% chroom, dat een dun, onzichtbaar oxidelaagje vormt dat het beschermt. 304 (1.4301 in de Europese nummering) is de gangbare soort; 316 (1.4401) bevat ook molybdeen en kan beter tegen chloriden: zout en veel reinigings- en desinfectiemiddelen. Daarom schrijven voedings- en farmafabrieken vaak 316 voor.\n\nRvs is duurder, lastiger te verspanen en kan toch corroderen: als putcorrosie (pitting, kleine diepe gaatjes) of in spleten, smalle kieren waar het oxidelaagje zich niet herstelt.',
+          ],
+          why: [
+            'Het chroom in rvs vormt een dun oxidelaagje dat het staal afsluit. Beschadigt het laagje, dan herstelt het zichzelf zolang er zuurstof bij kan. Chloriden doorbreken het laagje, en in smalle kieren komt geen zuurstof bij.',
+          ],
+          simpler: [
+            'Denk aan een schaafwond die zelf dichtgroeit. Rvs herstelt zijn beschermlaagje als er lucht bij kan. Zit de plek afgesloten, in een smalle kier, dan kan het niet herstellen en tast het staal toch aan.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'aluminium',
+          title: 'Aluminium',
+          teach: [
+            'Aluminium weegt ongeveer een derde van staal (2.700 kg/m³) en is ongeveer een derde zo stijf. Legeringen als 6082 of 7075 kunnen in sterkte tippen aan gewoon constructiestaal. Het verspaant snel en roest niet.\n\nMaar het heeft geen vermoeiingsgrens, verliest sterkte naast lassen, en wordt aangetast door sterk alkalische reinigers zoals natronloog (caustic soda). Het oxidelaagje beschermt in neutrale omstandigheden, niet in sterke loog.',
+          ],
+          why: [
+            'Aluminium heeft een lage dichtheid en dus weinig gewicht, maar ook weinig stijfheid. Het oxidelaagje houdt vocht tegen, behalve in sterke loog. Zonder vermoeiingsgrens en met sterkteverlies naast lassen is het niet voor elke last geschikt.',
+          ],
+          simpler: [
+            'Denk aan een krat appels en een krat aardappels: even groot, maar de aardappels wegen veel meer. Aluminium is de krat appels naast staal: licht, maar ook minder stijf en met zijn eigen zwakke plekken.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'cast',
+          title: 'Gietijzer en kunststof',
+          teach: [
+            'Gietijzer is ijzer met veel koolstof, in een vorm gegoten. Het is goedkoop, laat zich in complexe vormen gieten en dempt trillingen goed, dus het zit in machinebedden en pomphuizen, maar grijs gietijzer is bros.\n\nKunststoffen als PA (nylon), POM (acetaal) en PE-UHMW (polyetheen met ultrahoog moleculegewicht) worden gebruikt voor slijtstrips en geleidingen: licht en stil, maar veel minder stijf dan metaal. Onder een constante belasting vertonen ze kruip: ze blijven weken of maanden langzaam vervormen. Warmte versnelt dat.',
+          ],
+          why: [
+            'Gietijzer bevat veel koolstof in plaatjes die trillingen opvangen, maar die plaatjes laten het ook breken zonder te rekken. Kunststofketens glijden onder constante last langzaam langs elkaar, en warmte versnelt dat: kruip.',
+          ],
+          simpler: [
+            'Denk aan een tafel op een dik tapijt: het tapijt dempt het trillen. Gietijzer doet dat in een machine. Denk ook aan een waslijn die onder nat wasgoed langzaam doorzakt: kunststof zakt zo onder een vaste last.',
+          ],
+          ask: ['r2', 'r5'],
+        },
+        {
+          id: 'galvanic',
+          title: 'Galvanische corrosie',
+          teach: [
+            'Galvanische corrosie: zet twee verschillende metalen in een natte omgeving tegen elkaar en ze vormen een batterij. Het minder edele metaal, dat makkelijker elektronen afstaat, corrodeert snel: aluminium of zink tegen rvs bijvoorbeeld.\n\nOp locatie zie je wit poeder rond rvs-bouten in een aluminium frame. De oplossing is de stroomkring onderbreken: isolerende ringen en bussen, kit, of het droog houden. De scherpe vraag: welke metalen raken elkaar hier, en wordt het nat?',
+          ],
+          why: [
+            'Twee verschillende metalen met vocht ertussen vormen een batterij. Het minder edele metaal staat elektronen af en lost op, het edele metaal blijft heel. Haal je het vocht of het contact weg, dan stopt de stroom.',
+          ],
+          simpler: [
+            'Denk aan een aardappelbatterij: verschillende metalen spijkers in een natte aardappel geven stroom. Bij een alu-frame met rvs-bouten gebeurt hetzelfde, en het aluminium lost op in plaats van de aardappel.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een voedingsklant kiest het framemateriaal voor een nieuwe machine die dagelijks nat wordt gereinigd met gechloreerd schuim en soms met natronloog. Geverfd koolstofstaal: verfschilfers kunnen in het product komen, niet acceptabel in de productzone. Aluminium: licht, maar loog tast het aan.\n\nRvs 304: gangbaar, maar chloriden in het schuim kunnen op den duur putcorrosie geven. Rvs 316: beter tegen chloriden, maar merkbaar duurder dan 304 (het verschil beweegt mee met de nikkel- en molybdeenprijs). De engineer kiest 316 in de spatzone en 304 voor de delen die ver van het product zitten. Voor de kunststof geleiders en slijtstrips legt de module Spuitgieten uit hoe kunststoffen zich gedragen.',
+          },
+          ask: ['r3', 'c0'],
+        },
+      ],
       said: 'Wat engineers zeggen: “Met elke dag gechloreerd schuim krijg je putjes in 304 in de spatzone. Daar 316 voorschrijven, eronder is 304 prima.”',
       recall: [
         {
-          q: 'Een stalen onderdeel weegt 7,85 kg. Staal heeft een dichtheid van 7.850 kg/m³, aluminium 2.700 kg/m³. Hoeveel weegt hetzelfde onderdeel in aluminium, in kg?',
-          number: 2.7,
-          tolerance: 0.05,
-          unit: 'kg',
-          hint: 'Bereken het volume uit de staalmassa en de dichtheid, en gebruik dan de dichtheid van aluminium.',
-          why: 'Het volume is 7,85 / 7.850 = 0,001 m³; × 2.700 = 2,7 kg.',
+          q: 'Waarom weegt een aluminium onderdeel met dezelfde vorm als een stalen onderdeel een stuk minder?',
+          options: [
+            'Aluminium is zachter, dus er zit minder materiaal in',
+            'De dichtheid van aluminium is ongeveer een derde van die van staal',
+            'Aluminium onderdelen krijgen een dunnere wand',
+            'Aluminium bevat veel lucht-insluitingen',
+          ],
+          answer: 'De dichtheid van aluminium is ongeveer een derde van die van staal',
+          why: 'Bij dezelfde vorm heb je hetzelfde volume. Aluminium heeft een dichtheid van ongeveer 2.700 kg/m³ tegen 7.850 voor staal, dus het weegt ongeveer een derde.',
         },
         {
           q: 'Waarom schrijven voedingsfabrieken vaak rvs 316 voor in plaats van 304?',
@@ -2688,6 +2767,49 @@ export default {
           ],
           answer: 'Galvanische corrosie: nat contact met rvs tast het aluminium aan',
           why: 'Twee verschillende metalen plus vocht vormen een cel; het minst edele metaal corrodeert.',
+        },
+        {
+          q: 'Wat klopt over aluminium als constructiemateriaal? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Natronloog tast aluminium niet aan',
+            'Het weegt ongeveer een derde van staal en is ongeveer een derde zo stijf',
+            'Aluminium roest net als staal',
+            'Het heeft geen echte vermoeiingsgrens',
+            'Naast een las verliest het een deel van zijn sterkte',
+          ],
+          answers: [
+            'Het weegt ongeveer een derde van staal en is ongeveer een derde zo stijf',
+            'Het heeft geen echte vermoeiingsgrens',
+            'Naast een las verliest het een deel van zijn sterkte',
+          ],
+          why: 'Aluminium weegt ongeveer een derde van staal en is ongeveer een derde zo stijf, heeft geen echte vermoeiingsgrens en verliest sterkte naast lassen. Het roest niet, maar sterke loog tast het aan.',
+        },
+        {
+          q: 'Een pomp op een nieuw machinebed schudt de hele werkplaats. Het bed moet dat opvangen en niet te duur zijn. Wat is het beste materiaal?',
+          kind: 'best',
+          options: [
+            'PE-UHMW, want het is licht en stil',
+            'Aluminium, want het is licht',
+            'Gehard gereedschapsstaal, want het is hard en sterk',
+            'Grijs gietijzer, want het dempt trillingen',
+          ],
+          answer: 'Grijs gietijzer, want het dempt trillingen',
+          close: 'Aluminium, want het is licht',
+          why: 'Grijs gietijzer is goedkoop, laat zich in complexe vormen gieten en dempt trillingen goed, vandaar de machinebedden. Aluminium is licht maar dempt minder.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk materiaal aan zijn zwakke punt.',
+          kind: 'match',
+          pairs: [
+            ['Koolstofstaal', 'Roest zonder bescherming'],
+            ['Rvs 304', 'Putcorrosie door chloriden'],
+            ['Aluminium', 'Wordt aangetast door natronloog'],
+            ['PE-UHMW', 'Kruip onder constante last'],
+          ],
+          why: 'Koolstofstaal roest, rvs 304 krijgt putcorrosie door chloriden, aluminium lost op in sterke loog, en kunststof zoals PE-UHMW kruipt onder constante last.',
         },
       ],
       situation: {
@@ -2727,17 +2849,6 @@ export default {
           def: 'Snelle corrosie van het minst edele metaal als twee verschillende metalen elkaar in een natte omgeving raken.',
         },
       ],
-      teach: [
-        'Koolstofstaal is het werkpaard: ijzer met een beetje koolstof, sterk, stijf, goedkoop en lasbaar, met een dichtheid (density, massa per volume) van zo’n 7.850 kg/m³. Meer koolstof betekent harder en sterker, maar lastiger te lassen.\n\nHet roest, dus het wordt geverfd, verzinkt (met een zinklaag) of geolied. Constructiestaal zoals S235 en S355 gaat in frames; middelkoolstof- en gelegeerd staal zoals C45 of 42CrMo4 in assen en tandwielen.',
-        'Roestvast staal (rvs) bevat minstens zo’n 10,5% chroom, dat een dun, onzichtbaar oxidelaagje vormt dat het beschermt. 304 (1.4301 in de Europese nummering) is de gangbare soort; 316 (1.4401) bevat ook molybdeen en kan beter tegen chloriden: zout en veel reinigings- en desinfectiemiddelen. Daarom schrijven voedings- en farmafabrieken vaak 316 voor.\n\nRvs is duurder, lastiger te verspanen en kan toch corroderen: als putcorrosie (pitting, kleine diepe gaatjes) of in spleten, smalle kieren waar het oxidelaagje zich niet herstelt.',
-        'Aluminium weegt ongeveer een derde van staal (2.700 kg/m³) en is ongeveer een derde zo stijf. Legeringen als 6082 of 7075 kunnen in sterkte tippen aan gewoon constructiestaal. Het verspaant snel en roest niet.\n\nMaar het heeft geen vermoeiingsgrens, verliest sterkte naast lassen, en wordt aangetast door sterk alkalische reinigers zoals natronloog (caustic soda). Het oxidelaagje beschermt in neutrale omstandigheden, niet in sterke loog.',
-        'Gietijzer is ijzer met veel koolstof, in een vorm gegoten. Het is goedkoop, laat zich in complexe vormen gieten en dempt trillingen goed, dus het zit in machinebedden en pomphuizen, maar grijs gietijzer is bros.\n\nKunststoffen als PA (nylon), POM (acetaal) en PE-UHMW (polyetheen met ultrahoog moleculegewicht) worden gebruikt voor slijtstrips en geleidingen: licht en stil, maar veel minder stijf dan metaal. Onder een constante belasting vertonen ze kruip: ze blijven weken of maanden langzaam vervormen. Warmte versnelt dat.',
-        'Galvanische corrosie: zet twee verschillende metalen in een natte omgeving tegen elkaar en ze vormen een batterij. Het minder edele metaal, dat makkelijker elektronen afstaat, corrodeert snel: aluminium of zink tegen rvs bijvoorbeeld.\n\nOp locatie zie je wit poeder rond rvs-bouten in een aluminium frame. De oplossing is de stroomkring onderbreken: isolerende ringen en bussen, kit, of het droog houden. De scherpe vraag: welke metalen raken elkaar hier, en wordt het nat?',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een voedingsklant kiest het framemateriaal voor een nieuwe machine die dagelijks nat wordt gereinigd met gechloreerd schuim en soms met natronloog. Geverfd koolstofstaal: verfschilfers kunnen in het product komen, niet acceptabel in de productzone. Aluminium: licht, maar loog tast het aan.\n\nRvs 304: gangbaar, maar chloriden in het schuim kunnen op den duur putcorrosie geven. Rvs 316: beter tegen chloriden, maar merkbaar duurder dan 304 (het verschil beweegt mee met de nikkel- en molybdeenprijs). De engineer kiest 316 in de spatzone en 304 voor de delen die ver van het product zitten. Voor de kunststof geleiders en slijtstrips legt de module Spuitgieten uit hoe kunststoffen zich gedragen.',
-      },
     },
     {
       id: 'eng.mechanics.heattreat',
@@ -2755,6 +2866,88 @@ export default {
           ],
           answer: 'Hij wordt heel hard en bros',
           why: 'Snel afkoelen vanaf de hardingstemperatuur legt een harde, brosse structuur vast; daarna moet hij worden ontlaten.',
+        },
+      ],
+      parts: [
+        {
+          id: 'hardness',
+          title: 'Hardheid meten',
+          teach: [
+            'Hardheid is de weerstand van een materiaal tegen indrukken. Een hardheidsmeter drukt een harde kogel, diamant of kegel in het oppervlak en meet de indruk. Drie gangbare schalen: Brinell (HB) voor zachter staal en gietwerk, Vickers (HV) voor elk materiaal en dunne lagen, Rockwell C (HRC) voor gehard staal.\n\nGewoon constructiestaal zit rond 120 HB; gehard gereedschapsstaal op 60 HRC of meer. Hardheid loopt op met sterkte en slijtvastheid, en de meting is snel en goedkoop, dus een veelgebruikte ingangscontrole.',
+          ],
+          why: [
+            'Een harde indringer drukt een kuiltje in het oppervlak. Hoe harder het materiaal, hoe kleiner het kuiltje. De schaal hangt af van de indringer: een grote kogel voor zacht staal, een diamanten kegel voor gehard staal.',
+          ],
+          simpler: [
+            'Denk aan een knikker die je in boter en in harde kaas drukt. In de boter zakt hij diep weg, in de kaas maakt hij een klein kuiltje. Een hardheidsmeter doet dat met staal en meet de afmeting.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'quench',
+          title: 'Harden door afschrikken',
+          teach: [
+            'Staal met genoeg koolstof, ruwweg 0,3% of meer, kun je harden. Verhit het tot grofweg 800 à 900 °C, tot de inwendige structuur verandert, en koel het dan heel snel af. Dat snelle afkoelen heet afschrikken: het onderdeel in water, olie of een polymeeroplossing dompelen. Het staal wordt heel hard, maar ook bros.\n\nAfschrikken geeft ook vervorming (distortion) en soms hardingsscheuren, vooral bij scherpe hoeken en plotselinge diktesprongen.',
+          ],
+          why: [
+            'Verhit staal verandert van structuur. Koel je langzaam af, dan keert die zacht terug, koel je snel af, dan bevriest een harde, brosse vorm. Het snelle krimpen geeft vervorming en soms scheuren.',
+          ],
+          simpler: [
+            'Denk aan karamel: warm is hij vloeibaar, maar koel je hem snel af, dan wordt hij hard en breekbaar. Afschrikken maakt staal hard op dezelfde manier, en ook breekbaar.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'temper',
+          title: 'Ontlaten',
+          teach: [
+            'Daarna volgt ontlaten: opnieuw verwarmen tot meestal 150 à 650 °C, waarmee je wat hardheid inlevert voor taaiheid (toughness), het vermogen een klap op te vangen zonder te scheuren. Laag ontlaten houdt het hard (gereedschap); hoog ontlaten maakt het taai (assen).\n\nHarden en ontlaten samen geven assen, tandwielen en gereedschappen hun eigenschappen; harden met hoog ontlaten heet veredelen. Een afgeschrikt onderdeel dat nooit ontlaten wordt, kan vanzelf scheuren, soms dagen later.',
+          ],
+          why: [
+            'Afgeschrikt staal zit vol spanning en is te bros. Opnieuw verwarmen laat die spanning deels los en maakt de structuur wat zachter. Je ruilt zo wat hardheid in voor taaiheid, en hoe hoger je ontlaat, hoe taaier het wordt.',
+          ],
+          simpler: [
+            'Denk aan een smid die een mes na het harden weer wat verwarmt. Het mes blijft scherp maar breekt niet meer af bij het minste klapje. Ontlaten maakt gehard staal bruikbaar.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'anneal',
+          title: 'Gloeien en spanningsarmgloeien',
+          teach: [
+            'Gloeien doet het omgekeerde: verhitten en dan langzaam afkoelen maakt staal zacht en makkelijk te verspanen of te vervormen. Spanningsarmgloeien is een mildere behandeling, voor staal meestal rond 550 à 650 °C, die inwendige spanningen weghaalt na lassen of voorbewerken, zodat onderdelen later niet trekken (krom gaan). De module Lassen en verbinden legt uit wat lashitte met het staal doet.\n\nJe ziet dat het nodig was als een gelast frame na het verspanen beweegt: de spanningen die het lassen erin heeft gezet, komen vrij als er materiaal weggaat.',
+          ],
+          why: [
+            'Langzaam afkoelen geeft de atomen tijd om hun zachte rustvorm te vinden. Spanningsarmgloeien laat de ingevroren spanning van lassen los. Verspaan je zonder, dan komt de spanning vrij en trekt het deel krom.',
+          ],
+          simpler: [
+            'Denk aan een glasblazer die een vaas langzaam laat afkoelen. Koelt hij te snel, dan springt de vaas van de spanning. Staal na het lassen krijgt zo een rustige afkoeling, zodat de spanning verdwijnt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'surface',
+          title: 'Oppervlakteharden',
+          teach: [
+            'Oppervlakteharden geeft een harde huid op een taaie kern: inzetharden (koolstof in het oppervlak brengen bij zo’n 900 °C, dan afschrikken), nitreren (stikstof in het oppervlak bij zo’n 500 °C, weinig vervorming) en inductieharden (alleen het oppervlak verhitten met een elektrische spoel, dan afschrikken). Tandwielen en lagerzittingen worden zo behandeld.\n\nEen tekeningnotitie als “58–62 HRC, hardingsdiepte 0,8–1,2 mm” is een eis om te controleren, geen versiering. De scherpe vraag aan een leverancier: “Laat me het hardheidsverloop en de ovenregistratie van deze partij zien.”',
+          ],
+          why: [
+            'Slijtage en vermoeiing starten aan het oppervlak, maar een klap moet de kern opvangen. Daarom maak je alleen de buitenlaag hard en laat je de kern taai. Een tandwiel krijgt zo een harde huid en een taai midden.',
+          ],
+          simpler: [
+            'Denk aan een brood met een harde korst en een zachte kruim. De korst weerstaat het krassen, de kruim vangt een knijp op. Oppervlakteharden geeft staal zo’n korst op een taaie kern.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'gears',
+          title: 'Tandwielen die te snel slijten',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Tandwielen van een nieuwe leverancier slijten binnen een paar weken. Op de tekening staat “ingezet en gehard, 58–62 HRC, hardingsdiepte 0,8–1,2 mm”. De ingangscontrole meet 48 HRC aan het oppervlak.\n\nMogelijke oorzaken: het inzetten is overgeslagen of te kort geweest, het oppervlak heeft in de oven koolstof verloren, of het afschrikken ging te langzaam. Acties: de voorraad blokkeren, één tandwiel doorzagen en het hardheidsverloop in HV van het oppervlak naar binnen meten om de echte hardingsdiepte te zien, en de leverancier om de ovenregistratie en het warmtebehandelingscertificaat van die partij vragen.',
+          },
+          ask: ['r5', 'c0'],
         },
       ],
       said: 'Wat engineers zeggen: “Op tekening 58 tot 62 HRC, wij meten 48. Met 48 is dat tandwiel gewoon zacht; dat gaat nooit lang mee. Zaag er eentje door en check de hardingsdiepte.”',
@@ -2798,6 +2991,49 @@ export default {
           answer: 'Oppervlakteharden, zoals inzetharden of inductieharden',
           why: 'Oppervlakteharden hardt alleen de buitenlaag, de kern blijft taai.',
         },
+        {
+          q: 'Welke uitspraken over harden kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een afgeschrikt staal is taai',
+            'Staal met genoeg koolstof kan gehard worden',
+            'Afschrikken geeft vervorming en soms hardingsscheuren',
+            'Staal zonder koolstof wordt het hardst',
+            'Een afgeschrikt onderdeel dat niet ontlaten wordt, kan vanzelf scheuren',
+          ],
+          answers: [
+            'Staal met genoeg koolstof kan gehard worden',
+            'Afschrikken geeft vervorming en soms hardingsscheuren',
+            'Een afgeschrikt onderdeel dat niet ontlaten wordt, kan vanzelf scheuren',
+          ],
+          why: 'Staal met genoeg koolstof wordt hard door afschrikken, maar ook bros: het kan vervormen, scheuren of vanzelf breken zonder ontlaten.',
+        },
+        {
+          q: 'Bij de ingangscontrole geeft een as die “gehard, 60 HRC” moet zijn een waarde van 120 HB. Wat is de beste conclusie?',
+          kind: 'best',
+          options: [
+            'De as is waarschijnlijk niet gehard: blokkeren en navragen',
+            'De Brinell-meter is niet geschikt voor gehard staal',
+            'Dat is normaal voor gehard staal',
+            'De as is te hard en moet opnieuw ontlaten worden',
+          ],
+          answer: 'De as is waarschijnlijk niet gehard: blokkeren en navragen',
+          close: 'De Brinell-meter is niet geschikt voor gehard staal',
+          why: '120 HB hoort bij gewoon constructiestaal, niet bij gehard staal van 60 HRC. De as is dus waarschijnlijk niet gehard. Blokkeren en navragen is de logische stap.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van veredelen in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Het staal verhitten tot grofweg 800 à 900 °C',
+            'Snel afschrikken in water of olie',
+            'Ontlaten op een lagere temperatuur',
+            'De hardheid controleren',
+          ],
+          why: 'Je verhit het staal, schrikt het snel af, ontlaat het voor taaiheid en controleert tot slot de hardheid.',
+        },
       ],
       situation: {
         scene: 'Je zit bij een machinebouwer. Een leverancier stelt voor de nitreerstap op een set geleidingsassen te schrappen, “om kosten en twee weken levertijd te besparen”.',
@@ -2836,17 +3072,6 @@ export default {
           def: 'Alleen de buitenlaag harden: inzetharden, nitreren of inductieharden.',
         },
       ],
-      teach: [
-        'Hardheid is de weerstand van een materiaal tegen indrukken. Een hardheidsmeter drukt een harde kogel, diamant of kegel in het oppervlak en meet de indruk. Drie gangbare schalen: Brinell (HB) voor zachter staal en gietwerk, Vickers (HV) voor elk materiaal en dunne lagen, Rockwell C (HRC) voor gehard staal.\n\nGewoon constructiestaal zit rond 120 HB; gehard gereedschapsstaal op 60 HRC of meer. Hardheid loopt op met sterkte en slijtvastheid, en de meting is snel en goedkoop, dus een veelgebruikte ingangscontrole.',
-        'Staal met genoeg koolstof, ruwweg 0,3% of meer, kun je harden. Verhit het tot grofweg 800 à 900 °C, tot de inwendige structuur verandert, en koel het dan heel snel af. Dat snelle afkoelen heet afschrikken: het onderdeel in water, olie of een polymeeroplossing dompelen. Het staal wordt heel hard, maar ook bros.\n\nAfschrikken geeft ook vervorming (distortion) en soms hardingsscheuren, vooral bij scherpe hoeken en plotselinge diktesprongen.',
-        'Daarna volgt ontlaten: opnieuw verwarmen tot meestal 150 à 650 °C, waarmee je wat hardheid inlevert voor taaiheid (toughness), het vermogen een klap op te vangen zonder te scheuren. Laag ontlaten houdt het hard (gereedschap); hoog ontlaten maakt het taai (assen).\n\nHarden en ontlaten samen geven assen, tandwielen en gereedschappen hun eigenschappen; harden met hoog ontlaten heet veredelen. Een afgeschrikt onderdeel dat nooit ontlaten wordt, kan vanzelf scheuren, soms dagen later.',
-        'Gloeien doet het omgekeerde: verhitten en dan langzaam afkoelen maakt staal zacht en makkelijk te verspanen of te vervormen. Spanningsarmgloeien is een mildere behandeling, voor staal meestal rond 550 à 650 °C, die inwendige spanningen weghaalt na lassen of voorbewerken, zodat onderdelen later niet trekken (krom gaan). De module Lassen en verbinden legt uit wat lashitte met het staal doet.\n\nJe ziet dat het nodig was als een gelast frame na het verspanen beweegt: de spanningen die het lassen erin heeft gezet, komen vrij als er materiaal weggaat.',
-        'Oppervlakteharden geeft een harde huid op een taaie kern: inzetharden (koolstof in het oppervlak brengen bij zo’n 900 °C, dan afschrikken), nitreren (stikstof in het oppervlak bij zo’n 500 °C, weinig vervorming) en inductieharden (alleen het oppervlak verhitten met een elektrische spoel, dan afschrikken). Tandwielen en lagerzittingen worden zo behandeld.\n\nEen tekeningnotitie als “58–62 HRC, hardingsdiepte 0,8–1,2 mm” is een eis om te controleren, geen versiering. De scherpe vraag aan een leverancier: “Laat me het hardheidsverloop en de ovenregistratie van deze partij zien.”',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Tandwielen van een nieuwe leverancier slijten binnen een paar weken. Op de tekening staat “ingezet en gehard, 58–62 HRC, hardingsdiepte 0,8–1,2 mm”. De ingangscontrole meet 48 HRC aan het oppervlak.\n\nMogelijke oorzaken: het inzetten is overgeslagen of te kort geweest, het oppervlak heeft in de oven koolstof verloren, of het afschrikken ging te langzaam. Acties: de voorraad blokkeren, één tandwiel doorzagen en het hardheidsverloop in HV van het oppervlak naar binnen meten om de echte hardingsdiepte te zien, en de leverancier om de ovenregistratie en het warmtebehandelingscertificaat van die partij vragen.',
-      },
     },
     {
       id: 'eng.mechanics.designation',
@@ -2865,23 +3090,102 @@ export default {
           why: 'Na het plusteken komt de leveringstoestand; N betekent normaalgegloeid, een warmtebehandeling die een gelijkmatige, fijne structuur geeft.',
         },
       ],
+      parts: [
+        {
+          id: 'usage',
+          title: 'Namen naar gebruik',
+          teach: [
+            'EN 10027-1 legt vast hoe Europese staalnamen zijn opgebouwd. Staal dat naar gebruik heet, begint met een letter: S constructiestaal, E machinestaal, P voor drukapparatuur. Het getal is de minimale vloeigrens in MPa voor de dunste producten: S355, P265.\n\nDaarna volgt de kwaliteitsklasse (quality grade): JR, J0, J2 of K2 voor de kerfslagproef. Na een plusteken komt de leveringstoestand (delivery condition), hoe het staal geleverd wordt: +N normaalgegloeid, +AR walsruw, +QT veredeld (gehard en ontlaten).',
+          ],
+          why: [
+            'Een naam naar gebruik zegt wat je met het staal doet en welke vloeigrens je minimaal krijgt. De letter geeft het doel, het getal de minimale vloeigrens, en de klasse en toestand zeggen hoe het geleverd wordt.',
+          ],
+          simpler: [
+            'Denk aan een postcode: letters en cijfers samen wijzen een plek aan. Een staalnaam werkt zo: elke letter en elk cijfer zegt iets over het doel, de sterkte of de levering.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'composition',
+          title: 'Namen naar samenstelling',
+          teach: [
+            'Staal dat naar samenstelling heet, vertelt wat erin zit. Ongelegeerd: C45 is koolstofstaal met 0,45% koolstof. Laaggelegeerd: 42CrMo4 heeft 0,42% koolstof; de 4 hoort bij chroom, gedeeld door een factor 4: zo’n 1% chroom, plus wat molybdeen. De factor is 4 voor Cr, Ni, Mn en Si, 10 voor Mo, V en Cu, 100 voor P, S en N.\n\nHooggelegeerd begint met X: X5CrNi18-10 heeft 0,05% koolstof, 18% chroom, 10% nikkel, gewoon in procenten.',
+          ],
+          why: [
+            'Hier vertelt de naam wat er in het staal zit. Het getal voor de letters is de koolstof in honderdsten procent. Het getal na de elementen deel je door een factor per element: het is niet het percentage zelf.',
+          ],
+          simpler: [
+            'Denk aan de ingrediëntenlijst op een pak. Je leest wat erin zit, en vaak in welke volgorde van meeste naar minste. Een staalnaam naar samenstelling is zo’n lijst, in letters en cijfers.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'number',
+          title: 'Het materiaalnummer',
+          teach: [
+            'EN 10027-2 geeft elk staal een materiaalnummer: 1.0577 voor S355J2, 1.7225 voor 42CrMo4, 1.4301 voor X5CrNi18-10, dat de Amerikanen 304 noemen. Het nummer is kort, eenduidig en makkelijk te zoeken in een voorraadsysteem.\n\nAmerikaanse namen zoals AISI 4140 of 316L hoor je veel op de vloer. 4140 ligt dicht bij 42CrMo4, maar dichtbij is niet gelijk: samenstellingsgrenzen en beproevingseisen verschillen.',
+          ],
+          why: [
+            'Elke staalsoort krijgt een kort, eenduidig nummer. Dat nummer is makkelijk te zoeken in een voorraadsysteem, terwijl namen verschillen per norm of leverancier. Een Amerikaanse naam ligt dichtbij maar is niet identiek.',
+          ],
+          simpler: [
+            'Denk aan een ISBN van een boek: een nummer dat overal ter wereld hetzelfde boek aanwijst, ook als de titel verschilt. Een materiaalnummer wijst zo één staalsoort aan.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'aluminium',
+          title: 'Aluminium: legering en toestand',
+          teach: [
+            'Aluminium heeft een eigen systeem: EN AW-6082 is een kneedlegering (AW) uit de 6000-serie, aluminium met magnesium en silicium. De toestandsaanduiding erachter zegt hoe het behandeld is: O gegloeid en zacht, T6 oplosgegloeid en kunstmatig verouderd, de sterke toestand.\n\nLassen maakt T6 plaatselijk kapot: naast de las kan de legering een groot deel van haar sterkte verliezen. De module Lassen en verbinden legt de warmte-beïnvloede zone (HAZ) uit.',
+          ],
+          why: [
+            'De serie zegt welk element de legering sterk maakt, de toestand hoe het is behandeld. T6 is oplosgegloeid en kunstmatig verouderd en daarmee sterk. De hitte van het lassen breekt die toestand plaatselijk af.',
+          ],
+          simpler: [
+            'Denk aan een ei: rauw of hardgekookt, hetzelfde ei in een andere toestand. Zo is dezelfde legering zacht na gegloeid en sterk na verouderen. Hitte van lassen maakt de sterke toestand rond de las weer zwakker.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'order',
+          title: 'Soort, toestand en maat',
+          teach: [
+            'Naam, nummer en toestand horen bij elkaar. 42CrMo4 gegloeid en 42CrMo4+QT zijn hetzelfde staal, maar het eerste is zacht om te verspanen en het tweede heeft grofweg anderhalf keer de vloeigrens, of meer.\n\nEen veelgemaakte fout: op de order staat alleen “42CrMo4”, en de staalhandel levert wat er in de stelling ligt. En S355 haalt 355 MPa alleen tot 16 mm dik; bij 16 tot 40 mm is het minimum 345. De scherpe vraag: “Soort, toestand en maat: staan ze alle drie op de order?”',
+          ],
+          why: [
+            'Eenzelfde naam kan een zacht of een sterk materiaal zijn, en de minimale vloeigrens daalt bij dikkere plaat. Daarom zijn soort, toestand en maat samen de bestelling. Ontbreekt er één, dan levert de handel wat er toevallig ligt.',
+          ],
+          simpler: [
+            'Denk aan een trui bestellen: model, maat en kleur horen allemaal in de bestelling. Zonder maat krijg je wat er in het magazijn ligt. Bij staal horen soort, toestand en maat samen op de order.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Op een tekening voor een aandrijfas staat: “42CrMo4+QT (1.7225), Ø80”. Dat is 0,42% koolstof, zo’n 1% chroom, wat molybdeen en toestand veredeld. De norm geeft hiervoor een treksterkte van 900 tot 1.100 MPa. Een staalhandel biedt “AISI 4140, gegloeid, Ø80” uit voorraad aan, om kosten en levertijd te besparen. Gegloeid staal is zacht, ruim onder 900 MPa.',
+            ask: 'Is dit aanbod een gelijkwaardige vervanging, en wat vraag je aan de staalhandel?',
+            reveal: 'Nee. De samenstelling komt dichtbij, maar gegloeid is zacht en de as is ontworpen voor minstens 900 MPa. Zo’n as zou doorbuigen of snel slijten.\n\nVraag 4140 in toestand +QT met een certificaat, of 42CrMo4+QT zelf. Of laat de werkplaats het harden en ontlaten met een certificaat. Engineering keurt elke vervanging schriftelijk goed.',
+          },
+          ask: ['r1'],
+        },
+      ],
       said: 'Wat engineers zeggen: “4140 gegloeid is geen 42CrMo4 veredeld. Zelfde familie, een stuk slapper. Naar de harderij ermee, of niet gebruiken.”',
       recall: [
         {
-          q: 'In het laaggelegeerde staal 34CrNiMo6 hoort de 6 bij chroom, met een factor 4. Hoeveel chroom zit erin, ongeveer, in %?',
-          number: 1.5,
-          tolerance: 0.05,
-          unit: '%',
-          hint: 'Deel het getal na de elementsymbolen door de factor die bij chroom hoort.',
-          why: '6 / 4 = 1,5% chroom.',
+          q: 'In het laaggelegeerde staal 34CrNiMo6 hoort de 6 bij chroom, met factor 4. Hoeveel chroom zit er ongeveer in?',
+          options: ['Ongeveer 6%', 'Ongeveer 1,5%', 'Ongeveer 0,6%', 'Ongeveer 24%'],
+          answer: 'Ongeveer 1,5%',
+          why: 'Het getal na de elementen deel je door de factor van chroom, dus 6 door 4. Dat is zo’n 1,5% chroom, niet 6%.',
         },
         {
-          q: 'Een beugel is gemaakt van S355-plaat van 30 mm dik. Voor 16 tot 40 mm geeft de norm een minimale vloeigrens van 345 MPa. De werkspanning is 230 MPa. Wat is de veiligheidsfactor tegen vloeien?',
-          number: 1.5,
-          tolerance: 0.02,
-          unit: '',
-          hint: 'Gebruik de tabelwaarde voor deze dikte, niet het getal in de naam, en deel die door de werkspanning.',
-          why: '345 / 230 = 1,5. Met de 355 uit de naam zou je 1,54 denken.',
+          q: 'Een beugel is gemaakt van S355-plaat van 30 mm dik. Welke vloeigrens gebruik je voor de berekening?',
+          options: [
+            '355 MPa, want dat staat in de naam',
+            'Ruim boven 355 MPa, want dikker plaat is sterker',
+            '345 MPa, uit de tabel voor 16 tot 40 mm',
+            'Een willekeurige waarde, want de vloeigrens hangt niet van de dikte af',
+          ],
+          answer: '345 MPa, uit de tabel voor 16 tot 40 mm',
+          why: 'Het getal in de naam geldt voor de dunste producten. Bij 16 tot 40 mm dikte geeft de norm een minimum van 345 MPa. Dat gebruik je voor de beugel.',
         },
         {
           q: 'Wat betekent “+QT” achter een staalnaam?',
@@ -2904,6 +3208,46 @@ export default {
           ],
           answer: 'Een roestvast staal: 17% chroom, 12% nikkel, 2% molybdeen',
           why: 'X staat voor hooggelegeerd staal met gewone procenten; de 2 vooraan is 0,02% koolstof. Het is 1.4404, bekend als 316L.',
+        },
+        {
+          q: 'Een ontwerper kiest EN AW-6082-T6 voor een gelast aluminium frame. Wat klopt er over de naam en het lassen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'T6 betekent gegloeid en zacht',
+            'Het is een kneedlegering uit de 6000-serie met magnesium en silicium',
+            'AW staat voor een gietlegering',
+            'T6 is de sterke toestand: oplosgegloeid en kunstmatig verouderd',
+            'Lassen kan de sterkte naast de las flink verlagen',
+          ],
+          answers: [
+            'Het is een kneedlegering uit de 6000-serie met magnesium en silicium',
+            'T6 is de sterke toestand: oplosgegloeid en kunstmatig verouderd',
+            'Lassen kan de sterkte naast de las flink verlagen',
+          ],
+          why: 'EN AW-6082 is een kneedlegering met magnesium en silicium. T6 is de sterke toestand, en lassen verlaagt de sterkte naast de las.',
+        },
+        {
+          q: 'Een inkoper zoekt 42CrMo4 in het voorraadsysteem en vindt niets onder die naam. Waarom helpt het materiaalnummer 1.7225 dan beter?',
+          options: [
+            'Het nummer is kort en eenduidig, dus makkelijk te zoeken',
+            'Het nummer vertelt ook de leveringstoestand en de maat',
+            'Het nummer is een prijscode van de staalhandel',
+            'Het nummer vervangt de kwaliteitsklasse',
+          ],
+          answer: 'Het nummer is kort en eenduidig, dus makkelijk te zoeken',
+          why: 'EN 10027-2 geeft elk staal een kort, eenduidig nummer dat makkelijk te zoeken is, terwijl namen per norm of leverancier verschillen. De toestand en de maat staan er niet in.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke beginletter van een staalnaam aan zijn gebruik.',
+          kind: 'match',
+          pairs: [
+            ['S', 'Constructiestaal'],
+            ['E', 'Machinestaal'],
+            ['P', 'Staal voor drukapparatuur'],
+          ],
+          why: 'S staat voor constructiestaal, E voor machinestaal en P voor drukapparatuur. Het getal erachter is de minimale vloeigrens in MPa.',
         },
       ],
       situation: {
@@ -2939,19 +3283,6 @@ export default {
           def: 'De letters na een aluminiumlegering, zoals O of T6, die zeggen hoe ze behandeld is.',
         },
       ],
-      teach: [
-        'EN 10027-1 legt vast hoe Europese staalnamen zijn opgebouwd. Staal dat naar gebruik heet, begint met een letter: S constructiestaal, E machinestaal, P voor drukapparatuur. Het getal is de minimale vloeigrens in MPa voor de dunste producten: S355, P265.\n\nDaarna volgt de kwaliteitsklasse (quality grade): JR, J0, J2 of K2 voor de kerfslagproef. Na een plusteken komt de leveringstoestand (delivery condition), hoe het staal geleverd wordt: +N normaalgegloeid, +AR walsruw, +QT veredeld (gehard en ontlaten).',
-        'Staal dat naar samenstelling heet, vertelt wat erin zit. Ongelegeerd: C45 is koolstofstaal met 0,45% koolstof. Laaggelegeerd: 42CrMo4 heeft 0,42% koolstof; de 4 hoort bij chroom, gedeeld door een factor 4: zo’n 1% chroom, plus wat molybdeen. De factor is 4 voor Cr, Ni, Mn en Si, 10 voor Mo, V en Cu, 100 voor P, S en N.\n\nHooggelegeerd begint met X: X5CrNi18-10 heeft 0,05% koolstof, 18% chroom, 10% nikkel, gewoon in procenten.',
-        'EN 10027-2 geeft elk staal een materiaalnummer: 1.0577 voor S355J2, 1.7225 voor 42CrMo4, 1.4301 voor X5CrNi18-10, dat de Amerikanen 304 noemen. Het nummer is kort, eenduidig en makkelijk te zoeken in een voorraadsysteem.\n\nAmerikaanse namen zoals AISI 4140 of 316L hoor je veel op de vloer. 4140 ligt dicht bij 42CrMo4, maar dichtbij is niet gelijk: samenstellingsgrenzen en beproevingseisen verschillen.',
-        'Aluminium heeft een eigen systeem: EN AW-6082 is een kneedlegering (AW) uit de 6000-serie, aluminium met magnesium en silicium. De toestandsaanduiding erachter zegt hoe het behandeld is: O gegloeid en zacht, T6 oplosgegloeid en kunstmatig verouderd, de sterke toestand.\n\nLassen maakt T6 plaatselijk kapot: naast de las kan de legering een groot deel van haar sterkte verliezen. De module Lassen en verbinden legt de warmte-beïnvloede zone (HAZ) uit.',
-        'Naam, nummer en toestand horen bij elkaar. 42CrMo4 gegloeid en 42CrMo4+QT zijn hetzelfde staal, maar het eerste is zacht om te verspanen en het tweede heeft grofweg anderhalf keer de vloeigrens, of meer.\n\nEen veelgemaakte fout: op de order staat alleen “42CrMo4”, en de staalhandel levert wat er in de stelling ligt. En S355 haalt 355 MPa alleen tot 16 mm dik; bij 16 tot 40 mm is het minimum 345. De scherpe vraag: “Soort, toestand en maat: staan ze alle drie op de order?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Op een tekening voor een aandrijfas staat: “42CrMo4+QT (1.7225), Ø80”. Om kosten en levertijd te besparen, biedt een staalhandel “AISI 4140, gegloeid, Ø80” uit voorraad aan. Voor deze maat geeft de norm 42CrMo4+QT een treksterkte van 900 tot 1.100 MPa.',
-        ask: 'Wat betekent elk deel van de naam op de tekening, en wat is er mis met het aanbod?',
-        reveal: '42: 0,42% koolstof; Cr met 4 / 4 = zo’n 1% chroom; Mo: molybdeen; +QT: veredeld; 1.7225: het materiaalnummer.\n\nHet aanbod komt qua samenstelling dichtbij, maar gegloeid betekent zacht: onder de 900 MPa waarvoor de as is ontworpen, met een veel lagere vloeigrens. Of de werkplaats laat het harden en ontlaten met een certificaat, of hij bestelt 42CrMo4+QT. Engineering keurt elke vervanging schriftelijk goed.',
-      },
     },
     {
       id: 'eng.mechanics.selection',
@@ -2970,23 +3301,107 @@ export default {
           why: 'Aluminium weegt zo’n derde van staal en verspaant veel sneller, dus de kosten per stuk kunnen lager uitvallen.',
         },
       ],
+      parts: [
+        {
+          id: 'function',
+          title: 'Kiezen op functie en kosten',
+          teach: [
+            'Materiaalkeuze begint bij de functie: sterkte, stijfheid, slijtage, corrosie, temperatuur, gewicht. Dan het proces: kan het in jouw werkplaats verspaand, gelast, omgevormd en warmtebehandeld worden? Dan de levering: standaardmaten, levertijd, meer dan één bron. Dan de kosten per stuk, niet per kg.\n\nDe methode van Michael Ashby, uit zijn boek over materiaalkeuze, rangschikt materialen op zulke combinaties, bijvoorbeeld sterkte per kg of stijfheid per euro.',
+          ],
+          why: [
+            'De prijs per kilo zegt weinig over de prijs per onderdeel. Een lichter of sneller te verspanen materiaal kan het stuk goedkoper maken, ook bij een duurdere kilo. Functie en proces gaan voor de prijs.',
+          ],
+          simpler: [
+            'Denk aan een pizza halen: de pizza zelf is goedkoop, maar de bezorger telt mee. Je kijkt naar de totale prijs per pizza, niet naar de prijs van het deeg. Bij materiaal kijk je zo naar de prijs per stuk.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een verspaande beugel is gemaakt van S355: 2,4 kg, staal à € 1,50 per kg, verspanen 12 minuten tegen een machine-uurtarief van € 80. Dat is € 3,60 materiaal plus € 16,00 verspanen: € 19,60 per stuk. Het voorstel: dezelfde vorm in aluminium EN AW-6082-T6. Die weegt 0,83 kg à € 5,00 per kg, € 4,15, en verspaant in 6 minuten voor € 8,00. Samen € 12,15 per stuk.',
+            ask: 'Is de overstap een goed idee, en wat moet je controleren voor je hem maakt?',
+            reveal: 'Aluminium is € 7,45 per stuk goedkoper. Maar bij dezelfde vorm is het een derde zo stijf, heeft het geen vermoeiingsgrens en moet het geïsoleerd worden van rvs-bouten.\n\nControleer doorbuiging, de lastwisselingen en corrosie, en keur het goed als ontwerpwijziging. Pas dan is de besparing echt.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'stiffness',
+          title: 'Stijfheid per kilo',
+          teach: [
+            'Specifieke stijfheid (specific stiffness), E gedeeld door dichtheid, is bijna gelijk voor staal, aluminium en titaan: zo’n 26 GPa per 1.000 kg/m³. Voor een trekstaaf geeft aluminium dus geen gewichtswinst bij gelijke stijfheid.\n\nBij buigen wel: stijfheid groeit met de dikte tot de derde, dus een aluminium plaat die zo’n 44% dikker is, evenaart staal bij ongeveer de helft van het gewicht. Vorm en belastingsgeval beslissen, niet het materiaal alleen.',
+          ],
+          why: [
+            'Staal, aluminium en titaan hebben bijna dezelfde stijfheid per kilo. Bij trek levert aluminium dus geen winst op. Bij buigen telt de dikte tot de derde: een iets dikkere aluminium plaat is al even stijf en toch lichter.',
+          ],
+          simpler: [
+            'Denk aan een bamboestok: hol, licht en toch stevig. De vorm doet het werk. Zo maakt een iets dikkere aluminium plaat staal bij buigen evenaren, terwijl een trekstaaf geen winst oplevert.',
+          ],
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'machining',
+          title: 'Verspaanbaarheid en lasbaarheid',
+          teach: [
+            'Verspaanbaarheid is hoe makkelijk een materiaal snijdt: standtijd (tool life), snelheid, spanen. Automatenstaal (free-cutting steel) met toegevoegd zwavel, zoals 11SMnPb30, snijdt snel maar last slecht. Rvs 303 verspaant beter dan 304, maar is minder corrosiebestendig en niet bedoeld om te lassen.\n\nLasbaarheid is hoe makkelijk een staal zonder scheuren last; die daalt met koolstof- en legeringsgehalte. De module Lassen en verbinden legt het koolstofequivalent uit dat engineers daarvoor gebruiken.',
+          ],
+          why: [
+            'Toevoegingen die het snijden makkelijker maken, zoals zwavel, maken het materiaal ook zwakker bij lassen en corrosie. Meer koolstof en legering maken staal harder en gevoeliger voor scheuren bij het lassen.',
+          ],
+          simpler: [
+            'Denk aan een zaag in zachte kaas en in eikenhout. In de kaas gaat hij gemakkelijk, in het hout lastiger. Wat de zaag helpt, kan het materiaal zwakker maken: zwavel in staal snijdt prettig maar last slecht.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'swap',
+          title: 'Materiaal vervangen',
+          teach: [
+            'Materiaalvervanging (substitution), het ene materiaal ruilen voor een ander in een bestaand onderdeel, is geliefd in kostenbesparingsprojecten. Controleer alle functies, niet alleen sterkte: stijfheid, vermoeiing, corrosie, temperatuur, slijtage, en de processen erna zoals warmtebehandeling, lasmethode en coating.\n\nEen equivalente soort uit een andere norm, zoals AISI 4140 voor 42CrMo4, ligt dichtbij maar is zelden gelijk. Behandel elke vervanging als een ontwerpwijziging.',
+          ],
+          why: [
+            'Een ander materiaal verandert meer dan de sterkte. Het gedrag bij stijfheid, vermoeiing, corrosie, temperatuur en slijtage verandert mee, net als de processen erna. Een tabel die zegt dat twee soorten equivalent zijn, controleert dat niet.',
+          ],
+          simpler: [
+            'Denk aan room vervangen door melk in een kookboek: het lijkt hetzelfde, maar de saus wordt dunner en de smaak verandert. Bij staal vervang je zo meer dan alleen de naam.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'approval',
+          title: 'Goedkeuring en vastleggen',
+          teach: [
+            'In de automotive en andere gereguleerde sectoren moet de klant een materiaalwijziging goedkeuren, vaak via een nieuwe PPAP-indiening (production part approval process); de module Kwaliteit: de basis legt PPAP uit. Elders gaat het via engineering change control, met een proef waar een eigenschap kritisch is.\n\nExperts discussiëren over hoeveel testen genoeg is. Een degelijk minimum: vergelijk de datasheets per functie, doe de kritische proef, en leg de beslissing vast. De scherpe vraag: “Welke functies hebben we gecontroleerd, en wie heeft getekend?”',
+          ],
+          why: [
+            'Een wijziging moet worden gecontroleerd door wie de gevolgen draagt. Bij een gereguleerde klant gaat dat via goedkeuring, elders via engineering change control. De beslissing leg je vast, zodat de redenering later te volgen is.',
+          ],
+          simpler: [
+            'Denk aan een verbouwing waarvoor je de gemeente om toestemming vraagt. De tekening gaat erbij, dan de handtekening. Zo laat je bij een materiaalwijziging eerst de klant of engineering akkoord geven voordat je begint.',
+          ],
+          ask: ['r4'],
+        },
+      ],
       said: 'Wat engineers zeggen: “Goedkoper per stuk, prima. Laat me nu de doorbuiging en de vermoeiingscheck zien voordat het op de machine gaat.”',
       recall: [
         {
-          q: 'Een stalen onderdeel weegt 1,8 kg à € 2,50 per kg en verspaant in 10 minuten tegen een machine-uurtarief van € 72. Wat kost het per stuk, in euro?',
-          number: 16.5,
-          tolerance: 0.05,
-          unit: '€',
-          hint: 'Materiaal: massa maal prijs per kg. Verspanen: minuten als deel van een uur, maal het uurtarief. Tel beide op.',
-          why: '1,8 × 2,50 = € 4,50; 10 / 60 × 72 = € 12,00; samen € 16,50.',
+          q: 'Een machinedeel kost in staal € 19,60 en in aluminium € 12,15 per stuk, maar de aluminium versie is een derde zo stijf. Wat bepaalt dan de keuze?',
+          options: [
+            'De stuksprijs, want die ligt lager dan die van staal',
+            'Of stijfheid, vermoeiing en corrosie volstaan voor de functie',
+            'Het gewicht, want een lichter onderdeel is beter',
+            'De prijs per kilo, want aluminium is duurder dan staal',
+          ],
+          answer: 'Of stijfheid, vermoeiing en corrosie volstaan voor de functie',
+          why: 'De stuksprijs is maar één functie. Stijfheid, vermoeiing en corrosie moeten voor het onderdeel volstaan, anders is een goedkope versie een dure fout.',
         },
         {
-          q: 'Een stalen afdekplaat is 4 mm dik. Een aluminium plaat moet dezelfde buigstijfheid hebben. Buigstijfheid gaat met E × dikte³; E is 210.000 MPa voor staal en 70.000 MPa voor aluminium. Hoe dik moet de aluminium plaat zijn, in mm?',
-          number: 5.77,
-          tolerance: 0.05,
-          unit: 'mm',
-          hint: 'De verhouding van de diktes is de derdemachtswortel van de verhouding van de twee E-waarden.',
-          why: '4 × (210.000 / 70.000)^(1/3) = 4 × 1,442 = 5,77 mm; bij ongeveer de helft van het gewicht van de stalen plaat.',
+          q: 'Een stalen afdekplaat wordt in aluminium gemaakt met dezelfde buigstijfheid. Wat gebeurt er met de dikte?',
+          options: [
+            'Ongeveer 44% dikker, en dan nog ongeveer de helft zo licht',
+            'Ongeveer drie keer zo dik als de stalen plaat',
+            'Even dik, want de vorm blijft hetzelfde',
+            'Ongeveer 10% dikker dan de stalen plaat',
+          ],
+          answer: 'Ongeveer 44% dikker, en dan nog ongeveer de helft zo licht',
+          why: 'Buigstijfheid gaat met E × dikte³. Aluminium is ongeveer een derde zo stijf, dus de dikte groeit met ongeveer de derdemachtswortel van drie: zo’n 44%. Het gewicht is dan nog ongeveer de helft.',
         },
         {
           q: 'Om sneller te verspanen stelt iemand rvs 303 voor in plaats van 316, voor delen in een natte reinigingszone die aan het frame gelast worden. Wat is het antwoord?',
@@ -3009,6 +3424,48 @@ export default {
           ],
           answer: 'Als ontwerpwijziging: functies checken, testen, goedkeuren',
           why: 'Equivalente soorten liggen dichtbij, niet gelijk; een vervanging vraagt een review door engineering, proeven op kritische eigenschappen en goedkeuring door de klant waar dat moet.',
+        },
+        {
+          q: 'Welke stappen horen bij een materiaalwijziging bij een gereguleerde klant? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De equivalentietabel volgen zonder controle',
+            'De datasheets per functie vergelijken',
+            'De klant achteraf informeren',
+            'Een kritische proef doen',
+            'De beslissing vastleggen met een handtekening',
+          ],
+          answers: [
+            'De datasheets per functie vergelijken',
+            'Een kritische proef doen',
+            'De beslissing vastleggen met een handtekening',
+          ],
+          why: 'Je vergelijkt de datasheets per functie, doet de kritische proef en legt de beslissing vast. De klant keurt de wijziging vooraf goed, niet achteraf.',
+        },
+        {
+          q: 'Een ontwerper wil een stalen trekstaaf in aluminium maken om gewicht te winnen, bij gelijke stijfheid. Wat is de beste reactie?',
+          kind: 'best',
+          options: [
+            'Dezelfde doorsnede in aluminium nemen, dan is het drie keer lichter',
+            'Een dunnere doorsnede in aluminium nemen, want het is sterker',
+            'De doorsnede gelijk houden en de stijfheid achteraf nakijken',
+            'Weinig winst verwachten: de specifieke stijfheid is bijna gelijk',
+          ],
+          answer: 'Weinig winst verwachten: de specifieke stijfheid is bijna gelijk',
+          close: 'De doorsnede gelijk houden en de stijfheid achteraf nakijken',
+          why: 'Bij trek is E gedeeld door dichtheid bijna gelijk voor staal en aluminium. Dezelfde doorsnede in aluminium is veel minder stijf, en voor gelijke stijfheid heb je meer doorsnede nodig.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk materiaal of elke eigenschap aan wat erbij hoort.',
+          kind: 'match',
+          pairs: [
+            ['Automatenstaal 11SMnPb30', 'Snijdt snel, last slecht'],
+            ['Rvs 303', 'Verspaant beter dan 304, minder corrosiebestendig'],
+            ['Staal met veel koolstof', 'Lastiger te lassen'],
+          ],
+          why: 'Automatenstaal snijdt snel maar last slecht, rvs 303 verspaant beter dan 304 maar is minder corrosiebestendig, en meer koolstof maakt lassen lastiger.',
         },
       ],
       situation: {
@@ -3048,19 +3505,6 @@ export default {
           def: 'Production part approval process: de automotive-procedure om klantgoedkeuring te krijgen voor een nieuw of gewijzigd onderdeel.',
         },
       ],
-      teach: [
-        'Materiaalkeuze begint bij de functie: sterkte, stijfheid, slijtage, corrosie, temperatuur, gewicht. Dan het proces: kan het in jouw werkplaats verspaand, gelast, omgevormd en warmtebehandeld worden? Dan de levering: standaardmaten, levertijd, meer dan één bron. Dan de kosten per stuk, niet per kg.\n\nDe methode van Michael Ashby, uit zijn boek over materiaalkeuze, rangschikt materialen op zulke combinaties, bijvoorbeeld sterkte per kg of stijfheid per euro.',
-        'Specifieke stijfheid (specific stiffness), E gedeeld door dichtheid, is bijna gelijk voor staal, aluminium en titaan: zo’n 26 GPa per 1.000 kg/m³. Voor een trekstaaf geeft aluminium dus geen gewichtswinst bij gelijke stijfheid.\n\nBij buigen wel: stijfheid groeit met de dikte tot de derde, dus een aluminium plaat die zo’n 44% dikker is, evenaart staal bij ongeveer de helft van het gewicht. Vorm en belastingsgeval beslissen, niet het materiaal alleen.',
-        'Verspaanbaarheid is hoe makkelijk een materiaal snijdt: standtijd (tool life), snelheid, spanen. Automatenstaal (free-cutting steel) met toegevoegd zwavel, zoals 11SMnPb30, snijdt snel maar last slecht. Rvs 303 verspaant beter dan 304, maar is minder corrosiebestendig en niet bedoeld om te lassen.\n\nLasbaarheid is hoe makkelijk een staal zonder scheuren last; die daalt met koolstof- en legeringsgehalte. De module Lassen en verbinden legt het koolstofequivalent uit dat engineers daarvoor gebruiken.',
-        'Materiaalvervanging (substitution), het ene materiaal ruilen voor een ander in een bestaand onderdeel, is geliefd in kostenbesparingsprojecten. Controleer alle functies, niet alleen sterkte: stijfheid, vermoeiing, corrosie, temperatuur, slijtage, en de processen erna zoals warmtebehandeling, lasmethode en coating.\n\nEen equivalente soort uit een andere norm, zoals AISI 4140 voor 42CrMo4, ligt dichtbij maar is zelden gelijk. Behandel elke vervanging als een ontwerpwijziging.',
-        'In de automotive en andere gereguleerde sectoren moet de klant een materiaalwijziging goedkeuren, vaak via een nieuwe PPAP-indiening (production part approval process); de module Kwaliteit: de basis legt PPAP uit. Elders gaat het via engineering change control, met een proef waar een eigenschap kritisch is.\n\nExperts discussiëren over hoeveel testen genoeg is. Een degelijk minimum: vergelijk de datasheets per functie, doe de kritische proef, en leg de beslissing vast. De scherpe vraag: “Welke functies hebben we gecontroleerd, en wie heeft getekend?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een verspaande beugel is gemaakt van S355: 2,4 kg, staal à € 1,50 per kg, verspanen 12 minuten tegen een machine-uurtarief van € 80. Het voorstel: dezelfde vorm in aluminium EN AW-6082-T6. Die weegt 2,4 × 2.700 / 7.850 = 0,83 kg, à € 5,00 per kg, en verspaant in 6 minuten.',
-        ask: 'Wat kost elke versie per stuk, en wat moet je controleren voor de overstap?',
-        reveal: 'Staal: 2,4 × 1,50 = € 3,60 materiaal + 12 / 60 × 80 = € 16,00 verspanen = € 19,60. Aluminium: 0,83 × 5,00 = € 4,15 + 6 / 60 × 80 = € 8,00 = € 12,15. Aluminium is zo’n € 7,45 per stuk goedkoper.\n\nMaar het is bij dezelfde vorm een derde zo stijf, heeft geen vermoeiingsgrens, en moet geïsoleerd worden van rvs-bouten. Controleer doorbuiging, de lastwisselingen en corrosie, en keur het goed als ontwerpwijziging.',
-      },
     },
   ],
 };
