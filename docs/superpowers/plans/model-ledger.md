@@ -542,3 +542,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Simpler texts for 12 gridbasics lessons (110 blocks) | sonnet | 18 | 11 min | 200k | done; review running |
 | 2026-12-12 | Voice topic 2 (Toonhoogte en melodie) build | sonnet | 52 | 15 min | 260k | done |
 | 2026-12-12 | Review voice topic 2 + whys as mechanism, fact-check | sonnet | 22 | 5 min | 163k | ready after fixes; merged v630 |
+| 2026-12-12 | Review simpler texts for 12 gridbasics lessons | sonnet | 19 | 9 min | 189k | 38 texts fixed per language (wrong-way pictures, overclaims, terms); merged v632 |
