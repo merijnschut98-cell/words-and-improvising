@@ -54,6 +54,8 @@
     "eng.process.energy#r0": "35 kWh sum (500 kg x 4.2 x 60 degrees / 3,600), now: what happens to the heating energy when the mass doubles at the same temperature rise (it doubles: Q = m x cp x dT)",
     "eng.process.energy#r1": "240 kW heater power sum (3 kg/s x 4.0 x 20 degrees), now: what happens to the heater power when the flow rises by half at the same temperature rise (it rises by half: power follows the mass flow)",
     "eng.process.batch#r0": "36,000 kg/day sum (24 h / 4 h cycle x 6,000 kg), now: what happens to the daily output when a lab wait is added to every cycle (it falls: capacity is batch size over cycle time)",
-    "eng.process.batch#r1": "14.3% output gain sum (cleaning from 60 to 30 minutes in a 240-minute cycle), now: what speeds up the cycle without touching the reaction (a faster lab test or an inline measurement)"
+    "eng.process.batch#r1": "14.3% output gain sum (cleaning from 60 to 30 minutes in a 240-minute cycle), now: what speeds up the cycle without touching the reaction (a faster lab test or an inline measurement)",
+    "eng.drawings.gdt#r0": "0.2 position deviation sum (0.06 in X and 0.08 in Y, Pythagoras, doubled), now: why the X and Y deviations are combined into one distance (the zone is round, so the diagonal counts)",
+    "eng.drawings.plc#r0": "The numeric slot (123 extra cycles in a shift) is retyped to a judgement question: how to weigh a small gain per cycle over a shift against what the changed step protects; Engineering teaches how to spar on a change, not how to calculate it."
   }
 }
