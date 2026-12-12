@@ -69,7 +69,8 @@ export function whyBlock(t, part, k) {
 
 // "Snap ik niet" (help ladder step 2, design 2026-12-12-help-ladder-design.md): the andon cord under the teach text.
 // One tap records the block as unclear (at once, offline, never taken back) and unfolds a panel: the simpler text
-// where one was written, otherwise "Genoteerd" and the ways forward. `extra` is the place for the next step of the
+// where one was written, otherwise a plain "not yet" and the ways forward. The flag is recorded silently: the learner is
+// not told it was passed on (Merijn, 12 Dec); only a typed question to the ask says so. `extra` is the place for the next step of the
 // ladder (the ask): a node shown under the panel, null for now. Nothing about the open panel is saved.
 export function helpBlock(app, lesson, part, k, { terms = [], extra = null } = {}) {
   const t = app.t;
@@ -83,7 +84,7 @@ export function helpBlock(app, lesson, part, k, { terms = [], extra = null } = {
     simpler
       ? [h('span', { class: 'help-label' }, t('helpSimplerLabel')), paragraphs(simpler).map((para) => h('p', {}, para))]
       : [h('p', {}, t('helpNoSimpler')), hasTerms ? h('p', { class: 'help-note' }, t('helpMeanwhile')) : null]);
-  const panel = h('div', { class: 'help-open', id, hidden: true }, card, simpler ? h('p', { class: 'help-note' }, t('helpNoted')) : null);
+  const panel = h('div', { class: 'help-open', id, hidden: true }, card);
   const btn = h('button', { type: 'button', class: 'help-btn', 'aria-expanded': 'false', 'aria-controls': id }, t('helpUnclear'), ' ', ico('chevron-down'));
   btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') !== 'true';

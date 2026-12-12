@@ -18,7 +18,7 @@ const lesson = mod.lessons[0];
 const mk = (lang = 'nl') => ({ t: translator(lang), lang, state: defaultState(), saves: 0, setState(s) { this.state = s; this.saves += 1; } });
 
 test('the strings exist in both languages', () => {
-  for (const lang of ['nl', 'en']) for (const k of ['helpUnclear', 'helpSimplerLabel', 'helpNoted', 'helpNoSimpler', 'helpMeanwhile']) assert.ok(STRINGS[lang][k], `${lang} ${k}`);
+  for (const lang of ['nl', 'en']) for (const k of ['helpUnclear', 'helpSimplerLabel', 'helpNoSimpler', 'helpMeanwhile']) assert.ok(STRINGS[lang][k], `${lang} ${k}`);
   assert.equal(translator('nl')('helpUnclear'), 'Snap ik niet');
   assert.equal(translator('en')('helpUnclear'), "I don't get it");
 });
@@ -35,7 +35,7 @@ test('a real, closed button with aria-expanded and aria-controls pointing at a h
   assert.equal(panel.hidden, true);
 });
 
-test('with a simpler text: the label, the text and "Genoteerd" under the panel; the flag says s = 1', () => {
+test('with a simpler text: the label and the text, no note about the writers; the flag says s = 1', () => {
   const app = mk();
   const el = helpBlock(app, lesson, lesson.parts[0], 0);
   const btn = el.querySelector('.help-btn');
@@ -45,17 +45,19 @@ test('with a simpler text: the label, the text and "Genoteerd" under the panel; 
   assert.equal(open.hidden, false);
   assert.equal(open.querySelector('.help-label').textContent, 'Eenvoudiger gezegd');
   assert.ok(open.querySelector('.help-panel').textContent.includes('tuinslang'));
-  assert.ok(open.querySelector('.help-note').textContent.startsWith('Genoteerd.'));
+  assert.ok(!open.querySelector('.help-note'), 'the learner is not told the tap was passed on (Merijn, 12 Dec)');
+  assert.ok(!open.textContent.includes('Genoteerd') && !open.textContent.includes('schrijvers'));
   assert.deepEqual(Object.values(app.state.unclear).map((e) => e.s), [1]);
   assert.ok(unclearKey('nl', LESSON_ID, 'push', 0, lesson.parts[0].teach[0]) in app.state.unclear);
 });
 
-test('without a simpler text: "Genoteerd" and the way forward; the flag says s = 0; no terms clause without terms', () => {
+test('without a simpler text: a plain "not yet" and the way forward, nothing about passing it on; the flag says s = 0; no terms clause without terms', () => {
   const app = mk();
   const el = helpBlock(app, lesson, lesson.parts[1], 0, { terms: [] });
   el.querySelector('.help-btn').click();
   const text = el.querySelector('.help-open').textContent;
-  assert.ok(text.includes('Genoteerd. Voor dit stuk is nog geen eenvoudiger uitleg'));
+  assert.ok(text.includes('Voor dit stuk is nog geen eenvoudiger uitleg.'));
+  assert.ok(!text.includes('Genoteerd') && !text.includes('lijst') && !text.includes('herschrijven'));
   assert.ok(!text.includes('onderstreept'), 'no underlined words in this block');
   assert.ok(!el.querySelector('.help-label'));
   assert.deepEqual(Object.values(app.state.unclear).map((e) => e.s), [0]);

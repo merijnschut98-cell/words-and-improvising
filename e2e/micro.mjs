@@ -170,7 +170,7 @@ const whySection = (width, { scheme = 'light', reduced = false } = {}) => async 
 };
 
 // "Snap ik niet" (help ladder step 2): the real eng.gridbasics.voltage lesson at its band part. Block 1 has a simpler text,
-// block 2 has one too (every pilot block has since 12 Dec). A tap shows the simpler text (or "Genoteerd") and records the flag at once, even offline; a second
+// block 2 has one too (every pilot block has since 12 Dec). A tap shows the simpler text (or a plain "not yet") and records the flag at once, even offline; a second
 // tap folds the panel and keeps the flag; 44 px; no horizontal scroll with the panel open; reduced motion; dark mode.
 const helpSection = (width, { scheme = 'light', reduced = false, shot = false } = {}) => async ({ browser, server, out }) => {
   const errors = [];
@@ -205,7 +205,7 @@ const helpSection = (width, { scheme = 'light', reduced = false, shot = false } 
   check(await btn.getAttribute('aria-expanded') === 'true' && await panel.isVisible(), 'a tap opens the panel');
   const text = await panel.textContent();
   check(text.includes('Eenvoudiger gezegd') && text.includes('bandenspanning van je auto'), 'the simpler text is shown');
-  check(text.includes('Genoteerd. De schrijvers zien dat dit stuk onduidelijk was.'), 'with "Genoteerd" under it');
+  check(!text.includes('Genoteerd') && !text.includes('schrijvers'), 'no note that the tap was passed on');
   let f = await flags();
   check(Object.keys(f).length === 1 && Object.values(f)[0].s === 1 && /^nl\|eng\.gridbasics\.voltage\|band\|0\|[0-9a-f]{8}$/.test(Object.keys(f)[0]), `the flag is recorded at once, offline, with s = 1 (${JSON.stringify(f)})`);
   await noOverflow(page, 'band block 1, open', check);
@@ -282,7 +282,7 @@ export const microSections = [
   ...[320, 390].map((w) => ({ name: `speaking topic 2 (pitch) at ${w} px: five parts, two done, the why fold after the text, no horizontal scroll`, run: pitchSection(w) })),
   ...[320, 390].map((w) => ({ name: `the why at ${w} px: visible on the voltage band part, unfolds by tap and keyboard, no horizontal scroll`, run: whySection(w) })),
   { name: 'the why in dark mode with reduced motion: the depth opens without animating', run: whySection(390, { scheme: 'dark', reduced: true }) },
-  ...[320, 390].map((w) => ({ name: `Snap ik niet at ${w} px: a tap shows the simpler text or "Genoteerd" and records the flag, offline too`, run: helpSection(w, { shot: true }) })),
+  ...[320, 390].map((w) => ({ name: `Snap ik niet at ${w} px: a tap shows the simpler text or a plain "not yet" and records the flag, offline too`, run: helpSection(w, { shot: true }) })),
   { name: 'Snap ik niet in dark mode with reduced motion', run: helpSection(390, { scheme: 'dark', reduced: true, shot: true }) },
 ];
 
