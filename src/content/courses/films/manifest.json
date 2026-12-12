@@ -2503,6 +2503,64 @@
         ],
         "vtt": "src/content/courses/films/eng.gridbasics.congestion.en.vtt"
       }
+    },
+    "eng.joining.metallurgy": {
+      "poster": "src/content/courses/films/eng.joining.metallurgy.jpg",
+      "nl": {
+        "dur": 234.4,
+        "bytes": 4129540,
+        "scenes": [
+          0,
+          37.58,
+          94.49,
+          131.01,
+          167.03
+        ],
+        "vtt": "src/content/courses/films/eng.joining.metallurgy.nl.vtt"
+      },
+      "en": {
+        "dur": 259.1,
+        "bytes": 4451268,
+        "scenes": [
+          0,
+          42.32,
+          103.01,
+          143.73,
+          182.52
+        ],
+        "vtt": "src/content/courses/films/eng.joining.metallurgy.en.vtt"
+      }
+    },
+    "eng.joining.arc": {
+      "poster": "src/content/courses/films/eng.joining.arc.jpg",
+      "nl": {
+        "dur": 254.2,
+        "bytes": 6435738,
+        "scenes": [
+          0,
+          43.29,
+          76.62,
+          124.82,
+          163.63,
+          203.63,
+          233.89
+        ],
+        "vtt": "src/content/courses/films/eng.joining.arc.nl.vtt"
+      },
+      "en": {
+        "dur": 268.9,
+        "bytes": 6708871,
+        "scenes": [
+          0,
+          45.85,
+          79.7,
+          128.42,
+          169.88,
+          213.46,
+          246.58
+        ],
+        "vtt": "src/content/courses/films/eng.joining.arc.en.vtt"
+      }
     }
   }
 }
