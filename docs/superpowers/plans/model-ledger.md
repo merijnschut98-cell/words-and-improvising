@@ -556,3 +556,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | pm.analyse as micro lessons (clarity, why, simpler) | sonnet | 79 | 39 min | 195k | done; review running |
 | 2026-12-12 | pm.measure as micro lessons (clarity, why, simpler) | sonnet | 96 | 42 min | 160k | done; review running |
 | 2026-12-12 | Review pm.analyse micro lessons | sonnet | 26 | 10 min | 170k | 7 whys, 6 simpler pictures, 5 facts (p-value wording, pilot cost, fte), pronouns |
+| 2026-12-12 | Review pm.measure micro lessons | sonnet | 28 | 10 min | 189k | 8 simpler pictures, 3 whys, Hawthorne softened (Levitt and List), 1.5 sigma shift as convention, AIAG wording |
