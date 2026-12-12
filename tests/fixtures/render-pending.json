@@ -15,10 +15,7 @@
     "eng.moulding.cooling",
     "eng.moulding.cycle",
     "eng.quality.capability",
-    "eng.quality.spc",
     "eng.quality.variation",
-    "eng.spc.tampering",
-    "eng.switchgear.devices",
     "eng.switchgear.protection",
     "eng.switchgear.selectivity",
     "eng.transformers.principle"

@@ -1,0 +1,213 @@
+WEBVTT
+
+1
+00:00:00.829 --> 00:00:03.360
+This secondary substation holds switchgear.
+
+2
+00:00:04.063 --> 00:00:07.093
+It switches, protects and isolates parts of the grid.
+
+3
+00:00:08.138 --> 00:00:10.007
+Ask two things of every device.
+
+4
+00:00:10.756 --> 00:00:12.578
+What can it make, and what can it break?
+
+5
+00:00:13.909 --> 00:00:14.884
+In the substation,
+
+6
+00:00:15.128 --> 00:00:19.935
+every medium-voltage feeder to a ring of stations starts at a circuit breaker.
+
+7
+00:00:20.962 --> 00:00:21.984
+It switches load.
+
+8
+00:00:22.710 --> 00:00:25.705
+It also breaks a short circuit, again and again.
+
+9
+00:00:26.413 --> 00:00:29.908
+It is typically rated for 16 to 25 kiloamps.
+
+10
+00:00:30.975 --> 00:00:33.076
+A protection relay measures the current.
+
+11
+00:00:33.841 --> 00:00:36.698
+When it sees a fault, it tells the breaker to open.
+
+12
+00:00:37.718 --> 00:00:40.330
+As the contacts part, an arc jumps across.
+
+13
+00:00:41.113 --> 00:00:43.865
+In a vacuum tube it goes out at a current zero.
+
+14
+00:00:45.149 --> 00:00:45.637
+How heavy?
+
+15
+00:00:46.355 --> 00:00:48.131
+That depends on the fault level.
+
+16
+00:00:48.792 --> 00:00:51.532
+That is how hard a short circuit hits at that point.
+
+17
+00:00:52.600 --> 00:00:57.465
+Near a substation it is a few hundred megavolt-amperes in a 10 kilovolt grid.
+
+18
+00:00:58.200 --> 00:01:00.824
+That is roughly 15 to 20 kiloamps.
+
+19
+00:01:01.976 --> 00:01:05.807
+Every circuit breaker must be rated above the fault level where it sits.
+
+20
+00:01:06.850 --> 00:01:07.686
+An example.
+
+21
+00:01:08.357 --> 00:01:09.855
+A digger hits a ring cable.
+
+22
+00:01:10.515 --> 00:01:16.633
+The relay sees 8 kiloamps, and the 20 kiloamp breaker opens in about 0.3 seconds.
+
+23
+00:01:17.972 --> 00:01:22.906
+Back in the secondary substation, the two ring panels each have a load-break switch,
+
+24
+00:01:22.987 --> 00:01:25.634
+for switching sections of the ring in and out.
+
+25
+00:01:26.719 --> 00:01:31.038
+A load-break switch switches the normal load, and can close onto a fault,
+
+26
+00:01:31.120 --> 00:01:33.012
+but cannot break a short circuit.
+
+27
+00:01:33.776 --> 00:01:36.760
+So when the digger strikes, the breaker opens first.
+
+28
+00:01:37.538 --> 00:01:41.857
+Then a technician opens the load-break switches around the damaged section,
+
+29
+00:01:42.054 --> 00:01:43.610
+and the breaker goes back in.
+
+30
+00:01:44.563 --> 00:01:48.359
+The third panel feeds the 400 kilovolt-ampere transformer,
+
+31
+00:01:48.533 --> 00:01:51.110
+through a load-break switch and a fuse per phase.
+
+32
+00:01:52.149 --> 00:01:54.146
+On a fault the fuse melts, once.
+
+33
+00:01:54.885 --> 00:01:56.522
+Then a new one must go in.
+
+34
+00:01:57.912 --> 00:02:00.427
+For work behind a panel there is the disconnector.
+
+35
+00:02:01.172 --> 00:02:03.239
+You operate it only without current.
+
+36
+00:02:04.028 --> 00:02:05.235
+It makes a safe gap.
+
+37
+00:02:06.268 --> 00:02:09.089
+The earthing switch connects the dead section to earth.
+
+38
+00:02:09.820 --> 00:02:14.546
+If voltage comes back by mistake, the current flows to earth, not through a person.
+
+39
+00:02:15.557 --> 00:02:20.781
+In an RMU this is often one three-position switch, namely closed, open and earthed.
+
+40
+00:02:21.518 --> 00:02:25.872
+An interlock blocks the wrong order, such as earthing a cable that is still live.
+
+41
+00:02:26.928 --> 00:02:28.960
+Operating a disconnector under load,
+
+42
+00:02:29.110 --> 00:02:33.406
+or closing a switch onto a fault it cannot handle, can cause an arc flash.
+
+43
+00:02:34.099 --> 00:02:38.070
+That is a blast of heat, light and pressure that can burn the operator.
+
+44
+00:02:38.750 --> 00:02:41.304
+Good switchgear is tested against an internal
+
+45
+00:02:41.362 --> 00:02:44.114
+arc and vents the blast away from the operator.
+
+46
+00:02:44.825 --> 00:02:48.226
+Knowing what each device can do is basic safety, not trivia.
+
+47
+00:02:49.556 --> 00:02:50.554
+This is the table.
+
+48
+00:02:51.230 --> 00:02:53.575
+What can each device make, and what can it break?
+
+49
+00:02:54.310 --> 00:02:57.096
+Switchgear stays for decades, so the choice matters.
+
+50
+00:02:57.887 --> 00:03:00.720
+Experts argue about interlocks against training.
+
+51
+00:03:01.423 --> 00:03:05.464
+Interlocks stop most mistakes, but older installations lack some of them.
+
+52
+00:03:06.140 --> 00:03:09.727
+So always ask which type it is, what the switch can break,
+
+53
+00:03:09.867 --> 00:03:11.899
+and what stops someone using it wrong.

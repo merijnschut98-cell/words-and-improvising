@@ -1,0 +1,241 @@
+WEBVTT
+
+1
+00:00:00.834 --> 00:00:03.261
+In dit netstation staat een schakelinstallatie.
+
+2
+00:00:03.958 --> 00:00:06.895
+Die schakelt, beveiligt en scheidt delen van het net.
+
+3
+00:00:07.868 --> 00:00:09.644
+Vraag bij elk apparaat twee dingen.
+
+4
+00:00:10.322 --> 00:00:12.841
+Wat kan hij inschakelen, en wat kan hij onderbreken?
+
+5
+00:00:14.199 --> 00:00:17.218
+In het onderstation begint elke middenspanningskabel naar een ring
+
+6
+00:00:17.253 --> 00:00:19.401
+van netstations bij een vermogensschakelaar (circuit breaker).
+
+7
+00:00:20.356 --> 00:00:21.505
+Die schakelt belasting.
+
+8
+00:00:22.230 --> 00:00:25.028
+Ook een kortsluiting onderbreekt hij, telkens opnieuw.
+
+9
+00:00:25.715 --> 00:00:29.001
+Meestal is hij gebouwd voor 16 tot 25 kiloampère.
+
+10
+00:00:30.010 --> 00:00:31.902
+Een beveiligingsrelais meet de stroom.
+
+11
+00:00:32.613 --> 00:00:35.190
+Ziet het een fout, dan laat het de schakelaar openen.
+
+12
+00:00:36.178 --> 00:00:39.277
+Gaan de contacten uit elkaar, dan springt er een boog over.
+
+13
+00:00:39.961 --> 00:00:42.724
+In een vacuümbuis dooft die bij een nuldoorgang van de stroom.
+
+14
+00:00:43.992 --> 00:00:44.491
+Hoe zwaar?
+
+15
+00:00:45.187 --> 00:00:47.079
+Dat hangt af van het kortsluitvermogen (fault level).
+
+16
+00:00:47.752 --> 00:00:50.051
+Dat is hoe hard een kortsluiting op die plek aankomt.
+
+17
+00:00:51.050 --> 00:00:53.232
+Vlak bij een onderstation is dat in een net van
+
+18
+00:00:53.279 --> 00:00:55.682
+10 kilovolt een paar honderd megavoltampère.
+
+19
+00:00:56.359 --> 00:00:58.820
+Dat is ruwweg 15 tot 20 kiloampère.
+
+20
+00:00:59.813 --> 00:01:03.702
+Elke vermogensschakelaar moet zwaarder zijn dan het kortsluitvermogen op zijn plek.
+
+21
+00:01:04.684 --> 00:01:05.381
+Een voorbeeld.
+
+22
+00:01:06.126 --> 00:01:08.239
+Een graafmachine raakt een kabel van de ring.
+
+23
+00:01:08.931 --> 00:01:10.742
+Het relais ziet 8 kiloampère,
+
+24
+00:01:11.020 --> 00:01:14.828
+en de schakelaar van 20 kiloampère opent in zo’n 0,3 seconde.
+
+25
+00:01:16.098 --> 00:01:17.224
+Terug in het netstation.
+
+26
+00:01:17.909 --> 00:01:20.045
+De twee velden voor de ring hebben een lastscheider (load-break switch).
+
+27
+00:01:20.687 --> 00:01:23.647
+Daarmee schakelen monteurs delen van de ring in en uit.
+
+28
+00:01:24.654 --> 00:01:28.717
+Een lastscheider schakelt de normale belasting, en kan inschakelen op een fout,
+
+29
+00:01:28.961 --> 00:01:30.598
+maar geen kortsluiting onderbreken.
+
+30
+00:01:31.273 --> 00:01:33.897
+In het voorbeeld opent dus eerst de vermogensschakelaar.
+
+31
+00:01:34.566 --> 00:01:37.747
+Daarna opent een monteur de lastscheiders rond het kapotte stuk,
+
+32
+00:01:38.107 --> 00:01:39.883
+en gaat de vermogensschakelaar weer in.
+
+33
+00:01:40.862 --> 00:01:44.717
+Het derde veld voedt de transformator van 400 kilovoltampère,
+
+34
+00:01:44.972 --> 00:01:47.410
+met een lastscheider en een zekering (fuse) per fase.
+
+35
+00:01:48.422 --> 00:01:51.045
+Bij een fout smelt de zekering door, één keer.
+
+36
+00:01:51.648 --> 00:01:52.658
+Daarna moet er een nieuwe in.
+
+37
+00:01:53.932 --> 00:01:56.126
+Voor werk achter een veld is er de scheider (disconnector).
+
+38
+00:01:56.780 --> 00:01:58.336
+Die bedien je alleen stroomloos.
+
+39
+00:01:59.022 --> 00:02:00.380
+Hij maakt een veilige scheiding.
+
+40
+00:02:01.381 --> 00:02:04.551
+De aardingsschakelaar (earthing switch) verbindt het spanningsloze deel met aarde.
+
+41
+00:02:05.259 --> 00:02:08.567
+Komt er per ongeluk toch spanning op, dan gaat de stroom naar aarde,
+
+42
+00:02:08.834 --> 00:02:09.589
+niet door een mens.
+
+43
+00:02:10.579 --> 00:02:13.191
+In een RMU is dat vaak één schakelaar met drie standen,
+
+44
+00:02:13.482 --> 00:02:15.467
+namelijk dicht, open en geaard.
+
+45
+00:02:16.168 --> 00:02:18.652
+Een vergrendeling blokkeert de verkeerde volgorde,
+
+46
+00:02:18.942 --> 00:02:21.392
+zoals een kabel aarden die nog onder spanning staat.
+
+47
+00:02:22.394 --> 00:02:24.112
+Een scheider onder belasting bedienen,
+
+48
+00:02:24.357 --> 00:02:28.420
+of inschakelen op een fout die de schakelaar niet aankan, kan een vlamboog geven.
+
+49
+00:02:29.081 --> 00:02:32.204
+Dat is een klap van hitte, licht en druk die de bediener verbrandt.
+
+50
+00:02:32.879 --> 00:02:35.944
+Goede schakelinstallaties zijn beproefd op een interne boog,
+
+51
+00:02:36.199 --> 00:02:37.778
+en de klap gaat weg van de bediener.
+
+52
+00:02:38.419 --> 00:02:41.786
+Weten wat elk apparaat kan is basisveiligheid, geen weetje.
+
+53
+00:02:43.070 --> 00:02:43.883
+Dit is de tabel.
+
+54
+00:02:44.606 --> 00:02:47.346
+Wat kan elk apparaat inschakelen, en wat onderbreken?
+
+55
+00:02:48.106 --> 00:02:52.344
+Een schakelinstallatie staat er tientallen jaren, dus die keuze weegt zwaar.
+
+56
+00:02:53.028 --> 00:02:56.349
+Experts discussiëren over vergrendelingen tegenover training.
+
+57
+00:02:57.021 --> 00:02:59.424
+Vergrendelingen houden de meeste fouten tegen,
+
+58
+00:02:59.703 --> 00:03:02.141
+maar oudere installaties missen er een deel van.
+
+59
+00:03:02.851 --> 00:03:06.694
+Vraag dus altijd welk type het is, wat de schakelaar kan onderbreken,
+
+60
+00:03:06.973 --> 00:03:09.086
+en wat iemand tegenhoudt die hem verkeerd gebruikt.

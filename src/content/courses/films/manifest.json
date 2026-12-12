@@ -2090,6 +2090,89 @@
         ],
         "vtt": "src/content/courses/films/eng.mechanics.strength.en.vtt"
       }
+    },
+    "eng.quality.spc": {
+      "poster": "src/content/courses/films/eng.quality.spc.jpg",
+      "nl": {
+        "dur": 192.2,
+        "bytes": 3374744,
+        "scenes": [
+          0,
+          40.16,
+          99.41,
+          146.04
+        ],
+        "vtt": "src/content/courses/films/eng.quality.spc.nl.vtt"
+      },
+      "en": {
+        "dur": 208.3,
+        "bytes": 3540841,
+        "scenes": [
+          0,
+          44.81,
+          111.17,
+          163.35
+        ],
+        "vtt": "src/content/courses/films/eng.quality.spc.en.vtt"
+      }
+    },
+    "eng.spc.tampering": {
+      "poster": "src/content/courses/films/eng.spc.tampering.jpg",
+      "nl": {
+        "dur": 201,
+        "bytes": 3586460,
+        "scenes": [
+          0,
+          11.8,
+          49.63,
+          93.11,
+          135.18,
+          167.25
+        ],
+        "vtt": "src/content/courses/films/eng.spc.tampering.nl.vtt"
+      },
+      "en": {
+        "dur": 205.9,
+        "bytes": 3539876,
+        "scenes": [
+          0,
+          13.09,
+          50.59,
+          97.2,
+          139.5,
+          171.94
+        ],
+        "vtt": "src/content/courses/films/eng.spc.tampering.en.vtt"
+      }
+    },
+    "eng.switchgear.devices": {
+      "poster": "src/content/courses/films/eng.switchgear.devices.jpg",
+      "nl": {
+        "dur": 190.8,
+        "bytes": 3194873,
+        "scenes": [
+          0,
+          13.77,
+          43.58,
+          75.69,
+          113.51,
+          162.65
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.devices.nl.vtt"
+      },
+      "en": {
+        "dur": 193.6,
+        "bytes": 3175747,
+        "scenes": [
+          0,
+          13.47,
+          44.72,
+          77.56,
+          117.51,
+          169.12
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.devices.en.vtt"
+      }
     }
   }
 }
