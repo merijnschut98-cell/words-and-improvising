@@ -3095,17 +3095,103 @@ export default {
           why: 'In a pre-mortem you assume the project has already failed and write down why; that makes it safe to name things people would not otherwise say. Looking back at a previous project is an evaluation.',
         },
       ],
-      teach: [
-        'A risk is something that might happen and would hurt the project. A risk register is the list of them, each with a likelihood (how probable), an impact (how bad), a risk owner and an action with a date.\n\nThe risk owner is one person who watches it and acts, not a department. “Data may be poor” is not useful. “The maintenance data before 2023 may be unusable after the move to the new system; owner: Pieter; action: test export in week 1” is.',
-        'Many teams score likelihood and impact from 1 to 5 and multiply, so a risk scores 1 to 25. Treat the score as a way to sort, not as truth: a 12 is not really worse than a 10.\n\nThe action is the mitigation: what you do now to make the risk less likely or less harmful. “Monitor” is not a mitigation. “Test the export in week 1” is.',
-        'Most registers die after the kick-off. Keep yours alive: only the top five are discussed in each steering group, each with its owner saying what happened since.\n\nRisks that came true become issues: problems that are happening now and need handling, not watching. Add new risks as you hear them, often in the coffee machine conversation.',
-        'The pre-mortem, described by Gary Klein in 2007: “Imagine it’s six months from now and this project has failed. Write down, alone, why.” Then collect one reason per person per round.\n\nBecause the failure is imagined as fact, people name things they would not say otherwise: the sponsor might leave, the night shift won’t accept it, the IT change isn’t budgeted. Klein cites Mitchell, Russo and Pennington (1989): by his account, this “prospective hindsight” (looking back from an imagined future) increases the ability to identify the right reasons by 30%.',
-        'The people side: some risks are sensitive, like “the plant manager doesn’t really believe in this”. Don’t write that in a register the plant manager reads. Word it as a theme (“sponsorship and visible support”) and discuss the real thing one-on-one with whoever can act on it.\n\nWhen you don’t know how likely something is, say so and plan a cheap test to find out. A sharp question for each top risk: “What would we see first if this starts to happen?”',
+      parts: [
+        {
+          id: 'whatis',
+          title: 'What a risk register holds',
+          teach: [
+            'A bakery starts a project to reduce downtime, and a lot can go wrong: the data, the people, the money. A risk is something that might happen and would hurt the project. A risk register is the list of them, each with a likelihood (how probable), an impact (how bad), a risk owner and an action with a date.',
+            'The risk owner is one person who watches it and acts, not a department. “Data may be poor” is not useful. “The maintenance data before 2023 may be unusable after the move to the new system; owner: Pieter; action: test export in week 1” is.',
+          ],
+          why: [
+            'A list that only says what could go wrong leads to nothing. Only with likelihood, impact, owner and action do you know what matters most and who does something with it tomorrow.',
+            'What belongs to a department belongs to nobody: everyone assumes someone else does it. A name and a date make the risk checkable.',
+          ],
+          simpler: [
+            'Think of a sign “careful, slippery floor” without anyone whose job it is to deal with it. The sign only helps when it also says who dries the floor and when.',
+            'Think of a housemate saying: “someone should do the dishes”. Nothing happens. If you say: “Pieter, tonight at eight”, everyone knows who and when.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'score',
+          title: 'Scores and mitigations',
+          teach: [
+            'Many teams score likelihood and impact from 1 to 5 and multiply, so a risk scores 1 to 25. Treat the score as a way to sort, not as truth: a 12 is not really worse than a 10.\n\nThe action is the mitigation: what you do now to make the risk less likely or less harmful. “Monitor” is not a mitigation. “Test the export in week 1” is.',
+          ],
+          why: [
+            'Likelihood and impact are mostly guesses, so a small difference in score says little. The score helps you order the list; what makes the risk smaller is a concrete action.',
+          ],
+          simpler: [
+            'Think of a rating for a restaurant: two restaurants with almost the same rating say little about which to choose. The rating sorts roughly; you decide on what you know about the food.',
+          ],
+          ask: [
+            'r4',
+            'r6',
+          ],
+        },
+        {
+          id: 'alive',
+          title: 'Keeping the list alive',
+          teach: [
+            'Most registers die after the kick-off, the opening meeting. Keep yours alive: only the top five are discussed in each steering group (the managers who oversee the project), each with its owner saying what happened since.\n\nRisks that came true become issues: problems that are happening now and need handling, not watching. Add new risks as you hear them, often in the coffee machine conversation.',
+          ],
+          why: [
+            'A list without a fixed moment to look at it quietly goes out of date. Discussing only five risks and their owners each time costs little time and keeps the list current.',
+          ],
+          simpler: [
+            'Think of a plant on your desk. If you water it a little each week, it lives. If you put it in a cupboard after the first day, it is dead within a month.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'premortem',
+          title: 'The pre-mortem',
+          teach: [
+            'The pre-mortem, described by Gary Klein in 2007: “Imagine it’s six months from now and this project has failed. Write down, alone, why.” Then collect one reason per person per round.',
+            'Because the failure is imagined as fact, people name things they would not say otherwise: the sponsor might leave, the night shift won’t accept it, the IT change isn’t budgeted. Klein cites Mitchell, Russo and Pennington (1989): by his account, this “prospective hindsight” (looking back from an imagined future) increases the ability to identify the right reasons by 30%.',
+          ],
+          why: [
+            'Anyone asked what might go wrong gives careful answers and stays quiet on what is sensitive. A failure stated as fact makes it normal to say what you already thought.',
+            'Looking back gives the mind a concrete outcome to explain, and that produces more and sharper reasons than looking ahead at something vague.',
+          ],
+          simpler: [
+            'Think of a friend who asks: “What could go wrong with my wedding?” You carefully say “not much”. If they say: “The wedding failed, why?”, you immediately name the weather, the guests and the music.',
+            'Think of a detective who already knows the crime and reasons backwards. That is easier than predicting what might happen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At the kick-off of a downtime project at a bakery, you run a 20-minute pre-mortem with six people. Reasons that come up: “maintenance never had time because of the summer peak” (three people), “operators stopped logging stops after two weeks”, “the new manager cancelled it”. You turn the top ones into register lines.\n\nSummer peak: likelihood high, impact high, owner the maintenance manager, action: plan the analysis before June and reserve 4 hours a week per technician. Logging: owner the shift lead, action: one-tap logging on the line terminal (the screen at the line) by week 3. Each steering group starts with these five.',
+          },
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'people',
+          title: 'Sensitive risks',
+          teach: [
+            'The people side: some risks are sensitive, like “the plant manager doesn’t really believe in this”. Don’t write that in a register the plant manager reads. Word it as a theme (“sponsorship and visible support”) and discuss the real thing one-on-one with whoever can act on it.',
+            'When you don’t know how likely something is, say so and plan a cheap test to find out. A sharp question for each top risk: “What would we see first if this starts to happen?”',
+          ],
+          why: [
+            'If a sensitive point stands literally in a list the person concerned reads, you lose their support. As a theme the risk stays visible without attacking anyone.',
+            'A test gives a real answer for little money, while guessing yields a falsely certain figure. The question about the first sign makes a risk detectable before it is big.',
+          ],
+          simpler: [
+            'Think of a colleague who finds your presentation poor. If you put that in the group email, you get a quarrel. You would rather walk over and quietly ask in private what bothers them.',
+            'Think of a smoke alarm: you do not know whether a fire will come, but you test it cheaply. And you watch for the first smell of smoke, not only the flames.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At the kick-off of a downtime project at a bakery, you run a 20-minute pre-mortem with six people. Reasons that come up: “maintenance never had time because of the summer peak” (three people), “operators stopped logging stops after two weeks”, “the new manager cancelled it”. You turn the top ones into register lines.\n\nSummer peak: likelihood high, impact high, owner the maintenance manager, action: plan the analysis before June and reserve 4 hours a week per technician. Logging: owner the shift lead, action: one-tap logging on the line terminal (the screen at the line) by week 3. Each steering group starts with these five.',
-      },
       said: 'What you hear in projects: “The risk register? Somewhere in the project folder, I think.”',
       recall: [
         {
@@ -3151,6 +3237,57 @@ export default {
           ],
           answer: 'Once failure is a fact, people name what they would otherwise keep quiet',
           why: 'Because the failure is imagined as fact, people name things they would not say otherwise, such as a sponsor who might leave; by Klein’s account they name 30% more of the right reasons. Speed is a side issue, likelihood and impact are scored afterwards, and a pre-mortem looks ahead at this project, not back at the previous one.',
+        },
+        {
+          q: 'The risk: the machine data from before 2023 may be unusable. Which actions are good mitigations? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Keep monitoring the data during the project',
+            'Do a test export in week 1 and have the result checked',
+            'Put the risk in the register and talk about it in the steering group',
+            'Arrange a second source, such as the shift leads’ logbooks',
+            'A fallback plan with manual logging for the first two weeks',
+          ],
+          answers: [
+            'Do a test export in week 1 and have the result checked',
+            'Arrange a second source, such as the shift leads’ logbooks',
+            'A fallback plan with manual logging for the first two weeks',
+          ],
+          why: 'A mitigation does something now to make the risk smaller: testing, a second source, a fallback. “Monitoring” and “communicating” change nothing about the likelihood or the damage.',
+        },
+        {
+          q: 'Match each term to the right explanation.',
+          kind: 'match',
+          pairs: [
+            [
+              'Risk owner',
+              'One person who watches the risk and acts',
+            ],
+            [
+              'Mitigation',
+              'What you do now to make the risk smaller',
+            ],
+            [
+              'Issue',
+              'A risk that has come true and is happening now',
+            ],
+            [
+              'Pre-mortem',
+              'You imagine the project has failed and write down why',
+            ],
+          ],
+          why: 'The owner is a person, the mitigation an action now, an issue is a risk that came true and the pre-mortem is a session of looking back from an imagined failure.',
+        },
+        {
+          q: 'Risk A scores 12 (likelihood 3, impact 4), risk B scores 10 (likelihood 2, impact 5). How do you handle that difference?',
+          options: [
+            'You treat the score as a way to sort and discuss both, because 12 is not really worse than 10',
+            'Risk B drops off, because the score is lower and so the risk is smaller',
+            'You convert the scores to a percentage before you discuss them',
+            'You give risk A an owner and leave risk B without an owner',
+          ],
+          answer: 'You treat the score as a way to sort and discuss both, because 12 is not really worse than 10',
+          why: 'Likelihood and impact are estimates, so a difference of two points is noise. Both should get an owner and an action.',
         },
       ],
       situation: {
@@ -3216,17 +3353,103 @@ export default {
           why: 'The sponsor is often named but seldom spelled out: what he does, how fast he decides and how you reach him. That’s why you write that role down with him.',
         },
       ],
-      teach: [
-        'RACI is a table of roles per deliverable, with four letters.\n\nResponsible: who does the work. Accountable: who owns the result and says “this is done”, exactly one person. Consulted: who gives input before, in a two-way talk. Informed: who hears after, one way.\n\nTwo names under A means nobody is accountable. A table with ten names that are all C means decisions will be slow.',
-        'One owner per deliverable, from the client side where possible. You can be responsible for the analysis; the planning manager should be accountable for the new planning process, because he has to run it after you leave.\n\nIf the client won’t own any deliverable, you have a project they are watching, not doing. That’s a red flag (a warning sign) worth raising in week one.',
-        'Make the sponsor’s role explicit: the senior client person who backs the project, decides and removes obstacles. Write it down with them: attends the steering group every four weeks, decides on scope changes within a week, removes obstacles you escalate, and explains to the organisation why this matters.\n\nAsk: “What can I count on you for, and how do I reach you when something is stuck?”',
-        'The RACI conversation brings out conflicts. Two managers both think they decide about the shift pattern.\n\nDon’t solve it yourself: “I see two names here. Who decides if you disagree?” If they can’t agree, it goes to the sponsor. Better to find this out in week 2 than in week 12.',
-        'Typical failures: a RACI made by the consultant alone and never discussed; too many Cs, so every choice waits for a round of opinions; the table filed and forgotten.\n\nExperts argue about variants. Some add S for Support (RASCI); others prefer DACI, with a D for the one Driver and an A for the Approver. The letters matter less than the conversation. A sharp question: “If this goes wrong, whose phone rings?”',
+      parts: [
+        {
+          id: 'letters',
+          title: 'The four letters of RACI',
+          teach: [
+            'At a cable manufacturer you improve the weekly production planning. Who does what, and who decides? RACI is a table of roles per deliverable, with four letters.\n\nResponsible: who does the work. Accountable: who owns the result and says “this is done”, exactly one person. Consulted: who gives input before, in a two-way talk. Informed: who hears after, one way.',
+            'Two names under A means nobody is accountable. A table with ten names that are all C means decisions will be slow.',
+          ],
+          why: [
+            'With work that touches several people, each assumes someone else decides whether it is done. Fixed letters per deliverable show who does it, who decides, who thinks along and who is told.',
+            'With two owners each can leave the decision to the other. And whoever hears ten people before each decision waits for a round of opinions.',
+          ],
+          simpler: [
+            'Think of a group trip. One person books (does the work), one is the leader who says “it is settled” (owner), a few think along about the route, the rest hear the plan. That way it is clear who is what.',
+            'Think of two captains on one ship: they steer in different directions and nobody feels responsible. And a crew that votes at every turn never reaches the other side.',
+          ],
+          ask: [
+            'r4',
+            'r5',
+          ],
+        },
+        {
+          id: 'owner',
+          title: 'One owner, from the client',
+          teach: [
+            'One owner per deliverable, from the client side where possible. You can be responsible for the analysis; the planning manager should be accountable for the new planning process, because he has to run it after you leave.',
+            'If the client won’t own any deliverable, you have a project they are watching, not doing. That’s a red flag (a warning sign) worth raising in week one.',
+          ],
+          why: [
+            'Whoever owns the result keeps it running. If the consultant is the owner, the caring stops when they leave and nothing remains.',
+            'A client who wants to own nothing leaves the work to you and will not take it over. Saying so in week one leaves time to change it.',
+          ],
+          simpler: [
+            'Think of a gardener who lays out a border but does not stay with the owner. If the owner never waters it, the border is dead after a month. The garden must belong to the owner.',
+            'Think of a child who says “mum will do my homework”. At school it shows. In a project you see it in week one in whoever wants to own nothing.',
+          ],
+          ask: [
+            'r0',
+            'r1',
+          ],
+        },
+        {
+          id: 'sponsor',
+          title: 'Making the sponsor explicit',
+          teach: [
+            'Make the sponsor’s role explicit: the senior client person who backs the project, decides and removes obstacles. Write it down with them: attends the steering group every four weeks, decides on scope changes within a week, removes obstacles you escalate, and explains to the organisation why this matters.\n\nAsk: “What can I count on you for, and how do I reach you when something is stuck?”',
+          ],
+          why: [
+            'A sponsor who is only “formally” a sponsor is absent when you need them. Concrete tasks with a deadline, promised by themselves, make their role checkable.',
+          ],
+          simpler: [
+            'Think of a neighbour who says “just ask if you need help”. That is kind, but they do not come. If you agree: “Saturday ten o’clock, you hold the ladder”, they are there.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Project to improve the weekly production planning at a cable manufacturer. You draft a RACI for four deliverables.\n\nFor “new weekly planning meeting”: R the planner, A the operations manager, C the shift leads and sales, I the plant manager. For “capacity model” (a sheet showing how many hours each machine can make per week): R you, A the planner.\n\nThen you sit for 30 minutes with the sponsor, the plant manager, and agree four things on paper: they chair the steering group every four weeks, decide on scope within a week, open the conversation with sales when you get stuck there, and tell the shift leads at the monthly meeting why this project matters.',
+          },
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'conflict',
+          title: 'Bringing conflicts out',
+          teach: [
+            'The RACI conversation brings out conflicts. Two managers both think they decide about the shift pattern.\n\nDon’t solve it yourself: “I see two names here. Who decides if you disagree?” If they can’t agree, it goes to the sponsor. Better to find this out in week 2 than in week 12.',
+          ],
+          why: [
+            'A disagreement about who decides comes up anyway, only later and costlier, when work is built on it. Choosing yourself takes over the client’s decision and causes resentment.',
+          ],
+          simpler: [
+            'Think of two parents who both think they decide when the child goes to bed. Better that it shows at the kitchen table than in the middle of a quarrel on a Friday evening.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'pitfalls',
+          title: 'Pitfalls and variants',
+          teach: [
+            'Typical failures: a RACI made by the consultant alone and never discussed; too many Cs, so every choice waits for a round of opinions; the table filed and forgotten.',
+            'Experts argue about variants. Some add S for Support (RASCI); others prefer DACI, with a D for the one Driver and an A for the Approver. The letters matter less than the conversation. A sharp question: “If this goes wrong, whose phone rings?”',
+          ],
+          why: [
+            'A table nobody discussed belongs to nobody and is not used. Only through the conversation do people accept the role written down for them.',
+            'Each variant solves a problem of its own, but the aim stays that everyone knows who decides and who gets called when it goes wrong.',
+          ],
+          simpler: [
+            'Think of a fire drill that exists only on paper. If nobody has walked the escape route, nobody knows the way when it really counts. The conversation about it is the drill.',
+            'Think of a list of emergency numbers on the fridge. Whether it has three or four columns, what matters is that you know whom to call.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Project to improve the weekly production planning at a cable manufacturer. You draft a RACI for four deliverables.\n\nFor “new weekly planning meeting”: R the planner, A the operations manager, C the shift leads and sales, I the plant manager. For “capacity model” (a sheet showing how many hours each machine can make per week): R you, A the planner.\n\nThen you meet the sponsor, the plant manager, for 30 minutes and agree four things in writing: he chairs the steering group every four weeks, decides on scope within a week, opens the meeting with sales when you get stuck there, and tells the shift leads in the monthly meeting why this project matters.',
-      },
       said: 'What you hear in projects: “The sponsor? Formally that’s the plant manager, but I haven’t seen him since the kick-off.”',
       recall: [
         {
@@ -3274,6 +3497,57 @@ export default {
           answer: 'Write down with him what he does, such as deciding on scope within a week',
           close: 'Have the team write down what the sponsor should do and then put that to him',
           why: 'Concrete tasks with a deadline, written down together with him: then the role is checkable and he has said yes to it himself. Having the team write down its expectations is good too and wins when you can’t meet him for weeks, but without his own commitment it stays a wish. Having him read a role from the method is generic and asks him to commit to nothing.',
+        },
+        {
+          q: 'Which statements about a RACI are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Whoever is under R also decides on the result',
+            'A deliverable has one person under A',
+            'Whoever is under C gives input beforehand in a conversation',
+            'The sponsor does the work on the deliverables, under R',
+            'Whoever is under I hears about it afterwards',
+          ],
+          answers: [
+            'A deliverable has one person under A',
+            'Whoever is under C gives input beforehand in a conversation',
+            'Whoever is under I hears about it afterwards',
+          ],
+          why: 'A is exactly one owner, C thinks along beforehand and I hears about it afterwards. R does the work, but the decision on the result lies with A.',
+        },
+        {
+          q: 'Match each letter to what that person does.',
+          kind: 'match',
+          pairs: [
+            [
+              'R',
+              'Does the work',
+            ],
+            [
+              'A',
+              'Owns the result and says “this is done”',
+            ],
+            [
+              'C',
+              'Gives input beforehand, in conversation',
+            ],
+            [
+              'I',
+              'Hears about it afterwards',
+            ],
+          ],
+          why: 'R stands for Responsible, A for Accountable, C for Consulted and I for Informed.',
+        },
+        {
+          q: 'In your RACI, nine people are under C for one deliverable. What is the likely consequence?',
+          options: [
+            'Every choice waits for a round of opinions, so decisions become slow',
+            'Nobody owns the result, because Cs count as As',
+            'The sponsor now has to make the result themselves',
+            'The result is finished sooner, because more people think along',
+          ],
+          answer: 'Every choice waits for a round of opinions, so decisions become slow',
+          why: 'Cs give input beforehand in a conversation. With nine Cs you must hear nine people before you can decide.',
         },
       ],
       situation: {
@@ -3343,19 +3617,108 @@ export default {
           why: 'Availability is rarely 40 hours: after meetings, breakdowns and normal work often 4 to 8 hours are left. Ask him and plan with that number.',
         },
       ],
-      teach: [
-        'A schedule whose dependencies are right can still be impossible, because the same people are in too many places at once. At clients that is the rule rather than the exception: the maintenance engineer, the planner and the shift leader work on your project next to their normal jobs.\n\nSo next to the timeline you also look at the load per person or role, week by week.',
-        'A resource histogram is a bar chart with the planned hours of a person or role per week, with a line for what they have available. Bars above the line are overallocation: more work planned than there are hours.\n\nAvailability is rarely 40 hours a week. After meetings, breakdowns and normal work a shift leader often has only 4 to 8 hours left for the project. Ask, and plan with that number.',
-        'Resource leveling moves tasks until nobody is overloaded, even if the end date gets later. The critical path can change: a task that has to wait for the same engineer suddenly becomes critical.\n\nResource smoothing is gentler: you only move within the float, so peaks flatten without changing the end date. If that doesn’t work, you have to choose: finish later, more people, or less work.',
-        'Watch scarce specialists. One PLC programmer (who programs the machine controls) or one data analyst across three projects often sets the lead time of all three. Switching also costs time: Gerald Weinberg (1992) estimated, as a rule of thumb, that someone on two projects loses about 20% to switching.\n\nPlan such people in blocks, and agree with their manager when they are yours.',
-        'Experts disagree on how precise this needs to be. Hours per person per week feels precise, but is often false certainty; a rough check per role per month also catches the big clashes.\n\nYou make the real agreement with the line manager, not only with the employee, who says yes too easily. A sharp question: “What does he leave undone in the weeks he works on the project?”',
+      parts: [
+        {
+          id: 'why',
+          title: 'An unworkable plan',
+          teach: [
+            'A schedule whose dependencies are right can still be impossible, because the same people are in too many places at once. At clients that is the rule rather than the exception: the maintenance engineer, the planner and the shift leader work on your project next to their normal jobs.\n\nSo next to the timeline you also look at the load per person or role, week by week.',
+          ],
+          why: [
+            'The order of tasks says nothing about who carries them out. If one person has two tasks in the same week, they cannot do both and something slips.',
+          ],
+          simpler: [
+            'Think of a dinner plan in which every dish is ready on time, but one cook has to stir everything at once. On paper the order is right, in the kitchen it does not work.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
+        {
+          id: 'histogram',
+          title: 'The resource histogram',
+          teach: [
+            'A resource histogram is a bar chart with the planned hours of a person or role per week, with a line for what they have available. Bars above the line are overallocation: more work planned than there are hours.',
+            'Availability is rarely 40 hours a week. After meetings, breakdowns and normal work a shift leader often has only 4 to 8 hours left for the project. Ask, and plan with that number.',
+          ],
+          why: [
+            'A bar above the line shows at a glance in which week someone has too much. Without that picture you only notice once the work is delayed.',
+            'The contract says how many hours someone works, not how many they have free for your project. If you plan on the full week, you plan hours that do not exist.',
+          ],
+          simpler: [
+            'Think of a bucket under a tap with a line for “full”. If the water rises above the line, the bucket overflows. The histogram is that line for someone’s week.',
+            'Think of an “unlimited” internet subscription that slows down in practice. What is on paper is not what you really get; ask what is actually left.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'leveling',
+          title: 'Leveling and smoothing',
+          teach: [
+            'Resource leveling moves tasks until nobody is overloaded, even if the end date gets later. The critical path can change: a task that has to wait for the same engineer suddenly becomes critical.',
+            'Resource smoothing is gentler: you only move within the float, so peaks flatten without changing the end date. If that doesn’t work, you have to choose: finish later, more people, or less work.',
+          ],
+          why: [
+            'Whoever is overloaded cannot do two things at once. Moving until there is room solves that, but the work that comes after the moved task moves along.',
+            'Float is time a task may slip without delaying anything. Stay within it and the end date does not change; without float each shift costs time, people or content.',
+          ],
+          simpler: [
+            'Think of a busy diary. You move an appointment to a quieter day: that works if there is no deadline. If everything must be finished by Friday, only choosing remains: later, help or less.',
+            'Think of spreading a chore over three evenings instead of one. The evening before is less busy, but the chore is still finished on time as long as you have room.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a metalworking company the maintenance engineer has 8 hours a week for your project. Planned: a SMED video analysis (filming a changeover and taking it apart step by step), 16 hours, spread over weeks 3 and 4; and a breakdown analysis of 12 hours in week 4, with 2 weeks of total float. The histogram shows week 3: 8 hours, week 4: 20 hours.',
+            ask: 'How do you solve the overallocation without moving the end date?',
+            reveal: 'Week 4 is 20 − 8 = 12 hours over. The breakdown analysis has 2 weeks of float, so with resource smoothing you move it to weeks 5 and 6, 6 hours a week. Then week 4 is 8 hours, weeks 5 and 6 are 6 hours each: nobody above 8, same end date.\n\nYou confirm it with his manager, because in those weeks he really has to be free.',
+          },
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'scarce',
+          title: 'Scarce specialists',
+          teach: [
+            'Watch scarce specialists. One PLC programmer (who programs the machine controls) or one data analyst across three projects often sets the lead time of all three. Switching also costs time: Gerald Weinberg (1992) estimated, as a rule of thumb, that someone on two projects loses about 20% to switching.',
+            'Plan such people in blocks, and agree with their manager when they are yours.',
+          ],
+          why: [
+            'What everyone needs but nobody else can do becomes the queue for all projects. And switching between projects costs time in which nothing gets finished.',
+            'A continuous block lets someone keep working without switching, and only the line manager can really say what is left undone in those weeks.',
+          ],
+          simpler: [
+            'Think of one plumber for three houses in the same street. Each time he drives back and forth, time is lost, and all three wait for him. Better a whole morning at one house.',
+            'Think of a cook lent out by a restaurant. The cook says yes easily, but the head chef decides whether the kitchen team can spare them. The chef’s agreement counts.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'enough',
+          title: 'How precise must it be?',
+          teach: [
+            'Experts disagree on how precise this needs to be. Hours per person per week feels precise, but is often false certainty; a rough check per role per month also catches the big clashes.',
+            'You make the real agreement with the line manager, not only with the employee, who says yes too easily. A sharp question: “What does he leave undone in the weeks he works on the project?”',
+          ],
+          why: [
+            'Estimates of hours per week are themselves uncertain, so the figure looks more accurate than it is. A rough check only looks for the big clashes and takes much less effort.',
+            'An employee wants to help and says yes. What they leave undone for it is decided by their manager, so only there can you agree that the time is really free.',
+          ],
+          simpler: [
+            'Think of planning a birthday party. A quarter-hourly schedule for every guest is overkill; one check that no two big things fall on the same afternoon is enough.',
+            'Think of a house guest who says “happy to help you move”. Whether they really can depends on their boss; so ask the boss whether they are free on Saturday.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a metalworking company the maintenance engineer has 8 hours a week for your project. Planned: a SMED video analysis (filming a changeover and taking it apart step by step), 16 hours, spread over weeks 3 and 4; and a breakdown analysis of 12 hours in week 4, with 2 weeks of total float. The histogram shows week 3: 8 hours, week 4: 20 hours.',
-        ask: 'How do you solve the overallocation without moving the end date?',
-        reveal: 'Week 4 is 20 − 8 = 12 hours over. The breakdown analysis has 2 weeks of float, so with resource smoothing you move it to weeks 5 and 6, 6 hours a week. Then week 4 is 8 hours, weeks 5 and 6 are 6 hours each: nobody above 8, same end date.\n\nYou confirm it with his manager, because in those weeks he really has to be free.',
-      },
       said: 'What you hear in projects: “Kees will just do it. Kees just does everything.”',
       recall: [
         {
@@ -3379,11 +3742,14 @@ export default {
         },
         {
           q: 'An engineer of 40 hours a week works on two projects. With Weinberg’s rule of thumb of about 20% lost to switching: how many hours a week are left for real work?',
-          number: 32,
-          tolerance: 0.5,
-          unit: 'hours',
+          options: [
+            '32 hours',
+            '20 hours',
+            '8 hours',
+            '16 hours',
+          ],
+          answer: '32 hours',
           why: '20% of 40 hours goes to switching: 40 − 8 = 32 hours. You then still have to split that over two projects.',
-          hint: 'Take 20% off his week.',
         },
         {
           q: 'You need a scarce PLC programmer for six weeks and he says yes straight away. With whom do you make the real agreement about his time?',
@@ -3395,6 +3761,57 @@ export default {
           ],
           answer: 'With his line manager, who decides what is left undone',
           why: 'The employee says yes too easily; the line manager decides what is left undone in those weeks. Without his agreement the arrangement is worth nothing.',
+        },
+        {
+          q: 'Which statements about resource leveling and smoothing are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Smoothing moves tasks within their float',
+            'Leveling leaves the critical path as it is',
+            'Leveling can make the end date later',
+            'A task that waits for the same engineer can become critical',
+            'Smoothing usually solves an overload when there is no float',
+          ],
+          answers: [
+            'Smoothing moves tasks within their float',
+            'Leveling can make the end date later',
+            'A task that waits for the same engineer can become critical',
+          ],
+          why: 'Smoothing stays within the float; leveling moves until nobody is overloaded and so can change the end date and the critical path. Without float, smoothing solves nothing.',
+        },
+        {
+          q: 'Match each term to the right explanation.',
+          kind: 'match',
+          pairs: [
+            [
+              'Resource histogram',
+              'Bar chart with the planned hours of a person or role per week',
+            ],
+            [
+              'Overallocation',
+              'More work planned than there are hours available',
+            ],
+            [
+              'Availability',
+              'The hours someone can really spend on the project',
+            ],
+            [
+              'Resource leveling',
+              'Moving tasks until nobody is overloaded, even if the end comes later',
+            ],
+          ],
+          why: 'The histogram shows the load, overallocation is the shortage of hours, availability is what is really left, and leveling is the solution by moving tasks.',
+        },
+        {
+          q: 'Your schedule is right on dependencies, but the execution still gets stuck. What is the most likely cause?',
+          options: [
+            'The same people are in too many places at once in the same weeks',
+            'The tasks are estimated too short, so the buffer is gone',
+            'The critical path is not drawn in the schedule',
+            'The sponsor has not confirmed the end date',
+          ],
+          answer: 'The same people are in too many places at once in the same weeks',
+          why: 'Dependencies say nothing about who does the work. If one person has too many tasks in the same week, it cannot all be done, however good the order.',
         },
       ],
       situation: {
@@ -3460,19 +3877,109 @@ export default {
           why: 'Expected value is probability times impact: 0.25 × 40,000 = €10,000. You don’t really lose that amount; it is a measure to compare risks and to size a reserve.',
         },
       ],
-      teach: [
-        'In the basic lesson you scored probability and impact from 1 to 5. At expert level you express the impact in money or time. The expected monetary value (EMV) is probability times impact: a 20% chance of €50,000 damage is an expected monetary value of €10,000.\n\nYou don’t really lose that amount: the risk happens or it doesn’t. It is a measure to compare risks and to size a reserve.',
-        'For each risk you choose a risk response. For threats, PMI’s PMBOK Guide (6th edition, 2017) names five: avoid (change the plan so the risk disappears), transfer (for example through a contract or insurance), mitigate, accept and escalate.\n\nTo escalate means the risk is outside your authority and goes to the sponsor or the programme, because only they can do something about it.',
-        'An opportunity is an uncertainty that could help the project: the supplier may deliver early, a second line could piggyback. PMBOK gives it its own responses: escalate, exploit, share, enhance and accept.\n\nIf you only discuss threats, you miss half. In the risk session also ask: “What could unexpectedly go our way, and how do we make that more likely?”',
-        'The contingency reserve is time or money for known risks you accept. A common way to size it: add up the expected monetary values of the accepted risks.\n\nThe contingency reserve belongs to the project; the management reserve from the lesson on buffers is for unknown risks and sits with the sponsor. Keep them apart, or nobody knows any more what the margin was for.',
-        'Experts disagree on how far to calculate. Probabilities and impacts are often guesses, and a precise EMV suggests false certainty. On large projects cost and schedule are run together in a simulation.\n\nA workable middle way: express only the top five in money and keep the rest qualitative. A sharp question for the sponsor: “How much risk in euros are you willing to carry before you want to hear about it?”',
+      parts: [
+        {
+          id: 'emv',
+          title: 'Expected value in money',
+          teach: [
+            'A score from 1 to 5 does not say how much money to set aside. So you express the impact in money or time. The expected monetary value (EMV) is probability times impact: a 20% chance of €50,000 damage is an expected monetary value of €10,000.\n\nYou don’t really lose that amount: the risk happens or it doesn’t. It is a measure to compare risks and to size a reserve.',
+          ],
+          why: [
+            'A small chance of a large amount can weigh as much as a large chance of a small amount. By putting both in money, you can lay them side by side.',
+          ],
+          simpler: [
+            'Think of a ticket with a one in ten chance of winning a hundred euros. You never get exactly ten euros, but on average over many draws that is what the ticket is worth. That is how you compare tickets.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'respons',
+          title: 'Five responses to threats',
+          teach: [
+            'For each risk you choose a risk response. For threats, PMI’s PMBOK Guide (6th edition, 2017) names five: avoid (change the plan so the risk disappears), transfer (for example through a contract or insurance), mitigate, accept and escalate.',
+            'To escalate means the risk is outside your authority and goes to the sponsor or the programme, because only they can do something about it.',
+          ],
+          why: [
+            'Each response works at a different point: removing the chance, putting the damage with someone else, making the chance or damage smaller, or bearing it. Which fits depends on what you can influence.',
+            'What is outside your authority you cannot solve. Only someone with power can do something about it, so the risk has to land there.',
+          ],
+          simpler: [
+            'Think of rain on your picnic day. You can move the day (avoid), use the organiser’s insurance or tent (transfer), bring an umbrella (mitigate), or get wet (accept).',
+            'Think of a leaking shared gutter. You cannot repair it; only the owners’ association can. You report it there: that is escalating.',
+          ],
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'positive',
+          title: 'Positive risks',
+          teach: [
+            'An opportunity is an uncertainty that could help the project: the supplier may deliver early, a second line could piggyback. PMBOK gives it its own responses: escalate, exploit, share, enhance and accept.',
+            'If you only discuss threats, you miss half. In the risk session also ask: “What could unexpectedly go our way, and how do we make that more likely?”',
+          ],
+          why: [
+            'A windfall is only used if someone sees it and does something with it. Without attention it passes by unnoticed.',
+            'The question about what might go our way forces the team to examine that side too, which is quickly forgotten when asking “what might go wrong”.',
+          ],
+          simpler: [
+            'Think of a farmer who only looks at storms in the weather report. If a warm week is also coming, they can harvest earlier. Whoever only watches for danger misses the chance.',
+            'Think of a captain who watches not only for sandbanks but also for a favourable wind. Whoever looks for a good wind on purpose sails faster than whoever lets it pass.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
+        {
+          id: 'reserve',
+          title: 'The contingency reserve',
+          teach: [
+            'The contingency reserve is time or money for known risks you accept. A common way to size it: add up the expected monetary values of the accepted risks.',
+            'The contingency reserve belongs to the project. Besides it there is the management reserve: a separate amount for unknown risks that the sponsor manages. Keep them apart, or nobody knows any more what the margin was for.',
+          ],
+          why: [
+            'For a risk you know, you can estimate probability and impact and so set an amount. For what you do not know, that is impossible, so that reserve belongs elsewhere.',
+            'If everything runs through one pot, the margin is quietly used up for anything. Separate pots show which kind of setback cost the money.',
+          ],
+          simpler: [
+            'Think of a household budget: one pot for known costs like an annual car check, and a separate pot for what nobody can predict. By giving each its own purpose you know where the money went.',
+            'Think of two jars of money in the kitchen: one for the known groceries, one for unexpected spending. If everything is in one jar, nobody knows why it is empty.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a dairy plant you accept three risks in your SMED project. The supplier of quick-release clamps (clamps for swapping a format part quickly) delivers late: 30% chance, €20,000 extra cost. The night shift drops out and you must retrain: 10% chance, €40,000. A breakdown during the trial week: 50% chance, €8,000.',
+            ask: 'How large is the contingency reserve based on the expected monetary values, and which risk would you rather mitigate or transfer than accept?',
+            reveal: '0.3 × 20,000 = €6,000; 0.1 × 40,000 = €4,000; 0.5 × 8,000 = €4,000; together a €14,000 contingency reserve.\n\nThe night shift has the lowest probability but the highest impact, and is cheap to mitigate: involve two night-shift operators in the design. The supplier you can transfer or mitigate: a penalty clause, or a second supplier on standby.',
+          },
+          ask: [
+            'r2',
+            'r3',
+            'r5',
+          ],
+        },
+        {
+          id: 'enough',
+          title: 'How far do you calculate?',
+          teach: [
+            'Experts disagree on how far to calculate. Probabilities and impacts are often guesses, and a precise EMV suggests false certainty. On large projects cost and schedule are run together in a simulation.',
+            'A workable middle way: express only the top five in money and keep the rest qualitative. A sharp question for the sponsor: “How much risk in euros are you willing to carry before you want to hear about it?”',
+          ],
+          why: [
+            'A figure with two decimals suggests more certainty than a guess can give. So it only pays to calculate where the money really matters.',
+            'A limit in euros from the sponsor gives you a rule: above that amount you report it, below it you decide yourself.',
+          ],
+          simpler: [
+            'Think of a grocery budget. You add up the five most expensive items exactly and round the rest. Whoever tracks every price to the cent is mostly busy calculating.',
+            'Think of a child asking how much pocket money they may spend without asking. Once you name an amount, they know when to report.',
+          ],
+          ask: [
+            'r7',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a dairy plant you accept three risks in your SMED project. The supplier of quick-release clamps (clamps for swapping a format part quickly) delivers late: 30% chance, €20,000 extra cost. The night shift drops out and you must retrain: 10% chance, €40,000. A breakdown during the trial week: 50% chance, €8,000.',
-        ask: 'How large is the contingency reserve based on the expected monetary values, and which risk would you rather mitigate or transfer than accept?',
-        reveal: '0.3 × 20,000 = €6,000; 0.1 × 40,000 = €4,000; 0.5 × 8,000 = €4,000; together a €14,000 contingency reserve.\n\nThe night shift has the lowest probability but the highest impact, and is cheap to mitigate: involve two night-shift operators in the design. The supplier you can transfer or mitigate: a penalty clause, or a second supplier on standby.',
-      },
       said: 'What you hear in projects: “We’ve mapped the risks, everything is amber.” What does amber cost?',
       recall: [
         {
@@ -3495,12 +4002,15 @@ export default {
           why: 'You escalate a risk outside your authority, where only the sponsor or the programme can act. You can manage the other risks yourself; a high score alone is no reason to escalate.',
         },
         {
-          q: 'You accept three risks: 30% chance of €20,000 extra cost, 10% chance of €25,000 and 50% chance of €5,000. How large do you make the contingency reserve based on the expected values, in euros?',
-          number: 11000,
-          tolerance: 1,
-          unit: '€',
-          why: '0.3 × 20,000 = 6,000; 0.1 × 25,000 = 2,500; 0.5 × 5,000 = 2,500; together €11,000.',
-          hint: 'Work out probability times impact per risk and add up.',
+          q: 'You accept three risks: 30% chance of €20,000 extra cost, 10% chance of €25,000 and 50% chance of €5,000. How large do you make the contingency reserve based on the expected values?',
+          options: [
+            '€11,000',
+            '€50,000',
+            '€5,500',
+            '€25,000',
+          ],
+          answer: '€11,000',
+          why: '0.3 × 20,000 = 6,000; 0.1 × 25,000 = 2,500; 0.5 × 5,000 = 2,500; together €11,000. Adding the amounts without their probability (50,000) overstates the reserve.',
         },
         {
           q: 'The sponsor asks: “Can I use the project’s contingency reserve for unexpected costs we don’t know about yet?” What do you say?',
@@ -3512,6 +4022,68 @@ export default {
           ],
           answer: 'No: it covers known risks; the unforeseen is the sponsor’s management reserve',
           why: 'The contingency reserve is for known, accepted risks and belongs to the project; the unforeseen falls under the management reserve, which the sponsor holds. Keep them apart, or nobody knows what the margin was for.',
+        },
+        {
+          q: 'Match each response to the situation it fits.',
+          kind: 'match',
+          pairs: [
+            [
+              'Avoid',
+              'You change the plan so the risk disappears',
+            ],
+            [
+              'Transfer',
+              'A penalty clause in the contract with the supplier',
+            ],
+            [
+              'Mitigate',
+              'Two night-shift operators think along in the design',
+            ],
+            [
+              'Escalate',
+              'Access depends on a board decision of the client',
+            ],
+          ],
+          why: 'Avoiding removes the risk from the plan, transferring puts it with someone else through a contract, mitigating makes it smaller and escalating is for what only the sponsor or the programme can solve.',
+        },
+        {
+          q: 'Which statements about the contingency reserve are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The contingency reserve is for known risks you accept',
+            'The management reserve is managed by the project manager',
+            'You size the reserve by adding up expected values',
+            'The contingency reserve is part of the project',
+            'The reserve for unknown and for known risks go into one pot',
+          ],
+          answers: [
+            'The contingency reserve is for known risks you accept',
+            'You size the reserve by adding up expected values',
+            'The contingency reserve is part of the project',
+          ],
+          why: 'The contingency reserve is for known, accepted risks, follows from the sum of the expected values and belongs to the project. The sponsor manages the management reserve, and you keep the two apart.',
+        },
+        {
+          q: 'In the risk session someone mentions that the supplier may deliver a week early. What is the best reaction?',
+          options: [
+            'Write it down as a positive risk and ask how to make that chance bigger',
+            'Leave it for now, because the supplier has not confirmed a date',
+            'Note it as a threat to the night-shift schedule',
+            'Discuss it once the supplier really delivers early',
+          ],
+          answer: 'Write it down as a positive risk and ask how to make that chance bigger',
+          why: 'A positive risk is an uncertainty that could help the project. You give it a response, such as exploit or enhance, instead of leaving it to chance.',
+        },
+        {
+          q: 'For a large project the sponsor asks for a precise EMV on every risk. What is a workable middle way?',
+          options: [
+            'Express only the top five in money and keep the rest qualitative',
+            'Calculate all risks to the euro, otherwise the list is not usable',
+            'Express no risk in money, because the probabilities are guesses',
+            'Remove any risk with a score under 10 from the list',
+          ],
+          answer: 'Express only the top five in money and keep the rest qualitative',
+          why: 'Probabilities and impacts are often guesses, so a precise EMV suggests false certainty. Calculating where the money really matters keeps the work limited and the picture honest.',
         },
       ],
       situation: {

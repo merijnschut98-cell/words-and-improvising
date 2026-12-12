@@ -1340,6 +1340,34 @@
       "feeding",
       "fever",
       "critics"
+    ],
+    "pm.plan.risk": [
+      "whatis",
+      "score",
+      "alive",
+      "premortem",
+      "people"
+    ],
+    "pm.plan.raci": [
+      "letters",
+      "owner",
+      "sponsor",
+      "conflict",
+      "pitfalls"
+    ],
+    "pm.plan.capacity": [
+      "why",
+      "histogram",
+      "leveling",
+      "scarce",
+      "enough"
+    ],
+    "pm.plan.riskvalue": [
+      "emv",
+      "respons",
+      "positive",
+      "reserve",
+      "enough"
     ]
   }
 }

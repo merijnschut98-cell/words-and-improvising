@@ -3095,17 +3095,103 @@ export default {
           why: 'Bij een pre-mortem neem je aan dat het project al mislukt is en schrijf je op waarom; dat maakt het veilig om zaken te noemen die mensen anders niet zeggen. Terugkijken op een vorig project is een evaluatie.',
         },
       ],
-      teach: [
-        'Een risico is iets wat kan gebeuren en het project pijn zou doen. Een risicolijst (risk register) zet ze op een rij, elk met een kans, een impact (hoe erg), een risico-eigenaar en een actie met een datum.\n\nDe risico-eigenaar is één persoon die het in de gaten houdt en handelt, geen afdeling. “Data kan slecht zijn” helpt niet. “De onderhoudsdata van voor 2023 is na de overstap naar het nieuwe systeem misschien onbruikbaar; eigenaar: Pieter; actie: testexport in week 1” wel.',
-        'Veel teams scoren kans en impact van 1 tot 5 en vermenigvuldigen, dus een risico scoort 1 tot 25. Zie die score als sorteerhulp, niet als waarheid: een 12 is niet echt erger dan een 10.\n\nDe actie is de beheersmaatregel (mitigation): wat je nu doet om het risico kleiner of minder schadelijk te maken. “Monitoren” is geen beheersmaatregel. “Testexport in week 1” wel.',
-        'De meeste risicolijsten sterven na de kick-off. Houd de jouwe levend: alleen de top vijf komt in elke stuurgroep langs, en de eigenaar vertelt wat er sindsdien gebeurd is.\n\nRisico’s die uitkomen worden issues: problemen die nu spelen en aangepakt moeten worden, niet alleen gevolgd. Voeg nieuwe risico’s toe zodra je ze hoort, vaak bij het koffieapparaat.',
-        'De pre-mortem, beschreven door Gary Klein in 2007: “Stel, het is over zes maanden en dit project is mislukt. Schrijf alleen op waarom.” Haal daarna per ronde één reden per persoon op.\n\nOmdat het mislukken als feit wordt voorgesteld, noemen mensen dingen die ze anders niet zeggen: de sponsor vertrekt misschien, de nachtploeg accepteert het niet, de IT-aanpassing heeft geen budget. Klein haalt Mitchell, Russo en Pennington (1989) aan: volgens hem vergroot deze “prospective hindsight” (terugkijken vanuit een bedachte toekomst) het vermogen om de juiste redenen te noemen met 30%.',
-        'De mensenkant: sommige risico’s zijn gevoelig, zoals “de plantmanager gelooft er eigenlijk niet in”. Zet dat niet in een lijst die de plantmanager leest. Formuleer het als thema (“sponsorschap en zichtbare steun”) en bespreek het echte punt één op één met wie er iets aan kan doen.\n\nWeet je niet hoe groot de kans is, zeg dat en plan een goedkope test. Scherpe vraag per toprisico: “Wat zien we als eerste als dit begint te gebeuren?”',
+      parts: [
+        {
+          id: 'whatis',
+          title: 'Wat staat er in een risicolijst',
+          teach: [
+            'Een bakkerij start een project om stilstand te verminderen, en alles kan misgaan: de data, de mensen, het geld. Een risico is iets wat kan gebeuren en het project pijn zou doen. Een risicolijst (risk register) zet ze op een rij, elk met een kans, een impact (hoe erg), een risico-eigenaar en een actie met een datum.',
+            'De risico-eigenaar is één persoon die het in de gaten houdt en handelt, geen afdeling. “Data kan slecht zijn” helpt niet. “De onderhoudsdata van voor 2023 is na de overstap naar het nieuwe systeem misschien onbruikbaar; eigenaar: Pieter; actie: testexport in week 1” wel.',
+          ],
+          why: [
+            'Een lijst waarin alleen staat wat er mis kan gaan, leidt tot niets. Pas met kans, impact, eigenaar en actie weet je wat het belangrijkste is en wie er morgen iets mee doet.',
+            'Wat van een afdeling is, is van niemand: iedereen gaat ervan uit dat een ander het doet. Een naam en een datum maken het risico controleerbaar.',
+          ],
+          simpler: [
+            'Denk aan een bord “let op, gladde vloer” zonder dat iemand wiens taak het is om het weg te halen. Het bord helpt pas als er ook staat wie de vloer droogmaakt en wanneer.',
+            'Denk aan een huisgenoot die zegt: “iemand moet de afwas doen”. Er gebeurt niets. Zeg je: “Pieter, vanavond om acht uur”, dan weet iedereen wie en wanneer.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'score',
+          title: 'Scores en beheersmaatregelen',
+          teach: [
+            'Veel teams scoren kans en impact van 1 tot 5 en vermenigvuldigen, dus een risico scoort 1 tot 25. Zie die score als sorteerhulp, niet als waarheid: een 12 is niet echt erger dan een 10.\n\nDe actie is de beheersmaatregel (mitigation): wat je nu doet om het risico kleiner of minder schadelijk te maken. “Monitoren” is geen beheersmaatregel. “Testexport in week 1” wel.',
+          ],
+          why: [
+            'Kans en impact zijn meestal gissingen, dus een klein verschil in score zegt weinig. De score helpt je de lijst te ordenen; wat het risico kleiner maakt, is een concrete actie.',
+          ],
+          simpler: [
+            'Denk aan een rapportcijfer voor een restaurant: twee restaurants met bijna hetzelfde cijfer zeggen weinig over welke je moet kiezen. Het cijfer sorteert grof; je beslist op wat je weet over het eten.',
+          ],
+          ask: [
+            'r4',
+            'r6',
+          ],
+        },
+        {
+          id: 'alive',
+          title: 'De lijst levend houden',
+          teach: [
+            'De meeste risicolijsten sterven na de kick-off, de startbijeenkomst. Houd de jouwe levend: alleen de top vijf komt in elke stuurgroep (de managers die het project bewaken) langs, en de eigenaar vertelt wat er sindsdien gebeurd is.\n\nRisico’s die uitkomen worden issues: problemen die nu spelen en aangepakt moeten worden, niet alleen gevolgd. Voeg nieuwe risico’s toe zodra je ze hoort, vaak bij het koffieapparaat.',
+          ],
+          why: [
+            'Een lijst zonder vast moment om hem te bekijken, raakt ongemerkt verouderd. Door elke keer maar vijf risico’s en hun eigenaren te bespreken, kost het weinig tijd en blijft de lijst actueel.',
+          ],
+          simpler: [
+            'Denk aan een plantje op je bureau. Giet je het elke week een beetje, dan leeft het. Zet je het na de eerste dag in de kast, dan is het binnen een maand dood.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'premortem',
+          title: 'De pre-mortem',
+          teach: [
+            'De pre-mortem, beschreven door Gary Klein in 2007: “Stel, het is over zes maanden en dit project is mislukt. Schrijf alleen op waarom.” Haal daarna per ronde één reden per persoon op.',
+            'Omdat het mislukken als feit wordt voorgesteld, noemen mensen dingen die ze anders niet zeggen: de sponsor vertrekt misschien, de nachtploeg accepteert het niet, de IT-aanpassing heeft geen budget. Klein haalt Mitchell, Russo en Pennington (1989) aan: volgens hem vergroot deze “prospective hindsight” (terugkijken vanuit een bedachte toekomst) het vermogen om de juiste redenen te noemen met 30%.',
+          ],
+          why: [
+            'Wie vraagt wat er mis kan gaan, krijgt voorzichtige antwoorden en zwijgt over wat gevoelig ligt. Een mislukking als feit maakt het gewoon om te zeggen wat je al dacht.',
+            'Terugkijken geeft de geest een concrete uitkomst om te verklaren, en dat levert meer en scherpere redenen op dan vooruitkijken naar iets vaags.',
+          ],
+          simpler: [
+            'Denk aan een vriend die vraagt: “Wat kan er misgaan met mijn bruiloft?” Je zegt voorzichtig “weinig”. Zegt hij: “De bruiloft is mislukt, waarom?”, dan noem je meteen het weer, de gasten en de muziek.',
+            'Denk aan een detective die het misdrijf al kent en terug redeneert. Dat gaat makkelijker dan voorspellen wat er zou kunnen gebeuren.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij de kick-off van een stilstandproject bij een bakkerij doe je een pre-mortem van 20 minuten met zes mensen. Redenen die boven komen: “onderhoud had nooit tijd door de zomerpiek” (drie mensen), “operators stopten na twee weken met stops registreren”, “de nieuwe manager blies het af”. De belangrijkste maak je tot regels in de risicolijst.\n\nZomerpiek: kans hoog, impact hoog, eigenaar de onderhoudsmanager, actie: analyse voor juni plannen en per monteur 4 uur per week reserveren. Registreren: eigenaar de ploegleider, actie: registreren met één tik op de lijnterminal (het scherm bij de lijn) voor week 3. Elke stuurgroep begint met deze vijf.',
+          },
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'people',
+          title: 'Gevoelige risico’s',
+          teach: [
+            'De mensenkant: sommige risico’s zijn gevoelig, zoals “de plantmanager gelooft er eigenlijk niet in”. Zet dat niet in een lijst die de plantmanager leest. Formuleer het als thema (“sponsorschap en zichtbare steun”) en bespreek het echte punt één op één met wie er iets aan kan doen.',
+            'Weet je niet hoe groot de kans is, zeg dat en plan een goedkope test. Scherpe vraag per toprisico: “Wat zien we als eerste als dit begint te gebeuren?”',
+          ],
+          why: [
+            'Staat een gevoelig punt letterlijk in een lijst die de betrokkene leest, dan verlies je zijn steun. Als thema blijft het risico zichtbaar zonder iemand aan te vallen.',
+            'Een test geeft een echt antwoord voor weinig geld, terwijl gissen een schijnzeker getal oplevert. De vraag naar het eerste teken maakt een risico opspoorbaar voordat het groot is.',
+          ],
+          simpler: [
+            'Denk aan een collega die jouw presentatie slecht vindt. Zet je dat in de groepsmail, dan krijg je ruzie. Je loopt liever even naar hem toe en vraagt rustig onder vier ogen wat hem stoort.',
+            'Denk aan een rookmelder: je weet niet of er brand komt, maar je test hem goedkoop. En je let op de eerste geur van rook, niet pas op de vlammen.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij de kick-off van een stilstandproject bij een bakkerij doe je een pre-mortem van 20 minuten met zes mensen. Redenen die boven komen: “onderhoud had nooit tijd door de zomerpiek” (drie mensen), “operators stopten na twee weken met stops registreren”, “de nieuwe manager blies het af”. De belangrijkste maak je tot regels in de risicolijst.\n\nZomerpiek: kans hoog, impact hoog, eigenaar de onderhoudsmanager, actie: analyse voor juni plannen en per monteur 4 uur per week reserveren. Registreren: eigenaar de ploegleider, actie: registreren met één tik op de lijnterminal (het scherm bij de lijn) voor week 3. Elke stuurgroep begint met deze vijf.',
-      },
       said: 'Wat je hoort in projecten: “De risicolijst? Staat ergens in de projectmap, denk ik.”',
       recall: [
         {
@@ -3151,6 +3237,57 @@ export default {
           ],
           answer: 'Als het mislukken een feit is, noemen mensen wat ze anders verzwijgen',
           why: 'Omdat het mislukken als feit wordt voorgesteld, noemen mensen dingen die ze anders niet zeggen, zoals een sponsor die misschien vertrekt; volgens Klein noemen ze zo 30% meer juiste redenen. Snelheid is bijzaak, kans en impact scoor je daarna, en een pre-mortem kijkt vooruit naar dit project, niet terug naar het vorige.',
+        },
+        {
+          q: 'Het risico: de machinedata van voor 2023 is misschien onbruikbaar. Welke acties zijn goede beheersmaatregelen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De data blijven monitoren tijdens het project',
+            'In week 1 een testexport doen en de uitkomst laten controleren',
+            'Het risico in de lijst zetten en erover praten in de stuurgroep',
+            'Een tweede bron vastleggen, zoals de logboeken van de ploegleiders',
+            'Een terugvalplan met handmatig noteren voor de eerste twee weken',
+          ],
+          answers: [
+            'In week 1 een testexport doen en de uitkomst laten controleren',
+            'Een tweede bron vastleggen, zoals de logboeken van de ploegleiders',
+            'Een terugvalplan met handmatig noteren voor de eerste twee weken',
+          ],
+          why: 'Een beheersmaatregel doet nu iets om het risico kleiner te maken: testen, een tweede bron, een terugval. “Monitoren” en “communiceren” veranderen niets aan de kans of de schade.',
+        },
+        {
+          q: 'Koppel elke term aan de goede uitleg.',
+          kind: 'match',
+          pairs: [
+            [
+              'Risico-eigenaar',
+              'Eén persoon die het risico in de gaten houdt en handelt',
+            ],
+            [
+              'Beheersmaatregel',
+              'Wat je nu doet om het risico kleiner te maken',
+            ],
+            [
+              'Issue',
+              'Een risico dat is uitgekomen en nu speelt',
+            ],
+            [
+              'Pre-mortem',
+              'Je stelt je voor dat het project is mislukt en schrijft op waarom',
+            ],
+          ],
+          why: 'De eigenaar is een persoon, de beheersmaatregel een actie nu, een issue is een uitgekomen risico en de pre-mortem is een sessie met terugkijken vanuit een bedachte mislukking.',
+        },
+        {
+          q: 'Risico A scoort 12 (kans 3, impact 4), risico B scoort 10 (kans 2, impact 5). Hoe ga je met dat verschil om?',
+          options: [
+            'Je ziet de score als sorteerhulp en bespreekt beide, want 12 is niet echt erger dan 10',
+            'Risico B valt af, want de score is lager en dus is het risico kleiner',
+            'Je rekent de scores om naar een percentage voordat je ze bespreekt',
+            'Je geeft risico A een eigenaar en laat risico B zonder eigenaar staan',
+          ],
+          answer: 'Je ziet de score als sorteerhulp en bespreekt beide, want 12 is niet echt erger dan 10',
+          why: 'Kans en impact zijn schattingen, dus twee punten verschil is ruis. Beide horen een eigenaar en een actie te krijgen.',
         },
       ],
       situation: {
@@ -3216,17 +3353,103 @@ export default {
           why: 'De sponsor wordt vaak genoemd maar zelden uitgeschreven: wat hij doet, binnen welke tijd hij beslist en hoe je hem bereikt. Daarom schrijf je die rol met hem samen op.',
         },
       ],
-      teach: [
-        'RACI is een tabel met rollen per resultaat (deliverable), met vier letters. In Nederland gebruik je gewoon de Engelse woorden.\n\nResponsible: wie het werk doet. Accountable: wie eigenaar is van het resultaat en zegt “dit is af”, precies één persoon. Consulted: wie vooraf input geeft, in gesprek. Informed: wie het achteraf hoort, eenrichtingsverkeer.\n\nTwee namen onder A betekent dat niemand eigenaar is. Tien namen die allemaal C zijn, betekent trage besluiten.',
-        'Eén eigenaar per resultaat, waar het kan van de kant van de klant. Jij kunt responsible zijn voor de analyse; de planningsmanager moet accountable zijn voor het nieuwe planningsproces, want hij moet het draaien als jij weg bent.\n\nWil de klant geen enkel resultaat bezitten, dan heb je een project waar ze naar kijken, niet een project dat ze doen. Dat is een rode vlag (red flag, een waarschuwingssignaal) om in week één te benoemen.',
-        'Maak de rol van de sponsor expliciet: de senior persoon bij de klant die het project steunt, beslist en obstakels opruimt. Schrijf het samen met hem op: zit elke vier weken de stuurgroep voor, beslist binnen een week over scopewijzigingen, ruimt obstakels op die jij escaleert, en legt de organisatie uit waarom dit ertoe doet.\n\nVraag: “Waar kan ik op je rekenen, en hoe bereik ik je als iets vastzit?”',
-        'Het RACI-gesprek brengt conflicten boven. Twee managers denken allebei dat zij over het ploegenrooster beslissen.\n\nLos het niet zelf op: “Ik zie hier twee namen staan. Wie beslist er als jullie het oneens zijn?” Komen ze er niet uit, dan gaat het naar de sponsor. Liever in week 2 ontdekken dan in week 12.',
-        'Bekende valkuilen: een RACI die de consultant alleen maakte en nooit besprak; te veel C’s, zodat elke keuze op een rondje meningen wacht; de tabel opgeborgen en vergeten.\n\nOver varianten verschillen experts. Sommigen voegen een S toe voor Support (RASCI); anderen gebruiken DACI, met een D voor de ene Driver en een A voor de Approver. De letters tellen minder dan het gesprek. Scherpe vraag: “Als dit misgaat, wiens telefoon gaat dan?”',
+      parts: [
+        {
+          id: 'letters',
+          title: 'De vier letters van RACI',
+          teach: [
+            'Bij een kabelfabriek verbeter je de wekelijkse productieplanning. Wie doet wat, en wie beslist? RACI is een tabel met rollen per resultaat (deliverable), met vier letters. In Nederland gebruik je gewoon de Engelse woorden.\n\nResponsible: wie het werk doet. Accountable: wie eigenaar is van het resultaat en zegt “dit is af”, precies één persoon. Consulted: wie vooraf input geeft, in gesprek. Informed: wie het achteraf hoort, eenrichtingsverkeer.',
+            'Twee namen onder A betekent dat niemand eigenaar is. Tien namen die allemaal C zijn, betekent trage besluiten.',
+          ],
+          why: [
+            'Bij werk dat meerdere mensen raakt, denkt ieder dat een ander beslist of het af is. Vaste letters per resultaat maken zichtbaar wie doet, wie beslist, wie meedenkt en wie het hoort.',
+            'Bij twee eigenaren kan elk van hen de ander laten beslissen. En wie bij elk besluit eerst tien mensen hoort, wacht op een rondje meningen.',
+          ],
+          simpler: [
+            'Denk aan een groepsreis. Eén iemand boekt (doet het werk), één is de reisleider die zegt “het staat vast” (eigenaar), een paar denken mee over de route, de rest hoort de planning. Zo is het duidelijk wie wat is.',
+            'Denk aan twee kapiteins op één schip: ze sturen elk een kant op en niemand voelt zich verantwoordelijk. En een bemanning die bij elke bocht stemt, raakt nooit aan de overkant.',
+          ],
+          ask: [
+            'r4',
+            'r5',
+          ],
+        },
+        {
+          id: 'owner',
+          title: 'Eén eigenaar, van de klant',
+          teach: [
+            'Eén eigenaar per resultaat, waar het kan van de kant van de klant. Jij kunt responsible zijn voor de analyse; de planningsmanager moet accountable zijn voor het nieuwe planningsproces, want hij moet het draaien als jij weg bent.',
+            'Wil de klant geen enkel resultaat bezitten, dan heb je een project waar ze naar kijken, niet een project dat ze doen. Dat is een rode vlag (red flag, een waarschuwingssignaal) om in week één te benoemen.',
+          ],
+          why: [
+            'Wie het resultaat bezit, zorgt dat het blijft draaien. Is de consultant eigenaar, dan stopt het zorgen als hij vertrekt en blijft er niets over.',
+            'Een klant die niets wil bezitten, laat het werk aan jou en zal het niet overnemen. Door dat in week één te zeggen, is er nog tijd om het te veranderen.',
+          ],
+          simpler: [
+            'Denk aan een tuinman die een border aanlegt maar niet bij de eigenaar blijft. Als de eigenaar zelf nooit water geeft, is de border na een maand dood. De tuin moet van de eigenaar zijn.',
+            'Denk aan een kind dat zegt “mama doet mijn huiswerk wel”. Op school valt het op. Bij een project zie je dat in week één aan wie niets wil bezitten.',
+          ],
+          ask: [
+            'r0',
+            'r1',
+          ],
+        },
+        {
+          id: 'sponsor',
+          title: 'De sponsor expliciet maken',
+          teach: [
+            'Maak de rol van de sponsor expliciet: de senior persoon bij de klant die het project steunt, beslist en obstakels opruimt. Schrijf het samen met hem op: zit elke vier weken de stuurgroep voor, beslist binnen een week over scopewijzigingen, ruimt obstakels op die jij escaleert, en legt de organisatie uit waarom dit ertoe doet.\n\nVraag: “Waar kan ik op je rekenen, en hoe bereik ik je als iets vastzit?”',
+          ],
+          why: [
+            'Een sponsor die alleen “formeel” sponsor is, is er niet als je hem nodig hebt. Concrete taken met een termijn, door hemzelf toegezegd, maken zijn rol controleerbaar.',
+          ],
+          simpler: [
+            'Denk aan een buurman die zegt “vraag maar als je hulp nodig hebt”. Dat is aardig, maar hij komt niet. Spreek je af: “zaterdag tien uur, jij houdt de ladder vast”, dan staat hij er.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Project om de wekelijkse productieplanning bij een kabelfabriek te verbeteren. Je maakt een eerste RACI voor vier resultaten.\n\nVoor “nieuw wekelijks planningsoverleg”: R de planner, A de operations manager, C de ploegleiders en verkoop, I de plantmanager. Voor “capaciteitsmodel” (een sheet met hoeveel uur elke machine per week kan maken): R jij, A de planner.\n\nDaarna zit je 30 minuten met de sponsor, de plantmanager, en spreek je vier dingen op papier af: hij zit elke vier weken de stuurgroep voor, beslist binnen een week over scope, opent het gesprek met verkoop als je daar vastloopt, en vertelt de ploegleiders in het maandoverleg waarom dit project ertoe doet.',
+          },
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'conflict',
+          title: 'Conflicten boven water halen',
+          teach: [
+            'Het RACI-gesprek brengt conflicten boven. Twee managers denken allebei dat zij over het ploegenrooster beslissen.\n\nLos het niet zelf op: “Ik zie hier twee namen staan. Wie beslist er als jullie het oneens zijn?” Komen ze er niet uit, dan gaat het naar de sponsor. Liever in week 2 ontdekken dan in week 12.',
+          ],
+          why: [
+            'Een onenigheid over wie beslist komt toch boven, alleen later en duurder, als er al werk op gebouwd is. Zelf kiezen neemt de beslissing van de klant over en wekt wrevel.',
+          ],
+          simpler: [
+            'Denk aan twee ouders die allebei denken dat zij bepalen hoe laat het kind naar bed gaat. Beter dat het aan de keukentafel blijkt dan midden in een ruzie op een vrijdagavond.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'pitfalls',
+          title: 'Valkuilen en varianten',
+          teach: [
+            'Bekende valkuilen: een RACI die de consultant alleen maakte en nooit besprak; te veel C’s, zodat elke keuze op een rondje meningen wacht; de tabel opgeborgen en vergeten.',
+            'Over varianten verschillen experts. Sommigen voegen een S toe voor Support (RASCI); anderen gebruiken DACI, met een D voor de ene Driver en een A voor de Approver. De letters tellen minder dan het gesprek. Scherpe vraag: “Als dit misgaat, wiens telefoon gaat dan?”',
+          ],
+          why: [
+            'Een tabel die niemand besprak, is van niemand en wordt niet gebruikt. Pas door het gesprek erover nemen de mensen de rol aan die er voor hen staat.',
+            'Elke variant lost een eigen probleem op, maar het doel blijft dat iedereen weet wie beslist en wie er gebeld wordt als het misgaat.',
+          ],
+          simpler: [
+            'Denk aan een brandoefening die alleen op papier bestaat. Als niemand de vluchtroute heeft doorgelopen, weet niemand de weg als het er echt op aankomt. Het gesprek erover is de oefening.',
+            'Denk aan een lijst met noodnummers op de koelkast. Of er nu drie of vier kolommen op staan, het gaat erom dat je weet wie je belt.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Project om de wekelijkse productieplanning bij een kabelfabrikant te verbeteren. Je maakt een eerste RACI voor vier resultaten.\n\nVoor “nieuw wekelijks planningsoverleg”: R de planner, A de operations manager, C de ploegleiders en verkoop, I de plantmanager. Voor “capaciteitsmodel” (een sheet met hoeveel uur elke machine per week kan maken): R jij, A de planner.\n\nDaarna zit je 30 minuten met de sponsor, de plantmanager, en spreek je vier dingen op papier af: hij zit elke vier weken de stuurgroep voor, beslist binnen een week over scope, opent het gesprek met verkoop als je daar vastloopt, en vertelt de ploegleiders in het maandoverleg waarom dit project ertoe doet.',
-      },
       said: 'Wat je hoort in projecten: “De sponsor? Formeel is dat de plantmanager, maar die heb ik sinds de kick-off niet meer gezien.”',
       recall: [
         {
@@ -3274,6 +3497,57 @@ export default {
           answer: 'Samen met hem opschrijven wat hij doet, zoals binnen een week beslissen over scope',
           close: 'Het team laten opschrijven wat de sponsor moet doen en dat aan hem voorleggen',
           why: 'Concrete taken met een termijn, samen met hem opgeschreven: dan is de rol controleerbaar en heeft hij er zelf ja tegen gezegd. Het team laten opschrijven wat het verwacht is ook goed en wint als je hem pas over weken spreekt, maar zonder zijn eigen toezegging blijft het een wens. Een rol uit de methode laten lezen is algemeen en vraagt hem niets toe te zeggen.',
+        },
+        {
+          q: 'Welke uitspraken over een RACI kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Wie onder R staat, beslist ook over het resultaat',
+            'Per resultaat staat één persoon onder A',
+            'Wie onder C staat, geeft vooraf input in een gesprek',
+            'De sponsor doet bij de resultaten het werk, onder R',
+            'Wie onder I staat, hoort het achteraf',
+          ],
+          answers: [
+            'Per resultaat staat één persoon onder A',
+            'Wie onder C staat, geeft vooraf input in een gesprek',
+            'Wie onder I staat, hoort het achteraf',
+          ],
+          why: 'A is precies één eigenaar, C denkt vooraf mee en I hoort het achteraf. R doet het werk, maar de beslissing over het resultaat ligt bij A.',
+        },
+        {
+          q: 'Koppel elke letter aan wat die persoon doet.',
+          kind: 'match',
+          pairs: [
+            [
+              'R',
+              'Doet het werk',
+            ],
+            [
+              'A',
+              'Is eigenaar en zegt “dit is af”',
+            ],
+            [
+              'C',
+              'Geeft vooraf input, in gesprek',
+            ],
+            [
+              'I',
+              'Hoort het achteraf',
+            ],
+          ],
+          why: 'R staat voor Responsible, A voor Accountable, C voor Consulted en I voor Informed.',
+        },
+        {
+          q: 'In je RACI staan bij een resultaat negen mensen onder C. Wat is het waarschijnlijke gevolg?',
+          options: [
+            'Elke keuze wacht op een rondje meningen, dus besluiten worden traag',
+            'Niemand is eigenaar van het resultaat, want C’s tellen als A',
+            'De sponsor moet het resultaat voortaan zelf maken',
+            'Het resultaat wordt sneller af, omdat meer mensen meedenken',
+          ],
+          answer: 'Elke keuze wacht op een rondje meningen, dus besluiten worden traag',
+          why: 'C’s geven vooraf input in een gesprek. Met negen C’s moet je eerst negen mensen horen voordat je kunt beslissen.',
         },
       ],
       situation: {
@@ -3343,19 +3617,108 @@ export default {
           why: 'Beschikbaarheid is zelden 40 uur: na overleg, storingen en gewoon werk blijven vaak 4 tot 8 uur over. Vraag het hem en plan met dat getal.',
         },
       ],
-      teach: [
-        'Een planning die klopt qua afhankelijkheden kan toch onuitvoerbaar zijn, omdat dezelfde mensen op te veel plekken tegelijk staan. Bij klanten is dat eerder regel dan uitzondering: de onderhoudsengineer, de planner en de ploegleider zitten in jouw project naast hun gewone werk.\n\nDaarom kijk je naast de tijdlijn ook naar de belasting per persoon of rol, week voor week.',
-        'Een resourcehistogram (resource histogram) is een staafdiagram met per week de geplande uren van een persoon of rol, met een lijn voor wat hij beschikbaar is. Staven boven de lijn zijn overbelasting (overallocation): meer werk gepland dan er uren zijn.\n\nBeschikbaarheid is zelden 40 uur per week. Na overleg, storingen en gewoon werk houdt een ploegleider voor het project vaak maar 4 tot 8 uur over. Vraag het, en reken met dat getal.',
-        'Resource leveling verschuift taken tot niemand meer overbelast is, ook als de einddatum daardoor later wordt. Het kritieke pad kan veranderen: een taak die op dezelfde engineer moet wachten, wordt ineens kritiek.\n\nResource smoothing is milder: je schuift alleen binnen de speling, zodat pieken afvlakken zonder dat de einddatum verandert. Lukt dat niet, dan moet je kiezen: later klaar, meer mensen, of minder werk.',
-        'Let op schaarse specialisten. Eén PLC-programmeur (die de besturing van machines programmeert) of één data-analist in drie projecten bepaalt vaak de doorlooptijd van alle drie. Schakelen kost bovendien tijd: Gerald Weinberg (1992) schatte als vuistregel dat iemand met twee projecten zo’n 20% verliest aan het wisselen.\n\nPlan zulke mensen in blokken, en spreek met hun leidinggevende af wanneer ze van jou zijn.',
-        'Experts verschillen over hoe nauwkeurig dit moet. Uren per persoon per week voelt precies, maar is vaak schijnzekerheid; een grove check per rol per maand vangt de grote botsingen ook.\n\nDe echte afspraak maak je met de lijnmanager, niet alleen met de medewerker: die zegt makkelijk ja. Scherpe vraag: “Wat laat hij liggen in de weken dat hij voor het project werkt?”',
+      parts: [
+        {
+          id: 'why',
+          title: 'Een planning die niet uitvoerbaar is',
+          teach: [
+            'Een planning die klopt qua afhankelijkheden kan toch onuitvoerbaar zijn, omdat dezelfde mensen op te veel plekken tegelijk staan. Bij klanten is dat eerder regel dan uitzondering: de onderhoudsengineer, de planner en de ploegleider zitten in jouw project naast hun gewone werk.\n\nDaarom kijk je naast de tijdlijn ook naar de belasting per persoon of rol, week voor week.',
+          ],
+          why: [
+            'De volgorde van taken zegt niets over wie ze uitvoert. Heeft één persoon twee taken in dezelfde week, dan kan hij ze niet allebei doen en schuift er iets op.',
+          ],
+          simpler: [
+            'Denk aan een dinerplanning waarin elk gerecht op tijd klaar komt, maar één kok alles tegelijk moet roeren. Op papier klopt de volgorde, in de keuken lukt het niet.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
+        {
+          id: 'histogram',
+          title: 'Het resourcehistogram',
+          teach: [
+            'Een resourcehistogram (resource histogram) is een staafdiagram met per week de geplande uren van een persoon of rol, met een lijn voor wat hij beschikbaar is. Staven boven de lijn zijn overbelasting (overallocation): meer werk gepland dan er uren zijn.',
+            'Beschikbaarheid is zelden 40 uur per week. Na overleg, storingen en gewoon werk houdt een ploegleider voor het project vaak maar 4 tot 8 uur over. Vraag het, en reken met dat getal.',
+          ],
+          why: [
+            'Een staaf boven de lijn laat in één blik zien in welke week iemand te veel heeft. Zonder dat beeld merk je het pas als het werk vertraagd is.',
+            'Het contract zegt hoeveel uur iemand werkt, niet hoeveel hij vrij heeft voor jouw project. Plan je op de volle week, dan plan je uren die er niet zijn.',
+          ],
+          simpler: [
+            'Denk aan een emmer onder een kraan met een streep voor “vol”. Komt het water boven de streep, dan loopt de emmer over. Het histogram is die streep voor iemands week.',
+            'Denk aan een abonnement van “onbeperkt” internet dat in de praktijk traag wordt. Wat op papier staat, is niet wat je echt krijgt; vraag naar wat er werkelijk over is.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'leveling',
+          title: 'Leveling en smoothing',
+          teach: [
+            'Resource leveling verschuift taken tot niemand meer overbelast is, ook als de einddatum daardoor later wordt. Het kritieke pad kan veranderen: een taak die op dezelfde engineer moet wachten, wordt ineens kritiek.',
+            'Resource smoothing is milder: je schuift alleen binnen de speling, zodat pieken afvlakken zonder dat de einddatum verandert. Lukt dat niet, dan moet je kiezen: later klaar, meer mensen, of minder werk.',
+          ],
+          why: [
+            'Wie overbelast is, kan niet twee dingen tegelijk. Schuiven tot er ruimte is, lost dat op, maar het werk dat na de verschoven taak komt, schuift mee.',
+            'Speling is tijd die een taak mag opschuiven zonder iets te vertragen. Blijf je daarbinnen, dan verandert er niets aan de einddatum; zonder speling kost elke verschuiving tijd, mensen of inhoud.',
+          ],
+          simpler: [
+            'Denk aan een drukke agenda. Je verplaatst een afspraak naar een rustiger dag: dat kan als er geen deadline is. Moet alles voor vrijdag klaar, dan blijft alleen kiezen over: later, hulp of minder.',
+            'Denk aan het verspreiden van een klus over drie avonden in plaats van één. De avond ervoor is minder druk, maar de klus is nog steeds op tijd klaar zolang je ruimte hebt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een metaalbewerker heeft de onderhoudsengineer 8 uur per week voor jouw project. Gepland: een SMED-video-analyse (een omstelling filmen en stap voor stap uitpluizen), 16 uur, verdeeld over week 3 en 4; en een storingsanalyse van 12 uur in week 4, met 2 weken totale speling. Het histogram toont week 3: 8 uur, week 4: 20 uur.',
+            ask: 'Hoe los je de overbelasting op zonder dat de einddatum schuift?',
+            reveal: 'Week 4 is 20 − 8 = 12 uur te veel. De storingsanalyse heeft 2 weken speling, dus met resource smoothing schuif je haar naar week 5 en 6, 6 uur per week. Dan is week 4 8 uur, week 5 en 6 elk 6 uur: niemand boven de 8, einddatum gelijk.\n\nJe bevestigt het met zijn leidinggevende, want in die weken moet hij ook echt vrij zijn.',
+          },
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'scarce',
+          title: 'Schaarse specialisten',
+          teach: [
+            'Let op schaarse specialisten. Eén PLC-programmeur (die de besturing van machines programmeert) of één data-analist in drie projecten bepaalt vaak de doorlooptijd van alle drie. Schakelen kost bovendien tijd: Gerald Weinberg (1992) schatte als vuistregel dat iemand met twee projecten zo’n 20% verliest aan het wisselen.',
+            'Plan zulke mensen in blokken, en spreek met hun leidinggevende af wanneer ze van jou zijn.',
+          ],
+          why: [
+            'Wat iedereen nodig heeft, maar niemand anders kan, wordt de wachtrij van alle projecten. Bovendien kost het omschakelen tussen projecten tijd waarin niets af komt.',
+            'Een aaneengesloten blok laat iemand doorwerken zonder te wisselen, en alleen de leidinggevende kan echt zeggen wat er in die weken blijft liggen.',
+          ],
+          simpler: [
+            'Denk aan één loodgieter voor drie huizen in dezelfde straat. Elke keer dat hij heen en weer rijdt, gaat er tijd verloren, en alle drie wachten op hem. Liever een hele ochtend bij één huis.',
+            'Denk aan een kok die bij een restaurant is uitgeleend. De kok zegt makkelijk ja, maar de chef bepaalt of het keukenteam hem kan missen. Zijn akkoord telt.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'enough',
+          title: 'Hoe precies moet het?',
+          teach: [
+            'Experts verschillen over hoe nauwkeurig dit moet. Uren per persoon per week voelt precies, maar is vaak schijnzekerheid; een grove check per rol per maand vangt de grote botsingen ook.',
+            'De echte afspraak maak je met de lijnmanager, niet alleen met de medewerker: die zegt makkelijk ja. Scherpe vraag: “Wat laat hij liggen in de weken dat hij voor het project werkt?”',
+          ],
+          why: [
+            'Schattingen van uren per week zijn zelf onzeker, dus het getal lijkt nauwkeuriger dan het is. Een grove check zoekt alleen de grote botsingen en kost veel minder moeite.',
+            'Een medewerker wil graag helpen en zegt ja. Wat hij daarvoor laat liggen, bepaalt zijn manager, dus alleen daar kun je afspreken dat de tijd echt vrij is.',
+          ],
+          simpler: [
+            'Denk aan het inplannen van een verjaardagsfeest. Een rooster per kwartier voor elke gast is overdreven; één controle of er geen twee grote dingen op dezelfde middag vallen, is genoeg.',
+            'Denk aan een logé die zegt “ik help graag met verhuizen”. Of hij echt kan, hangt af van zijn baas; vraag dus aan de baas of hij op zaterdag vrij is.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een metaalbewerker heeft de onderhoudsengineer 8 uur per week voor jouw project. Gepland: een SMED-video-analyse (een omstelling filmen en stap voor stap uitpluizen), 16 uur, verdeeld over week 3 en 4; en een storingsanalyse van 12 uur in week 4, met 2 weken totale speling. Het histogram toont week 3: 8 uur, week 4: 20 uur.',
-        ask: 'Hoe los je de overbelasting op zonder dat de einddatum schuift?',
-        reveal: 'Week 4 is 20 − 8 = 12 uur te veel. De storingsanalyse heeft 2 weken speling, dus met resource smoothing schuif je haar naar week 5 en 6, 6 uur per week. Dan is week 4 8 uur, week 5 en 6 elk 6 uur: niemand boven de 8, einddatum gelijk.\n\nJe bevestigt het met zijn leidinggevende, want in die weken moet hij ook echt vrij zijn.',
-      },
       said: 'Wat je hoort in projecten: “Kees doet het wel even. Kees doet alles even.”',
       recall: [
         {
@@ -3378,12 +3741,15 @@ export default {
           why: 'Smoothing schuift binnen de speling, dus de pieken vlakken af zonder dat de einddatum verandert. Leveling mag het eind laten schuiven, en dat is hier uitgesloten; extra mensen kosten geld en inwerktijd. Overwerk met de engineer zelf afspreken gaat langs zijn lijnmanager heen en lost de piek in de planning niet op.',
         },
         {
-          q: 'Een engineer van 40 uur per week werkt aan twee projecten. Met Weinbergs vuistregel van zo’n 20% verlies door schakelen: hoeveel uur per week blijft er over voor echt werk?',
-          number: 32,
-          tolerance: 0.5,
-          unit: 'uur',
+          q: 'Een engineer van 40 uur per week werkt aan twee projecten. Met Weinbergs vuistregel van zo’n 20% verlies door schakelen: hoeveel uur per week blijft er voor echt werk?',
+          options: [
+            '32 uur',
+            '20 uur',
+            '8 uur',
+            '16 uur',
+          ],
+          answer: '32 uur',
           why: '20% van 40 uur gaat aan schakelen: 40 − 8 = 32 uur. Daarna moet je dat nog over twee projecten verdelen.',
-          hint: 'Haal 20% van zijn week af.',
         },
         {
           q: 'Je hebt een schaarse PLC-programmeur zes weken nodig en hij zegt direct ja. Met wie maak je de echte afspraak over zijn tijd?',
@@ -3395,6 +3761,57 @@ export default {
           ],
           answer: 'Met zijn lijnmanager, die beslist wat er blijft liggen',
           why: 'De medewerker zegt makkelijk ja; de lijnmanager bepaalt wat er in die weken blijft liggen. Zonder zijn akkoord is de afspraak niets waard.',
+        },
+        {
+          q: 'Welke uitspraken over resource leveling en smoothing kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Smoothing verschuift taken binnen hun speling',
+            'Leveling laat het kritieke pad zoals het is',
+            'Leveling kan de einddatum later maken',
+            'Een taak die op dezelfde engineer wacht, kan kritiek worden',
+            'Smoothing lost een overbelasting zonder speling meestal op',
+          ],
+          answers: [
+            'Smoothing verschuift taken binnen hun speling',
+            'Leveling kan de einddatum later maken',
+            'Een taak die op dezelfde engineer wacht, kan kritiek worden',
+          ],
+          why: 'Smoothing blijft binnen de speling; leveling schuift tot niemand overbelast is en kan zo de einddatum en het kritieke pad veranderen. Zonder speling lost smoothing niets op.',
+        },
+        {
+          q: 'Koppel elke term aan de goede uitleg.',
+          kind: 'match',
+          pairs: [
+            [
+              'Resourcehistogram',
+              'Staafdiagram met per week de geplande uren van een persoon of rol',
+            ],
+            [
+              'Overbelasting',
+              'Meer werk gepland dan er uren beschikbaar zijn',
+            ],
+            [
+              'Beschikbaarheid',
+              'De uren die iemand echt voor het project kan besteden',
+            ],
+            [
+              'Resource leveling',
+              'Taken verschuiven tot niemand overbelast is, ook als het eind later komt',
+            ],
+          ],
+          why: 'Het histogram toont de belasting, overbelasting is het tekort aan uren, beschikbaarheid is wat er echt over is, en leveling is de oplossing door te schuiven.',
+        },
+        {
+          q: 'Je planning klopt qua afhankelijkheden, maar de uitvoering loopt toch vast. Wat is de meest waarschijnlijke oorzaak?',
+          options: [
+            'Dezelfde mensen staan in dezelfde weken op te veel plekken tegelijk',
+            'De taken zijn te kort geschat, dus de buffer is op',
+            'Het kritieke pad is niet in de planning getekend',
+            'De sponsor heeft de einddatum niet bevestigd',
+          ],
+          answer: 'Dezelfde mensen staan in dezelfde weken op te veel plekken tegelijk',
+          why: 'Afhankelijkheden zeggen niets over wie het werk doet. Heeft één persoon in dezelfde week te veel taken, dan kan het niet allemaal, hoe goed de volgorde ook is.',
         },
       ],
       situation: {
@@ -3460,19 +3877,109 @@ export default {
           why: 'Verwachte waarde is kans maal impact: 0,25 × 40.000 = € 10.000. Je raakt dat bedrag niet echt kwijt; het is een maat om risico’s te vergelijken en een reserve te bepalen.',
         },
       ],
-      teach: [
-        'In de basisles scoorde je kans en impact van 1 tot 5. Op expertniveau druk je de impact uit in geld of tijd. De verwachte waarde (expected monetary value, EMV) is kans maal impact: 20% kans op € 50.000 schade is een verwachte waarde van € 10.000.\n\nDat bedrag raak je niet echt kwijt: het risico gebeurt of het gebeurt niet. Het is een maat om risico’s te vergelijken en een reserve te bepalen.',
-        'Per risico kies je een risicorespons (risk response). Voor bedreigingen noemt de PMBOK Guide van PMI (6e editie, 2017) er vijf: vermijden (het plan zo veranderen dat het risico verdwijnt), overdragen (bijvoorbeeld via een contract of verzekering), verminderen, accepteren en escaleren.\n\nEscaleren betekent dat het risico buiten jouw bevoegdheid valt en naar de sponsor of het programma gaat, omdat alleen zij er iets aan kunnen doen.',
-        'Een positief risico (opportunity) is een onzekerheid die het project kan helpen: de leverancier levert misschien eerder, een tweede lijn kan meeliften. De PMBOK geeft daar eigen responsen voor: escaleren, benutten, delen, vergroten en accepteren.\n\nWie alleen bedreigingen bespreekt, mist de helft. Vraag in de risicosessie ook: “Wat zou er onverwacht mee kunnen zitten, en hoe vergroten we die kans?”',
-        'De risicoreserve (contingency reserve) is tijd of geld voor bekende risico’s die je accepteert. Een gangbare manier om haar te bepalen: tel de verwachte waarden van de geaccepteerde risico’s op.\n\nDe risicoreserve hoort bij het project; de managementreserve uit de les over buffers is voor onbekende risico’s en valt onder de sponsor. Houd ze apart, anders weet niemand meer waar de marge voor was.',
-        'Experts verschillen over hoe ver je moet rekenen. Kansen en impacts zijn vaak gissingen, en een precieze EMV wekt schijnzekerheid. Bij grote projecten rekent men kosten en planning samen door met een simulatie.\n\nEen werkbare middenweg: alleen de top vijf in geld uitdrukken en de rest kwalitatief houden. Scherpe vraag aan de sponsor: “Welk bedrag aan risico wil je dragen voordat je het wilt weten?”',
+      parts: [
+        {
+          id: 'emv',
+          title: 'Verwachte waarde in geld',
+          teach: [
+            'Een score van 1 tot 5 zegt niet hoeveel geld je opzij moet zetten. Daarom druk je de impact uit in geld of tijd. De verwachte waarde (expected monetary value, EMV) is kans maal impact: 20% kans op € 50.000 schade is een verwachte waarde van € 10.000.\n\nDat bedrag raak je niet echt kwijt: het risico gebeurt of het gebeurt niet. Het is een maat om risico’s te vergelijken en een reserve te bepalen.',
+          ],
+          why: [
+            'Een kleine kans op een groot bedrag kan evenveel wegen als een grote kans op een klein bedrag. Door beide in geld te zetten, kun je ze naast elkaar leggen.',
+          ],
+          simpler: [
+            'Denk aan een lot waarmee je met één kans op tien honderd euro wint. Je krijgt nooit precies tien euro, maar gemiddeld over veel trekkingen is dat wat het lot waard is. Zo vergelijk je loten.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'respons',
+          title: 'Vijf responsen op bedreigingen',
+          teach: [
+            'Per risico kies je een risicorespons (risk response). Voor bedreigingen noemt de PMBOK Guide van PMI (6e editie, 2017) er vijf: vermijden (het plan zo veranderen dat het risico verdwijnt), overdragen (bijvoorbeeld via een contract of verzekering), verminderen, accepteren en escaleren.',
+            'Escaleren betekent dat het risico buiten jouw bevoegdheid valt en naar de sponsor of het programma gaat, omdat alleen zij er iets aan kunnen doen.',
+          ],
+          why: [
+            'Elke respons werkt op een ander punt: de kans wegnemen, de schade bij een ander leggen, kans of schade kleiner maken, of het dragen. Welke past, hangt af van wat jij kunt beïnvloeden.',
+            'Wat buiten jouw bevoegdheid valt, kun jij niet oplossen. Alleen wie wel macht heeft, kan er iets aan doen, dus moet het risico daar terechtkomen.',
+          ],
+          simpler: [
+            'Denk aan regen op je picknickdag. Je kunt de dag verzetten (vermijden), een verzekering of tent van de organisator nemen (overdragen), een paraplu meenemen (verminderen), of nat worden (accepteren).',
+            'Denk aan een lekkende gemeenschappelijke dakgoot. Jij kunt hem niet repareren; alleen de vereniging van eigenaren kan dat. Je meldt het daar: dat is escaleren.',
+          ],
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'positive',
+          title: 'Positieve risico’s',
+          teach: [
+            'Een positief risico (opportunity) is een onzekerheid die het project kan helpen: de leverancier levert misschien eerder, een tweede lijn kan meeliften. De PMBOK geeft daar eigen responsen voor: escaleren, benutten, delen, vergroten en accepteren.',
+            'Wie alleen bedreigingen bespreekt, mist de helft. Vraag in de risicosessie ook: “Wat zou er onverwacht mee kunnen zitten, en hoe vergroten we die kans?”',
+          ],
+          why: [
+            'Een meevaller wordt alleen benut als iemand hem ziet en er iets mee doet. Zonder aandacht gaat hij ongemerkt voorbij.',
+            'De vraag naar wat mee kan zitten dwingt het team ook die kant te onderzoeken, die bij “wat kan misgaan” snel vergeten wordt.',
+          ],
+          simpler: [
+            'Denk aan een boer die bij het weerbericht alleen kijkt naar storm. Als er ook een warme week aankomt, kan hij eerder oogsten. Wie alleen op gevaar let, mist de kans.',
+            'Denk aan een kapitein die niet alleen op zandbanken let, maar ook op een gunstige wind. Wie gericht naar gunstige wind zoekt, vaart sneller dan wie hem laat voorbijgaan.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
+        {
+          id: 'reserve',
+          title: 'De risicoreserve',
+          teach: [
+            'De risicoreserve (contingency reserve) is tijd of geld voor bekende risico’s die je accepteert. Een gangbare manier om haar te bepalen: tel de verwachte waarden van de geaccepteerde risico’s op.',
+            'De risicoreserve hoort bij het project. Daarnaast is er de managementreserve (management reserve): een apart bedrag voor onbekende risico’s dat de sponsor beheert. Houd ze apart, anders weet niemand meer waar de marge voor was.',
+          ],
+          why: [
+            'Voor een risico dat je kent, kun je kans en impact schatten en dus een bedrag bepalen. Voor wat je niet kent, kan dat niet, daarom hoort die reserve ergens anders.',
+            'Loopt alles door één pot, dan wordt de marge stilletjes opgemaakt voor van alles. Gescheiden potten laten zien welk soort tegenvaller het geld kostte.',
+          ],
+          simpler: [
+            'Denk aan het huishoudboekje: een potje voor de vaste, bekende kosten zoals een jaarlijkse APK, en een apart potje voor wat niemand kan voorspellen. Door elk een eigen doel te geven, weet je waar het geld naartoe ging.',
+            'Denk aan twee bakjes in de keuken met geld: één voor de bekende boodschappen, één voor de onverwachte uitgaven. Zit alles in één bakje, dan weet niemand waarom het leeg is.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een zuivelfabriek accepteer je drie risico’s in je SMED-project. De leverancier van snelspanners (klemmen waarmee je een formaatdeel snel wisselt) levert te laat: 30% kans, € 20.000 extra kosten. De nachtploeg haakt af en je moet opnieuw trainen: 10% kans, € 40.000. Een storing tijdens de proefweek: 50% kans, € 8.000.',
+            ask: 'Hoe groot is de risicoreserve volgens de verwachte waarden, en welk risico zou je liever verminderen of overdragen dan accepteren?',
+            reveal: '0,3 × 20.000 = € 6.000; 0,1 × 40.000 = € 4.000; 0,5 × 8.000 = € 4.000; samen € 14.000 risicoreserve.\n\nDe nachtploeg heeft de laagste kans maar de hoogste impact, en is goedkoop te verminderen: betrek twee operators van de nachtploeg bij het ontwerp. De leverancier kun je overdragen of verminderen: een boeteclausule, of een tweede leverancier achter de hand.',
+          },
+          ask: [
+            'r2',
+            'r3',
+            'r5',
+          ],
+        },
+        {
+          id: 'enough',
+          title: 'Hoe ver reken je?',
+          teach: [
+            'Experts verschillen over hoe ver je moet rekenen. Kansen en impacts zijn vaak gissingen, en een precieze EMV wekt schijnzekerheid. Bij grote projecten rekent men kosten en planning samen door met een simulatie.',
+            'Een werkbare middenweg: alleen de top vijf in geld uitdrukken en de rest kwalitatief houden. Scherpe vraag aan de sponsor: “Welk bedrag aan risico wil je dragen voordat je het wilt weten?”',
+          ],
+          why: [
+            'Een getal met twee cijfers achter de komma suggereert meer zekerheid dan een gok kan geven. Daarom loont het alleen rekenen waar het geld echt uitmaakt.',
+            'Een grens in euro’s van de sponsor geeft je een regel: boven dat bedrag meld je het, eronder beslis je zelf.',
+          ],
+          simpler: [
+            'Denk aan een boodschappenbudget. Je telt de duurste vijf posten precies op en rondt de rest af. Wie elke prijs van een paar cent bijhoudt, is vooral druk met rekenen.',
+            'Denk aan een kind dat vraagt hoeveel zakgeld het zelf mag uitgeven zonder te vragen. Zodra je een bedrag noemt, weet het wanneer het moet melden.',
+          ],
+          ask: [
+            'r7',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een zuivelfabriek accepteer je drie risico’s in je SMED-project. De leverancier van snelspanners (klemmen waarmee je een formaatdeel snel wisselt) levert te laat: 30% kans, € 20.000 extra kosten. De nachtploeg haakt af en je moet opnieuw trainen: 10% kans, € 40.000. Een storing tijdens de proefweek: 50% kans, € 8.000.',
-        ask: 'Hoe groot is de risicoreserve volgens de verwachte waarden, en welk risico zou je liever verminderen of overdragen dan accepteren?',
-        reveal: '0,3 × 20.000 = € 6.000; 0,1 × 40.000 = € 4.000; 0,5 × 8.000 = € 4.000; samen € 14.000 risicoreserve.\n\nDe nachtploeg heeft de laagste kans maar de hoogste impact, en is goedkoop te verminderen: betrek twee operators van de nachtploeg bij het ontwerp. De leverancier kun je overdragen of verminderen: een boeteclausule, of een tweede leverancier achter de hand.',
-      },
       said: 'Wat je hoort in projecten: “De risico’s hebben we in kaart, alles staat op oranje.” Wat kost oranje?',
       recall: [
         {
@@ -3495,12 +4002,15 @@ export default {
           why: 'Escaleren is voor een risico buiten je bevoegdheid, waar alleen de sponsor of het programma iets aan kan doen. De andere risico’s kun je zelf beheersen; een hoge score alleen is geen reden om te escaleren.',
         },
         {
-          q: 'Je accepteert drie risico’s: 30% kans op € 20.000 extra kosten, 10% kans op € 25.000 en 50% kans op € 5.000. Hoe groot maak je de risicoreserve volgens de verwachte waarden, in euro?',
-          number: 11000,
-          tolerance: 1,
-          unit: '€',
-          why: '0,3 × 20.000 = 6.000; 0,1 × 25.000 = 2.500; 0,5 × 5.000 = 2.500; samen € 11.000.',
-          hint: 'Bereken per risico kans maal impact en tel op.',
+          q: 'Je accepteert drie risico’s: 30% kans op € 20.000 extra kosten, 10% kans op € 25.000 en 50% kans op € 5.000. Hoe groot maak je de risicoreserve volgens de verwachte waarden?',
+          options: [
+            '€ 11.000',
+            '€ 50.000',
+            '€ 5.500',
+            '€ 25.000',
+          ],
+          answer: '€ 11.000',
+          why: '0,3 × 20.000 = 6.000; 0,1 × 25.000 = 2.500; 0,5 × 5.000 = 2.500; samen € 11.000. De bedragen zonder kans bij elkaar tellen (50.000) overdrijft de reserve.',
         },
         {
           q: 'De sponsor vraagt: “Kan ik de risicoreserve van het project gebruiken voor onverwachte kosten die we nu niet kennen?” Wat zeg je?',
@@ -3512,6 +4022,68 @@ export default {
           ],
           answer: 'Nee: die dekt bekende risico’s; het onvoorziene is de managementreserve van de sponsor',
           why: 'De risicoreserve is voor bekende, geaccepteerde risico’s en hoort bij het project; het onvoorziene valt onder de managementreserve, die de sponsor beheert. Houd ze apart, anders weet niemand meer waar de marge voor was.',
+        },
+        {
+          q: 'Koppel elke respons aan de situatie waarin die past.',
+          kind: 'match',
+          pairs: [
+            [
+              'Vermijden',
+              'Je verandert het plan zodat het risico verdwijnt',
+            ],
+            [
+              'Overdragen',
+              'Een boeteclausule in het contract met de leverancier',
+            ],
+            [
+              'Verminderen',
+              'Twee operators van de nachtploeg meedenken in het ontwerp',
+            ],
+            [
+              'Escaleren',
+              'De toegang hangt van een bestuursbesluit van de klant af',
+            ],
+          ],
+          why: 'Vermijden haalt het risico uit het plan, overdragen legt het via een contract bij een ander, verminderen maakt het kleiner en escaleren is voor wat alleen de sponsor of het programma kan oplossen.',
+        },
+        {
+          q: 'Welke uitspraken over de risicoreserve van een project kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De risicoreserve is voor bekende risico’s die je accepteert',
+            'De managementreserve staat onder het beheer van de projectleider',
+            'Je bepaalt de reserve door verwachte waarden op te tellen',
+            'De risicoreserve is een deel van het project',
+            'De reserve voor onbekende risico’s en die voor bekende zet je in één pot',
+          ],
+          answers: [
+            'De risicoreserve is voor bekende risico’s die je accepteert',
+            'Je bepaalt de reserve door verwachte waarden op te tellen',
+            'De risicoreserve is een deel van het project',
+          ],
+          why: 'De risicoreserve is voor bekende, geaccepteerde risico’s, volgt uit de som van de verwachte waarden en hoort bij het project. De managementreserve beheert de sponsor, en de twee houd je apart.',
+        },
+        {
+          q: 'In de risicosessie noemt iemand dat de leverancier misschien een week eerder levert. Wat is de beste reactie?',
+          options: [
+            'Het als positief risico opschrijven en vragen hoe je die kans groter maakt',
+            'Het voorlopig negeren, want de leverancier heeft geen datum bevestigd',
+            'Het als bedreiging voor de planning van de nachtploeg noteren',
+            'Het bespreken zodra de leverancier daadwerkelijk eerder levert',
+          ],
+          answer: 'Het als positief risico opschrijven en vragen hoe je die kans groter maakt',
+          why: 'Een positief risico is een onzekerheid die het project kan helpen. Je geeft het een respons, zoals benutten of vergroten, in plaats van het te laten gebeuren.',
+        },
+        {
+          q: 'Voor een groot project vraagt de sponsor om op elk risico een nauwkeurige EMV. Wat is een werkbare middenweg?',
+          options: [
+            'Alleen de top vijf in geld uitdrukken en de rest kwalitatief houden',
+            'Alle risico’s tot op de euro uitrekenen, anders is de lijst niet bruikbaar',
+            'Geen enkel risico in geld uitdrukken, want de kansen zijn gissingen',
+            'Elk risico met een score onder de 10 uit de lijst schrappen',
+          ],
+          answer: 'Alleen de top vijf in geld uitdrukken en de rest kwalitatief houden',
+          why: 'Kansen en impacts zijn vaak gissingen, dus een precieze EMV wekt schijnzekerheid. Rekenen waar het geld echt uitmaakt, houdt het werk beperkt en het beeld eerlijk.',
         },
       ],
       situation: {
