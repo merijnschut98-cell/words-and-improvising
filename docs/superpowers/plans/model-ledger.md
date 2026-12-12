@@ -519,3 +519,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Review: eng.transformers.principle fix | sonnet | 24 | 4 min | 137k | sound; spoken sums in s7 and s9 removed, s4 repeat reworded, s5 sentence split |
 | 2026-12-12 | Render: eng.transformers.principle | sonnet | 15 | 18 min | 102k | guards pass, no sentence changed; uploaded, bytes verified; render-pending now empty |
 | 2026-12-12 | Clarity standard + rewrite eng.gridbasics topic power | opus | 63 | 17 min | 284k | done: standard, dangling-ref validator rule, 3 of 4 lessons rewritten (load film-frozen) |
+| 2026-12-12 | Review clarity standard + power topic | sonnet | 14 | - | - | ready; fixed typo, grammar, an order step, rule 1 and rule 6 slips (ae2b731) |
