@@ -31,12 +31,12 @@ test('checkWhy: a part with teach blocks needs a why of the same length', () => 
   assert.deepEqual(errsOf({ id: 'e', title: 'T', example: { kind: 'worked', text: 'x' }, ask: ['r0'] }), [], 'an example-only part needs no why');
 });
 
-test('checkWhy: 6 to 25 words, at most two sentences, a full stop', () => {
+test('checkWhy: 6 to 40 words, at most three sentences, a full stop', () => {
   assert.match(errsOf(part({ why: ['Te kort.'] })).join(), /why 0 has 2 words/);
-  assert.match(errsOf(part({ why: [`${W(26)}.`] })).join(), /why 0 has 26 words/);
-  assert.deepEqual(errsOf(part({ why: [`${W(25)}.`] })), []);
+  assert.match(errsOf(part({ why: [`${W(41)}.`] })).join(), /why 0 has 41 words/);
+  assert.deepEqual(errsOf(part({ why: [`${W(40)}.`] })), []);
   assert.deepEqual(errsOf(part({ why: [`${W(6)}.`] })), []);
-  assert.match(errsOf(part({ why: ['Een zin hier. Twee zin hier. Drie zin hier erbij.'] })).join(), /sentences \(at most 2\)/);
+  assert.match(errsOf(part({ why: ['Een zin hier. Twee zin hier. Drie zin hier. Vier zin hier erbij.'] })).join(), /sentences \(at most 3\)/);
   assert.match(errsOf(part({ why: [W(8)] })).join(), /end with/);
   assert.match(errsOf(part({ why: [''] })).join(), /why 0/);
   assert.deepEqual(errsOf(part({ why: ['Waarom zou je dit willen weten van een kabel?'] })), [], 'a question mark ends it too');
