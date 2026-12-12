@@ -853,44 +853,148 @@ export default {
     {
       id: 'pm.approach.families',
       gist: 'Vier methodefamilies en een mengvorm; DMAIC is een projectstructuur voor elke verbetering, niet alleen voor Six Sigma.',
-      pictures: [{ id: 'pm.approach.families.map', after: 3, alt: 'Tabel met de vier methodefamilies en de mengvorm, elk met de bekende methoden die erbij horen.' }],
       title: 'De methodefamilies',
       pre: [
         {
           q: 'Een klant zegt: “Wij werken volgens PRINCE2.” Wat weet je daarmee over hoe het project verloopt?',
-          options: ['Dat het team werkt in sprints van twee weken met een review aan het eind', 'Dat de projectleiders een diploma in de methode hebben gehaald', 'Dat er een methode is, niet hoe strak die wordt gevolgd', 'Dat het project met DMAIC in vijf fasen wordt verbeterd'],
+          options: [
+            'Dat het team werkt in sprints van twee weken met een review aan het eind',
+            'Dat de projectleiders een diploma in de methode hebben gehaald',
+            'Dat er een methode is, niet hoe strak die wordt gevolgd',
+            'Dat het project met DMAIC in vijf fasen wordt verbeterd',
+          ],
           answer: 'Dat er een methode is, niet hoe strak die wordt gevolgd',
           why: 'PRINCE2 is een methode; hoe streng ze wordt toegepast, moet je navragen. Sprints horen bij agile, een diploma bewijst kennis en DMAIC is een andere familie.',
         },
       ],
-      teach: [
-        'Er zijn vier methodefamilies (method families) en een mengvorm. Een methodefamilie is een groep werkwijzen met dezelfde grondgedachte.\n\nDe vier families: voorspellend, agile, Lean-verbeteren en verbeteren met DMAIC. De mengvorm heet hybride (hybrid): bijvoorbeeld vaste mijlpalen met korte rondes erbinnen. Hieronder staat bij elke familie welke bekende methoden erbij horen.',
-        'Voorspellend (predictive): eerst plannen, dan uitvoeren en afwijkingen beheren. Hier horen waterfall (vaste volgorde van fasen), PRINCE2 (fasen, thema’s en rollen) en stage-gate (een besluitpoort na elke fase) bij.\n\nAgile: korte rondes met elke keer iets werkends. Hier horen Scrum (sprints), Kanban (werk op een bord, met een grens aan wat tegelijk loopt) en SAFe (agile voor veel teams samen) bij. De lessen Een werkwijze kiezen en De vijf events van Scrum leggen dit uit.',
-        'Lean-verbeteren (Lean improvement): de mensen die het werk doen verbeteren het met kleine experimenten. Hier horen PDCA (plannen, doen, controleren, bijsturen: een kleine cirkel), de A3 (een verbeterrapport op één blad), het kaizenevent (een team verbetert een gebied in een paar dagen) en de waardestroomanalyse (je tekent hoe het werk stroomt en waar het wacht) bij.\n\nHoe die werken, staat in de module Technisch probleemoplossen in Engineering.',
-        'Verbeteren met DMAIC: een projectstructuur voor elke verbetering, niet alleen voor Six Sigma. Vijf fasen: Define, Measure, Analyse, Improve, Control (definiëren, meten, analyseren, verbeteren, borgen). Elke fase levert iets op dat de volgende nodig heeft; zo houdt DMAIC het project bij elkaar.\n\nSix Sigma voegt er statistiek aan toe. Lean gebruikt dezelfde fasen zonder die statistiek, bijvoorbeeld met een kaizenevent in de fase Verbeteren. Verwant zijn 8D (acht stappen voor één kwaliteitsprobleem, vaak een klantklacht) en DMADV (als je iets nieuws ontwerpt).',
-        'De PMBOK Guide van PMI en de ICB van IPMA zijn geen methode maar een kennisraamwerk (body of knowledge): ze beschrijven wat een projectmanager moet weten en kunnen. PRINCE2 is een methode, met thema’s, fasen en rollen.\n\nEen certificaat (certificate) bewijst dat iemand een examen haalde, niet hoe een project werkt. Vraag door: welke onderdelen gebruiken jullie echt? PeopleCert, de beheerder van PRINCE2, schrijft dat de nieuwste PRINCE2 samengaat met Agile, Lean en ITIL.',
+      parts: [
+        {
+          id: 'four',
+          title: 'Eén probleem, vier families',
+          teach: [
+            'Bij een netbeheerder komen van de 100 werkorders per week er 30 te laat bij de monteurs. Voor dat ene probleem bestaan vier manieren van werken, de methodefamilies (method families): groepen werkwijzen met dezelfde grondgedachte. Dat zijn voorspellend, agile, Lean-verbeteren en verbeteren met DMAIC. Bij elke familie horen bekende methoden.\n\nDaarnaast bestaat een mengvorm: hybride (hybrid), bijvoorbeeld vaste mijlpalen met korte rondes erbinnen.',
+          ],
+          why: [
+            'Elke familie is een antwoord op een ander soort onzekerheid: weet je al wat je moet bouwen, of zoek je dat nog uit? Daarom bestaat er niet één aanpak voor alles, en daarom moet je kiezen.',
+          ],
+          simpler: [
+            'Denk aan vier manieren om een lekkend dak aan te pakken. Je tekent een nieuw dak en bouwt het, je repareert stuk voor stuk en kijkt na elk stuk, de bewoners proberen zelf kleine dingen, of je meet eerst waar het water binnenkomt. Elke manier past bij een ander probleem.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'predagile',
+          title: 'Voorspellend en agile',
+          teach: [
+            'Voorspellend (predictive): eerst plannen, dan uitvoeren en afwijkingen beheren. Je ontwerpt een nieuw orderproces, bouwt het en voert het in; na ongeveer zes maanden is het klaar. Hier horen waterfall (fasen in vaste volgorde), PRINCE2 (een methode met fasen, thema’s en rollen) en stage-gate (een besluitpoort na elke fase) bij.',
+            'Agile: korte rondes met elke keer iets werkends. In rondes van twee weken test je met één team een nieuwe wekelijkse afsluittijd, kijkt wat er gebeurt en past aan. Hier horen Scrum (werken in sprints, korte rondes), Kanban (werk op een bord, met een grens aan wat tegelijk loopt) en SAFe (agile voor veel teams samen) bij.',
+          ],
+          why: [
+            'Wie vooraf weet wat hij nodig heeft, wint door alles uit te denken: een wijziging achteraf is duurder dan een fout op papier. Daarom plan je eerst alles en beheer je daarna de afwijkingen.',
+            'Weet je nog niet precies wat werkt, dan leert een korte ronde meer dan een lange planning. Elke ronde levert iets op waarop je kunt reageren, dus je corrigeert na twee weken in plaats van na zes maanden.',
+          ],
+          simpler: [
+            'Denk aan het bouwen van een huis volgens een bouwtekening. Je tekent alles vooraf, de aannemer bouwt het, en elke afwijking van de tekening wordt apart beoordeeld. Dat werkt goed als je weet wat je wilt, omdat veranderen achteraf duur is.',
+            'Denk aan het koken van een nieuw gerecht voor gasten. Je proeft na elke toevoeging en past aan, in plaats van het hele recept vooraf vast te leggen. Zo merk je tijdig wat niet werkt. Korte rondes met iets werkends zijn dat proeven.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'lean',
+          title: 'Lean-verbeteren',
+          teach: [
+            'Lean-verbeteren (Lean improvement): de mensen die het werk doen verbeteren het met kleine experimenten. In een kaizenevent van drie dagen tekent een team met de planners de waardestroom van een order en haalt de eerste wachttijd weg.\n\nHier horen PDCA (plannen, doen, controleren, bijsturen), de A3 (een verbeterrapport op één blad), het kaizenevent (een team verbetert een gebied in een paar dagen) en de waardestroomanalyse (je tekent hoe het werk stroomt en waar het wacht) bij.',
+          ],
+          why: [
+            'De mensen die het werk doen, zien de verspilling het eerst. Een klein experiment kost weinig en leert snel, dus zij kunnen zelf verbeteren zonder te wachten op een groot project.',
+          ],
+          simpler: [
+            'Denk aan een gezin dat de ochtendroutine wil verbeteren. Niemand huurt een adviseur in: de gezinsleden proberen een kleine verandering, kijken of de ochtend soepeler loopt en houden het of draaien het terug. Lean-verbeteren is zulke kleine proeven, gedaan door wie het werk doet.',
+          ],
+          ask: ['r7'],
+        },
+        {
+          id: 'dmaic',
+          title: 'Verbeteren met DMAIC',
+          teach: [
+            'Verbeteren met DMAIC: een projectstructuur voor elke verbetering, niet alleen voor Six Sigma. Je legt het doel vast, meet vier weken waar de orders wachten, vindt dat de goedkeuring de grootste vertraging is, verbetert die stap en zet een wekelijkse meting neer die het vasthoudt. Dat zijn vijf fasen: Define, Measure, Analyse, Improve, Control. Elke fase levert iets op dat de volgende nodig heeft.',
+            'Six Sigma voegt er statistiek aan toe. Lean gebruikt dezelfde fasen zonder die statistiek, bijvoorbeeld met een kaizenevent in de fase Verbeteren. Verwant zijn 8D (acht stappen voor één kwaliteitsprobleem, vaak een klantklacht) en DMADV (als je iets nieuws ontwerpt). Een hybride aanpak combineert families, zoals DMAIC met korte rondes in de fase Verbeteren.',
+          ],
+          why: [
+            'Een verbetering faalt vaak omdat niemand eerst vaststelde wat er mis was. De vaste volgorde dwingt je het probleem te meten voordat je het oplost, en het resultaat te borgen voordat de aandacht verdwijnt.',
+            'Statistiek is gereedschap om oorzaken te bevestigen, niet de structuur zelf. Daarom kun je de vijf fasen ook zonder rekenwerk volgen, en voegt Six Sigma de statistiek toe waar de cijfers erom vragen.',
+          ],
+          simpler: [
+            'Denk aan afvallen. Je legt een doel vast, je weegt jezelf, je zoekt waar de calorieën vandaan komen, je past je eten aan en je maakt er een vaste gewoonte van. DMAIC is dat traject, maar dan voor een probleem in een bedrijf.',
+            'Denk aan een routeplanner. De route in stappen is de structuur, de statistiek is een extra kaart met drukte en weersverwachting. Die kaart helpt, maar je kunt de route ook zonder lopen. Six Sigma is DMAIC mét die extra kaart.',
+          ],
+          pictures: [
+            {
+              id: 'pm.approach.families.map',
+              alt: 'Tabel met de vier methodefamilies en de mengvorm, elk met de bekende methoden die erbij horen.',
+            },
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'framework',
+          title: 'Raamwerk, methode en certificaat',
+          teach: [
+            'De PMBOK Guide van PMI en de ICB van IPMA zijn geen methode maar een kennisraamwerk (body of knowledge): ze beschrijven wat een projectmanager moet weten en kunnen. PMI en IPMA zijn organisaties van projectmanagers. PRINCE2 is wel een methode, met thema’s, fasen en rollen.',
+            'Een certificaat (certificate) bewijst dat iemand een examen haalde, niet hoe een project werkt. Vraag door: welke onderdelen gebruiken jullie echt? Ook de nieuwste PRINCE2 wordt gecombineerd met Agile, Lean en ITIL (een beheermethode voor IT-diensten), schrijft PeopleCert, de beheerder van PRINCE2.',
+          ],
+          why: [
+            'Een kennisraamwerk beschrijft wat je moet weten, een methode schrijft voor wat je doet en in welke volgorde. Dat zijn verschillende soorten documenten, ook al staan ze vaak naast elkaar op dezelfde plank.',
+            'Een examen toetst of je kent wat in het boek staat, niet of je het onder druk toepast. Hoe iemand werkt, zie je pas aan wat hij echt gebruikt, daarom vraag je door.',
+          ],
+          simpler: [
+            'Denk aan een kookboek en een woordenboek van de keuken. Het woordenboek legt uit wat een roux is en wat een kok moet kennen. Het kookboek zegt wat je op welk moment doet. Een kennisraamwerk is het woordenboek, een methode het kookboek.',
+            'Denk aan een rijbewijs. Het bewijst dat iemand het examen haalde, niet dat hij goed rijdt in de spits. Een certificaat vertelt hetzelfde: iemand kent de stof. Hoe hij werkt, hoor je door te vragen wat hij echt gebruikt.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'example',
+          title: 'Eén probleem, alle aanpakken',
+          example: {
+            kind: 'worked',
+            text: 'Eén probleem bij een netbeheerder: van de 100 werkorders per week komen er 30 te laat bij de monteurs. Hoe pakt elke familie dat aan?\n\nVoorspellend: je ontwerpt een nieuw orderproces, bouwt het en voert het in; na ongeveer zes maanden is het klaar.\n\nAgile: in rondes van twee weken test je een nieuwe wekelijkse afsluittijd met één team, kijkt wat er gebeurt en past aan.\n\nLean-verbeteren: in een kaizenevent van drie dagen tekent een team met de planners de waardestroom van een order en haalt de eerste wachttijd weg.\n\nDMAIC: je legt het doel vast, meet vier weken waar de orders wachten, vindt dat de goedkeuring de grootste vertraging is, verbetert die stap en zet een wekelijkse meting neer die het vasthoudt. Met statistiek heet dit Six Sigma; zonder is het een goed gestructureerd verbeterproject.\n\nHybride: DMAIC als structuur, met in de fase Verbeteren korte rondes om de nieuwe afsluittijd te testen.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Eén probleem bij een netbeheerder: van de 100 werkorders per week komen er 30 te laat bij de monteurs. Hoe pakt elke familie dat aan?\n\nVoorspellend: je ontwerpt een nieuw orderproces, bouwt het en voert het in; na ongeveer zes maanden is het klaar.\n\nAgile: in rondes van twee weken test je een nieuwe wekelijkse afsluittijd met één team, kijkt wat er gebeurt en past aan.\n\nLean-verbeteren: in een kaizenevent van drie dagen tekent een team met de planners de waardestroom van een order en haalt de eerste wachttijd weg.\n\nDMAIC: je legt het doel vast, meet vier weken waar de orders wachten, vindt dat de goedkeuring de grootste vertraging is, verbetert die stap en zet een wekelijkse meting neer die het vasthoudt. Met statistiek heet dit Six Sigma; zonder is het een goed gestructureerd verbeterproject.\n\nHybride: DMAIC als structuur, met in de fase Verbeteren korte rondes om de nieuwe afsluittijd te testen.',
-      },
       said: 'Wat je hoort in projecten: “Wij doen PRINCE2, dus de sjablonen moeten wel ingevuld.”',
       recall: [
         {
           q: 'Wat is PRINCE2?',
-          options: ['Een kennisraamwerk van PMI met prestatiedomeinen', 'Een agile raamwerk voor kleine teams die in sprints werken', 'Een methode met thema’s, fasen en rollen', 'Een certificaat dat projectleiders na een examen krijgen'],
+          options: [
+            'Een kennisraamwerk van PMI met prestatiedomeinen',
+            'Een agile raamwerk voor kleine teams die in sprints werken',
+            'Een methode met thema’s, fasen en rollen',
+            'Een certificaat dat projectleiders na een examen krijgen',
+          ],
           answer: 'Een methode met thema’s, fasen en rollen',
           why: 'PRINCE2 schrijft een manier van werken voor; de PMBOK Guide beschrijft kennis. Het is geen agile raamwerk en geen certificaat, ook al is er een examen aan verbonden.',
         },
         {
           q: 'Een kandidaat laat een certificaat zien. Wat weet je daarmee?',
-          options: ['Dat de projecten van de kandidaat vaker slagen dan die van anderen', 'Dat de kandidaat de methode goed met agile kan combineren', 'Dat de klanten van de kandidaat de methode strak toepassen', 'Dat de kandidaat een examen heeft gehaald, niet hoe de projecten werken'],
+          options: [
+            'Dat de projecten van de kandidaat vaker slagen dan die van anderen',
+            'Dat de kandidaat de methode goed met agile kan combineren',
+            'Dat de klanten van de kandidaat de methode strak toepassen',
+            'Dat de kandidaat een examen heeft gehaald, niet hoe de projecten werken',
+          ],
           answer: 'Dat de kandidaat een examen heeft gehaald, niet hoe de projecten werken',
           why: 'Een certificaat meet kennis op één dag, niet gedrag in een project. Vraag door naar welke onderdelen de kandidaat echt gebruikt.',
         },
         {
           q: 'Een netbeheerder wil het aandeel te late werkorders verbeteren en heeft geen statisticus. Een collega zegt dat DMAIC dan niet past. Wat klopt?',
-          options: ['DMAIC is een projectstructuur voor een verbetering; statistiek is een extra en geen eis', 'DMAIC hoort bij Six Sigma en vraagt statistische tests in het hele project', 'DMAIC is een agile werkwijze waarmee een team nieuwe producten bouwt', 'DMAIC is een kennisraamwerk dat beschrijft wat een projectleider moet weten'],
+          options: [
+            'DMAIC is een projectstructuur voor een verbetering; statistiek is een extra en geen eis',
+            'DMAIC hoort bij Six Sigma en vraagt statistische tests in het hele project',
+            'DMAIC is een agile werkwijze waarmee een team nieuwe producten bouwt',
+            'DMAIC is een kennisraamwerk dat beschrijft wat een projectleider moet weten',
+          ],
           answer: 'DMAIC is een projectstructuur voor een verbetering; statistiek is een extra en geen eis',
           why: 'DMAIC houdt een verbeterproject bij elkaar in vijf fasen. Six Sigma voegt statistiek toe, maar Lean gebruikt dezelfde fasen zonder; het is ook geen agile werkwijze of kennisraamwerk.',
         },
@@ -902,62 +1006,214 @@ export default {
           why: '30% − 12% = 18 procentpunt.',
           hint: 'Trek het nieuwe aandeel af van het oude aandeel.',
         },
+        {
+          kind: 'match',
+          q: 'Koppel elke familie aan haar grondgedachte.',
+          pairs: [
+            ['Voorspellend', 'Eerst plannen, dan uitvoeren en afwijkingen beheren'],
+            ['Agile', 'Korte rondes met elke keer iets werkends'],
+            ['Lean-verbeteren', 'De mensen die het werk doen verbeteren het met kleine experimenten'],
+            ['DMAIC', 'Vijf fasen die een verbeterproject bij elkaar houden'],
+          ],
+          why: 'Elke familie heeft een eigen grondgedachte: vooraf plannen, korte rondes, kleine experimenten door de werkvloer, of een vaste structuur in vijf fasen.',
+        },
+        {
+          q: 'Een projectleider combineert vaste mijlpalen met korte rondes erbinnen. Hoe heet zo’n aanpak?',
+          options: ['Voorspellend', 'Agile', 'Hybride', 'Lean-verbeteren'],
+          answer: 'Hybride',
+          why: 'Een mengvorm van families, zoals vaste mijlpalen met korte rondes erbinnen, heet hybride. Voorspellend en agile zijn de twee families die hier gecombineerd worden.',
+        },
+        {
+          kind: 'all',
+          q: 'Een klant vraagt welke methoden bij agile horen. Kies alle juiste antwoorden.',
+          options: ['PRINCE2', 'Scrum', 'Stage-gate', 'Kanban', 'SAFe'],
+          answers: ['Scrum', 'Kanban', 'SAFe'],
+          why: 'Scrum, Kanban en SAFe werken met korte rondes of een bord. PRINCE2 en stage-gate horen bij de voorspellende familie.',
+        },
+        {
+          q: 'Een team van planners wil in drie dagen één gebied verbeteren, met de mensen die het werk doen. Welke Lean-methode past?',
+          options: ['Een A3 van één eigenaar', 'Een kaizenevent', 'Een waardestroomanalyse op papier', 'Een DMAIC-project van enkele maanden'],
+          answer: 'Een kaizenevent',
+          why: 'Een kaizenevent is een team dat in een paar dagen een gebied verbetert. Een A3 is een verbeterrapport, een waardestroomanalyse een tekening van het werk, en DMAIC duurt maanden.',
+        },
       ],
       situation: {
         scene: 'Je zit bij een maakbedrijf. De directeur zegt: “Ik wil dat dit project agile wordt gedaan, want dat is modern.” Het gaat om het verplaatsen van een productielijn met een vast ontwerp en een vaste einddatum.',
         ask: 'Wat zeg je?',
         model: '“Ik snap dat u korte feedback wilt. Een lijnverhuizing heeft een vast ontwerp en een vaste datum, daar past een voorspellende aanpak. Waar we wel korte rondes kunnen gebruiken is het inregelen van de lijn en de training van de operators. Dan combineren we de twee: vaste mijlpalen voor u, korte rondes waar leren nodig is.”',
-        rubric: ['Erkent de wens naar korte feedback', 'Legt uit welke familie bij het vaste ontwerp past', 'Stelt een hybride voor die de wens verwerkt'],
+        rubric: [
+          'Erkent de wens naar korte feedback',
+          'Legt uit welke familie bij het vaste ontwerp past',
+          'Stelt een hybride voor die de wens verwerkt',
+        ],
         pushback: {
-          lines: ['“Dus je zegt dat agile niet kan? Andere consultants doen het wel.”', '“Een hybride is toch een compromis waar niemand tevreden mee is?”'],
+          lines: [
+            '“Dus je zegt dat agile niet kan? Andere consultants doen het wel.”',
+            '“Een hybride is toch een compromis waar niemand tevreden mee is?”',
+          ],
           model: '“Agile kan zeker, op de plekken waar nog iets te leren valt. Een hybride is geen compromis, maar elk deel van het werk de aanpak geven die erbij past. De verhuizing blijft op schema voor u, en de operators zien om de twee weken iets werkends.”',
-          rubric: ['Gaat niet in de verdediging', 'Legt uit waarom hybride geen compromis is', 'Koppelt het aan een voordeel voor de directeur'],
+          rubric: [
+            'Gaat niet in de verdediging',
+            'Legt uit waarom hybride geen compromis is',
+            'Koppelt het aan een voordeel voor de directeur',
+          ],
         },
       },
       sayIt: 'Leg in 60 seconden uit welke methodefamilies er zijn en wat PRINCE2, de PMBOK Guide en een certificaat van elkaar onderscheidt.',
       terms: [
-        { term: 'Methodefamilie', def: 'Een groep werkwijzen met dezelfde grondgedachte: voorspellend, agile, Lean-verbeteren, verbeteren met DMAIC of een mix.' },
-        { term: 'Kennisraamwerk', def: 'Een beschrijving van wat een vakgenoot moet weten en kunnen, zonder een vaste werkwijze voor te schrijven.' },
-        { term: 'Methode', def: 'Een voorgeschreven manier van werken met stappen, rollen en producten, zoals PRINCE2.' },
-        { term: 'Certificaat', def: 'Bewijs dat iemand een cursus heeft gevolgd en een examen heeft gehaald.' },
-        { term: 'DMAIC', def: 'Vijf fasen die een verbeterproject structureren en bij elkaar houden: definiëren, meten, analyseren, verbeteren en borgen. Gebruikt in Lean, Six Sigma en daarbuiten.' },
+        {
+          term: 'Methodefamilie',
+          def: 'Een groep werkwijzen met dezelfde grondgedachte: voorspellend, agile, Lean-verbeteren, verbeteren met DMAIC of een mix.',
+        },
+        {
+          term: 'Kennisraamwerk',
+          def: 'Een beschrijving van wat een vakgenoot moet weten en kunnen, zonder een vaste werkwijze voor te schrijven.',
+        },
+        {
+          term: 'Methode',
+          def: 'Een voorgeschreven manier van werken met stappen, rollen en producten, zoals PRINCE2.',
+        },
+        {
+          term: 'Certificaat',
+          def: 'Bewijs dat iemand een cursus heeft gevolgd en een examen heeft gehaald.',
+        },
+        {
+          term: 'DMAIC',
+          def: 'Vijf fasen die een verbeterproject structureren en bij elkaar houden: definiëren, meten, analyseren, verbeteren en borgen. Gebruikt in Lean, Six Sigma en daarbuiten.',
+        },
       ],
     },
     {
       id: 'pm.approach.dmaic',
       gist: 'DMAIC is een projectstructuur voor elke verbetering: definiëren, meten, analyseren, verbeteren en borgen, met na elke fase een fasepoort.',
-      pictures: [{ id: 'pm.approach.dmaic.flow', after: 2, alt: 'Stroomschema van de vijf DMAIC-fasen, elk met het resultaat dat de volgende fase nodig heeft.' }],
       title: 'DMAIC op een klein probleem',
       pre: [
         {
           q: 'Een toeleverancier doet er gemiddeld 6 werkdagen over een offerte en de klant wil 3. Je leidt een DMAIC-project. Wat doe je als eerste?',
-          options: ['De offertes van een maand doorlopen en meteen de langzaamste stap aanpakken', 'Een nieuw systeem voor de offerte uitzoeken en kijken wat het zou schelen', 'Een kaizenevent van drie dagen plannen om de offerte te versnellen', 'Het doel in getallen vastleggen en de huidige duur over vier weken meten'],
+          options: [
+            'De offertes van een maand doorlopen en meteen de langzaamste stap aanpakken',
+            'Een nieuw systeem voor de offerte uitzoeken en kijken wat het zou schelen',
+            'Een kaizenevent van drie dagen plannen om de offerte te versnellen',
+            'Het doel in getallen vastleggen en de huidige duur over vier weken meten',
+          ],
           answer: 'Het doel in getallen vastleggen en de huidige duur over vier weken meten',
           why: 'DMAIC begint met definiëren en meten: een doel in getallen en een nulmeting. Wie meteen de langzaamste stap aanpakt of een systeem kiest, springt naar een oplossing voordat hij weet wat er aan de hand is.',
         },
       ],
-      teach: [
-        'DMAIC is een projectstructuur voor elke verbetering waar je een getal van kunt krijgen, niet alleen voor Six Sigma. Vijf fasen: definiëren (define), meten (measure), analyseren (analyse), verbeteren (improve) en borgen (control).\n\nElke fase levert iets op dat de volgende nodig heeft. Zo houdt de structuur het project bij elkaar: je springt niet naar een oplossing voordat je weet wat er aan de hand is.',
-        'Definiëren: je schrijft een projectdefinitie (Six Sigma project charter): het probleem, het doel in getallen, de scope, het team en de datum. Meten: je maakt een nulmeting (baseline) van de huidige prestatie, met een vaste definitie, een vaste bron en een vaste periode.\n\nResultaat van deze twee fasen: één getal waar iedereen het over eens is, en een doel dat je later kunt controleren.',
-        'Analyseren: je zoekt waar het verlies zit. Eenvoudig kan dat zijn door te tellen waar het werk wacht. Verbeteren: je test een oplossing op kleine schaal en meet of het getal beweegt. Borgen: je zorgt dat het blijft werken met een eigenaar, een vaste meting en afspraken in het dagelijkse werk.\n\nDe laatste fase wordt vaak overgeslagen. Dan zakt het resultaat terug zodra de aandacht weg is.',
-        'Aan het eind van elke fase hoort een fasepoort (tollgate review): een kort besluitmoment met de sponsor. Klopt wat we hebben, en gaan we door? Zo stop je tijdig als het probleem kleiner blijkt of de data ontbreekt.\n\nHet is geen examen maar een gesprek: wat weten we nu, wat is het getal, wat is de volgende stap?',
-        'Welke verbeterweg past bij welke maat? Als vuistregel: een A3 voor één eigenaar die in een paar weken één probleem aanpakt. Een kaizenevent voor één gebied in een paar dagen, vaak drie tot vijf, met de mensen die het werk doen. DMAIC voor een verbeterproject met een vaste structuur over enkele maanden, met of zonder Six Sigma-statistiek.\n\nHoe een A3 of kaizenevent werkt, staat in de module Technisch probleemoplossen in Engineering.',
+      parts: [
+        {
+          id: 'case',
+          title: 'Een offerte die te lang duurt',
+          example: {
+            kind: 'worked',
+            text: 'Bij een toeleverancier duurt een offerte gemiddeld 6 werkdagen; de klant wil er 3.\n\nDefiniëren: doel, 80% van de offertes binnen 3 werkdagen. Meten: 40 offertes over vier weken, gemiddeld 6,0 werkdagen. Analyseren: je telt waar een offerte wacht; van de 6 dagen gaan er 4 op aan wachten op de technische controle door één engineer. Verbeteren: offertes voor herhaalonderdelen gaan zonder die controle door; een test van drie weken geeft gemiddeld 3,4 dagen. Borgen: een weekgrafiek, de verkoopondersteuner als eigenaar en een controle na acht weken.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'define',
+          title: 'Definiëren en meten',
+          teach: [
+            'DMAIC is een projectstructuur met vijf fasen. Definiëren: je schrijft een projectdefinitie (Six Sigma project charter): het probleem, het doel in getallen, de scope (wat wel en niet bij het project hoort), het team en de datum. Bij de offerte: 80% binnen 3 werkdagen, in plaats van “sneller”.',
+            'Meten: je maakt een nulmeting (baseline) van de huidige prestatie, met een vaste definitie, een vaste bron en een vaste periode. Bij de offerte: 40 offertes over vier weken, gemiddeld 6,0 werkdagen. Resultaat van deze twee fasen: één getal waar iedereen het over eens is, en een doel dat je later kunt controleren.',
+          ],
+          why: [
+            'Zonder doel in getallen kan niemand zeggen of het gelukt is. Alles wat je later meet, vergelijk je ermee, dus het doel moet helder zijn voordat je meet.',
+            'Een getal zonder vaste definitie, bron en periode is een gok: de ene week telt het anders dan de volgende. Pas als iedereen hetzelfde meet, betekent een verschil iets.',
+          ],
+          simpler: [
+            'Denk aan een hardloper die zegt dat hij sneller wil worden. Zonder doeltijd en datum weet hij nooit of het gelukt is. Met een doel kan hij op een vaste dag kijken of hij erbij is.',
+            'Denk aan twee mensen die elkaars lengte vergelijken, de een met schoenen en de ander zonder, op een andere dag. Hun verschil zegt niets. Meten werkt pas als je steeds op dezelfde manier meet: zelfde instrument, zelfde moment.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'analyse',
+          title: 'Analyseren en verbeteren',
+          teach: [
+            'Analyseren: je zoekt waar het verlies zit. Eenvoudig kan dat zijn door te tellen waar het werk wacht. Bij de offerte gaan van de 6 dagen er 4 op aan wachten op de technische controle door één engineer.',
+            'Verbeteren: je test een oplossing op kleine schaal en meet of het getal beweegt. Offertes voor herhaalonderdelen gaan zonder die controle door; een test van drie weken geeft gemiddeld 3,4 dagen. Pas dan voer je het breed in.',
+          ],
+          why: [
+            'Verlies zit zelden waar het gevoel het zoekt. Tellen waar het werk wacht, laat zien welke stap de meeste tijd kost, en die stap pak je het eerst aan.',
+            'Een oplossing op kleine schaal kost weinig als hij niet werkt. Het getal laat zien of hij iets doet, voordat je er groot in investeert.',
+          ],
+          simpler: [
+            'Denk aan een file op de snelweg. Je lost hem niet op door overal sneller te rijden, maar door te kijken waar het verkeer stilstaat. Eerst vinden waar het werk wacht, dan pas ingrijpen.',
+            'Denk aan een proefrit met een nieuwe fiets. Je rijdt een rondje voordat je hem koopt en merkt of hij beter bevalt. Een test op kleine schaal is dat rondje: goedkoop, snel, en het getal vertelt of de aanpak echt helpt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'control',
+          title: 'Borgen',
+          teach: [
+            'Borgen: je zorgt dat het blijft werken met een eigenaar, een vaste meting en afspraken in het dagelijkse werk. Bij de offerte: een weekgrafiek, de verkoopondersteuner als eigenaar en een controle na acht weken.\n\nDe laatste fase wordt vaak overgeslagen. Dan zakt het resultaat terug zodra de aandacht weg is.',
+          ],
+          why: [
+            'Een verandering die niemand bezit en niemand meet, verdwijnt vanzelf: mensen vallen terug in oude gewoontes zodra niemand kijkt. Een eigenaar en een vaste meting houden de aandacht erbij.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe sportroutine. Zonder vaste dag, een maatje en een logboek stopt het na een paar weken. Borgen is dat vaste moment, dat maatje en dat logboek, maar dan voor een verbetering in een bedrijf.',
+          ],
+          pictures: [
+            {
+              id: 'pm.approach.dmaic.flow',
+              alt: 'Stroomschema van de vijf DMAIC-fasen, elk met het resultaat dat de volgende fase nodig heeft.',
+            },
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'gate',
+          title: 'De fasepoort',
+          teach: [
+            'Aan het eind van elke fase hoort een fasepoort (tollgate review): een kort besluitmoment met de sponsor. Klopt wat we hebben, en gaan we door? Zo stop je tijdig als het probleem kleiner blijkt of de data ontbreekt.\n\nHet is geen examen maar een gesprek: wat weten we nu, wat is het getal, wat is de volgende stap?',
+          ],
+          why: [
+            'Een vroege stop kost weinig, een late stop veel. Een vast moment om te kijken voorkomt dat het project op gewoonte doorloopt terwijl de aanname waarmee het begon niet meer klopt.',
+          ],
+          simpler: [
+            'Denk aan een tussenstop bij een lange autorit. Je kijkt op de kaart, controleert de benzine en besluit of je de route volgt of omrijdt. Een fasepoort is zo’n tussenstop voor het project.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'size',
+          title: 'Welke verbeterweg past',
+          teach: [
+            'Welke verbeterweg past bij welke maat? Als vuistregel: een A3 (een verbeterrapport op één blad) voor één eigenaar die in een paar weken één probleem aanpakt. Een kaizenevent voor één gebied in een paar dagen, vaak drie tot vijf, met de mensen die het werk doen. DMAIC voor een verbeterproject met een vaste structuur over enkele maanden, met of zonder Six Sigma-statistiek.',
+          ],
+          why: [
+            'Structuur kost tijd. Hoe kleiner het probleem en hoe korter de weg, hoe lichter de structuur mag zijn. Een groot probleem met veel betrokkenen heeft een zwaardere structuur nodig om bij elkaar te blijven.',
+          ],
+          simpler: [
+            'Denk aan het opruimen van een kamer, een garage en een heel huis. Een kamer doe je op een middag zelf, een garage met het gezin in een weekend, een heel huis plan je over maanden met een lijst. De verbeterweg groeit mee met de klus.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een toeleverancier duurt een offerte gemiddeld 6 werkdagen; de klant wil er 3.\n\nDefiniëren: doel, 80% van de offertes binnen 3 werkdagen. Meten: 40 offertes over vier weken, gemiddeld 6,0 werkdagen. Analyseren: je telt waar een offerte wacht; van de 6 dagen gaan er 4 op aan wachten op de technische controle door één engineer. Verbeteren: offertes voor herhaalonderdelen gaan zonder die controle door; een test van drie weken geeft gemiddeld 3,4 dagen. Borgen: een weekgrafiek, de verkoopondersteuner als eigenaar en een controle na acht weken.',
-      },
       said: 'Wat je hoort in projecten: “We weten wat het probleem is, laten we gewoon aan de oplossing beginnen.”',
       recall: [
         {
           q: 'Welk resultaat moet de fase meten opleveren voordat de fasepoort wordt gepasseerd?',
-          options: ['Een lijst met oorzaken waar het verlies zit, de grootste bovenaan', 'Een doel in getallen en een afgesproken scope', 'Een test op kleine schaal die laat zien dat het getal beweegt', 'Een nulmeting met een vaste definitie, bron en periode'],
+          options: [
+            'Een lijst met oorzaken waar het verlies zit, de grootste bovenaan',
+            'Een doel in getallen en een afgesproken scope',
+            'Een test op kleine schaal die laat zien dat het getal beweegt',
+            'Een nulmeting met een vaste definitie, bron en periode',
+          ],
           answer: 'Een nulmeting met een vaste definitie, bron en periode',
           why: 'Meten levert de nulmeting; zonder haar kun je later niet zeggen of iets is verbeterd. De oorzakenlijst hoort bij analyseren, het doel bij definiëren en de test bij verbeteren.',
         },
         {
           q: 'Een team heeft de offertetijd van 6 naar 3,4 dagen gebracht en wil sluiten. De teamleider zegt: “Het werkt, borgen is overbodig.” Wat is je antwoord?',
-          options: ['Zonder eigenaar, vaste meting en afspraken zakt het getal terug zodra de aandacht weg is', 'De test van drie weken is te kort; borgen is extra tijd om de oplossing te bewijzen', 'Borgen is extra tijd om de verbetering nog verder naar 3 dagen te brengen', 'Borgen is nodig zodat de sponsor een extra besluitmoment over het budget krijgt'],
+          options: [
+            'Zonder eigenaar, vaste meting en afspraken zakt het getal terug zodra de aandacht weg is',
+            'De test van drie weken is te kort; borgen is extra tijd om de oplossing te bewijzen',
+            'Borgen is extra tijd om de verbetering nog verder naar 3 dagen te brengen',
+            'Borgen is nodig zodat de sponsor een extra besluitmoment over het budget krijgt',
+          ],
           answer: 'Zonder eigenaar, vaste meting en afspraken zakt het getal terug zodra de aandacht weg is',
           why: 'Een verbetering zonder eigenaar en meting verdwijnt vaak weer; dat is waarom borgen een eigen fase is. De test hoort bij verbeteren en een extra besluitmoment of verdere winst is niet het doel.',
         },
@@ -971,101 +1227,312 @@ export default {
         },
         {
           q: 'Een manager wil één afdeling binnen één werkweek laten verbeteren, met de mensen die er werken. Welke verbeterweg past bij die maat?',
-          options: ['Een DMAIC-project van enkele maanden met een nulmeting van vier weken', 'Een A3 van één eigenaar die er enkele weken over doet', 'Een PRINCE2-project met vijf gates en een stuurgroep', 'Een kaizenevent van drie dagen met het team'],
+          options: [
+            'Een DMAIC-project van enkele maanden met een nulmeting van vier weken',
+            'Een A3 van één eigenaar die er enkele weken over doet',
+            'Een PRINCE2-project met vijf gates en een stuurgroep',
+            'Een kaizenevent van drie dagen met het team',
+          ],
           answer: 'Een kaizenevent van drie dagen met het team',
           why: 'Maat en duur bepalen de weg: een paar dagen en één gebied is een kaizenevent; een A3 is voor één eigenaar in weken, DMAIC voor een vaste structuur over maanden.',
+        },
+        {
+          q: 'Een team ziet dat offertes gemiddeld 6 werkdagen duren. Hoe vind je in de fase Analyseren waar het verlies zit?',
+          options: [
+            'Je vraagt het team om overal sneller te werken',
+            'Je test een nieuw systeem op de hele offertestroom tegelijk',
+            'Je telt waar een offerte wacht',
+            'Je zet een weekgrafiek neer met een eigenaar',
+          ],
+          answer: 'Je telt waar een offerte wacht',
+          why: 'In Analyseren zoek je waar het verlies zit, bijvoorbeeld door te tellen waar het werk wacht. Een nieuw systeem testen hoort bij Verbeteren, de weekgrafiek bij Borgen.',
+        },
+        {
+          kind: 'all',
+          q: 'Het team zit bij een fasepoort met de sponsor. Welke dingen horen daar thuis? Kies alle juiste antwoorden.',
+          options: ['Wie heeft er gefaald in deze fase?', 'Wat weten we nu, en wat is het getal?', 'Gaan we door, of stoppen we?', 'Wat is de volgende stap?'],
+          answers: ['Wat weten we nu, en wat is het getal?', 'Gaan we door, of stoppen we?', 'Wat is de volgende stap?'],
+          why: 'Een fasepoort is een gesprek over wat je weet, of je doorgaat en wat de volgende stap is. Het is geen examen waarin iemand wordt beoordeeld.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Koppel elke fase aan wat het team bij de offerte deed.',
+          pairs: [
+            ['Definiëren', 'Het doel vastleggen: 80% binnen 3 werkdagen'],
+            ['Meten', 'Veertig offertes over vier weken tellen'],
+            ['Analyseren', 'Zoeken waar een offerte wacht'],
+            ['Borgen', 'Een weekgrafiek met een eigenaar neerzetten'],
+          ],
+          why: 'Elke fase heeft haar eigen werk: het doel vastleggen, meten, het verlies zoeken en de verbetering vasthouden.',
         },
       ],
       situation: {
         scene: 'Je zit bij een toeleverancier. De salesmanager zegt: “We weten dat de technische controle het probleem is. Neem er gewoon een tweede engineer bij.” Je hebt nog geen enkele meting.',
         ask: 'Wat zeg je?',
         model: '“Misschien heeft u gelijk, en dan is dit snel opgelost. Ik wil eerst vier weken tellen waar offertes wachten, anders betalen we een engineer voor een gok. Als het inderdaad de controle is, heeft u het bewijs en het budget. Is het iets anders, dan hebben we een duur gat gedicht.”',
-        rubric: ['Neemt de intuïtie van de manager serieus', 'Vraagt om een korte meting vóór de oplossing', 'Noemt het risico van een dure gok'],
+        rubric: [
+          'Neemt de intuïtie van de manager serieus',
+          'Vraagt om een korte meting vóór de oplossing',
+          'Noemt het risico van een dure gok',
+        ],
         pushback: {
-          lines: ['“Vier weken meten? Dat is een maand waarin de klant blijft klagen.”', '“Ik heb jaren ervaring, ik weet waar het zit.”'],
+          lines: [
+            '“Vier weken meten? Dat is een maand waarin de klant blijft klagen.”',
+            '“Ik heb jaren ervaring, ik weet waar het zit.”',
+          ],
           model: '“Dat begrijp ik, en uw ervaring helpt me om gericht te meten. Als we de wachttijd per stap tellen, hebben we na twee weken al een eerste beeld. Zit het bij de controle, dan start de oplossing met bewijs. Tot die tijd kunt u de klant een datum noemen waar u achter staat.”',
           rubric: ['Erkent de druk van de klant', 'Gebruikt de ervaring van de manager', 'Biedt een kortere eerste meting aan'],
         },
       },
       sayIt: 'Leg in 60 seconden uit wat elke DMAIC-fase oplevert en waarom je niet meteen aan een oplossing begint.',
       terms: [
-        { term: 'Projectdefinitie', def: 'De korte afspraak aan het begin van DMAIC over probleem, doel in getallen, scope, team en datum.' },
-        { term: 'Nulmeting', def: 'De gemeten prestatie vóór de verandering, met een vaste definitie, bron en periode.' },
-        { term: 'Fasepoort', def: 'Een kort besluitmoment aan het eind van een fase: klopt het en gaan we door?' },
-        { term: 'Borgen', def: 'Zorgen dat een verbetering blijft werken, met eigenaar, vaste meting en afspraken in het dagelijkse werk.' },
+        {
+          term: 'Projectdefinitie',
+          def: 'De korte afspraak aan het begin van DMAIC over probleem, doel in getallen, scope, team en datum.',
+        },
+        {
+          term: 'Nulmeting',
+          def: 'De gemeten prestatie vóór de verandering, met een vaste definitie, bron en periode.',
+        },
+        {
+          term: 'Fasepoort',
+          def: 'Een kort besluitmoment aan het eind van een fase: klopt het en gaan we door?',
+        },
+        {
+          term: 'Borgen',
+          def: 'Zorgen dat een verbetering blijft werken, met eigenaar, vaste meting en afspraken in het dagelijkse werk.',
+        },
       ],
     },
     {
       id: 'pm.approach.choose',
       gist: 'Kies de methode met vijf vragen over oplossing, eisen, data, team en contract; vaak is een hybride vorm het antwoord.',
-      pictures: [{ id: 'pm.approach.choose.map', after: 1, alt: 'Tabel die antwoorden op de vijf keuzevragen koppelt aan de aanpak waar ze naar wijzen.' }],
       title: 'De methode kiezen voor dit project',
       pre: [
         {
           q: 'Een netbeheerder wil een app voor de planning van monteurs. Gebruikers weten niet precies wat ze nodig hebben, het team is vast en het contract is een raamovereenkomst zonder vaste scope. Welke aanpak past?',
-          options: ['Een volledig ontwerp vooraf maken, goedkeuren en daarna bouwen met een vaste einddatum', 'Korte rondes waarin monteurs elke keer iets werkends beoordelen', 'Een stage-gate met het ontwerp vooraf en korte rondes pas bij de bouw', 'Een DMAIC-project met vier weken meting van de huidige planning van monteurs'],
+          options: [
+            'Een volledig ontwerp vooraf maken, goedkeuren en daarna bouwen met een vaste einddatum',
+            'Korte rondes waarin monteurs elke keer iets werkends beoordelen',
+            'Een stage-gate met het ontwerp vooraf en korte rondes pas bij de bouw',
+            'Een DMAIC-project met vier weken meting van de huidige planning van monteurs',
+          ],
           answer: 'Korte rondes waarin monteurs elke keer iets werkends beoordelen',
           why: 'Onbekende oplossing, bewegende eisen en een contract zonder vaste scope wijzen naar korte rondes. Een ontwerp vooraf past bij een bekende oplossing; de hybride stage-gate lost het onbekende te laat op.',
         },
       ],
-      teach: [
-        'DMAIC is de ruggengraat; de keuze in deze les gaat over hoe je binnen Improve werkt: voorspellend, in sprints of hybride.\n\nVijf vragen bepalen de keuze, de keuzecriteria (selection criteria). Hoe duidelijk is de oplossing? Hoe duidelijk zijn de eisen? Bestaat er data over het probleem? Is het team vast of geleend, dus deels beschikbaar? Wat legt het contract vast, zoals scope en prijs?\n\nJe stelt ze aan de sponsor en het team, en je schrijft de antwoorden op.',
-        'Lees de antwoorden samen. Onduidelijke oplossing en eisen die nog bewegen wijzen naar korte rondes; zie ook de les Wanneer agile past, en wanneer niet. Een bekende oplossing, vaste eisen en een vast contract wijzen naar voorspellend.\n\nEen verbeterproject met een getal dat je kunt meten wijst naar DMAIC; bij veel data komt er Six Sigma-statistiek bij. Eén eigenaar, één gebied en een paar weken wijzen naar een A3 of kaizenevent. Een geleend team vraagt om weinig vaste overleggen en duidelijke weekafspraken.',
-        'Vaak is het antwoord een hybride vorm (hybrid form). Voorbeelden: een stage-gate met sprints erbinnen, zoals de les Stage-gate en agile in de maakindustrie laat zien voor hardware; of een DMAIC-project met een kaizenevent in de fase Verbeteren.\n\nHybride is geen halfslachtig compromis. Je geeft elk deel van het project de aanpak die bij dat deel past, en je maakt duidelijk waar de grens loopt.',
-        'De uitzondering: de klant heeft de methode al gekozen, een opgelegde methode (imposed method). Vecht daar niet tegen. Vraag wat vastligt, zoals gates en sjablonen, en wat vrij is, namelijk hoe het team binnen de kaders werkt.\n\nAls je twijfelt of het probleem eenvoudig, ingewikkeld of complex is, helpt de les Welk soort probleem is dit? Cynefin; hier hoef je dat niet te herhalen.',
-        'De mensenkant. De beste methode is die waar sponsor en team zich aan houden. Een voorspellende aanpak die niemand volgt, is slechter dan een lichte aanpak die wel wordt gebruikt.\n\nEen scherpe vraag aan jezelf: “Welke twee antwoorden op de vijf vragen wegen hier het zwaarst, en wat zou me van gedachten doen veranderen?” Zo kun je je keuze ook uitleggen aan een kritische sponsor.',
+      parts: [
+        {
+          id: 'five',
+          title: 'Vijf vragen vooraf',
+          teach: [
+            'Een netbeheerder wil een app voor de planning van monteurs. De gebruikers weten niet precies wat ze nodig hebben, het team is vast en het contract is een raamovereenkomst zonder vaste scope. Welke aanpak past? Dat bepalen vijf vragen, de keuzecriteria (selection criteria). Hoe duidelijk is de oplossing? Hoe duidelijk zijn de eisen? Bestaat er data over het probleem? Is het team vast of geleend, dus deels beschikbaar? Wat legt het contract vast, zoals scope en prijs?',
+            'DMAIC blijft de ruggengraat van de route. De keuze gaat over hoe je binnen de fase Improve werkt: voorspellend, in sprints of hybride. Stel de vijf vragen aan de sponsor en het team, en schrijf de antwoorden op.',
+          ],
+          why: [
+            'Een methode is een antwoord op een soort onzekerheid. De vijf vragen meten die onzekerheid: wat weet je al van de oplossing, de eisen, de data, het team en het contract? Pas dan kun je kiezen.',
+            'De fasen van DMAIC zijn vragen, geen werkwijze. Hoe je de oplossing bouwt of test, kan op verschillende manieren, en die keuze hangt af van wat je weet.',
+          ],
+          simpler: [
+            'Denk aan een huisarts die eerst vragen stelt voordat hij een behandeling kiest: sinds wanneer, waar, hoe erg. Vijf vragen over het project doen hetzelfde: ze laten zien wat je weet en wat nog onduidelijk is, en daarna kies je de aanpak.',
+            'Denk aan een vaste route naar een vakantiebestemming. Je komt langs dezelfde plaatsen, maar of je rijdt, vliegt of de trein neemt, hangt af van het weer en de bagage. DMAIC is de route, de methode het vervoermiddel in het laatste stuk.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'read',
+          title: 'De antwoorden lezen',
+          teach: [
+            'Lees de antwoorden samen. Onduidelijke oplossing en eisen die nog bewegen wijzen naar korte rondes (agile). Een bekende oplossing, vaste eisen en een vast contract wijzen naar voorspellend. Een verbeterproject met een getal dat je kunt meten wijst naar DMAIC; bij veel data komt er Six Sigma-statistiek bij.',
+            'Eén eigenaar, één gebied en een paar weken wijzen naar een A3 of kaizenevent. Een A3 is een verbeterrapport op één blad, een kaizenevent een team dat een gebied in een paar dagen verbetert. Een geleend team vraagt om weinig vaste overleggen en duidelijke weekafspraken.',
+          ],
+          why: [
+            'Elk antwoord zegt iets over hoeveel je al weet. Weet je weinig, dan loont snel proberen en bijstellen. Weet je veel, dan loont vooraf uitdenken, omdat bijstellen dan alleen geld kost.',
+            'Een klein probleem met één eigenaar heeft geen grote structuur nodig. En wie maar deels beschikbaar is, kan niet elke dag aan tafel zitten, dus werk je met vaste weekafspraken.',
+          ],
+          simpler: [
+            'Denk aan het kiezen van een route. Ken je de weg, dan volg je de kaart. Ken je hem niet, dan rijd je een stukje en kijk je opnieuw. Wie veel weet, plant vooraf; wie weinig weet, probeert en past aan.',
+            'Denk aan een buurtactie. Eén buurtbewoner met een klein klusje pakt het zelf aan, en een groep vrijwilligers die alleen op zaterdag kan, spreekt een vast uur af. De opzet past bij wie er is en hoe groot de klus is.',
+          ],
+          pictures: [
+            {
+              id: 'pm.approach.choose.map',
+              alt: 'Tabel die antwoorden op de vijf keuzevragen koppelt aan de aanpak waar ze naar wijzen.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'hybrid',
+          title: 'Hybride, geen compromis',
+          teach: [
+            'Vaak is het antwoord een hybride vorm (hybrid form). Stel: een fabrikant bouwt hardware met vaste leveringen van leveranciers, maar de software eromheen is nog niet uitgedacht. Voor de hardware plan je vooraf, voor de software werk je in korte rondes. Een ander voorbeeld is een DMAIC-project met een kaizenevent in de fase Verbeteren.\n\nHybride is geen halfslachtig compromis. Je geeft elk deel de aanpak die bij dat deel past, en je maakt duidelijk waar de grens loopt.',
+          ],
+          why: [
+            'Een project bestaat uit delen die verschillen in wat je weet. Eén aanpak voor alles maakt een deel te strak of te los, dus je past de aanpak per deel aan.',
+          ],
+          simpler: [
+            'Denk aan een verbouwing waarbij de muren volgens een tekening worden gezet, maar de inrichting je al doende bepaalt. Voor het ene deel gebruik je de bouwtekening, voor het andere probeer je meubels uit. Je kiest per onderdeel en je weet waar de grens ligt.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'imposed',
+          title: 'Als de klant al heeft gekozen',
+          teach: [
+            'De uitzondering: de klant heeft de methode al gekozen, een opgelegde methode (imposed method). Vecht daar niet tegen. Vraag wat vastligt, zoals gates en sjablonen, en wat vrij is, namelijk hoe het team binnen de kaders werkt.',
+          ],
+          why: [
+            'Een klant heeft redenen voor zijn methode: rapportage, audit, vergelijkbaarheid. Daar win je niets door tegen te strijden, maar binnen de kaders is meestal ruimte, en wie die vindt houdt vertrouwen én beweegt toch.',
+          ],
+          simpler: [
+            'Denk aan een huis in een wijk met huisregels over de kleur van de gevel. Je vecht niet over de kleur, je vraagt wat de regels zijn, en binnen die regels richt je de tuin zo in als jij wilt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'people',
+          title: 'De mensenkant',
+          teach: [
+            'De beste methode is die waar sponsor en team zich aan houden. Een voorspellende aanpak die niemand volgt, is slechter dan een lichte aanpak die wel wordt gebruikt.\n\nEen scherpe vraag aan jezelf: “Welke twee antwoorden op de vijf vragen wegen hier het zwaarst, en wat zou me van gedachten doen veranderen?” Zo kun je je keuze ook uitleggen aan een kritische sponsor.',
+          ],
+          why: [
+            'Een methode werkt alleen via gedrag: mensen die haar volgen. Wat mensen niet gebruiken, levert niets op, hoe goed het ook is ontworpen.',
+          ],
+          simpler: [
+            'Denk aan een dieetschema van tien pagina’s dat niemand volhoudt, tegenover een simpel regeltje dat wel lukt. Het simpele regeltje wint. Een methode telt pas als de mensen die ermee werken haar echt gebruiken.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'example',
+          title: 'Drie cases, drie keuzes',
+          example: {
+            kind: 'faded',
+            text: 'Drie cases bij drie klanten.\n\n1. Een netbeheerder wil een app voor de planning van monteurs. Gebruikers weten niet precies wat ze willen, het team is vast, het contract is een raamovereenkomst zonder vaste scope.\n2. Een maakbedrijf vervangt een transportband volgens een vast ontwerp, met een vaste prijs en een vaste einddatum.\n3. Een fabriek heeft al een jaar 8% uitval op een lijn; de machine logt elke seconde data.',
+            ask: 'Welke familie kies je per case, en op welke twee antwoorden baseer je dat?',
+            reveal: '1. Korte rondes (agile): onbekende oplossing en eisen die nog bewegen, en een contract zonder vaste scope laat dat toe. 2. Voorspellend: bekende oplossing en een vast contract; wel korte rondes voor de inregeling en de training van operators, dus licht hybride. 3. DMAIC: terugkerend probleem met veel data; een kaizenevent kan in de fase Verbeteren zitten. Bij elke case schrijf je de twee zwaarste antwoorden op en wat je zou laten veranderen.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Drie cases bij drie klanten.\n\n1. Een netbeheerder wil een app voor de planning van monteurs. Gebruikers weten niet precies wat ze willen, het team is vast, het contract is een raamovereenkomst zonder vaste scope.\n2. Een maakbedrijf vervangt een transportband volgens een vast ontwerp, met een vaste prijs en een vaste einddatum.\n3. Een fabriek heeft al een jaar 8% uitval op een lijn; de machine logt elke seconde data.',
-        ask: 'Welke familie kies je per case, en op welke twee antwoorden baseer je dat?',
-        reveal: '1. Korte rondes (agile): onbekende oplossing en eisen die nog bewegen, en een contract zonder vaste scope laat dat toe. 2. Voorspellend: bekende oplossing en een vast contract; wel korte rondes voor de inregeling en de training van operators, dus licht hybride. 3. DMAIC: terugkerend probleem met veel data; een kaizenevent kan in de fase Verbeteren zitten. Bij elke case schrijf je de twee zwaarste antwoorden op en wat je zou laten veranderen.',
-      },
       said: 'Wat je hoort in projecten: “We doen altijd hetzelfde, dus dit project ook.”',
       recall: [
         {
           q: 'Je loopt de vijf keuzevragen langs voor een project bij een maakbedrijf. Welke combinatie van antwoorden pleit voor een voorspellende aanpak?',
-          options: ['Bekende oplossing, vaste eisen en een contract met vaste scope', 'Bekende oplossing, eisen die nog bewegen en een geleend team', 'Onbekende oplossing, veel data over het probleem en een vast team', 'Bekende oplossing, vaste eisen en een contract zonder vaste scope'],
+          options: [
+            'Bekende oplossing, vaste eisen en een contract met vaste scope',
+            'Bekende oplossing, eisen die nog bewegen en een geleend team',
+            'Onbekende oplossing, veel data over het probleem en een vast team',
+            'Bekende oplossing, vaste eisen en een contract zonder vaste scope',
+          ],
           answer: 'Bekende oplossing, vaste eisen en een contract met vaste scope',
           why: 'Als er weinig te leren valt en veel vastligt, loont een vooraf gemaakt plan. Bewegende eisen of een contract zonder vaste scope halen de zekerheid weg waarop voorspellend werken rust.',
         },
         {
           q: 'Een fabrikant bouwt hardware met vaste leveringen van leveranciers, maar de software eromheen is nog niet uitgedacht. Een sponsor noemt mengen halfslachtig. Wat is je antwoord?',
-          options: ['Een mengvorm is voor de klant goedkoper dan één aanpak afzonderlijk', 'Elk deel krijgt de aanpak die erbij past en je maakt duidelijk waar de grens loopt', 'Je neemt het gemiddelde van beide aanpakken, zodat het risico wordt verdeeld', 'Je legt alleen de mijlpalen vast en laat de rest aan het team over'],
+          options: [
+            'Een mengvorm is voor de klant goedkoper dan één aanpak afzonderlijk',
+            'Elk deel krijgt de aanpak die erbij past en je maakt duidelijk waar de grens loopt',
+            'Je neemt het gemiddelde van beide aanpakken, zodat het risico wordt verdeeld',
+            'Je legt alleen de mijlpalen vast en laat de rest aan het team over',
+          ],
           answer: 'Elk deel krijgt de aanpak die erbij past en je maakt duidelijk waar de grens loopt',
           why: 'Hybride gaat om passen per onderdeel, niet om het midden zoeken: vaste leveringen voorspellend, de onzekere software in korte rondes. Een gemiddelde of alleen mijlpalen laat het team zonder aanpak voor het onzekere deel.',
         },
         {
           kind: 'best',
           q: 'Een klant heeft PRINCE2 opgelegd, maar jouw team heeft korte feedbackrondes nodig. Wat is de beste eerste vraag?',
-          options: ['Of de klant bereid is de methode voor dit project te vervangen', 'Welke onderdelen van de methode ze echt gebruiken en welke je kunt weglaten', 'Wat ligt vast, zoals gates en sjablonen, en wat is vrij voor het team', 'Wie in de organisatie de methode heeft ingevoerd en waarom'],
+          options: [
+            'Of de klant bereid is de methode voor dit project te vervangen',
+            'Welke onderdelen van de methode ze echt gebruiken en welke je kunt weglaten',
+            'Wat ligt vast, zoals gates en sjablonen, en wat is vrij voor het team',
+            'Wie in de organisatie de methode heeft ingevoerd en waarom',
+          ],
           answer: 'Wat ligt vast, zoals gates en sjablonen, en wat is vrij voor het team',
           close: 'Welke onderdelen van de methode ze echt gebruiken en welke je kunt weglaten',
           why: 'Binnen een opgelegde methode zoek je eerst de ruimte die er wél is: wat vastligt en wat vrij is. “Welke onderdelen gebruiken jullie echt?” is ook sterk en wint als de klant zelf al zegt dat ze de methode losjes toepast.',
         },
         {
           q: 'Je bereidt een uitleg voor een sponsor voor over je methodekeuze. Welke van deze vragen hoort níét bij de vijf keuzecriteria?',
-          options: ['Hoe duidelijk zijn de eisen op dit moment?', 'Is het team vast of geleend van andere afdelingen?', 'Hoe goed ken je zelf de methode?', 'Wat legt het contract vast aan scope en prijs?'],
+          options: [
+            'Hoe duidelijk zijn de eisen op dit moment?',
+            'Is het team vast of geleend van andere afdelingen?',
+            'Hoe goed ken je zelf de methode?',
+            'Wat legt het contract vast aan scope en prijs?',
+          ],
           answer: 'Hoe goed ken je zelf de methode?',
           why: 'De vijf criteria zijn oplossing, eisen, data, team en contract. De keuze volgt uit het project, niet uit hoe goed je een methode kent.',
+        },
+        {
+          q: 'Een sponsor vindt dat je voorgestelde aanpak te licht is voor een project van tien weken. Wat is je sterkste argument?',
+          options: [
+            'Een zwaardere aanpak geeft de sponsor meer gelegenheid om bij te sturen',
+            'Een lichte aanpak die het team en de sponsor echt gebruiken, werkt beter dan een zware die niemand volgt',
+            'Een lichte aanpak is goedkoper, en kosten tellen zwaarder dan het resultaat',
+            'Een lichte aanpak past bij een klein team, ook als de sponsor er anders over denkt',
+          ],
+          answer: 'Een lichte aanpak die het team en de sponsor echt gebruiken, werkt beter dan een zware die niemand volgt',
+          why: 'De beste methode is die waar sponsor en team zich aan houden. Een zware aanpak die niemand volgt, levert minder op dan een lichte die wel wordt gebruikt.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke case uit het voorbeeld aan de aanpak die erbij past.',
+          pairs: [
+            ['App voor de planning van monteurs', 'Korte rondes (agile)'],
+            ['Transportband met een vast ontwerp en een vaste prijs', 'Voorspellend'],
+            ['Een jaar 8% uitval met veel data', 'DMAIC'],
+          ],
+          why: 'Onbekende oplossing en bewegende eisen wijzen naar korte rondes, een bekende oplossing met vast contract naar voorspellend, en een meetbaar probleem met veel data naar DMAIC.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'all',
+          q: 'Je loopt de vijf vragen langs voor een nieuw project. Welke antwoorden wijzen naar korte rondes? Kies alle juiste antwoorden.',
+          options: ['Een bekende oplossing', 'Een onduidelijke oplossing', 'Een vast contract met vaste scope', 'Eisen die nog bewegen', 'Een geleend team'],
+          answers: ['Een onduidelijke oplossing', 'Eisen die nog bewegen'],
+          why: 'Een onduidelijke oplossing en eisen die nog bewegen wijzen naar korte rondes. Een bekende oplossing en een vast contract wijzen naar voorspellend; een geleend team vraagt om weinig vaste overleggen.',
         },
       ],
       situation: {
         scene: 'Je zit bij een maakbedrijf. De sponsor zegt: “Wij doen alles met Six Sigma, dus dit project ook.” Het gaat om een nieuw bestelportaal voor klanten, waarvan niemand weet hoe het eruit moet zien.',
         ask: 'Wat zeg je?',
         model: '“Six Sigma is sterk als we een terugkerend probleem met data hebben. Hier weten we nog niet wat klanten willen zien, dus ik stel voor dat we korte rondes met een paar klanten doen. Voor uw rapportage koppel ik dat aan de vaste fasen, zodat uw eigen taal blijft kloppen. Zo kunt u het aan het bestuur uitleggen.”',
-        rubric: ['Waardeert de methode van de klant', 'Legt uit waarom deze situatie een andere aanpak vraagt', 'Verbindt het aan de taal van de klant'],
+        rubric: [
+          'Waardeert de methode van de klant',
+          'Legt uit waarom deze situatie een andere aanpak vraagt',
+          'Verbindt het aan de taal van de klant',
+        ],
         pushback: {
-          lines: ['“Mijn collega’s snappen dan niet meer wat we doen.”', '“Een uitzondering voor jou, en morgen wil iedereen er een.”'],
+          lines: [
+            '“Mijn collega’s snappen dan niet meer wat we doen.”',
+            '“Een uitzondering voor jou, en morgen wil iedereen er een.”',
+          ],
           model: '“Dan houden we uw begrippen, zoals fase en eindrapport, en vullen we ze met korte rondes. Het is geen uitzondering maar een regel met een voorwaarde: waar de oplossing onbekend is, werken we in rondes. Ik schrijf op wanneer dat geldt, dan kan iedereen het toepassen.”',
-          rubric: ['Behoudt de woorden van de klant', 'Maakt van de uitzondering een regel met voorwaarde', 'Biedt iets op papier aan'],
+          rubric: [
+            'Behoudt de woorden van de klant',
+            'Maakt van de uitzondering een regel met voorwaarde',
+            'Biedt iets op papier aan',
+          ],
         },
       },
       sayIt: 'Leg in 60 seconden uit hoe je met vijf vragen de methode voor een project kiest.',
       terms: [
-        { term: 'Keuzecriteria', def: 'De vragen waarmee je bepaalt welke aanpak bij een project past, zoals duidelijkheid van oplossing en eisen.' },
-        { term: 'Hybride vorm', def: 'Een combinatie van aanpakken waarin elk deel van het project de werkwijze krijgt die erbij past.' },
-        { term: 'Opgelegde methode', def: 'Een methode die de klant al heeft gekozen en die je moet volgen.' },
+        {
+          term: 'Keuzecriteria',
+          def: 'De vragen waarmee je bepaalt welke aanpak bij een project past, zoals duidelijkheid van oplossing en eisen.',
+        },
+        {
+          term: 'Hybride vorm',
+          def: 'Een combinatie van aanpakken waarin elk deel van het project de werkwijze krijgt die erbij past.',
+        },
+        {
+          term: 'Opgelegde methode',
+          def: 'Een methode die de klant al heeft gekozen en die je moet volgen.',
+        },
       ],
     },
     {
@@ -1075,67 +1542,239 @@ export default {
       pre: [
         {
           q: 'De klant eist een “PRINCE2-project” voor werk dat korte feedbackrondes nodig heeft. Wat is een goede eerste reactie?',
-          options: ['Vragen wat verplicht is en laten zien hoe de rondes als werkpakketten in de fasen passen', 'Voorstellen de rondes als aparte agile aanpak naast het PRINCE2-project te laten lopen', 'PRINCE2 volgen zoals voorgeschreven en de feedback van de operators bewaren tot de sluiting', 'Uitleggen waarom PRINCE2 niet past en een lichtere methode voorstellen'],
+          options: [
+            'Vragen wat verplicht is en laten zien hoe de rondes als werkpakketten in de fasen passen',
+            'Voorstellen de rondes als aparte agile aanpak naast het PRINCE2-project te laten lopen',
+            'PRINCE2 volgen zoals voorgeschreven en de feedback van de operators bewaren tot de sluiting',
+            'Uitleggen waarom PRINCE2 niet past en een lichtere methode voorstellen',
+          ],
           answer: 'Vragen wat verplicht is en laten zien hoe de rondes als werkpakketten in de fasen passen',
           why: 'Je vertaalt tussen hun methode en wat het werk nodig heeft, zonder te vechten: elke fase wordt een reeks rondes met de gate van het PMO erbovenop. Een parallelle aanpak of een uitgestelde feedback laat de methode en het werk uit elkaar lopen.',
         },
       ],
-      teach: [
-        'Als een klant zegt “wij doen PRINCE2” of “wij doen agile”, is dat vaak een taal en een set sjablonen. Jouw werk is vertalen tussen methoden (translating between methods) zonder de kern te verliezen: een statusrapport van de klant is een sprintoverzicht in andere woorden, een fase is een reeks rondes met een besluit aan het eind.\n\nGebruik hun woorden; een eigen begrippenset kost je vertrouwen.',
-        'Pas de methode openlijk aan (tailoring). Zowel PMI als PeopleCert vraagt erom: PMI bouwt in de PMBOK Guide op principes (principles) en prestatiedomeinen en biedt processen alleen als leidraad om aan te passen, en de nieuwste PRINCE2 legt volgens PeopleCert meer nadruk op aanpassen, mensen en duurzaamheid.\n\nJe kunt dus zeggen: “Het raamwerk zelf vraagt om afstemming op dit project.” Dat is een sterker argument dan “ik doe het liever anders”.',
-        'Let op methodetheater (method theatre): sjablonen zijn ingevuld, gates zijn gehaald, maar er worden geen besluiten genomen. Signalen: het statusrapport verandert nooit, elke gate wordt zonder discussie goedgekeurd, niemand leest de risicolijst, en de echte besluiten vallen buiten de vergadering.\n\nEen toetsvraag voor elk document: “Welk besluit is hierdoor genomen of voorkomen?” Is er geen antwoord, dan is het theater.',
-        'Een PMO dat om certificaten vraagt, laat zien hoe je wordt beoordeeld: ook op taal en naleving, niet alleen op resultaat. Dat is geen belediging, het is informatie. Toon je vakmanschap in hun woorden en laat daarnaast resultaten zien.\n\nWie certificaten ziet als bewijs van gedrag, vergist zich; wie ze negeert, mist hoe de organisatie je leest.',
-        'Wat experts bespreken: puristen zeggen dat een gemengde aanpak geen echte PRINCE2 meer is. Praktijkmensen vragen wat de sponsor en de auditor nodig hebben om het project te kunnen uitleggen en verdedigen.\n\nEen scherpe vraag: “Als een auditor over een jaar dit project bekijkt, welke besluiten en bewijzen wil ik dan kunnen laten zien?” Daaruit volgt hoeveel van de methode je nodig hebt.',
+      parts: [
+        {
+          id: 'language',
+          title: 'Vertalen tussen methoden',
+          teach: [
+            'Een fabriek vraagt een “PRINCE2-project” om de ploegenoverdracht te verbeteren, maar de operators moeten om de twee weken meedenken. Dat lijkt te botsen. Vaak is het een taalprobleem: “wij doen PRINCE2” of “wij doen agile” is een taal en een set sjablonen.',
+            'Jouw werk is vertalen tussen methoden (translating between methods) zonder de kern te verliezen: een statusrapport van de klant is een sprintoverzicht in andere woorden, een fase is een reeks rondes met een besluit aan het eind. Gebruik hun woorden; een eigen begrippenset kost je vertrouwen.',
+          ],
+          why: [
+            'Methoden rusten op dezelfde basis: werk plannen, uitvoeren, controleren en besluiten. Ze geven het andere namen, waardoor ze lijken te botsen terwijl de inhoud overeenkomt.',
+            'Mensen vertrouwen wie hun woorden gebruikt. Een eigen set termen laat de klant vertalen, en dat kost moeite en maakt jou tot de buitenstaander.',
+          ],
+          simpler: [
+            'Denk aan twee mensen die over hetzelfde gerecht praten, de een in het Nederlands en de ander in het Frans. Ze lijken het oneens, maar ze bedoelen hetzelfde. Een methode is vaak een andere taal voor dezelfde dingen.',
+            'Denk aan een gast in een vreemd land die de lokale woorden voor brood en bus leert. Hij wordt sneller geholpen dan wie in zijn eigen taal blijft praten. Zo gebruik je bij een klant diens termen, terwijl jij weet wat erachter zit.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'tailor',
+          title: 'Openlijk aanpassen',
+          teach: [
+            'Pas de methode openlijk aan (tailoring). PMI, de organisatie achter de PMBOK Guide, bouwt die op principes (principles) en prestatiedomeinen en biedt processen alleen als leidraad om aan te passen. PeopleCert, de beheerder van PRINCE2, legt in de nieuwste versie meer nadruk op aanpassen, mensen en duurzaamheid.\n\nJe kunt dus zeggen: “Het raamwerk zelf vraagt om afstemming op dit project.” Dat is een sterker argument dan “ik doe het liever anders”.',
+          ],
+          why: [
+            'Een methode die zelf om aanpassing vraagt, geeft je een argument dat niet van jou komt. Dat haalt de persoonlijke voorkeur uit de discussie en laat zien dat je de methode juist serieus neemt.',
+          ],
+          simpler: [
+            'Denk aan een recept dat zelf zegt: proef en pas de kruiden aan naar smaak. Wie dan de zout- en pepermaat verandert, volgt het recept juist. Zo vraagt een methodeboek zelf om aanpassing: wie aanpast, volgt de bedoeling.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'theatre',
+          title: 'Methodetheater ontmaskeren',
+          teach: [
+            'Let op methodetheater (method theatre): sjablonen zijn ingevuld, gates zijn gehaald, maar er worden geen besluiten genomen. Signalen: het statusrapport verandert nooit, elke gate wordt zonder discussie goedgekeurd, niemand leest de risicolijst, en de echte besluiten vallen buiten de vergadering.',
+            'Een toetsvraag voor elk document: “Welk besluit is hierdoor genomen of voorkomen?” Is er geen antwoord, dan is het theater.',
+          ],
+          why: [
+            'Een document bestaat om een besluit mogelijk te maken. Reageert niemand erop, dan is de vorm losgekomen van de reden en kost het alleen tijd.',
+            'De vraag dwingt elk document te verdedigen met een gevolg. Een document dat geen besluit nam of voorkwam, had even goed niet kunnen bestaan.',
+          ],
+          simpler: [
+            'Denk aan een brandoefening waarbij iedereen het formulier invult maar niemand de uitgang kiest. Het vinkje staat er, het doel is weg. Zo werkt methodetheater: alles ziet er in orde uit, maar er wordt niets besloten.',
+            'Denk aan een zolder vol dozen. Bij elke doos vraag je: heb ik dit het afgelopen jaar gebruikt? Een document dat geen besluit voedde, is zo’n doos die je net zo goed weg kunt doen.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'pmo',
+          title: 'Het PMO leest ook jou',
+          teach: [
+            'Een PMO dat om certificaten vraagt, laat zien hoe je wordt beoordeeld: ook op taal en naleving, niet alleen op resultaat. Dat is geen belediging, het is informatie. Toon je vakmanschap in hun woorden en laat daarnaast resultaten zien.\n\nWie certificaten ziet als bewijs van gedrag, vergist zich; wie ze negeert, mist hoe de organisatie je leest.',
+          ],
+          why: [
+            'Een organisatie die veel mensen moet beoordelen, kan niet bij iedereen meekijken. Ze vertrouwt daarom op wat zichtbaar en controleerbaar is: taal, papieren en naleving. Dat zegt iets over haar werkwijze, niet over jouw kwaliteit.',
+          ],
+          simpler: [
+            'Denk aan een sollicitatie waarbij de werkgever naar je diploma’s vraagt. Dat betekent niet dat hij je niet vertrouwt: zo leest hij je. Je laat je diploma’s zien in zijn termen en je laat daarna zien wat je kunt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'experts',
+          title: 'Puristen en praktijkmensen',
+          teach: [
+            'Wat experts bespreken: puristen zeggen dat een gemengde aanpak geen echte PRINCE2 meer is. Praktijkmensen vragen wat de sponsor en de auditor (iemand die controleert of het project volgens de regels is gedaan) nodig hebben om het project te kunnen uitleggen en verdedigen.\n\nEen scherpe vraag: “Als een auditor over een jaar dit project bekijkt, welke besluiten en bewijzen wil ik dan kunnen laten zien?” Daaruit volgt hoeveel van de methode je nodig hebt.',
+          ],
+          why: [
+            'Een methode dient een doel: het project laten slagen en verantwoorden. De purist vraagt of het nog de methode is, de praktijkman of het doel gehaald wordt. De vraag naar de auditor verbindt die twee.',
+          ],
+          simpler: [
+            'Denk aan een recept voor stamppot. De een zegt: hou je aan het recept, anders is het geen stamppot. De ander vraagt: smaakt het goed en kunnen we uitleggen wat erin zit? Voor een project telt de tweede vraag zwaarder, zeker als iemand later controleert.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'example',
+          title: 'PRINCE2 met korte rondes',
+          example: {
+            kind: 'faded',
+            text: 'Een fabriek vraagt een “PRINCE2-project” voor het verbeteren van de ploegenoverdracht op vier lijnen. De operators moeten om de twee weken zien en meedenken over de nieuwe overdracht. Het PMO verlangt een eindfaserapport en een highlight report (een korte statusmelding) per fase.',
+            ask: 'Hoe voldoe je aan de methode van de klant en houd je de korte rondes?',
+            reveal: 'Maak van elke fase een reeks rondes van twee weken: de fase houdt de gate van het PMO, de rondes zijn de werkpakketten erbinnen. Het highlight report is de samenvatting van de laatste ronde met wat de operators zagen en zeiden. Het eindfaserapport laat zien welke besluiten de rondes hebben gevoed. Gebruik hun termen, stel de operators voor als gebruikersgroep en vraag het PMO of ze een sjabloon van een pagina voor de rondes accepteren. Zo is de methode gevolgd en de feedback behouden.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een fabriek vraagt een “PRINCE2-project” voor het verbeteren van de ploegenoverdracht op vier lijnen. De operators moeten om de twee weken zien en meedenken over de nieuwe overdracht. Het PMO verlangt een eindfaserapport en een highlight report (een korte statusmelding) per fase.',
-        ask: 'Hoe voldoe je aan de methode van de klant en houd je de korte rondes?',
-        reveal: 'Maak van elke fase een reeks rondes van twee weken: de fase houdt de gate van het PMO, de rondes zijn de werkpakketten erbinnen. Het highlight report is de samenvatting van de laatste ronde met wat de operators zagen en zeiden. Het eindfaserapport laat zien welke besluiten de rondes hebben gevoed. Gebruik hun termen, stel de operators voor als gebruikersgroep en vraag het PMO of ze een sjabloon van een pagina voor de rondes accepteren. Zo is de methode gevolgd en de feedback behouden.',
-      },
       said: 'Wat je hoort in projecten: “We hebben alle sjablonen ingevuld en alle gates gehaald, dus het project is gezond.”',
       recall: [
         {
           q: 'Bij een klant zijn alle sjablonen ingevuld en de gates gehaald, maar het statusrapport verandert al maanden niet en niemand leest de risicolijst. Wat is hier aan de hand?',
-          options: ['Een goed lopend project: de gates zijn gehaald en de sjablonen ingevuld', 'Een project dat binnen de tolerantie blijft en dus niet hoeft bij te sturen', 'Methodetheater: de vorm wordt afgewerkt zonder dat besluiten vallen', 'Een PMO dat te weinig sjablonen vraagt voor de omvang van het project'],
+          options: [
+            'Een goed lopend project: de gates zijn gehaald en de sjablonen ingevuld',
+            'Een project dat binnen de tolerantie blijft en dus niet hoeft bij te sturen',
+            'Methodetheater: de vorm wordt afgewerkt zonder dat besluiten vallen',
+            'Een PMO dat te weinig sjablonen vraagt voor de omvang van het project',
+          ],
           answer: 'Methodetheater: de vorm wordt afgewerkt zonder dat besluiten vallen',
           why: 'Ingevulde sjablonen en gehaalde gates zonder besluiten is methodetheater. Binnen tolerantie blijven is iets anders: dan zijn de besluiten er niet nodig, maar zie je wel dat het rapport verandert.',
         },
         {
           q: 'Je wilt in een stuurgroepmap van twaalf documenten laten zien welke alleen voor de vorm bestaan. Welke vraag stel je bij ieder document?',
-          options: ['Wie heeft het document als laatste goedgekeurd en wanneer?', 'Past het document in het sjabloon van het PMO?', 'Wordt het document door de stuurgroep gelezen vóór de vergadering?', 'Welk besluit is hierdoor genomen of voorkomen?'],
+          options: [
+            'Wie heeft het document als laatste goedgekeurd en wanneer?',
+            'Past het document in het sjabloon van het PMO?',
+            'Wordt het document door de stuurgroep gelezen vóór de vergadering?',
+            'Welk besluit is hierdoor genomen of voorkomen?',
+          ],
           answer: 'Welk besluit is hierdoor genomen of voorkomen?',
           why: 'Documenten bestaan om besluiten mogelijk te maken; is er geen besluit, dan is het theater. Gelezen worden is nog geen besluit nemen, en goedkeuring of sjabloon zeggen niets over wat het document deed.',
         },
         {
           q: 'Een PMO vraagt bij je start om je certificaten en een overzicht van de methoden die je kent. Hoe lees je dat?',
-          options: ['Als wantrouwen: ze geloven niet dat je werk in een andere methode goed genoeg is', 'Als bewijs dat resultaten voor hen minder tellen dan het diploma', 'Als informatie: ze beoordelen je ook op hun taal en regels, naast je resultaten', 'Als formaliteit die geen gevolg heeft voor hoe ze je werk beoordelen'],
+          options: [
+            'Als wantrouwen: ze geloven niet dat je werk in een andere methode goed genoeg is',
+            'Als bewijs dat resultaten voor hen minder tellen dan het diploma',
+            'Als informatie: ze beoordelen je ook op hun taal en regels, naast je resultaten',
+            'Als formaliteit die geen gevolg heeft voor hoe ze je werk beoordelen',
+          ],
           answer: 'Als informatie: ze beoordelen je ook op hun taal en regels, naast je resultaten',
           why: 'Het is geen belediging maar informatie over hoe de organisatie je leest: ook op taal en naleving. Toon je vakmanschap in hun woorden en laat daarnaast resultaten zien.',
         },
         {
           q: 'Een PMO-medewerker zegt dat jouw aangepaste route “geen echte PRINCE2” meer is. Welk argument is het sterkst?',
-          options: ['Dat de klant jou heeft ingehuurd om het beter te doen dan de methode', 'Dat jouw route sneller is en daarom meer oplevert voor het budget', 'Dat andere klanten van het adviesbureau dezelfde aanpassing accepteren', 'Dat PMI en PeopleCert zelf vragen om aanpassing aan het project'],
+          options: [
+            'Dat de klant jou heeft ingehuurd om het beter te doen dan de methode',
+            'Dat jouw route sneller is en daarom meer oplevert voor het budget',
+            'Dat andere klanten van het adviesbureau dezelfde aanpassing accepteren',
+            'Dat PMI en PeopleCert zelf vragen om aanpassing aan het project',
+          ],
           answer: 'Dat PMI en PeopleCert zelf vragen om aanpassing aan het project',
           why: 'Je beroept je op de bron van de klant zelf in plaats van op je voorkeur: PMI en PeopleCert vragen om afstemming op het project. Sneller of door anderen geaccepteerd zijn argumenten over jou, niet over het raamwerk.',
+        },
+        {
+          q: 'Het PMO van een klant werkt met fasen en gates. Hoe vertaal je een fase naar jouw werk in korte rondes?',
+          options: [
+            'Als één lange ronde zonder tussentijds besluit',
+            'Als een extra sjabloon dat naast de rondes loopt',
+            'Als een gate die je zelf mag overslaan als het team tevreden is',
+            'Als een reeks rondes met een besluit aan het eind',
+          ],
+          answer: 'Als een reeks rondes met een besluit aan het eind',
+          why: 'Een fase is in jouw taal een reeks rondes met een besluit aan het eind. Zo houdt de klant zijn gate en houd jij je rondes.',
+        },
+        {
+          q: 'Een auditor bekijkt over een jaar dit project. Welke vraag helpt je nu bepalen hoeveel van de methode je nodig hebt?',
+          options: [
+            'Hoe snel kan ik de sjablonen invullen?',
+            'Hoeveel gates heeft de klant liever dan nodig is?',
+            'Welke onderdelen van de methode zijn het makkelijkst?',
+            'Welke besluiten en bewijzen wil ik dan kunnen laten zien?',
+          ],
+          answer: 'Welke besluiten en bewijzen wil ik dan kunnen laten zien?',
+          why: 'De auditor wil besluiten en bewijzen zien. Wat je daarvoor nodig hebt, bepaalt hoeveel van de methode je gebruikt, niet de snelheid of het gemak.',
+        },
+        {
+          kind: 'all',
+          q: 'Je past PRINCE2 aan voor een project met korte rondes. Welke dingen kloppen? Kies alle juiste antwoorden.',
+          options: [
+            'Een fase wordt een reeks rondes van twee weken',
+            'De gate van het PMO vervalt',
+            'Het highlight report vat de laatste ronde samen',
+            'Het eindfaserapport laat zien welke besluiten de rondes voedden',
+            'De operators gebruiken liever eigen termen dan die van het PMO',
+          ],
+          answers: [
+            'Een fase wordt een reeks rondes van twee weken',
+            'Het highlight report vat de laatste ronde samen',
+            'Het eindfaserapport laat zien welke besluiten de rondes voedden',
+          ],
+          why: 'De fase houdt haar gate, de rondes zijn de werkpakketten erbinnen en de rapporten gebruiken de termen van het PMO. De gate vervalt dus niet en de operators krijgen geen eigen taal.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Koppel elke term van de klant aan jouw taal.',
+          pairs: [
+            ['Statusrapport van de klant', 'Een sprintoverzicht in andere woorden'],
+            ['Een fase', 'Een reeks rondes met een besluit aan het eind'],
+            ['Een document waar niemand op reageert', 'Methodetheater'],
+          ],
+          why: 'Je vertaalt zonder de kern te verliezen: het rapport is een sprintoverzicht, de fase een reeks rondes, en een document zonder besluit is theater.',
         },
       ],
       situation: {
         scene: 'Je zit bij een maakbedrijf. Het PMO wil dat je een verbeterproject volgens PRINCE2 inricht. Het team werkt het liefst in korte rondes. Een collega-consultant zegt: “Doe gewoon wat je wilt, ze controleren het toch niet.”',
         ask: 'Wat doe je?',
         model: '“Ik doe niet alsof. Ik ga naar het PMO en laat zien hoe de rondes binnen hun fasen passen, in hun eigen woorden. Zo krijgen zij hun gates en rapporten, en het team behoudt de korte feedback. Als zij iets niet accepteren, weet ik dat voordat het een probleem wordt.”',
-        rubric: ['Wijst het stiekem omzeilen af', 'Brengt de rondes onder in de fasen van de klant', 'Zorgt voor akkoord van het PMO vooraf'],
+        rubric: [
+          'Wijst het stiekem omzeilen af',
+          'Brengt de rondes onder in de fasen van de klant',
+          'Zorgt voor akkoord van het PMO vooraf',
+        ],
         pushback: {
-          lines: ['“Je maakt het onnodig ingewikkeld. Doe het zoals iedereen.”', '“Als het PMO ontdekt dat we afwijken, zitten we in de problemen.”'],
+          lines: [
+            '“Je maakt het onnodig ingewikkeld. Doe het zoals iedereen.”',
+            '“Als het PMO ontdekt dat we afwijken, zitten we in de problemen.”',
+          ],
           model: '“Juist daarom vertel ik het ze zelf. Open afwijken met hun toestemming is veilig, in het geheim afwijken niet. En het is niet ingewikkelder: de gates blijven, de rapporten blijven, alleen het werk ertussen gebeurt in rondes. Ik leg ze één A4 voor.”',
-          rubric: ['Kiest openheid boven omzeilen', 'Laat zien dat de kern van de methode blijft staan', 'Maakt de volgende stap klein en concreet'],
+          rubric: [
+            'Kiest openheid boven omzeilen',
+            'Laat zien dat de kern van de methode blijft staan',
+            'Maakt de volgende stap klein en concreet',
+          ],
         },
       },
       sayIt: 'Leg in 60 seconden uit hoe je in de methode van een klant werkt en toch de kern van je aanpak behoudt.',
       terms: [
-        { term: 'Methodetheater', def: 'Sjablonen en gates worden afgewerkt zonder dat er besluiten worden genomen.' },
-        { term: 'Vertalen tussen methoden', def: 'Je aanpak in de woorden en vormen van de methode van de klant weergeven zonder de kern te verliezen.' },
-        { term: 'Principes', def: 'De grondregels waarop een raamwerk als de PMBOK Guide rust; processen en sjablonen volgen eruit.' },
+        {
+          term: 'Methodetheater',
+          def: 'Sjablonen en gates worden afgewerkt zonder dat er besluiten worden genomen.',
+        },
+        {
+          term: 'Vertalen tussen methoden',
+          def: 'Je aanpak in de woorden en vormen van de methode van de klant weergeven zonder de kern te verliezen.',
+        },
+        {
+          term: 'Principes',
+          def: 'De grondregels waarop een raamwerk als de PMBOK Guide rust; processen en sjablonen volgen eruit.',
+        },
       ],
     },
     {

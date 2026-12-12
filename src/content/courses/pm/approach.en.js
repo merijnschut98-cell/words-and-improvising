@@ -849,44 +849,148 @@ export default {
     {
       id: 'pm.approach.families',
       gist: 'Four method families and a mix; DMAIC is a project structure for any improvement, not only for Six Sigma.',
-      pictures: [{ id: 'pm.approach.families.map', after: 3, alt: 'Table of the four method families and the hybrid mix, each with the well-known methods that belong to it.' }],
       title: 'The method families',
       pre: [
         {
           q: 'A client says: “We work according to PRINCE2.” What does that tell you about how the project runs?',
-          options: ['That the team works in two-week sprints with a review at the end', 'That the project managers have earned a diploma in the method', 'That there is a method, not how strictly it is followed', 'That the project is improved with DMAIC in five phases'],
+          options: [
+            'That the team works in two-week sprints with a review at the end',
+            'That the project managers have earned a diploma in the method',
+            'That there is a method, not how strictly it is followed',
+            'That the project is improved with DMAIC in five phases',
+          ],
           answer: 'That there is a method, not how strictly it is followed',
           why: 'PRINCE2 is a method; how strictly it is applied, you have to ask. Sprints belong to agile, a diploma proves knowledge and DMAIC is another family.',
         },
       ],
-      teach: [
-        'There are four method families and a blend. A method family is a group of ways of working with the same basic idea.\n\nThe four families: predictive, agile, Lean improvement and improving with DMAIC. The blend is called hybrid: for example fixed milestones with short rounds inside. Below, each family lists the well-known methods that belong to it.',
-        'Predictive: plan first, then execute and manage deviations. Waterfall (a fixed order of phases), PRINCE2 (stages, themes and roles) and stage-gate (a decision gate after each phase) belong here.\n\nAgile: short rounds each ending with something working. Scrum (sprints), Kanban (work on a board, with a limit on what runs at once) and SAFe (agile for many teams together) belong here. The lessons Choosing a way of working and The five Scrum events explain this.',
-        'Lean improvement: the people who do the work improve it with small experiments. PDCA (plan, do, check, act: a small cycle), the A3 (an improvement report on one sheet), the kaizen event (a team improves one area in a few days) and value stream analysis (you draw how the work flows and where it waits) belong here.\n\nHow they work is in the module Engineering problem solving in Engineering.',
-        'Improving with DMAIC: a project structure for any improvement, not only for Six Sigma. Five phases: Define, Measure, Analyse, Improve, Control. Each phase delivers something the next one needs; that is how DMAIC holds the project together.\n\nSix Sigma adds statistics. Lean uses the same phases without that statistics, for example with a kaizen event in the Improve phase. Related are 8D (eight steps for one quality problem, often a customer complaint) and DMADV (when you design something new).',
-        'The PMBOK Guide from PMI and the ICB from IPMA are not a method but a body of knowledge: they describe what a project manager must know and be able to do. PRINCE2 is a method, with themes, stages and roles.\n\nA certificate proves that someone passed an exam, not how a project works. Ask further: which parts do you really use? PeopleCert, the owner of PRINCE2, writes that the latest PRINCE2 works together with Agile, Lean and ITIL.',
+      parts: [
+        {
+          id: 'four',
+          title: 'One problem, four families',
+          teach: [
+            'At a grid operator, 30 of the 100 work orders per week reach the fitters too late. For that one problem there are four ways of working, the method families: groups of ways of working with the same basic idea. They are predictive, agile, Lean improvement and improving with DMAIC. Each method family has well-known methods.\n\nBesides those there is a mix: hybrid, for example fixed milestones with short rounds inside.',
+          ],
+          why: [
+            'Each family answers a different kind of uncertainty: do you already know what to build, or are you still finding out? That is why there is no single approach for everything, and why you have to choose.',
+          ],
+          simpler: [
+            'Think of four ways to deal with a leaking roof. You draw a new roof and build it, you repair piece by piece and look after each piece, the residents try small things themselves, or you first measure where the water comes in. Each way fits a different problem.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'predagile',
+          title: 'Predictive and agile',
+          teach: [
+            'Predictive: plan first, then carry out and manage deviations. You design a new order process, build it and introduce it; it takes about six months. Waterfall (phases in a fixed order), PRINCE2 (a method with phases, themes and roles) and stage-gate (a decision gate after each phase) belong here.',
+            'Agile: short rounds that each deliver something that works. In rounds of two weeks you test a new weekly cut-off time with one team, see what happens and adjust. Scrum (working in sprints, short rounds), Kanban (work on a board, with a limit on what runs at once) and SAFe (agile for many teams together) belong here.',
+          ],
+          why: [
+            'Whoever knows up front what he needs wins by thinking it all through: a change afterwards costs more than an error on paper. That is why you plan everything first and then manage the deviations.',
+            'If you do not yet know exactly what works, a short round teaches more than a long plan. Each round delivers something to react to, so you correct after two weeks instead of after six months.',
+          ],
+          simpler: [
+            'Think of building a house from a blueprint. You draw everything up front, the builder builds it, and every deviation from the drawing is judged separately. That works well when you know what you want, because changing afterwards is expensive.',
+            'Think of cooking a new dish for guests. You taste after every addition and adjust, instead of fixing the whole recipe in advance. That way you notice in time what does not work. Short rounds with something working are that tasting.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'lean',
+          title: 'Lean improvement',
+          teach: [
+            'Lean improvement: the people who do the work improve it with small experiments. In a three-day kaizen event, a team with the planners draws the value stream of an order and removes the first waiting time.\n\nPDCA (plan, do, check, act), the A3 (an improvement report on one sheet), the kaizen event (a team improves an area in a few days) and value stream analysis (you draw how the work flows and where it waits) belong here.',
+          ],
+          why: [
+            'The people who do the work see the waste first. A small experiment costs little and teaches fast, so they can improve things themselves without waiting for a big project.',
+          ],
+          simpler: [
+            'Think of a family that wants to improve the morning routine. Nobody hires an adviser: the family members try a small change, see whether the morning runs smoother and keep it or undo it. Lean improvement is such small trials, done by those who do the work.',
+          ],
+          ask: ['r7'],
+        },
+        {
+          id: 'dmaic',
+          title: 'Improving with DMAIC',
+          teach: [
+            'Improving with DMAIC: a project structure for any improvement, not only for Six Sigma. You set the goal, measure for four weeks where the orders wait, find that approval is the biggest delay, improve that step and set up a weekly measurement that holds it. That is five phases: Define, Measure, Analyse, Improve, Control. Each phase delivers something the next one needs.',
+            'Six Sigma adds statistics. Lean uses the same phases without those statistics, for example with a kaizen event in the Improve phase. Related are 8D (eight steps for one quality problem, often a customer complaint) and DMADV (when you design something new). A hybrid approach combines families, such as DMAIC with short rounds in the Improve phase.',
+          ],
+          why: [
+            'An improvement often fails because nobody first established what was wrong. The fixed order forces you to measure the problem before you solve it, and to secure the result before the attention disappears.',
+            'Statistics is a tool to confirm causes, not the structure itself. That is why you can follow the five phases without calculations, and Six Sigma adds the statistics where the figures call for it.',
+          ],
+          simpler: [
+            'Think of losing weight. You set a goal, you weigh yourself, you look for where the calories come from, you adjust your eating and you make it a fixed habit. DMAIC is that path, but for a problem in a company.',
+            'Think of a route planner. The route in steps is the structure, the statistics is an extra map with traffic and weather. That map helps, but you can follow the route without it. Six Sigma is DMAIC with that extra map.',
+          ],
+          pictures: [
+            {
+              id: 'pm.approach.families.map',
+              alt: 'Table of the four method families and the hybrid mix, each with the well-known methods that belong to it.',
+            },
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'framework',
+          title: 'Framework, method and certificate',
+          teach: [
+            'The PMBOK Guide of PMI and the ICB of IPMA are not a method but a body of knowledge: they describe what a project manager must know and be able to do. PMI and IPMA are organisations of project managers. PRINCE2 is a method, with themes, phases and roles.',
+            'A certificate proves that someone passed an exam, not how a project works. Ask further: which parts do you really use? PeopleCert, the owner of PRINCE2, also writes that the latest PRINCE2 is combined with Agile, Lean and ITIL (a management method for IT services).',
+          ],
+          why: [
+            'A body of knowledge describes what you must know, a method prescribes what you do and in what order. Those are different kinds of documents, even if they often sit side by side on the same shelf.',
+            'An exam tests whether you know what is in the book, not whether you apply it under pressure. How someone works shows only in what he really uses, so you ask further.',
+          ],
+          simpler: [
+            'Think of a cookbook and a dictionary of the kitchen. The dictionary explains what a roux is and what a cook must know. The cookbook says what you do at which moment. A body of knowledge is the dictionary, a method the cookbook.',
+            'Think of passing the driving test. It proves that someone passed, not that he drives well in rush hour. A certificate says the same: someone knows the material. How he works, you hear by asking what he really uses.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'example',
+          title: 'One problem, every approach',
+          example: {
+            kind: 'worked',
+            text: 'One problem at a grid operator: of the 100 work orders per week, 30 reach the fitters too late. How does each family tackle it?\n\nPredictive: you design a new order process, build it and introduce it; it is done after about six months.\n\nAgile: in rounds of two weeks you test a new weekly cut-off time with one team, see what happens and adjust.\n\nLean improvement: in a three-day kaizen event a team with the planners draws the value stream of an order and removes the first waiting time.\n\nDMAIC: you set the goal, measure for four weeks where the orders wait, find that approval is the biggest delay, improve that step and set up a weekly measurement that holds it. With statistics this is called Six Sigma; without, it is a well-structured improvement project.\n\nHybrid: DMAIC as the structure, with short rounds in the Improve phase to test the new cut-off time.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'One problem at a grid operator: of the 100 work orders a week, 30 reach the fitters late. How does each family tackle it?\n\nPredictive: you design a new order process, build it and introduce it; after about six months it is done.\n\nAgile: in rounds of two weeks you test a new weekly cut-off time with one team, see what happens and adjust.\n\nLean improvement: in a three-day kaizen event a team with the planners draws the value stream of an order and removes the first wait.\n\nDMAIC: you fix the goal, measure for four weeks where the orders wait, find that approval is the biggest delay, improve that step and set up a weekly measurement that holds it. With statistics this is called Six Sigma; without, it is a well-structured improvement project.\n\nHybrid: DMAIC as the structure, with short rounds in the Improve phase to test the new cut-off time.',
-      },
       said: 'What you hear in projects: “We do PRINCE2, so the templates have to be filled in.”',
       recall: [
         {
           q: 'What is PRINCE2?',
-          options: ['A body of knowledge from PMI with performance domains', 'An agile framework for small teams working in sprints', 'A method with themes, stages and roles', 'A certificate that project managers get after an exam'],
+          options: [
+            'A body of knowledge from PMI with performance domains',
+            'An agile framework for small teams working in sprints',
+            'A method with themes, stages and roles',
+            'A certificate that project managers get after an exam',
+          ],
           answer: 'A method with themes, stages and roles',
           why: 'PRINCE2 prescribes a way of working; the PMBOK Guide describes knowledge. It is neither an agile framework nor a certificate, even though an exam is attached to it.',
         },
         {
           q: 'A candidate shows a certificate. What does that tell you?',
-          options: ['That the candidate’s projects succeed more often than those of others', 'That the candidate can combine the method well with agile', 'That the candidate’s clients apply the method strictly', 'That the candidate passed an exam, not how the projects work'],
+          options: [
+            'That the candidate’s projects succeed more often than those of others',
+            'That the candidate can combine the method well with agile',
+            'That the candidate’s clients apply the method strictly',
+            'That the candidate passed an exam, not how the projects work',
+          ],
           answer: 'That the candidate passed an exam, not how the projects work',
           why: 'A certificate measures knowledge on one day, not behaviour in a project. Ask which parts the candidate really uses.',
         },
         {
           q: 'A grid operator wants to improve the share of late work orders and has no statistician. A colleague says DMAIC then does not fit. What is right?',
-          options: ['DMAIC is a project structure for an improvement; statistics are an extra, not a requirement', 'DMAIC belongs to Six Sigma and needs statistical tests throughout the project', 'DMAIC is an agile way of working with which a team builds new products', 'DMAIC is a body of knowledge that describes what a project manager must know'],
+          options: [
+            'DMAIC is a project structure for an improvement; statistics are an extra, not a requirement',
+            'DMAIC belongs to Six Sigma and needs statistical tests throughout the project',
+            'DMAIC is an agile way of working with which a team builds new products',
+            'DMAIC is a body of knowledge that describes what a project manager must know',
+          ],
           answer: 'DMAIC is a project structure for an improvement; statistics are an extra, not a requirement',
           why: 'DMAIC holds an improvement project together in five phases. Six Sigma adds statistics, but Lean uses the same phases without them; it is not an agile way of working or a body of knowledge either.',
         },
@@ -898,62 +1002,214 @@ export default {
           why: '30% − 12% = 18 percentage points.',
           hint: 'Subtract the new share from the old share.',
         },
+        {
+          kind: 'match',
+          q: 'Match each family to its basic idea.',
+          pairs: [
+            ['Predictive', 'Plan first, then carry out and manage deviations'],
+            ['Agile', 'Short rounds that each deliver something that works'],
+            ['Lean improvement', 'The people who do the work improve it with small experiments'],
+            ['DMAIC', 'Five phases that hold an improvement project together'],
+          ],
+          why: 'Each family has its own basic idea: plan up front, short rounds, small experiments by the people on the floor, or a fixed structure of five phases.',
+        },
+        {
+          q: 'A project leader combines fixed milestones with short rounds inside them. What is such an approach called?',
+          options: ['Predictive', 'Agile', 'Hybrid', 'Lean improvement'],
+          answer: 'Hybrid',
+          why: 'A mix of families, such as fixed milestones with short rounds inside, is called hybrid. Predictive and agile are the two families combined here.',
+        },
+        {
+          kind: 'all',
+          q: 'A client asks which methods belong to agile. Select all that apply.',
+          options: ['PRINCE2', 'Scrum', 'Stage-gate', 'Kanban', 'SAFe'],
+          answers: ['Scrum', 'Kanban', 'SAFe'],
+          why: 'Scrum, Kanban and SAFe work with short rounds or a board. PRINCE2 and stage-gate belong to the predictive family.',
+        },
+        {
+          q: 'A team of planners wants to improve one area in three days, with the people who do the work. Which Lean method fits?',
+          options: ['An A3 by one owner', 'A kaizen event', 'A value stream analysis on paper', 'A DMAIC project of several months'],
+          answer: 'A kaizen event',
+          why: 'A kaizen event is a team that improves an area in a few days. An A3 is an improvement report, a value stream analysis a drawing of the work, and DMAIC takes months.',
+        },
       ],
       situation: {
         scene: 'You are at a manufacturer. The director says: “I want this project done agile, because that is modern.” It concerns moving a production line with a fixed design and a fixed end date.',
         ask: 'What do you say?',
         model: '“I understand you want short feedback. A line move has a fixed design and a fixed date, which fits a predictive approach. Where we can use short rounds is tuning the line and training the operators. Then we combine the two: fixed milestones for you, short rounds where learning is needed.”',
-        rubric: ['Acknowledges the wish for short feedback', 'Explains which family fits the fixed design', 'Proposes a hybrid that includes the wish'],
+        rubric: [
+          'Acknowledges the wish for short feedback',
+          'Explains which family fits the fixed design',
+          'Proposes a hybrid that includes the wish',
+        ],
         pushback: {
-          lines: ['“So you are saying agile is not possible? Other consultants do it.”', '“Isn’t a hybrid a compromise nobody is happy with?”'],
+          lines: [
+            '“So you are saying agile is not possible? Other consultants do it.”',
+            '“Isn’t a hybrid a compromise nobody is happy with?”',
+          ],
           model: '“Agile is certainly possible, in the places where there is still something to learn. A hybrid is not a compromise but giving each part of the work the approach that fits it. The move stays on schedule for you, and the operators see something working every two weeks.”',
-          rubric: ['Does not get defensive', 'Explains why a hybrid is not a compromise', 'Links it to a benefit for the director'],
+          rubric: [
+            'Does not get defensive',
+            'Explains why a hybrid is not a compromise',
+            'Links it to a benefit for the director',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds which method families exist and what separates PRINCE2, the PMBOK Guide and a certificate.',
       terms: [
-        { term: 'Method family', def: 'A group of ways of working with the same basic idea: predictive, agile, Lean improvement, improving with DMAIC or a mix.' },
-        { term: 'Body of knowledge', def: 'A description of what a professional must know and be able to do, without prescribing one way of working.' },
-        { term: 'Method', def: 'A prescribed way of working with steps, roles and products, such as PRINCE2.' },
-        { term: 'Certificate', def: 'Proof that someone followed a course and passed an exam.' },
-        { term: 'DMAIC', def: 'Five phases that structure an improvement project and hold it together: define, measure, analyse, improve and control. Used in Lean, Six Sigma and beyond.' },
+        {
+          term: 'Method family',
+          def: 'A group of ways of working with the same basic idea: predictive, agile, Lean improvement, improving with DMAIC or a mix.',
+        },
+        {
+          term: 'Body of knowledge',
+          def: 'A description of what a professional must know and be able to do, without prescribing one way of working.',
+        },
+        {
+          term: 'Method',
+          def: 'A prescribed way of working with steps, roles and products, such as PRINCE2.',
+        },
+        {
+          term: 'Certificate',
+          def: 'Proof that someone followed a course and passed an exam.',
+        },
+        {
+          term: 'DMAIC',
+          def: 'Five phases that structure an improvement project and hold it together: define, measure, analyse, improve and control. Used in Lean, Six Sigma and beyond.',
+        },
       ],
     },
     {
       id: 'pm.approach.dmaic',
       gist: 'DMAIC is a project structure for any improvement: define, measure, analyse, improve and control, with a tollgate review after each phase.',
-      pictures: [{ id: 'pm.approach.dmaic.flow', after: 2, alt: 'Flow of the five DMAIC phases, each with the result the next phase needs.' }],
       title: 'DMAIC on a small problem',
       pre: [
         {
           q: 'A supplier takes 6 working days on average over a quote and the client wants 3. You lead a DMAIC project. What do you do first?',
-          options: ['Go through a month of quotes and tackle the slowest step straight away', 'Look into a new quoting system and see what it would save', 'Plan a three-day kaizen event to speed up the quote', 'Fix the goal in numbers and measure the current duration'],
+          options: [
+            'Go through a month of quotes and tackle the slowest step straight away',
+            'Look into a new quoting system and see what it would save',
+            'Plan a three-day kaizen event to speed up the quote',
+            'Fix the goal in numbers and measure the current duration',
+          ],
           answer: 'Fix the goal in numbers and measure the current duration',
           why: 'DMAIC starts with define and measure: a goal in numbers and a baseline. Whoever tackles the slowest step or picks a system straight away jumps to a solution before knowing what is going on.',
         },
       ],
-      teach: [
-        'DMAIC is a project structure for any improvement you can put a number on, not only for Six Sigma. Five phases: define, measure, analyse, improve and control.\n\nEach phase delivers something the next one needs. That is how the structure holds the project together: you do not jump to a solution before you know what is going on.',
-        'Define: you write a project charter, the Six Sigma kind: the problem, the goal in numbers, the scope, the team and the date. Measure: you make a baseline of current performance, with a fixed definition, a fixed source and a fixed period.\n\nResult of these two phases: one number everybody agrees on, and a goal you can check later.',
-        'Analyse: you look for where the loss is. Simply, that can be done by counting where the work waits. Improve: you test a solution on a small scale and measure whether the number moves. Control: you make sure it keeps working with an owner, a fixed measurement and agreements in daily work.\n\nThe last phase is often skipped. Then the result slips back once the attention is gone.',
-        'At the end of each phase there is a tollgate review: a short decision moment with the sponsor. Is what we have right, and do we go on? That way you stop in time if the problem proves smaller or the data is missing.\n\nIt is not an exam but a conversation: what do we know now, what is the number, what is the next step?',
-        'Which improvement road fits which size? As a rule of thumb: an A3 for one owner who tackles one problem in a few weeks. A kaizen event for one area in a few days, often three to five, with the people who do the work. DMAIC for an improvement project with a fixed structure over a few months, with or without Six Sigma statistics.\n\nHow an A3 or a kaizen event works is in the module Engineering problem solving in Engineering.',
+      parts: [
+        {
+          id: 'case',
+          title: 'A quote that takes too long',
+          example: {
+            kind: 'worked',
+            text: 'At a supplier, a quote takes 6 working days on average; the customer wants 3.\n\nDefine: goal, 80% of the quotes within 3 working days. Measure: 40 quotes over four weeks, 6.0 working days on average. Analyse: you count where a quote waits; of the 6 days, 4 go on waiting for the technical check by one engineer. Improve: quotes for repeat parts go through without that check; a three-week test gives 3.4 days on average. Control: a weekly chart, the sales assistant as owner and a check after eight weeks.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'define',
+          title: 'Defining and measuring',
+          teach: [
+            'DMAIC is a project structure with five phases. Define: you write a project charter (a Six Sigma project charter): the problem, the goal in numbers, the scope (what is and is not part of the project), the team and the date. For the quote: 80% within 3 working days, instead of “faster”.',
+            'Measure: you make a baseline of current performance, with a fixed definition, a fixed source and a fixed period. For the quote: 40 quotes over four weeks, 6.0 working days on average. Result of these two phases: one number everybody agrees on, and a goal you can check later.',
+          ],
+          why: [
+            'Without a goal in numbers nobody can say whether it worked. Everything you measure later is compared with it, so the goal must be clear before you measure.',
+            'A number without a fixed definition, source and period is a guess: one week counts it differently from the next. Only when everyone measures the same does a difference mean something.',
+          ],
+          simpler: [
+            'Think of a runner who says he wants to get faster. Without a target time and date he never knows whether it worked. With a goal he can check on a fixed day whether he made it.',
+            'Think of two people comparing their height, one with shoes and one without, on another day. Their difference says nothing. Measuring only works if you measure the same way every time: the same instrument, the same moment.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'analyse',
+          title: 'Analysing and improving',
+          teach: [
+            'Analyse: you look for where the loss is. A simple way is to count where the work waits. For the quote, of the 6 days, 4 go on waiting for the technical check by one engineer.',
+            'Improve: you test a solution on a small scale and measure whether the number moves. Quotes for repeat parts go through without that check; a three-week test gives 3.4 days on average. Only then do you roll it out widely.',
+          ],
+          why: [
+            'Loss is seldom where the gut feeling looks for it. Counting where the work waits shows which step takes the most time, and that step you tackle first.',
+            'A solution on a small scale costs little if it does not work. The number shows whether it does anything, before you invest heavily.',
+          ],
+          simpler: [
+            'Think of a traffic jam on the motorway. You do not solve it by everyone driving faster, but by looking at where the traffic stands still. First find where the work waits, only then intervene.',
+            'Think of a test ride on a new bike. You ride a lap before you buy it and notice whether you like it better. A test on a small scale is that lap: cheap, quick, and the number tells you whether the approach really helps.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'control',
+          title: 'Control',
+          teach: [
+            'Control: you make sure it keeps working, with an owner, a fixed measurement and agreements in daily work. For the quote: a weekly chart, the sales assistant as owner and a check after eight weeks.\n\nThe last phase is often skipped. Then the result slips back as soon as the attention is gone.',
+          ],
+          why: [
+            'A change that nobody owns and nobody measures fades by itself: people fall back into old habits as soon as nobody looks. An owner and a fixed measurement keep the attention there.',
+          ],
+          simpler: [
+            'Think of a new exercise routine. Without a fixed day, a buddy and a logbook it stops after a few weeks. Control is that fixed moment, that buddy and that logbook, but for an improvement in a company.',
+          ],
+          pictures: [
+            {
+              id: 'pm.approach.dmaic.flow',
+              alt: 'Flow of the five DMAIC phases, each with the result the next phase needs.',
+            },
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'gate',
+          title: 'The tollgate',
+          teach: [
+            'At the end of each phase there is a tollgate review: a short decision moment with the sponsor. Is what we have right, and do we continue? That way you stop in time if the problem proves smaller or the data is missing.\n\nIt is not an exam but a conversation: what do we know now, what is the number, what is the next step?',
+          ],
+          why: [
+            'An early stop costs little, a late stop a lot. A fixed moment to look prevents the project from running on out of habit while the assumption it began with no longer holds.',
+          ],
+          simpler: [
+            'Think of a stop on a long car journey. You look at the map, check the fuel and decide whether to follow the route or take a detour. A tollgate is such a stop for the project.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'size',
+          title: 'Which improvement route fits',
+          teach: [
+            'Which improvement route fits which size? As a rule of thumb: an A3 (an improvement report on one sheet) for one owner who tackles one problem in a few weeks. A kaizen event for one area in a few days, often three to five, with the people who do the work. DMAIC for an improvement project with a fixed structure over several months, with or without Six Sigma statistics.',
+          ],
+          why: [
+            'Structure costs time. The smaller the problem and the shorter the road, the lighter the structure may be. A big problem with many people involved needs a heavier structure to hold together.',
+          ],
+          simpler: [
+            'Think of tidying a room, a garage and a whole house. A room you do in an afternoon on your own, a garage with the family over a weekend, a whole house you plan over months with a list. The improvement route grows with the job.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a supplier a quote takes 6 working days on average; the client wants 3.\n\nDefine: goal, 80% of quotes within 3 working days. Measure: 40 quotes over four weeks, 6.0 working days on average. Analyse: you count where a quote waits; of the 6 days, 4 go to waiting for the technical check by a single engineer. Improve: quotes for repeat parts go through without that check; a three-week test gives 3.4 days on average. Control: a weekly chart, the sales support person as owner and a check after eight weeks.',
-      },
       said: 'What you hear in projects: “We know what the problem is, let us just start on the solution.”',
       recall: [
         {
           q: 'Which result must the measure phase deliver before the tollgate review is passed?',
-          options: ['A list of causes showing where the loss sits, the largest at the top', 'A goal in numbers and an agreed scope', 'A small-scale test that shows the figure moves', 'A baseline with a fixed definition, source and period'],
+          options: [
+            'A list of causes showing where the loss sits, the largest at the top',
+            'A goal in numbers and an agreed scope',
+            'A small-scale test that shows the figure moves',
+            'A baseline with a fixed definition, source and period',
+          ],
           answer: 'A baseline with a fixed definition, source and period',
           why: 'Measure delivers the baseline; without it you cannot say later whether anything improved. The cause list belongs to analyse, the goal to define and the test to improve.',
         },
         {
           q: 'A team has brought the quote time from 6 to 3.4 days and wants to close. The team leader says: “It works, control is unnecessary.” What is your answer?',
-          options: ['Without an owner and a fixed measurement the figure slides back once attention fades', 'The three-week test is too short; control is extra time to prove the solution', 'Control is extra time to push the improvement down towards 3 days', 'Control is needed so that the sponsor gets an extra decision point on the budget'],
+          options: [
+            'Without an owner and a fixed measurement the figure slides back once attention fades',
+            'The three-week test is too short; control is extra time to prove the solution',
+            'Control is extra time to push the improvement down towards 3 days',
+            'Control is needed so that the sponsor gets an extra decision point on the budget',
+          ],
           answer: 'Without an owner and a fixed measurement the figure slides back once attention fades',
           why: 'An improvement without an owner and measurement often disappears again; that is why control is a phase of its own. The test belongs to improve, and an extra decision point or further gain is not its purpose.',
         },
@@ -967,101 +1223,321 @@ export default {
         },
         {
           q: 'A manager wants one department improved within a single working week, with the people who work there. Which improvement route fits that size?',
-          options: ['A DMAIC project of several months with a four-week baseline', 'An A3 by one owner who takes a few weeks', 'A PRINCE2 project with five gates and a steering group', 'A three-day kaizen event with the team'],
+          options: [
+            'A DMAIC project of several months with a four-week baseline',
+            'An A3 by one owner who takes a few weeks',
+            'A PRINCE2 project with five gates and a steering group',
+            'A three-day kaizen event with the team',
+          ],
           answer: 'A three-day kaizen event with the team',
           why: 'Size and duration decide the route: a few days and one area is a kaizen event; an A3 is for one owner over weeks, DMAIC for a fixed structure over months.',
+        },
+        {
+          q: 'A team sees that quotes take 6 working days on average. How do you find, in the Analyse phase, where the loss is?',
+          options: [
+            'You ask the team to work faster everywhere',
+            'You test a new system on the whole quote flow at once',
+            'You count where a quote waits',
+            'You set up a weekly chart with an owner',
+          ],
+          answer: 'You count where a quote waits',
+          why: 'In Analyse you look for where the loss is, for example by counting where the work waits. Testing a new system belongs to Improve, the weekly chart to Control.',
+        },
+        {
+          kind: 'all',
+          q: 'The team is at a tollgate with the sponsor. Which things belong there? Select all that apply.',
+          options: [
+            'Who failed in this phase?',
+            'What do we know now, and what is the number?',
+            'Do we continue, or do we stop?',
+            'What is the next step?',
+          ],
+          answers: [
+            'What do we know now, and what is the number?',
+            'Do we continue, or do we stop?',
+            'What is the next step?',
+          ],
+          why: 'A tollgate is a conversation about what you know, whether you continue and what the next step is. It is not an exam in which someone is judged.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each phase to what the team did for the quote.',
+          pairs: [
+            ['Define', 'Set the goal: 80% within 3 working days'],
+            ['Measure', 'Counted forty quotes over four weeks'],
+            ['Analyse', 'Looked for where a quote waits'],
+            ['Control', 'Set up a weekly chart with an owner'],
+          ],
+          why: 'Each phase has its own work: setting the goal, measuring, finding the loss and holding the improvement.',
         },
       ],
       situation: {
         scene: 'You are at a supplier. The sales manager says: “We know the technical check is the problem. Just add a second engineer.” You have no measurement yet.',
         ask: 'What do you say?',
         model: '“You may be right, and then this is quickly solved. I first want to count for four weeks where quotes wait, otherwise we pay an engineer for a guess. If it really is the check, you have the evidence and the budget case. If it is something else, we have filled an expensive hole.”',
-        rubric: ['Takes the manager’s intuition seriously', 'Asks for a short measurement before the solution', 'Names the risk of an expensive guess'],
+        rubric: [
+          'Takes the manager’s intuition seriously',
+          'Asks for a short measurement before the solution',
+          'Names the risk of an expensive guess',
+        ],
         pushback: {
-          lines: ['“Four weeks of measuring? That is a month in which the client keeps complaining.”', '“I have years of experience, I know where it is.”'],
+          lines: [
+            '“Four weeks of measuring? That is a month in which the client keeps complaining.”',
+            '“I have years of experience, I know where it is.”',
+          ],
           model: '“I understand, and your experience helps me measure in a focused way. If we count the waiting time per step, we have a first picture after two weeks. If it is the check, the solution starts with evidence. Until then you can give the client a date you stand behind.”',
           rubric: ['Acknowledges the client’s pressure', 'Uses the manager’s experience', 'Offers a shorter first measurement'],
         },
       },
       sayIt: 'Explain in 60 seconds what each DMAIC phase delivers and why you do not start on a solution at once.',
       terms: [
-        { term: 'Project charter', def: 'The short agreement at the start of DMAIC on problem, goal in numbers, scope, team and date.' },
-        { term: 'Baseline', def: 'The measured performance before the change, with a fixed definition, source and period.' },
-        { term: 'Tollgate review', def: 'A short decision moment at the end of a phase: is it right and do we go on?' },
-        { term: 'Control', def: 'Making sure an improvement keeps working, with an owner, a fixed measurement and agreements in daily work.' },
+        {
+          term: 'Project charter',
+          def: 'The short agreement at the start of DMAIC on problem, goal in numbers, scope, team and date.',
+        },
+        {
+          term: 'Baseline',
+          def: 'The measured performance before the change, with a fixed definition, source and period.',
+        },
+        {
+          term: 'Tollgate review',
+          def: 'A short decision moment at the end of a phase: is it right and do we go on?',
+        },
+        {
+          term: 'Control',
+          def: 'Making sure an improvement keeps working, with an owner, a fixed measurement and agreements in daily work.',
+        },
       ],
     },
     {
       id: 'pm.approach.choose',
       gist: 'Choose the method with five questions about solution, requirements, data, team and contract; often a hybrid form is the answer.',
-      pictures: [{ id: 'pm.approach.choose.map', after: 1, alt: 'Table linking answers to the five selection questions to the approach they point to.' }],
       title: 'Choosing the method for this project',
       pre: [
         {
           q: 'A grid operator wants an app for scheduling fitters. Users do not know exactly what they need, the team is fixed and the contract is a framework agreement without fixed scope. Which approach fits?',
-          options: ['Make a full design up front, have it approved and then build with a fixed end date', 'Short rounds in which fitters judge something that works every time', 'A stage-gate with the design up front and short rounds only during the build', 'A DMAIC project with four weeks of measuring the fitters’ current planning'],
+          options: [
+            'Make a full design up front, have it approved and then build with a fixed end date',
+            'Short rounds in which fitters judge something that works every time',
+            'A stage-gate with the design up front and short rounds only during the build',
+            'A DMAIC project with four weeks of measuring the fitters’ current planning',
+          ],
           answer: 'Short rounds in which fitters judge something that works every time',
           why: 'Unknown solution, moving requirements and a contract without fixed scope point to short rounds. A design up front suits a known solution; the hybrid stage-gate settles the unknown too late.',
         },
       ],
-      teach: [
-        'DMAIC is the spine; the choice in this lesson is about how you work inside Improve: predictively, in sprints or hybrid.\n\nFive questions decide the choice, the selection criteria. How clear is the solution? How clear are the requirements? Is there data about the problem? Is the team permanent or borrowed, so only partly available? What does the contract fix, such as scope and price?\n\nYou ask them of the sponsor and the team, and you write the answers down.',
-        'Read the answers together. An unclear solution and requirements that still move point to short rounds; see also the lesson When agile fits, and when it doesn’t. A known solution, fixed requirements and a fixed contract point to predictive.\n\nAn improvement project with a number you can measure points to DMAIC; with a lot of data, Six Sigma statistics come on top. One owner, one area and a few weeks point to an A3 or kaizen event. A borrowed team asks for few fixed meetings and clear weekly agreements.',
-        'Often the answer is a hybrid form. Examples: a stage-gate with sprints inside, as the lesson Stage-gate and agile in manufacturing shows for hardware; or a DMAIC project with a kaizen event in the Improve phase.\n\nHybrid is not a half-hearted compromise. You give each part of the project the approach that fits it, and you make clear where the boundary runs.',
-        'The exception: the client has already chosen the method, an imposed method. Do not fight it. Ask what is fixed, such as gates and templates, and what is free, namely how the team works within the frame.\n\nIf you doubt whether the problem is simple, complicated or complex, the lesson Which kind of problem is this? Cynefin helps; no need to repeat that here.',
-        'The people side. The best method is the one that sponsor and team stick to. A predictive approach nobody follows is worse than a light approach that is used.\n\nA sharp question for yourself: “Which two answers to the five questions weigh most here, and what would change my mind?” That also lets you explain your choice to a critical sponsor.',
+      parts: [
+        {
+          id: 'five',
+          title: 'Five questions first',
+          teach: [
+            'A grid operator wants an app for planning fitters. The users do not know exactly what they need, the team is fixed and the contract is a framework agreement without a fixed scope. Which approach fits? Five questions decide that, the selection criteria. How clear is the solution? How clear are the requirements? Is there data about the problem? Is the team fixed or borrowed, so partly available? What does the contract fix, such as scope and price?',
+            'DMAIC stays the backbone of the route. The choice is about how you work inside the Improve phase: predictive, in sprints or hybrid. Ask the five questions to the sponsor and the team, and write down the answers.',
+          ],
+          why: [
+            'A method is an answer to a kind of uncertainty. The five questions measure that uncertainty: what do you already know about the solution, the requirements, the data, the team and the contract? Only then can you choose.',
+            'The phases of DMAIC are questions, not a way of working. How you build or test the solution can be done in several ways, and that choice depends on what you know.',
+          ],
+          simpler: [
+            'Think of a family doctor who asks questions before he chooses a treatment: since when, where, how bad. Five questions about the project do the same: they show what you know and what is still unclear, and then you choose the approach.',
+            'Think of a fixed route to a holiday destination. You pass the same places, but whether you drive, fly or take the train depends on the weather and the luggage. DMAIC is the route, the method the means of transport on the last stretch.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'read',
+          title: 'Reading the answers',
+          teach: [
+            'Read the answers together. An unclear solution and requirements that still move point to short rounds (agile). A known solution, fixed requirements and a fixed contract point to predictive. An improvement project with a number you can measure points to DMAIC; with plenty of data, Six Sigma statistics come in.',
+            'One owner, one area and a few weeks point to an A3 or kaizen event. An A3 is an improvement report on one sheet, a kaizen event a team that improves an area in a few days. A borrowed team asks for few fixed meetings and clear weekly agreements.',
+          ],
+          why: [
+            'Each answer says something about how much you already know. If you know little, trying quickly and adjusting pays. If you know a lot, thinking it through first pays, because adjusting then only costs money.',
+            'A small problem with one owner does not need a big structure. And whoever is only partly available cannot sit at the table every day, so you work with fixed weekly agreements.',
+          ],
+          simpler: [
+            'Think of choosing a route. If you know the road, you follow the map. If you do not, you drive a bit and look again. Whoever knows a lot plans in advance; whoever knows little tries and adjusts.',
+            'Think of a neighbourhood action. One resident with a small job tackles it himself, and a group of volunteers who can only come on Saturday agrees on a fixed hour. The set-up fits who is there and how big the job is.',
+          ],
+          pictures: [
+            {
+              id: 'pm.approach.choose.map',
+              alt: 'Table linking answers to the five selection questions to the approach they point to.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'hybrid',
+          title: 'Hybrid, not a compromise',
+          teach: [
+            'Often the answer is a hybrid form. Say a manufacturer builds hardware with fixed deliveries from suppliers, but the software around it is not yet thought out. For the hardware you plan up front, for the software you work in short rounds. Another example is a DMAIC project with a kaizen event in the Improve phase.\n\nHybrid is not a half-hearted compromise. You give each part the approach that fits that part, and you make clear where the boundary runs.',
+          ],
+          why: [
+            'A project consists of parts that differ in what you know. One approach for everything makes one part too tight or too loose, so you adapt the approach per part.',
+          ],
+          simpler: [
+            'Think of a renovation where the walls are put up from a drawing, but the furnishing you decide as you go. For one part you use the blueprint, for the other you try out furniture. You choose per part and you know where the boundary is.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'imposed',
+          title: 'When the client has chosen',
+          teach: [
+            'The exception: the client has already chosen the method, an imposed method. Do not fight it. Ask what is fixed, such as gates and templates, and what is free, namely how the team works within the frame.',
+          ],
+          why: [
+            'A client has reasons for his method: reporting, audit, comparability. You gain nothing by fighting that, but there is usually room within the frame, and whoever finds it keeps trust and still moves.',
+          ],
+          simpler: [
+            'Think of a house in a neighbourhood with rules on the colour of the front. You do not fight over the colour, you ask what the rules are, and within them you lay out the garden as you like.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'people',
+          title: 'The people side',
+          teach: [
+            'The best method is the one that sponsor and team stick to. A predictive approach that nobody follows is worse than a light approach that is used.\n\nA sharp question to yourself: “Which two answers to the five questions weigh most here, and what would change my mind?” That way you can also explain your choice to a critical sponsor.',
+          ],
+          why: [
+            'A method only works through behaviour: people who follow it. What people do not use delivers nothing, however well it was designed.',
+          ],
+          simpler: [
+            'Think of a ten-page diet plan that nobody keeps up, against a simple rule that does work. The simple rule wins. A method only counts if the people who work with it really use it.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'example',
+          title: 'Three cases, three choices',
+          example: {
+            kind: 'faded',
+            text: 'Three cases at three clients.\n\n1. A grid operator wants an app for planning fitters. Users do not know exactly what they want, the team is fixed, the contract is a framework agreement without a fixed scope.\n2. A manufacturer replaces a conveyor belt to a fixed design, with a fixed price and a fixed end date.\n3. A factory has had 8% scrap on a line for a year; the machine logs data every second.',
+            ask: 'Which family do you choose per case, and on which two answers do you base it?',
+            reveal: '1. Short rounds (agile): an unknown solution and requirements that still move, and a contract without a fixed scope allows it. 2. Predictive: a known solution and a fixed contract; but short rounds for the fine-tuning and the training of operators, so lightly hybrid. 3. DMAIC: a recurring problem with plenty of data; a kaizen event can sit in the Improve phase. For each case you write down the two heaviest answers and what would make you change.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Three cases at three clients.\n\n1. A grid operator wants an app for planning fitters. Users do not know exactly what they want, the team is permanent, the contract is a framework agreement without fixed scope.\n2. A manufacturer replaces a conveyor to a fixed design, with a fixed price and a fixed end date.\n3. A plant has had 8% scrap on a line for a year; the machine logs data every second.',
-        ask: 'Which family do you choose per case, and on which two answers do you base it?',
-        reveal: '1. Short rounds (agile): unknown solution and requirements that still move, and a contract without fixed scope allows it. 2. Predictive: known solution and a fixed contract; short rounds for tuning and operator training, so lightly hybrid. 3. DMAIC: recurring problem with lots of data; a kaizen event can sit in the Improve phase. For each case you write down the two heaviest answers and what would change your mind.',
-      },
       said: 'What you hear in projects: “We always do the same thing, so this project too.”',
       recall: [
         {
           q: 'You go through the five selection questions for a project at a manufacturer. Which combination of answers argues for a predictive approach?',
-          options: ['Known solution, fixed requirements and a contract with fixed scope', 'Known solution, requirements that still move and a borrowed team', 'Unknown solution, plenty of data about the problem and a fixed team', 'Known solution, fixed requirements and a contract without fixed scope'],
+          options: [
+            'Known solution, fixed requirements and a contract with fixed scope',
+            'Known solution, requirements that still move and a borrowed team',
+            'Unknown solution, plenty of data about the problem and a fixed team',
+            'Known solution, fixed requirements and a contract without fixed scope',
+          ],
           answer: 'Known solution, fixed requirements and a contract with fixed scope',
           why: 'When there is little to learn and much is fixed, a plan made up front pays. Moving requirements or a contract without fixed scope take away the certainty predictive working rests on.',
         },
         {
           q: 'A manufacturer builds hardware with fixed deliveries from suppliers, but the software around it is not yet worked out. A sponsor calls mixing half-hearted. What is your answer?',
-          options: ['A mixed form is cheaper for the client than one approach on its own', 'Each part gets the approach that fits it, with a clear boundary', 'You take the average of both approaches, so that the risk is spread', 'You fix only the milestones and leave the rest to the team'],
+          options: [
+            'A mixed form is cheaper for the client than one approach on its own',
+            'Each part gets the approach that fits it, with a clear boundary',
+            'You take the average of both approaches, so that the risk is spread',
+            'You fix only the milestones and leave the rest to the team',
+          ],
           answer: 'Each part gets the approach that fits it, with a clear boundary',
           why: 'Hybrid is about fitting each part, not about finding the middle: fixed deliveries predictive, the uncertain software in short rounds. An average or only milestones leaves the team without an approach for the uncertain part.',
         },
         {
           kind: 'best',
           q: 'A client has imposed PRINCE2, but your team needs short feedback rounds. What is the best first question?',
-          options: ['Whether the client is willing to replace the method for this project', 'Which parts of the method they really use and which you can drop', 'What is fixed, such as gates and templates, and what is free for the team', 'Who in the organisation introduced the method and why'],
+          options: [
+            'Whether the client is willing to replace the method for this project',
+            'Which parts of the method they really use and which you can drop',
+            'What is fixed, such as gates and templates, and what is free for the team',
+            'Who in the organisation introduced the method and why',
+          ],
           answer: 'What is fixed, such as gates and templates, and what is free for the team',
           close: 'Which parts of the method they really use and which you can drop',
           why: 'Within an imposed method you first look for the room there is: what is fixed and what is free. “Which parts do you really use?” is also strong and wins when the client already says it applies the method loosely.',
         },
         {
           q: 'You prepare an explanation for a sponsor about your method choice. Which of these questions does not belong to the five selection criteria?',
-          options: ['How clear are the requirements at this moment?', 'Is the team fixed or borrowed from other departments?', 'How well do you know the method yourself?', 'What does the contract fix in scope and price?'],
+          options: [
+            'How clear are the requirements at this moment?',
+            'Is the team fixed or borrowed from other departments?',
+            'How well do you know the method yourself?',
+            'What does the contract fix in scope and price?',
+          ],
           answer: 'How well do you know the method yourself?',
           why: 'The five criteria are solution, requirements, data, team and contract. The choice follows from the project, not from how well you know a method.',
+        },
+        {
+          q: 'A sponsor finds the approach you propose too light for a ten-week project. What is your strongest argument?',
+          options: [
+            'A heavier approach gives the sponsor more chances to steer',
+            'A light approach that team and sponsor really use works better than a heavy one nobody follows',
+            'A light approach is cheaper, and cost counts for more than the result',
+            'A light approach fits a small team, even if the sponsor thinks otherwise',
+          ],
+          answer: 'A light approach that team and sponsor really use works better than a heavy one nobody follows',
+          why: 'The best method is the one that sponsor and team stick to. A heavy approach that nobody follows delivers less than a light one that is used.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each case from the example to the approach that fits it.',
+          pairs: [
+            ['App for planning fitters', 'Short rounds (agile)'],
+            ['Conveyor belt with a fixed design and a fixed price', 'Predictive'],
+            ['A year of 8% scrap with plenty of data', 'DMAIC'],
+          ],
+          why: 'An unknown solution and moving requirements point to short rounds, a known solution with a fixed contract to predictive, and a measurable problem with plenty of data to DMAIC.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'all',
+          q: 'You go through the five questions for a new project. Which answers point to short rounds? Select all that apply.',
+          options: ['A known solution', 'An unclear solution', 'A fixed contract with a fixed scope', 'Requirements that still move', 'A borrowed team'],
+          answers: ['An unclear solution', 'Requirements that still move'],
+          why: 'An unclear solution and requirements that still move point to short rounds. A known solution and a fixed contract point to predictive; a borrowed team asks for few fixed meetings.',
         },
       ],
       situation: {
         scene: 'You are at a manufacturer. The sponsor says: “We do everything with Six Sigma, so this project too.” It concerns a new ordering portal for customers, and nobody knows what it should look like.',
         ask: 'What do you say?',
         model: '“Six Sigma is strong when we have a recurring problem with data. Here we do not yet know what customers want to see, so I suggest we do short rounds with a few customers. For your reporting I link that to the fixed phases, so your own language stays correct. That way you can explain it to the board.”',
-        rubric: ['Values the client’s method', 'Explains why this situation asks for another approach', 'Links it to the client’s language'],
+        rubric: [
+          'Values the client’s method',
+          'Explains why this situation asks for another approach',
+          'Links it to the client’s language',
+        ],
         pushback: {
-          lines: ['“My colleagues will no longer understand what we are doing.”', '“An exception for you, and tomorrow everybody wants one.”'],
+          lines: [
+            '“My colleagues will no longer understand what we are doing.”',
+            '“An exception for you, and tomorrow everybody wants one.”',
+          ],
           model: '“Then we keep your concepts, such as phase and final report, and fill them with short rounds. It is not an exception but a rule with a condition: where the solution is unknown, we work in rounds. I will write down when that applies, so everybody can use it.”',
-          rubric: ['Keeps the client’s words', 'Turns the exception into a rule with a condition', 'Offers something on paper'],
+          rubric: [
+            'Keeps the client’s words',
+            'Turns the exception into a rule with a condition',
+            'Offers something on paper',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds how you choose the method for a project with five questions.',
       terms: [
-        { term: 'Selection criteria', def: 'The questions with which you decide which approach fits a project, such as clarity of solution and requirements.' },
-        { term: 'Hybrid form', def: 'A combination of approaches in which each part of the project gets the way of working that fits it.' },
-        { term: 'Imposed method', def: 'A method the client has already chosen and that you must follow.' },
+        {
+          term: 'Selection criteria',
+          def: 'The questions with which you decide which approach fits a project, such as clarity of solution and requirements.',
+        },
+        {
+          term: 'Hybrid form',
+          def: 'A combination of approaches in which each part of the project gets the way of working that fits it.',
+        },
+        {
+          term: 'Imposed method',
+          def: 'A method the client has already chosen and that you must follow.',
+        },
       ],
     },
     {
@@ -1071,67 +1547,239 @@ export default {
       pre: [
         {
           q: 'The client demands a “PRINCE2 project” for work that needs short feedback rounds. What is a good first reaction?',
-          options: ['Ask what is mandatory and show how the rounds fit in the stages as work packages', 'Propose running the rounds as a separate agile approach alongside the PRINCE2 project', 'Follow PRINCE2 as prescribed and keep the operators’ feedback until the close', 'Explain why PRINCE2 does not fit and propose a lighter method'],
+          options: [
+            'Ask what is mandatory and show how the rounds fit in the stages as work packages',
+            'Propose running the rounds as a separate agile approach alongside the PRINCE2 project',
+            'Follow PRINCE2 as prescribed and keep the operators’ feedback until the close',
+            'Explain why PRINCE2 does not fit and propose a lighter method',
+          ],
           answer: 'Ask what is mandatory and show how the rounds fit in the stages as work packages',
           why: 'You translate between their method and what the work needs, without fighting: each stage becomes a series of rounds with the PMO’s gate on top. A parallel approach or postponed feedback lets the method and the work drift apart.',
         },
       ],
-      teach: [
-        'When a client says “we do PRINCE2” or “we do agile”, that is often a language and a set of templates. Your job is translating between methods without losing the core: the client’s status report is a sprint overview in other words, a stage is a series of rounds with a decision at the end.\n\nUse their words; a vocabulary of your own costs you trust.',
-        'Use tailoring openly. Both PMI and PeopleCert ask for it: in the PMBOK Guide PMI builds on principles and performance domains and offers processes only as guidance to tailor, and the latest PRINCE2 puts more emphasis, according to PeopleCert, on tailoring, people and sustainability.\n\nSo you can say: “The framework itself asks for adaptation to this project.” That is a stronger argument than “I would rather do it differently”.',
-        'Watch for method theatre: templates are filled in, gates are passed, but no decisions are taken. Signs: the status report never changes, every gate is approved without discussion, nobody reads the risk list, and the real decisions happen outside the meeting.\n\nA test question for every document: “Which decision was taken or prevented by this?” If there is no answer, it is theatre.',
-        'A PMO that asks for certificates shows how you will be judged: also on language and compliance, not only on results. That is not an insult, it is information. Show your craft in their words and show results alongside.\n\nWhoever sees certificates as proof of behaviour is mistaken; whoever ignores them misses how the organisation reads you.',
-        'What experts discuss: purists say a mixed approach is no longer real PRINCE2. Practitioners ask what the sponsor and the auditor need in order to explain and defend the project.\n\nA sharp question: “If an auditor looks at this project in a year, which decisions and evidence do I want to be able to show?” From that follows how much of the method you need.',
+      parts: [
+        {
+          id: 'language',
+          title: 'Translating between methods',
+          teach: [
+            'A factory asks for a “PRINCE2 project” to improve the shift handover, but the operators must help think along every two weeks. That seems to clash. Often it is a language problem: “we do PRINCE2” or “we do agile” is a language and a set of templates.',
+            'Your job is translating between methods without losing the core: a client’s status report is a sprint overview in other words, a phase is a series of rounds with a decision at the end. Use their words; a set of terms of your own costs you trust.',
+          ],
+          why: [
+            'Methods rest on the same basis: planning work, doing it, checking it and deciding. They give it different names, so they seem to clash while the content matches.',
+            'People trust whoever uses their words. A set of your own terms makes the client translate, which costs effort and makes you the outsider.',
+          ],
+          simpler: [
+            'Think of two people talking about the same dish, one in Dutch and the other in French. They seem to disagree, but they mean the same. A method is often another language for the same things.',
+            'Think of a guest in a foreign country who learns the local words for bread and bus. He gets help faster than someone who keeps speaking his own language. Likewise, you use the client’s terms while you know what is behind them.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'tailor',
+          title: 'Tailoring openly',
+          teach: [
+            'Tailor the method openly. PMI, the organisation behind the PMBOK Guide, builds it on principles and performance domains and offers processes only as a guide to adapt. PeopleCert, the owner of PRINCE2, puts more emphasis in the latest version on tailoring, people and sustainability.\n\nSo you can say: “The framework itself asks for adjustment to this project.” That is a stronger argument than “I would rather do it differently”.',
+          ],
+          why: [
+            'A method that itself asks for adjustment gives you an argument that does not come from you. That takes personal preference out of the discussion and shows that you take the method seriously.',
+          ],
+          simpler: [
+            'Think of a recipe that itself says: taste and adjust the herbs to your liking. Whoever then changes the salt and pepper follows the recipe. Likewise a method book itself asks for adjustment: whoever adjusts follows the intention.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'theatre',
+          title: 'Spotting method theatre',
+          teach: [
+            'Watch for method theatre: templates are filled in, gates are passed, but no decisions are made. Signs: the status report never changes, every gate is approved without discussion, nobody reads the risk list, and the real decisions are made outside the meeting.',
+            'A test question for every document: “Which decision did this make or prevent?” If there is no answer, it is theatre.',
+          ],
+          why: [
+            'A document exists to make a decision possible. If nobody reacts to it, the form has come loose from the reason and it only costs time.',
+            'The question forces every document to be defended with a consequence. A document that made or prevented no decision might as well not have existed.',
+          ],
+          simpler: [
+            'Think of a fire drill where everyone fills in the form but nobody takes the exit. The tick is there, the purpose is gone. That is how method theatre works: everything looks in order, but nothing is decided.',
+            'Think of an attic full of boxes. For each box you ask: did I use this in the past year? A document that fed no decision is such a box you might as well throw away.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'pmo',
+          title: 'The PMO reads you too',
+          teach: [
+            'A PMO that asks for certificates shows how you are assessed: also on language and compliance, not only on results. That is no insult, it is information. Show your craft in their words and show results alongside.\n\nWhoever sees certificates as proof of behaviour is mistaken; whoever ignores them misses how the organisation reads you.',
+          ],
+          why: [
+            'An organisation that has to assess many people cannot look over everyone’s shoulder. It therefore relies on what is visible and checkable: language, papers and compliance. That says something about its way of working, not about your quality.',
+          ],
+          simpler: [
+            'Think of a job application where the employer asks for your diplomas. That does not mean he distrusts you: that is how he reads you. You show your diplomas in his terms and then you show what you can do.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'experts',
+          title: 'Purists and practitioners',
+          teach: [
+            'What experts discuss: purists say that a mixed approach is no longer real PRINCE2. Practitioners ask what the sponsor and the auditor (someone who checks that the project was done according to the rules) need to be able to explain and defend the project.\n\nA sharp question: “If an auditor looks at this project in a year, which decisions and evidence do I want to be able to show?” That tells you how much of the method you need.',
+          ],
+          why: [
+            'A method serves a purpose: making the project succeed and be accountable. The purist asks whether it is still the method, the practitioner whether the goal is reached. The question about the auditor connects the two.',
+          ],
+          simpler: [
+            'Think of a recipe for a traditional stew. One person says: stick to the recipe, otherwise it is not that stew. The other asks: does it taste good, and can we explain what is in it? For a project the second question weighs more, especially if someone checks later.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'example',
+          title: 'PRINCE2 with short rounds',
+          example: {
+            kind: 'faded',
+            text: 'A factory asks for a “PRINCE2 project” to improve the shift handover on four lines. The operators have to see and think along with the new handover every two weeks. The PMO demands an end stage report and a highlight report (a short status message) per phase.',
+            ask: 'How do you comply with the client’s method and keep the short rounds?',
+            reveal: 'Make each phase a series of two-week rounds: the phase keeps the PMO’s gate, the rounds are the work packages inside it. The highlight report is the summary of the last round with what the operators saw and said. The end stage report shows which decisions the rounds fed. Use their terms, present the operators as a user group and ask the PMO whether they accept a one-page template for the rounds. That way the method is followed and the feedback kept.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A plant asks for a “PRINCE2 project” to improve shift handover on four lines. The operators must see and help shape the new handover every two weeks. The PMO requires an end-stage report and a highlight report (a short status message) per stage.',
-        ask: 'How do you meet the client’s method and keep the short rounds?',
-        reveal: 'Make each stage a series of two-week rounds: the stage keeps the PMO’s gate, the rounds are the work packages inside. The highlight report is the summary of the last round with what the operators saw and said. The end-stage report shows which decisions the rounds fed. Use their terms, present the operators as a user group and ask the PMO whether they accept a one-page template for the rounds. That way the method is followed and the feedback kept.',
-      },
       said: 'What you hear in projects: “We filled in all templates and passed all gates, so the project is healthy.”',
       recall: [
         {
           q: 'At a client all templates are filled in and the gates passed, but the status report has not changed for months and nobody reads the risk register. What is going on?',
-          options: ['A project running well: the gates are passed and the templates filled in', 'A project staying within tolerance and so not needing to steer', 'Method theatre: the form is completed, but no decisions are taken', 'A PMO asking for too few templates for the size of the project'],
+          options: [
+            'A project running well: the gates are passed and the templates filled in',
+            'A project staying within tolerance and so not needing to steer',
+            'Method theatre: the form is completed, but no decisions are taken',
+            'A PMO asking for too few templates for the size of the project',
+          ],
           answer: 'Method theatre: the form is completed, but no decisions are taken',
           why: 'Completed templates and passed gates without decisions is method theatre. Staying within tolerance is something else: decisions are then not needed, but you would still see the report change.',
         },
         {
           q: 'In a steering group folder of twelve documents you want to show which exist only for the form. Which question do you ask of each document?',
-          options: ['Who approved the document last and when?', 'Does the document fit the PMO’s template?', 'Is the document read by the steering group before the meeting?', 'Which decision did this take or prevent?'],
+          options: [
+            'Who approved the document last and when?',
+            'Does the document fit the PMO’s template?',
+            'Is the document read by the steering group before the meeting?',
+            'Which decision did this take or prevent?',
+          ],
           answer: 'Which decision did this take or prevent?',
           why: 'Documents exist to make decisions possible; if there is no decision, it is theatre. Being read is not yet taking a decision, and approval or template say nothing about what the document did.',
         },
         {
           q: 'A PMO asks for your certificates and an overview of the methods you know when you start. How do you read that?',
-          options: ['As distrust: they do not believe your experience is enough', 'As proof that results count for less to them than the diploma', 'As information: they judge you on their language as well', 'As a formality with no effect on how they judge your work'],
+          options: [
+            'As distrust: they do not believe your experience is enough',
+            'As proof that results count for less to them than the diploma',
+            'As information: they judge you on their language as well',
+            'As a formality with no effect on how they judge your work',
+          ],
           answer: 'As information: they judge you on their language as well',
           why: 'It is not an insult but information about how the organisation reads you: also on language and compliance. Show your craft in their words and show results alongside.',
         },
         {
           q: 'A PMO member says your tailored route is “no longer real PRINCE2.” Which argument is strongest?',
-          options: ['That the client hired you to do better than the method', 'That your route is faster and therefore returns more for the budget', 'That other clients of the consultancy accept the same adaptation', 'That PMI and PeopleCert themselves ask for adaptation to the project'],
+          options: [
+            'That the client hired you to do better than the method',
+            'That your route is faster and therefore returns more for the budget',
+            'That other clients of the consultancy accept the same adaptation',
+            'That PMI and PeopleCert themselves ask for adaptation to the project',
+          ],
           answer: 'That PMI and PeopleCert themselves ask for adaptation to the project',
           why: 'You appeal to the client’s own source instead of your preference: PMI and PeopleCert ask for adaptation to the project. Faster or accepted by others are arguments about you, not about the framework.',
+        },
+        {
+          q: 'A client’s PMO works with phases and gates. How do you translate a phase into your work in short rounds?',
+          options: [
+            'As one long round with no decision in between',
+            'As an extra template that runs next to the rounds',
+            'As a gate you may skip if the team is satisfied',
+            'As a series of rounds with a decision at the end',
+          ],
+          answer: 'As a series of rounds with a decision at the end',
+          why: 'A phase is, in your language, a series of rounds with a decision at the end. That way the client keeps its gate and you keep your rounds.',
+        },
+        {
+          q: 'An auditor will look at this project in a year. Which question helps you decide now how much of the method you need?',
+          options: [
+            'How quickly can I fill in the templates?',
+            'How many gates does the client want beyond what is needed?',
+            'Which parts of the method are the easiest?',
+            'Which decisions and evidence do I want to be able to show?',
+          ],
+          answer: 'Which decisions and evidence do I want to be able to show?',
+          why: 'The auditor wants to see decisions and evidence. What you need for that decides how much of the method you use, not speed or convenience.',
+        },
+        {
+          kind: 'all',
+          q: 'You adapt PRINCE2 for a project with short rounds. Which things are true? Select all that apply.',
+          options: [
+            'A phase becomes a series of two-week rounds',
+            'The PMO’s gate falls away',
+            'The highlight report summarises the last round',
+            'The end stage report shows which decisions the rounds fed',
+            'The operators prefer their own terms to those of the PMO',
+          ],
+          answers: [
+            'A phase becomes a series of two-week rounds',
+            'The highlight report summarises the last round',
+            'The end stage report shows which decisions the rounds fed',
+          ],
+          why: 'The phase keeps its gate, the rounds are the work packages inside it and the reports use the PMO’s terms. So the gate does not fall away and the operators do not get a language of their own.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each term of the client to your language.',
+          pairs: [
+            ['The client’s status report', 'A sprint overview in other words'],
+            ['A phase', 'A series of rounds with a decision at the end'],
+            ['A document nobody reacts to', 'Method theatre'],
+          ],
+          why: 'You translate without losing the core: the report is a sprint overview, the phase a series of rounds, and a document without a decision is theatre.',
         },
       ],
       situation: {
         scene: 'You are at a manufacturer. The PMO wants you to set up an improvement project according to PRINCE2. The team prefers to work in short rounds. A fellow consultant says: “Just do what you want, they do not check anyway.”',
         ask: 'What do you do?',
         model: '“I do not pretend. I go to the PMO and show how the rounds fit within their stages, in their own words. That way they get their gates and reports, and the team keeps the short feedback. If they do not accept something, I know before it becomes a problem.”',
-        rubric: ['Rejects secretly working around it', 'Places the rounds within the client’s stages', 'Gets the PMO’s agreement up front'],
+        rubric: [
+          'Rejects secretly working around it',
+          'Places the rounds within the client’s stages',
+          'Gets the PMO’s agreement up front',
+        ],
         pushback: {
-          lines: ['“You are making it needlessly complicated. Do it like everybody else.”', '“If the PMO discovers we deviate, we are in trouble.”'],
+          lines: [
+            '“You are making it needlessly complicated. Do it like everybody else.”',
+            '“If the PMO discovers we deviate, we are in trouble.”',
+          ],
           model: '“That is exactly why I tell them myself. Deviating openly with their permission is safe, deviating in secret is not. And it is not more complicated: the gates stay, the reports stay, only the work in between happens in rounds. I will put one A4 in front of them.”',
-          rubric: ['Chooses openness over working around', 'Shows that the core of the method stays standing', 'Makes the next step small and concrete'],
+          rubric: [
+            'Chooses openness over working around',
+            'Shows that the core of the method stays standing',
+            'Makes the next step small and concrete',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds how you work in a client’s method while keeping the core of your approach.',
       terms: [
-        { term: 'Method theatre', def: 'Templates and gates are completed without any decisions being taken.' },
-        { term: 'Translating between methods', def: 'Expressing your approach in the words and forms of the client’s method without losing the core.' },
-        { term: 'Principles', def: 'The basic rules a framework such as the PMBOK Guide rests on; processes and templates follow from them.' },
+        {
+          term: 'Method theatre',
+          def: 'Templates and gates are completed without any decisions being taken.',
+        },
+        {
+          term: 'Translating between methods',
+          def: 'Expressing your approach in the words and forms of the client’s method without losing the core.',
+        },
+        {
+          term: 'Principles',
+          def: 'The basic rules a framework such as the PMBOK Guide rests on; processes and templates follow from them.',
+        },
       ],
     },
     {

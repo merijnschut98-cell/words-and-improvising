@@ -198,7 +198,7 @@ test('v18 F4: DMAIC is a project structure for any improvement, in the teach blo
 
 test('v18 F4: the families lesson keeps its four recall slots (kind and answer position)', async () => {
   const [en, nl] = [await lessonOf('en', 'pm.approach.families'), await lessonOf('nl', 'pm.approach.families')];
-  for (const l of [en, nl]) assert.deepEqual(l.recall.map((q) => ('number' in q ? 'num' : q.options.indexOf(q.answer))), [2, 3, 0, 'num']);
+  for (const l of [en, nl]) assert.deepEqual(l.recall.slice(0, 4).map((q) => ('number' in q ? 'num' : q.options.indexOf(q.answer))), [2, 3, 0, 'num']);
   assert.equal(nl.pre[0].options.indexOf(nl.pre[0].answer), 2);
 });
 

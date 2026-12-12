@@ -865,6 +865,38 @@
       "contract",
       "change",
       "example"
+    ],
+    "pm.approach.families": [
+      "four",
+      "predagile",
+      "lean",
+      "dmaic",
+      "framework",
+      "example"
+    ],
+    "pm.approach.dmaic": [
+      "case",
+      "define",
+      "analyse",
+      "control",
+      "gate",
+      "size"
+    ],
+    "pm.approach.choose": [
+      "five",
+      "read",
+      "hybrid",
+      "imposed",
+      "people",
+      "example"
+    ],
+    "pm.approach.translate": [
+      "language",
+      "tailor",
+      "theatre",
+      "pmo",
+      "experts",
+      "example"
     ]
   }
 }
