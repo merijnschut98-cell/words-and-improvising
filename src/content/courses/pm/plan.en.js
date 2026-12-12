@@ -8,40 +8,152 @@ export default {
       pre: [
         {
           q: 'You start the breakdown of a project with your team. Which question gives the best starting list for the WBS?',
-          options: ['“Which tasks must we carry out next week?”', '“How many hours a week can everyone give to the work?”', '“When this is done, what exists that doesn’t exist now?”', '“Who on the team has experience with this kind of work?”'],
+          options: [
+            '“Which tasks must we carry out next week?”',
+            '“How many hours a week can everyone give to the work?”',
+            '“When this is done, what exists that doesn’t exist now?”',
+            '“Who on the team has experience with this kind of work?”',
+          ],
           answer: '“When this is done, what exists that doesn’t exist now?”',
           why: 'A WBS starts from results: what exists at the end and can be checked. The other questions are about tasks and people; those come underneath.',
         },
       ],
-      teach: [
-        'Start with deliverables, not activities. A deliverable is something that exists at the end and that someone can check: “a baseline of cancellations by cause”, “a readiness check agreed by the planners” (a check that permits, materials and crew are in place before a job), “a six-week pilot (a small trial) in one region”.\n\nAsk: “If this project is done, what is there that isn’t there now?” Write four to seven deliverables. Activities come later, under each one.',
-        'The result is a WBS, a work breakdown structure: a tree with the project at the top, deliverables below it, and work packages at the bottom.\n\nOne rule from the PMI (the Project Management Institute, the big professional body) helps: the 100% rule. Together, the branches must cover all the work, and nothing outside the project. If something has to happen and it isn’t in the tree, nobody will do it.',
-        'A work package is a piece one person or a small team can do and finish. The 8–80 rule, a common rule of thumb: a package smaller than about 8 hours is micromanagement, bigger than about 80 hours hides surprises and can’t be tracked.\n\nEach package gets a verb, an owner and a definition of done, the check that says it’s finished: “Classify 3 months of cancellations by cause, done when the planning manager agrees the categories.”',
-        'Build the breakdown with the people who will do the work, not alone behind your laptop. Sticky notes on a wall, one deliverable per column, 60 minutes.\n\nPeople commit to what they helped break down. And they spot the packages you forgot, like data access, the works council (elected staff who must be consulted on big changes) or the training of the night shift. Typical forgotten work: getting permissions, training, and handing over to the line organisation that runs it afterwards.',
-        'Resistance sounds like: “We don’t need all this planning, let’s just start.” Answer: “Agreed, we start this week. Give me one hour to see what we’re signing up for, so we don’t get surprised in month two.”\n\nExperts argue about detail: some break everything down on day one, others only the next six weeks and the rest roughly. When you don’t understand the technical work, ask the expert: “What needs to be finished before you can start this?”',
+      parts: [
+        {
+          id: 'result',
+          title: 'Results first, tasks later',
+          teach: [
+            'Say you get the project of cutting the number of cancelled jobs at a grid operator (the company that runs the electricity grid). Where do you start? Not with what you will do, but with what exists afterwards. That is called a deliverable (resultaat): something that exists at the end and that someone can check. For example a baseline of cancellations per cause, or a pilot, a small trial of six weeks in one region.',
+            'So ask yourself one question: “When this project is done, what exists that does not exist now?” Write down four to seven. Activities come later, under each one. “Investigate cancellations” is an activity; “an overview of cancellations per cause” is a deliverable.',
+          ],
+          why: [
+            'A deliverable has an end point everyone can see. With an activity such as investigating it is unclear when it is enough, so one person thinks it is done and another does not.',
+            'Starting from the end result lets you work backwards to the work that is needed. Start from activities and you keep adding work without knowing when it is enough.',
+          ],
+          simpler: [
+            'Think of moving house. “Packing boxes” never feels finished; “the kitchen is empty and clean” is something you can point at and tick off. A project works the same way: you must be able to see the end point.',
+            'Think of planning a trip. You do not start with everything you have to do, but with where you want to arrive. From that point you can see which steps are needed.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'tree',
+          title: 'A tree of the work',
+          teach: [
+            'You hang the deliverables in a tree: the project at the top, the deliverables below it, and at the bottom the work packages, the small pieces of work that make them. Such a tree is called a WBS (work breakdown structure). It is not a schedule: it has no order or dates yet.',
+            'One rule helps you check that the tree is complete: the 100% rule of the PMI (the Project Management Institute, the large professional body for project managers). Together, the branches must cover all the work, and nothing outside the project. If something has to happen and it is not in the tree, nobody does it.',
+          ],
+          why: [
+            'A tree forces you to split big things into smaller ones until you have work someone can pick up. That shows you at once where something is not worked out yet.',
+            'What is not in the tree has no owner and no hours. It is only noticed when the work is already stuck. A check up front, whether the branches together cover everything, catches that.',
+          ],
+          simpler: [
+            'Think of a family tree, but for work. At the top is the whole project, below it the big parts, and at the very bottom the little pieces one person can do.',
+            'Think of a dinner menu from which all the shopping follows. If an ingredient belongs to no dish, nobody buys it and the kitchen gets stuck.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'package',
+          title: 'Work packages and done-when',
+          teach: [
+            'A work package is a piece of work that one person or a small team can do and finish. How big? The 8–80 rule, a common rule of thumb: a package smaller than about 8 hours is micromanagement, bigger than about 80 hours hides surprises and can’t be tracked.',
+            'Each package gets a verb, an owner and a definition of done, the check that says it’s finished: “Sort 3 months of cancellations by cause, done when the planning manager agrees with the categories.”',
+          ],
+          why: [
+            'In a package of weeks of work, something can go wrong for a long time without anyone noticing. Tracking a package of one hour takes more time than doing it.',
+            'An owner knows it is their work, and a “done when” shows them when they may stop. Without those two, everyone points at someone else or keeps going.',
+          ],
+          simpler: [
+            'Think of a shopping list. A two-minute errand need not be on it, and “the whole move” is too big to tick off. In between sits the piece you finish in one go.',
+            'Think of a job for a neighbour: “paint the fence, done when it has two coats”. They know it is theirs and when they may stop. “Have a look at that fence” leaves both open.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a grid operator, clients or planners often cancel jobs on the medium-voltage grid (the lines between the main grid and the neighbourhood), in the last week before the date. The goal: cut cancellations from 18% to under 8% in six months. With two planners and a team leader you put four deliverables on the wall: (1) a baseline of cancellations per cause, (2) a readiness check that tests whether permit, materials and crew are ready, agreed with planning and with the operations control centre (the control room that runs the grid remotely), (3) a pilot of six weeks in one region, (4) handover to all regional planners.\n\nUnder (1) hang work packages: “pull 3 months of cancellations from the planning system” (16 hours, the data analyst), “sort by cause with two planners” (12 hours), “discuss with the planning manager” (4 hours: under the 8, but the 8–80 rule is a rule of thumb, not a law; you could also add it to the sorting). Under (3) someone adds “brief the switching engineers”, the engineers who switch the grid off and on safely. You had forgotten that one.',
+          },
+          ask: [
+            'r1',
+            'r6',
+          ],
+        },
+        {
+          id: 'team',
+          title: 'Break it down together',
+          teach: [
+            'Make the breakdown together with the people who will do the work, not alone behind your laptop. Put sticky notes on the wall, one deliverable per column, and allow 60 minutes. People commit to what they helped break down themselves.',
+            'They also see the packages you forgot: access to data, the works council (the elected group of employees that has a say in decisions) or training the night shift. Often forgotten: arranging permissions, training, and the handover to the line organisation that runs it afterwards.',
+          ],
+          why: [
+            'Someone who helps think it through sees the plan as theirs. A plan handed down feels like someone else’s, and you put less into it.',
+            'You know the project from above, the team knows the work up close. Only people who do it every day see the steps that do not stand out on paper, such as waiting for access.',
+          ],
+          simpler: [
+            'Think of a birthday party you plan together. People who choose what they bring actually show up. A list somebody hands you is easier to pass on.',
+            'Think of a move: you do not know the old shed has to be emptied too, but the neighbour who passes it every day does. Looking together finds the job you overlook yourself.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'push',
+          title: 'When they would rather start now',
+          teach: [
+            'Resistance sounds like: “We don’t need all this planning, let’s just start.” Answer: “Agreed, we start this week. Give me one hour to see what we are saying yes to, so we are not surprised in month two.”',
+            'Experts differ on how much detail you need on day one: some break everything down, others only the coming six weeks and the rest roughly. If you do not follow the technical work, ask the expert: “What has to be finished before you can start this?”',
+          ],
+          why: [
+            'Someone who wants to start hears “planning” as “waiting”. If you acknowledge that drive and ask for only one hour, they do not have to choose between you and getting on with it.',
+            'You know little about what is far away, so a detailed plan there is mostly guesswork. What is close you can already see well. That is why some plan precisely nearby and roughly far away.',
+          ],
+          simpler: [
+            'Think of a child who wants to start a building set at once. Say “no, read first” and they lose interest. Say “yes, let’s just look first at which pieces are in the box” and they join in.',
+            'Think of a walk: you see the first stretches of the route clearly, the last ones only when you get there. So you draw the start precisely and the rest roughly.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a grid operator, the goal is to cut last-week cancellations of planned MS jobs (work on the medium-voltage network, cancelled in the final week before the date) from 18% to under 8% in six months. With two planners and a team lead you put up four deliverables: (1) baseline of cancellations by cause, (2) a readiness check agreed by planning and the control room (which operates the grid remotely), (3) a six-week pilot in one region, (4) handover to all regional planners.\n\nUnder (1): “extract 3 months of cancellations from the planning system” (16 hours, the data analyst), “classify by cause with two planners” (12 hours), “review with the planning manager” (4 hours: under 8, but the 8–80 rule is a rule of thumb, not a law; you could also fold it into the classifying). Under (3) someone adds “brief the switching technicians” (who switch the network off and on safely), which you had missed.',
-      },
       said: 'What you hear in projects: “Do we really need a whole breakdown? We know what has to happen.”',
       recall: [
         {
           q: 'A food factory wants to reduce unplanned downtime on its filling lines. Which line in the WBS is a deliverable rather than an activity?',
-          options: ['An overview of downtime per line', 'Observing the filling lines for a week', 'Discussing breakdowns with the shift leaders', 'Getting the maintenance team to join in'],
+          options: [
+            'An overview of downtime per line',
+            'Observing the filling lines for a week',
+            'Discussing breakdowns with the shift leaders',
+            'Getting the maintenance team to join in',
+          ],
           answer: 'An overview of downtime per line',
           why: 'An overview can be pointed at and checked. Observing, discussing and joining in are work to get there; they only become a deliverable once you write down what they produce.',
         },
         {
           q: 'Your WBS contains the work package “Analyse breakdown data”: one analyst, estimated at 200 hours. What do you do according to the 8–80 rule?',
-          options: ['Leave it: one analyst can finish the package', 'Add a second analyst and split the hours', 'Split it into at least three smaller packages', 'Merge it with the package “Discuss causes”'],
+          options: [
+            'Leave it: one analyst can finish the package',
+            'Add a second analyst and split the hours',
+            'Split it into at least three smaller packages',
+            'Merge it with the package “Discuss causes”',
+          ],
           answer: 'Split it into at least three smaller packages',
           why: 'Above roughly 80 hours a package hides surprises and you can’t track progress; 200 hours therefore becomes at least three packages (200 / 80 = 2.5), each with its own “done when”. A second analyst doesn’t change that: it stays one package of 200 hours of work. Merging makes it even bigger.',
         },
         {
           kind: 'best',
           q: 'You build the breakdown with your team instead of alone. What is the best reason?',
-          options: ['The breakdown is finished sooner, because the team writes out the packages', 'The team estimates the hours itself, so the estimates become more realistic', 'The sponsor no longer has to approve the deliverables afterwards', 'People feel bound to it and see work that you forgot'],
+          options: [
+            'The breakdown is finished sooner, because the team writes out the packages',
+            'The team estimates the hours itself, so the estimates become more realistic',
+            'The sponsor no longer has to approve the deliverables afterwards',
+            'People feel bound to it and see work that you forgot',
+          ],
           answer: 'People feel bound to it and see work that you forgot',
           close: 'The team estimates the hours itself, so the estimates become more realistic',
           why: 'Commitment and completeness: people carry out what they helped break down, and they spot packages such as data access or training the night shift. More realistic estimates is also true, but it belongs to estimating itself; it would be the best reason if the breakdown already existed and you asked the team for hours.',
@@ -49,10 +161,54 @@ export default {
         {
           kind: 'best',
           q: 'An engineer in your team says: “All this planning is a waste of time, let’s just start.” What is the best response?',
-          options: ['“The method requires a full breakdown before we are allowed to start the work.”', '“Agreed, we start this week. First one hour to see what we’re signing up for.”', '“Fine, start with what you’re surest about; we’ll do the breakdown later.”', '“Without a breakdown I can’t approve the hours you’re going to make.”'],
+          options: [
+            '“The method requires a full breakdown before we are allowed to start the work.”',
+            '“Agreed, we start this week. First one hour to see what we’re signing up for.”',
+            '“Fine, start with what you’re surest about; we’ll do the breakdown later.”',
+            '“Without a breakdown I can’t approve the hours you’re going to make.”',
+          ],
           answer: '“Agreed, we start this week. First one hour to see what we’re signing up for.”',
           close: '“Fine, start with what you’re surest about; we’ll do the breakdown later.”',
           why: 'You go with his drive to do and still get the overview, for one hour. Starting with what he is surest about is also defensible and wins when the work is small and reversible, but then you postpone seeing what the team is signing up for.',
+        },
+        {
+          kind: 'all',
+          q: 'A project must cut the cancellations of jobs. Which lines in the WBS are a deliverable? Select all that apply.',
+          options: [
+            'Discuss cancellations with the planners',
+            'A baseline of cancellations per cause',
+            'Pull data from the planning system',
+            'A pilot of six weeks in one region',
+            'A readiness check the planners agree with',
+          ],
+          answers: [
+            'A baseline of cancellations per cause',
+            'A pilot of six weeks in one region',
+            'A readiness check the planners agree with',
+          ],
+          why: 'A deliverable is something that exists at the end and can be checked: a baseline, a pilot, a check. Discussing and pulling data is work to get there, not a deliverable.',
+        },
+        {
+          q: 'Your WBS is done. A team member says: “We also have to arrange the works council’s consent, but it is nowhere.” What does the 100% rule say?',
+          options: [
+            'That consent belongs in the schedule rather than in the tree, because the tree shows deliverables',
+            'That consent belongs in the tree as a work package under a deliverable, otherwise nobody does it',
+            'The tree is fine: 100% means the packages are about the same size',
+            'That consent stays out of the tree, because the works council is not part of the project',
+          ],
+          answer: 'That consent belongs in the tree as a work package under a deliverable, otherwise nobody does it',
+          why: 'The branches must together cover all the work. What has to happen and is not in the tree has no owner and no hours. The schedule only comes after the tree.',
+        },
+        {
+          q: 'Put the steps of a breakdown in the right order.',
+          kind: 'order',
+          items: [
+            'Write down what exists at the end: the deliverables',
+            'Hang the deliverables in a tree under the project',
+            'Split each deliverable into work packages',
+            'Give each package an owner and a “done when”',
+          ],
+          why: 'You start from what exists in the end, hang it in a tree, split each deliverable into packages and only then give each package an owner and a check.',
         },
       ],
       situation: {
@@ -79,11 +235,26 @@ export default {
       },
       sayIt: 'Explain to a new colleague in 60 seconds how you break a project down, from deliverables to work packages.',
       terms: [
-        { term: 'Deliverable', def: 'Something that exists at the end of the project and can be checked.' },
-        { term: 'WBS', def: 'Work breakdown structure: a tree from project to deliverables to work packages, covering all the work.' },
-        { term: 'Work package', def: 'A piece of work one person or small team can do and finish, with an owner and a “done when”.' },
-        { term: '8–80 rule', def: 'Rule of thumb: work packages between about 8 and 80 hours of effort.' },
-        { term: 'Definition of done', def: 'The agreed check that says a package or deliverable is finished.' },
+        {
+          term: 'Deliverable',
+          def: 'Something that exists at the end of the project and can be checked.',
+        },
+        {
+          term: 'WBS',
+          def: 'Work breakdown structure: a tree from project to deliverables to work packages, covering all the work.',
+        },
+        {
+          term: 'Work package',
+          def: 'A piece of work one person or small team can do and finish, with an owner and a “done when”.',
+        },
+        {
+          term: '8–80 rule',
+          def: 'Rule of thumb: work packages between about 8 and 80 hours of effort.',
+        },
+        {
+          term: 'Definition of done',
+          def: 'The agreed check that says a package or deliverable is finished.',
+        },
       ],
     },
     {
@@ -93,34 +264,141 @@ export default {
       pre: [
         {
           q: 'Your project must shorten the lead time of the CNC department. Which line on the scope page is well written?',
-          options: ['“Goal: improve the department’s lead time considerably”', '“Out of scope: the paint line, the warehouse and new machines”', '“Assumption: the shift leaders have time for the project”', '“Acceptance: the operations manager is satisfied with the result”'],
+          options: [
+            '“Goal: improve the department’s lead time considerably”',
+            '“Out of scope: the paint line, the warehouse and new machines”',
+            '“Assumption: the shift leaders have time for the project”',
+            '“Acceptance: the operations manager is satisfied with the result”',
+          ],
           answer: '“Out of scope: the paint line, the warehouse and new machines”',
           why: 'An exclusion with names is unambiguous. The other lines are too vague to check: “considerably”, “time” and “satisfied” don’t say when something holds.',
         },
       ],
-      teach: [
-        'The scope is what the project delivers and what it does to get there. Anything not in it doesn’t belong to it.\n\nIn the module Intake you wrote the goal sentence and a first in/out list. A scope statement puts that on one page: the goal, the deliverables, what is out of scope, the assumptions and how you will know it’s done. The WBS, the work breakdown from the previous lesson, then works it out in detail.',
-        'Out of scope is the most powerful line on that page. Write down what you won’t do: “the paint line is out of scope”, “we won’t buy new machines”, “we won’t change the ERP system (the central business system for orders and stock)”.\n\nWhatever isn’t excluded, someone will sooner or later expect. A director who hears “lead time” may think of the whole factory; you meant only the CNC department. Requests that still come in later are scope creep: the module Run covers that conversation.',
-        'An acceptance criterion is a checkable requirement a deliverable must meet to be accepted. Not “better planning”, but “the weekly plan is fixed every Friday at 12:00 and used by the shift leaders three weeks in a row”.\n\nAlso agree who accepts. Without criteria and a name, “done” becomes a feeling, and that feeling shifts when the project is nearly finished.',
-        'An assumption is something you take as true without proof: “the data from the MES (the system that records what the machines make) is reliable from January”, “the shift leaders have 4 hours a week”. A constraint is a fixed limit: budget, end date, the summer shutdown.\n\nWrite assumptions down and put the important ones on the risk register. An assumption that turns out wrong is a risk that has already happened.',
-        'Experts disagree on how fixed scope should be. Classic methods fix it and steer on deviations; others fix time and budget and let the content move. In improvement projects a middle way often works: the goal and what is out of scope are fixed, the solutions are not.\n\nHave the sponsor sign the page. A sharp question in that conversation: “What would disappoint you, even if we deliver everything on this list?”',
+      parts: [
+        {
+          id: 'a4',
+          title: 'The scope on one page',
+          teach: [
+            'A director hears you will shorten the lead time and thinks of the whole factory. You meant only the CNC department, where computer-controlled machines work metal. As long as that is not on paper, you are talking about two different projects.',
+            'The scope is what the project delivers and what it does to get there. Anything not in it is not part of the project. A scope statement puts that on one page: the goal, the deliverables, what is out of scope, the assumptions and how you will know it’s done. The breakdown into work packages, small pieces of work, follows afterwards.',
+          ],
+          why: [
+            'The same word calls up a different picture in each person. Only when you put it in black and white does someone notice that their picture is bigger or smaller than another’s.',
+            'One page forces choices: what does not fit stays out. What is on it can be read and signed in a minute, without searching a long document.',
+          ],
+          simpler: [
+            'Think of two people who say they will “just do the garden”. One means mowing, the other redesigning the whole garden. Only when you write down what you mean do you see that difference.',
+            'Think of an order form with fixed boxes: what you buy, what you do not buy, what you assume and how you know it is right. One sheet, quick to read and to sign.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
+        {
+          id: 'out',
+          title: 'What is out of scope',
+          teach: [
+            'Out of scope is the most powerful line on that page. Write down what you do not do: “the paint line is out of scope”, “we do not buy new machines”, “we do not change the ERP system (the central business system for orders and stock)”.',
+            'What is not excluded, someone will sooner or later expect. If requests keep getting added later, the project grows unnoticed: that is called scope creep. An exclusion on paper then gives you something to point at.',
+          ],
+          why: [
+            'People fill in what nobody says, and usually generously. An exclusion removes the most obvious “maybe also” before anyone asks.',
+            'Each small request seems reasonable. Without a limit they pile up, until the project is much bigger than agreed although nobody ever took one big decision.',
+          ],
+          simpler: [
+            'Think of renovating a kitchen. If you do not say the bathroom stays out, the builder assumes it is included. A line “not the bathroom” prevents the conversation afterwards.',
+            'Think of a shopping list that gets one item longer every time. Each item seems like nothing, but at the checkout you have a full trolley. An agreed list is the brake.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'accept',
+          title: 'When is it done?',
+          teach: [
+            'An acceptance criterion is a checkable requirement a deliverable must meet to be accepted. Not “better planning”, but “the weekly schedule is fixed every Friday at 12:00 and is used by the shift leaders three weeks in a row”.',
+            'Also agree who accepts. Without criteria and a name, “done” becomes a feeling, and that feeling shifts when the project is almost finished.',
+          ],
+          why: [
+            '“Better” is an opinion, and opinions differ. A time and a number of weeks anyone can check, so there is nothing to argue about.',
+            'A feeling of “done” changes with who looks and how tired everyone is. One name and a short list turn it into one decision, taken by one person.',
+          ],
+          simpler: [
+            'Think of a baker who says: “the loaf is done when the bottom sounds hollow”. You can hear and check that. “It looks good” is an opinion.',
+            'Think of a football match with a referee who says it is over. Without them each team names its own end time, and the arguing never stops.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'assume',
+          title: 'Assumptions and constraints',
+          teach: [
+            'An assumption is something you take as true without it being proven: “the data from the MES (the system that records what the machines make) is correct from January”, “the shift leaders have 4 hours a week”. A constraint is a fixed limit: budget, end date, the summer shutdown.',
+            'Write assumptions down and put the most important on the risk list, the list of things that can go wrong. An assumption that turns out wrong is a risk that has already happened.',
+          ],
+          why: [
+            'Assumptions feel obvious, so nobody says them out loud. A constraint is already set by someone outside the team; an assumption you still have to test yourself.',
+            'Your plan rests on your assumptions. If one is wrong, the plan above it wobbles, and you only notice when it is too late, unless you write it down and follow it.',
+          ],
+          simpler: [
+            'Think of a picnic. “The weather will be nice” is an assumption: you hope so. “It starts at noon” is fixed. That difference decides what you can still check and what you cannot.',
+            'Think of a travel plan that assumes “the train runs on time”. Write that down and you check it the evening before. Skip that and you find out on the platform.',
+          ],
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'sign',
+          title: 'The page complete and signed',
+          teach: [
+            'Experts differ on how fixed scope should be. Classic methods fix it and steer on deviations; others fix time and budget and let the content move. In improvement projects a middle way often works: the goal and what is out of scope are fixed, the solutions are not.',
+            'Have the sponsor, the manager who pays for the project and decides on it, sign the page. A sharp question in that conversation: “What would disappoint you, even if we deliver everything on this list?”',
+          ],
+          why: [
+            'A fixed goal gives direction. Fixed solutions shut out chances you only see during the work. A middle way keeps the goal firm and leaves the road to it free.',
+            'With a signature the sponsor makes the decision that they agree. The question about disappointment brings up expectations that are on no list at all.',
+          ],
+          simpler: [
+            'Think of a road trip. The destination is fixed, the route is not: a closed bridge or a nice detour changes the path, not the goal.',
+            'Think of a contract you sign: afterwards you cannot say you did not know. And if you ask beforehand what would disappoint someone, you hear what is not in it.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A metalworking company with 120 people wants shorter delivery times. Together with the operations manager you write the page.\n\nGoal: the lead time from order release to finished product in the CNC department from an average of 15 to 8 working days, within four months. Deliverables: baseline, value stream map (a drawing of the flow of material and information), new planning rules, trained planners. Out of scope: paint line, warehouse, new machines. Assumptions: MES data usable from January; the planner has one day a week. Acceptance: an average of at most 8 working days, four weeks in a row, measured in the MES, accepted by the operations manager.\n\nIn week 5 the director asks: “What about the paint line?” You point to the line and note it as a follow-up.',
+          },
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A metalworking company with 120 people wants shorter delivery times. With the operations manager you write the page.\n\nGoal: lead time from order release to finished part in the CNC department from an average of 15 to 8 working days, within four months. Deliverables: baseline, value stream map (a drawing of the flow of material and information), new planning rules, trained planners. Out of scope: paint line, warehouse, new machines. Assumptions: MES data usable from January; the planner has one day a week. Acceptance: an average of at most 8 working days, four weeks in a row, measured in the MES, accepted by the operations manager.\n\nIn week 5 the director asks: “And the paint line?” You point to the line and note it as a follow-up.',
-      },
       said: 'What you hear in projects: “But surely that was included? I assumed it was.”',
       recall: [
         {
           q: 'Which acceptance criterion for the deliverable “a new weekly plan” can you really check afterwards?',
-          options: ['“The planners and shift leaders find the new weekly plan clear and workable”', '“The weekly plan was set up on Lean principles and discussed with the management team”', '“The weekly plan goes into use as soon as possible after the kick-off”', '“The weekly plan is fixed Friday 12:00, used three weeks in a row”'],
+          options: [
+            '“The planners and shift leaders find the new weekly plan clear and workable”',
+            '“The weekly plan was set up on Lean principles and discussed with the management team”',
+            '“The weekly plan goes into use as soon as possible after the kick-off”',
+            '“The weekly plan is fixed Friday 12:00, used three weeks in a row”',
+          ],
           answer: '“The weekly plan is fixed Friday 12:00, used three weeks in a row”',
           why: 'An acceptance criterion must be checkable: a time and a number of weeks. “Clear and workable” is an opinion, the Lean principles are a way of working, and “as soon as possible” is no criterion.',
         },
         {
           kind: 'best',
           q: 'In week 5 the director asks: “And the paint line?” Your scope page says nothing about it. Which line on the page would have best prevented the question?',
-          options: ['A sharper goal, naming the department and a number', 'An exclusion: what the project won’t do', 'An acceptance criterion with a date', 'An assumption about the available time'],
+          options: [
+            'A sharper goal, naming the department and a number',
+            'An exclusion: what the project won’t do',
+            'An acceptance criterion with a date',
+            'An assumption about the available time',
+          ],
           answer: 'An exclusion: what the project won’t do',
           close: 'A sharper goal, naming the department and a number',
           why: 'An exclusion fixes the expectation in advance: the question already has an answer on paper. A sharper goal helps too and would win if the confusion were about the goal itself (what “lead time” measures), but it doesn’t say what you exclude; the director has to infer it.',
@@ -135,9 +413,64 @@ export default {
         },
         {
           q: 'The planner says: “The MES data is reliable from January, I’m counting on that.” What do you do with it on the page?',
-          options: ['Write it down as an assumption and put the important ones on the risk register', 'Write it down as a constraint, because data quality can’t be changed by the project', 'Write it down as an acceptance criterion, so the sponsor signs for it', 'Include it as a deliverable and give it an owner in the WBS'],
+          options: [
+            'Write it down as an assumption and put the important ones on the risk register',
+            'Write it down as a constraint, because data quality can’t be changed by the project',
+            'Write it down as an acceptance criterion, so the sponsor signs for it',
+            'Include it as a deliverable and give it an owner in the WBS',
+          ],
           answer: 'Write it down as an assumption and put the important ones on the risk register',
           why: 'It isn’t proven yet, so it is an assumption; if it’s wrong it is a risk that has already happened. A constraint is fixed (budget, end date); data quality isn’t.',
+        },
+        {
+          q: 'Which of these are constraints: limits that are already fixed? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The budget the board has released',
+            'The data is correct from January',
+            'The summer shutdown of the factory',
+            'The shift leaders have 4 hours a week',
+            'The supplier delivers on time',
+          ],
+          answers: [
+            'The budget the board has released',
+            'The summer shutdown of the factory',
+          ],
+          why: 'Budget and shutdown are fixed, even if the project finds that awkward. That the data is right, the shift leaders have time and the supplier delivers on time is not yet proven: those are assumptions.',
+        },
+        {
+          q: 'Match each line to the part of the scope page where it belongs.',
+          kind: 'match',
+          pairs: [
+            [
+              'We do not do the paint line',
+              'Out of scope',
+            ],
+            [
+              'The planner has one day a week',
+              'Assumption',
+            ],
+            [
+              'An average of at most 8 working days, four weeks in a row',
+              'Acceptance criterion',
+            ],
+            [
+              'The summer shutdown starts in week 29',
+              'Constraint',
+            ],
+          ],
+          why: 'What the project does not do is an exclusion, what is not yet proven an assumption, what you can check an acceptance criterion and what is fixed a constraint.',
+        },
+        {
+          q: 'A director hears “we shorten the lead time” and thinks of the whole factory. You mean one department. What is the best way to find that difference before the project starts?',
+          options: [
+            'Send the director a progress email once the project is running',
+            'Wait until the director asks questions about the scope',
+            'Put the goal and the department on one page and have it read',
+            'Write a detailed plan for the whole project',
+          ],
+          answer: 'Put the goal and the department on one page and have it read',
+          why: 'On paper you see at once that you mean different things, before work and money are in it. A progress email comes too late, and nobody reads a long plan.',
         },
       ],
       situation: {
@@ -164,11 +497,26 @@ export default {
       },
       sayIt: 'Explain to a shift leader in 60 seconds what goes on a one-page scope statement and why “out of scope” is the most important line.',
       terms: [
-        { term: 'Scope', def: 'What the project delivers and what it does to get there; anything outside it doesn’t belong.' },
-        { term: 'Scope statement', def: 'One page with the goal, deliverables, what is out of scope, assumptions and acceptance criteria.' },
-        { term: 'Out of scope', def: 'What the project deliberately won’t do, written down explicitly.' },
-        { term: 'Acceptance criterion', def: 'A checkable requirement a deliverable must meet to be accepted.' },
-        { term: 'Assumption', def: 'Something taken as true without proof; a risk if it turns out wrong.' },
+        {
+          term: 'Scope',
+          def: 'What the project delivers and what it does to get there; anything outside it doesn’t belong.',
+        },
+        {
+          term: 'Scope statement',
+          def: 'One page with the goal, deliverables, what is out of scope, assumptions and acceptance criteria.',
+        },
+        {
+          term: 'Out of scope',
+          def: 'What the project deliberately won’t do, written down explicitly.',
+        },
+        {
+          term: 'Acceptance criterion',
+          def: 'A checkable requirement a deliverable must meet to be accepted.',
+        },
+        {
+          term: 'Assumption',
+          def: 'Something taken as true without proof; a risk if it turns out wrong.',
+        },
       ],
     },
     {
@@ -178,42 +526,154 @@ export default {
       pre: [
         {
           q: 'You are a project manager at a grid operator that uses PRINCE2. Your team starts with a weekly schedule of tasks, but the steering group asks what the project delivers. Where does product-based planning start?',
-          options: ['With the team’s tasks, grouped per week', 'With the budget the steering group releases for the project', 'With the end product and its acceptance by the customer', 'With the team’s availability over the coming weeks'],
+          options: [
+            'With the team’s tasks, grouped per week',
+            'With the budget the steering group releases for the project',
+            'With the end product and its acceptance by the customer',
+            'With the team’s availability over the coming weeks',
+          ],
           answer: 'With the end product and its acceptance by the customer',
           why: 'Product-based planning starts from the end product: what it is and when the customer accepts it. Tasks, budget and staffing come after.',
         },
       ],
-      teach: [
-        'PRINCE2 (PRojects IN Controlled Environments) is a British project method, now published by PeopleCert and widely used by governments and large organisations. Its planning technique is product-based planning: you plan first from products, the things the project makes, and only then from activities.\n\nIt is the same idea as the WBS with deliverables, but with four fixed steps and stricter demands on each product.',
-        'Step 1: the project product description, what the final product is and when the customer accepts it. Step 2: the product breakdown structure (PBS), a tree of all products, including intermediate ones such as “approved measurement method”.\n\nDon’t forget the management products: a steering group decision or a project plan also has to be produced, and also takes time.',
-        'Step 3: a product description for each important product: purpose, composition, quality criteria, who makes it and who approves it. Much of it is about quality: how do you know it’s good?\n\nStep 4: a product flow diagram, arrows showing the order in which products come into being. The dependencies for the schedule follow from it, and you often find products here that were missing from the tree.',
-        'An external product is something the project needs but doesn’t make itself: the machine builder’s drawing, IT access, the advice of the works council (elected staff who must be consulted on big changes). In the diagram it gets a different shape, usually an ellipse.\n\nThose outside products often drive the schedule, and nobody in the team controls them. Give each an owner and the latest date you need it.',
-        'Experts disagree on how heavy to go. Full descriptions for every product feel like paperwork in a small improvement project; PRINCE2 itself asks you to tailor the method. A common middle way: descriptions only for products someone else must approve.\n\nA sharp question for every product: “Who says this is good, and what will they look at?”',
+      parts: [
+        {
+          id: 'whatis',
+          title: 'Products first, tasks later',
+          teach: [
+            'Say a steering group (the meeting that decides on the project) at a grid operator asks: “What does this project deliver?” Your team only has a weekly plan full of tasks. PRINCE2, a British project method that many governments and large organisations use, has a technique for this: product-based planning.',
+            'You plan first from products, the things the project makes, such as an approved measuring method or a trained group. Only then do you plan the activities. It looks like a work breakdown structure (WBS), a tree of deliverables, but with four fixed steps and stricter demands on each product.',
+          ],
+          why: [
+            'A weekly plan shows what people do, not what will exist. The steering group decides on the result, so it can only use a plan that starts at the result.',
+            'A product has an end point someone can judge. Reasoning from product to activity prevents you from planning work that produces nothing.',
+          ],
+          simpler: [
+            'Think of a cook who is asked what will be on the table. They do not answer with their work rota, but with the menu. Guests want to know what they will get, not who chops when.',
+            'Think of building a house: you draw the house first, the order of work only after. With only an order of work, nobody knows what stands there at the end.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'steps',
+          title: 'End product and product tree',
+          teach: [
+            'Step 1: the project product description, what the end product is and when the client accepts it. Step 2: the product breakdown structure (PBS), a tree of all products, including intermediate products such as “approved measuring method”.',
+            'Do not forget the management products: a steering group decision or a project plan also has to be produced, and also takes time. They are not for the client, but without that decision the project does not move on.',
+          ],
+          why: [
+            'An end product with acceptance fixes when you are done. The tree splits that big whole into pieces you can make and check separately.',
+            'Management products are not part of the client’s work, so they drop out if you only think of the end product. Yet someone has to make them, and that takes hours.',
+          ],
+          simpler: [
+            'Think of a birthday cake. Step 1 is: a cake for the guests that tastes good. Step 2 is the list of parts: the base, the cream, the decoration. The permit for the party hall belongs there too.',
+            'Think of a wedding: the couple only sees the party, but someone has to make the guest list and the running order. The visible and the invisible work both count.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'describe',
+          title: 'Description and order',
+          teach: [
+            'Step 3: a product description per important product: purpose, composition, quality criteria, who makes it and who approves it. A large part is about quality: how do you know it is good?',
+            'Step 4: a product flow diagram, arrows that show in which order products come into being. A product can only start when all the products it depends on are ready. The dependencies for the schedule follow from this, and often you discover products here that were missing from the tree.',
+          ],
+          why: [
+            'Without a quality criterion nobody knows when a product is good enough, which leads to argument or rework afterwards. The criterion makes the judgement known beforehand.',
+            'An arrow says: this product needs that other product. Draw all the arrows and you see which product can start when, and which product is still nowhere in the tree.',
+          ],
+          simpler: [
+            'Think of an order at a carpenter’s. If you say what the cupboard should look like and how you can tell it is good, they can make it well and you can check it.',
+            'Think of a flow chart for cooking a meal: the sauce must be ready before the pasta is on the plate. The arrow from sauce to pasta shows what has to come first.',
+          ],
+          ask: [
+            'r0',
+            'r2',
+          ],
+        },
+        {
+          id: 'external',
+          title: 'Products from outside',
+          teach: [
+            'An external product is something the project needs but does not make itself: the drawing from the machine builder, IT access, the advice of the works council (the elected group of employees that has a say in decisions). In the diagram it gets a different shape, usually an oval.',
+            'Precisely those products from outside often decide the schedule, and nobody in the team controls them. Put an owner on each, and the date by which you need it at the latest.',
+          ],
+          why: [
+            'What you do not make yourself is not in your work packages, so it is easily missing from the tree. Drawing it separately shows that you are waiting for someone else.',
+            'Someone outside the team has their own priorities and does not see your deadline. Only with a name and a date do they know you count on them.',
+          ],
+          simpler: [
+            'Think of a baker who bakes their own bread but gets the flour from a miller. That flour is not in their baking plan, yet their whole day stops if it does not arrive.',
+            'Think of an appointment with a plumber you cannot speed up. You note in your diary who they are and when you need them at the latest, or everyone forgets them.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a grid operator you make the product breakdown structure for the project “standardised job preparation for MV jobs” (jobs on the medium-voltage grid, the lines between the main grid and the neighbourhood). On the wall are: baseline of job preparation lead time, new standard way of working, trained job preparers, pilot evaluation. The standard way of working can only be tested with a valid template for switching plans from the operations control centre (the control room that runs the grid remotely), and the project does not make that template itself.',
+            ask: 'What is missing from the tree, and what do you put as an external product in the product flow diagram?',
+            reveal: 'The template is an external product: an oval in the diagram, with an owner at the operations control centre and a latest date before the pilot. The tree is missing management products, such as the steering group’s rollout decision and the project plan.\n\nAnd “trained job preparers” gets a product description with a quality criterion, for example: all eight job preparers have prepared two jobs with the new method, checked by the team leader.',
+          },
+          ask: [
+            'r1',
+            'r3',
+          ],
+        },
+        {
+          id: 'tailor',
+          title: 'How heavy do you make it?',
+          teach: [
+            'Experts differ on how heavy it should be. Full descriptions for every product feel like paperwork in a small improvement project; PRINCE2 itself asks you to fit the method to the job (tailoring). A common middle way: descriptions only for products someone else must approve.',
+            'A sharp question for each product: “Who says this is good, and what do they look at?” If a product has no answer, you know the description is needed.',
+          ],
+          why: [
+            'Paperwork costs time you do not spend on the work. It pays off only where a second person has to judge: there a description prevents argument about what is good.',
+            'If nobody can say who approves it and on what, nobody knows when the product is finished either. You fill that gap with the description.',
+          ],
+          simpler: [
+            'Think of a recipe. For a cheese sandwich you do not need one. For a wedding cake that someone else must approve, you write down exactly what is in it and how you will taste it.',
+            'Think of a car inspection: the inspector must know what to look at. If that is nowhere, it depends on their day. One question, “what do they look at?”, clears that up.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a grid operator you build the product breakdown structure for the project “standardised work preparation for MV jobs” (jobs on the medium-voltage network). On the wall: baseline of work preparation lead time, new standard way of working, trained work planners, pilot evaluation. The standard way of working can only be tested with a valid template for switching plans from the control centre (the room that operates the network remotely), and the project doesn’t make that template itself.',
-        ask: 'What is missing from the tree, and what do you put in the product flow diagram as an external product?',
-        reveal: 'The template is an external product: an ellipse in the diagram, with an owner at the control centre and a latest date before the pilot. The tree is missing management products, such as the steering group’s roll-out decision and the project plan.\n\nAnd “trained work planners” gets a product description with a quality criterion, for example: all eight work planners have prepared two jobs the new way, checked by the team lead.',
-      },
       said: 'What you hear in projects: “A product description for a training? We just give the training, don’t we?”',
       recall: [
         {
-          q: 'You are at step 3 of product-based planning, writing the product descriptions. What is already done, and what is still to come?',
-          options: ['The PBS is done; the product flow diagram and the project product description are still to come', 'The product flow diagram is done; the PBS and the project product description are still to come', 'The project product description and the PBS are done; the product flow diagram is still to come', 'The project product description is done; the PBS follows from the product descriptions'],
-          answer: 'The project product description and the PBS are done; the product flow diagram is still to come',
-          why: 'The four steps are: project product description, PBS, product descriptions, product flow diagram. At step 3 the first two are done and the diagram comes last, because you can only order products once you know them all.',
+          q: 'Put the four steps of product-based planning in the right order.',
+          kind: 'order',
+          items: [
+            'Describe the end product and when the client accepts it',
+            'Draw the tree of all products',
+            'Write a product description for each important product',
+            'Draw the product flow diagram with the order',
+          ],
+          why: 'First you know what the end product is, then which products belong to it, then what each must achieve. Only when you know all products can you put them in order.',
         },
         {
           q: 'The pilot depends on a template for switching plans that the control centre makes itself. How do you put it in the product flow diagram and the schedule?',
-          options: ['As an external product, with an owner at the control room and a date', 'As a work package of the team, with hours and an owner from the team', 'As a management product of the steering group, with a decision date', 'Not separately: it is already in the pilot’s product description'],
+          options: [
+            'As an external product, with an owner at the control room and a date',
+            'As a work package of the team, with hours and an owner from the team',
+            'As a management product of the steering group, with a decision date',
+            'Not separately: it is already in the pilot’s product description',
+          ],
           answer: 'As an external product, with an owner at the control room and a date',
           why: 'The project doesn’t make the template itself, so it is an external product: an ellipse with an owner outside the team and the latest date you need it. As a work package you would suggest you control it.',
         },
         {
           kind: 'best',
           q: 'You write the product description of “trained work planners”. Where is it best to put extra time?',
-          options: ['The purpose of the product: why we train them', 'The composition: which parts the training consists of', 'Who gives the training and what it costs', 'The quality criteria: what the team lead checks'],
+          options: [
+            'The purpose of the product: why we train them',
+            'The composition: which parts the training consists of',
+            'Who gives the training and what it costs',
+            'The quality criteria: what the team lead checks',
+          ],
           answer: 'The quality criteria: what the team lead checks',
           close: 'The purpose of the product: why we train them',
           why: 'A large part of a product description is about quality: without a criterion nobody knows when it is done, and this is where you answer “who says this is good, and how can he tell?”. The purpose is useful too and wins when nobody knows why the product is needed; for trained work planners the purpose is clear, the checkable end point is not.',
@@ -225,6 +685,46 @@ export default {
           unit: 'weeks',
           why: 'The standard way of working is ready after 3 + 4 = 7 weeks, the template after 9. The pilot starts at the later of the two, week 9, and takes 6 weeks: 15.',
           hint: 'The pilot can only start when both predecessors are done: take the later one.',
+        },
+        {
+          q: 'A team writes down what the project makes. Which line is a product in product-based planning?',
+          options: [
+            'Train the job preparers',
+            'Meet weekly with the steering group',
+            'An approved measuring method',
+            'Run the pilot with the job preparers',
+          ],
+          answer: 'An approved measuring method',
+          why: 'A product is something that will exist and that someone can judge. Training, meeting and running the pilot are activities, work to arrive at a product.',
+        },
+        {
+          q: 'Which of these belong in the product tree of the project? Select all that apply.',
+          kind: 'all',
+          options: [
+            'An approved measuring method',
+            'Running the pilot with the job preparers',
+            'The steering group’s rollout decision',
+            'Trained job preparers',
+            'The project plan',
+          ],
+          answers: [
+            'An approved measuring method',
+            'The steering group’s rollout decision',
+            'Trained job preparers',
+            'The project plan',
+          ],
+          why: 'A measuring method and trained job preparers are products, the decision and the plan are management products: they also have to be made. Running the pilot is an activity, not a product.',
+        },
+        {
+          q: 'Your team works on five products. For which product in a small improvement project do you write the full product description?',
+          options: [
+            'The new switching plan template, which the control room must approve',
+            'The agenda of the weekly meeting with the team',
+            'The team’s list of hours worked on the project',
+            'A note with the outcome of the baseline measurement',
+          ],
+          answer: 'The new switching plan template, which the control room must approve',
+          why: 'A description pays off where someone else must approve: what they look at must be fixed beforehand. The team approves the other three itself, so a short note is enough there.',
         },
       ],
       situation: {
@@ -251,11 +751,26 @@ export default {
       },
       sayIt: 'Explain to a colleague in 60 seconds the four steps of product-based planning and what an external product is.',
       terms: [
-        { term: 'PRINCE2', def: 'British project method (PRojects IN Controlled Environments), strong on stages, products and decision points.' },
-        { term: 'Product breakdown structure', def: 'Tree of all products of a project, including intermediate and management products (PBS).' },
-        { term: 'Product description', def: 'Per product: purpose, composition, quality criteria, maker and approver.' },
-        { term: 'Product flow diagram', def: 'Diagram with arrows showing the order in which products come into being; it gives the dependencies.' },
-        { term: 'External product', def: 'Something the project needs but doesn’t make itself, such as a drawing, access or a decision by others.' },
+        {
+          term: 'PRINCE2',
+          def: 'British project method (PRojects IN Controlled Environments), strong on stages, products and decision points.',
+        },
+        {
+          term: 'Product breakdown structure',
+          def: 'Tree of all products of a project, including intermediate and management products (PBS).',
+        },
+        {
+          term: 'Product description',
+          def: 'Per product: purpose, composition, quality criteria, maker and approver.',
+        },
+        {
+          term: 'Product flow diagram',
+          def: 'Diagram with arrows showing the order in which products come into being; it gives the dependencies.',
+        },
+        {
+          term: 'External product',
+          def: 'Something the project needs but doesn’t make itself, such as a drawing, access or a decision by others.',
+        },
       ],
     },
     {
@@ -265,29 +780,131 @@ export default {
       pre: [
         {
           q: 'You are planning a nine-month improvement programme. The steering group wants an end date now, but the solution is still unclear. What is the best approach?',
-          options: ['Work the whole programme out to task level, so the end date is fixed', 'Name milestones and leave the work in between open', 'Plan week by week what is needed, and give no end date', 'The coming weeks in detail, the rest in blocks with a date'],
+          options: [
+            'Work the whole programme out to task level, so the end date is fixed',
+            'Name milestones and leave the work in between open',
+            'Plan week by week what is needed, and give no end date',
+            'The coming weeks in detail, the rest in blocks with a date',
+          ],
           answer: 'The coming weeks in detail, the rest in blocks with a date',
           why: 'Rolling wave: detail where you know it, rough blocks with a date further out. Planning everything up front uses knowledge you don’t have yet; milestones alone or week-by-week planning gives the steering group no checkable plan.',
         },
       ],
-      teach: [
-        'The scope baseline is the approved version of the scope statement, the WBS and the definitions, with a date and the sponsor’s signature. From then on you don’t change things quietly: every change goes through a decision.\n\nWithout a baseline you can’t even say whether the scope has grown, because nobody remembers what the start was.',
-        'A tolerance is the agreed margin within which the project manager may steer on their own, per objective: for example two weeks on the end date, 10% on the budget, small scope changes with no effect on the goal. That keeps the steering group off the crumbs.\n\nIn PRINCE2 the rule is: if you forecast that a tolerance will be exceeded, you report it to the steering group straight away as an exception, not once it has happened.',
-        'Every change request, a written request to change the scope, comes with an impact analysis: what does it do to time, money, quality and risk?\n\nFor the schedule the sum is simple. Extra work on the critical path moves the end date, minus whatever buffer is left. Extra work off it only costs time if it is more than that task’s float. How to hold the conversation about such a request is covered in the module Run.',
-        'Rolling wave planning is the counterpart of fixing everything up front: you detail only what is close. The next six to eight weeks are work packages with an owner and an estimate; further out there are rough blocks.\n\nSuch a planning package has a goal, a rough size and a budget, but no tasks yet. At a fixed moment, such as a stage boundary, you detail the next wave. That isn’t a scope change: only the detail comes later.',
-        'Experts disagree on how far ahead to detail. Whoever works everything out on day one plans with knowledge they don’t have yet and has to redo a lot later. Whoever plans only the next few weeks can’t give the steering group an end date.\n\nRolling wave combines a high-level baseline with detail per wave. A sharp question at every stage boundary: “What do we know now that we didn’t at the start, and what does it mean for the rest?”',
+      parts: [
+        {
+          id: 'baseline',
+          title: 'The baseline',
+          teach: [
+            'At a dairy plant the sponsor signs the scope in week 2. In week 6 the production manager asks for an extra line. Whether that is “extra” you can only see if you know what was there in week 2.',
+            'The scope baseline is the approved version of the scope statement, the work breakdown structure (WBS, a tree of deliverables and work packages) and the definitions, with a date and the sponsor’s signature. From then on you do not change things quietly: every change goes through a decision.',
+          ],
+          why: [
+            'Without a fixed point in the past you cannot measure growth. Nobody knows what the agreement was, and everyone remembers a different version.',
+            'A signature with a date turns a plan into an agreement. Whoever wants to change something later has to ask openly, so small changes do not slip through unnoticed.',
+          ],
+          simpler: [
+            'Think of a photo of your room before you start renovating. With that photo you can say: this was not here before. Without it you argue about what was always there.',
+            'Think of a rental contract both parties sign. If either wants to change something, they have to do it together. Nobody can quietly adjust it.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'tolerance',
+          title: 'Tolerances and exceptions',
+          teach: [
+            'A tolerance is the agreed margin within which the project manager may adjust alone, per goal: for example two weeks on the end date, 10% on the budget, small scope changes with no effect on the goal. That way the steering group, the meeting that decides on the project, is not busy with crumbs.',
+            'In PRINCE2, the project method that uses the word tolerance this way, the rule is: if you forecast that a tolerance will be exceeded, you report it at once as an exception to the steering group, not only when it has happened.',
+          ],
+          why: [
+            'A steering group has little time. A margin gives you room for small matters and leaves its time for the decisions that really count.',
+            'If you only report when it has already gone wrong, the steering group can no longer choose anything. A forecast comes earlier, so options remain, such as more time or less work.',
+          ],
+          simpler: [
+            'Think of pocket money: a child may decide how to spend an amount. Above it, they ask their parents first. That way the parents are not busy with sweets.',
+            'Think of a storm warning: you warn beforehand, not when the roof tiles are already flying. Whoever knows in time can still choose what to do.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'change',
+          title: 'Working out a change',
+          teach: [
+            'Every change request, a written request to change the scope, comes with an impact analysis: what does it do to time, money, quality and risk? That lets the steering group decide with the consequences in view.',
+            'For the schedule the sum is simple, with two terms: the critical path is the longest chain of dependent work, and the buffer is the reserve time you set aside. Extra work on the critical path moves the end date, minus whatever buffer is left. Extra work elsewhere only costs time if it is more than that task’s float: how much it may slip without moving the end.',
+          ],
+          why: [
+            'A request seems small as long as you only look at the request. The impact analysis puts it next to the rest of the plan, so you see the price before anyone says yes.',
+            'On the critical path every task hangs on the next, so each extra week shifts everything. A buffer absorbs it until it is gone. Elsewhere the float absorbs it, until that is used up too.',
+          ],
+          simpler: [
+            'Think of an extra order in a restaurant. The waiter first asks: does it fit in the kitchen, what time is it, what does it mean for the other tables? Only then do they say yes.',
+            'Think of a traffic jam on the way to the station. If you have a quarter of an hour to spare, you catch the train. If the delay is longer, you miss it. The spare time is the buffer, the delay the extra work.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a dairy plant your project shortens changeover times with SMED (a method to make changeovers faster) on lines 3 and 4. The scope baseline was signed in week 2: end date week 16, project buffer still 2 weeks, tolerance on the end date 1 week. In week 6 the production manager asks to include line 5. The maintenance engineer estimates line 5 at 3 weeks of extra work for the same team, on the critical path.',
+            ask: 'What is the impact on the end date if the steering group says yes without moving anything, and who decides?',
+            reveal: '3 weeks of extra work against 2 weeks of buffer: the end date moves a week, to week 17, and the buffer is gone. That falls just within the tolerance of 1 week, but line 5 is a scope change, so the steering group decides, not you.\n\nYou put three options to them: line 5 added and week 17, with no buffer for the rest; line 5 as a follow-up after week 16; or swap line 4 for line 5 if that delivers more.',
+          },
+          ask: [
+            'r1',
+            'r3',
+          ],
+        },
+        {
+          id: 'rolling',
+          title: 'Planning in waves',
+          teach: [
+            'Rolling wave planning is the opposite of fixing everything up front: you only detail what is close. The coming six to eight weeks are work packages with an owner and an estimate; further away are rough blocks.',
+            'Such a planning package has a goal, rough size and budget, but no tasks yet. At a fixed moment, such as a phase change, you work out the next wave. That is not a scope change: only the detail comes later.',
+          ],
+          why: [
+            'The further away, the less you know. Detail about something half a year off is usually wrong and has to be redone. What is close you can estimate well.',
+            'Goal, size and budget were already fixed; only the tasks were not. Filling them in later changes nothing about what the project delivers, so there is no change anyone has to approve.',
+          ],
+          simpler: [
+            'Think of the weather forecast: for tomorrow it goes hour by hour, for next week it says only “changeable”. Planning works the same: close up in detail, far away in broad lines.',
+            'Think of a holiday: you book the hotel, but you plan each day on the spot. The trip is already agreed, only the filling-in comes later. Nobody calls that a new trip.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'detail',
+          title: 'How far ahead?',
+          teach: [
+            'Experts differ on how far ahead to detail. Whoever works out everything on day one plans with knowledge they do not have yet and has to redo a lot later. Whoever plans only the coming weeks cannot give the steering group an end date.',
+            'Rolling wave combines a baseline in broad lines with detail per wave. A sharp question at every phase change: “What do we know now that we did not know at the start, and what does that mean for the rest?”',
+          ],
+          why: [
+            'A plan is only as good as the knowledge behind it. On day one that is small, yet the steering group still wants a date. The middle way is a date in broad lines plus detail per wave.',
+            'At every phase change you have new facts. The question forces you to use them to adjust the rest of the plan, instead of following the old plan.',
+          ],
+          simpler: [
+            'Think of a route planner: it gives you an arrival time at departure and keeps adjusting it as you drive. A date in broad lines, sharper along the way.',
+            'Think of a cooking contest where halfway you notice the oven is smaller than you thought. The good cook asks what that means for the rest of the menu.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a dairy plant your project is cutting changeover times with SMED (a method for making changeovers faster) on lines 3 and 4. The scope baseline was signed in week 2: end date week 16, project buffer 2 weeks left, tolerance on the end date 1 week. In week 6 the production manager asks to add line 5. The maintenance engineer estimates line 5 at 3 weeks of extra work for the same team, on the critical path.',
-        ask: 'What is the impact on the end date if the steering group says yes without moving anything, and who decides?',
-        reveal: '3 weeks of extra work against 2 weeks of buffer: the end date moves one week, to week 17, and the buffer is gone. That is just within the 1-week tolerance, but line 5 is a scope change, so the steering group decides, not you.\n\nYou put three options forward: add line 5 and finish in week 17, with no buffer for the rest; line 5 as a follow-up after week 16; or swap line 4 for line 5 if that pays off more.',
-      },
       said: 'What you hear in projects: “I want to know now what happens in month eight. Down to the week.”',
       recall: [
         {
           q: 'Your tolerance on the end date is one week and your project buffer is used up. You forecast that a supplier delay moves the end date three weeks. What do you do first according to PRINCE2?',
-          options: ['You report it once the tolerance has actually been exceeded, so you don’t raise a false alarm', 'You report the forecast breach now as an exception to the steering group', 'You adjust the baseline and let the sponsor know afterwards', 'You ask the team to catch up the three weeks with overtime'],
+          options: [
+            'You report it once the tolerance has actually been exceeded, so you don’t raise a false alarm',
+            'You report the forecast breach now as an exception to the steering group',
+            'You adjust the baseline and let the sponsor know afterwards',
+            'You ask the team to catch up the three weeks with overtime',
+          ],
           answer: 'You report the forecast breach now as an exception to the steering group',
           why: 'If you forecast that a tolerance will be exceeded, you report it straight away as an exception, not once it has happened. You can’t adjust the baseline yourself outside your margin; catching up with overtime is an option to put to the steering group, not a replacement for the report.',
         },
@@ -301,15 +918,76 @@ export default {
         },
         {
           q: 'In week 8 you work out the planning package “roll-out to line 4” into work packages with an owner and an estimate. A manager says: “This is a scope change, so it goes to the steering group.” What is your answer?',
-          options: ['Agreed: new tasks in the schedule are a change to the baseline', 'No, planning packages sit outside the baseline and may change freely', 'Agreed, because working out a package requires an impact analysis', 'No: the content was already agreed, only the detail is added'],
+          options: [
+            'Agreed: new tasks in the schedule are a change to the baseline',
+            'No, planning packages sit outside the baseline and may change freely',
+            'Agreed, because working out a package requires an impact analysis',
+            'No: the content was already agreed, only the detail is added',
+          ],
           answer: 'No: the content was already agreed, only the detail is added',
           why: 'The planning package already had a goal, size and budget; working out its tasks doesn’t change the scope. Planning packages are in the baseline, so “change freely” is wrong too.',
         },
         {
           q: 'A change adds two weeks of work to a task off the critical path, which has three weeks of total float. The same task also starts a week late because of a late supplier. What happens to the end date?',
-          options: ['It moves 3 weeks: two weeks of work and a week of delay', 'It moves 2 weeks: the late start disappears against the float', 'It stays the same: the float covers both, and is then used up', 'It moves 1 week: the float covers two of the three weeks'],
+          options: [
+            'It moves 3 weeks: two weeks of work and a week of delay',
+            'It moves 2 weeks: the late start disappears against the float',
+            'It stays the same: the float covers both, and is then used up',
+            'It moves 1 week: the float covers two of the three weeks',
+          ],
           answer: 'It stays the same: the float covers both, and is then used up',
           why: 'The float is 3 weeks and 2 + 1 = 3 weeks go into it: the end date stays the same, but the task now has no float left and the next setback does move the end.',
+        },
+        {
+          q: 'In week 6 a sponsor wants an extra part added. Your team says: “Wasn’t that already in?” What helps you most to settle this?',
+          options: [
+            'The signed scope baseline from week 2, which does not include the part',
+            'The progress report of the past weeks, with the planned work',
+            'The risk list, because it holds the changes that may come',
+            'The conversation with the sponsor, because they know best what they meant',
+          ],
+          answer: 'The signed scope baseline from week 2, which does not include the part',
+          why: 'The baseline is the approved version with a date. With it you see whether something is really extra. A report or a conversation mostly gives memories, and those differ.',
+        },
+        {
+          q: 'Match each situation to what you do.',
+          kind: 'match',
+          pairs: [
+            [
+              'You forecast that the end date will move more than the tolerance',
+              'You report it now as an exception to the steering group',
+            ],
+            [
+              'A request changes the content of the project',
+              'The steering group decides, based on an impact analysis',
+            ],
+            [
+              'The end date moves half a week, within the tolerance',
+              'You adjust yourself and keep the steering group informed',
+            ],
+            [
+              'You work out the tasks of a planning package',
+              'That is not a scope change: only the detail is added',
+            ],
+          ],
+          why: 'Within the margin you adjust yourself; if you expect to go outside it, you report at once. If the content changes, the steering group decides. The detail of a package was already agreed.',
+        },
+        {
+          q: 'A team member explains rolling wave planning to the steering group. Which statements fit it? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The coming weeks are work packages with an owner and an estimate',
+            'The tasks up to the end are fixed on day one',
+            'Far ahead there are rough blocks with goal, size and budget',
+            'The steering group gets an end date at the end',
+            'At a phase change you work out the next wave',
+          ],
+          answers: [
+            'The coming weeks are work packages with an owner and an estimate',
+            'Far ahead there are rough blocks with goal, size and budget',
+            'At a phase change you work out the next wave',
+          ],
+          why: 'Rolling wave details only what is close and works out the rest as you get closer. Fixing everything up front is the opposite, and a rough end date still exists.',
         },
       ],
       situation: {
@@ -336,11 +1014,26 @@ export default {
       },
       sayIt: 'Explain to a finance director in 60 seconds how rolling wave planning works and why you can still give an end date.',
       terms: [
-        { term: 'Scope baseline', def: 'The approved, dated version of scope, WBS and definitions against which you measure changes.' },
-        { term: 'Tolerance', def: 'The agreed margin per objective (time, money, scope) within which the project manager may steer on their own.' },
-        { term: 'Impact analysis', def: 'Working out what a change does to time, money, quality and risk, before anyone decides.' },
-        { term: 'Rolling wave planning', def: 'Planning near work in detail and further work roughly, with fixed moments to detail the next wave.' },
-        { term: 'Planning package', def: 'A rough block further out in the schedule with a goal, size and budget, but no tasks yet.' },
+        {
+          term: 'Scope baseline',
+          def: 'The approved, dated version of scope, WBS and definitions against which you measure changes.',
+        },
+        {
+          term: 'Tolerance',
+          def: 'The agreed margin per objective (time, money, scope) within which the project manager may steer on their own.',
+        },
+        {
+          term: 'Impact analysis',
+          def: 'Working out what a change does to time, money, quality and risk, before anyone decides.',
+        },
+        {
+          term: 'Rolling wave planning',
+          def: 'Planning near work in detail and further work roughly, with fixed moments to detail the next wave.',
+        },
+        {
+          term: 'Planning package',
+          def: 'A rough block further out in the schedule with a goal, size and budget, but no tasks yet.',
+        },
       ],
     },
     {
@@ -351,7 +1044,12 @@ export default {
       pre: [
         {
           q: 'A task off the critical path has three weeks of slack and runs one week late. What does that mean for the end date?',
-          options: ['It moves one week, because the project is as late as its last task', 'It moves three weeks, because the slack disappears once a task slips', 'It moves one week, unless the next task catches it up', 'It stays the same: the slip fits within that task’s slack'],
+          options: [
+            'It moves one week, because the project is as late as its last task',
+            'It moves three weeks, because the slack disappears once a task slips',
+            'It moves one week, unless the next task catches it up',
+            'It stays the same: the slip fits within that task’s slack',
+          ],
           answer: 'It stays the same: the slip fits within that task’s slack',
           why: 'Slack is exactly the room to slip without moving the end. Only when the slip is bigger than the slack does the end date move.',
         },
@@ -379,19 +1077,34 @@ export default {
         },
         {
           q: 'You list the milestones of your schedule. Which line is a good milestone?',
-          options: ['“Weekly meeting with the planners”', '“Pilot in the northern region is running”', '“Go/no-go on the roll-out decided”', '“Analysis phase of the project”'],
+          options: [
+            '“Weekly meeting with the planners”',
+            '“Pilot in the northern region is running”',
+            '“Go/no-go on the roll-out decided”',
+            '“Analysis phase of the project”',
+          ],
           answer: '“Go/no-go on the roll-out decided”',
           why: 'A milestone is a moment with a decision or a visible result. A meeting, a running pilot and a phase last a while; you can’t tick them off on one day.',
         },
         {
           q: 'You must finish the project two weeks earlier. The schedule shows two chains: one critical and one with three weeks of slack. Where do you look for gains first?',
-          options: ['In the critical chain, because it sets the end date', 'In the chain with slack, because gains cost least there', 'In the cheapest tasks, whatever the chain', 'In the chain with the longest task, as it has the most give'],
+          options: [
+            'In the critical chain, because it sets the end date',
+            'In the chain with slack, because gains cost least there',
+            'In the cheapest tasks, whatever the chain',
+            'In the chain with the longest task, as it has the most give',
+          ],
           answer: 'In the critical chain, because it sets the end date',
           why: 'Only the critical chain sets the end date: gaining time in the chain with slack doesn’t change the end. The cheapest task only helps if it lies on the critical path, and shortening a long task off the critical path gains nothing either.',
         },
         {
           q: 'You want to find a project’s dependencies at a client. Which question to each owner works best?',
-          options: ['“How many days does your task take in the plan of the project?”', '“What do you need from someone else before you can start?”', '“Which tasks do you still have open right now?”', '“Who on the team can take over your tasks?”'],
+          options: [
+            '“How many days does your task take in the plan of the project?”',
+            '“What do you need from someone else before you can start?”',
+            '“Which tasks do you still have open right now?”',
+            '“Who on the team can take over your tasks?”',
+          ],
           answer: '“What do you need from someone else before you can start?”',
           why: 'A dependency is what you need from someone else to be able to start. The other questions are about duration, progress and staffing; they help with other parts of the schedule.',
         },
@@ -420,12 +1133,30 @@ export default {
       },
       sayIt: 'Explain to a client team in 60 seconds what the critical path is and why it matters for the end date.',
       terms: [
-        { term: 'Dependency', def: 'A link where one piece of work can only start when another is finished or decided.' },
-        { term: 'Critical path', def: 'The longest chain of dependent work; it sets the end date.' },
-        { term: 'Slack', def: 'How much a task can slip without moving the end date.' },
-        { term: 'Milestone', def: 'A moment with a decision or visible result, not an activity.' },
-        { term: 'Go/no-go', def: 'A milestone where someone decides to continue or roll out, or to stop.' },
-        { term: 'Gantt chart', def: 'A plan with work as bars against a time line, milestones as diamonds, one row per deliverable.' },
+        {
+          term: 'Dependency',
+          def: 'A link where one piece of work can only start when another is finished or decided.',
+        },
+        {
+          term: 'Critical path',
+          def: 'The longest chain of dependent work; it sets the end date.',
+        },
+        {
+          term: 'Slack',
+          def: 'How much a task can slip without moving the end date.',
+        },
+        {
+          term: 'Milestone',
+          def: 'A moment with a decision or visible result, not an activity.',
+        },
+        {
+          term: 'Go/no-go',
+          def: 'A milestone where someone decides to continue or roll out, or to stop.',
+        },
+        {
+          term: 'Gantt chart',
+          def: 'A plan with work as bars against a time line, milestones as diamonds, one row per deliverable.',
+        },
       ],
     },
     {
@@ -435,7 +1166,12 @@ export default {
       pre: [
         {
           q: 'You are improving how a factory plans its maintenance. Nobody knows yet what the new process should look like, and the plant manager wants certainty about the end date. Which approach fits best?',
-          options: ['Waterfall: design everything first, then implement', 'Short rounds with the team, with fixed milestones on top', 'Pure agile in sprints, with no end date up front', 'First a pilot on one line, then draw up the schedule afterwards'],
+          options: [
+            'Waterfall: design everything first, then implement',
+            'Short rounds with the team, with fixed milestones on top',
+            'Pure agile in sprints, with no end date up front',
+            'First a pilot on one line, then draw up the schedule afterwards',
+          ],
           answer: 'Short rounds with the team, with fixed milestones on top',
           why: 'The solution is unknown, so short rounds; the plant manager wants certainty, so milestones and an end date: hybrid. Waterfall designs with knowledge you don’t have yet; pure agile gives the plant manager no date, and a pilot before the schedule puts the date off.',
         },
@@ -455,26 +1191,46 @@ export default {
       recall: [
         {
           q: 'A grid operator replaces an MS station (a medium-voltage substation) to a fixed design. Changing it after the build is expensive. Which way of working fits best?',
-          options: ['Two-week rounds, with a design that keeps adjusting to feedback', 'A pilot in one neighbourhood and only then fixing the design', 'Phases in order: design, build, implement, each signed off', 'Hybrid: short rounds in the build, with an open design'],
+          options: [
+            'Two-week rounds, with a design that keeps adjusting to feedback',
+            'A pilot in one neighbourhood and only then fixing the design',
+            'Phases in order: design, build, implement, each signed off',
+            'Hybrid: short rounds in the build, with an open design',
+          ],
           answer: 'Phases in order: design, build, implement, each signed off',
           why: 'The work is predictable and hard to change: waterfall, with each phase signed off before the next begins. Rounds and an open design fit an unclear solution, not a fixed design.',
         },
         {
           q: 'A team works in two-week rounds on a new dashboard for shift leaders. What must each round deliver?',
-          options: ['A short progress report for the steering group', 'Something working that users react to', 'A revised milestone plan', 'A signed-off phase with fixed requirements'],
+          options: [
+            'A short progress report for the steering group',
+            'Something working that users react to',
+            'A revised milestone plan',
+            'A signed-off phase with fixed requirements',
+          ],
           answer: 'Something working that users react to',
           why: 'A round ends with something working that users react to; that provides the feedback you steer on. Reports and signed-off phases belong to another way of working.',
         },
         {
           q: 'The management of a factory wants a full plan with dates for a four-month improvement project. You want to work in rounds because the solution is still open. What is the best response?',
-          options: ['You explain why agile is better and refuse a full plan', 'You plan the whole project at task level up front and work in rounds anyway', 'You give an end date with no steps in between', 'You give a milestone plan, with rounds inside to get there'],
+          options: [
+            'You explain why agile is better and refuse a full plan',
+            'You plan the whole project at task level up front and work in rounds anyway',
+            'You give an end date with no steps in between',
+            'You give a milestone plan, with rounds inside to get there',
+          ],
           answer: 'You give a milestone plan, with rounds inside to get there',
           why: 'Management gets what it needs: milestones and an end date. The team works in rounds inside that frame. Refusing creates a conflict; a task-level plan up front is false certainty.',
         },
         {
           kind: 'best',
           q: 'You doubt whether a project is better run in phases or in rounds. Which question is the best help with that choice?',
-          options: ['“How sure are we about what the solution looks like?”', '“How many people will end up working on the project?”', '“How long does the project take in total?”', '“What does the sponsor expect from the approach?”'],
+          options: [
+            '“How sure are we about what the solution looks like?”',
+            '“How many people will end up working on the project?”',
+            '“How long does the project take in total?”',
+            '“What does the sponsor expect from the approach?”',
+          ],
           answer: '“How sure are we about what the solution looks like?”',
           close: '“What does the sponsor expect from the approach?”',
           why: 'Certainty about the solution decides whether planning up front works or whether you must learn in rounds. The sponsor’s expectation decides how you report (milestones), but not whether phases or rounds work; that question wins once the choice is made and what remains is how to present the approach.',
@@ -504,12 +1260,30 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds when you would plan a project in one go and when in short rounds.',
       terms: [
-        { term: 'Waterfall', def: 'Phases in a fixed order with a fixed scope, for predictable work.' },
-        { term: 'Agile', def: 'Working in short rounds that each end in something users react to, adjusting scope as you learn.' },
-        { term: 'Scrum', def: 'The best-known agile method, with fixed sprints, a review with users and a team look-back.' },
-        { term: 'Sprint', def: 'A short round of one to four weeks ending in something users can react to.' },
-        { term: 'Hybrid', def: 'Fixed milestones for the steering group, short rounds for the team.' },
-        { term: 'Pilot', def: 'A small, bounded trial in one area, with an end date and a way back.' },
+        {
+          term: 'Waterfall',
+          def: 'Phases in a fixed order with a fixed scope, for predictable work.',
+        },
+        {
+          term: 'Agile',
+          def: 'Working in short rounds that each end in something users react to, adjusting scope as you learn.',
+        },
+        {
+          term: 'Scrum',
+          def: 'The best-known agile method, with fixed sprints, a review with users and a team look-back.',
+        },
+        {
+          term: 'Sprint',
+          def: 'A short round of one to four weeks ending in something users can react to.',
+        },
+        {
+          term: 'Hybrid',
+          def: 'Fixed milestones for the steering group, short rounds for the team.',
+        },
+        {
+          term: 'Pilot',
+          def: 'A small, bounded trial in one area, with an end date and a way back.',
+        },
       ],
     },
     {
@@ -519,7 +1293,12 @@ export default {
       pre: [
         {
           q: 'In a network, activity D has two predecessors: B can finish after 5 weeks at the earliest and C after 7 weeks. D takes 2 weeks. When can D finish at the earliest?',
-          options: ['After 9 weeks', 'After 7 weeks', 'After 12 weeks', 'After 14 weeks'],
+          options: [
+            'After 9 weeks',
+            'After 7 weeks',
+            'After 12 weeks',
+            'After 14 weeks',
+          ],
           answer: 'After 9 weeks',
           why: 'D only starts when both predecessors are done, so at the largest early finish: 7. Add D’s duration: 7 + 2 = 9.',
         },
@@ -549,19 +1328,34 @@ export default {
         },
         {
           q: 'You calculate the network and see that activity F has zero total float. The planner still wants to start F a week later because the team lead is on holiday. What does that mean for the project?',
-          options: ['The end date stays the same: zero float means F is independent', 'The end date holds unless F also takes longer than planned', 'The end date moves a week, unless you gain a week elsewhere', 'It stays with F; F’s successors are not affected'],
+          options: [
+            'The end date stays the same: zero float means F is independent',
+            'The end date holds unless F also takes longer than planned',
+            'The end date moves a week, unless you gain a week elsewhere',
+            'It stays with F; F’s successors are not affected',
+          ],
           answer: 'The end date moves a week, unless you gain a week elsewhere',
           why: 'Zero total float means F is on the critical path: starting a week later moves the end a week, unless you win that week back elsewhere. Starting late is enough: with zero float any later start moves the end, even if F itself takes no longer.',
         },
         {
           q: 'Two tasks in a row in the same chain share 3 weeks of total float. The first task runs two weeks late. The owner of the second task thinks he still has three weeks of float. What do you say?',
-          options: ['He is right: float belongs to the task itself, not to the chain', 'He has no float left: the first task has made the chain critical', 'The end date moves two weeks, because the second task now starts late', 'He has only one week left: he shares the float with the first task'],
+          options: [
+            'He is right: float belongs to the task itself, not to the chain',
+            'He has no float left: the first task has made the chain critical',
+            'The end date moves two weeks, because the second task now starts late',
+            'He has only one week left: he shares the float with the first task',
+          ],
           answer: 'He has only one week left: he shares the float with the first task',
           why: 'Total float is shared along the chain: the first task used 2 of the 3 weeks, so 1 is left for the second. The end hasn’t moved yet; the chain becomes critical once the three weeks are used up.',
         },
         {
           q: 'A planner shows a network from MS Project with a critical path of 14 weeks. You suspect the path is wrong. What do you check first?',
-          options: ['Whether the tasks are roughly equal in length, so the path is reasonable', 'Whether it contains tasks without predecessor or successor, and fixed dates', 'Whether the durations were set with three-point estimates', 'Whether the tasks with the least float have an owner'],
+          options: [
+            'Whether the tasks are roughly equal in length, so the path is reasonable',
+            'Whether it contains tasks without predecessor or successor, and fixed dates',
+            'Whether the durations were set with three-point estimates',
+            'Whether the tasks with the least float have an owner',
+          ],
           answer: 'Whether it contains tasks without predecessor or successor, and fixed dates',
           why: 'The software calculates the path; your job is to check the logic. Tasks without predecessor or successor and fixed dates that override the logic give a critical path that looks nice but is wrong. Three-point estimates and owners improve the schedule, but they leave an error in the logic in place.',
         },
@@ -590,11 +1384,26 @@ export default {
       },
       sayIt: 'Explain to a colleague in 60 seconds how the forward and backward pass work and what total float tells you.',
       terms: [
-        { term: 'Network diagram', def: 'Schedule with activities as boxes and arrows for the dependencies, used to calculate the critical path.' },
-        { term: 'Forward pass', def: 'Calculating from start to end: early start and early finish of each activity.' },
-        { term: 'Backward pass', def: 'Calculating from end to start: late finish and late start of each activity.' },
-        { term: 'Total float', def: 'Late start minus early start: how much an activity may slip without moving the end date.' },
-        { term: 'Free float', def: 'How much an activity may slip without delaying the start of the next activity.' },
+        {
+          term: 'Network diagram',
+          def: 'Schedule with activities as boxes and arrows for the dependencies, used to calculate the critical path.',
+        },
+        {
+          term: 'Forward pass',
+          def: 'Calculating from start to end: early start and early finish of each activity.',
+        },
+        {
+          term: 'Backward pass',
+          def: 'Calculating from end to start: late finish and late start of each activity.',
+        },
+        {
+          term: 'Total float',
+          def: 'Late start minus early start: how much an activity may slip without moving the end date.',
+        },
+        {
+          term: 'Free float',
+          def: 'How much an activity may slip without delaying the start of the next activity.',
+        },
       ],
     },
     {
@@ -604,7 +1413,12 @@ export default {
       pre: [
         {
           q: 'You gain two weeks by letting the operator training overlap with the last changes to the machine. What do you mainly pay for that?',
-          options: ['Extra money for overtime and extra technicians', 'The risk of rework if the machine still changes', 'A longer critical path, because two tasks now run together', 'Nothing: the order changes, the content doesn’t'],
+          options: [
+            'Extra money for overtime and extra technicians',
+            'The risk of rework if the machine still changes',
+            'A longer critical path, because two tasks now run together',
+            'Nothing: the order changes, the content doesn’t',
+          ],
           answer: 'The risk of rework if the machine still changes',
           why: 'Overlapping is called fast-tracking and mainly costs risk: if the machine still changes, part of the training must be redone. Extra money belongs to crashing.',
         },
@@ -626,7 +1440,12 @@ export default {
       recall: [
         {
           q: 'The critical path of your preparation is 20 weeks, the summer shutdown starts in 17. Which of these measures is fast-tracking rather than crashing?',
-          options: ['Ordering the conveyor before the last drawing revision', 'Adding an extra trainer for the operators of the new line', 'Enlarging the installation crew by two extra technicians', 'Scheduling overtime for the technicians on the critical path'],
+          options: [
+            'Ordering the conveyor before the last drawing revision',
+            'Adding an extra trainer for the operators of the new line',
+            'Enlarging the installation crew by two extra technicians',
+            'Scheduling overtime for the technicians on the critical path',
+          ],
           answer: 'Ordering the conveyor before the last drawing revision',
           why: 'Fast-tracking is doing activities partly at the same time: ordering while the drawing may still change. A trainer, extra technicians and overtime are crashing: they mainly cost money.',
         },
@@ -640,13 +1459,23 @@ export default {
         },
         {
           q: 'A software project is two months behind. The manager wants to add four developers to hit the date. What does Brooks’s law predict?',
-          options: ['A smaller effect than expected, because the new people work in parallel', 'The same pace, because the training time cancels their extra hours', 'Possibly a later delivery, because of training and coordination', 'A faster delivery, if they work on the critical path'],
+          options: [
+            'A smaller effect than expected, because the new people work in parallel',
+            'The same pace, because the training time cancels their extra hours',
+            'Possibly a later delivery, because of training and coordination',
+            'A faster delivery, if they work on the critical path',
+          ],
           answer: 'Possibly a later delivery, because of training and coordination',
           why: 'Brooks: adding people to a late software project makes it later, because of training and coordination. Working in parallel or sitting on the critical path doesn’t remove that effect.',
         },
         {
           q: 'In the milestone trend analysis the expected date of “pilot live” rises by a week four reports in a row, while the team reports “green” every week. What does that mean?',
-          options: ['Normal: the date moves along with small, expected deviations in the work done', 'The baseline adjusts itself, so the trend on the chart stays flat', 'No problem as long as the baseline end date stays achievable', 'An early alarm: the milestone slips structurally, even with nobody reporting red'],
+          options: [
+            'Normal: the date moves along with small, expected deviations in the work done',
+            'The baseline adjusts itself, so the trend on the chart stays flat',
+            'No problem as long as the baseline end date stays achievable',
+            'An early alarm: the milestone slips structurally, even with nobody reporting red',
+          ],
           answer: 'An early alarm: the milestone slips structurally, even with nobody reporting red',
           why: 'A line that keeps rising is an early alarm, even if nobody reports “red”. You don’t move the baseline at every setback; you show the difference and discuss the cause. Waiting until the end date is at risk wastes the very time the alarm gives you.',
         },
@@ -675,11 +1504,26 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds the difference between crashing and fast-tracking, with the price of each.',
       terms: [
-        { term: 'Crashing', def: 'Making an activity shorter with extra people, overtime or money; mainly costs money.' },
-        { term: 'Fast-tracking', def: 'Doing activities that were planned in sequence partly at the same time; mainly costs the risk of rework.' },
-        { term: 'Brooks’s law', def: 'Adding people to a late software project makes it later, because of training and coordination (Brooks, 1975).' },
-        { term: 'Schedule baseline', def: 'The approved schedule against which you measure deviations; changed only after a decision.' },
-        { term: 'Milestone trend analysis', def: 'Chart with the expected date of each milestone at each reporting date; a rising line is an early alarm.' },
+        {
+          term: 'Crashing',
+          def: 'Making an activity shorter with extra people, overtime or money; mainly costs money.',
+        },
+        {
+          term: 'Fast-tracking',
+          def: 'Doing activities that were planned in sequence partly at the same time; mainly costs the risk of rework.',
+        },
+        {
+          term: 'Brooks’s law',
+          def: 'Adding people to a late software project makes it later, because of training and coordination (Brooks, 1975).',
+        },
+        {
+          term: 'Schedule baseline',
+          def: 'The approved schedule against which you measure deviations; changed only after a decision.',
+        },
+        {
+          term: 'Milestone trend analysis',
+          def: 'Chart with the expected date of each milestone at each reporting date; a rising line is an early alarm.',
+        },
       ],
     },
     {
@@ -689,7 +1533,12 @@ export default {
       pre: [
         {
           q: 'A team member says a task takes 5 days. He describes how it goes if everything works out. According to research on the planning fallacy (the habit of underestimating time), what is most likely?',
-          options: ['It takes about 5 days, because he knows the work', 'It is finished sooner, because experienced people estimate cautiously', 'It takes noticeably longer than 5 days', 'It depends mostly on his experience with estimating'],
+          options: [
+            'It takes about 5 days, because he knows the work',
+            'It is finished sooner, because experienced people estimate cautiously',
+            'It takes noticeably longer than 5 days',
+            'It depends mostly on his experience with estimating',
+          ],
           answer: 'It takes noticeably longer than 5 days',
           why: 'People picture the work going smoothly and forget waiting for others and their normal job; so it usually takes noticeably longer than estimated.',
         },
@@ -725,13 +1574,23 @@ export default {
         },
         {
           q: 'A team member wants to add 20% extra time to every task “to be safe”. You prefer one visible buffer at the end. What is your strongest argument?',
-          options: ['Reserve inside a task usually gets used up, even if it could finish sooner', 'That way you can promise the sponsor a shorter end date without taking risk', 'That way nobody needs to estimate a range for his own task any more', 'A buffer at the end doesn’t count towards the duration'],
+          options: [
+            'Reserve inside a task usually gets used up, even if it could finish sooner',
+            'That way you can promise the sponsor a shorter end date without taking risk',
+            'That way nobody needs to estimate a range for his own task any more',
+            'A buffer at the end doesn’t count towards the duration',
+          ],
           answer: 'Reserve inside a task usually gets used up, even if it could finish sooner',
           why: 'Hidden reserve disappears into the work (Parkinson’s law, student syndrome). One visible buffer you can track and spend where it is needed. That buffer does count towards the duration; it is visible instead of hidden.',
         },
         {
           q: 'The sponsor asks on day one how long the data analysis takes. You don’t yet know how good the data is. What is the best answer?',
-          options: ['“Four weeks.” A number gives him something to hold on to and you adjust later', '“I’ll know after the analysis, so I can’t say anything now”', '“Four to eight weeks; after the data check in week 2 I’ll know more”', '“About six weeks, like the previous project”'],
+          options: [
+            '“Four weeks.” A number gives him something to hold on to and you adjust later',
+            '“I’ll know after the analysis, so I can’t say anything now”',
+            '“Four to eight weeks; after the data check in week 2 I’ll know more”',
+            '“About six weeks, like the previous project”',
+          ],
           answer: '“Four to eight weeks; after the data check in week 2 I’ll know more”',
           why: 'A range plus the moment you narrow it is honest and usable. One number creates false certainty, “I don’t know” gives the sponsor nothing, and the previous project isn’t an estimate of this work.',
         },
@@ -760,12 +1619,30 @@ export default {
       },
       sayIt: 'Explain to a client engineer in 60 seconds why you ask for a best case and a worst case instead of one number.',
       terms: [
-        { term: 'Range', def: 'An estimate as a lower and upper value, such as “six to ten weeks”, instead of one number.' },
-        { term: 'Three-point estimate', def: 'Optimistic, most likely and pessimistic, often combined as (O + 4M + P) / 6.' },
-        { term: 'Planning fallacy', def: 'The tendency to underestimate time by picturing the best case.' },
-        { term: 'Effort', def: 'The hours of work a task needs, regardless of when they happen.' },
-        { term: 'Duration', def: 'Calendar time from start to finish, which depends on how many hours a week people have.' },
-        { term: 'Buffer', def: 'One visible block of spare time for what goes wrong, watched instead of hidden in every task.' },
+        {
+          term: 'Range',
+          def: 'An estimate as a lower and upper value, such as “six to ten weeks”, instead of one number.',
+        },
+        {
+          term: 'Three-point estimate',
+          def: 'Optimistic, most likely and pessimistic, often combined as (O + 4M + P) / 6.',
+        },
+        {
+          term: 'Planning fallacy',
+          def: 'The tendency to underestimate time by picturing the best case.',
+        },
+        {
+          term: 'Effort',
+          def: 'The hours of work a task needs, regardless of when they happen.',
+        },
+        {
+          term: 'Duration',
+          def: 'Calendar time from start to finish, which depends on how many hours a week people have.',
+        },
+        {
+          term: 'Buffer',
+          def: 'One visible block of spare time for what goes wrong, watched instead of hidden in every task.',
+        },
       ],
     },
     {
@@ -775,7 +1652,12 @@ export default {
       pre: [
         {
           q: 'At the start of a project you have no breakdown yet, but you do have figures from the same kind of project at a sister plant. Which estimating method fits best now?',
-          options: ['Bottom-up estimating per work package', 'Parametric estimating with a norm figure per work package', 'Analogous estimating with the sister plant’s project', 'Wait until the breakdown is finished and then estimate bottom-up'],
+          options: [
+            'Bottom-up estimating per work package',
+            'Parametric estimating with a norm figure per work package',
+            'Analogous estimating with the sister plant’s project',
+            'Wait until the breakdown is finished and then estimate bottom-up',
+          ],
           answer: 'Analogous estimating with the sister plant’s project',
           why: 'Analogous estimating is quick and useful at the start, provided the earlier project really is similar and you know how long it actually took. Bottom-up only works once the breakdown exists, and a norm figure per work package needs that breakdown too.',
         },
@@ -803,13 +1685,23 @@ export default {
         },
         {
           q: 'Your team estimates a roll-out bottom-up at 120 days. An earlier, comparable roll-out took 170 days. What is the most likely cause of the difference?',
-          options: ['The team members don’t yet know their own work well enough to estimate it properly', 'Bottom-up estimating turns out too optimistic on larger projects', 'The earlier project had used a different norm figure per work package', 'The sum misses the waiting between packages and everyone estimated the best case'],
+          options: [
+            'The team members don’t yet know their own work well enough to estimate it properly',
+            'Bottom-up estimating turns out too optimistic on larger projects',
+            'The earlier project had used a different norm figure per work package',
+            'The sum misses the waiting between packages and everyone estimated the best case',
+          ],
           answer: 'The sum misses the waiting between packages and everyone estimated the best case',
           why: 'Bottom-up often misses the waiting between packages, and everyone estimates the best case. That’s why you put a second method next to it, such as analogous, and discuss the difference.',
         },
         {
           q: 'An expert estimates a changeover project at 10 weeks. You find eight comparable, finished ones: they overran by 40% on average. What do you do according to the outside view?',
-          options: ['Place his estimate in the spread of those projects and plan with an overrun', 'Have him work out his own plan step by step again and explain it', 'Ask an external consultant to make an independent estimate of their own', 'Ask him for a three-point estimate and take the PERT average'],
+          options: [
+            'Place his estimate in the spread of those projects and plan with an overrun',
+            'Have him work out his own plan step by step again and explain it',
+            'Ask an external consultant to make an independent estimate of their own',
+            'Ask him for a three-point estimate and take the PERT average',
+          ],
           answer: 'Place his estimate in the spread of those projects and plan with an overrun',
           why: 'The outside view looks at how comparable projects actually went: you place the estimate in the reference class. Working his plan out step by step again is exactly the inside view, and a three-point estimate from him is still his own plan.',
         },
@@ -846,11 +1738,26 @@ export default {
       },
       sayIt: 'Explain to a team lead in 60 seconds the three estimating methods and when you use which.',
       terms: [
-        { term: 'Analogous estimating', def: 'Estimating by comparing with an earlier, similar project and how long it actually took.' },
-        { term: 'Parametric estimating', def: 'Estimating with a norm figure times a quantity, such as days per product family.' },
-        { term: 'Bottom-up estimating', def: 'Having each work package estimated by whoever does it and adding the estimates up.' },
-        { term: 'Outside view', def: 'Looking at how comparable projects actually went, instead of reasoning only from your own plan.' },
-        { term: 'Reference class', def: 'A group of comparable finished projects whose real outcomes you use as a yardstick.' },
+        {
+          term: 'Analogous estimating',
+          def: 'Estimating by comparing with an earlier, similar project and how long it actually took.',
+        },
+        {
+          term: 'Parametric estimating',
+          def: 'Estimating with a norm figure times a quantity, such as days per product family.',
+        },
+        {
+          term: 'Bottom-up estimating',
+          def: 'Having each work package estimated by whoever does it and adding the estimates up.',
+        },
+        {
+          term: 'Outside view',
+          def: 'Looking at how comparable projects actually went, instead of reasoning only from your own plan.',
+        },
+        {
+          term: 'Reference class',
+          def: 'A group of comparable finished projects whose real outcomes you use as a yardstick.',
+        },
       ],
     },
     {
@@ -860,7 +1767,12 @@ export default {
       pre: [
         {
           q: 'An activity has an optimistic estimate (O) of 3, a most likely (M) of 5 and a pessimistic (P) of 15 days. What is the standard deviation according to PERT, (P − O) / 6?',
-          options: ['1.7 days', '4 days', '6 days', '2 days'],
+          options: [
+            '1.7 days',
+            '4 days',
+            '6 days',
+            '2 days',
+          ],
           answer: '2 days',
           why: '(15 − 3) / 6 = 2 days. The most likely value doesn’t take part, and dividing by 3 or 2 is not the PERT convention.',
         },
@@ -898,13 +1810,23 @@ export default {
         },
         {
           q: 'A colleague adds the standard deviations of three critical activities (2 + 2 + 2 = 6 days) and calls that the spread of the path. What is wrong with that sum?',
-          options: ['For independent activities you add variances; that gives about 3.5 days', 'Nothing: you simply add the spreads of a chain, just like the durations', 'He should multiply the spreads by one another instead of adding them up together', 'He should first take the square root of the standard deviations one by one and then add'],
+          options: [
+            'For independent activities you add variances; that gives about 3.5 days',
+            'Nothing: you simply add the spreads of a chain, just like the durations',
+            'He should multiply the spreads by one another instead of adding them up together',
+            'He should first take the square root of the standard deviations one by one and then add',
+          ],
           answer: 'For independent activities you add variances; that gives about 3.5 days',
           why: 'Not everything goes wrong at once: you add variances (4 + 4 + 4 = 12) and the square root is about 3.5. This holds only if the activities are independent.',
         },
         {
           q: 'A schedule gives a P80 date of 21 weeks for the project. Which explanation is right?',
-          options: ['80% of the team finds the date achievable for this project', 'On that date about 80% of the work of the project has been done', 'In about 80% of cases the project is finished by then at the latest', 'In about 80% of cases the project is still not finished after that date'],
+          options: [
+            '80% of the team finds the date achievable for this project',
+            'On that date about 80% of the work of the project has been done',
+            'In about 80% of cases the project is finished by then at the latest',
+            'In about 80% of cases the project is still not finished after that date',
+          ],
           answer: 'In about 80% of cases the project is finished by then at the latest',
           why: 'P80 is the date you meet in about 80% of cases. A P50 date you miss as often as you meet it.',
         },
@@ -933,11 +1855,26 @@ export default {
       },
       sayIt: 'Explain to a director in 60 seconds why you give a date with a chance and what P80 means.',
       terms: [
-        { term: 'Standard deviation', def: 'The usual spread around the average; in PERT per activity (P − O) / 6.' },
-        { term: 'Variance', def: 'The standard deviation squared; variances of independent activities may be added.' },
-        { term: 'Confidence level', def: 'The chance of meeting a date or budget, for example 80%.' },
-        { term: 'P80', def: 'The date or amount you meet in about 80% of cases.' },
-        { term: 'Monte Carlo simulation', def: 'Running the schedule thousands of times with random durations within each range, to see how often you meet a date.' },
+        {
+          term: 'Standard deviation',
+          def: 'The usual spread around the average; in PERT per activity (P − O) / 6.',
+        },
+        {
+          term: 'Variance',
+          def: 'The standard deviation squared; variances of independent activities may be added.',
+        },
+        {
+          term: 'Confidence level',
+          def: 'The chance of meeting a date or budget, for example 80%.',
+        },
+        {
+          term: 'P80',
+          def: 'The date or amount you meet in about 80% of cases.',
+        },
+        {
+          term: 'Monte Carlo simulation',
+          def: 'Running the schedule thousands of times with random durations within each range, to see how often you meet a date.',
+        },
       ],
     },
     {
@@ -947,7 +1884,12 @@ export default {
       pre: [
         {
           q: 'Four tasks in a chain each have two weeks of hidden reserve, but in practice they are not finished earlier than planned. What is the most likely explanation according to Goldratt?',
-          options: ['People use up the room, for example by starting late', 'The reserves are too small to absorb the slippage in the tasks', 'The tasks are independent of one another, so reserves don’t add up', 'The tasks slipped together because of one shared cause'],
+          options: [
+            'People use up the room, for example by starting late',
+            'The reserves are too small to absorb the slippage in the tasks',
+            'The tasks are independent of one another, so reserves don’t add up',
+            'The tasks slipped together because of one shared cause',
+          ],
           answer: 'People use up the room, for example by starting late',
           why: 'Hidden reserve gets used up: Parkinson’s law and student syndrome. That’s why you take the reserve out of the tasks and put it at the end as one buffer. A shared cause explains slipping together, not that no task finishes early.',
         },
@@ -977,19 +1919,34 @@ export default {
         },
         {
           q: 'A side chain joins your critical chain after task 3: a 5-week delivery from the supplier. Where do you place buffer, so the critical chain doesn’t have to wait?',
-          options: ['At the end of the whole project, with the project buffer', 'At the end of the side chain, where it joins the critical chain', 'In the supplier order itself, as extra margin on the five weeks of lead time', 'In task 4, as extra duration for the task that waits for the delivery'],
+          options: [
+            'At the end of the whole project, with the project buffer',
+            'At the end of the side chain, where it joins the critical chain',
+            'In the supplier order itself, as extra margin on the five weeks of lead time',
+            'In task 4, as extra duration for the task that waits for the delivery',
+          ],
           answer: 'At the end of the side chain, where it joins the critical chain',
           why: 'A feeding buffer sits where the side chain joins the critical chain and absorbs delays in the delivery. Extra margin in the order is exactly the hidden reserve you want to avoid, and so is extra duration in task 4, even inside the critical chain.',
         },
         {
           q: 'On the fever chart 30% of the critical chain is done and 60% of the project buffer is used. The team lead says: “Buffers get used up, that’s what they are for.” What is your reaction?',
-          options: ['He is right: buffer use is normal during execution', 'The buffer was estimated too large and can be reduced', 'You top up the buffer from the management reserve and carry on', 'The buffer is used faster than the work progresses: act now'],
+          options: [
+            'He is right: buffer use is normal during execution',
+            'The buffer was estimated too large and can be reduced',
+            'You top up the buffer from the management reserve and carry on',
+            'The buffer is used faster than the work progresses: act now',
+          ],
           answer: 'The buffer is used faster than the work progresses: act now',
           why: 'A buffer that runs out faster than the work progresses is the signal. Using buffer is normal, but 60% used at 30% done means you must act now, not when the buffer is empty. The sponsor holds the management reserve, not you, and topping up doesn’t fix the cause.',
         },
         {
           q: 'Two tasks are unrelated in content, but both need the only senior work planner. In the critical path they run in parallel. How does the critical chain treat them?',
-          options: ['As parallel tasks, the way the critical path shows them', 'As external tasks, with a feeding buffer where they join the chain', 'In the same chain, because one specialist can’t do both at once', 'As two chains, with a project buffer of its own per chain'],
+          options: [
+            'As parallel tasks, the way the critical path shows them',
+            'As external tasks, with a feeding buffer where they join the chain',
+            'In the same chain, because one specialist can’t do both at once',
+            'As two chains, with a project buffer of its own per chain',
+          ],
           answer: 'In the same chain, because one specialist can’t do both at once',
           why: 'The critical chain takes shared people and machines into account: tasks that need the same specialist belong in the same chain, even if they are unrelated in content.',
         },
@@ -1018,11 +1975,26 @@ export default {
       },
       sayIt: 'Explain to a team lead in 60 seconds why one shared buffer works better than margin in every task.',
       terms: [
-        { term: 'Critical chain', def: 'The longest chain of dependent work, taking shared people or machines into account (Goldratt, 1997).' },
-        { term: 'Project buffer', def: 'Pooled reserve at the end of the critical chain, instead of margin in every task.' },
-        { term: 'Feeding buffer', def: 'Reserve where a side chain joins the critical chain, so the critical chain doesn’t have to wait.' },
-        { term: 'Fever chart', def: 'Chart of buffer use against progress of the critical chain, with green, amber and red.' },
-        { term: 'Management reserve', def: 'Reserve for the unforeseen, managed outside the project manager, often by the sponsor.' },
+        {
+          term: 'Critical chain',
+          def: 'The longest chain of dependent work, taking shared people or machines into account (Goldratt, 1997).',
+        },
+        {
+          term: 'Project buffer',
+          def: 'Pooled reserve at the end of the critical chain, instead of margin in every task.',
+        },
+        {
+          term: 'Feeding buffer',
+          def: 'Reserve where a side chain joins the critical chain, so the critical chain doesn’t have to wait.',
+        },
+        {
+          term: 'Fever chart',
+          def: 'Chart of buffer use against progress of the critical chain, with green, amber and red.',
+        },
+        {
+          term: 'Management reserve',
+          def: 'Reserve for the unforeseen, managed outside the project manager, often by the sponsor.',
+        },
       ],
     },
     {
@@ -1032,7 +2004,12 @@ export default {
       pre: [
         {
           q: 'You are starting a project and want to find risks early. A colleague proposes a pre-mortem. What do you do in such a session?',
-          options: ['You look back with the team at what went wrong in the previous project', 'You calculate the budget needed for risks', 'You imagine the project has failed and write down why', 'You let the team vote on which risks are the biggest'],
+          options: [
+            'You look back with the team at what went wrong in the previous project',
+            'You calculate the budget needed for risks',
+            'You imagine the project has failed and write down why',
+            'You let the team vote on which risks are the biggest',
+          ],
           answer: 'You imagine the project has failed and write down why',
           why: 'In a pre-mortem you assume the project has already failed and write down why; that makes it safe to name things people would not otherwise say. Looking back at a previous project is an evaluation.',
         },
@@ -1052,25 +2029,45 @@ export default {
       recall: [
         {
           q: 'Which line in a risk register is useful?',
-          options: ['“Data quality may be a problem; owner: the team; action: keep monitoring the data”', '“Maintenance data from before 2023 may be unusable; owner: Pieter; test export in week 1”', '“There may be resistance on the shop floor; owner: the department; action: communicate about it well”', '“IT risks: medium, impact 3, likelihood 4, score 12; owner to follow”'],
+          options: [
+            '“Data quality may be a problem; owner: the team; action: keep monitoring the data”',
+            '“Maintenance data from before 2023 may be unusable; owner: Pieter; test export in week 1”',
+            '“There may be resistance on the shop floor; owner: the department; action: communicate about it well”',
+            '“IT risks: medium, impact 3, likelihood 4, score 12; owner to follow”',
+          ],
           answer: '“Maintenance data from before 2023 may be unusable; owner: Pieter; test export in week 1”',
           why: 'A useful line names a concrete event, an owner with a name and an action with a date. “The team” or “the department” is not an owner, “monitor” and “communicate” are not mitigations, and a score without an event says nothing.',
         },
         {
           q: 'Nobody has looked at your risk register since the kick-off. What is the best way to keep it alive?',
-          options: ['Rescore the whole list once a quarter and send it round to the steering group', 'Make it as complete as possible at the start and update it when issues arise', 'Email the list to the whole team after a steering group', 'Discuss the top five in the steering group, with the owners speaking'],
+          options: [
+            'Rescore the whole list once a quarter and send it round to the steering group',
+            'Make it as complete as possible at the start and update it when issues arise',
+            'Email the list to the whole team after a steering group',
+            'Discuss the top five in the steering group, with the owners speaking',
+          ],
           answer: 'Discuss the top five in the steering group, with the owners speaking',
           why: 'A register stays alive when it has a fixed moment: the top five in the steering group, with the owner telling what has happened since. A quarterly round or an email is too far away, and a complete list at the start goes stale.',
         },
         {
           q: 'A risk on your list: the plant manager doesn’t really believe in the project. The plant manager reads the register. What do you do?',
-          options: ['You write it literally in the register, because a register must be honest', 'You leave it out of the register and watch it yourself', 'You list it as a theme and discuss the real point one-on-one', 'You tell the sponsor, so he convinces the plant manager himself'],
+          options: [
+            'You write it literally in the register, because a register must be honest',
+            'You leave it out of the register and watch it yourself',
+            'You list it as a theme and discuss the real point one-on-one',
+            'You tell the sponsor, so he convinces the plant manager himself',
+          ],
           answer: 'You list it as a theme and discuss the real point one-on-one',
           why: 'Word it as a theme (“sponsorship and visible support”) and discuss the real point one-on-one with whoever can act. Writing it literally costs you his support; leaving it out makes the risk invisible. Having the sponsor persuade him can be part of that conversation, but then the risk is recorded nowhere.',
         },
         {
           q: 'In a pre-mortem you say: “Imagine it’s six months from now and this project has failed. Write down why.” Why does that yield more than asking what could go wrong?',
-          options: ['Once failure is a fact, people name what they would otherwise keep quiet', 'Looking back is quicker, so the whole list is done in twenty minutes', 'The reasons land on the register with likelihood and impact at once', 'People then mostly name the risks that came true in the previous project'],
+          options: [
+            'Once failure is a fact, people name what they would otherwise keep quiet',
+            'Looking back is quicker, so the whole list is done in twenty minutes',
+            'The reasons land on the register with likelihood and impact at once',
+            'People then mostly name the risks that came true in the previous project',
+          ],
           answer: 'Once failure is a fact, people name what they would otherwise keep quiet',
           why: 'Because the failure is imagined as fact, people name things they would not say otherwise, such as a sponsor who might leave; by Klein’s account they name 30% more of the right reasons. Speed is a side issue, likelihood and impact are scored afterwards, and a pre-mortem looks ahead at this project, not back at the previous one.',
         },
@@ -1099,11 +2096,26 @@ export default {
       },
       sayIt: 'Explain to a client team lead in 60 seconds how a pre-mortem works and why it helps.',
       terms: [
-        { term: 'Risk register', def: 'List of risks with likelihood, impact, owner and a dated action.' },
-        { term: 'Risk owner', def: 'The one person who watches a risk and makes sure the action happens.' },
-        { term: 'Mitigation', def: 'An action taken now to make a risk less likely or less harmful.' },
-        { term: 'Pre-mortem', def: 'Imagining the project has failed and writing down why, to find risks early.' },
-        { term: 'Issue', def: 'A risk that has happened and now needs handling.' },
+        {
+          term: 'Risk register',
+          def: 'List of risks with likelihood, impact, owner and a dated action.',
+        },
+        {
+          term: 'Risk owner',
+          def: 'The one person who watches a risk and makes sure the action happens.',
+        },
+        {
+          term: 'Mitigation',
+          def: 'An action taken now to make a risk less likely or less harmful.',
+        },
+        {
+          term: 'Pre-mortem',
+          def: 'Imagining the project has failed and writing down why, to find risks early.',
+        },
+        {
+          term: 'Issue',
+          def: 'A risk that has happened and now needs handling.',
+        },
       ],
     },
     {
@@ -1113,7 +2125,12 @@ export default {
       pre: [
         {
           q: 'You start an improvement project at a client. Which agreement stays vague most often in such projects?',
-          options: ['What the sponsor will concretely do', 'Who does the work on the client side', 'Which shift lead keeps the schedule', 'How often the steering group meets'],
+          options: [
+            'What the sponsor will concretely do',
+            'Who does the work on the client side',
+            'Which shift lead keeps the schedule',
+            'How often the steering group meets',
+          ],
           answer: 'What the sponsor will concretely do',
           why: 'The sponsor is often named but seldom spelled out: what he does, how fast he decides and how you reach him. That’s why you write that role down with him.',
         },
@@ -1133,26 +2150,46 @@ export default {
       recall: [
         {
           q: 'In your RACI the deliverable “capacity model” has two names under A: the planner and the shift lead. What is the problem, and what do you do?',
-          options: ['No problem: two owners give a back-up', 'Nobody is really accountable; ask who decides and pick one A', 'Too many As: move the shift lead to C yourself and keep the planner as A', 'The As should become R: ownership belongs to whoever does the work'],
+          options: [
+            'No problem: two owners give a back-up',
+            'Nobody is really accountable; ask who decides and pick one A',
+            'Too many As: move the shift lead to C yourself and keep the planner as A',
+            'The As should become R: ownership belongs to whoever does the work',
+          ],
           answer: 'Nobody is really accountable; ask who decides and pick one A',
           why: 'Two names under A means nobody is accountable: in a disagreement nobody decides. One A per deliverable, from the client side where possible, and the sponsor if they disagree. Picking the A yourself looks quick, but then you decide what the client must decide.',
         },
         {
           q: 'In your RACI you, the consultant, are accountable for the new planning process. What is the risk of that?',
-          options: ['The result gets more expensive, because the client pays your hours for longer', 'The result comes slower, because you decide on the scope', 'Once you leave, nobody runs and guards the process', 'The steering group can no longer approve your deliverable'],
+          options: [
+            'The result gets more expensive, because the client pays your hours for longer',
+            'The result comes slower, because you decide on the scope',
+            'Once you leave, nobody runs and guards the process',
+            'The steering group can no longer approve your deliverable',
+          ],
           answer: 'Once you leave, nobody runs and guards the process',
           why: 'A client person must be accountable because he has to run it after you leave. Otherwise you have a project the client watches instead of does. Paying for longer may play a part, but the real risk is that the process stops once you leave.',
         },
         {
           q: 'While drawing up the RACI, two managers both turn out to think they decide the shift pattern. What do you do?',
-          options: ['Decide yourself, as a neutral party with the overview of the project', 'Note the most senior manager as A and the other as C', 'Leave both as A and let it sort itself out in practice', 'Ask who decides if they disagree, and otherwise go to the sponsor'],
+          options: [
+            'Decide yourself, as a neutral party with the overview of the project',
+            'Note the most senior manager as A and the other as C',
+            'Leave both as A and let it sort itself out in practice',
+            'Ask who decides if they disagree, and otherwise go to the sponsor',
+          ],
           answer: 'Ask who decides if they disagree, and otherwise go to the sponsor',
           why: 'Don’t solve it yourself: ask who decides if they disagree, and let it go to the sponsor if they can’t agree. Better to find out in week 2 than in week 12.',
         },
         {
           kind: 'best',
           q: 'You want to make the sponsor’s role explicit. What is the best way?',
-          options: ['Write down with him what he does, such as deciding on scope within a week', 'Invite him to the meetings, so he stays informed about progress', 'Copy a sponsor’s tasks from the method into the plan and have him read it', 'Have the team write down what the sponsor should do and then put that to him'],
+          options: [
+            'Write down with him what he does, such as deciding on scope within a week',
+            'Invite him to the meetings, so he stays informed about progress',
+            'Copy a sponsor’s tasks from the method into the plan and have him read it',
+            'Have the team write down what the sponsor should do and then put that to him',
+          ],
           answer: 'Write down with him what he does, such as deciding on scope within a week',
           close: 'Have the team write down what the sponsor should do and then put that to him',
           why: 'Concrete tasks with a deadline, written down together with him: then the role is checkable and he has said yes to it himself. Having the team write down its expectations is good too and wins when you can’t meet him for weeks, but without his own commitment it stays a wish. Having him read a role from the method is generic and asks him to commit to nothing.',
@@ -1182,12 +2219,30 @@ export default {
       },
       sayIt: 'Explain to a new project member in 60 seconds what RACI means and why only one person can be accountable.',
       terms: [
-        { term: 'RACI', def: 'Responsible, Accountable, Consulted, Informed: roles per deliverable.' },
-        { term: 'Responsible', def: 'The person or people who do the work on a deliverable.' },
-        { term: 'Accountable', def: 'The one person who owns the result and says it is done.' },
-        { term: 'Consulted', def: 'People asked for input before a decision, in a two-way conversation.' },
-        { term: 'Informed', def: 'People told about the result afterwards, one way.' },
-        { term: 'Sponsor', def: 'The senior client person who backs the project, decides and removes obstacles.' },
+        {
+          term: 'RACI',
+          def: 'Responsible, Accountable, Consulted, Informed: roles per deliverable.',
+        },
+        {
+          term: 'Responsible',
+          def: 'The person or people who do the work on a deliverable.',
+        },
+        {
+          term: 'Accountable',
+          def: 'The one person who owns the result and says it is done.',
+        },
+        {
+          term: 'Consulted',
+          def: 'People asked for input before a decision, in a two-way conversation.',
+        },
+        {
+          term: 'Informed',
+          def: 'People told about the result afterwards, one way.',
+        },
+        {
+          term: 'Sponsor',
+          def: 'The senior client person who backs the project, decides and removes obstacles.',
+        },
       ],
     },
     {
@@ -1197,7 +2252,12 @@ export default {
       pre: [
         {
           q: 'A shift lead is on your project “for 100%”, but also runs his normal shift. How many project hours a week do you plan with?',
-          options: ['40 hours, because that is what was agreed', 'What he really has free: often 4 to 8 hours', '20 hours, half of his week, as a fair compromise', 'As many as the project needs that week'],
+          options: [
+            '40 hours, because that is what was agreed',
+            'What he really has free: often 4 to 8 hours',
+            '20 hours, half of his week, as a fair compromise',
+            'As many as the project needs that week',
+          ],
           answer: 'What he really has free: often 4 to 8 hours',
           why: 'Availability is rarely 40 hours: after meetings, breakdowns and normal work often 4 to 8 hours are left. Ask him and plan with that number.',
         },
@@ -1227,7 +2287,12 @@ export default {
         },
         {
           q: 'The histogram shows the engineer has twelve hours too many in week 4. The end date may not move, and the overloaded task has 2 weeks of float. Which approach do you choose?',
-          options: ['Resource leveling: move the task until nobody is overloaded, even if the end moves', 'Add an extra engineer and split the task between them', 'Resource smoothing: move the task within its float to weeks 5 and 6', 'Agree overtime in week 4 with the engineer himself'],
+          options: [
+            'Resource leveling: move the task until nobody is overloaded, even if the end moves',
+            'Add an extra engineer and split the task between them',
+            'Resource smoothing: move the task within its float to weeks 5 and 6',
+            'Agree overtime in week 4 with the engineer himself',
+          ],
           answer: 'Resource smoothing: move the task within its float to weeks 5 and 6',
           why: 'Smoothing moves within the float, so the peaks flatten without changing the end date. Leveling may move the end, which is ruled out here; extra people cost money and learning time. Agreeing overtime with the engineer himself bypasses his line manager and doesn’t fix the peak in the plan.',
         },
@@ -1241,7 +2306,12 @@ export default {
         },
         {
           q: 'You need a scarce PLC programmer for six weeks and he says yes straight away. With whom do you make the real agreement about his time?',
-          options: ['With the specialist himself, because he knows best what he can handle', 'With the sponsor, because the sponsor holds the budget for the project', 'With HR, because they handle his hours and contract', 'With his line manager, who decides what is left undone'],
+          options: [
+            'With the specialist himself, because he knows best what he can handle',
+            'With the sponsor, because the sponsor holds the budget for the project',
+            'With HR, because they handle his hours and contract',
+            'With his line manager, who decides what is left undone',
+          ],
           answer: 'With his line manager, who decides what is left undone',
           why: 'The employee says yes too easily; the line manager decides what is left undone in those weeks. Without his agreement the arrangement is worth nothing.',
         },
@@ -1270,11 +2340,26 @@ export default {
       },
       sayIt: 'Explain to a technical manager in 60 seconds what a resource histogram shows and why you plan with available hours.',
       terms: [
-        { term: 'Resource histogram', def: 'Bar chart with the planned hours of a person or role per week, with a line for availability.' },
-        { term: 'Overallocation', def: 'More work planned for someone than they have available in that period.' },
-        { term: 'Availability', def: 'The hours someone can really spend on the project after meetings, breakdowns and normal work.' },
-        { term: 'Resource leveling', def: 'Moving tasks until nobody is overloaded, even if the end date gets later.' },
-        { term: 'Resource smoothing', def: 'Moving tasks only within their float to flatten peaks, without changing the end date.' },
+        {
+          term: 'Resource histogram',
+          def: 'Bar chart with the planned hours of a person or role per week, with a line for availability.',
+        },
+        {
+          term: 'Overallocation',
+          def: 'More work planned for someone than they have available in that period.',
+        },
+        {
+          term: 'Availability',
+          def: 'The hours someone can really spend on the project after meetings, breakdowns and normal work.',
+        },
+        {
+          term: 'Resource leveling',
+          def: 'Moving tasks until nobody is overloaded, even if the end date gets later.',
+        },
+        {
+          term: 'Resource smoothing',
+          def: 'Moving tasks only within their float to flatten peaks, without changing the end date.',
+        },
       ],
     },
     {
@@ -1284,7 +2369,12 @@ export default {
       pre: [
         {
           q: 'You express a risk in money: a 25% chance of €40,000 damage. Which expected value goes with this risk?',
-          options: ['€4,000', '€15,000', '€10,000', '€25,000'],
+          options: [
+            '€4,000',
+            '€15,000',
+            '€10,000',
+            '€25,000',
+          ],
           answer: '€10,000',
           why: 'Expected value is probability times impact: 0.25 × 40,000 = €10,000. You don’t really lose that amount; it is a measure to compare risks and to size a reserve.',
         },
@@ -1314,7 +2404,12 @@ export default {
         },
         {
           q: 'You manage the risk register of a roll-out project at a grid operator. Which of these four risks do you escalate to the sponsor?',
-          options: ['Access that only comes after a board decision of the client, which you can’t influence', 'A supplier who may be a week late, covered by a second supplier kept in reserve', 'A team member who is often ill, which you discuss with his manager and solve together', 'The risk with the highest score on the list, whoever can act on it'],
+          options: [
+            'Access that only comes after a board decision of the client, which you can’t influence',
+            'A supplier who may be a week late, covered by a second supplier kept in reserve',
+            'A team member who is often ill, which you discuss with his manager and solve together',
+            'The risk with the highest score on the list, whoever can act on it',
+          ],
           answer: 'Access that only comes after a board decision of the client, which you can’t influence',
           why: 'You escalate a risk outside your authority, where only the sponsor or the programme can act. You can manage the other risks yourself; a high score alone is no reason to escalate.',
         },
@@ -1328,7 +2423,12 @@ export default {
         },
         {
           q: 'The sponsor asks: “Can I use the project’s contingency reserve for unexpected costs we don’t know about yet?” What do you say?',
-          options: ['Yes: the contingency reserve is one pot for the whole project, whether the risk is known or not', 'Yes, provided you record the use of the reserve afterwards', 'No: the contingency reserve is for unknown risks, the management reserve for known ones', 'No: it covers known risks; the unforeseen is the sponsor’s management reserve'],
+          options: [
+            'Yes: the contingency reserve is one pot for the whole project, whether the risk is known or not',
+            'Yes, provided you record the use of the reserve afterwards',
+            'No: the contingency reserve is for unknown risks, the management reserve for known ones',
+            'No: it covers known risks; the unforeseen is the sponsor’s management reserve',
+          ],
           answer: 'No: it covers known risks; the unforeseen is the sponsor’s management reserve',
           why: 'The contingency reserve is for known, accepted risks and belongs to the project; the unforeseen falls under the management reserve, which the sponsor holds. Keep them apart, or nobody knows what the margin was for.',
         },
@@ -1357,11 +2457,26 @@ export default {
       },
       sayIt: 'Explain to a finance director in 60 seconds how you size a contingency reserve with the expected monetary value.',
       terms: [
-        { term: 'Expected monetary value', def: 'Probability times impact of a risk, in money or time (EMV); a measure for comparing risks.' },
-        { term: 'Risk response', def: 'The chosen approach to a risk; for threats: avoid, transfer, mitigate, accept or escalate.' },
-        { term: 'Escalate', def: 'To hand a risk to the sponsor or the programme because it is outside your authority.' },
-        { term: 'Opportunity', def: 'An uncertainty that could help the project, with its own responses: escalate, exploit, share, enhance, accept.' },
-        { term: 'Contingency reserve', def: 'Time or money for known, accepted risks, often the sum of their expected monetary values.' },
+        {
+          term: 'Expected monetary value',
+          def: 'Probability times impact of a risk, in money or time (EMV); a measure for comparing risks.',
+        },
+        {
+          term: 'Risk response',
+          def: 'The chosen approach to a risk; for threats: avoid, transfer, mitigate, accept or escalate.',
+        },
+        {
+          term: 'Escalate',
+          def: 'To hand a risk to the sponsor or the programme because it is outside your authority.',
+        },
+        {
+          term: 'Opportunity',
+          def: 'An uncertainty that could help the project, with its own responses: escalate, exploit, share, enhance, accept.',
+        },
+        {
+          term: 'Contingency reserve',
+          def: 'Time or money for known, accepted risks, often the sum of their expected monetary values.',
+        },
       ],
     },
   ],
