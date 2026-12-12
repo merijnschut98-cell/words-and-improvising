@@ -1,0 +1,313 @@
+WEBVTT
+
+1
+00:00:00.838 --> 00:00:04.890
+This is the transformer of a secondary substation, the heart of the station.
+
+2
+00:00:05.893 --> 00:00:09.191
+Medium voltage comes in at the back, 10 kilovolts.
+
+3
+00:00:09.984 --> 00:00:15.058
+Low voltage leaves at the front, 400 volts, into the cables for a few streets.
+
+4
+00:00:16.083 --> 00:00:18.672
+It changes one AC voltage into another.
+
+5
+00:00:19.385 --> 00:00:22.868
+Unlike a motor it has no rotating field: nothing turns.
+
+6
+00:00:23.631 --> 00:00:24.699
+So how does it work?
+
+7
+00:00:25.410 --> 00:00:26.919
+We lift it out of its tank.
+
+8
+00:00:28.262 --> 00:00:32.802
+In the middle an iron core of thin steel sheets, with three legs, one per phase.
+
+9
+00:00:33.548 --> 00:00:38.041
+Round each leg sit two coils of wire, the windings, of copper or aluminium.
+
+10
+00:00:38.690 --> 00:00:41.291
+Usually the low-voltage winding sits inside,
+
+11
+00:00:41.442 --> 00:00:43.555
+with the medium-voltage winding round it.
+
+12
+00:00:44.616 --> 00:00:48.703
+Alternating current in the first winding makes a magnetic field in the core.
+
+13
+00:00:49.376 --> 00:00:52.709
+The current keeps changing direction, and so does the field.
+
+14
+00:00:53.782 --> 00:00:57.567
+A changing field induces a voltage in every coil round the core,
+
+15
+00:00:57.671 --> 00:00:59.517
+so also in the second winding.
+
+16
+00:01:00.241 --> 00:01:03.527
+That is how power passes across, without the windings touching.
+
+17
+00:01:04.866 --> 00:01:07.443
+Every turn gets the same voltage from the field.
+
+18
+00:01:08.223 --> 00:01:11.346
+So many turns give a lot of voltage, few turns a little.
+
+19
+00:01:12.021 --> 00:01:14.854
+The number of turns on one winding divided by
+
+20
+00:01:14.912 --> 00:01:17.176
+the number on the other is the turns ratio.
+
+21
+00:01:18.146 --> 00:01:19.771
+It sets the voltage ratio.
+
+22
+00:01:20.454 --> 00:01:24.692
+From 10 kilovolts to 400 volts is 25 times down.
+
+23
+00:01:25.652 --> 00:01:27.359
+Power stays almost the same.
+
+24
+00:01:28.050 --> 00:01:32.937
+If the voltage goes down 25 times, the current goes up 25 times.
+
+25
+00:01:33.666 --> 00:01:36.696
+That is why the low-voltage side has thick copper bars,
+
+26
+00:01:36.905 --> 00:01:39.192
+and the medium-voltage side thin wire.
+
+27
+00:01:40.470 --> 00:01:43.895
+The rating is in kilovolt-amperes: voltage times current.
+
+28
+00:01:44.987 --> 00:01:51.628
+A secondary substation typically has 250, 400 or 630 kilovolt-amperes.
+
+29
+00:01:52.367 --> 00:01:57.232
+A substation transformer, from 150 kilovolts to 10 or 20,
+
+30
+00:01:57.383 --> 00:02:00.111
+is usually several tens of megavolt-amperes.
+
+31
+00:02:01.144 --> 00:02:05.533
+The same rule holds here: at equal power a low voltage means a big current.
+
+32
+00:02:06.605 --> 00:02:12.909
+These 400 kilovolt-amperes are about 577 amps on the low-voltage side,
+
+33
+00:02:13.118 --> 00:02:16.009
+and only 23 on the medium-voltage side.
+
+34
+00:02:16.735 --> 00:02:19.312
+That is why the low-voltage cables are thick.
+
+35
+00:02:20.636 --> 00:02:22.784
+The losses are small, but never stop.
+
+36
+00:02:23.499 --> 00:02:27.748
+No-load losses are lost in the core as soon as the transformer is energised:
+
+37
+00:02:27.806 --> 00:02:28.572
+day and night,
+
+38
+00:02:28.770 --> 00:02:30.593
+even when nobody uses power.
+
+39
+00:02:31.613 --> 00:02:35.212
+Load losses are lost in the windings and grow with the load squared.
+
+40
+00:02:36.247 --> 00:02:38.116
+So at half load it is a quarter.
+
+41
+00:02:38.858 --> 00:02:45.302
+A new 630 kilovolt-ampere unit may lose at most 0.54 kilowatts at no load.
+
+42
+00:02:46.024 --> 00:02:48.032
+At full load it is 4.6.
+
+43
+00:02:49.079 --> 00:02:51.204
+About 99 percent efficient.
+
+44
+00:02:51.928 --> 00:02:57.141
+But across thousands of stations it adds up, so EU ecodesign rules cap these losses.
+
+45
+00:02:58.496 --> 00:03:01.549
+In the tank, the core and windings sit in mineral oil.
+
+46
+00:03:02.269 --> 00:03:04.661
+It insulates, and carries the heat away.
+
+47
+00:03:05.695 --> 00:03:09.039
+Warm oil rises, cools in the fins and sinks again.
+
+48
+00:03:09.692 --> 00:03:11.782
+That cooling class is called ONAN.
+
+49
+00:03:12.742 --> 00:03:16.597
+Oil natural, air natural: the oil and the air flow by themselves,
+
+50
+00:03:16.724 --> 00:03:18.303
+with no pumps or fans.
+
+51
+00:03:19.394 --> 00:03:21.588
+On site you hear a 100 hertz hum,
+
+52
+00:03:21.762 --> 00:03:26.302
+twice the grid frequency: the core changes shape very slightly every half cycle.
+
+53
+00:03:27.554 --> 00:03:29.028
+The nameplate gives the rating,
+
+54
+00:03:29.191 --> 00:03:34.765
+the voltages, the cooling class and a code: here a capital D, then y, n and 5.
+
+55
+00:03:35.789 --> 00:03:40.154
+D means: the 10 kilovolt coils are in delta, each between two phases.
+
+56
+00:03:41.221 --> 00:03:46.968
+y and n mean: the 400 volt coils are in star, each from a phase to a shared neutral.
+
+57
+00:03:47.636 --> 00:03:50.480
+Each coil then sees 230 volts.
+
+58
+00:03:51.511 --> 00:03:55.772
+So the turns ratio per coil is about 43, not 25.
+
+59
+00:03:57.093 --> 00:03:59.415
+On the lid sits the knob of the tap changer.
+
+60
+00:04:00.161 --> 00:04:03.365
+It picks a tap, an extra connection point on the winding,
+
+61
+00:04:03.527 --> 00:04:05.466
+and so changes the ratio a little.
+
+62
+00:04:06.474 --> 00:04:10.851
+The steps are usually 2.5 percent, often over five positions.
+
+63
+00:04:11.605 --> 00:04:16.168
+In a secondary substation that is only allowed with the transformer switched off.
+
+64
+00:04:17.147 --> 00:04:19.643
+A substation has an on-load tap changer.
+
+65
+00:04:20.379 --> 00:04:23.827
+It regulates the medium voltage automatically, under load.
+
+66
+00:04:24.843 --> 00:04:28.652
+Typical failures: a tap left in the wrong position for years,
+
+67
+00:04:28.838 --> 00:04:31.868
+overheating from overload, and moisture in the oil.
+
+68
+00:04:33.153 --> 00:04:34.070
+An example.
+
+69
+00:04:34.771 --> 00:04:39.787
+A 400 kilovolt-ampere secondary substation, in a street full of solar panels.
+
+70
+00:04:40.524 --> 00:04:45.551
+On sunny days the voltage at the end of the cables is 252 volts.
+
+71
+00:04:46.609 --> 00:04:52.356
+That is close to the limit of 253 volts, 10 percent above 230.
+
+72
+00:04:53.102 --> 00:04:57.990
+Inverters, which turn the panels’ direct current into alternating current, drop out.
+
+73
+00:04:58.744 --> 00:05:00.950
+The tap changer is in the middle position.
+
+74
+00:05:01.910 --> 00:05:07.018
+The engineer moves it one step lower, 2.5 percent: about 6 volts less,
+
+75
+00:05:07.146 --> 00:05:10.873
+to around 246 volts at the end of the cables.
+
+76
+00:05:11.892 --> 00:05:15.247
+For that, the transformer must be switched off for a few minutes.
+
+77
+00:05:15.990 --> 00:05:20.565
+All customers on the station get a planned short outage, and a letter in advance.
+
+78
+00:05:21.611 --> 00:05:25.489
+So always ask: what tap position is it on, and when was that last checked?

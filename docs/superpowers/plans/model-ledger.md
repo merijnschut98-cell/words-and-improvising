@@ -517,3 +517,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Render: eng.moulding.cavities, cooling, cycle | sonnet | 33 | 39 min | 124k | all guards pass, no sentence changed; uploaded, bytes verified |
 | 2026-12-12 | Fix stale film eng.transformers.principle | sonnet | 23 | 3 min | 122k | s4 formula replaced by the micro-split wording, asserts updated; reviewed, merged; render next |
 | 2026-12-12 | Review: eng.transformers.principle fix | sonnet | ? | ? | ? | sound; spoken sums in s7 and s9 removed, s4 repeat reworded, s5 sentence split |
+| 2026-12-12 | Render: eng.transformers.principle | sonnet | ~25 | ~25 min | n/a | guards pass (nl longest silence 0.4 s, WER 7.7 %; en 0.16 s, 2.3 %), no sentence changed; mp4 not uploaded |
