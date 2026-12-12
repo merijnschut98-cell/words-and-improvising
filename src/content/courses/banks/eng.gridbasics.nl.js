@@ -286,7 +286,7 @@ export default {
       id: 'b26',
       topic: 'rules',
       level: 3,
-      source: { lesson: 'eng.gridbasics.contract', quote: 'En het transport: het recht om stroom af te nemen of in te voeden, vastgelegd als gecontracteerd transportvermogen (GTV; contracted transport capacity), in kW' },
+      source: { lesson: 'eng.gridbasics.contract', quote: 'het recht om stroom af te nemen of in te voeden, vastgelegd als gecontracteerd transportvermogen (GTV; contracted transport capacity), in kW' },
       q: 'Een bedrijf heeft een GTV van 1.100 kW en zijn hoogste kwartierwaarde vorig jaar was 640 kW. De installateur zegt: “U kunt 460 kW aan laadpunten bijplaatsen, want er is ruimte in het GTV.” Wat moet de manager vragen voordat hij akkoord gaat?',
       options: ['Kent de installateur de kWh-prijs van het energiecontract waar de laders op draaien?', 'Kunnen de laders eerst geplaatst worden en het GTV pas na de eerste rekening worden aangepast?', 'Draaien de laders tegelijk met de huidige piek, of kan sturing dat voorkomen?', 'Is de aansluitcapaciteit in kVA een groter getal dan het GTV in kW?'],
       answer: 'Draaien de laders tegelijk met de huidige piek, of kan sturing dat voorkomen?',

@@ -84,10 +84,10 @@
   "eng.process": {},
   "eng.fluids": {},
   "eng.gridbasics": {
-    "absolute": 19,
+    "absolute": 14,
     "definition": 4,
     "shortstem": 4,
-    "offtopic": 11
+    "offtopic": 6
   },
   "eng.transformers": {
     "offtopic": 21
