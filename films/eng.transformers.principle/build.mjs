@@ -28,8 +28,9 @@
 //   teach 2: rating in kVA, voltage x current (s4); a netstation, the small
 //     station that steps the MV grid (10 kV) down to 400 V LV for a few streets,
 //     mostly 250, 400 or 630 kVA (s4); a substation transformer 150 kV to 10 or
-//     20 kV mostly tens of MVA (s4); three-phase current = power / (1,73 x
-//     voltage): 400 kVA at 400 V about 577 A, at 10 kV about 23 A (s4)
+//     20 kV mostly tens of MVA (s4); power stays the same, so low voltage means
+//     a big current: 400 kVA is about 577 A at 400 V but 23 A at 10 kV, hence
+//     thick LV cables (s4; stated as a fact, the formula is not taught)
 //   teach 3: losses small but never stop (s5); no-load losses in the iron core
 //     as soon as it is energised, day and night, also when nobody uses power
 //     (s5); load losses in the windings, with the load squared: half load a
@@ -133,7 +134,7 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol;
   assert(t.includes('maakt een wisselend magnetisch veld in de kern, dat een spanning opwekt in de tweede wikkeling'), 'induction');
   assert(t.includes('bepaalt de spanningsverhouding') && t.includes('25 keer omlaag en de stroom 25 keer omhoog'), 'ratio');
   assert(t.includes('spanning maal stroom') && t.includes('250, 400 of 630 kVA') && t.includes('tientallen MVA'), 'kVA');
-  assert(t.includes('stroom = vermogen / (1,73 × spanning)') && t.includes('zo’n 577 A; op 10 kV zo’n 23 A'), 'currents');
+  assert(t.includes('lage spanning betekent grote stroom') && t.includes('400 kVA is zo’n 577 A op 400 V maar 23 A op 10 kV') && t.includes('Daarom dikke LS-kabels'), 'currents');
   assert(t.includes('dag en nacht, ook als niemand stroom gebruikt') && t.includes('bij halve last een kwart'), 'losses');
   assert(t.includes('0,54 kW verliezen bij nullast en 4,6 kW bij vollast') && t.includes('zo’n 99%') && t.includes('ecodesign'), 'loss numbers');
   assert(t.includes('minerale olie, die isoleert en warmte afvoert') && t.includes('zonder pompen of ventilatoren'), 'oil');
@@ -151,7 +152,7 @@ const U_MV = 10000;
 const U_LV = 400;
 const RATIO = U_MV / U_LV;
 assert(RATIO === 25, '10.000 / 400 = 25');
-// teach 2: I = S / (1,73 × U): 400 kVA → 577 A at 400 V, 23 A at 10 kV
+// teach 2: 400 kVA → 577 A at 400 V, 23 A at 10 kV (model check only; the film states the result)
 const S = 400e3;
 const I_LV = S / (1.73 * U_LV);
 const I_MV = S / (1.73 * U_MV);
@@ -532,8 +533,8 @@ const spec = {
       beats: [
         B('Het vermogen staat in kVA, kilovoltampère: spanning maal stroom.', 'The rating is in kVA, kilovolt-ampere: voltage times current.', { cues: ['plate'] }),
         B('Een netstation: meestal {n:250}, {n:400} of {n:630} kVA. Een onderstation: tientallen MVA.', 'A secondary substation: mostly {n:250}, {n:400} or {n:630} kVA. A substation: tens of MVA.', { cues: [] }),
-        B('Driefasig: stroom = vermogen / ({n:1.73} × spanning).', 'Three-phase: current = power / ({n:1.73} × voltage).', { cues: [] }),
-        B('{n:400} kVA is zo’n {n:577} A op {n:400} V, maar zo’n {n:23} A op {n:10} kV.', '{n:400} kVA is about {n:577} A at {n:400} V, but about {n:23} A at {n:10} kV.', { cues: ['lvb', 'hvb'] }),
+        B('Het vermogen blijft gelijk: lage spanning betekent grote stroom.', 'Power stays the same: low voltage means a big current.', { cues: [] }),
+        B('{n:400} kVA is zo’n {n:577} A op {n:400} V, maar {n:23} A op {n:10} kV. Daarom dikke LS-kabels.', '{n:400} kVA is about {n:577} A at {n:400} V, but only {n:23} A at {n:10} kV. Hence thick LV cables.', { cues: ['lvb', 'hvb'] }),
       ],
     },
     {
@@ -633,10 +634,10 @@ const SAY = [
       en: 'The rating is in kilovolt-amperes: voltage times current.' },
     { nl: 'Een netstation heeft meestal {n:250}, {n:400} of {n:630} kilovoltampère. Een transformator in een onderstation, van {n:150} kilovolt naar {n:10} of {n:20}, is meestal tientallen megavoltampère.',
       en: 'A secondary substation typically has {n:250}, {n:400} or {n:630} kilovolt-amperes. A substation transformer, from {n:150} kilovolts to {n:10} or {n:20}, is usually several tens of megavolt-amperes.' },
-    { nl: 'Bij driefasige stroom is de stroom het vermogen gedeeld door {n:1.73} maal de spanning.',
-      en: 'For three-phase power, the current is the power divided by {n:1.73} times the voltage.' },
-    { nl: 'Deze {n:400} kilovoltampère is aan de laagspanning dus zo’n {n:577} ampère, en aan de middenspanning maar zo’n {n:23}.',
-      en: 'So these {n:400} kilovolt-amperes are about {n:577} amps on the low-voltage side, and only about {n:23} on the medium-voltage side.' },
+    { nl: 'Het vermogen blijft gelijk, dus een lage spanning betekent een grote stroom.',
+      en: 'Power stays the same, so a low voltage means a big current.' },
+    { nl: 'Deze {n:400} kilovoltampère is aan de laagspanning zo’n {n:577} ampère, en aan de middenspanning maar {n:23}. Daarom zijn de laagspanningskabels dik.',
+      en: 'These {n:400} kilovolt-amperes are about {n:577} amps on the low-voltage side, and only {n:23} on the medium-voltage side. That is why the low-voltage cables are thick.' },
   ],
   [ // s5 losses
     { nl: 'De verliezen zijn klein, maar stoppen nooit. {t:Nullastverliezen|Nullastverliezen} gaan verloren in de kern, zodra de transformator onder spanning staat: dag en nacht, ook als niemand stroom gebruikt.',

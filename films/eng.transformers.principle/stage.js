@@ -133,11 +133,11 @@ const STAGE = (() => {
     return op(a, out) + op(sub, txt(236, 222, tr('onderstation: tientallen MVA', 'substation: tens of MVA'), 20, 'start', 'mf-mute'));
   }
   function kvaCur(f, bars) {
-    let out = op(f, line(222, 238, 618, 238, 'mf-grid') + txt(222, 268, tr('stroom =', 'current ='), 20, 'start', 'mf-txt')
-      + txt(222, 296, tr('vermogen / (1,73 × spanning)', 'power / (1.73 × voltage)'), 20, 'start', 'mf-mono'));
+    let out = op(f, line(222, 238, 618, 238, 'mf-grid') + txt(222, 268, tr('lage spanning', 'low voltage'), 20, 'start', 'mf-txt')
+      + txt(222, 296, tr('= grote stroom', '= big current'), 20, 'start', 'mf-mono'));
     if (bars > 0.01) {
       const len = 210 * span(bars, 0, 0.7);
-      out += op(bars, txt(222, 330, '400 V', 20, 'start', 'mf-mono') + rect(296, 314, len, 22, 'mf-accf', 4) + txt(618, 330, `≈ ${Math.round(C.I_LV)} A`, 20, 'end', 'mf-big')
+      out += op(bars, txt(222, 330, '400 V', 20, 'start', 'mf-mono') + rect(296, 314, len, 22, 'mf-accf', 4) + op(span(bars, 0.7, 1), txt(310, 331, tr('dikke LS-kabels', 'thick LV cables'), 18, 'start', 'mf-txt')) + txt(618, 330, `≈ ${Math.round(C.I_LV)} A`, 20, 'end', 'mf-big')
         + txt(222, 368, '10 kV', 20, 'start', 'mf-mono') + rect(296, 359, Math.max(2, (len * C.I_MV) / C.I_LV), 6, 'mf-tile', 2) + txt(618, 368, `≈ ${Math.round(C.I_MV)} A`, 20, 'end', 'mf-big'));
     }
     return out;
