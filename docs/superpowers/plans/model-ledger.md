@@ -564,3 +564,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | pm.land as micro lessons | sonnet | 94 | 43 min | 193k | 16 lessons, 57 parts, whys and simpler texts, 2 new recall items; review started |
 | 2026-12-12 | pm.close as micro lessons | sonnet | 98 | 54 min | 247k | 16 lessons, 67 parts, whys and simpler texts, appended recalls; review started |
 | 2026-12-12 | Review pm.land micro lessons | sonnet | 43 | 14 min | 285k | 41 simpler pictures rewritten (duplicates, number words), 4 whys, Kotter verified, Mann and AAR splits softened, Ohno quote hedged |
+| 2026-12-12 | pm.formats as micro lessons | sonnet | 94 | 45 min | 256k | 16 lessons, 76 parts, 96 whys and simpler texts, 4 examples no longer reveal recall answers; review started |
+| 2026-12-12 | Review pm.close micro lessons | sonnet | 76 | 21 min | 352k | 22 simpler number words, 8 duplicate pictures, 9 questions that repeated examples, 2 recall/pre duplicates, facts checked (run-chart rules, NPS, DiD) |
+| 2026-12-12 | eng.mechanics as micro lessons | sonnet | 110 | 50 min | 249k | 16 lessons, 85 parts, whys and simpler texts, 6 pinned slots retyped, 4 calc items; review started |
