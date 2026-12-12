@@ -2,7 +2,7 @@
 
 A learning app for people who work among engineers and project teams: learn how the technology works, how to run a project from intake to close, and how to say it clearly under pressure. Dutch and English, made for the phone, works offline.
 
-**Open the app:** https://merijnschut98-cell.github.io/words-and-improvising/ (install it from the browser menu: *Add to Home screen*).
+**Open the app:** https://www.vantagepoint-academy.nl/ (install it from the browser menu: *Add to Home screen*).
 
 ## Three subjects
 

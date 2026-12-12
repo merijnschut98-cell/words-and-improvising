@@ -538,3 +538,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Speaking items: bankless test rows, module drills + coming topics, speak reviews in dueFor | sonnet | 39 | 7 min | 158k | done |
 | 2026-12-12 | Review speaking items | sonnet | 15 | - | - | approved after fix: speak home reviews row now starts the due course questions |
 | 2026-12-12 | Why moved under the text as a fold 'Waarom werkt het zo?' | sonnet | 13 | 2 min | 120k | done; gist bold again, cap 40 words / 3 sentences |
+| 2026-12-12 | Power topic: whys as mechanism, simpler for every block (basics, load, voltage, profile) | sonnet | 29 | 12 min | 177k | done; beer-foam picture replaced |
+| 2026-12-12 | Simpler texts for 12 gridbasics lessons (110 blocks) | sonnet | 18 | 11 min | 200k | done; review running |
+| 2026-12-12 | Voice topic 2 (Toonhoogte en melodie) build | sonnet | 52 | 15 min | 260k | done |
+| 2026-12-12 | Review voice topic 2 + whys as mechanism, fact-check | sonnet | 22 | 5 min | 163k | ready after fixes; merged v630 |
