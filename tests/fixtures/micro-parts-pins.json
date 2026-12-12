@@ -1643,6 +1643,92 @@
       "positive",
       "reserve",
       "enough"
+    ],
+    "pm.land.training": [
+      "write",
+      "twi",
+      "timing",
+      "check"
+    ],
+    "pm.land.standardwork": [
+      "what",
+      "base",
+      "tempo",
+      "wip"
+    ],
+    "pm.land.skills": [
+      "matrix",
+      "iluo",
+      "three",
+      "plan"
+    ],
+    "pm.land.sdca": [
+      "two",
+      "living",
+      "route"
+    ],
+    "pm.land.change": [
+      "adopt",
+      "models",
+      "adkar",
+      "people"
+    ],
+    "pm.land.resistance": [
+      "forms",
+      "meaning",
+      "honest"
+    ],
+    "pm.land.communication": [
+      "plan",
+      "bosses",
+      "repeat"
+    ],
+    "pm.land.handover": [
+      "owner",
+      "steps",
+      "support"
+    ],
+    "pm.land.sustain": [
+      "dip",
+      "checks",
+      "return"
+    ],
+    "pm.land.lsw": [
+      "what",
+      "time",
+      "gemba"
+    ],
+    "pm.land.tiered": [
+      "ladder",
+      "escalate",
+      "short"
+    ],
+    "pm.land.audits": [
+      "design",
+      "findings",
+      "fatigue"
+    ],
+    "pm.land.benefits": [
+      "chain",
+      "owner",
+      "claim"
+    ],
+    "pm.land.savings": [
+      "kinds",
+      "check",
+      "people",
+      "claim"
+    ],
+    "pm.land.hansei": [
+      "aar",
+      "a3",
+      "line",
+      "point"
+    ],
+    "pm.land.yokoten": [
+      "copy",
+      "model",
+      "ready"
     ]
   }
 }
