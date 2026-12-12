@@ -1477,17 +1477,82 @@ export default {
           why: 'De eerste letter is de gemeten grootheid (P, druk); de volgende letters de functie (T, transmitter); het nummer is de kring.',
         },
       ],
-      teach: [
-        'Een P&ID (piping and instrumentation diagram) is een schema van leidingen, apparatuur, appendages (kleppen en afsluiters) en instrumenten in een procesinstallatie: voeding, chemie, water, energie. Procestechniek: de basis laat zien waar het staat naast het blokschema en het processchema.\n\nHet is niet op schaal en laat niet zien hoe de leidingen echt lopen. Het laat zien wat met wat verbonden is, en hoe het gemeten en geregeld wordt. Een wijziging in de installatie begint met een bijgewerkte P&ID.',
-        'Lijnen: een dikke doorgetrokken lijn is procesleiding, met een leidingnummer zoals DN150-CW-1203 (nominale maat 150 mm, koelwater, nummer 1203). Een stippellijn is een elektrisch signaal. Een lijn met dubbele schuine streepjes is pneumatisch, een signaal met perslucht. Pijlen geven de stroomrichting.\n\nApparatuur heeft eigen tags: P-101 een pomp, T-101 een tank, E-101 een warmtewisselaar.',
-        'Afsluiters worden getekend als een strikje. Zwart ingevuld: normaal dicht.\n\nEen strikje met een koepeltje erop is een regelklep: een klep die een regelaar open en dicht stuurt, bewogen door een pneumatische aandrijving (actuator), een zuiger of membraan op perslucht. Een terugslagklep laat maar één kant op door. Een veiligheidsklep (PSV) is een klep met een veer die vanzelf opengaat bij een ingestelde druk: de laatste verdediging tegen overdruk.',
-        'Elk instrument heeft een tagnummer, opgebouwd volgens ISA 5.1. Eerste letter: wat je meet: F flow (debiet), P druk, T temperatuur, L niveau. Volgende letters: wat het doet: I aanwijzen, T transmitter, C regelen, A alarm, S schakelaar, V klep.\n\nFT 201 is een flowtransmitter die een signaal van 4–20 mA stuurt; TIC 305 een temperatuurregelaar met aanwijzing. Een los rondje zit in het veld; een rondje in een vierkant staat op het scherm van het DCS, het centrale besturingssysteem van de fabriek.',
-        'De klassieke fout: de P&ID klopt niet meer met de fabriek. Een klep die in een weekend is bijgeplaatst, een bypass die nooit getekend is. Een actuele tekening heet as-built, en de fabriek doorlopen om hem te controleren heet een walkdown.\n\nBedrijven passen ISA 5.1 ook op hun eigen manier aan, dus lees altijd het legendablad, de eerste pagina die de symbolen uitlegt. Een scherpe vraag: wanneer is deze P&ID voor het laatst in het veld gecontroleerd?',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat een P&ID laat zien',
+          teach: [
+            'Een P&ID (piping and instrumentation diagram) is een schema van leidingen, apparatuur, appendages (kleppen en afsluiters) en instrumenten in een procesinstallatie: voeding, chemie, water, energie.\n\nHet is niet op schaal en laat niet zien hoe de leidingen echt lopen. Het laat zien wat met wat verbonden is, en hoe het gemeten en geregeld wordt. Een wijziging in de installatie begint met een bijgewerkte P&ID.',
+          ],
+          why: [
+            'Een P&ID tekent verbindingen en regeling, geen afstanden. Daarom hoeft hij niet op schaal en blijft het schema leesbaar. Een wijziging begint hier, want alleen hier staat de hele samenhang op één blad.',
+          ],
+          simpler: [
+            'Denk aan een stamboom. Die laat zien wie met wie verwant is, maar niet hoe ver mensen van elkaar wonen. Een P&ID doet hetzelfde: je ziet wat met wat verbonden is en hoe het geregeld wordt, maar niet hoe lang een leiding echt is.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'lines',
+          title: 'Lijnen en pijlen',
+          teach: [
+            'Lijnen: een dikke doorgetrokken lijn is procesleiding, met een leidingnummer zoals DN150-CW-1203 (de maat, het medium koelwater en een volgnummer). Een stippellijn is een elektrisch signaal. Een lijn met dubbele schuine streepjes is pneumatisch, een signaal met perslucht. Pijlen geven de stroomrichting.\n\nApparatuur heeft eigen tags: P-101 een pomp, T-101 een tank, E-101 een warmtewisselaar.',
+          ],
+          why: [
+            'Een lijnstijl is een code voor wat erdoor gaat: een vloeistof, een elektrisch signaal of perslucht. Zo zie je in één oogopslag of een verbinding materiaal vervoert of alleen informatie. Pijlen geven de richting.',
+          ],
+          simpler: [
+            'Denk aan gekleurde bakken voor afval. De kleur vertelt wat erin hoort, zonder dat je een label leest. Zo vertelt de lijnsoort op een P&ID wat erdoor gaat: een vloeistof, een elektrisch signaal of perslucht.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'valves',
+          title: 'Kleppen',
+          teach: [
+            'Afsluiters worden getekend als een strikje. Zwart ingevuld: normaal dicht.\n\nEen strikje met een koepeltje erop is een regelklep: een klep die een regelaar open en dicht stuurt, bewogen door een pneumatische aandrijving (actuator), een zuiger of membraan op perslucht. Een terugslagklep laat maar één kant op door. Een veiligheidsklep (PSV) is een klep met een veer die vanzelf opengaat bij een ingestelde druk: de laatste verdediging tegen overdruk.',
+          ],
+          why: [
+            'Een klep bepaalt wat er gebeurt als het misgaat. Een regelklep volgt een regelaar, een terugslagklep heeft geen aandrijving nodig en een PSV opent door de druk zelf. Die laatste werkt dus ook zonder signaal of stroom.',
+          ],
+          simpler: [
+            'Denk aan het ventiel van een luchtbed. Er gaat lucht in, maar er komt niets uit, ook niet als je erop gaat liggen. Een terugslagklep doet dat met een vloeistof. Een veiligheidsklep is de stop die opent als de druk te hoog wordt.',
+          ],
+          ask: ['r5', 'c0'],
+        },
+        {
+          id: 'tags',
+          title: 'Tags van instrumenten',
+          teach: [
+            'Elk instrument heeft een tagnummer, opgebouwd volgens ISA 5.1. Eerste letter: wat je meet: F flow (debiet), P druk, T temperatuur, L niveau. Volgende letters: wat het doet: I aanwijzen, T transmitter, C regelen, A alarm, S schakelaar, V klep.\n\nFT 201 is een flowtransmitter die een signaal van 4–20 mA stuurt; TIC 305 een temperatuurregelaar met aanwijzing. Een los rondje zit in het veld; een rondje in een vierkant staat op het scherm van het DCS, het centrale besturingssysteem van de fabriek.',
+          ],
+          why: [
+            'Een tag is een code: de eerste letter is wat gemeten wordt, de rest wat het instrument doet. Zo lees je wat het is. Een los rondje zit in het veld, een rondje in een vierkant op het scherm.',
+          ],
+          simpler: [
+            'Denk aan een kenteken. De letters en cijfers zijn geen gok: ze volgen een vaste opbouw, dus je leest erin wat het is. Een tag op een P&ID werkt zo. De eerste letter zegt wat je meet en de volgende letters zeggen wat het instrument doet.',
+          ],
+          ask: ['r1', 'r3', 'c1'],
+        },
+        {
+          id: 'asbuilt',
+          title: 'Klopt de tekening nog?',
+          teach: [
+            'De klassieke fout: de P&ID klopt niet meer met de fabriek. Een klep die in een weekend is bijgeplaatst, een bypass die nooit getekend is. Een actuele tekening heet as-built, en de fabriek doorlopen om hem te controleren heet een walkdown.\n\nBedrijven passen ISA 5.1 ook op hun eigen manier aan, dus lees altijd het legendablad, de eerste pagina die de symbolen uitlegt. Een scherpe vraag: wanneer is deze P&ID voor het laatst in het veld gecontroleerd?',
+          ],
+          why: [
+            'Een installatie verandert sneller dan haar tekening: een bijgeplaatste klep staat pas op papier als iemand het bijwerkt. Daarom vergelijkt een walkdown de tekening met de fabriek, en zegt het legendablad hoe de symbolen bedoeld zijn.',
+          ],
+          simpler: [
+            'Denk aan een handleiding van een ouder model die in de doos van een nieuwer apparaat zit. De plaatjes lijken te kloppen, maar een knop zit nu ergens anders. Zo riskant is een P&ID die niet is bijgewerkt na een wijziging in de fabriek.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Tank T-101 is een grote opslagtank. Op de zijkant zit LT 101, een niveautransmitter. Een stippellijn loopt naar LIC 101, een rondje in een vierkant: de niveauregelaar in het DCS. Nog een stippellijn loopt naar LV 101, een regelklep in de uitlaat.\n\nLezing: de regelaar houdt het niveau op setpoint, de streefwaarde, door de uitlaat open of dicht te sturen. LAH 101, een hoog-niveaualarm, waarschuwt de operator bij een hoog niveau.\n\nLos daarvan is LSHH 102, op 95%, is bedraad om inlaatklep XV 103 te sluiten: een onafhankelijke veiligheidsfunctie, geen onderdeel van de normale regeling.',
+          },
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Tank T-101 bevat 20 m³. Op de zijkant zit LT 101, een niveautransmitter. Een stippellijn loopt naar LIC 101, een rondje in een vierkant: de niveauregelaar in het DCS. Nog een stippellijn loopt naar LV 101, een regelklep in de uitlaat.\n\nLezing: de regelaar houdt het niveau op setpoint, de streefwaarde, door de uitlaat open of dicht te sturen. LAH 101, een hoog-niveaualarm, waarschuwt de operator bij 80%, dus 16 m³.\n\nLos daarvan is LSHH 102, een hoog-hoogschakelaar op 95%, bedraad om inlaatklep XV 103 te sluiten: een onafhankelijke veiligheidsfunctie, geen onderdeel van de normale regeling.',
-      },
       said: 'Wat engineers zeggen: “LIC honderdeen knijpt de uitlaat, maar de hoog-hoog op honderdtwee trapt XV honderddrie dicht. Haal de regelkring en de beveiliging niet door elkaar.”',
       recall: [
         {
@@ -1500,7 +1565,12 @@ export default {
         },
         {
           q: 'Wat is een TIC?',
-          options: ['Een temperatuurregelaar met aanwijzing', 'Een temperatuurtransmitter naar het DCS', 'Een temperatuurschakelaar met een lokale aanwijzing', 'Een testaansluiting voor instrumenten'],
+          options: [
+            'Een temperatuurregelaar met aanwijzing',
+            'Een temperatuurtransmitter naar het DCS',
+            'Een temperatuurschakelaar met een lokale aanwijzing',
+            'Een testaansluiting voor instrumenten',
+          ],
           answer: 'Een temperatuurregelaar met aanwijzing',
           why: 'T voor temperatuur, I voor aanwijzen (indicate), C voor regelen (control).',
         },
@@ -1515,6 +1585,48 @@ export default {
           options: ['Niveausensor, hoge temperatuur', 'Niveauschakelaar hoog-hoog', 'Niveauregelaar, hoog-hoog', 'Niveauschakelaar met alarm bij laag niveau'],
           answer: 'Niveauschakelaar hoog-hoog',
           why: 'L niveau, S schakelaar, HH het tweede, hogere alarmpunt, meestal een uitschakeling (trip) die iets stillegt.',
+        },
+        {
+          q: 'Een collega meet op de P&ID de lengte van de leiding tussen twee tanks. Waarom klopt dat getal niet?',
+          options: [
+            'De lengte staat in het legendablad en niet op de leiding',
+            'De leiding is op de P&ID in een andere kleur getekend dan de tank',
+            'De tagnummers van de tanks zijn niet leesbaar',
+            'Een P&ID is niet op schaal en laat niet zien hoe de leidingen lopen',
+          ],
+          answer: 'Een P&ID is niet op schaal en laat niet zien hoe de leidingen lopen',
+          why: 'De P&ID tekent verbindingen, geen afstanden: symbolen staan zo geplaatst dat het schema leesbaar blijft. Voor een lengte meet je in de installatie of gebruik je een andere tekening.',
+        },
+        {
+          q: 'Een tank mag niet boven zijn ontwerpdruk komen, ook niet als de regeling en het alarm falen. Welke klep op de P&ID is daarvoor de laatste verdediging?',
+          options: [
+            'Een regelklep met een pneumatische aandrijving',
+            'Een terugslagklep in de uitlaat',
+            'Een veiligheidsklep (PSV) met een veer',
+            'Een zwart ingevulde afsluiter voor de pomp',
+          ],
+          answer: 'Een veiligheidsklep (PSV) met een veer',
+          why: 'Een PSV heeft geen regelaar of signaal nodig: een veer houdt hem dicht tot de druk de veerkracht wint. Daarom werkt hij ook als regeling, alarm en stroom allemaal uitvallen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke klep aan wat hij doet.',
+          kind: 'match',
+          pairs: [
+            ['Regelklep', 'Wordt door een regelaar open en dicht gestuurd'],
+            ['Terugslagklep', 'Laat de stroom maar één kant op door'],
+            ['Veiligheidsklep (PSV)', 'Opent vanzelf bij een ingestelde druk'],
+            ['Zwart ingevuld strikje', 'Een afsluiter die normaal dicht is'],
+          ],
+          why: 'De regelklep volgt een regelaar, de terugslagklep stuurt de stroom één kant op, de PSV opent door de druk en zwart ingevuld betekent normaal dicht.',
+        },
+        {
+          q: 'Welke tags horen bij een instrument en niet bij apparatuur? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['FT 201', 'P-101', 'TIC 305', 'E-101', 'LAH 101'],
+          answers: ['FT 201', 'TIC 305', 'LAH 101'],
+          why: 'FT, TIC en LAH zijn instrumenten: de eerste letter is wat je meet. P-101 is een pomp en E-101 een warmtewisselaar, dus apparatuur met een streepje in de tag.',
         },
       ],
       situation: {
@@ -1544,49 +1656,169 @@ export default {
       pre: [
         {
           q: 'Een hekdeur van een robotcel gaat open terwijl de robot draait. Wat hoort de robot te stoppen?',
-          options: ['De normale stopstap in het PLC-programma', 'De operator die op stop drukt op de HMI', 'De eigen botsdetectie van de robot, die onverwachte kracht voelt', 'Een veiligheidsrelais of veiligheids-PLC die daarvoor bedraad is'],
+          options: [
+            'De normale stopstap in het PLC-programma',
+            'De operator die op stop drukt op de HMI',
+            'De eigen botsdetectie van de robot, die onverwachte kracht voelt',
+            'Een veiligheidsrelais of veiligheids-PLC die daarvoor bedraad is',
+          ],
           answer: 'Een veiligheidsrelais of veiligheids-PLC die daarvoor bedraad is',
           why: 'Mensen beschermen is een aparte, gecertificeerde veiligheidsfunctie, geen gewone programmalogica.',
         },
       ],
-      teach: [
-        'Een PLC (programmable logic controller) is een industriële computer die ingangen leest (sensoren, knoppen) en uitgangen stuurt (motoren, kleppen) in een snelle cyclus, vaak elke 10 ms. Bekende merken: Siemens, Rockwell (Allen-Bradley), Beckhoff, Omron.\n\nMachinesequenties zijn in stappen geschreven: stap 10 klemmen, stap 20 boren, stap 30 lossen, elk wachtend op een voorwaarde. Hoe een PLC zijn ingangen afloopt, staat in Lijnen en automatisering.',
-        'De HMI (human-machine interface) is het touchscreen bij de machine: start, stop, recepten, alarmen, setpoints.\n\nSCADA (supervisory control and data acquisition) houdt toezicht op veel PLC’s: overzichtsschermen, trends, alarmen voor een hele fabriek of een heel net; netbeheerders draaien SCADA voor hun stations. In procesfabrieken combineert een DCS regeling en schermen in één systeem.',
-        'Een interlock is een voorwaarde die een actie blokkeert: de pomp mag niet starten als de zuigklep dicht is. Procesinterlocks beschermen machine en product.\n\nEen veiligheidsfunctie beschermt mensen en wordt apart ontworpen: een veiligheids-PLC of veiligheidsrelais, volgens ISO 13849 (performance level, PL a tot e) of IEC 62061 en 61511 (SIL, safety integrity level): hoe hoger het niveau, hoe betrouwbaarder de functie moet zijn. Die overbrug je nooit met een draadje.',
-        'Voordat je een sequentie verandert, vraag je: wat beschermt deze stap? Is hij onderdeel van een veiligheidsfunctie, waarvoor een risicobeoordeling en validatie nodig zijn? Wie is eigenaar van de code, en is er een back-up? Hoe testen we en hoe draaien we terug?\n\nEn vraag naar de overbruggingslijst. Een overbrugging (bypass) is een sensor of interlock die bewust uitgezet of doorverbonden is; in veel fabrieken staan ze al jaren “tijdelijk”.',
-        'Beveiligingen omzeilen gebeurt veel: een enquête uit 2006 van de Duitse wettelijke ongevallenverzekeraars (HVBG) schatte dat ruim een derde van de beschermingsvoorzieningen op machines, zo’n 37%, gemanipuleerd was, tijdelijk of blijvend. Meestal omdat de beveiliging het werk in de weg zit.\n\nDe oplossing is dus vaak een beter ontwerp, niet een strengere regel. Een scherpe vraag bij een rondgang: welke overbruggingen staan er nu actief, wie heeft ze goedgekeurd, en wanneer lopen ze af?',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat een PLC doet',
+          teach: [
+            'Een PLC (programmable logic controller) is een industriële computer die ingangen leest (sensoren, knoppen) en uitgangen stuurt (motoren, kleppen) in een snelle cyclus, vaak elke 10 ms. Bekende merken: Siemens, Rockwell (Allen-Bradley), Beckhoff, Omron.\n\nMachinesequenties zijn in stappen geschreven: stap 10 klemmen, stap 20 boren, stap 30 lossen, elk wachtend op een voorwaarde.',
+          ],
+          why: [
+            'Een PLC werkt in een vaste, snelle cyclus: ingangen lezen, logica doorlopen, uitgangen zetten. Een machinesequentie is zo opgebouwd uit stappen die elk op een voorwaarde wachten, en dat maakt de machine voorspelbaar.',
+          ],
+          simpler: [
+            'Denk aan een pianola. De rol met gaatjes bepaalt wanneer welke toets omlaag gaat, en het ding leest de gaatjes steeds opnieuw. Een PLC leest sensoren op dezelfde manier en zet daarna motoren en kleppen aan of uit, stap voor stap.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'hmi',
+          title: 'HMI en SCADA',
+          teach: [
+            'De HMI (human-machine interface) is het touchscreen bij de machine: start, stop, recepten, alarmen, setpoints.\n\nSCADA (supervisory control and data acquisition) houdt toezicht op veel PLC’s: overzichtsschermen, trends, alarmen voor een hele fabriek of een heel net; netbeheerders draaien SCADA voor hun stations. In procesfabrieken combineert een DCS regeling en schermen in één systeem.',
+          ],
+          why: [
+            'Een HMI hoort bij één machine en laat de operator bedienen. SCADA kijkt over veel PLC’s heen, dus het toont trends en alarmen van een hele fabriek of net. Het verschil is het bereik, niet de techniek.',
+          ],
+          simpler: [
+            'Denk aan het scherm bij één zwembad en aan de uitkijktoren boven een heel strand. Bij het bad bedien je één ding. Vanaf de toren zie je alles tegelijk. Zo is een HMI voor één machine en overziet SCADA veel besturingen.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'interlock',
+          title: 'Interlock of veiligheidsfunctie',
+          teach: [
+            'Een interlock is een voorwaarde die een actie blokkeert: de pomp mag niet starten als de zuigklep dicht is. Procesinterlocks beschermen machine en product.\n\nEen veiligheidsfunctie beschermt mensen en wordt apart ontworpen: een veiligheids-PLC of veiligheidsrelais, met een eigen betrouwbaarheidsniveau (zoals PL of SIL): hoe hoger het niveau, hoe betrouwbaarder de functie moet zijn. Die overbrug je nooit met een draadje.',
+          ],
+          why: [
+            'Een procesinterlock mag soms falen zonder dat iemand gewond raakt, een veiligheidsfunctie niet. Daarom krijgt die een eigen apparaat en een betrouwbaarheidsniveau, en haal je hem nooit weg met een draadje.',
+          ],
+          simpler: [
+            'Denk aan het deurslot van een wasmachine. Het slot houdt de trommel stil zolang de deur openstaat, anders zou je hand erin kunnen komen. Dat slot is geen programmastap maar een eigen beveiliging. Zo staat een veiligheidsfunctie los van de gewone regeling.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'change',
+          title: 'Voor je een sequentie verandert',
+          teach: [
+            'Voordat je een sequentie verandert, vraag je: wat beschermt deze stap? Is hij onderdeel van een veiligheidsfunctie, waarvoor een risicobeoordeling en validatie nodig zijn? Wie is eigenaar van de code, en is er een back-up? Hoe testen we en hoe draaien we terug?\n\nEn vraag naar de overbruggingslijst. Een overbrugging (bypass) is een sensor of interlock die bewust uitgezet of doorverbonden is; in veel fabrieken staan ze al jaren “tijdelijk”.',
+          ],
+          why: [
+            'Een stap in een sequentie kan iets beschermen wat je niet ziet. Daarom vraag je eerst wat hij beschermt, en of je terug kunt draaien. Overbruggingen die “tijdelijk” bleven, zijn beveiligingen die niemand meer meetelt.',
+          ],
+          simpler: [
+            'Denk aan een piloot voor het opstijgen. Die loopt een lijst af, ook al vliegt het toestel al jaren. Voor je een stap in een machine verandert doe je dat ook: wat beschermt deze stap, wie heeft de code en kun je terug?',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'bypass',
+          title: 'Beveiligingen omzeilen',
+          teach: [
+            'Beveiligingen omzeilen gebeurt veel: een Duitse enquête van de wettelijke ongevallenverzekeraars schatte dat ruim een derde van de beschermingsvoorzieningen op machines gemanipuleerd was, tijdelijk of blijvend. Meestal omdat de beveiliging het werk in de weg zit.\n\nDe oplossing is dus vaak een beter ontwerp, niet een strengere regel. Een scherpe vraag bij een rondgang: welke overbruggingen staan er nu actief, wie heeft ze goedgekeurd, en wanneer lopen ze af?',
+          ],
+          why: [
+            'Mensen omzeilen een beveiliging die hun werk in de weg zit. Een strengere regel verplaatst dat alleen, terwijl een ontwerp dat de beveiliging niet in de weg laat zitten de reden wegneemt.',
+          ],
+          simpler: [
+            'Denk aan een rookmelder die piept bij het bakken van spek. Mensen halen de batterij eruit, en vergeten hem terug te zetten. Een regel helpt dan weinig. Een melder die niet onnodig piept helpt wel. Zo gaat het ook met beveiligingen op machines.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een verpakkingsmachine draait 28 seconden per cyclus. Het team wil de duwer laten starten voordat sensor B12 “doos op positie” bevestigt, wat 3 seconden scheelt.\n\nDe besturingsengineer checkt: stap 40 wacht op B12 om vastlopers te voorkomen, een procesinterlock, geen veiligheidsfunctie. Het lichtscherm op de invoer, een rij lichtstralen die de machine stopt als iemand erin grijpt, hangt aan de veiligheids-PLC (PL d) en blijft onaangeroerd.\n\nPlan: back-up van programma v2.3, wijziging in testmodus, één ploeg draaien, meten. Resultaat: cyclus 25 seconden, nog steeds 2 vastlopers per ploeg. Op een ploeg van 8 uur zijn dat zo’n 123 extra cycli.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een verpakkingsmachine draait 28 seconden per cyclus. Het team wil de duwer laten starten voordat sensor B12 “doos op positie” bevestigt, wat 3 seconden scheelt.\n\nDe besturingsengineer checkt: stap 40 wacht op B12 om vastlopers te voorkomen, een procesinterlock, geen veiligheidsfunctie. Het lichtscherm op de invoer, een rij lichtstralen die de machine stopt als iemand erin grijpt, hangt aan de veiligheids-PLC (PL d) en blijft onaangeroerd.\n\nPlan: back-up van programma v2.3, wijziging in testmodus, één ploeg draaien, meten. Resultaat: cyclus 25 seconden, nog steeds 2 vastlopers per ploeg. Op een ploeg van 8 uur zijn dat zo’n 123 extra cycli.',
-      },
       said: 'Wat engineers zeggen: “Die wachtstap kunnen we best overslaan, dat is gewoon een procesinterlock. Maar het lichtscherm hangt aan de veiligheids-PLC, daar komt niemand aan zonder risicobeoordeling.”',
       recall: [
         {
-          q: 'De cyclustijd van een machine gaat van 28 naar 25 seconden per cyclus. Hoeveel extra cycli krijg je in een ploeg van 8 uur (28.800 seconden), als hij de hele ploeg draait?',
-          number: 123,
-          tolerance: 2,
-          unit: 'cycli',
-          hint: 'Reken het aantal cycli per ploeg uit bij elke cyclustijd, en neem het verschil.',
-          why: '28.800 / 25 = 1.152 en 28.800 / 28 = 1.029: zo’n 123 meer.',
+          q: 'Een wijziging scheelt 3 seconden op een cyclus van 28 seconden, en de machine draait een hele ploeg. Wat is de beste manier om te beoordelen of dat loont?',
+          kind: 'best',
+          options: [
+            'Vraag de operators of de machine sneller aanvoelt',
+            'Kijk naar de winst per cyclus in procenten',
+            'Tel de extra cycli over een ploeg en weeg ze tegen het risico van de wijziging',
+            'Wacht tot de volgende revisie van de machine',
+          ],
+          answer: 'Tel de extra cycli over een ploeg en weeg ze tegen het risico van de wijziging',
+          close: 'Kijk naar de winst per cyclus in procenten',
+          why: 'Een kleine winst per cyclus loopt op over een hele ploeg, dus tel de cycli. Maar die winst weeg je altijd tegen wat de gewijzigde stap beschermt.',
         },
         {
           q: 'Welke hiervan is een veiligheidsfunctie en geen procesinterlock?',
-          options: ['Een pomp die niet start als de zuigklep dicht is', 'Een transportband die stopt als de volgende machine verderop helemaal vol staat', 'Een lichtscherm dat een robot stopt als iemand erin grijpt', 'Een stap die wacht tot een doos op positie is'],
+          options: [
+            'Een pomp die niet start als de zuigklep dicht is',
+            'Een transportband die stopt als de volgende machine verderop helemaal vol staat',
+            'Een lichtscherm dat een robot stopt als iemand erin grijpt',
+            'Een stap die wacht tot een doos op positie is',
+          ],
           answer: 'Een lichtscherm dat een robot stopt als iemand erin grijpt',
           why: 'Het is er om een mens te beschermen, dus het wordt als veiligheidsfunctie ontworpen en gecertificeerd.',
         },
         {
           q: 'Wat is het belangrijkste verschil tussen een HMI en SCADA?',
-          options: ['SCADA bewaakt veel PLC’s; een HMI hoort bij één machine', 'Een HMI werkt draadloos, SCADA via kabels', 'SCADA draait de veiligheidsfuncties van een fabriek, een HMI de regeling', 'Een HMI is een oudere vorm van SCADA voor kleine machines'],
+          options: [
+            'SCADA bewaakt veel PLC’s; een HMI hoort bij één machine',
+            'Een HMI werkt draadloos, SCADA via kabels',
+            'SCADA draait de veiligheidsfuncties van een fabriek, een HMI de regeling',
+            'Een HMI is een oudere vorm van SCADA voor kleine machines',
+          ],
           answer: 'SCADA bewaakt veel PLC’s; een HMI hoort bij één machine',
           why: 'SCADA is de toezichtlaag over veel besturingen en locaties.',
         },
         {
           q: 'Iemand stelt voor een machinesequentie te veranderen. Wat is de eerste vraag?',
-          options: ['Hoe snel kan het?', 'Staat de PLC-code in ladder of in gestructureerde tekst?', 'Kunnen de operators na de livegang getraind worden?', 'Wat beschermt deze stap?'],
+          options: [
+            'Hoe snel kan het?',
+            'Staat de PLC-code in ladder of in gestructureerde tekst?',
+            'Kunnen de operators na de livegang getraind worden?',
+            'Wat beschermt deze stap?',
+          ],
           answer: 'Wat beschermt deze stap?',
           why: 'Hoort de stap bij een veiligheidsfunctie, dan vraagt veranderen eerst een risicobeoordeling en validatie.',
+        },
+        {
+          q: 'Wat doet een PLC in zijn snelle cyclus met sensoren en motoren?',
+          options: [
+            'Hij leest de ingangen en stuurt de uitgangen aan',
+            'Hij meet het toerental van de motoren en slaat dat op',
+            'Hij toont de status van de machine aan de operator',
+            'Hij beschermt mensen door de motoren uit te schakelen',
+          ],
+          answer: 'Hij leest de ingangen en stuurt de uitgangen aan',
+          why: 'Een PLC is een industriële computer die ingangen (sensoren, knoppen) leest en uitgangen (motoren, kleppen) stuurt, steeds opnieuw. Tonen is werk van de HMI, mensen beschermen van een veiligheidsfunctie.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Procesinterlock', 'Beschermt machine en product'],
+            ['Veiligheidsfunctie', 'Beschermt mensen en wordt apart ontworpen'],
+            ['Overbrugging (bypass)', 'Een bewust uitgezette of doorverbonden sensor of interlock'],
+            ['HMI', 'Het touchscreen bij één machine'],
+          ],
+          why: 'Een procesinterlock beschermt de machine, een veiligheidsfunctie mensen. Een overbrugging zet een van beide uit en een HMI is het scherm bij één machine.',
+        },
+        {
+          q: 'Zet de stappen van een voorzichtige wijziging op volgorde.',
+          kind: 'order',
+          items: ['Een back-up van het programma maken', 'De wijziging in testmodus doen', 'Een ploeg draaien', 'Meten en met de oude situatie vergelijken'],
+          why: 'Eerst een back-up zodat je terug kunt, dan veilig testen, dan echt draaien, en pas dan meten en vergelijken.',
         },
       ],
       situation: {
@@ -1616,43 +1848,126 @@ export default {
       pre: [
         {
           q: 'In welke toestand staan de contacten van een relais getekend in een stroomloopschema?',
-          options: ['In rust: spoel uit, niets ingedrukt', 'In de toestand terwijl de machine draait', 'Gesloten, zodat het stroomloopschema makkelijk leest', 'Bekrachtigd: spoel aan, zodat je de werking ziet'],
+          options: [
+            'In rust: spoel uit, niets ingedrukt',
+            'In de toestand terwijl de machine draait',
+            'Gesloten, zodat het stroomloopschema makkelijk leest',
+            'Bekrachtigd: spoel aan, zodat je de werking ziet',
+          ],
           answer: 'In rust: spoel uit, niets ingedrukt',
           why: 'Stroomloopschema’s tonen contacten spanningsloos en niet bediend, zodat je van rust naar bedrijf kunt redeneren.',
         },
       ],
-      teach: [
-        'Een stroomloopschema (circuit diagram) laat zien hoe een schakeling werkt, met symbolen uit IEC 60617; een aansluitschema (wiring diagram) toont de echte draden en klemmen; een kastindeling waar de componenten in de kast zitten. Contacten staan getekend in rust: geen spanning op de spoel, niets ingedrukt.\n\nDe meeste machineschema’s scheiden een hoofdstroomkring (voeding, beveiliging, magneetschakelaar, thermisch relais, motor) van een stuurstroomkring op 24 V DC of 230 V AC: knoppen, spoelen en PLC-in- en uitgangen.',
-        'Elke component heeft een referentieaanduiding (reference designation, IEC 81346). Het teken zegt welk aspect: “=” wat het doet (functie), “+” waar het zit (locatie, zoals +CAB1), “−” welk apparaat het is (product).\n\nGangbare letters: −Q1 een magneetschakelaar, −M1 een motor, −K1 een relais, −F1 een zekering of thermisch relais, −S1 een drukknop. Oudere tekeningen gebruiken andere codes, zoals K1M voor een magneetschakelaar. Die zware motorschakelaar zelf staat in Motoren, aandrijvingen en perslucht.',
-        'Contactnummers vertellen het type. Een maakcontact (normally open, NO) sluit als hij bediend wordt; zijn klemmen eindigen op 3-4, zoals 13-14. Een verbreekcontact (normally closed, NC) opent; hij eindigt op 1-2, zoals 11-12. Een spoel is A1-A2; hoofdcontacten 1-2, 3-4, 5-6; het verbreekcontact van het thermisch relais 95-96.\n\nOnder elke spoel zegt een tabelletje, de kruisverwijzing (cross-reference), op welke pagina en kolom elk van zijn contacten staat: /5.3 is pagina 5, kolom 3.',
-        'De klassieke start-stopschakeling: het verbreekcontact 95-96 van het thermisch relais en de stopknop (verbreek) in serie, dan de startknop (maak), met een maakcontact van de magneetschakelaar zelf parallel. Druk op start, de spoel trekt op, en dat eigen contact houdt hem vast als je loslaat: zelfhouding (self-holding).\n\nStop is bewust een verbreekcontact: een gebroken draad stopt de machine. Spoelen hebben ook genoeg spanning nodig: IEC 60947 eist dat een magneetschakelaar sluit overal tussen 85% en 110% van zijn nominale spoelspanning; daaronder is sluiten niet gegarandeerd.',
-        'In de praktijk: klem X1:12 is klem 12 op klemmenstrook X1, dus de tekening zegt een elektricien precies waar hij moet meten. Jij leest; een daartoe aangewezen vakbekwaam persoon meet, volgens NEN 3140 (Veilig werken op de vloer en in het station).\n\nDe gebruikelijke fout is dezelfde als bij P&ID’s: de kast is aangepast en het schema in het deurvak niet. Een scherpe vraag: is het schema in deze kast de as-built revisie?',
+      parts: [
+        {
+          id: 'types',
+          title: 'Soorten schema’s',
+          teach: [
+            'Een stroomloopschema (circuit diagram) laat zien hoe een schakeling werkt, met symbolen uit IEC 60617; een aansluitschema (wiring diagram) toont de echte draden en klemmen; een kastindeling waar de componenten in de kast zitten. Contacten staan getekend in rust: geen spanning op de spoel, niets ingedrukt.\n\nDe meeste machineschema’s scheiden een hoofdstroomkring (voeding, beveiliging, magneetschakelaar, thermisch relais, motor) van een stuurstroomkring op 24 V DC of 230 V AC: knoppen, spoelen en PLC-in- en uitgangen.',
+          ],
+          why: [
+            'Een schakeling roept drie vragen op: hoe werkt hij, welke draden lopen waar, en waar zit alles. Elk soort schema beantwoordt er een, dus je gebruikt ze naast elkaar. Contacten in rust maken de werking te volgen.',
+          ],
+          simpler: [
+            'Denk aan een orkest. De partituur laat zien hoe het stuk klinkt, het zitplan laat zien waar de muzikanten zitten en de kabellijst voor de microfoons laat zien wat aan wat hangt. Zo zijn er verschillende soorten schema’s voor een schakeling.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'refs',
+          title: 'Referentieaanduiding',
+          teach: [
+            'Elke component heeft een referentieaanduiding (reference designation, IEC 81346). Het teken zegt welk aspect: “=” wat het doet (functie), “+” waar het zit (locatie, zoals +CAB1), “−” welk apparaat het is (product).\n\nGangbare letters: −Q1 een magneetschakelaar, −M1 een motor, −K1 een relais, −F1 een zekering of thermisch relais, −S1 een drukknop. Oudere tekeningen gebruiken andere codes, zoals K1M voor een magneetschakelaar.',
+          ],
+          why: [
+            'Een code als =PUMP1+CAB1−Q1 zegt in een regel wat het doet, waar het zit en wat het is. Zo vind je een onderdeel in kast en schema terug zonder te raden, ook bij oudere tekeningen met andere codes.',
+          ],
+          simpler: [
+            'Denk aan een adres. Straat, huisnummer en plaats zeggen samen waar iets is. Een referentieaanduiding doet dat voor een onderdeel in een kast: het teken ervoor zegt of je de functie, de plek of het apparaat leest.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'contacts',
+          title: 'Maak- en verbreekcontacten',
+          teach: [
+            'Contactnummers vertellen het type. Een maakcontact (normally open, NO) sluit als hij bediend wordt; zijn klemmen eindigen op 3-4, zoals 13-14. Een verbreekcontact (normally closed, NC) opent; hij eindigt op 1-2, zoals 11-12. Een spoel is A1-A2; hoofdcontacten 1-2, 3-4, 5-6; het verbreekcontact van het thermisch relais 95-96.\n\nOnder elke spoel zegt een tabelletje, de kruisverwijzing (cross-reference), op welke pagina en kolom elk van zijn contacten staat: /5.3 is pagina 5, kolom 3.',
+          ],
+          why: [
+            'Het cijfer achter het streepje zegt hoe een contact reageert: eindigt het op 3-4, dan sluit het bij bediening, eindigt het op 1-2, dan opent het. Zo lees je het gedrag zonder symbool, ook in een kruisverwijzing.',
+          ],
+          simpler: [
+            'Denk aan een alarmlus langs de ramen. Zolang de lus gesloten is, loopt er stroom en blijft het stil. Wordt de draad doorgeknipt, dan gaat het alarm. Zo is een verbreekcontact: in rust gesloten, bij bediening open. Een deurbel werkt andersom, zoals een maakcontact.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'selfhold',
+          title: 'Zelfhouding',
+          teach: [
+            'De klassieke start-stopschakeling: het verbreekcontact 95-96 van het thermisch relais en de stopknop (verbreek) in serie, dan de startknop (maak), met een maakcontact van de magneetschakelaar zelf parallel. Druk op start, de spoel trekt op, en dat eigen contact houdt hem vast als je loslaat: zelfhouding (self-holding).\n\nStop is bewust een verbreekcontact: een gebroken draad stopt de machine. Spoelen hebben ook genoeg spanning nodig: IEC 60947 eist dat een magneetschakelaar sluit overal tussen 85% en 110% van zijn nominale spoelspanning; daaronder is sluiten niet gegarandeerd.',
+          ],
+          why: [
+            'Het eigen contact parallel aan start neemt de knop over zodra de spoel optrekt: de spoel houdt zichzelf aan. Stop is een verbreekcontact, zodat een gebroken draad de machine stopt in plaats van aan te laten.',
+          ],
+          simpler: [
+            'Denk aan een garagedeur met afstandsbediening. Je drukt kort op de knop en de deur gaat verder open, ook als je loslaat, omdat een eigen schakelaar de motor aan houdt. Zo houdt de spoel zichzelf vast met een eigen contact.',
+          ],
+          ask: ['r2', 'r0', 'c1'],
+        },
+        {
+          id: 'use',
+          title: 'Het schema gebruiken',
+          teach: [
+            'In de praktijk: klem X1:12 is klem 12 op klemmenstrook X1, dus de tekening zegt een elektricien precies waar hij moet meten. Jij leest; een daartoe aangewezen vakbekwaam persoon meet, volgens NEN 3140 (Veilig werken op de vloer en in het station).\n\nDe gebruikelijke fout is dezelfde als bij P&ID’s: de kast is aangepast en het schema in het deurvak niet. Een scherpe vraag: is het schema in deze kast de as-built revisie?',
+          ],
+          why: [
+            'Een schema vertelt een elektricien precies waar hij moet meten, maar alleen als het bij de kast past. Is de kast aangepast en het schema niet, dan meet je op de verkeerde plek.',
+          ],
+          simpler: [
+            'Denk aan de stickers in een meterkast. Na een verbouwing zijn de groepen anders bedraad, maar de stickers zijn niet vervangen. Wie erop vertrouwt, schakelt de verkeerde groep uit. Een schema dat niet bij de kast past is net zo gevaarlijk.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Transportbandmotor −M1 start niet. Schema pagina 4, stuurstroomkring op 24 V DC: −F2 (95-96) → −S0 stop (11-12) → −S1 start (13-14), met −Q1 (13-14) parallel → spoel −Q1 (A1-A2). De elektricien meet, met de startknop ingedrukt: 24 V op klemmen 11 en 12 van −S0, 24 V op klem 13 van −S1, 0 V op klem 14. Het thermisch relais is niet uitgeschakeld.',
+            ask: 'Waar zit de fout, en welke delen van de keten zijn in orde?',
+            reveal: 'De spanning komt aan op −S1 klem 13 maar niet op 14 terwijl start ingedrukt is, dus het maakcontact van de startknop sluit niet: een versleten of kapotte knop, of een losse draad erop.\n\nStop en thermisch relais zijn in orde: beide laten 24 V door.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Transportbandmotor −M1 start niet. Schema pagina 4, stuurstroomkring op 24 V DC: −F2 (95-96) → −S0 stop (11-12) → −S1 start (13-14), met −Q1 (13-14) parallel → spoel −Q1 (A1-A2). De elektricien meet, met de startknop ingedrukt: 24 V op klemmen 11 en 12 van −S0, 24 V op klem 13 van −S1, 0 V op klem 14. Het thermisch relais is niet uitgeschakeld.',
-        ask: 'Waar zit de fout, en waar is −Q1 13-14 voor?',
-        reveal: 'De spanning komt aan op −S1 klem 13 maar niet op 14 terwijl start ingedrukt is, dus het maakcontact van de startknop sluit niet: een versleten of kapotte knop, of een losse draad erop.\n\n−Q1 13-14 is het eigen maakcontact van de magneetschakelaar, parallel aan start: het zelfhoudcontact dat de spoel vasthoudt als de knop wordt losgelaten. Stop en thermisch relais zijn in orde: beide laten 24 V door.',
-      },
       said: 'Wat elektriciens zeggen: “Vierentwintig op dertien, niks op veertien met start ingedrukt. Het is de knop, niet de magneetschakelaar. Eerst checken of de tekening as-built is voordat ik iets wissel.”',
       recall: [
         {
-          q: 'Een spoel van een magneetschakelaar van 24 V meet 19,2 V op zijn klemmen. Hoeveel procent van zijn nominale spanning is dat, in %?',
-          number: 80,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Deel de gemeten spanning door de nominale spoelspanning.',
-          why: '19,2 / 24 = 0,80, dus 80%: onder de 85% vanaf waar IEC 60947 eist dat een magneetschakelaar sluit, dus sluiten is niet meer gegarandeerd.',
+          q: 'Een magneetschakelaar met een 24 V-spoel trekt soms niet op. Op de spoelklemmen meet de elektricien 19 V. Wat is de juiste conclusie?',
+          options: [
+            'De spoel is defect, want een goede spoel meet de volle 24 V',
+            'Dit is normaal: de magneetschakelaar heeft maar de helft van de spoelspanning nodig',
+            'De stopknop in de stuurkring is open, dus de spoel is spanningsloos',
+            'De spoelspanning is te laag om sluiten te garanderen: zoek de spanningsval in de stuurkring',
+          ],
+          answer: 'De spoelspanning is te laag om sluiten te garanderen: zoek de spanningsval in de stuurkring',
+          why: 'Een magneetschakelaar heeft een minimale spoelspanning nodig voor genoeg kracht tegen de veer. Onder die ondergrens trekt hij onbetrouwbaar op, dus 19 V op een 24 V-spoel is een signaal om de spanningsval te zoeken.',
         },
         {
           q: 'Een hulpcontact heeft de nummers 21-22. Wat voor contact is het?',
-          options: ['Maakcontact: sluit als hij bediend wordt', 'Een spoelaansluiting van de magneetschakelaar of het relais', 'Verbreekcontact: opent bij bediening', 'Een hoofdcontact voor de motorstroom zelf'],
+          options: [
+            'Maakcontact: sluit als hij bediend wordt',
+            'Een spoelaansluiting van de magneetschakelaar of het relais',
+            'Verbreekcontact: opent bij bediening',
+            'Een hoofdcontact voor de motorstroom zelf',
+          ],
           answer: 'Verbreekcontact: opent bij bediening',
           why: 'Tweede cijfers 1-2 betekenen verbreek, 3-4 maak; het eerste cijfer nummert alleen het contact.',
         },
         {
           q: 'In een start-stopschakeling staat een maakcontact van magneetschakelaar −Q1 parallel aan de startknop. Wat doet het?',
-          options: ['Het stopt de motor bij overbelasting', 'Het houdt de spoel vast na loslaten van start', 'Het beschermt de stopknop tegen slijtage en vonken', 'Het schakelt de driefasige hoofdstroom naar de motor'],
+          options: [
+            'Het stopt de motor bij overbelasting',
+            'Het houdt de spoel vast na loslaten van start',
+            'Het beschermt de stopknop tegen slijtage en vonken',
+            'Het schakelt de driefasige hoofdstroom naar de motor',
+          ],
           answer: 'Het houdt de spoel vast na loslaten van start',
           why: 'Dat is het zelfhoudcontact: zodra de spoel optrekt, overbrugt zijn eigen contact de startknop.',
         },
@@ -1661,6 +1976,49 @@ export default {
           options: ['Waar het apparaat zit', 'Welk type apparaat het is', 'Welke functie het apparaat heeft', 'Op welke klem de draad landt'],
           answer: 'Waar het apparaat zit',
           why: '“=” is functie, “+” is locatie, “−” is het product, volgens IEC 81346.',
+        },
+        {
+          q: 'Een elektricien zoekt in de kast naar de echte draden en klemmen die bij een fout horen. Welk schema heeft hij daarvoor nodig?',
+          options: [
+            'Een aansluitschema: dat toont de echte draden en klemmen',
+            'Een stroomloopschema: dat toont met symbolen hoe de draden samen werken',
+            'Een kastindeling: die toont waar de klemmen en draden in de kast zitten',
+            'Een schema van de hoofdstroomkring met de voedingskabel naar de klemmen',
+          ],
+          answer: 'Een aansluitschema: dat toont de echte draden en klemmen',
+          why: 'Elk soort schema beantwoordt een eigen vraag: de werking (stroomloopschema), de echte draden en klemmen (aansluitschema) en de plek in de kast (kastindeling).',
+        },
+        {
+          q: 'Een schema toont dat klem X1:12 spanning moet voeren. Wie meet dat in de kast?',
+          options: [
+            'Iedere engineer die het schema kan lezen',
+            'De operator van de machine, want die kent de kast het best',
+            'Een daartoe aangewezen vakbekwaam persoon, volgens NEN 3140',
+            'De leverancier van het schema, vanaf zijn kantoor',
+          ],
+          answer: 'Een daartoe aangewezen vakbekwaam persoon, volgens NEN 3140',
+          why: 'Meten in een kast onder spanning kan een elektrisch ongeval geven. Wie het schema leest, weet waar gemeten moet worden, maar meet daarom nog niet zelf: dat doet een aangewezen vakbekwaam persoon.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke aanduiding aan het apparaat.',
+          kind: 'match',
+          pairs: [
+            ['−Q1', 'Magneetschakelaar'],
+            ['−M1', 'Motor'],
+            ['−K1', 'Relais'],
+            ['−S1', 'Drukknop'],
+          ],
+          why: 'Gangbare letters: Q voor de magneetschakelaar, M voor de motor, K voor een relais en S voor een drukknop.',
+        },
+        {
+          q: 'Maak de zin af.',
+          kind: 'gap',
+          text: 'Stop is bewust een ___contact: een gebroken draad stopt de machine.',
+          accept: ['verbreek'],
+          choices: ['verbreek', 'maak', 'hulp', 'hoofd'],
+          why: 'Een verbreekcontact staat in rust gesloten, dus een gebroken draad werkt als een ingedrukte stopknop.',
         },
       ],
       situation: {
@@ -1690,51 +2048,174 @@ export default {
       pre: [
         {
           q: 'Waarom gebruiken ontwerpers voor één beveiliging vaak drie transmitters met 2oo3-stemming (twee van de drie moeten het eens zijn)?',
-          options: ['Om de beveiliging veel sneller te laten ingrijpen', 'Omdat de wet drie transmitters per beveiliging eist', 'Minder valse trips, nog veilig als er één faalt', 'Om te besparen op de jaarlijkse functietest van de beveiliging'],
+          options: [
+            'Om de beveiliging veel sneller te laten ingrijpen',
+            'Omdat de wet drie transmitters per beveiliging eist',
+            'Minder valse trips, nog veilig als er één faalt',
+            'Om te besparen op de jaarlijkse functietest van de beveiliging',
+          ],
           answer: 'Minder valse trips, nog veilig als er één faalt',
           why: 'Eén defecte transmitter kan in zijn eentje geen trip veroorzaken en ook geen echte trip tegenhouden.',
         },
       ],
-      teach: [
-        'Een procesfabriek beschermt in lagen: de basisregeling (de DCS-kringen), alarmen met een operator die reageert, dan een instrumenteel beveiligingssysteem (safety instrumented system; op de vloer zeggen ze meestal gewoon SIS) met eigen sensoren, logica en kleppen, en daarna mechanische ontlasting zoals een veiligheidsklep.\n\nIEC 61511 is de norm voor het SIS in procesfabrieken. Op de P&ID hebben de SIS-instrumenten vaak een eigen tagreeks of markering; het legendablad zegt welke.',
-        'Elke instrumentele beveiligingsfunctie (safety instrumented function, SIF) is sensor, logica en eindelement: LSHH 102 ziet hoog-hoog niveau, de logica sluit XV 103. Het SIL (safety integrity level) volgt uit de benodigde risicoreductie; voor zelden aangesproken functies: SIL 1 een factor 10 tot 100, SIL 2 100 tot 1.000, SIL 3 1.000 tot 10.000.\n\nDie factor is 1/PFD, de gemiddelde faalkans bij aanspraak (probability of failure on demand). Een HAZOP (een gestructureerde wat-als-review) vindt gevaren; een LOPA (layer of protection analysis) bepaalt het doel. Een SIF heeft meestal een eigen sensor.',
-        'De cause-and-effectmatrix (C&E) toont alle beveiligingen op één blad. Rijen zijn oorzaken (causes), de initiators zoals LSHH 102 of PSHH 205; kolommen zijn gevolgen (effects), zoals XV 103 sluiten of P-101 stoppen. Een X op het kruispunt betekent dat die oorzaak dat gevolg geeft.\n\nLees een rij om alles te zien wat één beveiliging doet; lees een kolom om alles te zien wat één pomp stopt.',
-        'Faalveilig: beveiligingskleppen staan getekend met een faalstand (fail position), FC (fail closed, valt dicht), FO (fail open, valt open) of FL (fail last, blijft staan), volgens ISA 5.1. Beveiligingen werken meestal volgens het ruststroomprincipe (de-energise-to-trip): spanning weg is trippen, zodat ook uitval van stroom of lucht de klep naar veilig stuurt.\n\nEen periodieke functietest (proof test) bewijst dat een SIF echt werkt, bijvoorbeeld jaarlijks: de sensor naar zijn trippunt, en zien dat de klep beweegt. Een overbrugging tijdens de test wordt vastgelegd en weer opgeheven.',
-        'Faalwijzen: een beveiliging overbrugd voor het opstarten en vergeten; valse trips die operators leren te overbruggen; een tripwaarde in het DCS veranderd zonder review; een C&E-matrix die na een wijziging niet is bijgewerkt en niet meer klopt met de logica.\n\nDe overbruggingslijst uit de PLC-les geldt hier dubbel. Een scherpe vraag: welke beveiligingen staan nu in overbrugging, sinds wanneer, en is de C&E-matrix as-built?',
+      parts: [
+        {
+          id: 'layers',
+          title: 'Lagen van bescherming',
+          teach: [
+            'Een procesfabriek beschermt in lagen: de basisregeling (de DCS-kringen), alarmen met een operator die reageert, dan een instrumenteel beveiligingssysteem (safety instrumented system; op de vloer zeggen ze meestal gewoon SIS) met eigen sensoren, logica en kleppen, en daarna mechanische ontlasting zoals een veiligheidsklep.\n\nIEC 61511 is de norm voor het SIS in procesfabrieken. Op de P&ID hebben de SIS-instrumenten vaak een eigen tagreeks of markering; het legendablad zegt welke.',
+          ],
+          why: [
+            'Een laag kan falen, dus een fabriek beschermt zich in lagen die onafhankelijk werken. Zo wordt een falende regeling of een operator die te laat is niet meteen een ongeluk.',
+          ],
+          simpler: [
+            'Denk aan een kasteel met een gracht, een muur en een toren. Valt de gracht, dan houdt de muur nog. Zo beschermt een fabriek zich in lagen: regeling, alarm met een operator, een beveiligingssysteem en daarna een veiligheidsklep.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'sif',
+          title: 'Sensor, logica, eindelement',
+          teach: [
+            'Elke instrumentele beveiligingsfunctie (safety instrumented function, SIF) is sensor, logica en eindelement: LSHH 102 ziet hoog-hoog niveau, de logica sluit XV 103. Het SIL (safety integrity level) volgt uit de benodigde risicoreductie; voor zelden aangesproken functies: SIL 1 is een factor 10 tot 100, elk hoger niveau een factor 10 meer.\n\nDie factor is 1/PFD, de gemiddelde faalkans bij aanspraak (probability of failure on demand). Een HAZOP (een gestructureerde wat-als-review) vindt gevaren; een LOPA (layer of protection analysis) bepaalt het doel. Een SIF heeft meestal een eigen sensor.',
+          ],
+          why: [
+            'Een beveiliging is een keten van sensor, logica en klep, en zo sterk als de zwakste schakel. Daarom krijgt de hele keten een SIL: de faalkans van de som, niet van de klep alleen.',
+          ],
+          simpler: [
+            'Denk aan een sprinklerkop met een glazen balletje. Het balletje voelt de hitte, springt kapot en het water stroomt. Voelen, beslissen en handelen zitten hier in het kleine ding zelf. Bij een veiligheidsfunctie zijn het een sensor, een logica en een klep.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'ce',
+          title: 'De cause-and-effectmatrix',
+          teach: [
+            'De cause-and-effectmatrix (C&E) toont alle beveiligingen op één blad. Rijen zijn oorzaken (causes), de initiators zoals LSHH 102 of PSHH 205; kolommen zijn gevolgen (effects), zoals XV 103 sluiten of P-101 stoppen. Een X op het kruispunt betekent dat die oorzaak dat gevolg geeft.\n\nLees een rij om alles te zien wat één beveiliging doet; lees een kolom om alles te zien wat één pomp stopt.',
+          ],
+          why: [
+            'Een beveiliging met veel oorzaken en gevolgen laat zich in tekst niet overzien. De matrix zet ze in rijen en kolommen, zodat je ziet wat één oorzaak stopt of wat één pomp laat stoppen.',
+          ],
+          simpler: [
+            'Denk aan een lesrooster op school. In de rijen staan de klassen en in de kolommen de lessen. Een kruisje zegt waar iets samenvalt. Zo zegt een X in een matrix welke oorzaak welk gevolg heeft.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'failsafe',
+          title: 'Faalveilig en proeftest',
+          teach: [
+            'Faalveilig: beveiligingskleppen staan getekend met een faalstand (fail position), FC (fail closed, valt dicht), FO (fail open, valt open) of FL (fail last, blijft staan), volgens ISA 5.1. Beveiligingen werken meestal volgens het ruststroomprincipe (de-energise-to-trip): spanning weg is trippen, zodat ook uitval van stroom of lucht de klep naar veilig stuurt.\n\nEen periodieke functietest (proof test) bewijst dat een SIF echt werkt, bijvoorbeeld jaarlijks: de sensor naar zijn trippunt, en zien dat de klep beweegt. Een overbrugging tijdens de test wordt vastgelegd en weer opgeheven.',
+          ],
+          why: [
+            'Een beveiliging moet werken als alles uitvalt, dus uitval van stroom of lucht moet naar dezelfde stand sturen als een trip. Daarom drukt een veer de klep naar veilig en trip je door spanning weg te nemen.',
+          ],
+          simpler: [
+            'Denk aan de rem van een lift. Een veer drukt de rem dicht en alleen stroom houdt hem open. Valt de stroom uit, dan blijft de lift staan. Zo valt een beveiligingsklep bij verlies van lucht of signaal naar de veilige stand.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'failure',
+          title: 'Hoe beveiligingen falen',
+          teach: [
+            'Faalwijzen: een beveiliging overbrugd voor het opstarten en vergeten; valse trips die operators leren te overbruggen; een tripwaarde in het DCS veranderd zonder review; een C&E-matrix die na een wijziging niet is bijgewerkt en niet meer klopt met de logica.\n\nEen overbrugging is hier extra gevaarlijk, want ze schakelt een beveiliging uit. Een scherpe vraag: welke beveiligingen staan nu in overbrugging, sinds wanneer, en is de C&E-matrix as-built?',
+          ],
+          why: [
+            'Een beveiliging faalt zelden door techniek, vaker door wat eromheen verandert: een overbrugging, een tripwaarde of een matrix die niet is bijgewerkt. Daarom gaat elke wijziging door een review en blijft de tekening as-built.',
+          ],
+          simpler: [
+            'Denk aan een controlelampje in een auto waar iemand een stukje plakband op heeft geplakt omdat het blijft branden. Het probleem is niet weg, alleen niet meer zichtbaar. Zo gaat het met een overbrugde beveiliging die niemand meer bijhoudt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'De overvulbeveiliging LSHH 102 van tank T-101 is één niveauschakelaar. Vorig jaar trapte hij 6 keer uit, allemaal vals: de schakelaar was vervuild. Elke valse trip legt de fabriek 3 uur stil, bij 12 ton per uur: samen 216 ton gemiste productie. Het team stelt drie niveautransmitters met 2oo3-stemming voor.',
+            ask: 'Lost 2oo3 dit probleem op, en maakt het de beveiliging zwakker?',
+            reveal: 'Het lost het op en maakt de beveiliging niet zwakker: één vervuilde transmitter legt de fabriek niet meer stil, en als er één gevaarlijk faalt, trippen de andere twee nog.\n\nDe 216 ton valse stilstand verdwijnt dus. De wijziging zelf is wel een wijziging aan een beveiliging en vraagt dus zorg.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'De overvulbeveiliging LSHH 102 van tank T-101 is één niveauschakelaar. Vorig jaar trapte hij 6 keer uit, allemaal vals: de schakelaar was vervuild. Elke valse trip legt de fabriek 3 uur stil, bij 12 ton per uur. Het team stelt drie niveautransmitters met 2oo3-stemming voor.',
-        ask: 'Wat kostten de valse trips aan gemiste productie, wat verandert 2oo3, en wat moet er gebeuren vóór de wijziging?',
-        reveal: 'Gemiste productie: 6 trips × 3 uur × 12 t/u = 216 ton per jaar.\n\n2oo3: één vervuilde transmitter legt de fabriek niet meer stil, en als er één gevaarlijk faalt, trippen de andere twee nog. Vóór de wijziging: een MOC-review (management of change, wijzigingsbeheer), de SIL-verificatie opnieuw berekend, P&ID, C&E-matrix en procedure voor de functietest bijgewerkt, en de beveiliging getest vóór het opstarten.',
-      },
       said: 'Wat engineers zeggen: “Die hoog-hoog heeft ons zes keer voor niks stilgelegd. Prima, ga naar twee-uit-drie, maar het gaat via MOC en de C&E wordt dezelfde dag bijgewerkt.”',
       recall: [
         {
-          q: 'Een veiligheidsfunctie heeft een faalkans bij aanspraak (PFD) van 0,004. Wat is de risicoreductiefactor, 1 / PFD?',
-          number: 250,
-          tolerance: 0.5,
-          unit: '',
-          hint: 'Deel één door de faalkans bij aanspraak.',
-          why: '1 / 0,004 = 250, en dat valt in de band van SIL 2 (100 tot 1.000).',
+          q: 'Een veiligheidsfunctie moet van SIL 1 naar SIL 2. Wat betekent dat voor het risico dat de functie moet wegnemen?',
+          options: [
+            'De functie moet het risico sneller wegnemen: de reactietijd wordt korter',
+            'De operator krijgt meer tijd om het risico te beperken voor de functie ingrijpt',
+            'De functie krijgt een extra klep, want de functie heeft dan twee kleppen nodig',
+            'Het risico dat de functie moet wegnemen wordt een factor 10 groter, dus de faalkans bij aanspraak moet kleiner zijn',
+          ],
+          answer: 'Het risico dat de functie moet wegnemen wordt een factor 10 groter, dus de faalkans bij aanspraak moet kleiner zijn',
+          why: 'Het SIL volgt uit de risicoreductie die nodig is: 1 gedeeld door de faalkans bij aanspraak. Een hoger SIL vraagt dus een kleinere faalkans, bijvoorbeeld met betere sensoren, extra redundantie of vaker testen.',
         },
         {
           q: 'Het team wil de enkele niveauschakelaar van een beveiliging vervangen door drie transmitters met 2oo3-stemming. Wat moet er gebeuren voordat de wijziging live gaat?',
-          options: ['Een MOC-beoordeling, met SIL, P&ID, C&E-matrix en proeftest bijgewerkt', 'Een bericht aan de operators, want een veiligere beveiliging heeft geen toetsing nodig', 'De P&ID wordt getekend en de C&E-matrix blijft liggen tot de volgende HAZOP', 'De oude schakelaar wordt in het DCS overbrugd tot de nieuwe bewezen zijn'],
+          options: [
+            'Een MOC-beoordeling, met SIL, P&ID, C&E-matrix en proeftest bijgewerkt',
+            'Een bericht aan de operators, want een veiligere beveiliging heeft geen toetsing nodig',
+            'De P&ID wordt getekend en de C&E-matrix blijft liggen tot de volgende HAZOP',
+            'De oude schakelaar wordt in het DCS overbrugd tot de nieuwe bewezen zijn',
+          ],
           answer: 'Een MOC-beoordeling, met SIL, P&ID, C&E-matrix en proeftest bijgewerkt',
           why: 'Een wijziging aan een beveiliging gaat door management of change: de SIL-verificatie wordt opnieuw berekend, de P&ID, C&E-matrix en proeftestprocedure worden bijgewerkt en de beveiliging wordt vóór het opstarten getest. Een vergeten overbrugging is een faalwijze, geen stap.',
         },
         {
           q: 'In een cause-and-effectmatrix staat een X waar rij PSHH 205 en kolom “P-101 stoppen” elkaar kruisen. Wat betekent dat?',
-          options: ['P-101 trapt PSHH 205 uit als hij stopt', 'Als PSHH 205 tript, stopt P-101', 'PSHH 205 is overbrugd tijdens het opstarten', 'P-101 heeft geen eigen beveiliging'],
+          options: [
+            'P-101 trapt PSHH 205 uit als hij stopt',
+            'Als PSHH 205 tript, stopt P-101',
+            'PSHH 205 is overbrugd tijdens het opstarten',
+            'P-101 heeft geen eigen beveiliging',
+          ],
           answer: 'Als PSHH 205 tript, stopt P-101',
           why: 'Rijen zijn oorzaken, kolommen gevolgen; de X koppelt ze.',
         },
         {
           q: 'Een beveiligingsklep op de P&ID is gemarkeerd met FC. Wat gebeurt er als hij lucht of signaal verliest?',
-          options: ['Hij blijft staan waar hij stond', 'Hij gaat open, want een beveiligingsklep moet druk afblazen', 'Hij gaat dicht', 'Hij gaat open of dicht, afhankelijk van het laatste signaal van het DCS'],
+          options: [
+            'Hij blijft staan waar hij stond',
+            'Hij gaat open, want een beveiligingsklep moet druk afblazen',
+            'Hij gaat dicht',
+            'Hij gaat open of dicht, afhankelijk van het laatste signaal van het DCS',
+          ],
           answer: 'Hij gaat dicht',
           why: 'FC betekent fail closed: bij verlies van lucht of signaal drukt de veer hem dicht.',
+        },
+        {
+          q: 'Een operator reageert niet op een hoog-niveaualarm. Welke laag grijpt daarna als eerste in?',
+          options: [
+            'De basisregeling in het DCS grijpt dan opnieuw in',
+            'Het instrumentele beveiligingssysteem met eigen sensoren, logica en klep',
+            'De veiligheidsklep (PSV) als mechanische ontlasting',
+            'Een tweede alarm voor een andere operator',
+          ],
+          answer: 'Het instrumentele beveiligingssysteem met eigen sensoren, logica en klep',
+          why: 'De lagen grijpen in op volgorde: regeling, alarm met een operator, het SIS, dan mechanische ontlasting. Het SIS is de eerste laag die niet van een mens afhangt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de lagen van bescherming op volgorde van ingrijpen, van eerste tot laatste.',
+          kind: 'order',
+          items: [
+            'Basisregeling (de DCS-kringen)',
+            'Alarm met een operator die reageert',
+            'Instrumenteel beveiligingssysteem (SIS)',
+            'Mechanische ontlasting, zoals een veiligheidsklep',
+          ],
+          why: 'Eerst regelt het DCS, dan komt het alarm, dan grijpt het SIS in en als laatste ontlast de mechanica.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['SIF', 'Een beveiligingsfunctie van sensor, logica en eindelement'],
+            ['HAZOP', 'Een gestructureerde wat-als-review die gevaren vindt'],
+            ['LOPA', 'Bepaalt hoeveel risicoreductie nodig is'],
+            ['PFD', 'De gemiddelde faalkans bij aanspraak'],
+          ],
+          why: 'Een SIF is de keten sensor-logica-eindelement. HAZOP vindt gevaren, LOPA stelt het doel en PFD is de faalkans bij aanspraak.',
         },
       ],
       situation: {

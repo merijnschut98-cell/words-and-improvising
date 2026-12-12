@@ -1985,6 +1985,34 @@
       "general",
       "measure",
       "dispute"
+    ],
+    "eng.drawings.pid": [
+      "what",
+      "lines",
+      "valves",
+      "tags",
+      "asbuilt"
+    ],
+    "eng.drawings.plc": [
+      "what",
+      "hmi",
+      "interlock",
+      "change",
+      "bypass"
+    ],
+    "eng.drawings.electrical": [
+      "types",
+      "refs",
+      "contacts",
+      "selfhold",
+      "use"
+    ],
+    "eng.drawings.sis": [
+      "layers",
+      "sif",
+      "ce",
+      "failsafe",
+      "failure"
     ]
   }
 }

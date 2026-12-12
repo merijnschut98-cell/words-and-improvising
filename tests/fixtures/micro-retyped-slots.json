@@ -37,6 +37,7 @@
     "eng.gridplanning.storage#r1": "200 kWh energy sum (50 kW x 4 hours), now: what a four-hour evening peak asks of a battery (enough MWh, not only enough MW)",
     "eng.gridplanning.investment#r0": "2033 minus 8 years = 2025 start-year sum, now: how the latest start year follows (count back from the ready date with the lead time)",
     "eng.gridplanning.execution#r0": "8 x 3 x 45 = 1,080 jobs sum, now: what sets how many jobs a preparation team finishes per year (people, jobs per week and working weeks, less rework)",
-    "eng.drawings.gdt#r0": "0.2 position deviation sum (0.06 in X and 0.08 in Y, Pythagoras, doubled), now: why the X and Y deviations are combined into one distance (the zone is round, so the diagonal counts)"
+    "eng.drawings.gdt#r0": "0.2 position deviation sum (0.06 in X and 0.08 in Y, Pythagoras, doubled), now: why the X and Y deviations are combined into one distance (the zone is round, so the diagonal counts)",
+    "eng.drawings.plc#r0": "The numeric slot (123 extra cycles in a shift) is retyped to a judgement question: how to weigh a small gain per cycle over a shift against what the changed step protects; Engineering teaches how to spar on a change, not how to calculate it."
   }
 }

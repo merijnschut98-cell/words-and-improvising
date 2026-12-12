@@ -1471,17 +1471,82 @@ export default {
           why: 'First letter is the measured variable (P, pressure); next letters the function (T, transmit); the number is the loop.',
         },
       ],
-      teach: [
-        'A P&ID (piping and instrumentation diagram) is a schematic of pipes, equipment, valves and instruments in a process plant: food, chemicals, water, energy. Process engineering basics shows where it sits next to the block diagram and the PFD.\n\nIt is not to scale and doesn’t show the real pipe routes. It shows what is connected to what, and how it is measured and controlled. Changes to the plant start with a marked-up P&ID.',
-        'Lines: a thick solid line is process pipe, with a line number such as DN150-CW-1203 (nominal size 150 mm, cooling water, number 1203). A dashed line is an electrical signal. A line with double slashes is pneumatic, a compressed-air signal. Arrows show flow direction.\n\nEquipment has its own tags: P-101 a pump, T-101 a tank, E-101 a heat exchanger.',
-        'Valves are drawn as a bowtie. Filled in black: normally closed.\n\nA bowtie with a dome on top is a control valve: a valve that a controller opens and closes, moved by a pneumatic actuator (an air-driven piston or diaphragm). A check valve lets flow go one way only. A PSV, a pressure safety valve, is a spring-loaded valve that pops open at a set pressure: the last line of defence against overpressure.',
-        'Every instrument has a tag number, built by ISA 5.1. First letter: what is measured: F flow, P pressure, T temperature, L level. Next letters: what it does: I indicate, T transmit, C control, A alarm, S switch, V valve.\n\nFT 201 is a flow transmitter, sending a 4–20 mA signal; TIC 305 a temperature indicating controller. A plain circle is in the field; a circle in a square is on the screen of the DCS, the plant’s central control system.',
-        'The classic failure: the P&ID no longer matches the plant. A valve added in a weekend, a bypass never drawn. Engineers call an up-to-date drawing as-built, and walking the plant to check it a walkdown.\n\nCompanies also bend ISA 5.1 their own way, so always read the legend sheet, the first page that defines the symbols. A sharp question: when was this P&ID last walked down?',
+      parts: [
+        {
+          id: 'what',
+          title: 'What a P&ID shows',
+          teach: [
+            'A P&ID (piping and instrumentation diagram) is a schematic of pipes, equipment, valves and instruments in a process plant: food, chemicals, water, energy.\n\nIt is not to scale and doesn’t show the real pipe routes. It shows what is connected to what, and how it is measured and controlled. Changes to the plant start with a marked-up P&ID.',
+          ],
+          why: [
+            'A P&ID draws connections and control, not distances. That is why it need not be to scale and stays readable. A change starts here, because only here is the whole picture on one sheet.',
+          ],
+          simpler: [
+            'Think of a family tree. It shows who is related to whom, but not how far apart people live. A P&ID does the same: you see what is connected to what and how it is controlled, but not how long a pipe really is.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'lines',
+          title: 'Lines and arrows',
+          teach: [
+            'Lines: a thick solid line is process pipe, with a line number such as DN150-CW-1203 (the size, the medium cooling water and a serial number). A dashed line is an electrical signal. A line with double slashes is pneumatic, a compressed-air signal. Arrows show flow direction.\n\nEquipment has its own tags: P-101 a pump, T-101 a tank, E-101 a heat exchanger.',
+          ],
+          why: [
+            'A line style is a code for what passes through: a liquid, an electrical signal or compressed air. So at a glance you see whether a connection carries material or only information. Arrows give the direction.',
+          ],
+          simpler: [
+            'Think of coloured bins for waste. The colour tells what goes in, without reading a label. In the same way the line type on a P&ID tells what passes through: a liquid, an electrical signal or compressed air.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'valves',
+          title: 'Valves',
+          teach: [
+            'Valves are drawn as a bowtie. Filled in black: normally closed.\n\nA bowtie with a dome on top is a control valve: a valve that a controller opens and closes, moved by a pneumatic actuator (an air-driven piston or diaphragm). A check valve lets flow go one way only. A PSV, a pressure safety valve, is a spring-loaded valve that pops open at a set pressure: the last line of defence against overpressure.',
+          ],
+          why: [
+            'A valve decides what happens when things go wrong. A control valve follows a controller, a check valve needs no actuator and a PSV opens through the pressure itself. That last one therefore works without signal or power.',
+          ],
+          simpler: [
+            'Think of the valve of an air mattress. Air goes in, but none comes out, even when you lie on it. A check valve does that with a liquid. A safety valve is the plug that opens when the pressure gets too high.',
+          ],
+          ask: ['r5', 'c0'],
+        },
+        {
+          id: 'tags',
+          title: 'Instrument tags',
+          teach: [
+            'Every instrument has a tag number, built by ISA 5.1. First letter: what is measured: F flow, P pressure, T temperature, L level. Next letters: what it does: I indicate, T transmit, C control, A alarm, S switch, V valve.\n\nFT 201 is a flow transmitter, sending a 4–20 mA signal; TIC 305 a temperature indicating controller. A plain circle is in the field; a circle in a square is on the screen of the DCS, the plant’s central control system.',
+          ],
+          why: [
+            'A tag is a code: the first letter is what is measured, the rest what the instrument does. So you read from letters what it is. A plain circle is in the field, a circle in a square on screen.',
+          ],
+          simpler: [
+            'Think of a licence plate. The letters and digits are not random: they follow a fixed build-up, so you read from them what it is. A tag on a P&ID works the same way. The first letter says what you measure and the next letters say what the instrument does.',
+          ],
+          ask: ['r1', 'r3', 'c1'],
+        },
+        {
+          id: 'asbuilt',
+          title: 'Does the drawing still match?',
+          teach: [
+            'The classic failure: the P&ID no longer matches the plant. A valve added in a weekend, a bypass never drawn. Engineers call an up-to-date drawing as-built, and walking the plant to check it a walkdown.\n\nCompanies also bend ISA 5.1 their own way, so always read the legend sheet, the first page that defines the symbols. A sharp question: when was this P&ID last walked down?',
+          ],
+          why: [
+            'A plant changes faster than its drawing: an added valve is only on paper once someone updates it. That is why a walkdown compares the drawing with the plant, and the legend sheet says how the symbols are meant.',
+          ],
+          simpler: [
+            'Think of a manual for an older model that sits in the box of a newer device. The pictures look right, but a button is now somewhere else. A P&ID that was not updated after a change in the plant is just as risky.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Tank T-101 is a large storage tank. On its side sits LT 101, a level transmitter. A dashed line runs to LIC 101, a circle in a square: the level controller on the DCS. Another dashed line runs to LV 101, a control valve on the outlet.\n\nReading: the controller keeps the level at setpoint, its target value, by opening or closing the outlet. LAH 101, a level alarm high, warns the operator at a high level.\n\nSeparately, LSHH 102, at 95%, is wired to close inlet valve XV 103: an independent safety function, not part of normal control.',
+          },
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Tank T-101 holds 20 m³. On its side sits LT 101, a level transmitter. A dashed line runs to LIC 101, a circle in a square: the level controller on the DCS. Another dashed line runs to LV 101, a control valve on the outlet.\n\nReading: the controller keeps the level at setpoint, its target value, by opening or closing the outlet. LAH 101, a level alarm high, warns the operator at 80%, so 16 m³.\n\nSeparately, LSHH 102, a high-high switch at 95%, is wired to close inlet valve XV 103: an independent safety function, not part of normal control.',
-      },
       said: 'What engineers say: “LIC one-oh-one throttles the outlet, but the high-high on one-oh-two trips XV one-oh-three. Don’t confuse the control loop with the trip.”',
       recall: [
         {
@@ -1494,7 +1559,12 @@ export default {
         },
         {
           q: 'What is a TIC?',
-          options: ['A temperature indicating controller', 'A temperature transmitter to the DCS', 'A temperature switch with a local indicator', 'A test instrument connection'],
+          options: [
+            'A temperature indicating controller',
+            'A temperature transmitter to the DCS',
+            'A temperature switch with a local indicator',
+            'A test instrument connection',
+          ],
           answer: 'A temperature indicating controller',
           why: 'T for temperature, I for indicate, C for control.',
         },
@@ -1509,6 +1579,48 @@ export default {
           options: ['Level sensor, high temperature', 'Level switch high-high', 'Level controller, high-high', 'Level switch with a low-level alarm'],
           answer: 'Level switch high-high',
           why: 'L level, S switch, HH the second, higher alarm point, usually a trip that shuts something down.',
+        },
+        {
+          q: 'A colleague measures the length of the pipe between two tanks on the P&ID. Why is that number wrong?',
+          options: [
+            'The length is in the legend sheet and not on the pipe',
+            'The pipe is drawn on the P&ID in a different colour from the tank',
+            'The tag numbers of the tanks are not legible',
+            'A P&ID is not to scale and does not show how the pipes run',
+          ],
+          answer: 'A P&ID is not to scale and does not show how the pipes run',
+          why: 'The P&ID draws connections, not distances: symbols are placed so the diagram stays readable. For a length you measure in the plant or use another drawing.',
+        },
+        {
+          q: 'A tank must not exceed its design pressure, even if control and alarm fail. Which valve on the P&ID is the last defence for that?',
+          options: [
+            'A control valve with a pneumatic actuator',
+            'A check valve in the outlet',
+            'A safety valve (PSV) with a spring',
+            'A black filled-in shut-off valve before the pump',
+          ],
+          answer: 'A safety valve (PSV) with a spring',
+          why: 'A PSV needs no controller or signal: a spring holds it shut until the pressure beats the spring force. That is why it works even if control, alarm and power all fail.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each valve to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Control valve', 'Is opened and closed by a controller'],
+            ['Check valve', 'Lets flow go one way only'],
+            ['Safety valve (PSV)', 'Opens by itself at a set pressure'],
+            ['Black filled-in bowtie', 'A valve that is normally closed'],
+          ],
+          why: 'The control valve follows a controller, the check valve sends flow one way, the PSV opens through pressure and black filled-in means normally closed.',
+        },
+        {
+          q: 'Which tags belong to an instrument and not to equipment? Select all that apply.',
+          kind: 'all',
+          options: ['FT 201', 'P-101', 'TIC 305', 'E-101', 'LAH 101'],
+          answers: ['FT 201', 'TIC 305', 'LAH 101'],
+          why: 'FT, TIC and LAH are instruments: the first letter is what you measure. P-101 is a pump and E-101 a heat exchanger, so equipment with a dash in the tag.',
         },
       ],
       situation: {
@@ -1538,49 +1650,169 @@ export default {
       pre: [
         {
           q: 'A guard door on a robot cell is opened while the robot is running. What should stop the robot?',
-          options: ['The normal stop step in the PLC program', 'The operator pressing stop on the HMI', 'The robot’s own collision detection, which senses unexpected force', 'A safety relay or safety PLC wired for that purpose'],
+          options: [
+            'The normal stop step in the PLC program',
+            'The operator pressing stop on the HMI',
+            'The robot’s own collision detection, which senses unexpected force',
+            'A safety relay or safety PLC wired for that purpose',
+          ],
           answer: 'A safety relay or safety PLC wired for that purpose',
           why: 'Protecting people is a separate, certified safety function, not ordinary program logic.',
         },
       ],
-      teach: [
-        'A PLC (programmable logic controller) is an industrial computer that reads inputs (sensors, buttons) and sets outputs (motors, valves) in a fast cycle, often every 10 ms. Common makes: Siemens, Rockwell (Allen-Bradley), Beckhoff, Omron.\n\nMachine sequences are written as steps: step 10 clamp, step 20 drill, step 30 unclamp, each waiting for a condition. How a PLC scans its inputs is in Lines and automation.',
-        'The HMI (human-machine interface) is the touchscreen at the machine: start, stop, recipes, alarms, setpoints.\n\nSCADA (supervisory control and data acquisition) supervises many PLCs: overview screens, trends, alarms for a whole plant or a whole grid; grid operators run SCADA for their substations. In process plants a DCS combines control and screens in one system.',
-        'An interlock is a condition that blocks an action: the pump can’t start with the suction valve closed. Process interlocks protect equipment and product.\n\nA safety function protects people and is designed separately: a safety PLC or safety relays, rated to ISO 13849 (performance level, PL a to e) or IEC 62061 and 61511 (SIL, safety integrity level): the higher the level, the more reliable the function must be. It is never bypassed with a wire bridge.',
-        'Before changing a sequence, ask: what does this step protect? Is it part of a safety function, which needs a risk assessment and validation? Who owns the code, and is there a backup? How do we test and roll back?\n\nAnd ask for the bypass list. A bypass is a sensor or interlock deliberately switched off or bridged; many plants have them “temporarily” in place for years.',
-        'Defeating guards is common: a 2006 survey by the German statutory accident insurers (HVBG) estimated that over a third of protective devices on machines, about 37%, were manipulated, temporarily or permanently. Usually because the guard gets in the way of the job.\n\nSo the fix is often a better design, not a stricter rule. A sharp question on a plant walk: which bypasses are active right now, who approved them, and when do they expire?',
+      parts: [
+        {
+          id: 'what',
+          title: 'What a PLC does',
+          teach: [
+            'A PLC (programmable logic controller) is an industrial computer that reads inputs (sensors, buttons) and sets outputs (motors, valves) in a fast cycle, often every 10 ms. Common makes: Siemens, Rockwell (Allen-Bradley), Beckhoff, Omron.\n\nMachine sequences are written as steps: step 10 clamp, step 20 drill, step 30 unclamp, each waiting for a condition.',
+          ],
+          why: [
+            'A PLC works in a fixed, fast cycle: read inputs, run the logic, set outputs. A machine sequence is built from steps that each wait for a condition, and that makes the machine predictable.',
+          ],
+          simpler: [
+            'Think of a player piano. The roll with holes decides when which key goes down, and the machine reads the holes again and again. A PLC reads sensors the same way and then switches motors and valves on or off, step by step.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'hmi',
+          title: 'HMI and SCADA',
+          teach: [
+            'The HMI (human-machine interface) is the touchscreen at the machine: start, stop, recipes, alarms, setpoints.\n\nSCADA (supervisory control and data acquisition) supervises many PLCs: overview screens, trends, alarms for a whole plant or a whole grid; grid operators run SCADA for their substations. In process plants a DCS combines control and screens in one system.',
+          ],
+          why: [
+            'An HMI belongs to one machine and lets the operator operate. SCADA looks across many PLCs, so it shows trends and alarms for a whole plant or grid. The difference is the reach, not the technology.',
+          ],
+          simpler: [
+            'Think of the panel at one swimming pool and of the lookout tower above a whole beach. At the pool you operate one thing. From the tower you see it all together. An HMI is like that for one machine and SCADA oversees many controllers.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'interlock',
+          title: 'Interlock or safety function',
+          teach: [
+            'An interlock is a condition that blocks an action: the pump can’t start with the suction valve closed. Process interlocks protect equipment and product.\n\nA safety function protects people and is designed separately: a safety PLC or safety relays, with its own reliability level (such as PL or SIL): the higher the level, the more reliable the function must be. It is never bypassed with a wire bridge.',
+          ],
+          why: [
+            'A process interlock may sometimes fail without anyone getting hurt, a safety function may not. That is why it gets its own device and a reliability level, and you never remove it with a wire bridge.',
+          ],
+          simpler: [
+            'Think of the door lock of a washing machine. The lock keeps the drum still while the door is open, otherwise your hand could get in. That lock is not a program step but a protection of its own. A safety function stands apart from the normal control in the same way.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'change',
+          title: 'Before you change a sequence',
+          teach: [
+            'Before changing a sequence, ask: what does this step protect? Is it part of a safety function, which needs a risk assessment and validation? Who owns the code, and is there a backup? How do we test and roll back?\n\nAnd ask for the bypass list. A bypass is a sensor or interlock deliberately switched off or bridged; many plants have them “temporarily” in place for years.',
+          ],
+          why: [
+            'A step in a sequence can protect something you cannot see. That is why you first ask what it protects, and whether you can roll back. Bypasses that stayed “temporary” are protections nobody counts any more.',
+          ],
+          simpler: [
+            'Think of a pilot before take-off. They go through a list, even if the plane has flown for years. Before you change a step in a machine you do the same: what does this step protect, who has the code and can you go back?',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'bypass',
+          title: 'Defeating protections',
+          teach: [
+            'Defeating guards is common: a German survey by the statutory accident insurers estimated that over a third of protective devices on machines were manipulated, temporarily or permanently. Usually because the guard gets in the way of the job.\n\nSo the fix is often a better design, not a stricter rule. A sharp question on a plant walk: which bypasses are active right now, who approved them, and when do they expire?',
+          ],
+          why: [
+            'People defeat a protection that gets in the way of their work. A stricter rule only moves that around, while a design that keeps the protection out of the way removes the reason.',
+          ],
+          simpler: [
+            'Think of a smoke detector that beeps when you fry bacon. People take out the battery and forget to put it back. A rule then helps little. A detector that does not beep needlessly does help. The same goes for protections on machines.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A packaging machine runs at 28 seconds a cycle. The team wants to start the pusher before sensor B12 confirms “box in position”, saving 3 seconds.\n\nThe controls engineer checks: step 40 waits for B12 to prevent jams, a process interlock, not a safety function. The infeed light curtain, a row of light beams that stops the machine when someone reaches in, is wired to the safety PLC (PL d) and stays untouched.\n\nPlan: back up program v2.3, change in test mode, run one shift, measure. Result: cycle 25 seconds, jams still 2 per shift. On an 8-hour shift that’s about 123 extra cycles.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A packaging machine runs at 28 seconds a cycle. The team wants to start the pusher before sensor B12 confirms “box in position”, saving 3 seconds.\n\nThe controls engineer checks: step 40 waits for B12 to prevent jams, a process interlock, not a safety function. The infeed light curtain, a row of light beams that stops the machine when someone reaches in, is wired to the safety PLC (PL d) and stays untouched.\n\nPlan: back up program v2.3, change in test mode, run one shift, measure. Result: cycle 25 seconds, jams still 2 per shift. On an 8-hour shift that’s about 123 extra cycles.',
-      },
       said: 'What engineers say: “Sure, we can skip that wait step, it’s just a process interlock. But the light curtain’s on the safety PLC, nobody touches that without a risk assessment.”',
       recall: [
         {
-          q: 'A machine’s cycle time goes from 28 to 25 seconds per cycle. How many extra cycles do you get in an 8-hour shift (28,800 seconds), assuming it runs the whole shift?',
-          number: 123,
-          tolerance: 2,
-          unit: 'cycles',
-          hint: 'Work out cycles per shift at each cycle time, then take the difference.',
-          why: '28,800 / 25 = 1,152 and 28,800 / 28 = 1,029: about 123 more.',
+          q: 'A change saves 3 seconds on a 28-second cycle, and the machine runs a whole shift. What is the best way to judge whether it pays off?',
+          kind: 'best',
+          options: [
+            'Ask the operators whether the machine feels faster',
+            'Look at the gain per cycle in percent',
+            'Count the extra cycles over a shift and weigh them against the risk of the change',
+            'Wait for the next overhaul of the machine',
+          ],
+          answer: 'Count the extra cycles over a shift and weigh them against the risk of the change',
+          close: 'Look at the gain per cycle in percent',
+          why: 'A small gain per cycle adds up over a whole shift, so count the cycles. But you weigh that gain against what the changed step protects.',
         },
         {
           q: 'Which of these is a safety function rather than a process interlock?',
-          options: ['A pump that won’t start with the suction valve closed', 'A conveyor that stops when the next machine downstream is completely full', 'A light curtain that stops a robot when someone reaches in', 'A step that waits for a box to be in position'],
+          options: [
+            'A pump that won’t start with the suction valve closed',
+            'A conveyor that stops when the next machine downstream is completely full',
+            'A light curtain that stops a robot when someone reaches in',
+            'A step that waits for a box to be in position',
+          ],
           answer: 'A light curtain that stops a robot when someone reaches in',
           why: 'It exists to protect a person, so it’s designed and rated as a safety function.',
         },
         {
           q: 'What is the main difference between an HMI and SCADA?',
-          options: ['SCADA watches many PLCs; an HMI serves one machine', 'An HMI works wirelessly, SCADA over cables', 'SCADA runs the safety functions of a plant, an HMI the control', 'An HMI is an older form of SCADA for small machines'],
+          options: [
+            'SCADA watches many PLCs; an HMI serves one machine',
+            'An HMI works wirelessly, SCADA over cables',
+            'SCADA runs the safety functions of a plant, an HMI the control',
+            'An HMI is an older form of SCADA for small machines',
+          ],
           answer: 'SCADA watches many PLCs; an HMI serves one machine',
           why: 'SCADA is the supervisory layer over many controllers and sites.',
         },
         {
           q: 'Someone proposes changing a machine sequence. What is the first question?',
-          options: ['How fast can it be done?', 'Is the PLC code written in ladder or structured text?', 'Can the operators be trained after go-live?', 'What does this step protect?'],
+          options: [
+            'How fast can it be done?',
+            'Is the PLC code written in ladder or structured text?',
+            'Can the operators be trained after go-live?',
+            'What does this step protect?',
+          ],
           answer: 'What does this step protect?',
           why: 'If the step is part of a safety function, changing it needs a risk assessment and validation first.',
+        },
+        {
+          q: 'What does a PLC do in its fast cycle with sensors and motors?',
+          options: [
+            'It reads the inputs and drives the outputs',
+            'It measures the motor speed and stores it',
+            'It shows the machine status to the operator',
+            'It protects people by switching the motors off',
+          ],
+          answer: 'It reads the inputs and drives the outputs',
+          why: 'A PLC is an industrial computer that reads inputs (sensors, buttons) and sets outputs (motors, valves), over and over. Showing is the HMI’s job, protecting people a safety function’s.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Process interlock', 'Protects machine and product'],
+            ['Safety function', 'Protects people and is designed separately'],
+            ['Bypass', 'A sensor or interlock deliberately switched off or bridged'],
+            ['HMI', 'The touchscreen at one machine'],
+          ],
+          why: 'A process interlock protects the machine, a safety function people. A bypass switches one of them off and an HMI is the screen at one machine.',
+        },
+        {
+          q: 'Put the steps of a careful change in order.',
+          kind: 'order',
+          items: ['Back up the program', 'Make the change in test mode', 'Run a shift', 'Measure and compare with the old situation'],
+          why: 'First a backup so you can go back, then test safely, then run for real, and only then measure and compare.',
         },
       ],
       situation: {
@@ -1610,43 +1842,126 @@ export default {
       pre: [
         {
           q: 'On a circuit diagram, in what state are the contacts of a relay drawn?',
-          options: ['At rest: coil off, nothing pressed', 'In the state while the machine is running', 'Closed, so the circuit diagram reads easily', 'Energised: coil on, so you see the action'],
+          options: [
+            'At rest: coil off, nothing pressed',
+            'In the state while the machine is running',
+            'Closed, so the circuit diagram reads easily',
+            'Energised: coil on, so you see the action',
+          ],
           answer: 'At rest: coil off, nothing pressed',
           why: 'Circuit diagrams show contacts de-energised and not actuated, so you can reason from rest to running.',
         },
       ],
-      teach: [
-        'A circuit diagram shows how a circuit works, with symbols from IEC 60617; a wiring diagram shows the physical wires and terminals; a layout shows where devices sit in the cabinet. Contacts are drawn in rest: no power on the coil, nothing pressed.\n\nMost machine schematics split a power circuit (supply, breaker, contactor, overload relay, motor) from a control circuit at 24 V DC or 230 V AC: buttons, coils and PLC inputs and outputs.',
-        'Each device has a reference designation (IEC 81346). The sign tells you the aspect: “=” what it does (function), “+” where it is (location, such as +CAB1), “−” which device it is (product).\n\nCommon letters: −Q1 a contactor, −M1 a motor, −K1 a relay, −F1 a fuse or overload relay, −S1 a push button. Older drawings use other codes, such as K1M for a contactor. The contactor, the heavy switch for the motor, is in Motors, drives and fluid power.',
-        'Contact numbers tell the type. A normally open contact (NO) closes when actuated; its terminals end in 3-4, such as 13-14. A normally closed contact (NC) opens; it ends in 1-2, such as 11-12. A coil is A1-A2; main contacts 1-2, 3-4, 5-6; the overload relay’s NC is 95-96.\n\nUnder each coil a small table, the cross-reference, says on which page and column each of its contacts is drawn: /5.3 is page 5, column 3.',
-        'The classic start–stop circuit: the overload NC 95-96 and the stop button NC in series, then the start button NO, with a NO contact of the contactor itself in parallel. Press start, the coil pulls in, and that own contact keeps it on after you let go: self-holding.\n\nStop is NC on purpose: a broken wire stops the machine. Coils also need enough voltage: IEC 60947 requires a contactor to close anywhere between 85% and 110% of its rated coil voltage; below that, closing is not guaranteed.',
-        'In practice: terminal X1:12 is terminal 12 on strip X1, so the drawing tells an electrician exactly where to measure. You read; a skilled person appointed under NEN 3140 measures (Safety on the floor and in the substation).\n\nThe usual failure is the same as on P&IDs: the cabinet was changed and the schematic in its door pocket was not. A sharp question: is the schematic in this cabinet the as-built revision?',
+      parts: [
+        {
+          id: 'types',
+          title: 'Kinds of diagrams',
+          teach: [
+            'A circuit diagram shows how a circuit works, with symbols from IEC 60617; a wiring diagram shows the physical wires and terminals; a layout shows where devices sit in the cabinet. Contacts are drawn in rest: no power on the coil, nothing pressed.\n\nMost machine schematics split a power circuit (supply, breaker, contactor, overload relay, motor) from a control circuit at 24 V DC or 230 V AC: buttons, coils and PLC inputs and outputs.',
+          ],
+          why: [
+            'A circuit raises three questions: how it works, which wires run where, and where everything sits. Each kind answers one, so you use them side by side. Contacts drawn at rest make the operation easy to follow.',
+          ],
+          simpler: [
+            'Think of an orchestra. The score shows how the piece sounds, the seating plan shows where the musicians sit and the cable list for the microphones shows what hangs on what. In the same way there are different kinds of diagrams for a circuit.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'refs',
+          title: 'Reference designation',
+          teach: [
+            'Each device has a reference designation (IEC 81346). The sign tells you the aspect: “=” what it does (function), “+” where it is (location, such as +CAB1), “−” which device it is (product).\n\nCommon letters: −Q1 a contactor, −M1 a motor, −K1 a relay, −F1 a fuse or overload relay, −S1 a push button. Older drawings use other codes, such as K1M for a contactor.',
+          ],
+          why: [
+            'A code like =PUMP1+CAB1−Q1 says in one line what it does, where it is and what it is. So you find a device in cabinet and schematic without guessing, even on older drawings with other codes.',
+          ],
+          simpler: [
+            'Think of an address. Street, house number and town together say where something is. A reference designation does that for a device in a cabinet: the sign in front says whether you read the function, the place or the device.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'contacts',
+          title: 'Make and break contacts',
+          teach: [
+            'Contact numbers tell the type. A normally open contact (NO) closes when actuated; its terminals end in 3-4, such as 13-14. A normally closed contact (NC) opens; it ends in 1-2, such as 11-12. A coil is A1-A2; main contacts 1-2, 3-4, 5-6; the overload relay’s NC is 95-96.\n\nUnder each coil a small table, the cross-reference, says on which page and column each of its contacts is drawn: /5.3 is page 5, column 3.',
+          ],
+          why: [
+            'The digit after the dash says how a contact reacts: ending in 3-4 it closes when actuated, ending in 1-2 it opens. So you read the behaviour without the symbol, even in a cross-reference.',
+          ],
+          simpler: [
+            'Think of an alarm loop along the windows. While the loop is closed, current flows and it stays quiet. If the wire is cut, the alarm sounds. That is a break contact: closed at rest, open when actuated. A doorbell works the other way round, like a make contact.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'selfhold',
+          title: 'Self-holding',
+          teach: [
+            'The classic start–stop circuit: the overload NC 95-96 and the stop button NC in series, then the start button NO, with a NO contact of the contactor itself in parallel. Press start, the coil pulls in, and that own contact keeps it on after you let go: self-holding.\n\nStop is NC on purpose: a broken wire stops the machine. Coils also need enough voltage: IEC 60947 requires a contactor to close anywhere between 85% and 110% of its rated coil voltage; below that, closing is not guaranteed.',
+          ],
+          why: [
+            'The own contact in parallel with start takes over from the button once the coil pulls in: the coil keeps itself on. Stop is an NC contact, so a broken wire stops the machine instead of leaving it on.',
+          ],
+          simpler: [
+            'Think of a garage door with a remote. You press the button briefly and the door keeps opening, even after you let go, because a switch of its own keeps the motor on. The coil holds itself on in the same way with a contact of its own.',
+          ],
+          ask: ['r2', 'r0', 'c1'],
+        },
+        {
+          id: 'use',
+          title: 'Using the schematic',
+          teach: [
+            'In practice: terminal X1:12 is terminal 12 on strip X1, so the drawing tells an electrician exactly where to measure. You read; a skilled person appointed under NEN 3140 measures (Safety on the floor and in the substation).\n\nThe usual failure is the same as on P&IDs: the cabinet was changed and the schematic in its door pocket was not. A sharp question: is the schematic in this cabinet the as-built revision?',
+          ],
+          why: [
+            'A schematic tells an electrician exactly where to measure, but only if it matches the cabinet. If the cabinet was changed and the schematic was not, you measure in the wrong place.',
+          ],
+          simpler: [
+            'Think of the stickers in a meter cupboard. After a renovation the circuits are wired differently, but the stickers were not replaced. Whoever trusts them switches off the wrong circuit. A schematic that does not match the cabinet is just as dangerous.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Conveyor motor −M1 won’t start. Schematic page 4, control circuit at 24 V DC: −F2 (95-96) → −S0 stop (11-12) → −S1 start (13-14), with −Q1 (13-14) in parallel → coil −Q1 (A1-A2). The electrician measures, with the start button held: 24 V on −S0 terminals 11 and 12, 24 V on −S1 terminal 13, 0 V on terminal 14. The overload relay is not tripped.',
+            ask: 'Where is the fault, and which parts of the chain are fine?',
+            reveal: 'Voltage arrives at −S1 13 but not at 14 while start is held, so the start button’s NO contact does not close: a worn or broken button, or a loose wire on it.\n\nStop and overload are fine: both pass 24 V.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Conveyor motor −M1 won’t start. Schematic page 4, control circuit at 24 V DC: −F2 (95-96) → −S0 stop (11-12) → −S1 start (13-14), with −Q1 (13-14) in parallel → coil −Q1 (A1-A2). The electrician measures, with the start button held: 24 V on −S0 terminals 11 and 12, 24 V on −S1 terminal 13, 0 V on terminal 14. The overload relay is not tripped.',
-        ask: 'Where is the fault, and what is −Q1 13-14 for?',
-        reveal: 'Voltage arrives at −S1 13 but not at 14 while start is held, so the start button’s NO contact does not close: a worn or broken button, or a loose wire on it.\n\n−Q1 13-14 is the contactor’s own NO contact in parallel with start: the self-holding contact that keeps the coil on after the button is released. Stop and overload are fine: both pass 24 V.',
-      },
       said: 'What electricians say: “Twenty-four on thirteen, nothing on fourteen with start held. It’s the button, not the contactor. Check the drawing’s as-built before I swap anything.”',
       recall: [
         {
-          q: 'A 24 V contactor coil measures 19.2 V at its terminals. What percentage of its rated voltage is that, in %?',
-          number: 80,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the measured voltage by the rated coil voltage.',
-          why: '19.2 / 24 = 0.80, so 80%: below the 85% from which IEC 60947 requires a contactor to close, so closing is no longer guaranteed.',
+          q: 'A contactor with a 24 V coil sometimes does not pull in. The electrician measures 19 V at the coil terminals. What is the right conclusion?',
+          options: [
+            'The coil is faulty, because a good coil measures the full 24 V',
+            'This is normal: the contactor needs just half of the coil voltage',
+            'The stop button in the control circuit is open, so the coil is dead',
+            'The coil voltage is too low to guarantee closing: look for the voltage drop in the control circuit',
+          ],
+          answer: 'The coil voltage is too low to guarantee closing: look for the voltage drop in the control circuit',
+          why: 'A contactor needs a minimum coil voltage for enough force against the spring. Below that limit it pulls in unreliably, so 19 V on a 24 V coil is a signal to look for the voltage drop.',
         },
         {
           q: 'An auxiliary contact is numbered 21-22. What type is it?',
-          options: ['Normally open: it closes when actuated', 'A coil connection of the contactor or relay', 'Normally closed: opens when actuated', 'A main power contact for the motor current'],
+          options: [
+            'Normally open: it closes when actuated',
+            'A coil connection of the contactor or relay',
+            'Normally closed: opens when actuated',
+            'A main power contact for the motor current',
+          ],
           answer: 'Normally closed: opens when actuated',
           why: 'Second digits 1-2 mean NC, 3-4 mean NO; the first digit just numbers the contact.',
         },
         {
           q: 'In a start–stop circuit, a NO contact of contactor −Q1 sits in parallel with the start button. What does it do?',
-          options: ['It stops the motor when it overloads', 'It keeps the coil on after start is let go', 'It protects the stop button from wear and arcing', 'It switches the main three-phase power to the motor'],
+          options: [
+            'It stops the motor when it overloads',
+            'It keeps the coil on after start is let go',
+            'It protects the stop button from wear and arcing',
+            'It switches the main three-phase power to the motor',
+          ],
           answer: 'It keeps the coil on after start is let go',
           why: 'That is the self-holding contact: once the coil pulls in, its own contact bridges the start button.',
         },
@@ -1655,6 +1970,49 @@ export default {
           options: ['Where the device is located', 'The type of device it is', 'The function the device serves', 'The terminal the wire lands on'],
           answer: 'Where the device is located',
           why: '“=” is function, “+” is location, “−” is the product, in IEC 81346.',
+        },
+        {
+          q: 'An electrician looks in the cabinet for the real wires and terminals that belong to a fault. Which diagram does the electrician need for that?',
+          options: [
+            'A wiring diagram: it shows the real wires and terminals',
+            'A circuit diagram: it shows with symbols how the wires work together',
+            'A layout: it shows where the terminals and wires sit in the cabinet',
+            'A diagram of the power circuit with the supply cable to the terminals',
+          ],
+          answer: 'A wiring diagram: it shows the real wires and terminals',
+          why: 'Each kind of diagram answers its own question: how it works (circuit diagram), the real wires and terminals (wiring diagram) and the place in the cabinet (layout).',
+        },
+        {
+          q: 'A schematic shows that terminal X1:12 must carry voltage. Who measures that in the cabinet?',
+          options: [
+            'Any engineer who can read the schematic',
+            'The machine operator, because they know the cabinet best',
+            'A skilled person appointed for it, under NEN 3140',
+            'The supplier of the schematic, from their office',
+          ],
+          answer: 'A skilled person appointed for it, under NEN 3140',
+          why: 'Measuring in a live cabinet can cause an electrical accident. Whoever reads the schematic knows where to measure, but does not measure for that reason: an appointed skilled person does.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each designation to the device.',
+          kind: 'match',
+          pairs: [
+            ['−Q1', 'Contactor'],
+            ['−M1', 'Motor'],
+            ['−K1', 'Relay'],
+            ['−S1', 'Push button'],
+          ],
+          why: 'Common letters: Q for the contactor, M for the motor, K for a relay and S for a push button.',
+        },
+        {
+          q: 'Complete the sentence.',
+          kind: 'gap',
+          text: 'Stop is deliberately an ___ contact: a broken wire stops the machine.',
+          accept: ['NC'],
+          choices: ['NC', 'NO', 'coil', 'main'],
+          why: 'A normally closed contact is closed at rest, so a broken wire acts like a pressed stop button.',
         },
       ],
       situation: {
@@ -1684,51 +2042,174 @@ export default {
       pre: [
         {
           q: 'Why do designers often use three transmitters with 2oo3 voting (two out of three must agree) for one trip?',
-          options: ['To make the trip act a lot faster on demand', 'Because the law requires three transmitters per trip', 'Fewer false trips, still safe if one fails', 'To save on the yearly proof testing of the trip'],
+          options: [
+            'To make the trip act a lot faster on demand',
+            'Because the law requires three transmitters per trip',
+            'Fewer false trips, still safe if one fails',
+            'To save on the yearly proof testing of the trip',
+          ],
           answer: 'Fewer false trips, still safe if one fails',
           why: 'One faulty transmitter can neither cause a trip on its own nor block a real one.',
         },
       ],
-      teach: [
-        'A process plant protects in layers: basic control (the DCS loops), alarms with an operator who responds, the safety instrumented system (SIS) with its own sensors, logic and valves, then mechanical relief such as a PSV.\n\nIEC 61511 is the standard for the SIS in process plants. On the P&ID its instruments often have their own tag series or marking; the legend sheet tells you which.',
-        'Each safety instrumented function (SIF) is sensor, logic and final element: LSHH 102 sees high-high level, the logic closes XV 103. Its SIL (safety integrity level) follows from the risk reduction needed; for rarely demanded functions: SIL 1 a factor 10 to 100, SIL 2 100 to 1,000, SIL 3 1,000 to 10,000.\n\nThe factor is 1/PFD, the average probability of failure on demand. A HAZOP (a structured what-if review) finds hazards; a LOPA (layer of protection analysis) sets the target. A SIF usually has its own sensor.',
-        'The cause and effect matrix (C&E) shows all trips on one sheet. Rows are causes, the trip initiators such as LSHH 102 or PSHH 205; columns are effects, such as close XV 103 or stop P-101. An X where they cross means that cause triggers that effect.\n\nRead a row to see everything one trip does; read a column to see everything that stops one pump.',
-        'Fail-safe: trip valves are drawn with a fail position, FC (fail closed), FO (fail open) or FL (fail last), per ISA 5.1. Trips usually work de-energise-to-trip, so a power or air failure also drives the valve to safe.\n\nA proof test is the periodic test that a SIF really works, for example yearly, with the sensor driven to its trip point and the valve seen to move. Any bypass during the test is logged and removed.',
-        'Failure modes: a trip bypassed for start-up and forgotten; false trips that teach operators to bypass; a trip setpoint changed in the DCS without review; a C&E matrix not updated after a change, so it no longer matches the logic.\n\nThe bypass register from the PLC lesson applies here twice over. A sharp question: which trips are bypassed right now, since when, and is the C&E matrix as-built?',
+      parts: [
+        {
+          id: 'layers',
+          title: 'Layers of protection',
+          teach: [
+            'A process plant protects in layers: basic control (the DCS loops), alarms with an operator who responds, the safety instrumented system (SIS) with its own sensors, logic and valves, then mechanical relief such as a PSV.\n\nIEC 61511 is the standard for the SIS in process plants. On the P&ID its instruments often have their own tag series or marking; the legend sheet tells you which.',
+          ],
+          why: [
+            'A layer can fail, so a plant protects itself in layers that work independently. A failing control loop or an operator who is too late does not become an accident right away.',
+          ],
+          simpler: [
+            'Think of a castle with a moat, a wall and a tower. If the moat fails, the wall still holds. A plant protects itself in layers in the same way: control, alarm with an operator, a safety system and then a safety valve.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'sif',
+          title: 'Sensor, logic, final element',
+          teach: [
+            'Each safety instrumented function (SIF) is sensor, logic and final element: LSHH 102 sees high-high level, the logic closes XV 103. Its SIL (safety integrity level) follows from the risk reduction needed; for rarely demanded functions: SIL 1 is a factor 10 to 100, each higher level a factor 10 more.\n\nThe factor is 1/PFD, the average probability of failure on demand. A HAZOP (a structured what-if review) finds hazards; a LOPA (layer of protection analysis) sets the target. A SIF usually has its own sensor.',
+          ],
+          why: [
+            'A trip is a chain of sensor, logic and valve, and as strong as its weakest link. That is why the whole chain gets a SIL: the failure probability of the sum, not of the valve alone.',
+          ],
+          simpler: [
+            'Think of a sprinkler head with a small glass bulb. The bulb feels the heat, bursts and the water flows. Sensing, deciding and acting all sit in the small thing itself. In a safety function they are a sensor, a logic and a valve.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'ce',
+          title: 'The cause and effect matrix',
+          teach: [
+            'The cause and effect matrix (C&E) shows all trips on one sheet. Rows are causes, the trip initiators such as LSHH 102 or PSHH 205; columns are effects, such as close XV 103 or stop P-101. An X where they cross means that cause triggers that effect.\n\nRead a row to see everything one trip does; read a column to see everything that stops one pump.',
+          ],
+          why: [
+            'A trip with many causes and effects cannot be overseen in text. The matrix puts them in rows and columns, so you see what one cause stops or what makes one pump stop.',
+          ],
+          simpler: [
+            'Think of a school timetable. The rows hold the classes and the columns the lessons. A cross says where something coincides. An X in a matrix likewise says which cause has which effect.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'failsafe',
+          title: 'Fail-safe and proof test',
+          teach: [
+            'Fail-safe: trip valves are drawn with a fail position, FC (fail closed), FO (fail open) or FL (fail last), per ISA 5.1. Trips usually work de-energise-to-trip, so a power or air failure also drives the valve to safe.\n\nA proof test is the periodic test that a SIF really works, for example yearly, with the sensor driven to its trip point and the valve seen to move. Any bypass during the test is logged and removed.',
+          ],
+          why: [
+            'A trip must work when everything fails, so a loss of power or air must drive to the same state as a trip. That is why a spring pushes the valve to safe and you trip by removing the signal.',
+          ],
+          simpler: [
+            'Think of the brake of a lift. A spring presses the brake shut and only power holds it open. If the power fails, the lift stays put. A trip valve likewise falls to the safe position on loss of air or signal.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'failure',
+          title: 'How trips fail',
+          teach: [
+            'Failure modes: a trip bypassed for start-up and forgotten; false trips that teach operators to bypass; a trip setpoint changed in the DCS without review; a C&E matrix not updated after a change, so it no longer matches the logic.\n\nA bypass is extra dangerous here, because it switches a trip off. A sharp question: which trips are bypassed right now, since when, and is the C&E matrix as-built?',
+          ],
+          why: [
+            'A trip rarely fails through technology, more often through what changes around it: a bypass, a trip setpoint or a matrix that was not updated. That is why every change goes through a review and the drawing stays as-built.',
+          ],
+          simpler: [
+            'Think of a warning light in a car with a piece of tape on it because it stays on. The problem is not gone, only no longer visible. It is the same with a bypassed trip that nobody tracks any more.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Tank T-101’s overfill trip LSHH 102 is a single level switch. Last year it tripped 6 times, all false: the switch was fouled. Each false trip stops the plant for 3 hours at 12 tonnes per hour: 216 tonnes of lost output in all. The team proposes three level transmitters with 2oo3 voting.',
+            ask: 'Does 2oo3 solve this problem, and does it make the trip weaker?',
+            reveal: 'It solves it and does not make the trip weaker: one fouled transmitter no longer stops the plant, and if one fails dangerously the other two still trip.\n\nThe 216 tonnes of false downtime go away. The change itself is still a change to a trip, though, and needs care.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Tank T-101’s overfill trip LSHH 102 is a single level switch. Last year it tripped 6 times, all false: the switch was fouled. Each false trip stops the plant for 3 hours at 12 tonnes per hour. The team proposes three level transmitters with 2oo3 voting.',
-        ask: 'What did the false trips cost in lost output, what does 2oo3 change, and what must happen before the change?',
-        reveal: 'Lost output: 6 trips × 3 h × 12 t/h = 216 tonnes a year.\n\n2oo3: one fouled transmitter no longer trips the plant, and if one fails dangerously the other two still trip. Before the change: an MOC (management of change) review, the SIL verification recalculated, the P&ID, C&E matrix and proof test procedure updated, and the trip tested before start-up.',
-      },
       said: 'What engineers say: “That high-high has tripped us six times for nothing. Fine, go two-out-of-three, but it goes through MOC and the C&E gets updated the same day.”',
       recall: [
         {
-          q: 'A safety function has a probability of failure on demand (PFD) of 0.004. What is its risk reduction factor, 1 / PFD?',
-          number: 250,
-          tolerance: 0.5,
-          unit: '',
-          hint: 'Divide one by the probability of failure on demand.',
-          why: '1 / 0.004 = 250, which falls in the SIL 2 band (100 to 1,000).',
+          q: 'A safety function must go from SIL 1 to SIL 2. What does that mean for the risk the function must remove?',
+          options: [
+            'The function must remove the risk faster: the response time gets shorter',
+            'The operator gets more time to limit the risk before the function acts',
+            'The function gets an extra valve, because it then needs two valves',
+            'The risk the function must remove becomes a factor 10 larger, so the probability of failure on demand must be smaller',
+          ],
+          answer: 'The risk the function must remove becomes a factor 10 larger, so the probability of failure on demand must be smaller',
+          why: 'The SIL follows from the risk reduction needed: 1 divided by the probability of failure on demand. A higher SIL therefore needs a smaller failure probability, for example with better sensors, extra redundancy or more testing.',
         },
         {
           q: 'The team wants to replace the single level switch of a trip with three transmitters on 2oo3 voting. What must happen before the change goes live?',
-          options: ['An MOC review, with the SIL, P&ID, C&E matrix and proof test updated', 'A note to the operators, since a safer trip needs no review', 'The P&ID is redrawn, and the C&E matrix is left for the next HAZOP', 'The old switch is bypassed in the DCS until the new ones are proven'],
+          options: [
+            'An MOC review, with the SIL, P&ID, C&E matrix and proof test updated',
+            'A note to the operators, since a safer trip needs no review',
+            'The P&ID is redrawn, and the C&E matrix is left for the next HAZOP',
+            'The old switch is bypassed in the DCS until the new ones are proven',
+          ],
           answer: 'An MOC review, with the SIL, P&ID, C&E matrix and proof test updated',
           why: 'A change to a trip goes through management of change: the SIL verification is recalculated, the P&ID, C&E matrix and proof test procedure are updated, and the trip is tested before start-up. A forgotten bypass is a failure mode, not a step.',
         },
         {
           q: 'In a cause and effect matrix, there is an X where row PSHH 205 meets column “stop P-101”. What does it mean?',
-          options: ['P-101 trips PSHH 205 when it stops', 'When PSHH 205 trips, P-101 stops', 'PSHH 205 is bypassed during start-up', 'P-101 has no trip of its own'],
+          options: [
+            'P-101 trips PSHH 205 when it stops',
+            'When PSHH 205 trips, P-101 stops',
+            'PSHH 205 is bypassed during start-up',
+            'P-101 has no trip of its own',
+          ],
           answer: 'When PSHH 205 trips, P-101 stops',
           why: 'Rows are causes, columns are effects; the X links them.',
         },
         {
           q: 'A trip valve on the P&ID is marked FC. What happens when it loses air or signal?',
-          options: ['It stays where it was', 'It opens, because a trip valve must relieve pressure', 'It closes', 'It opens or closes, depending on the last signal from the DCS'],
+          options: [
+            'It stays where it was',
+            'It opens, because a trip valve must relieve pressure',
+            'It closes',
+            'It opens or closes, depending on the last signal from the DCS',
+          ],
           answer: 'It closes',
           why: 'FC means fail closed: on loss of air or signal the spring drives it shut.',
+        },
+        {
+          q: 'An operator does not respond to a high-level alarm. Which layer steps in next?',
+          options: [
+            'The basic control in the DCS steps in again',
+            'The safety instrumented system with its own sensors, logic and valve',
+            'The safety valve (PSV) as mechanical relief',
+            'A second alarm for another operator',
+          ],
+          answer: 'The safety instrumented system with its own sensors, logic and valve',
+          why: 'The layers step in in order: control, alarm with an operator, the SIS, then mechanical relief. The SIS is the first layer that does not depend on a person.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the layers of protection in the order they step in, from first to last.',
+          kind: 'order',
+          items: [
+            'Basic control (the DCS loops)',
+            'Alarm with an operator who responds',
+            'Safety instrumented system (SIS)',
+            'Mechanical relief, such as a safety valve',
+          ],
+          why: 'First the DCS controls, then the alarm comes, then the SIS steps in and last the mechanics relieve.',
+        },
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['SIF', 'A protection function of sensor, logic and final element'],
+            ['HAZOP', 'A structured what-if review that finds hazards'],
+            ['LOPA', 'Sets how much risk reduction is needed'],
+            ['PFD', 'The average probability of failure on demand'],
+          ],
+          why: 'A SIF is the chain sensor-logic-final element. HAZOP finds hazards, LOPA sets the target and PFD is the failure probability on demand.',
         },
       ],
       situation: {
