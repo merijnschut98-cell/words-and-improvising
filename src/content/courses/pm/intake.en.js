@@ -907,54 +907,187 @@ export default {
     {
       id: 'pm.intake.stakeholders',
       gist: 'Map four roles: sponsor, process owner, users and blockers; whoever can make you fail is rarely on the org chart.',
-      pictures: [{ id: 'pm.intake.stakeholders.grid', after: 1, alt: 'Grid of influence and interest: high on both involve weekly, high influence and low interest keep satisfied, low influence and high interest keep informed, low on both watch.' }],
       title: 'Who decides, who can stop it',
       pre: [
         {
           kind: 'best',
           q: 'A shift lead does not free up operators for the workshops and says: “interesting, let’s discuss it in the MT.” Which role fits best with what he is doing now?',
-          options: ['Sponsor, because he decides about the people on his shift and how they use their time', 'Process owner, because he runs the process with his shift', 'User, because his work changes through the project', 'Blocker, because he can slow the project without saying no'],
+          options: [
+            'Sponsor, because he decides about the people on his shift and how they use their time',
+            'Process owner, because he runs the process with his shift',
+            'User, because his work changes through the project',
+            'Blocker, because he can slow the project without saying no',
+          ],
           answer: 'Blocker, because he can slow the project without saying no',
           close: 'User, because his work changes through the project',
           why: 'What he does holds the project up: that is blocker behaviour, and resistance rarely sounds like “no”. User is also true (his work changes) and fits better if the question were whose daily work changes; one person can hold two roles.',
         },
       ],
-      teach: [
-        'A stakeholder is anyone who affects the project or is affected by it. Four roles matter most.\n\nSponsor: owns the budget and the result, and can decide. Process owner: the manager who runs the process and has to live with the change. Users: the operators, planners or technicians whose daily work changes.\n\nBlockers: anyone whose interest, power or time is affected, often IT, the works council (elected staff with a legal say in big changes) or a shift lead with 20 years of service. One person can hold two roles.',
-        'A stakeholder map has two axes: influence (can they stop or speed it up?) and interest (does it change their work?). It is usually credited to Mendelow (1981, often cited as 1991).\n\nHigh on both: involve weekly. High influence, low interest: keep satisfied, with short updates in their terms. Low influence, high interest: keep informed and use them in the work, they know the details. Low on both: keep an eye on.\n\nDraw it on paper in 15 minutes after the intake and update it monthly.',
-        'Ask straight out: “Who decides whether this goes ahead?”, “Who could stop it, even without saying so?” and “Who has been through a project like this before?”\n\nPeople often answer the second with a laugh and a name. Write that name down. That person gets a one-on-one with you this week.\n\nIn the Netherlands, check early whether the works council must be involved. Under the Works Councils Act (WOR, art. 27), changes to working-time rules such as shift patterns need its consent; skipping it can stop a project for months.',
-        'Resistance rarely sounds like “no”. It looks like missed meetings, people who aren’t freed up, or “interesting, let’s discuss it in the MT” (the management team).\n\nDon’t escalate first. Escalation means taking a blocked issue to someone higher up who can decide. Go and ask first: “What would this need to look like to work for your team?” Escalate to the sponsor only when a decision is truly blocked, and tell the person beforehand that you’re doing it.\n\nYou draw the map in Define and keep it current to Control.',
-        'A typical failure: the map holds only names from the org chart (the diagram of who reports to whom). The real power often sits with a planner everyone asks for advice, or the union rep.\n\nExperts argue whether to show the map to the client. Many keep a neutral version for the team and their own notes private: “low support” on a slide the person may see does damage. A sharp question for the sponsor: “Whose support do we need that we don’t have yet?”',
+      parts: [
+        {
+          id: 'roles',
+          title: 'Four roles in a project',
+          teach: [
+            'Say a grid operator wants to speed up connections. Who counts? A stakeholder is anyone who has influence on the project, or is burdened or helped by it. Four roles count most.',
+            'Sponsor: owns the budget and the result, and can decide. Process owner: the manager who runs the process and has to live with the change. Users: the operators, planners or technicians whose work changes. Blockers: anyone whose interest, power or time is affected, often IT, the works council (OR) or a shift leader with twenty years of service. One person can hold two roles.',
+          ],
+          why: [
+            'A project changes the work of people who did not ask for it. Whoever touches that work or decides on it determines whether the change sticks, so you need to know them before you start.',
+            'Each role can make the project succeed or stall in a different way: through money, daily work, use or silence. By naming them you see who you are missing.',
+          ],
+          simpler: [
+            'Think of a home renovation. The owner pays, the builder builds, the neighbours get the noise and the council gives the permit. Whoever has a role can help or delay, so you want to know them all.',
+            'Think of a party: who pays, who cooks, who comes and the neighbours who can complain. Each can make the party work or spoil it, in their own way. The four roles in a project are like that.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'map',
+          title: 'The stakeholder map',
+          teach: [
+            'A stakeholder map helps you choose how to deal with whom. It has two axes: influence (can they stop or speed up the project?) and interest (does their work change?). The idea is usually credited to Aubrey Mendelow.',
+            'High on both: involve weekly. High influence, low interest: keep satisfied, with short updates in their terms. Low influence, high interest: keep informed and let them take part, they know the details. Low on both: keep an eye on them.\n\nDraw it on paper in a quarter of an hour after the intake and update it every month.',
+          ],
+          why: [
+            'You have little time and attention and cannot give everyone the same. Two questions, what someone can do and how hard it hits him, sort people fast on what they need from you.',
+            'Whoever can do a lot and has little to win does not want surprises. Whoever has a lot to win and can do little needs explanation and a voice. That is why the approach differs per box.',
+          ],
+          simpler: [
+            'Think of a school. The head can decide a lot, but the playground barely touches him. The caretaker decides little, but the playground touches him every day. With the first you talk briefly and often, with the second about the details.',
+            'Think of how you divide your time over friends. Someone who needs a lot from you, you call often. Another you let hear from you now and then. The map does the same: whom you talk to when depends on what he can do and what it does to him.',
+          ],
+          pictures: [
+            {
+              id: 'pm.intake.stakeholders.grid',
+              alt: 'Grid of influence and interest: high on both involve weekly, high influence and low interest keep satisfied, low influence and high interest keep informed, low on both watch.',
+            },
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a grid operator: a project to shorten connection lead times (the weeks from request to working connection) for small business customers. Sponsor: director of customer connections. Process owner: head of work preparation (the team that gets permits, materials and crews ready before a job). Users: 12 work planners and 40 field technicians.\n\nInfluential and quiet: the IT owner of the planning system and the regional team leads who assign crews. Your map puts the team leads at high influence and high interest, yet nobody invited them. You book three one-on-ones in week one.\n\nOne lead tells you crews get pulled to fault repairs 30% of the time. That becomes key data.',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'ask',
+          title: 'Who you are still missing',
+          teach: [
+            'Just ask: “Who decides whether this goes ahead?”, “Who can hold it back, even without saying so out loud?” and “Who has been through a project like this before?”\n\nOn the second question you often get a smile and a name. Write that name down and talk to that person one to one this week.',
+            'Check early whether the works council (OR) must be involved. Under the Works Councils Act the OR has a right of consent on a change of working hours, such as shift rosters: without its yes the decision may not go ahead. Skip that and a project can stall for months. Ask HR.',
+          ],
+          why: [
+            'People with power rarely show out loud that they doubt. A direct question lets them name the person they otherwise keep to themselves, and the smile gives away that the question hit home.',
+            'A decision without the OR’s yes can be reversed, and that often shows only when it has already been carried out. Then you start again, with an OR that feels bypassed.',
+          ],
+          simpler: [
+            'Think of a host who asks who is allergic to nuts. Whoever does not say it out loud now only has to name someone. A direct question is easier to answer than waiting until someone tells you.',
+            'Think of a neighbour who has to sign for a new fence: without his signature it is not allowed. If you ask only once the planks are up, everything has to come down. The OR’s yes works the same way.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'resist',
+          title: 'Recognising and discussing resistance',
+          teach: [
+            'Resistance rarely sounds like “no”. It looks like missed meetings, people who are not freed up, or “interesting, let us discuss it in the MT” (the management team).',
+            'Do not escalate as a first step. Escalation means bringing a stuck point to someone higher who can decide. First go to the person and ask: “What would this have to look like to work for your team?” Escalate to the sponsor only when a decision is really stuck, and tell the person beforehand.\n\nIn Define, the first step of DMAIC, you make the map; until Control, the last, you keep it up.',
+          ],
+          why: [
+            'Whoever says no gets a fight and loses something. Whoever says “interesting” or has no time keeps the peace and holds the project back without anyone being to blame.',
+            'Whoever is reported over his head feels overruled and starts to resist. By asking first you give him a chance to steer, and then escalating is rarely needed.',
+          ],
+          simpler: [
+            'Think of a colleague who says “let us talk about it later” and never comes back. He never says no, but nothing happens either. That is what resistance sounds like: friendly, postponing and hard to pin down.',
+            'Think of a child who will not eat. If the parent goes straight to the big boss, the child turns stubborn. If he first asks what is wrong with the food, a solution often turns up. Talk first, seek help after.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'blind',
+          title: 'The org chart lies a little',
+          teach: [
+            'A well-known trap: the map only holds names from the org chart (the diagram of who reports to whom). The real power often sits with a planner whom everyone asks for advice, or with the union rep.',
+            'Experts differ on whether to show the map to the client. Many keep a neutral version for the team and their own notes private: “little support” on a slide someone sees does damage. A sharp question to the sponsor: “Whose support do we need that we do not have yet?”',
+          ],
+          why: [
+            'An org chart shows who is formally above whom, not who trusts whom. People ask advice from whoever knows and whom they like, and those are rarely the bosses.',
+            'A judgement about people on paper can reach them, and then the trust is gone. With a neutral version you can work without anyone feeling labelled as an obstacle.',
+          ],
+          simpler: [
+            'Think of an office where the printer breaks down. The manager does not fix it but the colleague who knows everything. Whoever wants a plan to succeed must know that colleague, even if he is not at the top of the chart.',
+            'Think of a note about a colleague that appears on a screen by accident. The damage is bigger than what it said. Keep your notes about people to yourself and show the team only a neutral map.',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a grid operator: a project to shorten connection lead times (the weeks from request to working connection) for small business customers. Sponsor: director of customer connections. Process owner: head of work preparation (the team that gets permits, materials and crews ready before a job). Users: 12 work planners and 40 field technicians.\n\nInfluential and quiet: the IT owner of the planning system and the regional team leads who assign crews. Your map puts the team leads at high influence and high interest, yet nobody invited them. You book three one-on-ones in week one.\n\nOne lead tells you crews get pulled to fault repairs 30% of the time. That becomes key data.',
-      },
       said: 'What you hear in projects: “Interesting, let’s put it on the MT agenda.” Often that means: not now, and maybe never.',
       recall: [
         {
           q: 'At a grid operator the project has to shorten connection lead times. Which of these people is the sponsor?',
-          options: ['The head of work preparation, who runs the process daily and has to live with the change', 'The planner who first raised the project with management', 'The technicians’ team lead, who feels the most trouble in practice', 'The director of customer connections, who owns the budget and the result and can decide'],
+          options: [
+            'The head of work preparation, who runs the process daily and has to live with the change',
+            'The planner who first raised the project with management',
+            'The technicians’ team lead, who feels the most trouble in practice',
+            'The director of customer connections, who owns the budget and the result and can decide',
+          ],
           answer: 'The director of customer connections, who owns the budget and the result and can decide',
           why: 'The sponsor owns the budget and the result and can decide. The head of work preparation is the process owner; whoever raised the idea or feels most trouble is not the sponsor for that reason.',
         },
         {
           q: 'The IT owner of the planning system can slow the project, but his own work hardly changes. How do you involve him according to the stakeholder map?',
-          options: ['Have him join the work sessions weekly', 'Keep him satisfied with short updates in his own terms', 'Keep him informed and let him take part in the details', 'Keep an eye on him and respond when he asks something himself'],
+          options: [
+            'Have him join the work sessions weekly',
+            'Keep him satisfied with short updates in his own terms',
+            'Keep him informed and let him take part in the details',
+            'Keep an eye on him and respond when he asks something himself',
+          ],
           answer: 'Keep him satisfied with short updates in his own terms',
           why: 'High influence and low interest: keep satisfied, with short updates in his terms. Weekly involvement is for high on both; informing and joining in is for low influence and high interest.',
         },
         {
           q: 'A shift lead keeps not freeing up operators for the workshops. What is your first step?',
-          options: ['Ask the sponsor to correct him and free up his shift', 'Hold the workshops with operators from other shifts', 'Ask him what it would need to look like to work for his shift', 'Send his shift an extra invitation with the sponsor’s name on it'],
+          options: [
+            'Ask the sponsor to correct him and free up his shift',
+            'Hold the workshops with operators from other shifts',
+            'Ask him what it would need to look like to work for his shift',
+            'Send his shift an extra invitation with the sponsor’s name on it',
+          ],
           answer: 'Ask him what it would need to look like to work for his shift',
           why: 'Escalating is not the first step: go and ask first what it would take to make it work for his team. Only for a truly blocked decision do you go to the sponsor, and then you tell him beforehand.',
         },
         {
           q: 'After the intake your stakeholder map holds only names from the org chart. Which question gets you the missing blockers fastest?',
-          options: ['“Who can stop this, even without saying so out loud?”', '“Who has the highest position in the org chart?”', '“Who approved this project in the budget?”', '“Who would most like to support this project?”'],
+          options: [
+            '“Who can stop this, even without saying so out loud?”',
+            '“Who has the highest position in the org chart?”',
+            '“Who approved this project in the budget?”',
+            '“Who would most like to support this project?”',
+          ],
           answer: '“Who can stop this, even without saying so out loud?”',
           why: 'The real power often is not on the org chart: asking who can stop it often earns a smile and a name, which you speak to this week. The other questions return the names you already know.',
+        },
+        {
+          q: 'Match each role in a project to what that role means.',
+          kind: 'match',
+          pairs: [
+            ['Sponsor', 'Owns the budget and the result, can decide'],
+            ['Process owner', 'Runs the process and has to live with the change'],
+            ['Users', 'People whose work changes'],
+            ['Blockers', 'People whose interest, power or time is affected'],
+          ],
+          why: 'Each role has its own stake in the project. The sponsor decides, the process owner lives with it, users feel it in their work and blockers can stall it.',
+        },
+        {
+          q: 'You make the stakeholder map for a project that changes the planning. Whom do you also put on it, even though he is not high on the org chart? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The director of the department that pays for the project',
+            'The planner whom colleagues often ask for advice',
+            'The intern of the planning team',
+            'The union representative of the shift',
+          ],
+          answers: ['The planner whom colleagues often ask for advice', 'The union representative of the shift'],
+          why: 'Real influence often sits with those whom others ask for advice or who speak for them. The director is already on the org chart and the intern has little influence.',
         },
       ],
       situation: {
@@ -981,12 +1114,30 @@ export default {
       },
       sayIt: 'Explain to a client’s project lead in 60 seconds why you want to talk to the team leads before the kick-off, the first meeting where the project officially starts.',
       terms: [
-        { term: 'Stakeholder', def: 'Anyone who affects the project or is affected by it.' },
-        { term: 'Sponsor', def: 'Owns the budget and the result and can make decisions.' },
-        { term: 'Process owner', def: 'The manager who runs the process day to day and lives with the change.' },
-        { term: 'Stakeholder map', def: 'Everyone involved placed on influence and interest, to decide how to engage each.' },
-        { term: 'Blocker', def: 'Someone who can slow or stop the project, often without saying no.' },
-        { term: 'Escalation', def: 'Taking a blocked decision to someone higher up who can make it, openly and as a last step.' },
+        {
+          term: 'Stakeholder',
+          def: 'Anyone who affects the project or is affected by it.',
+        },
+        {
+          term: 'Sponsor',
+          def: 'Owns the budget and the result and can make decisions.',
+        },
+        {
+          term: 'Process owner',
+          def: 'The manager who runs the process day to day and lives with the change.',
+        },
+        {
+          term: 'Stakeholder map',
+          def: 'Everyone involved placed on influence and interest, to decide how to engage each.',
+        },
+        {
+          term: 'Blocker',
+          def: 'Someone who can slow or stop the project, often without saying no.',
+        },
+        {
+          term: 'Escalation',
+          def: 'Taking a blocked decision to someone higher up who can make it, openly and as a last step.',
+        },
       ],
     },
     {
@@ -996,33 +1147,128 @@ export default {
       pre: [
         {
           q: 'You have spent a week at a pump assembly plant. What builds trust with the operators fastest?',
-          options: ['A clear presentation of the project plan and the timeline to the shifts together', 'Fixing a nuisance they named themselves, such as a missing wrench', 'A kick-off by the plant manager with the goals on one slide', 'Presenting the baseline and the roles to the team leads'],
+          options: [
+            'A clear presentation of the project plan and the timeline to the shifts together',
+            'Fixing a nuisance they named themselves, such as a missing wrench',
+            'A kick-off by the plant manager with the goals on one slide',
+            'Presenting the baseline and the roles to the team leads',
+          ],
           answer: 'Fixing a nuisance they named themselves, such as a missing wrench',
           why: 'A quick win that comes from the people themselves shows you do what you say. Plans, kick-offs and benchmarks are useful, but they fix nothing the operators feel daily.',
         },
       ],
-      teach: [
-        'Quick wins and foundations, in parallel. A quick win is a small, visible fix that comes from the people themselves: a missing tool, a printer that jams every shift. Foundations are the slower groundwork: the data collection plan for the baseline (you measure the baseline itself in the Measure phase), clear roles, a meeting rhythm.\n\nQuick wins alone turn into a show. Foundations alone and people see nothing for six weeks and lose interest. A rough balance: one or two quick wins in each of the first four weeks.',
-        'The kick-off is the meeting where the project officially starts: goal, scope, roles, first steps. Keep it short, about an hour, and let the sponsor say why it matters, in his own words.\n\nTrust comes after that, from doing what you said. Write down every promise, however small (“I’ll check that with IT”), and come back within the week, even if the answer is “no, and here’s why”.',
-        'Spend the first two weeks mostly on the floor or with the crews, not in the meeting room. Ask before you suggest. Stand at the line during a changeover; ride along with a field crew for a day.\n\nWhat you see there beats any report: the operator walking 40 metres for a tool, the planner phoning three people for one answer. Write down times and counts, not just impressions.',
-        'Set the rhythm early: fixed meetings with a fixed agenda. A weekly 30-minute check with the process owner, a short team stand-up (15 minutes, standing, what’s done and what’s stuck), and a monthly steering group: the meeting where the sponsor checks progress and takes decisions.\n\nFixed day, fixed time, fixed agenda: progress against the goal, what’s blocked, which decisions are needed. A rhythm makes problems visible in week three instead of month four.',
-        'Resistance in weeks 1 to 4 sounds like “we tried this in 2019” or “you don’t know our process”. Both are often true.\n\nAnswer: “You’re right, I don’t know it the way you do. What went wrong in 2019?” That history tells you what to avoid.\n\nA common failure: the consultant chases so many quick wins that the baseline never gets measured. A sharp check at week 4: “Do we know the starting number yet?”',
+      parts: [
+        {
+          id: 'twotracks',
+          title: 'Quick wins and foundation',
+          teach: [
+            'Start with two tracks at once. A quick win is a small, visible improvement that comes from the people themselves: a missing tool, a printer that jams every shift. Foundations are the slower groundwork: the data collection plan for the baseline (you measure the baseline itself in the Measure phase), clear roles, a fixed meeting rhythm.',
+            'Only quick wins becomes a show: without a baseline, the starting number you compare against later, nothing stays and you cannot show it worked. Only foundation, and people see nothing for six weeks and drop out. Rough ratio: one or two quick wins in each of the first four weeks.',
+          ],
+          why: [
+            'A quick win shows the project is doing something, a foundation makes sure it keeps working. People believe what they see, but what you do not record disappears again.',
+            'Visible gains hold the support while the slow work shows nothing yet. Without that groundwork nobody can later point at what the project changed.',
+          ],
+          simpler: [
+            'Think of laying out a garden. Planting a few flowers shows something at once. Improving and watering the soil takes longer but makes sure it keeps growing. A quick win is the flower, the foundation is the soil.',
+            'Think of losing weight. A crash diet alone gives quick results and then they are gone again. A long plan without one visible success makes you quit. You want both: a short win and a habit that lasts.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'kickoff',
+          title: 'The kick-off and trust',
+          teach: [
+            'The kick-off is the meeting that officially starts the project: goal, scope (what is and is not part of the project), roles, first steps. Keep it short, about an hour, and let the sponsor say in his own words why it matters.',
+            'Trust comes after that, from doing what you say. Write down every commitment, however small (“I will check that with IT”), and come back to it within a week, even if the answer is “no, and this is why”.',
+          ],
+          why: [
+            'The team believes the sponsor because he decides and pays. If he says himself why the project matters, that is stronger than what you tell them. A short meeting keeps that message sharp.',
+            'Trust grows from a long row of small promises that were kept. One forgotten commitment is enough to make it wobble, because the other does not know what else you forget.',
+          ],
+          simpler: [
+            'Think of the start signal of a match. The referee says briefly what will happen and the captain says why it matters. Then the game begins. A long speech before kick-off takes the tension out.',
+            'Think of a neighbour who promised to look at your sink. If he does it, even when the answer is “I cannot fix this”, you trust him. A small promised step, kept, weighs more than a big promise.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'floor',
+          title: 'Look at the floor first',
+          teach: [
+            'Spend the first two weeks mostly on the floor or with the shifts, not in the meeting room. Ask before you propose anything. Stand at the line during a changeover; ride along for a day with a team of technicians.',
+            'What you see there beats any report: the operator who walks 40 metres for a tool, the planner who calls three people for one answer. Write down times and counts, not just impressions. That also lets you work out what a small problem costs per year: minutes per day times days per year, divided by 60, is hours.',
+          ],
+          why: [
+            'A report leaves out what people do by habit and no longer see: detours, waiting, workarounds. On the floor you see it happen, and people see that you want to know.',
+            'A number is hard to ignore, an impression is not. Times and counts also show how often something happens, which makes a small problem that returns every day big.',
+          ],
+          simpler: [
+            'Think of a restaurant critic who does not read the menu but walks through the kitchen. He sees what really happens and the cooks see that he wants to know. A day on the floor works like that.',
+            'Think of a dripping tap. One drop is nothing, but whoever counts the drops per hour soon arrives at a bucket per week. A number makes a small recurring problem look big.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Week 1 at a pump assembly plant. You spend two days on the line and one with planning.\n\nOperators mention that the torque wrench (a wrench that tightens bolts to an exact force) is missing on second shift, costing about 20 minutes a shift. You raise it with the team lead; a second wrench arrives Wednesday for 400 euros. Meanwhile you set up a two-week stop log for the baseline and agree Tuesday 9:00 as the weekly check with the production manager.\n\nBy week 3 operators bring you problems without being asked. That’s your signal the trust is there.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'rhythm',
+          title: 'The meeting rhythm',
+          teach: [
+            'Set the meeting rhythm early: fixed meetings with a fixed agenda. A weekly 30-minute check with the process owner (the manager who runs the process), a short stand-up with the team (a quarter of an hour, standing: what is done, what is stuck), and a monthly steering group: the meeting where the sponsor checks progress and takes decisions.',
+            'Fixed day, fixed time, fixed agenda: progress on the goal, what is stuck, which decisions are needed. That way you see problems in week three, not in month four.',
+          ],
+          why: [
+            'Three meetings with three circles each give their own feedback: short lines for the team, the manager for the process and the sponsor for decisions. So nothing stays invisible for long.',
+            'A fixed agenda makes the first ten minutes useful, because everyone knows what comes. A fixed moment stops it from slipping when it gets busy, and a problem then stays small.',
+          ],
+          simpler: [
+            'Think of a family with three fixed moments: breakfast for what today brings, the week plan on Sunday and a monthly talk about money. Each moment has its own subject. So you see small things fast, and big decisions do not come out of the blue.',
+            'Think of the service of your car: fixed moment, fixed list. You see a wearing tyre in week three, not after it blows. A fixed agenda in a project does the same with small problems.',
+          ],
+          ask: ['r3', 'r5'],
+        },
+        {
+          id: 'resist',
+          title: 'Resistance in the first weeks',
+          teach: [
+            'Resistance in weeks 1 to 4 sounds like “we tried this in 2019 too” or “you do not know our process”. Both are often true. Answer: “Right, I do not know it like you do. What went wrong in 2019?” That history tells you what to avoid.',
+            'A well-known trap: the consultant chases so many quick wins that the baseline never gets measured. Sharp check in week 4: “Do we know the starting number yet?”',
+          ],
+          why: [
+            'Someone who has seen such a project end in nothing tests you first. If you agree with him and ask further, he becomes a source of lessons instead of an opponent.',
+            'Quick wins bring applause and a baseline does not, so the pull is strong. But without a starting number you cannot show later what the project delivered.',
+          ],
+          simpler: [
+            'Think of a new neighbour who hears that a playground was placed here once and removed after a year. If you say he is right and ask what went wrong, you get a lesson. If you defend your plan, you get an opponent.',
+            'Think of someone who loses weight but never wrote down his starting weight. After three months he feels better, but nobody can prove how much. Quick wins without a starting number work like that.',
+          ],
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Week 1 at a pump assembly plant. You spend two days on the line and one with planning.\n\nOperators mention that the torque wrench (a wrench that tightens bolts to an exact force) is missing on second shift, costing about 20 minutes a shift. You raise it with the team lead; a second wrench arrives Wednesday for 400 euros. Meanwhile you set up a two-week stop log for the baseline and agree Tuesday 9:00 as the weekly check with the production manager.\n\nBy week 3 operators bring you problems without being asked. That’s your signal the trust is there.',
-      },
       said: 'What you hear in projects: “Nice that you’re here. Let’s see if you’re still here in three months.”',
       recall: [
         {
           q: 'In week 4 a consultant has scored three quick wins, but no data plan, roles or meeting rhythm yet. The sponsor is happy. What is the risk?',
-          options: ['The quick wins turn out more expensive than the sponsor expects because the foundations later cost double work', 'The operators lose interest because they see nothing happening for six weeks', 'The result does not last and nobody can later show that it worked', 'The sponsor then no longer wants foundations, because he already sees results'],
+          options: [
+            'The quick wins turn out more expensive than the sponsor expects because the foundations later cost double work',
+            'The operators lose interest because they see nothing happening for six weeks',
+            'The result does not last and nobody can later show that it worked',
+            'The sponsor then no longer wants foundations, because he already sees results',
+          ],
           answer: 'The result does not last and nobody can later show that it worked',
           why: 'Quick wins without foundations turn into a show: there is no measurement to prove the effect and no rhythm to hold it. Operators losing interest is the risk of the opposite, foundations alone.',
         },
         {
           q: 'An operator says: “We tried this in 2019 too and it failed.” What is the best answer?',
-          options: ['“This time it is different: we now have a sponsor and a kick-off.”', '“That was before my time, so I can’t say much about it.”', '“Let’s look at the future rather than back in time.”', '“Right, I don’t know it as you do. What went wrong in 2019?”'],
+          options: [
+            '“This time it is different: we now have a sponsor and a kick-off.”',
+            '“That was before my time, so I can’t say much about it.”',
+            '“Let’s look at the future rather than back in time.”',
+            '“Right, I don’t know it as you do. What went wrong in 2019?”',
+          ],
           answer: '“Right, I don’t know it as you do. What went wrong in 2019?”',
           why: 'That history tells you what to avoid, and you acknowledge that he knows the process better. The other answers wave his experience away.',
         },
@@ -1035,9 +1281,36 @@ export default {
         },
         {
           q: 'The weekly check with the process owner overruns and nobody remembers why it exists. What do you fix first?',
-          options: ['A fixed day and time with a fixed agenda: progress, what is stuck, which decisions are needed', 'Increase the number of attendees so there are more opinions and nobody feels left out', 'A new slide deck for the weekly check so it looks professional to the sponsor', 'Drop the meeting in weeks without a problem, so it does not become tedious'],
+          options: [
+            'A fixed day and time with a fixed agenda: progress, what is stuck, which decisions are needed',
+            'Increase the number of attendees so there are more opinions and nobody feels left out',
+            'A new slide deck for the weekly check so it looks professional to the sponsor',
+            'Drop the meeting in weeks without a problem, so it does not become tedious',
+          ],
           answer: 'A fixed day and time with a fixed agenda: progress, what is stuck, which decisions are needed',
           why: 'Fixed time and agenda make problems visible in week three instead of month four. More people, slides or a problem-driven meeting dilutes the rhythm.',
+        },
+        {
+          q: 'Which things help build trust in the first weeks? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Stretch the kick-off into a full day of long presentations',
+            'Write down a commitment, however small',
+            'Come back to a commitment once the sponsor asks about it',
+            'Come back to a commitment within a week, even if the answer is no',
+          ],
+          answers: ['Write down a commitment, however small', 'Come back to a commitment within a week, even if the answer is no'],
+          why: 'Trust comes from small promises that were kept, bad news included. A long kick-off is not needed and waiting until the sponsor asks leaves the team in the dark.',
+        },
+        {
+          q: 'Match each meeting to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Weekly check', 'Thirty minutes with the process owner'],
+            ['Stand-up', 'A quarter of an hour standing: what is done, what is stuck'],
+            ['Steering group', 'Monthly: the sponsor checks progress and decides'],
+          ],
+          why: 'Each meeting has its own circle and its own purpose: the manager for the process, the team for the daily work and the sponsor for decisions.',
         },
       ],
       situation: {
@@ -1064,11 +1337,26 @@ export default {
       },
       sayIt: 'Explain to the process owner in 60 seconds why you’ll spend most of your first two weeks on the floor.',
       terms: [
-        { term: 'Quick win', def: 'A small, visible fix raised by the people themselves, done within days.' },
-        { term: 'Foundations', def: 'The slower groundwork: data plan for the baseline, roles and rhythm that make results last.' },
-        { term: 'Kick-off', def: 'The meeting where the project officially starts: goal, scope, roles and first steps.' },
-        { term: 'Steering group', def: 'The regular meeting, often monthly, where the sponsor checks progress and takes decisions.' },
-        { term: 'Rhythm', def: 'Fixed meetings with a fixed agenda, weekly with the owner and monthly with the sponsor.' },
+        {
+          term: 'Quick win',
+          def: 'A small, visible fix raised by the people themselves, done within days.',
+        },
+        {
+          term: 'Foundations',
+          def: 'The slower groundwork: data plan for the baseline, roles and rhythm that make results last.',
+        },
+        {
+          term: 'Kick-off',
+          def: 'The meeting where the project officially starts: goal, scope, roles and first steps.',
+        },
+        {
+          term: 'Steering group',
+          def: 'The regular meeting, often monthly, where the sponsor checks progress and takes decisions.',
+        },
+        {
+          term: 'Rhythm',
+          def: 'Fixed meetings with a fixed agenda, weekly with the owner and monthly with the sponsor.',
+        },
       ],
     },
     {
@@ -1078,29 +1366,119 @@ export default {
       pre: [
         {
           q: 'The production manager says: “My people are fully booked, you do the groundwork.” According to Peter Block, who is responsible for the change succeeding?',
-          options: ['Client and consultant, half each', 'Mainly the client, because it is his organisation', 'Mainly the consultant, because he is paid to solve it', 'The steering group, because it decides on the project'],
+          options: [
+            'Client and consultant, half each',
+            'Mainly the client, because it is his organisation',
+            'Mainly the consultant, because he is paid to solve it',
+            'The steering group, because it decides on the project',
+          ],
           answer: 'Client and consultant, half each',
           why: 'With Block responsibility is fifty-fifty: the client owns the change, the consultant owns his part of the work. If the consultant takes it all, nothing changes when he leaves.',
         },
       ],
-      teach: [
-        'Contracting is more than signing the proposal. Peter Block (Flawless Consulting, first edition 1981) means by it: agreeing together what you will do, what each side brings and how you will work together. It covers the content and the relationship.\n\nIt happens in a conversation with the sponsor, not only on paper. You hold that contracting meeting at the start, but you keep coming back to it later.',
-        'The core is wants and offers. You say what you need from the client: “Two operators four hours a week, access to the stop data, and an hour every two weeks with you.” And what you offer: “A diagnosis in four weeks, and every Friday a half-page update.”\n\nThen you ask the sponsor the same: “What do you want from me? How do you want me to work with you?” So it becomes an agreement, not an order.',
-        'Block argues that responsibility is fifty-fifty: the client owns his organisation and the change, the consultant owns his part of the work. If a consultant takes everything on, nothing changes once he leaves.\n\nSay it out loud as well: “I can analyse and guide, but your people make the change. That’s why I’m asking for their time.” A sponsor who doesn’t want that is telling you something important about the project.',
-        'Discuss the awkward things up front too: what do we do if an agreement isn’t kept? Whom may I call if I get stuck? How do you want to hear bad news? That feels uncomfortable in week one, but in week six it is too late.\n\nIf circumstances change, recontracting is normal: making the agreements again. “We agreed on two operators; it has become zero. Let’s see what that means for the goal and the date.”',
-        'Where experts disagree: in large firms a partner handles the contract, and a junior “just does the work”. Block would say that every consultant contracts with his own contact, even within a bigger contract. A middle way: discuss your wants and offers with your own manager and with your day-to-day contact.\n\nA sharp question at the end of the contracting meeting: “What would make you regret this agreement three months from now?”',
+      parts: [
+        {
+          id: 'meaning',
+          title: 'Contracting is more than signing',
+          teach: [
+            'Contracting is more than signing the quote. Peter Block (Flawless Consulting, first edition 1981) means by it: agreeing together what you will do, what each brings and how you will work together. It is about the content and about the relationship.',
+            'It happens in a conversation with the sponsor, not just on paper. You hold that contracting meeting at the start, but you keep coming back to it later.',
+          ],
+          why: [
+            'A paper contract records what is delivered, but not what each person does when it gets difficult. That sits in the relationship, and you build it by talking about it.',
+            'Circumstances change, people rotate, goals shift. An agreement made once is soon out of date, so the conversations go on as long as the project runs.',
+          ],
+          simpler: [
+            'Think of moving in together. On paper is what you legally agree, but who does the dishes and how you handle a quarrel you talk through. A contract with a client is likewise more than the paper.',
+            'Think of a route description you adjust on the way when a road turns out to be closed. You agree at the start where you are going, and you keep talking as the landscape changes.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'wants',
+          title: 'Wants and offers',
+          teach: [
+            'The core is wants and offers. You say what you need from the client: “Two operators four hours a week, access to the stop data, and an hour every two weeks with you.” And what you offer: “A diagnosis in four weeks, and every Friday an update of half a page.”',
+            'Then you ask the sponsor the same: “What do you want from me? How do you want me to work with you?” That way it is not an order but an agreement. Make your wants concrete in hours of the client: people times hours per week times weeks, plus separate meetings.',
+          ],
+          why: [
+            'A client who only places an order does not feel he owns the result. When you both say what you need and offer, there is an agreement both sides stand behind.',
+            'Only your wants sound like demands. If you also ask what he wants, you depend on each other, and people keep to an agreement they helped build.',
+          ],
+          simpler: [
+            'Think of two people moving house together. One says: I carry the boxes and you drive the van. That is an agreement. If one says: you do everything, it is an order.',
+            'Think of a first meeting with a new training partner. You say what you expect of him, but also ask: what do you want from me? That creates a routine both keep to, not a one-sided schedule.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'half',
+          title: 'Fifty-fifty responsibility',
+          teach: [
+            'Block holds that responsibility is fifty-fifty: the client owns his organisation and the change, the consultant owns his part of the work. If a consultant takes everything on himself, nothing changes once he leaves.',
+            'Say it out loud: “I can analyse and guide, but your people make the change. That is why I ask for their time.” A sponsor who does not want that tells you something important about the project.',
+          ],
+          why: [
+            'Change only stays when the people who work with it every day carry it themselves. A consultant is temporary, so what he does alone falls away once he leaves.',
+            'People’s time is what a client really pays. Whoever will not give it says this project is not that important, and you would rather know that in week one than in week six.',
+          ],
+          simpler: [
+            'Think of a personal trainer. He can write your schedule and give instructions, but he cannot do the exercises for you. Once he is gone, only what you did yourself remains.',
+            'Think of someone who says the house must be tidied but will not help. Then it is mostly your wish, not his problem. If a sponsor refuses time from his people, that shows how important he really finds the project.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a dairy plant you start a project to shorten changeover time on the filling line. The proposal says: “The client provides a core team.” In the first conversation the production manager says: “My people are fully booked, so you do the groundwork and they’ll look at it at the end.” You have eight weeks.',
+            ask: 'Which wants and offers do you bring, and what do you say about his suggestion?',
+            reveal: 'First name what is happening: “If I do the groundwork alone, you get a report on your changeovers written by someone who has never done one.” Then your wants, concretely: 2 operators × 4 hours a week × 8 weeks = 64 hours, plus the shift leader at three workshops.\n\nYour offer: “I’ll plan everything around changeovers that happen anyway, so no extra downtime, and a half-page update every Friday.” And ask: “What do you need from me to free up those hours?” If it truly can’t be done, recontract: smaller scope or a later start.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'hard',
+          title: 'Hard things up front, and recontracting',
+          teach: [
+            'Discuss the awkward things up front too: what do we do if an agreement isn’t kept? Who may I call if I get stuck? How do you want to hear bad news? That feels uncomfortable in week one, but in week six it is too late.',
+            'If circumstances change, recontracting is normal: making the agreements again. “We agreed two operators; it has become zero. Let us look at what that means for the goal and the date.”',
+          ],
+          why: [
+            'In week six there is already friction and every question feels like an accusation. Up front there is still goodwill, so you can agree in a businesslike way what happens when there is a problem.',
+            'An agreement that no longer fits but stays in place breeds hidden irritation. Making it again makes the problem discussable and stops goal and date from becoming quietly unreachable.',
+          ],
+          simpler: [
+            'Think of two flatmates who agree when moving in what happens if someone pays the rent late. On day one that is easy, on the day it happens it is much harder. So talk beforehand about what may become uncomfortable.',
+            'Think of a travel plan in which the train is cancelled. You do not keep following the old schedule, you agree a new route. Recontracting is that: adjusting the agreements to what really happens.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'limits',
+          title: 'Who contracts, and the regret question',
+          teach: [
+            'Where experts disagree: in large firms a partner (the most senior adviser of the firm) arranges the contract, and a junior “just does the work”. Block would say every consultant contracts with his own contact, even inside a larger contract.',
+            'A middle road: discuss your wants and offers with your own manager and with your daily contact. A sharp question at the end of the contracting meeting: “What would make you regret this agreement in three months?”',
+          ],
+          why: [
+            'The partner knows the sponsor, the junior knows the work and the people. If only the partner agrees, nobody who does the work knows what was promised and he feels no commitment to it.',
+            'A question about regret brings up a quiet worry nobody would name at signing. Then you can discuss it now instead of in month three.',
+          ],
+          simpler: [
+            'Think of a salesman who promises something the technician has to deliver. If the technician knows nothing about it, he feels no commitment. Whoever does the work must have made the agreement or at least know it.',
+            'Think of the question when closing a purchase: what would make you regret this in a year? Then the hesitation nobody voiced comes onto the table, while you can still do something about it.',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a dairy plant you start a project to shorten changeover time on the filling line. The proposal says: “The client provides a core team.” In the first conversation the production manager says: “My people are fully booked, so you do the groundwork and they’ll look at it at the end.” You have eight weeks.',
-        ask: 'Which wants and offers do you bring, and what do you say about his suggestion?',
-        reveal: 'First name what is happening: “If I do the groundwork alone, you get a report on your changeovers written by someone who has never done one.” Then your wants, concretely: 2 operators × 4 hours a week × 8 weeks = 64 hours, plus the shift leader at three workshops.\n\nYour offer: “I’ll plan everything around changeovers that happen anyway, so no extra downtime, and a half-page update every Friday.” And ask: “What do you need from me to free up those hours?” If it truly can’t be done, recontract: smaller scope or a later start.',
-      },
       said: 'What you hear in projects: “You’re the experts, so you tell us.” Sounds like trust, but often means: we’re not taking part.',
       recall: [
         {
           q: 'You ask the sponsor for two operators four hours a week and access to the stop data, and you offer a diagnosis in four weeks. What do you do next according to Block?',
-          options: ['Have the sponsor sign the agreement and send the contract', 'Ask the sponsor what he wants from you and how he wants to work together', 'Leave the wants as they are and put the offer in the proposal', 'Limit your wants to what he will surely agree to'],
+          options: [
+            'Have the sponsor sign the agreement and send the contract',
+            'Ask the sponsor what he wants from you and how he wants to work together',
+            'Leave the wants as they are and put the offer in the proposal',
+            'Limit your wants to what he will surely agree to',
+          ],
           answer: 'Ask the sponsor what he wants from you and how he wants to work together',
           why: 'Wants and offers go both ways: the sponsor also says what he wants from you. Only then does it become an agreement instead of an order.',
         },
@@ -1113,15 +1491,65 @@ export default {
         },
         {
           q: 'You had agreed two operators, but after week 3 there are none. The sponsor says the project must simply carry on. What do you do?',
-          options: ['Do the analysis yourself, without operators, and say nothing', 'Wait for next month’s steering group and raise it there as an agenda item', 'Keep the end date and point out it was his agreement', 'Recontract: discuss what zero operators means for goal and date'],
+          options: [
+            'Do the analysis yourself, without operators, and say nothing',
+            'Wait for next month’s steering group and raise it there as an agenda item',
+            'Keep the end date and point out it was his agreement',
+            'Recontract: discuss what zero operators means for goal and date',
+          ],
           answer: 'Recontract: discuss what zero operators means for goal and date',
           why: 'When circumstances change, recontracting is normal: renew the agreement with the consequences for goal and date. Holding the end date and assigning blame does not close the gap.',
         },
         {
           q: 'A fellow consultant says: “I’ll just take it all on myself, then the client doesn’t need to do anything.” Which risk do you name?',
-          options: ['What the consultant changes by himself disappears when he leaves', 'The consultant loses his independence and can no longer contradict the sponsor', 'The consultant then carries the full legal liability', 'The project takes longer because the consultant has to do everything himself'],
+          options: [
+            'What the consultant changes by himself disappears when he leaves',
+            'The consultant loses his independence and can no longer contradict the sponsor',
+            'The consultant then carries the full legal liability',
+            'The project takes longer because the consultant has to do everything himself',
+          ],
           answer: 'What the consultant changes by himself disappears when he leaves',
           why: 'Responsibility is fifty-fifty: the change has to be carried by the client’s own people. If the consultant does it alone, nothing changes when he leaves.',
+        },
+        {
+          q: 'You explain to a new colleague what contracting means according to Block, for a talk with a sponsor. Which answers are true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The quote the sponsor signs',
+            'Agreeing what you will do and what both sides bring',
+            'A one-off contract you no longer discuss after signing',
+            'Agreeing how you will work together',
+          ],
+          answers: ['Agreeing what you will do and what both sides bring', 'Agreeing how you will work together'],
+          why: 'Contracting is about the content and the relationship, and you come back to it later. A price or a one-off paper is too narrow.',
+        },
+        {
+          q: 'A colleague asks how contracting works in a large consultancy. Which statements about who contracts are true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Block sees a consultant agreeing with his own contact',
+            'In a large firm the junior arranges the contract',
+            'A middle road is discussing wants and offers with your own manager and your contact',
+            'A partner can agree on behalf of the junior without the junior knowing',
+          ],
+          answers: [
+            'Block sees a consultant agreeing with his own contact',
+            'A middle road is discussing wants and offers with your own manager and your contact',
+          ],
+          why: 'According to Block each person contracts with his own contact, and the middle road is talking with your manager and contact. A junior who knows nothing feels no commitment.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of a good contracting meeting in the right order.',
+          kind: 'order',
+          items: [
+            'Say what you need from the client',
+            'Say what you offer yourself',
+            'Ask the sponsor what he wants from you',
+            'Discuss what happens if an agreement is not kept',
+          ],
+          why: 'First you lay down your wants and offers, then you ask the sponsor the same, and after that you discuss the hard things. That makes it an agreement instead of an order.',
         },
       ],
       situation: {
@@ -1139,19 +1567,27 @@ export default {
             '“The team leads are fully booked. Work with what you have.”',
           ],
           model: '“I understand, and I’ll be sparing with your time. The half hour is for decisions only you can take; without it things sit still and you pay me to wait. For the team leads: what if I ask for one hour a week, around their regular meeting? Then we check after four weeks whether it’s enough.”',
-          rubric: [
-            'Acknowledges how busy he is',
-            'Explains what his time gives him personally',
-            'Proposes a smaller, concrete ask with a review point',
-          ],
+          rubric: ['Acknowledges how busy he is', 'Explains what his time gives him personally', 'Proposes a smaller, concrete ask with a review point'],
         },
       },
       sayIt: 'Explain to a colleague in 60 seconds what contracting is according to Block and why you also state your own wants.',
       terms: [
-        { term: 'Contracting', def: 'Agreeing together what you will do, what each side brings and how you work together; content and relationship.' },
-        { term: 'Wants and offers', def: 'What you need from the client and what you offer, and the same from his side.' },
-        { term: 'Fifty-fifty', def: 'Block: client and consultant are each half responsible for the success of the assignment.' },
-        { term: 'Recontracting', def: 'Making the agreements again when circumstances change.' },
+        {
+          term: 'Contracting',
+          def: 'Agreeing together what you will do, what each side brings and how you work together; content and relationship.',
+        },
+        {
+          term: 'Wants and offers',
+          def: 'What you need from the client and what you offer, and the same from his side.',
+        },
+        {
+          term: 'Fifty-fifty',
+          def: 'Block: client and consultant are each half responsible for the success of the assignment.',
+        },
+        {
+          term: 'Recontracting',
+          def: 'Making the agreements again when circumstances change.',
+        },
       ],
     },
     {
@@ -1161,49 +1597,176 @@ export default {
       pre: [
         {
           q: 'A project changes the shift schedule in a Dutch factory with 200 people. The collective agreement does not regulate the schedules. What must happen according to the law?',
-          options: ['Nothing: schedules are the employer’s business', 'The works council must consent to the change', 'The trade union must co-sign the new schedules', 'Employees must give personal consent to the new schedule'],
+          options: [
+            'Nothing: schedules are the employer’s business',
+            'The works council must consent to the change',
+            'The trade union must co-sign the new schedules',
+            'Employees must give personal consent to the new schedule',
+          ],
           answer: 'The works council must consent to the change',
           why: 'A change of working and rest times falls under the works council’s right of consent (WOR art. 27), unless the collective agreement already regulates it. Skip it and a project can stall for months.',
         },
       ],
-      teach: [
-        'A sponsor alone is not enough for a change that touches several departments. John Kotter (Leading Change, 1996) makes forming a guiding coalition the second of his eight steps: a small group with enough position, expertise and credibility to carry the change.\n\nIn a plant that might be the plant manager, the maintenance manager, a respected shift leader and someone from planning. Together they cover power, know-how and the floor.',
-        'Look beyond the org chart. The informal network is who goes to whom for advice, who trusts whom and whose opinion the crew follows. Ask on the floor: “Who do you go to when something really doesn’t work?” The same two or three names keep coming back.\n\nBring those people in early. An operator with twenty years’ service who thinks along convinces his colleagues faster than any presentation from the board.',
-        'Dutch companies with 50 or more people must have a works council (elected staff representatives), and it often belongs in your coalition. The Works Councils Act (WOR) gives it a right of advice on, for example, a major change to the organisation (art. 25), and a right of consent on working and rest time rules (art. 27), unless the collective agreement settles them.\n\nAsk for advice while it can still substantially influence the decision (art. 25(2)). If not, the council can appeal to the Enterprise Chamber in Amsterdam (art. 26).',
-        'How do you go about it? Talk to everyone one-to-one first, before they sit at the table together: what is their interest, what is their worry? Decisions in a meeting are usually prepared in the corridors beforehand.\n\nThen set up the first joint moment, for example a gemba walk (going to look on the floor together) and a conversation about the numbers. Once everyone sees the same problem, agreeing on the approach gets much easier.',
-        'Where experts disagree: some find coalition building political fuss and want only the content to speak. Others say good content without support almost never lands. Kotter’s step model is also criticised as too linear; in practice you run the steps in parallel.\n\nA sharp question for the sponsor: “If you were away for three months, who would keep this going?” If he can’t name anyone, there is no coalition yet.',
+      parts: [
+        {
+          id: 'core',
+          title: 'A sponsor is not enough',
+          teach: [
+            'A sponsor alone is too little for a change that touches several departments. John Kotter (Leading Change, 1996) makes forming a guiding coalition the second of his eight steps: a small group with enough position, knowledge and credibility to carry the change.',
+            'In a factory that is for example the plant manager, the manager of the technical department, a respected shift leader and someone from planning. Together they cover power, expertise and the floor.',
+          ],
+          why: [
+            'A sponsor can decide, but cannot be everywhere at once. A change concerns the work of many departments, so you need people who are heard in every circle and pass on what is really going on.',
+            'Each kind of influence works on a different audience: power makes sure a decision is taken, expertise that it is right, the floor that people follow it. If one is missing, that part of the organisation stays behind.',
+          ],
+          simpler: [
+            'Think of a neighbourhood campaign for a zebra crossing. One alderman is too little. You need someone with influence, someone who knows the traffic and a resident who brings the rest along. Together they can carry it.',
+            'Think of a building team: the client decides, the structural engineer knows what is possible, the site manager knows the building site. If one drops out, it goes wrong. A coalition covers those three sides.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'informal',
+          title: 'The informal network',
+          teach: [
+            'Look beyond the org chart. There is also an informal network: who goes to whom for advice, who trusts whom and whose opinion the shift follows. Ask on the floor: “Whom do you go to when something really does not work?” The same two or three names keep coming back.',
+            'You bring those people in early. An operator with twenty years of service who thinks along convinces his colleagues faster than any presentation by the management.',
+          ],
+          why: [
+            'People seek advice from whoever knows and whom they trust. That runs along friendship and experience, not along job titles, so a question about whom they approach shows the real network.',
+            'A colleague you have worked with for years, you believe sooner than a message from above. He has seen what works and what does not, and his judgement carries further than a presentation.',
+          ],
+          simpler: [
+            'Think of an office where the printer breaks down. Nobody walks to the team leader, everyone to the colleague who always fixes it. Whoever wants to know the real routes asks: whom do you go to when something does not work?',
+            'Think of a friend’s review of a restaurant. You believe him sooner than an advert. In a factory it works that way: an experienced colleague who thinks along convinces more than a management presentation.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'or',
+          title: 'Involving the OR in time',
+          teach: [
+            'In the Netherlands a company with 50 or more people must have a works council (OR), which often belongs in your coalition. The WOR (Works Councils Act) gives it a right of advice on, for example, a major change to the organisation (art. 25), and a right of consent on working and rest hours (art. 27), unless the collective agreement settles them.',
+            'Ask for advice while it can still have real influence on the decision (art. 25, para. 2). If not, the OR can appeal to the Enterprise Chamber in Amsterdam (art. 26).',
+          ],
+          why: [
+            'The law wants the OR to join in before a decision is fixed, otherwise its opinion is a formality. That is why advice must come in time, and shift rosters need a yes, because they hit people’s lives directly.',
+            'Advice after the decision can change nothing, and then the OR feels bypassed. The appeal to the Enterprise Chamber gives it a way to correct that, with months of delay as a result.',
+          ],
+          simpler: [
+            'Think of a neighbourhood committee that may advise on a new street and must say yes to the parking hours. The advice counts if you ask early. The yes has to be there, otherwise it is not allowed.',
+            'Think of someone you ask for an opinion after the paint is already on the wall. His opinion can change nothing and feels like a sham. If you ask beforehand, he can still adjust things and feels heard.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a food plant the packaging department has to go from three shifts to two, with longer shifts, to bundle changeovers. The plant manager is sponsor. The packaging manager has doubts, the works council knows nothing yet, and a shift leader with 25 years’ service says on the floor: “They’ve tried this before.” The plant manager wants the decision in the management team in three weeks.',
+            ask: 'Whom do you take into the coalition, in what order do you talk to them, and what do you say about the three-week timeline?',
+            reveal: 'Coalition: plant manager, packaging manager, the experienced shift leader and someone from planning. Talk to the packaging manager and the shift leader one-to-one first: what went wrong last time?\n\nThe roster change falls under working and rest times, so the works council must consent (WOR art. 27), unless the collective agreement already settles it; ask HR. Say to the plant manager: “Three weeks to a management decision can work, but as a proposed decision. Let’s brief the works council informally this week, so it thinks along instead of blocking afterwards.” A few extra weeks now prevents months of delay later.',
+          },
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'approach',
+          title: 'One to one first',
+          teach: [
+            'How do you go about it? Talk to everyone one to one first, before they sit at one table: what is their interest, what is their worry? Decisions in a meeting are usually prepared in the corridors beforehand.',
+            'Then set up the first joint moment, for example a gemba walk (going to look together on the floor) and a talk about the figures. If everyone sees the same problem, agreeing on the approach gets much easier.',
+          ],
+          why: [
+            'In a group someone chooses his words for the audience. One to one he can say his real worry. And whoever already knows his standpoint can defend or adjust it in the meeting, prepared.',
+            'People who see the same problem with their own eyes do not have to convince each other of it. Then the talk is about what to do, instead of about who is right.',
+          ],
+          simpler: [
+            'Think of a wedding where you discuss the menu. If you talk to the guests one by one, you hear who eats no meat. In a group nobody says it. That is how people say in private what really concerns them.',
+            'Think of a family that looks together at a broken bike. They do not need to argue whether it is broken: they see it. Then it is about who repairs it. A joint walk on the floor does that for a problem.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'debate',
+          title: 'Criticism and the key question',
+          teach: [
+            'Where experts disagree: some find building a coalition political fuss and want to let the content speak. Others say good content without support almost never lands. Kotter’s step model is also criticised as too linear; in practice you run through the steps in a jumble.',
+            'Sharp question to the sponsor: “If you are away for three months, who keeps this upright?” If he knows no name, there is no coalition yet.',
+          ],
+          why: [
+            'Content convinces whoever reads it, but people also decide on trust and on what their colleagues do. That is why a good plan without support often does not land, even if nobody is against it.',
+            'A sponsor who leaves takes his authority with him. What stays standing is what others carry themselves. Being able to name someone means that someone else already does so.',
+          ],
+          simpler: [
+            'Think of a good new rule that nobody in the team supports. It is logical, but nobody follows it. Only when a few respected colleagues use it do the others follow. That is why support counts next to content.',
+            'Think of a tent pole that holds up a tent. Take the pole away and the canvas sags. Whoever carries the tent alone is no coalition. A good question: who else is standing under it?',
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a food plant the packaging department has to go from three shifts to two, with longer shifts, to bundle changeovers. The plant manager is sponsor. The packaging manager has doubts, the works council knows nothing yet, and a shift leader with 25 years’ service says on the floor: “They’ve tried this before.” The plant manager wants the decision in the management team in three weeks.',
-        ask: 'Whom do you take into the coalition, in what order do you talk to them, and what do you say about the three-week timeline?',
-        reveal: 'Coalition: plant manager, packaging manager, the experienced shift leader and someone from planning. Talk to the packaging manager and the shift leader one-to-one first: what went wrong last time?\n\nThe roster change falls under working and rest times, so the works council must consent (WOR art. 27), unless the collective agreement already settles it; ask HR. Say to the plant manager: “Three weeks to a management decision can work, but as a proposed decision. Let’s brief the works council informally this week, so it thinks along instead of blocking afterwards.” A few extra weeks now prevents months of delay later.',
-      },
       said: 'What you hear in projects: “The works council? We’ll inform them once it’s settled.” That is often exactly when the project stalls for months.',
       recall: [
         {
           q: 'A plant manager wants to push through a shift change and says: “I have the power, a coalition is not needed.” What do you set against that using Kotter’s idea?',
-          options: ['A large group of employees who openly support the project, from the floor to management', 'The project’s steering group with the plant manager and the biggest supplier', 'A small group with position, expertise and credibility, such as maintenance and a team lead', 'The works council and the union, who together represent the employees and test the decision'],
+          options: [
+            'A large group of employees who openly support the project, from the floor to management',
+            'The project’s steering group with the plant manager and the biggest supplier',
+            'A small group with position, expertise and credibility, such as maintenance and a team lead',
+            'The works council and the union, who together represent the employees and test the decision',
+          ],
           answer: 'A small group with position, expertise and credibility, such as maintenance and a team lead',
           why: 'Kotter: a small group with enough position, knowledge and credibility to carry the change. In a factory together they cover power, expertise and the floor; a sponsor alone is too little.',
         },
         {
           q: 'The plant manager wants to take a decision on a major organisational change in the MT in three weeks. When do you ask the works council for advice under the WOR?',
-          options: ['Now, as an intended decision, while the advice can still materially influence it', 'After the MT decision, so the council can explain it to its constituents', 'At a change of working and rest times, because that is where the right of consent applies', 'When the council itself asks for it, because then it is motivated'],
+          options: [
+            'Now, as an intended decision, while the advice can still materially influence it',
+            'After the MT decision, so the council can explain it to its constituents',
+            'At a change of working and rest times, because that is where the right of consent applies',
+            'When the council itself asks for it, because then it is motivated',
+          ],
           answer: 'Now, as an intended decision, while the advice can still materially influence it',
           why: 'The advice must be asked while it can still have a material influence on the decision (art. 25 para 2). An MT decision as an intended decision leaves that room; asking afterwards does not.',
         },
         {
           q: 'Your map holds only people from the org chart, but on the floor decisions fall differently. How do you find the informal network?',
-          options: ['Through HR, which knows everyone’s appraisals', 'By asking on the floor who people go to when something really does not work', 'By looking at who has the most years of service', 'By rereading the job descriptions and the org chart for reporting lines and responsibilities'],
+          options: [
+            'Through HR, which knows everyone’s appraisals',
+            'By asking on the floor who people go to when something really does not work',
+            'By looking at who has the most years of service',
+            'By rereading the job descriptions and the org chart for reporting lines and responsibilities',
+          ],
           answer: 'By asking on the floor who people go to when something really does not work',
           why: 'The informal network is who goes to whom for advice; the same two or three names keep coming back. Appraisals, years of service and the org chart show the official lines, not the real ones.',
         },
         {
           q: 'You have four possible coalition members who think differently about the shift change. What is your next step?',
-          options: ['Invite them together to a group talk so they correct each other and agree faster', 'Work out one proposal and send it by email to the sponsor for reactions', 'Have the sponsor choose whose view takes precedence in the final plan', 'First speak to each one separately about interest and concern, then go to the floor together'],
+          options: [
+            'Invite them together to a group talk so they correct each other and agree faster',
+            'Work out one proposal and send it by email to the sponsor for reactions',
+            'Have the sponsor choose whose view takes precedence in the final plan',
+            'First speak to each one separately about interest and concern, then go to the floor together',
+          ],
           answer: 'First speak to each one separately about interest and concern, then go to the floor together',
           why: 'Decisions are usually prepared in the corridors before the meeting: speak to everyone one to one first. A joint first moment, such as a gemba walk, then makes agreement much easier.',
+        },
+        {
+          q: 'A sponsor doubts whether he needs a coalition for the change. Which statements about a coalition are true? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A sponsor who is away for three months needs no stand-in',
+            'Good content without support often does not land',
+            'In practice you follow Kotter’s steps in a fixed order',
+            'A sponsor who cannot name anyone has no coalition yet',
+          ],
+          answers: ['Good content without support often does not land', 'A sponsor who cannot name anyone has no coalition yet'],
+          why: 'Content needs support to land, and a sponsor who can name nobody has nobody yet who keeps it upright. In practice you run through Kotter’s steps in a jumble.',
+        },
+        {
+          q: 'Match each right of the OR to when it applies.',
+          kind: 'match',
+          pairs: [
+            ['Right of advice', 'On a major change to the organisation'],
+            ['Right of consent', 'On working and rest hours'],
+            ['Enterprise Chamber', 'Appeal if the OR was not asked in time'],
+          ],
+          why: 'The right of advice applies to a big change, consent to working and rest hours. The Enterprise Chamber is where the OR can go if it was asked too late.',
         },
       ],
       situation: {
@@ -1216,10 +1779,7 @@ export default {
           'Organises a joint moment around facts or the floor',
         ],
         pushback: {
-          lines: [
-            '“The director has decided. Why would we go round talking to team leads?”',
-            '“If we bring in the works council now, it’ll take a year.”',
-          ],
+          lines: ['“The director has decided. Why would we go round talking to team leads?”', '“If we bring in the works council now, it’ll take a year.”'],
           model: '“The decision is the director’s, that stands. But the team leads and fitters have to do it tomorrow, and without them it only happens on paper. On the works council: if it hears afterwards that its rights were skipped, that is when it really takes long. Briefing it informally now costs a few weeks, not a year.”',
           rubric: [
             'Respects the director’s decision',
@@ -1230,10 +1790,22 @@ export default {
       },
       sayIt: 'Explain to a sponsor in 60 seconds why you want to involve the works council and a few experienced people from the floor now.',
       terms: [
-        { term: 'Guiding coalition', def: 'A small group with enough position, expertise and credibility to carry a change.' },
-        { term: 'Informal network', def: 'Who goes to whom for advice and whom others follow, apart from the org chart.' },
-        { term: 'Right of advice', def: 'The Dutch works council’s right to advise on, among other things, a major organisational change (WOR art. 25), in time.' },
-        { term: 'Right of consent', def: 'The Dutch works council’s right to consent to, among other things, working and rest time arrangements (WOR art. 27).' },
+        {
+          term: 'Guiding coalition',
+          def: 'A small group with enough position, expertise and credibility to carry a change.',
+        },
+        {
+          term: 'Informal network',
+          def: 'Who goes to whom for advice and whom others follow, apart from the org chart.',
+        },
+        {
+          term: 'Right of advice',
+          def: 'The Dutch works council’s right to advise on, among other things, a major organisational change (WOR art. 25), in time.',
+        },
+        {
+          term: 'Right of consent',
+          def: 'The Dutch works council’s right to consent to, among other things, working and rest time arrangements (WOR art. 27).',
+        },
       ],
     },
     {

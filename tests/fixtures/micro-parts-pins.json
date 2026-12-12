@@ -866,6 +866,34 @@
       "pick",
       "request",
       "bias"
+    ],
+    "pm.intake.stakeholders": [
+      "roles",
+      "map",
+      "ask",
+      "resist",
+      "blind"
+    ],
+    "pm.intake.start": [
+      "twotracks",
+      "kickoff",
+      "floor",
+      "rhythm",
+      "resist"
+    ],
+    "pm.intake.contracting": [
+      "meaning",
+      "wants",
+      "half",
+      "hard",
+      "limits"
+    ],
+    "pm.intake.coalition": [
+      "core",
+      "informal",
+      "or",
+      "approach",
+      "debate"
     ]
   }
 }

@@ -902,54 +902,187 @@ export default {
     {
       id: 'pm.intake.stakeholders',
       gist: 'Breng vier rollen in kaart: sponsor, proceseigenaar, gebruikers en blokkeerders; wie je kan laten stranden staat zelden op het organogram.',
-      pictures: [{ id: 'pm.intake.stakeholders.grid', after: 1, alt: 'Raster van invloed en belang: beide veel wekelijks betrekken, veel invloed en weinig belang tevreden houden, weinig invloed en veel belang goed informeren, beide weinig in de gaten houden.' }],
       title: 'Wie beslist, wie kan het stoppen',
       pre: [
         {
           kind: 'best',
           q: 'Een ploegleider maakt voor de workshops geen operators vrij en zegt: “interessant, laten we het in het MT bespreken.” Welke rol past het beste bij wat hij nu doet?',
-          options: ['Sponsor, want hij beslist over de mensen van zijn ploeg en over wat zij doen', 'Proceseigenaar, want hij draait het proces met zijn ploeg', 'Gebruiker, want zijn werk verandert door het project', 'Blokkeerder, want hij kan het project vertragen zonder nee te zeggen'],
+          options: [
+            'Sponsor, want hij beslist over de mensen van zijn ploeg en over wat zij doen',
+            'Proceseigenaar, want hij draait het proces met zijn ploeg',
+            'Gebruiker, want zijn werk verandert door het project',
+            'Blokkeerder, want hij kan het project vertragen zonder nee te zeggen',
+          ],
           answer: 'Blokkeerder, want hij kan het project vertragen zonder nee te zeggen',
           close: 'Gebruiker, want zijn werk verandert door het project',
           why: 'Wat hij doet, houdt het project op: dat is het gedrag van een blokkeerder, en weerstand klinkt zelden als “nee”. Gebruiker is ook waar (zijn werk verandert) en past beter als de vraag was wiens dagelijkse werk verandert; één persoon kan twee rollen hebben.',
         },
       ],
-      teach: [
-        'Een stakeholder is iedereen die invloed heeft op het project of er last of baat van heeft. Vier rollen tellen het meest.\n\nSponsor: eigenaar van budget en resultaat, en kan beslissen. Proceseigenaar: de manager die het proces runt en met de verandering moet leven. Gebruikers: de operators, planners of monteurs van wie het werk verandert.\n\nBlokkeerders: iedereen wiens belang, macht of tijd geraakt wordt, vaak IT, de OR (ondernemingsraad, works council) of een ploegleider met twintig dienstjaren. Eén persoon kan twee rollen hebben.',
-        'Een stakeholdermap heeft twee assen: invloed (kunnen ze het stoppen of versnellen?) en belang (verandert hun werk?). Het idee wordt meestal aan Mendelow toegeschreven (1981, vaak aangehaald als 1991).\n\nHoog op allebei: wekelijks betrekken. Veel invloed, weinig belang: tevreden houden, met korte updates in hun taal. Weinig invloed, veel belang: goed informeren en laten meedoen, zij kennen de details. Weinig op allebei: in de gaten houden.\n\nTeken hem na de intake in een kwartier op papier en werk hem elke maand bij.',
-        'Vraag het gewoon: “Wie beslist of dit doorgaat?”, “Wie kan het tegenhouden, ook zonder het hardop te zeggen?” en “Wie heeft zo’n project al eens meegemaakt?”\n\nOp de tweede vraag krijg je vaak een lachje en een naam. Schrijf die naam op. Die spreek je deze week nog één op één.\n\nCheck vroeg of de OR erbij moet. Volgens de Wet op de ondernemingsraden (WOR, art. 27) heeft de OR instemmingsrecht bij een wijziging van de werktijdenregeling, zoals ploegenroosters; sla je dat over, dan kan een project maanden stilliggen.',
-        'Weerstand klinkt zelden als “nee”. Het ziet eruit als gemiste afspraken, mensen die niet vrijgemaakt worden, of “interessant, laten we het in het MT bespreken” (het managementteam).\n\nEscaleer niet als eerste stap. Escalatie betekent een vastgelopen punt voorleggen aan iemand hoger die kan beslissen. Ga eerst erheen en vraag: “Hoe zou dit eruit moeten zien om voor jouw team te werken?” Escaleer pas naar de sponsor als een besluit echt vastzit, en zeg het de persoon vooraf.\n\nIn Define maak je de kaart; tot Control houd je hem bij.',
-        'Een bekende valkuil: op de map staan alleen namen uit het organogram (het schema van wie onder wie valt). De echte macht zit vaak bij een planner die iedereen om raad vraagt, of bij de vakbondsman.\n\nExperts verschillen over of je de map aan de klant laat zien. Velen houden een neutrale versie voor het team en hun eigen notities privé: “weinig steun” op een slide die iemand ziet, doet schade. Scherpe vraag aan de sponsor: “Wiens steun hebben we nodig die we nog niet hebben?”',
+      parts: [
+        {
+          id: 'roles',
+          title: 'Vier rollen in een project',
+          teach: [
+            'Stel, een netbeheerder wil aansluitingen sneller maken. Wie telt mee? Een stakeholder is iedereen die invloed heeft op het project, of er last of baat van heeft. Vier rollen tellen het meest.',
+            'Sponsor: eigenaar van budget en resultaat, en kan beslissen. Proceseigenaar: de manager die het proces runt en met de verandering moet leven. Gebruikers: de operators, planners of monteurs van wie het werk verandert. Blokkeerders: iedereen wiens belang, macht of tijd geraakt wordt, vaak IT, de OR (ondernemingsraad, works council) of een ploegleider met twintig dienstjaren. Eén persoon kan twee rollen hebben.',
+          ],
+          why: [
+            'Een project verandert het werk van mensen die er niet om vroegen. Wie dat werk raakt of erover beslist, bepaalt of de verandering blijft hangen, dus je moet ze kennen voor je begint.',
+            'Elke rol kan het project op een andere manier laten slagen of vastlopen: via geld, dagelijks werk, gebruik of stilte. Door ze te benoemen zie je wie je mist.',
+          ],
+          simpler: [
+            'Denk aan een verbouwing. De bewoner betaalt, de aannemer bouwt, de buren krijgen het lawaai en de gemeente geeft de vergunning. Wie een rol heeft, kan helpen of vertragen, dus je wilt ze allemaal kennen.',
+            'Denk aan een feest: wie betaalt, wie kookt, wie komt en de buren die kunnen klagen. Elk van hen kan het feest laten slagen of verpesten, op een eigen manier. Zo zijn ook de vier rollen in een project.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'map',
+          title: 'De stakeholdermap',
+          teach: [
+            'Een stakeholdermap helpt kiezen hoe je met wie omgaat. Hij heeft twee assen: invloed (kunnen ze het project stoppen of versnellen?) en belang (verandert hun werk?). Het idee wordt aan Aubrey Mendelow toegeschreven.',
+            'Hoog op allebei: wekelijks betrekken. Veel invloed, weinig belang: tevreden houden, met korte updates in hun taal. Weinig invloed, veel belang: goed informeren en laten meedoen, zij kennen de details. Weinig op allebei: in de gaten houden.\n\nTeken hem na de intake in een kwartier op papier en werk hem elke maand bij.',
+          ],
+          why: [
+            'Je hebt weinig tijd en aandacht en kunt niet iedereen evenveel geven. Twee vragen, wat iemand kan en hoe zwaar het hem raakt, sorteren mensen snel op wat ze van jou nodig hebben.',
+            'Wie veel kan en weinig te winnen heeft, wil niet voor verrassingen komen te staan. Wie veel te winnen heeft en weinig kan, heeft juist uitleg en een stem nodig. Daarom verschilt de aanpak per vak.',
+          ],
+          simpler: [
+            'Denk aan een school. De directeur kan veel bepalen, maar het schoolplein raakt hem weinig. De conciërge bepaalt weinig, maar het plein raakt hem elke dag. Met de eerste praat je kort en vaak bij, met de tweede over de details.',
+            'Denk aan hoe je je tijd verdeelt over vrienden. Wie veel van je nodig heeft, bel je vaak. Een ander laat je af en toe iets horen. De map doet hetzelfde: wie je wanneer spreekt hangt af van wat hij kan en wat het hem doet.',
+          ],
+          pictures: [
+            {
+              id: 'pm.intake.stakeholders.grid',
+              alt: 'Raster van invloed en belang: beide veel wekelijks betrekken, veel invloed en weinig belang tevreden houden, weinig invloed en veel belang goed informeren, beide weinig in de gaten houden.',
+            },
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een netbeheerder: een project om de doorlooptijd (lead time, de weken van aanvraag tot werkende aansluiting) van aansluitingen voor kleinzakelijke klanten te verkorten. Sponsor: directeur klantaansluitingen. Proceseigenaar: hoofd werkvoorbereiding (het team dat vergunningen, materiaal en ploegen klaarzet voor een klus). Gebruikers: 12 werkvoorbereiders en 40 monteurs.\n\nInvloedrijk en stil: de IT-eigenaar van het planningssysteem en de regionale teamleiders die de ploegen indelen. Op je map staan de teamleiders hoog op invloed en belang, maar niemand heeft ze uitgenodigd. Je plant in week één drie één-op-ééntjes.\n\nEén teamleider vertelt dat ploegen 30% van de tijd naar storingen worden gehaald. Dat wordt cruciale data.',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'ask',
+          title: 'Wie je nog mist',
+          teach: [
+            'Vraag het gewoon: “Wie beslist of dit doorgaat?”, “Wie kan het tegenhouden, ook zonder het hardop te zeggen?” en “Wie heeft zo’n project al eens meegemaakt?”\n\nOp de tweede vraag krijg je vaak een lachje en een naam. Schrijf die naam op en spreek die persoon deze week nog één op één.',
+            'Check vroeg of de OR erbij moet. Volgens de Wet op de ondernemingsraden heeft de OR instemmingsrecht bij een wijziging van de werktijden, zoals ploegenroosters: zonder zijn ja mag het besluit niet doorgaan. Sla je dat over, dan kan een project maanden stilliggen. Vraag het aan HR.',
+          ],
+          why: [
+            'Mensen met macht laten zelden hardop merken dat ze twijfelen. Een directe vraag laat ze de naam noemen die ze anders voor zich houden, en het lachje verraadt dat de vraag raak was.',
+            'Een besluit zonder het ja van de OR kan worden teruggedraaid, en dat blijkt vaak pas als het al is uitgevoerd. Dan begin je opnieuw, met een OR die zich gepasseerd voelt.',
+          ],
+          simpler: [
+            'Denk aan een gastheer die vraagt wie er allergisch is voor noten. Wie het niet hardop zegt, hoeft nu alleen een naam te noemen. Een directe vraag is makkelijker te beantwoorden dan wachten tot iemand het zelf vertelt.',
+            'Denk aan een buurman die moet tekenen voor een nieuwe schutting: zonder zijn handtekening mag het niet. Vraag je pas als de planken er al staan, dan moet alles eraf. Zo gaat het met het ja van de OR.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'resist',
+          title: 'Weerstand herkennen en bespreken',
+          teach: [
+            'Weerstand klinkt zelden als “nee”. Het ziet eruit als gemiste afspraken, mensen die niet vrijgemaakt worden, of “interessant, laten we het in het MT bespreken” (het managementteam).',
+            'Escaleer niet als eerste stap. Escalatie betekent een vastgelopen punt voorleggen aan iemand hoger die kan beslissen. Ga eerst naar de persoon en vraag: “Hoe zou dit eruit moeten zien om voor jouw team te werken?” Escaleer pas naar de sponsor als een besluit echt vastzit, en zeg het de persoon vooraf.\n\nIn Define, de eerste stap van DMAIC, maak je de kaart; tot Control, de laatste, houd je hem bij.',
+          ],
+          why: [
+            'Wie nee zegt, krijgt ruzie en verliest iets. Wie “interessant” zegt of geen tijd heeft, houdt de vrede en houdt het project tegen zonder dat iemand schuld heeft.',
+            'Wie over zijn hoofd wordt aangegeven, voelt zich overruled en gaat zich verzetten. Door eerst te vragen geef je hem de kans mee te sturen, en dan is escaleren zelden nodig.',
+          ],
+          simpler: [
+            'Denk aan een collega die “laten we het er later over hebben” zegt en niet meer terugkomt. Nee zegt hij nooit, maar er gebeurt ook niets. Zo klinkt weerstand: vriendelijk, uitstellend en moeilijk te pakken.',
+            'Denk aan een kind dat niet wil eten. Gaat de ouder meteen naar de grote baas, dan wordt het koppig. Vraagt hij eerst wat er mis is met het eten, dan komt er vaak een oplossing. Eerst praten, dan pas hulp zoeken.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'blind',
+          title: 'Het organogram liegt een beetje',
+          teach: [
+            'Een bekende valkuil: op de map staan alleen namen uit het organogram (het schema van wie onder wie valt). De echte macht zit vaak bij een planner die iedereen om raad vraagt, of bij de vakbondsman.',
+            'Experts verschillen over of je de map aan de klant laat zien. Velen houden een neutrale versie voor het team en hun eigen notities privé: “weinig steun” op een slide die iemand ziet, doet schade. Scherpe vraag aan de sponsor: “Wiens steun hebben we nodig die we nog niet hebben?”',
+          ],
+          why: [
+            'Een organogram toont wie formeel boven wie staat, niet wie wie vertrouwt. Mensen vragen raad aan wie het weet en wie ze mogen, en dat zijn zelden de bazen.',
+            'Een oordeel over mensen op papier kan ze bereiken, en dan is het vertrouwen weg. Met een neutrale versie kun je werken zonder dat iemand zich als obstakel gelabeld voelt.',
+          ],
+          simpler: [
+            'Denk aan een kantoor waar de printer kapotgaat. Niet de manager lost het op maar de collega die alles weet. Wie een plan wil laten slagen, moet die collega kennen, ook al staat hij niet bovenaan het schema.',
+            'Denk aan een notitie over een collega die per ongeluk op het scherm verschijnt. De schade is groter dan wat erin stond. Houd je aantekeningen over mensen voor jezelf en laat het team alleen een neutrale kaart zien.',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een netbeheerder: een project om de doorlooptijd (lead time, de weken van aanvraag tot werkende aansluiting) van aansluitingen voor kleinzakelijke klanten te verkorten. Sponsor: directeur klantaansluitingen. Proceseigenaar: hoofd werkvoorbereiding (het team dat vergunningen, materiaal en ploegen klaarzet voor een klus). Gebruikers: 12 werkvoorbereiders en 40 monteurs.\n\nInvloedrijk en stil: de IT-eigenaar van het planningssysteem en de regionale teamleiders die de ploegen indelen. Op je map staan de teamleiders hoog op invloed en belang, maar niemand heeft ze uitgenodigd. Je plant in week één drie één-op-ééntjes.\n\nEén teamleider vertelt dat ploegen 30% van de tijd naar storingen worden gehaald. Dat wordt cruciale data.',
-      },
       said: 'Wat je hoort in projecten: “Interessant, laten we het op de MT-agenda zetten.” Vaak betekent dat: nu niet, en misschien nooit.',
       recall: [
         {
           q: 'Bij een netbeheerder moet het project de doorlooptijd van aansluitingen verkorten. Welke van deze personen is de sponsor?',
-          options: ['Het hoofd werkvoorbereiding, dat het proces dagelijks runt en met de verandering moet leven', 'De werkvoorbereider die het project als eerste aankaartte bij de directie', 'De teamleider van de monteurs, die er in de praktijk de meeste last van heeft', 'De directeur klantaansluitingen, die over budget en resultaat gaat en kan beslissen'],
+          options: [
+            'Het hoofd werkvoorbereiding, dat het proces dagelijks runt en met de verandering moet leven',
+            'De werkvoorbereider die het project als eerste aankaartte bij de directie',
+            'De teamleider van de monteurs, die er in de praktijk de meeste last van heeft',
+            'De directeur klantaansluitingen, die over budget en resultaat gaat en kan beslissen',
+          ],
           answer: 'De directeur klantaansluitingen, die over budget en resultaat gaat en kan beslissen',
           why: 'De sponsor is eigenaar van budget en resultaat en kan beslissen. Het hoofd werkvoorbereiding is de proceseigenaar; wie het idee aankaartte of de meeste last heeft, is daarmee nog geen sponsor.',
         },
         {
           q: 'De IT-eigenaar van het planningssysteem kan het project vertragen, maar zijn eigen werk verandert nauwelijks. Hoe betrek je hem volgens de stakeholdermap?',
-          options: ['Wekelijks laten meedraaien in de werksessies', 'Tevreden houden met korte updates in zijn eigen taal', 'Goed informeren en laten meedoen in de details', 'In de gaten houden en reageren wanneer hij zelf iets vraagt'],
+          options: [
+            'Wekelijks laten meedraaien in de werksessies',
+            'Tevreden houden met korte updates in zijn eigen taal',
+            'Goed informeren en laten meedoen in de details',
+            'In de gaten houden en reageren wanneer hij zelf iets vraagt',
+          ],
           answer: 'Tevreden houden met korte updates in zijn eigen taal',
           why: 'Veel invloed en weinig belang: tevreden houden, met korte updates in zijn taal. Wekelijks betrekken is voor hoog op beide; informeren en laten meedoen voor weinig invloed en veel belang.',
         },
         {
           q: 'Een ploegleider maakt steeds geen operators vrij voor de workshops. Wat is je eerste stap?',
-          options: ['De sponsor vragen hem terecht te wijzen en zijn ploeg vrij te maken', 'De workshops houden met operators van andere ploegen', 'Hem vragen hoe het eruit moet zien om voor zijn ploeg te werken', 'Zijn ploeg een extra uitnodiging sturen met de naam van de sponsor erop'],
+          options: [
+            'De sponsor vragen hem terecht te wijzen en zijn ploeg vrij te maken',
+            'De workshops houden met operators van andere ploegen',
+            'Hem vragen hoe het eruit moet zien om voor zijn ploeg te werken',
+            'Zijn ploeg een extra uitnodiging sturen met de naam van de sponsor erop',
+          ],
           answer: 'Hem vragen hoe het eruit moet zien om voor zijn ploeg te werken',
           why: 'Escaleren is niet de eerste stap: ga eerst erheen en vraag wat nodig is om het voor zijn team te laten werken. Pas bij een echt vastgelopen besluit ga je naar de sponsor, en dan zeg je het hem vooraf.',
         },
         {
           q: 'Op je stakeholdermap staan na de intake alleen namen uit het organogram. Welke vraag levert de ontbrekende blokkeerders het snelst op?',
-          options: ['“Wie kan dit tegenhouden, ook zonder het hardop te zeggen?”', '“Wie heeft de hoogste functie in het organogram?”', '“Wie heeft dit project in het budget goedgekeurd?”', '“Wie wil dit project het liefst steunen?”'],
+          options: [
+            '“Wie kan dit tegenhouden, ook zonder het hardop te zeggen?”',
+            '“Wie heeft de hoogste functie in het organogram?”',
+            '“Wie heeft dit project in het budget goedgekeurd?”',
+            '“Wie wil dit project het liefst steunen?”',
+          ],
           answer: '“Wie kan dit tegenhouden, ook zonder het hardop te zeggen?”',
           why: 'De echte macht zit vaak niet op het organogram: de vraag naar wie het kan tegenhouden levert vaak een lachje en een naam op, die je deze week spreekt. De andere vragen leveren de bekende namen op.',
+        },
+        {
+          q: 'Koppel elke rol in een project aan wat die rol betekent.',
+          kind: 'match',
+          pairs: [
+            ['Sponsor', 'Eigenaar van budget en resultaat, kan beslissen'],
+            ['Proceseigenaar', 'Runt het proces en moet met de verandering leven'],
+            ['Gebruikers', 'Mensen van wie het werk verandert'],
+            ['Blokkeerders', 'Mensen wier belang, macht of tijd geraakt wordt'],
+          ],
+          why: 'Elke rol heeft een eigen belang bij het project. De sponsor beslist, de proceseigenaar leeft ermee, gebruikers voelen het in hun werk en blokkeerders kunnen het stilleggen.',
+        },
+        {
+          q: 'Je maakt de stakeholdermap voor een project dat de planning verandert. Wie zet je er ook op, ook al staat hij niet hoog in het organogram? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De directeur van de afdeling die het project betaalt',
+            'De planner die collega’s vaak om raad vragen',
+            'De stagiair van de planning',
+            'De vakbondsvertegenwoordiger van de ploeg',
+          ],
+          answers: ['De planner die collega’s vaak om raad vragen', 'De vakbondsvertegenwoordiger van de ploeg'],
+          why: 'Echte invloed zit vaak bij wie anderen om raad vragen of namens hen spreken. De directeur staat al in het organogram en de stagiair heeft weinig invloed.',
         },
       ],
       situation: {
@@ -976,12 +1109,30 @@ export default {
       },
       sayIt: 'Leg de projectleider van de klant in 60 seconden uit waarom je de teamleiders wilt spreken vóór de kick-off, het overleg waarmee het project officieel start.',
       terms: [
-        { term: 'Stakeholder', def: 'Iedereen die invloed heeft op het project of er last of baat van heeft.' },
-        { term: 'Sponsor', def: 'Eigenaar van budget en resultaat, en kan besluiten nemen.' },
-        { term: 'Proceseigenaar', def: 'De manager die het proces dagelijks runt en met de verandering moet leven.' },
-        { term: 'Stakeholdermap', def: 'Alle betrokkenen op invloed en belang gezet, om per persoon te bepalen hoe je ze betrekt.' },
-        { term: 'Blokkeerder', def: 'Iemand die het project kan vertragen of stoppen, vaak zonder nee te zeggen.' },
-        { term: 'Escalatie', def: 'Een vastgelopen besluit voorleggen aan iemand hoger die het kan nemen, open en als laatste stap.' },
+        {
+          term: 'Stakeholder',
+          def: 'Iedereen die invloed heeft op het project of er last of baat van heeft.',
+        },
+        {
+          term: 'Sponsor',
+          def: 'Eigenaar van budget en resultaat, en kan besluiten nemen.',
+        },
+        {
+          term: 'Proceseigenaar',
+          def: 'De manager die het proces dagelijks runt en met de verandering moet leven.',
+        },
+        {
+          term: 'Stakeholdermap',
+          def: 'Alle betrokkenen op invloed en belang gezet, om per persoon te bepalen hoe je ze betrekt.',
+        },
+        {
+          term: 'Blokkeerder',
+          def: 'Iemand die het project kan vertragen of stoppen, vaak zonder nee te zeggen.',
+        },
+        {
+          term: 'Escalatie',
+          def: 'Een vastgelopen besluit voorleggen aan iemand hoger die het kan nemen, open en als laatste stap.',
+        },
       ],
     },
     {
@@ -991,33 +1142,128 @@ export default {
       pre: [
         {
           q: 'Je bent een week bezig bij een pompenassemblage. Wat bouwt het snelst vertrouwen op bij de operators?',
-          options: ['Een heldere presentatie van het projectplan en de planning voor de ploegen tegelijk', 'Een ergernis oplossen die zij zelf noemden, zoals een ontbrekende sleutel', 'Een kick-off door de plantmanager met de doelen op één slide', 'De nulmeting en de rollen presenteren aan de teamleiders'],
+          options: [
+            'Een heldere presentatie van het projectplan en de planning voor de ploegen tegelijk',
+            'Een ergernis oplossen die zij zelf noemden, zoals een ontbrekende sleutel',
+            'Een kick-off door de plantmanager met de doelen op één slide',
+            'De nulmeting en de rollen presenteren aan de teamleiders',
+          ],
           answer: 'Een ergernis oplossen die zij zelf noemden, zoals een ontbrekende sleutel',
           why: 'Een quick win die van de mensen zelf komt, laat zien dat je doet wat je zegt. Plannen, kick-offs en benchmarks zijn nuttig, maar ze lossen niets op dat de operators dagelijks voelen.',
         },
       ],
-      teach: [
-        'Quick wins en fundament, tegelijk. Een quick win is een kleine, zichtbare verbetering die van de mensen zelf komt: een ontbrekend gereedschap, een printer die elke dienst vastloopt. Het fundament is het langzamere grondwerk: het dataverzamelplan voor de nulmeting (de nulmeting zelf meet je in de fase Measure), duidelijke rollen, een vast overlegritme.\n\nAlleen quick wins wordt een show. Alleen fundament, en mensen zien zes weken niks en haken af. Grove verhouding: één of twee quick wins in elk van de eerste vier weken.',
-        'De kick-off is het overleg waarmee het project officieel start: doel, scope, rollen, eerste stappen. Houd hem kort, zo’n uur, en laat de sponsor in zijn eigen woorden zeggen waarom het ertoe doet.\n\nVertrouwen komt daarna, van doen wat je zegt. Schrijf elke toezegging op, hoe klein ook (“ik check dat even bij IT”), en kom er binnen een week op terug, ook als het antwoord “nee, en dit is waarom” is.',
-        'Zit de eerste twee weken vooral op de vloer of bij de ploegen, niet in de vergaderzaal. Vraag voordat je iets voorstelt. Sta aan de lijn tijdens een omstelling; rij een dag mee met een ploeg monteurs.\n\nWat je daar ziet, verslaat elk rapport: de operator die 40 meter loopt voor een stuk gereedschap, de planner die drie mensen belt voor één antwoord. Schrijf tijden en aantallen op, niet alleen indrukken.',
-        'Zet het overlegritme vroeg neer: vaste overleggen met een vaste agenda. Een wekelijkse check van 30 minuten met de proceseigenaar, een korte stand-up met het team (een kwartier, staand: wat is af, wat zit vast), en een maandelijkse stuurgroep: het overleg waar de sponsor de voortgang checkt en besluiten neemt.\n\nVaste dag, vaste tijd, vaste agenda: voortgang op het doel, wat zit vast, welke besluiten zijn nodig. Zo zie je problemen in week drie, niet in maand vier.',
-        'Weerstand in week 1 tot 4 klinkt als “dit hebben we in 2019 ook geprobeerd” of “jij kent ons proces niet”. Allebei vaak waar.\n\nAntwoord: “Klopt, ik ken het niet zoals jij. Wat ging er in 2019 mis?” Die geschiedenis vertelt je wat je moet vermijden.\n\nEen bekende valkuil: de consultant jaagt zoveel quick wins na dat de nulmeting nooit gemeten wordt. Scherpe check in week 4: “Weten we het startgetal al?”',
+      parts: [
+        {
+          id: 'twotracks',
+          title: 'Quick wins en fundament',
+          teach: [
+            'Begin met twee sporen tegelijk. Een quick win is een kleine, zichtbare verbetering die van de mensen zelf komt: een ontbrekend gereedschap, een printer die elke dienst vastloopt. Het fundament is het langzamere grondwerk: het dataverzamelplan voor de nulmeting (de nulmeting zelf meet je in de fase Measure), duidelijke rollen, een vast overlegritme.',
+            'Alleen quick wins wordt een show: zonder nulmeting, het startgetal waar je later tegen vergelijkt, blijft er niets staan en kun je niet laten zien dat het werkte. Alleen fundament, en mensen zien zes weken niks en haken af. Grove verhouding: één of twee quick wins in elk van de eerste vier weken.',
+          ],
+          why: [
+            'Een quick win laat zien dat het project iets doet, een fundament zorgt dat het ook blijft werken. Mensen geloven wat ze zien, maar wat je niet vastlegt, verdwijnt weer.',
+            'Zichtbare winst houdt de steun vast zolang het langzame werk nog niets laat zien. Zonder dat grondwerk wijst niemand later aan wat het project heeft veranderd.',
+          ],
+          simpler: [
+            'Denk aan een tuin aanleggen. Een paar bloemen planten laat meteen iets zien. De bodem verbeteren en bewateren duurt langer maar zorgt dat het blijft groeien. Een quick win is de bloem, het fundament de grond.',
+            'Denk aan afvallen. Alleen een crashdieet geeft snel resultaat en gaat er daarna weer aan. Een lang plan zonder één zichtbaar succes laat je opgeven. Je wilt allebei: korte winst en een gewoonte die blijft.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'kickoff',
+          title: 'De kick-off en vertrouwen',
+          teach: [
+            'De kick-off is het overleg waarmee het project officieel start: doel, scope (wat wel en niet bij het project hoort), rollen, eerste stappen. Houd hem kort, zo’n uur, en laat de sponsor in zijn eigen woorden zeggen waarom het ertoe doet.',
+            'Vertrouwen komt daarna, van doen wat je zegt. Schrijf elke toezegging op, hoe klein ook (“ik check dat even bij IT”), en kom er binnen een week op terug, ook als het antwoord “nee, en dit is waarom” is.',
+          ],
+          why: [
+            'De ploeg gelooft de sponsor omdat hij beslist en betaalt. Zegt hij zelf waarom het project ertoe doet, dan is dat sterker dan wat jij erover vertelt. Een kort overleg houdt die boodschap scherp.',
+            'Vertrouwen groeit uit een lange rij kleine afspraken die nagekomen zijn. Eén vergeten toezegging is genoeg om het te laten wankelen, omdat de ander niet weet wat je nog meer vergeet.',
+          ],
+          simpler: [
+            'Denk aan het startsein van een wedstrijd. De scheidsrechter zegt kort wat er gaat gebeuren en de aanvoerder zegt waarom het ertoe doet. Dan begint het spel. Een lange toespraak voor de aftrap haalt de spanning eruit.',
+            'Denk aan een buurman die beloofde even naar je gootsteen te kijken. Doet hij het, ook als het antwoord “dit kan ik niet” is, dan vertrouw je hem. Een kleine beloofde stap, nagekomen, telt zwaarder dan een grote belofte.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'floor',
+          title: 'Eerst op de vloer kijken',
+          teach: [
+            'Zit de eerste twee weken vooral op de vloer of bij de ploegen, niet in de vergaderzaal. Vraag voordat je iets voorstelt. Sta aan de lijn tijdens een omstelling; rij een dag mee met een ploeg monteurs.',
+            'Wat je daar ziet, verslaat elk rapport: de operator die 40 meter loopt voor een stuk gereedschap, de planner die drie mensen belt voor één antwoord. Schrijf tijden en aantallen op, niet alleen indrukken. Zo reken je ook uit wat een klein probleem per jaar kost: minuten per dag keer dagen per jaar, gedeeld door 60, zijn uren.',
+          ],
+          why: [
+            'Een rapport laat weg wat mensen vanzelf doen en niet meer zien: omwegen, wachten, noodoplossingen. Op de vloer zie je het gebeuren, en de mensen zien dat je het wilt weten.',
+            'Een getal is lastig te negeren, een indruk wel. Tijden en aantallen laten ook zien hoe vaak iets gebeurt, waardoor een klein probleem dat elke dag terugkomt groot wordt.',
+          ],
+          simpler: [
+            'Denk aan een restaurantrecensent die niet de menukaart leest maar in de keuken meeloopt. Hij ziet wat er echt gebeurt en de koks zien dat hij het wil weten. Zo werkt een dag op de vloer.',
+            'Denk aan een druppelende kraan. Eén druppel is niets, maar wie de druppels per uur telt, komt al snel op een emmer per week. Een getal laat een klein terugkerend probleem groot zien.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Week 1 bij een pompenassemblage. Je staat twee dagen aan de lijn en zit één dag bij de planning.\n\nOperators vertellen dat de momentsleutel (een sleutel die bouten met een precieze kracht aandraait) in de middagdienst ontbreekt, wat zo’n 20 minuten per dienst kost. Je kaart het aan bij de teamleider; woensdag ligt er een tweede sleutel van 400 euro. Ondertussen zet je een stoplog van twee weken op voor de nulmeting en spreek je dinsdag 9:00 af als wekelijkse check met de productiemanager.\n\nIn week 3 komen operators uit zichzelf met problemen naar je toe. Dan weet je dat het vertrouwen er is.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'rhythm',
+          title: 'Het overlegritme',
+          teach: [
+            'Zet het overlegritme vroeg neer: vaste overleggen met een vaste agenda. Een wekelijkse check van 30 minuten met de proceseigenaar (de manager die het proces runt), een korte stand-up met het team (een kwartier, staand: wat is af, wat zit vast), en een maandelijkse stuurgroep: het overleg waar de sponsor de voortgang checkt en besluiten neemt.',
+            'Vaste dag, vaste tijd, vaste agenda: voortgang op het doel, wat zit vast, welke besluiten zijn nodig. Zo zie je problemen in week drie, niet in maand vier.',
+          ],
+          why: [
+            'Drie overleggen met drie kringen geven elk een eigen terugkoppeling: korte lijnen voor het team, de manager voor het proces en de sponsor voor besluiten. Zo blijft niets lang onzichtbaar.',
+            'Een vaste agenda maakt de eerste tien minuten zinvol, omdat iedereen weet wat er komt. Een vast moment voorkomt dat het verschuift als het druk wordt, en een probleem blijft dan klein.',
+          ],
+          simpler: [
+            'Denk aan een gezin met drie vaste momenten: ontbijt voor wat er vandaag komt, de weekplanning op zondag en een maandelijks gesprek over geld. Elk moment heeft een eigen onderwerp. Zo zie je kleine dingen snel, en grote besluiten komen niet uit de lucht vallen.',
+            'Denk aan de onderhoudsbeurt van je auto: vast moment, vaste lijst. Je ziet een slijtende band in week drie, niet nadat hij knalt. Een vaste agenda in een project doet hetzelfde met kleine problemen.',
+          ],
+          ask: ['r3', 'r5'],
+        },
+        {
+          id: 'resist',
+          title: 'Weerstand in de eerste weken',
+          teach: [
+            'Weerstand in week 1 tot 4 klinkt als “dit hebben we in 2019 ook geprobeerd” of “jij kent ons proces niet”. Allebei vaak waar. Antwoord: “Klopt, ik ken het niet zoals jij. Wat ging er in 2019 mis?” Die geschiedenis vertelt je wat je moet vermijden.',
+            'Een bekende valkuil: de consultant jaagt zoveel quick wins na dat de nulmeting nooit gemeten wordt. Scherpe check in week 4: “Weten we het startgetal al?”',
+          ],
+          why: [
+            'Wie al eens heeft meegemaakt dat zo’n project op niets uitliep, test jou eerst. Geef je hem gelijk en vraag je door, dan is hij een bron van lessen in plaats van een tegenstander.',
+            'Quick wins geven applaus en een nulmeting niet, dus de aantrekkingskracht is groot. Maar zonder startgetal kun je later niet laten zien wat het project opleverde.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe buurman die hoort dat hier eerder een speeltuin is geplaatst en na een jaar weer weggehaald. Zeg je dat hij gelijk heeft en vraag je wat er misging, dan krijg je een les. Verdedig je je plan, dan krijg je een tegenstander.',
+            'Denk aan iemand die afvalt maar nooit zijn startgewicht heeft genoteerd. Na drie maanden voelt het beter, maar niemand kan bewijzen hoeveel. Zo gaat het met quick wins zonder startgetal.',
+          ],
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Week 1 bij een pompenassemblage. Je staat twee dagen aan de lijn en zit één dag bij de planning.\n\nOperators vertellen dat de momentsleutel (een sleutel die bouten met een precieze kracht aandraait) in de middagdienst ontbreekt, wat zo’n 20 minuten per dienst kost. Je kaart het aan bij de teamleider; woensdag ligt er een tweede sleutel van 400 euro. Ondertussen zet je een stoplog van twee weken op voor de nulmeting en spreek je dinsdag 9:00 af als wekelijkse check met de productiemanager.\n\nIn week 3 komen operators uit zichzelf met problemen naar je toe. Dan weet je dat het vertrouwen er is.',
-      },
       said: 'Wat je hoort in projecten: “Leuk dat je er bent. Eens kijken of je er over drie maanden nog bent.”',
       recall: [
         {
           q: 'In week 4 heeft een consultant drie quick wins gescoord, maar nog geen dataplan, rollen of overlegritme. De sponsor is blij. Wat is het risico?',
-          options: ['De quick wins worden duurder dan de sponsor verwacht omdat het fundament later dubbel werk kost', 'De operators haken af omdat ze zes weken niets zien gebeuren in het project', 'Het resultaat blijft niet staan en niemand kan later laten zien dat het werkte', 'De sponsor wil dan geen fundament meer, want hij ziet al resultaat'],
+          options: [
+            'De quick wins worden duurder dan de sponsor verwacht omdat het fundament later dubbel werk kost',
+            'De operators haken af omdat ze zes weken niets zien gebeuren in het project',
+            'Het resultaat blijft niet staan en niemand kan later laten zien dat het werkte',
+            'De sponsor wil dan geen fundament meer, want hij ziet al resultaat',
+          ],
           answer: 'Het resultaat blijft niet staan en niemand kan later laten zien dat het werkte',
           why: 'Quick wins zonder fundament worden een show: er is geen meting om het effect te bewijzen en geen ritme om het vast te houden. Dat de operators afhaken is het risico van het omgekeerde, alleen fundament.',
         },
         {
           q: 'Een operator zegt: “Dit hebben we in 2019 ook geprobeerd en het mislukte.” Wat is het beste antwoord?',
-          options: ['“Deze keer is het anders: we hebben nu een sponsor en een kick-off.”', '“Dat was voor mijn tijd, dus daar kan ik weinig over zeggen.”', '“Laten we vooral naar de toekomst kijken en niet terug in de tijd.”', '“Klopt, ik ken het niet zoals jij. Wat ging er in 2019 mis?”'],
+          options: [
+            '“Deze keer is het anders: we hebben nu een sponsor en een kick-off.”',
+            '“Dat was voor mijn tijd, dus daar kan ik weinig over zeggen.”',
+            '“Laten we vooral naar de toekomst kijken en niet terug in de tijd.”',
+            '“Klopt, ik ken het niet zoals jij. Wat ging er in 2019 mis?”',
+          ],
           answer: '“Klopt, ik ken het niet zoals jij. Wat ging er in 2019 mis?”',
           why: 'Die geschiedenis vertelt je wat je moet vermijden, en je erkent dat hij het proces beter kent. De andere antwoorden wuiven zijn ervaring weg.',
         },
@@ -1030,9 +1276,36 @@ export default {
         },
         {
           q: 'De wekelijkse check met de proceseigenaar loopt uit en niemand weet meer waarom hij er is. Wat repareer je eerst?',
-          options: ['Een vaste dag en tijd met een vaste agenda: voortgang, wat zit vast, welke besluiten nodig', 'Het aantal deelnemers verhogen zodat er meer meningen zijn en niemand zich buitengesloten voelt', 'Een nieuw slidedeck per week zodat het er professioneel uitziet voor de sponsor', 'Het overleg laten vervallen in weken zonder probleem, zodat het niet vervelend wordt'],
+          options: [
+            'Een vaste dag en tijd met een vaste agenda: voortgang, wat zit vast, welke besluiten nodig',
+            'Het aantal deelnemers verhogen zodat er meer meningen zijn en niemand zich buitengesloten voelt',
+            'Een nieuw slidedeck per week zodat het er professioneel uitziet voor de sponsor',
+            'Het overleg laten vervallen in weken zonder probleem, zodat het niet vervelend wordt',
+          ],
           answer: 'Een vaste dag en tijd met een vaste agenda: voortgang, wat zit vast, welke besluiten nodig',
           why: 'Vaste tijd en agenda maken problemen zichtbaar in week drie in plaats van maand vier. Meer mensen, slides of een probleemgestuurd overleg verwatert het ritme.',
+        },
+        {
+          q: 'Welke dingen helpen om in de eerste weken vertrouwen op te bouwen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De kick-off uitbreiden tot een hele dag met uitgebreide presentaties',
+            'Een toezegging opschrijven, hoe klein ook',
+            'Op een toezegging terugkomen zodra de sponsor ernaar vraagt',
+            'Binnen een week terugkomen op een toezegging, ook als het antwoord nee is',
+          ],
+          answers: ['Een toezegging opschrijven, hoe klein ook', 'Binnen een week terugkomen op een toezegging, ook als het antwoord nee is'],
+          why: 'Vertrouwen komt van nagekomen kleine afspraken, ook slecht nieuws. Een lange kick-off is niet nodig en wachten tot de sponsor vraagt, laat de ploeg in het ongewisse.',
+        },
+        {
+          q: 'Koppel elk overleg aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Wekelijkse check', 'Dertig minuten met de proceseigenaar'],
+            ['Stand-up', 'Een kwartier staand: wat is af, wat zit vast'],
+            ['Stuurgroep', 'Maandelijks: de sponsor checkt voortgang en besluit'],
+          ],
+          why: 'Elk overleg heeft een eigen kring en een eigen doel: de manager voor het proces, het team voor het dagelijkse werk en de sponsor voor besluiten.',
         },
       ],
       situation: {
@@ -1059,11 +1332,26 @@ export default {
       },
       sayIt: 'Leg de proceseigenaar in 60 seconden uit waarom je je eerste twee weken vooral op de vloer doorbrengt.',
       terms: [
-        { term: 'Quick win', def: 'Een kleine, zichtbare verbetering die de mensen zelf aandroegen, binnen een paar dagen geregeld.' },
-        { term: 'Fundament', def: 'Het langzamere grondwerk: dataplan voor de nulmeting, rollen en ritme, zodat resultaten blijven.' },
-        { term: 'Kick-off', def: 'Het overleg waarmee het project officieel start: doel, scope, rollen en eerste stappen.' },
-        { term: 'Stuurgroep', def: 'Het vaste overleg, vaak maandelijks, waar de sponsor de voortgang checkt en besluiten neemt.' },
-        { term: 'Overlegritme', def: 'Vaste overleggen met een vaste agenda, wekelijks met de eigenaar en maandelijks met de sponsor.' },
+        {
+          term: 'Quick win',
+          def: 'Een kleine, zichtbare verbetering die de mensen zelf aandroegen, binnen een paar dagen geregeld.',
+        },
+        {
+          term: 'Fundament',
+          def: 'Het langzamere grondwerk: dataplan voor de nulmeting, rollen en ritme, zodat resultaten blijven.',
+        },
+        {
+          term: 'Kick-off',
+          def: 'Het overleg waarmee het project officieel start: doel, scope, rollen en eerste stappen.',
+        },
+        {
+          term: 'Stuurgroep',
+          def: 'Het vaste overleg, vaak maandelijks, waar de sponsor de voortgang checkt en besluiten neemt.',
+        },
+        {
+          term: 'Overlegritme',
+          def: 'Vaste overleggen met een vaste agenda, wekelijks met de eigenaar en maandelijks met de sponsor.',
+        },
       ],
     },
     {
@@ -1073,29 +1361,119 @@ export default {
       pre: [
         {
           q: 'De productiemanager zegt: “Mijn mensen zitten vol, doe jij het voorwerk maar.” Wie is volgens Peter Block verantwoordelijk voor het slagen van de verandering?',
-          options: ['Klant en consultant elk voor de helft', 'Vooral de klant, want het is zijn organisatie', 'Vooral de consultant, want die wordt betaald om het op te lossen', 'De stuurgroep, want die beslist over het project'],
+          options: [
+            'Klant en consultant elk voor de helft',
+            'Vooral de klant, want het is zijn organisatie',
+            'Vooral de consultant, want die wordt betaald om het op te lossen',
+            'De stuurgroep, want die beslist over het project',
+          ],
           answer: 'Klant en consultant elk voor de helft',
           why: 'Bij Block is de verantwoordelijkheid vijftig-vijftig: de klant is eigenaar van de verandering, de consultant van zijn deel van het werk. Neemt de consultant alles op zich, dan verandert er niets als hij weggaat.',
         },
       ],
-      teach: [
-        'Contracteren (contracting) is meer dan de offerte tekenen. Peter Block (Flawless Consulting, eerste druk 1981) bedoelt ermee: samen afspreken wat jullie gaan doen, wat ieder inbrengt en hoe jullie samenwerken. Dat gaat over de inhoud én over de relatie.\n\nHet gebeurt in een gesprek met de sponsor, niet alleen op papier. Dat contractgesprek (contracting meeting) houd je bij de start, maar je komt er later steeds op terug.',
-        'De kern is wensen en aanbod (wants and offers). Jij zegt wat je van de klant nodig hebt: “Twee operators vier uur per week, toegang tot de stopdata, en een uur per twee weken met jou.” En wat je biedt: “Een diagnose in vier weken, en elke vrijdag een update van een halve pagina.”\n\nDaarna vraag je de sponsor hetzelfde: “Wat wil jij van mij? Hoe wil je dat ik met je samenwerk?” Zo wordt het geen bestelling maar een afspraak.',
-        'Block stelt dat de verantwoordelijkheid vijftig-vijftig is: de klant is eigenaar van zijn organisatie en de verandering, de consultant van zijn deel van het werk. Neemt een consultant alles op zich, dan verandert er niks als hij weggaat.\n\nZeg het ook hardop: “Ik kan analyseren en begeleiden, maar de verandering maken jouw mensen. Daarom vraag ik om hun tijd.” Een sponsor die dat niet wil, zegt iets belangrijks over het project.',
-        'Bespreek ook de lastige dingen vooraf: wat doen we als een afspraak niet nagekomen wordt? Wie mag ik bellen als ik vastloop? Hoe wil je slecht nieuws horen? Dat voelt ongemakkelijk in week één, maar in week zes is het te laat.\n\nVeranderen de omstandigheden, dan is hercontracteren (recontracting) normaal: de afspraken opnieuw maken. “We spraken twee operators af; het zijn er nul geworden. Laten we kijken wat dat betekent voor het doel en de datum.”',
-        'Waar experts het over oneens zijn: in grote bureaus regelt een partner het contract, en een junior “doet alleen het werk”. Block zou zeggen dat elke consultant met zijn eigen aanspreekpunt contracteert, ook binnen een groter contract. Een tussenweg: bespreek je wensen en aanbod met je eigen manager en met je dagelijkse contactpersoon.\n\nScherpe vraag aan het eind van het contractgesprek: “Wat zou ervoor zorgen dat je over drie maanden spijt hebt van deze afspraak?”',
+      parts: [
+        {
+          id: 'meaning',
+          title: 'Contracteren is meer dan tekenen',
+          teach: [
+            'Contracteren (contracting) is meer dan de offerte tekenen. Peter Block (Flawless Consulting, eerste druk 1981) bedoelt ermee: samen afspreken wat jullie gaan doen, wat ieder inbrengt en hoe jullie samenwerken. Dat gaat over de inhoud én over de relatie.',
+            'Het gebeurt in een gesprek met de sponsor, niet alleen op papier. Dat contractgesprek (contracting meeting) houd je bij de start, maar je komt er later steeds op terug.',
+          ],
+          why: [
+            'Een papieren contract legt vast wat er geleverd wordt, maar niet wat ieder doet als het lastig wordt. Dat zit in de relatie, en die bouw je door erover te praten.',
+            'Omstandigheden veranderen, mensen wisselen, doelen schuiven. Een afspraak die je één keer maakt is dan snel achterhaald, dus de gesprekken gaan door zolang het project loopt.',
+          ],
+          simpler: [
+            'Denk aan samenwonen. Op papier staat wat je wettelijk afspreekt, maar wie de afwas doet en hoe je met ruzie omgaat, bespreek je in een gesprek. Zo is ook een contract met een klant meer dan het papier.',
+            'Denk aan een routebeschrijving die je onderweg bijstelt als een weg afgesloten blijkt. Je spreekt bij de start af waar je heen gaat, en je blijft overleggen als het landschap verandert.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'wants',
+          title: 'Wensen en aanbod',
+          teach: [
+            'De kern is wensen en aanbod (wants and offers). Jij zegt wat je van de klant nodig hebt: “Twee operators vier uur per week, toegang tot de stopdata, en een uur per twee weken met jou.” En wat je biedt: “Een diagnose in vier weken, en elke vrijdag een update van een halve pagina.”',
+            'Daarna vraag je de sponsor hetzelfde: “Wat wil jij van mij? Hoe wil je dat ik met je samenwerk?” Zo wordt het geen bestelling maar een afspraak. Maak je wensen concreet in uren van de klant: mensen keer uren per week keer weken, plus losse bijeenkomsten.',
+          ],
+          why: [
+            'Een klant die alleen een bestelling plaatst, voelt zich geen eigenaar van het resultaat. Als jullie allebei zeggen wat je nodig hebt en biedt, ligt er een afspraak waar beide kanten achter staan.',
+            'Alleen jouw wensen klinken als eisen. Vraag je ook wat hij wil, dan hangen jullie van elkaar af, en mensen houden zich eerder aan een afspraak waar ze zelf aan meebouwden.',
+          ],
+          simpler: [
+            'Denk aan twee mensen die samen verhuizen. De een zegt: ik draag de dozen en jij rijdt de bus. Dat is een afspraak. Zegt er één: jij doet alles, dan is het een bestelling.',
+            'Denk aan een eerste afspraak met een nieuwe sportmaat. Je zegt wat je van hem verwacht, maar vraagt ook: wat wil jij van mij? Zo ontstaat een routine waar beiden zich aan houden, geen eenzijdig schema.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'half',
+          title: 'Vijftig-vijftig verantwoordelijk',
+          teach: [
+            'Block stelt dat de verantwoordelijkheid vijftig-vijftig is: de klant is eigenaar van zijn organisatie en de verandering, de consultant van zijn deel van het werk. Neemt een consultant alles op zich, dan verandert er niks als hij weggaat.',
+            'Zeg het ook hardop: “Ik kan analyseren en begeleiden, maar de verandering maken jouw mensen. Daarom vraag ik om hun tijd.” Een sponsor die dat niet wil, zegt iets belangrijks over het project.',
+          ],
+          why: [
+            'Verandering blijft alleen staan als de mensen die er elke dag mee werken haar zelf dragen. Een consultant is tijdelijk, dus wat hij alleen doet, valt weg zodra hij vertrekt.',
+            'Tijd van mensen is wat een klant echt kost. Wie dat niet wil geven, zegt dat dit project niet zo belangrijk is, en dat weet je liever in week één dan in week zes.',
+          ],
+          simpler: [
+            'Denk aan een personal trainer. Hij kan je schema schrijven en aanwijzingen geven, maar hij kan de oefeningen niet voor je doen. Zodra hij weg is, blijft alleen over wat jij zelf deed.',
+            'Denk aan iemand die zegt dat het huis opgeruimd moet worden, maar niet wil helpen. Dan is het vooral jouw wens, niet zijn probleem. Weigert een sponsor tijd van zijn mensen, dan zegt dat hoe belangrijk hij het project echt vindt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je start bij een zuivelfabriek een project om de omsteltijd op de afvullijn te verkorten. In het voorstel staat: “De klant stelt een kernteam beschikbaar.” In het eerste gesprek zegt de productiemanager: “Mijn mensen zitten vol, dus doe jij het voorwerk maar, dan kijken zij er aan het eind naar.” Je hebt acht weken.',
+            ask: 'Welke wensen en welk aanbod breng je in, en wat zeg je over zijn voorstel?',
+            reveal: 'Benoem eerst wat er gebeurt: “Als ik het voorwerk alleen doe, krijg je een rapport over jullie omstellingen, geschreven door iemand die er nooit één gedaan heeft.” Dan je wensen, concreet: 2 operators × 4 uur per week × 8 weken = 64 uur, plus de ploegleider bij drie workshops.\n\nJe aanbod: “Ik plan alles rond de omstellingen die er toch al zijn, dus geen extra stilstand, en elke vrijdag een halve pagina update.” En vraag: “Wat heb jij van mij nodig om die uren vrij te maken?” Lukt het echt niet, hercontracteer dan: kleinere scope of later beginnen.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'hard',
+          title: 'Lastige dingen vooraf, en hercontracteren',
+          teach: [
+            'Bespreek ook de lastige dingen vooraf: wat doen we als een afspraak niet nagekomen wordt? Wie mag ik bellen als ik vastloop? Hoe wil je slecht nieuws horen? Dat voelt ongemakkelijk in week één, maar in week zes is het te laat.',
+            'Veranderen de omstandigheden, dan is hercontracteren (recontracting) normaal: de afspraken opnieuw maken. “We spraken twee operators af; het zijn er nul geworden. Laten we kijken wat dat betekent voor het doel en de datum.”',
+          ],
+          why: [
+            'In week zes is er al gedoe en dan voelt elke vraag als een verwijt. Vooraf is er nog goede wil, dus dan kun je zakelijk afspreken wat er bij een probleem gebeurt.',
+            'Een afspraak die niet meer klopt maar blijft staan, geeft verstopte irritatie. Opnieuw afspreken maakt het probleem bespreekbaar en voorkomt dat doel en datum stilletjes onhaalbaar worden.',
+          ],
+          simpler: [
+            'Denk aan twee huisgenoten die bij het intrekken afspreken wat er gebeurt als iemand de huur te laat betaalt. Op dag één is dat makkelijk, op de dag dat het gebeurt veel lastiger. Praat dus vooraf over wat ongemakkelijk kan worden.',
+            'Denk aan een reisplan waarin de trein uitvalt. Je blijft niet het oude schema volgen, je spreekt een nieuwe route af. Hercontracteren is dat: de afspraken aanpassen aan wat er echt gebeurt.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'limits',
+          title: 'Wie contracteert, en de spijtvraag',
+          teach: [
+            'Waar experts het over oneens zijn: in grote bureaus regelt een partner (de hoogste adviseur van het bureau) het contract, en een junior “doet alleen het werk”. Block zou zeggen dat elke consultant met zijn eigen aanspreekpunt contracteert, ook binnen een groter contract.',
+            'Een tussenweg: bespreek je wensen en aanbod met je eigen manager en met je dagelijkse contactpersoon. Scherpe vraag aan het eind van het contractgesprek: “Wat zou ervoor zorgen dat je over drie maanden spijt hebt van deze afspraak?”',
+          ],
+          why: [
+            'De partner kent de sponsor, de junior kent het werk en de mensen. Als alleen de partner afspreekt, weet niemand die het doet wat er is toegezegd en voelt hij zich er niet aan gebonden.',
+            'Een vraag naar spijt brengt een stille zorg naar boven die niemand bij het tekenen zou noemen. Dan kun je hem nu bespreken in plaats van in maand drie.',
+          ],
+          simpler: [
+            'Denk aan een verkoper die iets belooft dat de monteur moet waarmaken. Weet de monteur van niets, dan voelt hij zich niet gebonden. Wie het werk doet, moet de afspraak zelf hebben gemaakt of haar tenminste kennen.',
+            'Denk aan de vraag bij het sluiten van een koop: wat zou ervoor zorgen dat je over een jaar spijt hebt? Dan komt de aarzeling die niemand zei boven tafel, zolang je er nog iets aan kunt doen.',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Je start bij een zuivelfabriek een project om de omsteltijd op de afvullijn te verkorten. In het voorstel staat: “De klant stelt een kernteam beschikbaar.” In het eerste gesprek zegt de productiemanager: “Mijn mensen zitten vol, dus doe jij het voorwerk maar, dan kijken zij er aan het eind naar.” Je hebt acht weken.',
-        ask: 'Welke wensen en welk aanbod breng je in, en wat zeg je over zijn voorstel?',
-        reveal: 'Benoem eerst wat er gebeurt: “Als ik het voorwerk alleen doe, krijg je een rapport over jullie omstellingen, geschreven door iemand die er nooit één gedaan heeft.” Dan je wensen, concreet: 2 operators × 4 uur per week × 8 weken = 64 uur, plus de ploegleider bij drie workshops.\n\nJe aanbod: “Ik plan alles rond de omstellingen die er toch al zijn, dus geen extra stilstand, en elke vrijdag een halve pagina update.” En vraag: “Wat heb jij van mij nodig om die uren vrij te maken?” Lukt het echt niet, hercontracteer dan: kleinere scope of later beginnen.',
-      },
       said: 'Wat je hoort in projecten: “Jullie zijn de experts, dus zeg het maar.” Klinkt als vertrouwen, maar betekent vaak: wij doen niet mee.',
       recall: [
         {
           q: 'Je vraagt de sponsor om twee operators vier uur per week en toegang tot de stopdata, en je biedt een diagnose in vier weken. Wat doe je daarna volgens Block?',
-          options: ['De afspraak door de sponsor laten tekenen en het contract versturen', 'Aan de sponsor vragen wat hij van jou wil en hoe hij wil samenwerken', 'De wensen laten staan en het aanbod in het voorstel zetten', 'Je wensen beperken tot wat hij zeker zal toezeggen'],
+          options: [
+            'De afspraak door de sponsor laten tekenen en het contract versturen',
+            'Aan de sponsor vragen wat hij van jou wil en hoe hij wil samenwerken',
+            'De wensen laten staan en het aanbod in het voorstel zetten',
+            'Je wensen beperken tot wat hij zeker zal toezeggen',
+          ],
           answer: 'Aan de sponsor vragen wat hij van jou wil en hoe hij wil samenwerken',
           why: 'Wensen en aanbod gaan twee kanten op: ook de sponsor zegt wat hij van jou wil. Pas dan wordt het een afspraak in plaats van een bestelling.',
         },
@@ -1108,15 +1486,65 @@ export default {
         },
         {
           q: 'Je had twee operators afgesproken, maar na week 3 zijn het er nul. De sponsor zegt dat het project gewoon moet doorgaan. Wat doe je?',
-          options: ['De analyse zelf doen, zonder operators, en niets zeggen', 'Wachten tot de stuurgroep van volgende maand en het daar bespreken', 'De einddatum laten staan en hem erop wijzen dat de afspraak over de operators van hem kwam', 'Hercontracteren: bespreken wat nul operators voor doel en datum betekent'],
+          options: [
+            'De analyse zelf doen, zonder operators, en niets zeggen',
+            'Wachten tot de stuurgroep van volgende maand en het daar bespreken',
+            'De einddatum laten staan en hem erop wijzen dat de afspraak over de operators van hem kwam',
+            'Hercontracteren: bespreken wat nul operators voor doel en datum betekent',
+          ],
           answer: 'Hercontracteren: bespreken wat nul operators voor doel en datum betekent',
           why: 'Veranderen de omstandigheden, dan is hercontracteren normaal: de afspraken opnieuw maken met de gevolgen voor doel en datum. De einddatum vasthouden en schuld toewijzen lost het gat niet op.',
         },
         {
           q: 'Een collega-consultant zegt: “Ik neem het gewoon helemaal op me, dan hoeft de klant niets te doen.” Welk risico noem je?',
-          options: ['Wat alleen de consultant verandert, verdwijnt als hij weggaat', 'De consultant raakt zijn onafhankelijkheid kwijt en kan de sponsor niet meer tegenspreken', 'De consultant draagt dan juridisch de volledige aansprakelijkheid', 'Het project duurt langer omdat de consultant alles zelf moet doen'],
+          options: [
+            'Wat alleen de consultant verandert, verdwijnt als hij weggaat',
+            'De consultant raakt zijn onafhankelijkheid kwijt en kan de sponsor niet meer tegenspreken',
+            'De consultant draagt dan juridisch de volledige aansprakelijkheid',
+            'Het project duurt langer omdat de consultant alles zelf moet doen',
+          ],
           answer: 'Wat alleen de consultant verandert, verdwijnt als hij weggaat',
           why: 'De verantwoordelijkheid is vijftig-vijftig: de verandering moet door de mensen van de klant gedragen worden. Doet de consultant het alleen, dan verandert er niets als hij vertrekt.',
+        },
+        {
+          q: 'Je legt een nieuwe collega uit wat contracteren volgens Block inhoudt voor een gesprek met een sponsor. Welke antwoorden kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De offerte die de sponsor tekent',
+            'Afspreken wat jullie gaan doen en wat ieder inbrengt',
+            'Een eenmalig contract dat je na het tekenen niet meer bespreekt',
+            'Afspreken hoe jullie gaan samenwerken',
+          ],
+          answers: ['Afspreken wat jullie gaan doen en wat ieder inbrengt', 'Afspreken hoe jullie gaan samenwerken'],
+          why: 'Contracteren gaat over de inhoud en over de relatie, en je komt er later op terug. Een prijs of een eenmalig papier is te smal.',
+        },
+        {
+          q: 'Een collega vraagt hoe contracteren werkt in een groot adviesbureau. Welke uitspraken over wie contracteert kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Block ziet een consultant met zijn eigen aanspreekpunt afspreken',
+            'In een groot bureau regelt de junior het contract',
+            'Een tussenweg is wensen en aanbod bespreken met je eigen manager en je contactpersoon',
+            'Een partner kan namens de junior afspreken zonder dat de junior het weet',
+          ],
+          answers: [
+            'Block ziet een consultant met zijn eigen aanspreekpunt afspreken',
+            'Een tussenweg is wensen en aanbod bespreken met je eigen manager en je contactpersoon',
+          ],
+          why: 'Volgens Block contracteert ieder met zijn eigen aanspreekpunt, en de tussenweg is overleg met je manager en contactpersoon. Een junior die niets weet voelt zich niet gebonden.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van een goed contractgesprek in de juiste volgorde.',
+          kind: 'order',
+          items: [
+            'Zeg wat je van de klant nodig hebt',
+            'Zeg wat je zelf biedt',
+            'Vraag de sponsor wat hij van jou wil',
+            'Bespreek wat er gebeurt als een afspraak niet nagekomen wordt',
+          ],
+          why: 'Eerst leg je je wensen en aanbod neer, dan vraag je de sponsor hetzelfde, en daarna bespreek je de lastige dingen. Zo wordt het een afspraak in plaats van een bestelling.',
         },
       ],
       situation: {
@@ -1134,19 +1562,27 @@ export default {
             '“De teamleiders zitten vol. Werk maar met wat je hebt.”',
           ],
           model: '“Ik snap het, en ik ga zuinig met je tijd om. Het half uur is er voor besluiten die alleen jij kunt nemen; zonder dat blijft het liggen en betaal je mij om te wachten. Voor de teamleiders: wat als ik één uur per week vraag, rond hun vaste overleg? Dan kijken we na vier weken of het genoeg is.”',
-          rubric: [
-            'Erkent zijn drukte',
-            'Legt uit wat zijn tijd hem zelf oplevert',
-            'Stelt een kleinere, concrete vraag voor met een evaluatiemoment',
-          ],
+          rubric: ['Erkent zijn drukte', 'Legt uit wat zijn tijd hem zelf oplevert', 'Stelt een kleinere, concrete vraag voor met een evaluatiemoment'],
         },
       },
       sayIt: 'Leg een collega in 60 seconden uit wat contracteren volgens Block is en waarom je ook je eigen wensen uitspreekt.',
       terms: [
-        { term: 'Contracteren', def: 'Samen afspreken wat je gaat doen, wat ieder inbrengt en hoe je samenwerkt; inhoud én relatie.' },
-        { term: 'Wensen en aanbod', def: 'Wat jij van de klant nodig hebt en wat je biedt, en hetzelfde van zijn kant.' },
-        { term: 'Vijftig-vijftig', def: 'Block: klant en consultant zijn elk voor de helft verantwoordelijk voor het slagen van de opdracht.' },
-        { term: 'Hercontracteren', def: 'De afspraken opnieuw maken als de omstandigheden veranderen.' },
+        {
+          term: 'Contracteren',
+          def: 'Samen afspreken wat je gaat doen, wat ieder inbrengt en hoe je samenwerkt; inhoud én relatie.',
+        },
+        {
+          term: 'Wensen en aanbod',
+          def: 'Wat jij van de klant nodig hebt en wat je biedt, en hetzelfde van zijn kant.',
+        },
+        {
+          term: 'Vijftig-vijftig',
+          def: 'Block: klant en consultant zijn elk voor de helft verantwoordelijk voor het slagen van de opdracht.',
+        },
+        {
+          term: 'Hercontracteren',
+          def: 'De afspraken opnieuw maken als de omstandigheden veranderen.',
+        },
       ],
     },
     {
@@ -1156,49 +1592,176 @@ export default {
       pre: [
         {
           q: 'Een project verandert de roosterregeling in een Nederlandse fabriek met 200 mensen. De cao regelt de roosters niet. Wat moet er volgens de wet gebeuren?',
-          options: ['Niets: roosters zijn een zaak van de werkgever', 'De ondernemingsraad moet instemmen met de wijziging', 'De vakbond moet de nieuwe roosters mede ondertekenen', 'De medewerkers moeten per persoon akkoord geven'],
+          options: [
+            'Niets: roosters zijn een zaak van de werkgever',
+            'De ondernemingsraad moet instemmen met de wijziging',
+            'De vakbond moet de nieuwe roosters mede ondertekenen',
+            'De medewerkers moeten per persoon akkoord geven',
+          ],
           answer: 'De ondernemingsraad moet instemmen met de wijziging',
           why: 'Een wijziging van werk- en rusttijden valt onder het instemmingsrecht van de ondernemingsraad (WOR art. 27), tenzij de cao het al regelt. Sla je dat over, dan kan een project maanden stilliggen.',
         },
       ],
-      teach: [
-        'Een sponsor alleen is te weinig voor een verandering die meerdere afdelingen raakt. John Kotter (Leading Change, 1996) maakt het vormen van een coalitie (guiding coalition) de tweede van zijn acht stappen: een kleine groep met genoeg positie, kennis en geloofwaardigheid om de verandering te dragen.\n\nIn een fabriek is dat bijvoorbeeld de plantmanager, de manager TD (technische dienst), een gerespecteerde ploegleider en iemand van planning. Samen dekken ze macht, vakkennis en de vloer.',
-        'Kijk verder dan het organogram. Er is ook een informeel netwerk (informal network): wie bij wie om raad gaat, wie elkaar vertrouwt en wiens mening de ploeg volgt. Vraag op de vloer: “Bij wie ga je langs als iets echt niet werkt?” Dezelfde twee of drie namen komen steeds terug.\n\nDie mensen haal je er vroeg bij. Een operator met twintig dienstjaren die meedenkt, overtuigt zijn collega’s sneller dan elke presentatie van de directie.',
-        'In Nederland moet een bedrijf met 50 of meer mensen een ondernemingsraad (OR, works council) hebben; die hoort vaak bij je coalitie. De WOR (Wet op de ondernemingsraden) geeft de OR adviesrecht (right of advice) bij onder meer een belangrijke organisatiewijziging (art. 25), en instemmingsrecht (right of consent) bij werk- en rusttijdenregelingen (art. 27), tenzij de cao die regelt.\n\nVraag advies terwijl het nog wezenlijke invloed op het besluit kan hebben (art. 25 lid 2). Zo niet, dan kan de OR in beroep bij de Ondernemingskamer in Amsterdam (art. 26).',
-        'Hoe pak je het aan? Spreek iedereen eerst één op één, voordat ze samen aan tafel zitten: wat is hun belang, wat is hun zorg? Besluiten in een overleg worden meestal daarvoor al in de gangen voorbereid.\n\nZet daarna het eerste gezamenlijke moment neer, bijvoorbeeld een gemba-ronde (samen gaan kijken op de vloer) en een gesprek over de cijfers. Ziet iedereen hetzelfde probleem, dan wordt overeenstemming over de aanpak veel makkelijker.',
-        'Waar experts het over oneens zijn: sommigen vinden een coalitie bouwen politiek gedoe en willen alleen de inhoud laten spreken. Anderen zeggen dat goede inhoud zonder steun bijna nooit landt. Kotters stappenmodel wordt ook bekritiseerd als te lineair; in de praktijk loop je de stappen door elkaar.\n\nScherpe vraag aan de sponsor: “Als jij drie maanden weg bent, wie houdt dit dan overeind?” Weet hij geen naam, dan is er nog geen coalitie.',
+      parts: [
+        {
+          id: 'core',
+          title: 'Een sponsor is niet genoeg',
+          teach: [
+            'Een sponsor alleen is te weinig voor een verandering die meerdere afdelingen raakt. John Kotter (Leading Change, 1996) maakt het vormen van een coalitie (guiding coalition) de tweede van zijn acht stappen: een kleine groep met genoeg positie, kennis en geloofwaardigheid om de verandering te dragen.',
+            'In een fabriek is dat bijvoorbeeld de plantmanager, de manager TD (technische dienst), een gerespecteerde ploegleider en iemand van planning. Samen dekken ze macht, vakkennis en de vloer.',
+          ],
+          why: [
+            'Een sponsor kan beslissen, maar niet overal tegelijk zijn. Een verandering gaat over het werk van veel afdelingen, dus er zijn mensen nodig die in elke kring gehoord worden en doorgeven wat er echt speelt.',
+            'Elk type invloed werkt op een ander publiek: macht zorgt dat er besloten wordt, vakkennis dat het klopt, de vloer dat mensen het volgen. Mist er één, dan blijft dat deel van de organisatie achter.',
+          ],
+          simpler: [
+            'Denk aan een buurtactie voor een zebrapad. Eén wethouder is te weinig. Je hebt iemand met invloed nodig, iemand die het verkeer kent en een buurtbewoner die de rest meekrijgt. Samen kunnen ze het dragen.',
+            'Denk aan een bouwteam: de opdrachtgever beslist, de constructeur weet wat kan, de uitvoerder kent de bouwplaats. Valt er één weg, dan loopt het mis. Een coalitie dekt zo de drie kanten.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'informal',
+          title: 'Het informele netwerk',
+          teach: [
+            'Kijk verder dan het organogram. Er is ook een informeel netwerk (informal network): wie bij wie om raad gaat, wie elkaar vertrouwt en wiens mening de ploeg volgt. Vraag op de vloer: “Bij wie ga je langs als iets echt niet werkt?” Dezelfde twee of drie namen komen steeds terug.',
+            'Die mensen haal je er vroeg bij. Een operator met twintig dienstjaren die meedenkt, overtuigt zijn collega’s sneller dan elke presentatie van de directie.',
+          ],
+          why: [
+            'Mensen zoeken raad bij wie het weet en wie ze vertrouwen. Dat loopt langs vriendschap en ervaring, niet langs functietitels, dus een vraag naar wie ze benaderen laat het echte netwerk zien.',
+            'Een collega met wie je jaren hebt samengewerkt, geloof je sneller dan een boodschap van boven. Hij heeft gezien wat werkt en wat niet, en zijn oordeel draagt verder dan een presentatie.',
+          ],
+          simpler: [
+            'Denk aan een kantoor waar de printer kapotgaat. Niemand loopt naar de teamleider, iedereen naar de collega die het altijd oplost. Wie de echte routes wil kennen, vraagt: bij wie loop jij langs als iets niet werkt?',
+            'Denk aan de recensie van een vriend over een restaurant. Je gelooft hem sneller dan een advertentie. In een fabriek werkt het zo: een ervaren collega die meedenkt, overtuigt meer dan een directiepresentatie.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'or',
+          title: 'De OR op tijd betrekken',
+          teach: [
+            'In Nederland moet een bedrijf met 50 of meer mensen een ondernemingsraad (OR, works council) hebben; die hoort vaak bij je coalitie. De WOR (Wet op de ondernemingsraden) geeft de OR adviesrecht (right of advice) bij onder meer een belangrijke organisatiewijziging (art. 25), en instemmingsrecht (right of consent) bij werk- en rusttijdenregelingen (art. 27), tenzij de cao die regelt.',
+            'Vraag advies terwijl het nog wezenlijke invloed op het besluit kan hebben (art. 25 lid 2). Zo niet, dan kan de OR in beroep bij de Ondernemingskamer in Amsterdam (art. 26).',
+          ],
+          why: [
+            'De wet wil dat de OR meepraat voordat een besluit vaststaat, anders is zijn mening een formaliteit. Daarom hoort advies tijdig te komen, en bij roosters hoort een ja, omdat dat direct het leven van mensen raakt.',
+            'Advies na het besluit kan niets meer veranderen, en dan voelt de OR zich gepasseerd. Het beroep bij de Ondernemingskamer geeft hem een manier om dat te corrigeren, met maanden vertraging als gevolg.',
+          ],
+          simpler: [
+            'Denk aan een buurtcomité dat advies mag geven over een nieuwe straat en een ja moet geven over de parkeertijden. Het advies telt als je het vroeg vraagt. Het ja moet er zijn, anders mag het niet.',
+            'Denk aan iemand die je om een mening vraagt nadat de verf al op de muur zit. Zijn mening kan niets meer veranderen en voelt als een wassen neus. Vraag je het vooraf, dan kan hij nog bijsturen en voelt hij zich gehoord.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een voedingsmiddelenfabriek moet de verpakkingsafdeling van drie naar twee ploegen, met langere diensten, om omstellingen te bundelen. De plantmanager is sponsor. De manager verpakking twijfelt, de OR weet nog van niks, en een ploegleider met 25 dienstjaren zegt op de vloer: “Dit hebben ze al eens geprobeerd.” De plantmanager wil het besluit over drie weken in het MT (managementteam).',
+            ask: 'Wie neem je op in de coalitie, in welke volgorde spreek je ze, en wat zeg je over de planning van drie weken?',
+            reveal: 'Coalitie: plantmanager, manager verpakking, de ervaren ploegleider en iemand van planning. Spreek eerst de manager verpakking en de ploegleider één op één: wat ging er de vorige keer mis?\n\nDe roosterwijziging valt onder werk- en rusttijden, dus de OR moet instemmen (WOR art. 27), tenzij de cao het al regelt; vraag het HR. Zeg tegen de plantmanager: “Drie weken tot een MT-besluit kan, maar dan als voorgenomen besluit. Laten we de OR deze week informeel bijpraten, zodat hij meedenkt in plaats van achteraf blokkeert.” Een paar weken extra nu voorkomt maanden vertraging later.',
+          },
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'approach',
+          title: 'Eerst één op één',
+          teach: [
+            'Hoe pak je het aan? Spreek iedereen eerst één op één, voordat ze samen aan tafel zitten: wat is hun belang, wat is hun zorg? Besluiten in een overleg worden meestal daarvoor al in de gangen voorbereid.',
+            'Zet daarna het eerste gezamenlijke moment neer, bijvoorbeeld een gemba-ronde (samen gaan kijken op de vloer) en een gesprek over de cijfers. Ziet iedereen hetzelfde probleem, dan wordt overeenstemming over de aanpak veel makkelijker.',
+          ],
+          why: [
+            'In een groep kiest iemand zijn woorden voor het publiek. Onder vier ogen kan hij zijn echte zorg zeggen. En wie zijn standpunt al kent, kan het in het overleg voorbereid verdedigen of bijstellen.',
+            'Mensen die hetzelfde probleem met eigen ogen zien, hoeven elkaar er niet van te overtuigen. Dan gaat het gesprek over wat je eraan doet, in plaats van over wie gelijk heeft.',
+          ],
+          simpler: [
+            'Denk aan een bruiloft waarvoor je het menu bespreekt. Spreek je de gasten één voor één, dan hoor je wie geen vlees eet. In een groep zegt niemand het. Zo zeggen mensen onder vier ogen wat hen echt bezighoudt.',
+            'Denk aan een gezin dat samen naar een kapotte fiets kijkt. Ze hoeven niet te discussiëren of hij kapot is: ze zien het. Dan gaat het over wie hem repareert. Een gezamenlijke ronde op de vloer doet dat voor een probleem.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'debate',
+          title: 'Kritiek en de sleutelvraag',
+          teach: [
+            'Waar experts het over oneens zijn: sommigen vinden een coalitie bouwen politiek gedoe en willen alleen de inhoud laten spreken. Anderen zeggen dat goede inhoud zonder steun bijna nooit landt. Kotters stappenmodel wordt ook bekritiseerd als te lineair; in de praktijk loop je de stappen door elkaar.',
+            'Scherpe vraag aan de sponsor: “Als jij drie maanden weg bent, wie houdt dit dan overeind?” Weet hij geen naam, dan is er nog geen coalitie.',
+          ],
+          why: [
+            'Inhoud overtuigt wie hem leest, maar mensen besluiten ook op basis van vertrouwen en wat hun collega’s doen. Daarom landt een goed plan zonder steun vaak niet, ook als niemand tegen is.',
+            'Een sponsor die vertrekt, neemt zijn gezag mee. Wat blijft staan, is wat anderen zelf dragen. Een naam kunnen noemen betekent dat iemand anders dat al doet.',
+          ],
+          simpler: [
+            'Denk aan een goede, nieuwe regel die niemand in het team steunt. Hij is logisch, maar niemand volgt hem. Pas als een paar gerespecteerde collega’s hem gebruiken, volgen de anderen. Daarom telt steun naast inhoud.',
+            'Denk aan een tentpaal die een tent overeind houdt. Haal je de paal weg, dan zakt het doek in. Wie als enige de tent draagt, is geen coalitie. Een goede vraag: wie staat er nog meer onder?',
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een voedingsmiddelenfabriek moet de verpakkingsafdeling van drie naar twee ploegen, met langere diensten, om omstellingen te bundelen. De plantmanager is sponsor. De manager verpakking twijfelt, de OR weet nog van niks, en een ploegleider met 25 dienstjaren zegt op de vloer: “Dit hebben ze al eens geprobeerd.” De plantmanager wil het besluit over drie weken in het MT (managementteam).',
-        ask: 'Wie neem je op in de coalitie, in welke volgorde spreek je ze, en wat zeg je over de planning van drie weken?',
-        reveal: 'Coalitie: plantmanager, manager verpakking, de ervaren ploegleider en iemand van planning. Spreek eerst de manager verpakking en de ploegleider één op één: wat ging er de vorige keer mis?\n\nDe roosterwijziging valt onder werk- en rusttijden, dus de OR moet instemmen (WOR art. 27), tenzij de cao het al regelt; vraag het HR. Zeg tegen de plantmanager: “Drie weken tot een MT-besluit kan, maar dan als voorgenomen besluit. Laten we de OR deze week informeel bijpraten, zodat hij meedenkt in plaats van achteraf blokkeert.” Een paar weken extra nu voorkomt maanden vertraging later.',
-      },
       said: 'Wat je hoort in projecten: “De OR? Die lichten we in als het rond is.” Dat is vaak precies het moment waarop het project maanden stil komt te liggen.',
       recall: [
         {
           q: 'Een plantmanager wil een roosterwijziging doorvoeren en zegt: “Ik heb de macht, een coalitie hoeft niet.” Wat zet je daar tegenover met Kotters idee?',
-          options: ['Een grote groep medewerkers die het project openlijk steunt, van de vloer tot de directie', 'De stuurgroep van het project, aangevuld met de grootste leverancier en de klant', 'Een kleine groep met positie, vakkennis en geloofwaardigheid, zoals manager TD en ploegleider', 'De OR en de vakbond, die samen de werknemers vertegenwoordigen en het besluit toetsen'],
+          options: [
+            'Een grote groep medewerkers die het project openlijk steunt, van de vloer tot de directie',
+            'De stuurgroep van het project, aangevuld met de grootste leverancier en de klant',
+            'Een kleine groep met positie, vakkennis en geloofwaardigheid, zoals manager TD en ploegleider',
+            'De OR en de vakbond, die samen de werknemers vertegenwoordigen en het besluit toetsen',
+          ],
           answer: 'Een kleine groep met positie, vakkennis en geloofwaardigheid, zoals manager TD en ploegleider',
           why: 'Kotter: een kleine groep met genoeg positie, kennis en geloofwaardigheid om de verandering te dragen. In een fabriek dekken ze samen macht, vakkennis en de vloer; een sponsor alleen is te weinig.',
         },
         {
           q: 'De plantmanager wil een besluit over een belangrijke organisatiewijziging over drie weken in het MT nemen. Wanneer vraag je volgens de WOR de OR om advies?',
-          options: ['Nu, als voorgenomen besluit, terwijl het advies nog wezenlijke invloed kan hebben', 'Na het MT-besluit, zodat de OR het aan de achterban kan uitleggen', 'Pas bij een wijziging van de werk- en rusttijden, want daar geldt instemmingsrecht', 'Wanneer de OR er zelf om vraagt, want dan is hij gemotiveerd'],
+          options: [
+            'Nu, als voorgenomen besluit, terwijl het advies nog wezenlijke invloed kan hebben',
+            'Na het MT-besluit, zodat de OR het aan de achterban kan uitleggen',
+            'Pas bij een wijziging van de werk- en rusttijden, want daar geldt instemmingsrecht',
+            'Wanneer de OR er zelf om vraagt, want dan is hij gemotiveerd',
+          ],
           answer: 'Nu, als voorgenomen besluit, terwijl het advies nog wezenlijke invloed kan hebben',
           why: 'Het advies moet gevraagd worden terwijl het nog wezenlijke invloed op het besluit kan hebben (art. 25 lid 2). Een MT-besluit als voorgenomen besluit laat die ruimte; achteraf vragen niet.',
         },
         {
           q: 'Op je map staan alleen mensen uit het organogram, maar op de vloer vallen besluiten anders. Hoe vind je het informele netwerk?',
-          options: ['Via HR, die de beoordelingen van iedereen kent', 'Door op de vloer te vragen bij wie mensen langsgaan als iets echt niet werkt', 'Door te kijken wie het langst in dienst is', 'Door de functiebeschrijvingen en het organogram nog eens goed te lezen op onderlinge verhoudingen'],
+          options: [
+            'Via HR, die de beoordelingen van iedereen kent',
+            'Door op de vloer te vragen bij wie mensen langsgaan als iets echt niet werkt',
+            'Door te kijken wie het langst in dienst is',
+            'Door de functiebeschrijvingen en het organogram nog eens goed te lezen op onderlinge verhoudingen',
+          ],
           answer: 'Door op de vloer te vragen bij wie mensen langsgaan als iets echt niet werkt',
           why: 'Het informele netwerk is wie bij wie om raad gaat; dezelfde twee of drie namen komen steeds terug. Beoordelingen, dienstjaren en het organogram laten de officiële lijnen zien, niet de echte.',
         },
         {
           q: 'Je hebt vier mogelijke coalitieleden die over de roosterwijziging verschillend denken. Wat is je volgende stap?',
-          options: ['Ze samen uitnodigen voor een groepsgesprek zodat ze elkaar corrigeren en sneller akkoord zijn', 'Eén voorstel uitwerken en per mail aan de sponsor ter reactie sturen', 'De sponsor laten kiezen wiens standpunt voorgaat', 'Eerst elk apart spreken over belang en zorg, daarna samen naar de vloer'],
+          options: [
+            'Ze samen uitnodigen voor een groepsgesprek zodat ze elkaar corrigeren en sneller akkoord zijn',
+            'Eén voorstel uitwerken en per mail aan de sponsor ter reactie sturen',
+            'De sponsor laten kiezen wiens standpunt voorgaat',
+            'Eerst elk apart spreken over belang en zorg, daarna samen naar de vloer',
+          ],
           answer: 'Eerst elk apart spreken over belang en zorg, daarna samen naar de vloer',
           why: 'Besluiten worden meestal al in de gangen voorbereid: spreek eerst iedereen één op één. Een gezamenlijk eerste moment, zoals een gemba-ronde, maakt overeenstemming daarna veel makkelijker.',
+        },
+        {
+          q: 'Een sponsor twijfelt of hij een coalitie nodig heeft voor de verandering. Welke uitspraken over een coalitie kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een sponsor die drie maanden weg is, hoeft geen vervanger te hebben',
+            'Goede inhoud zonder steun landt vaak niet',
+            'Kotters stappen volg je in de praktijk in een vaste volgorde',
+            'Een sponsor die geen naam kan noemen, heeft nog geen coalitie',
+          ],
+          answers: ['Goede inhoud zonder steun landt vaak niet', 'Een sponsor die geen naam kan noemen, heeft nog geen coalitie'],
+          why: 'Inhoud heeft steun nodig om te landen, en een sponsor die niemand kan noemen heeft nog niemand die het overeind houdt. Kotters stappen loop je in de praktijk door elkaar.',
+        },
+        {
+          q: 'Koppel elk recht van de OR aan wanneer het speelt.',
+          kind: 'match',
+          pairs: [
+            ['Adviesrecht', 'Bij een belangrijke organisatiewijziging'],
+            ['Instemmingsrecht', 'Bij werk- en rusttijdenregelingen'],
+            ['Ondernemingskamer', 'Beroep als de OR niet op tijd is gevraagd'],
+          ],
+          why: 'Adviesrecht geldt voor een grote wijziging, instemming voor werk- en rusttijden. De Ondernemingskamer is waar de OR heen kan als hij te laat is gevraagd.',
         },
       ],
       situation: {
@@ -1225,10 +1788,22 @@ export default {
       },
       sayIt: 'Leg een sponsor in 60 seconden uit waarom je de OR en een paar ervaren mensen van de vloer nu al wilt betrekken.',
       terms: [
-        { term: 'Coalitie', def: 'Een kleine groep met genoeg positie, kennis en geloofwaardigheid om een verandering te dragen.' },
-        { term: 'Informeel netwerk', def: 'Wie bij wie om raad gaat en wie anderen volgen, los van het organogram.' },
-        { term: 'Adviesrecht', def: 'Het recht van de OR om advies te geven over onder meer een belangrijke organisatiewijziging (WOR art. 25), op tijd.' },
-        { term: 'Instemmingsrecht', def: 'Het recht van de OR om in te stemmen met onder meer regelingen over werk- en rusttijden (WOR art. 27).' },
+        {
+          term: 'Coalitie',
+          def: 'Een kleine groep met genoeg positie, kennis en geloofwaardigheid om een verandering te dragen.',
+        },
+        {
+          term: 'Informeel netwerk',
+          def: 'Wie bij wie om raad gaat en wie anderen volgen, los van het organogram.',
+        },
+        {
+          term: 'Adviesrecht',
+          def: 'Het recht van de OR om advies te geven over onder meer een belangrijke organisatiewijziging (WOR art. 25), op tijd.',
+        },
+        {
+          term: 'Instemmingsrecht',
+          def: 'Het recht van de OR om in te stemmen met onder meer regelingen over werk- en rusttijden (WOR art. 27).',
+        },
       ],
     },
     {
