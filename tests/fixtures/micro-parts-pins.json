@@ -1533,6 +1533,116 @@
       "matrix",
       "penalty",
       "default"
+    ],
+    "pm.plan.wbs": [
+      "result",
+      "tree",
+      "package",
+      "team",
+      "push"
+    ],
+    "pm.plan.scope": [
+      "a4",
+      "out",
+      "accept",
+      "assume",
+      "sign"
+    ],
+    "pm.plan.products": [
+      "whatis",
+      "steps",
+      "describe",
+      "external",
+      "tailor"
+    ],
+    "pm.plan.control": [
+      "baseline",
+      "tolerance",
+      "change",
+      "rolling",
+      "detail"
+    ],
+    "pm.plan.schedule": [
+      "depend",
+      "path",
+      "slack",
+      "mile",
+      "gantt"
+    ],
+    "pm.plan.method": [
+      "plan",
+      "rounds",
+      "hybrid",
+      "pilot",
+      "choose"
+    ],
+    "pm.plan.network": [
+      "diagram",
+      "forward",
+      "backward",
+      "free",
+      "check"
+    ],
+    "pm.plan.compress": [
+      "two",
+      "cheapest",
+      "baseline",
+      "scope"
+    ],
+    "pm.plan.estimate": [
+      "range",
+      "fallacy",
+      "effort",
+      "buffer",
+      "people"
+    ],
+    "pm.plan.techniques": [
+      "fast",
+      "bottomup",
+      "outside",
+      "mix"
+    ],
+    "pm.plan.spread": [
+      "sigma",
+      "variance",
+      "confidence",
+      "weak",
+      "enough"
+    ],
+    "pm.plan.chain": [
+      "chain",
+      "buffer",
+      "feeding",
+      "fever",
+      "critics"
+    ],
+    "pm.plan.risk": [
+      "whatis",
+      "score",
+      "alive",
+      "premortem",
+      "people"
+    ],
+    "pm.plan.raci": [
+      "letters",
+      "owner",
+      "sponsor",
+      "conflict",
+      "pitfalls"
+    ],
+    "pm.plan.capacity": [
+      "why",
+      "histogram",
+      "leveling",
+      "scarce",
+      "enough"
+    ],
+    "pm.plan.riskvalue": [
+      "emv",
+      "respons",
+      "positive",
+      "reserve",
+      "enough"
     ]
   }
 }
