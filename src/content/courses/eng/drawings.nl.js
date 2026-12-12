@@ -735,41 +735,113 @@ export default {
       pre: [
         {
           q: 'Een maat op een tekening staat tussen haakjes: (25). Wat betekent dat?',
-          options: ['Een referentiemaat, alleen ter informatie', 'De maat is optioneel: de maker mag hem aanpassen', 'Hij staat in inches in plaats van millimeters', 'Zijn tolerantie is twee keer de algemene tolerantie'],
+          options: [
+            'Een referentiemaat, alleen ter informatie',
+            'De maat is optioneel: de maker mag hem aanpassen',
+            'Hij staat in inches in plaats van millimeters',
+            'Zijn tolerantie is twee keer de algemene tolerantie',
+          ],
           answer: 'Een referentiemaat, alleen ter informatie',
           why: 'Een referentiemaat volgt uit andere maten; hij is niet getolereerd en wordt niet gecontroleerd.',
         },
       ],
-      teach: [
-        'Een maat is een getal op een maatlijn, in mm tenzij de tekening iets anders zegt. Een symbool ervoor zegt wat hij meet: Ø een diameter, R een straal, SØ een boldiameter, □ een vierkant, M een schroefdraad.\n\nEen getal tussen haakjes, zoals (25), is een referentiemaat (reference dimension): hij volgt uit andere maten en is alleen ter informatie. Een getal in een kadertje is een theoretisch exacte maat, die de volgende les uitlegt.',
-        'Een tolerantie kan op vier manieren staan. Symmetrisch: 50 ±0,1. Eenzijdig of ongelijk: 10 +0,1/0, of 30 +0,2/−0,1. Als grensmaten (limit dimensions), de grootste boven de kleinste: 10,2 boven 10,0. Of als passingscode zoals Ø20 H7, uit ISO 286.\n\nEen maat zonder een van deze valt onder de algemene tolerantie in de stempel. Kwaliteit: de basis legt nominale maat, tolerantie en specgrenzen uit.',
-        'ISO 2768-1 legt algemene toleranties vast in klassen: f (fijn), m (middel), c (grof) en v (zeer grof). De waarde groeit met de maat.\n\nKlasse m: boven 6 tot en met 30 mm ±0,2, boven 30 tot en met 120 mm ±0,3, boven 120 tot en met 400 mm ±0,5. Klasse f is nauwer: ±0,1, ±0,15 en ±0,2 in dezelfde banden. Een ongetolereerde 80 mm onder klasse m mag dus 79,7 tot 80,3 mm zijn.',
-        'Hoe de maten zijn opgezet, doet ertoe. Kettingmaatvoering (chain dimensioning) zet elke maat vanaf het vorige kenmerk, dus de toleranties tellen op langs de ketting. Parallelle maatvoering (baseline dimensioning) zet elke maat vanaf één rand, dus elke maat blijft los.\n\nDrie gaten in een ketting op 40 ±0,1 zetten het derde gat op 120 van de rand op ±0,3 worst case; vanaf één basis ±0,1. Kwaliteit: de basis laat zien hoe je zo’n tolerantiestapeling uitrekent.',
-        'Passingscodes: een hoofdletter is een gattolerantie, een kleine letter een astolerantie. H7/g6 schuift; H7/p6 moet erin geperst worden. Wat H7 in micrometers betekent en hoe je het maakt, staat in Verspanen.\n\nDe gebruikelijke tekeningfouten zijn een ontbrekende maat, zodat iemand op de print gaat meten, of een maat die twee keer staat met verschillende waarden. Een scherpe vraag: welke maat is functioneel, en is hij vanaf de juiste rand getolereerd?',
+      parts: [
+        {
+          id: 'writing',
+          title: 'Maten en toleranties lezen',
+          teach: [
+            'Een maat is een getal op een maatlijn, in mm tenzij de tekening iets anders zegt. Een symbool ervoor zegt wat hij meet: Ø een diameter, R een straal, SØ een boldiameter, □ een vierkant, M een schroefdraad.\n\nEen getal tussen haakjes, zoals (25), is een referentiemaat (reference dimension): hij volgt uit andere maten en is alleen ter informatie. Een getal in een kadertje is een exacte maat zonder eigen ±: de tolerantie staat dan elders.',
+            'Een tolerantie kan op vier manieren staan. Symmetrisch: 50 ±0,1. Eenzijdig of ongelijk: 10 +0,1/0, of 30 +0,2/−0,1. Als grensmaten (limit dimensions), de grootste boven de kleinste: 10,2 boven 10,0. Of als passingscode zoals Ø20 H7.\n\nEen maat zonder een van deze valt onder de algemene tolerantie in de stempel. Bij een passingscode is een hoofdletter een gattolerantie en een kleine letter een astolerantie.',
+          ],
+          why: [
+            'Een tekening heeft per maat maar één plek, dus elk symbool moet zeggen wat het getal meet. Een referentiemaat staat er alleen ter lezing en volgt uit andere maten. Kreeg hij ook een tolerantie, dan kon die de rest tegenspreken.',
+            'Een maat kan nooit exact gemaakt worden, dus de tekening zegt hoeveel hij mag afwijken. Dat kan symmetrisch, eenzijdig of met grensmaten. Een passingscode is kortschrift voor een gat of as met een standaardtolerantie.',
+          ],
+          simpler: [
+            'Denk aan het maatlabel in een broek met een getal voor de taille en een getal voor de lengte. Alleen de plek vertelt wat een getal meet. Zo vertelt het symbool voor een maat of die een diameter, een straal of een schroefdraad aangeeft. Een getal tussen haakjes is slechts ter informatie.',
+            'Denk aan een sleutel in een slot. De sleutel hoeft niet exact de maat van het slot te hebben, maar mag niet te dik zijn en niet te dun. Een tolerantie zegt hoeveel te dik of te dun nog kan. Je schrijft dat met plus en min, of met een bovengrens en een ondergrens.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'general',
+          title: 'De algemene tolerantie',
+          teach: [
+            'Voor maten zonder eigen tolerantie geldt een algemene tolerantie, in klassen: f (fijn), m (middel), c (grof) en v (zeer grof). De norm heet ISO 2768-1. In de stempel staat dan bijvoorbeeld “ISO 2768-m”: klasse m. Hoe groter de maat, hoe ruimer de tolerantie.\n\nBij klasse m mag een ongetolereerde maat van 80 mm tussen 79,7 en 80,3 mm liggen. Klasse f is nauwer, klasse c ruimer.',
+          ],
+          why: [
+            'Een tekening heeft veel maten, en niet elke maat past een eigen tolerantie. Eén regel voor alle maten zonder tolerantie scheelt schrijfwerk. Hij is ruimer bij grote maten, want een groot onderdeel is minder precies te maken.',
+          ],
+          simpler: [
+            'Denk aan de standaardinstelling van een app. Alles werkt volgens die instelling, tenzij je bij een onderdeel iets anders instelt. De algemene tolerantie is zo’n standaard: ze geldt voor elke maat zonder eigen tolerantie. Grote maten krijgen meer ruimte, omdat een groot onderdeel moeilijker precies te maken is.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'chain',
+          title: 'Ketting of basis',
+          teach: [
+            'Hoe de maten zijn opgezet, doet ertoe. Kettingmaatvoering (chain dimensioning) zet elke maat vanaf het vorige kenmerk, dus de toleranties tellen op langs de ketting. Parallelle maatvoering (baseline dimensioning) zet elke maat vanaf één rand, dus elke maat blijft los.\n\nDrie gaten in een ketting op 40 ±0,1 zetten het derde gat op 120 van de rand op ±0,3 worst case; vanaf één basis ±0,1.',
+          ],
+          why: [
+            'In een ketting begint elke maat bij het vorige gat, dus de afwijkingen van alle stappen tellen mee bij het laatste. Vanaf één rand wijkt elk gat alleen af met zijn eigen tolerantie.',
+          ],
+          simpler: [
+            'Denk aan het ophangen van planken aan een muur. Meet je elke plank vanaf de vorige, dan telt elke kleine afwijking mee bij de volgende, en zit de laatste plank er flink naast. Meet je steeds vanaf de hoek, dan heeft elke plank alleen zijn eigen kleine fout.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een stalen plaat, stempel “ISO 2768-m”. De lengte is 160 zonder tolerantie: klasse m, boven 120 tot en met 400, geeft ±0,5, dus 159,5 tot 160,5 mm. Een boring staat als Ø30 +0,1/0: 30,0 tot 30,1 mm.\n\nDrie gaten staan in een ketting vanaf de linkerrand: 40, 40, 40, elk ±0,1. Worst case zit het derde gat op 120 ±0,3 van de rand. Dat gat moet op een pen van het tegenstuk passen, dus de ontwerper kiest parallelle maatvoering: 40, 80 en 120, elk ±0,1 vanaf de rand.',
+          },
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'fits',
+          title: 'Passingen en tekenfouten',
+          teach: [
+            'Een passingscode heeft twee delen, gat en as. Bij H7/g6 schuift de as in het gat; bij H7/p6 moet hij erin geperst worden.\n\nDe gebruikelijke tekeningfouten zijn een ontbrekende maat, zodat iemand op de print gaat meten, of een maat die twee keer staat met verschillende waarden. Een scherpe vraag: welke maat is functioneel, en is hij vanaf de juiste rand getolereerd?',
+          ],
+          why: [
+            'Een gat en een as passen door hun toleranties. Bij H7/g6 is de as altijd iets kleiner dan het gat, bij H7/p6 iets groter. Dubbele of ontbrekende maten laten de maker raden, of gaan meten op de print.',
+          ],
+          simpler: [
+            'Denk aan een puzzelstuk dat net iets te groot is: het moet erin worden gedrukt. Is het iets kleiner, dan valt het er los in. Zo bepalen de toleranties van gat en as of een as schuift of vastzit. Staat er een maat niet op, dan gaat iemand meten op de print.',
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een stalen plaat, stempel “ISO 2768-m”. De lengte is 160 zonder tolerantie: klasse m, boven 120 tot en met 400, geeft ±0,5, dus 159,5 tot 160,5 mm. Een boring staat als Ø30 +0,1/0: 30,0 tot 30,1 mm.\n\nDrie gaten staan in een ketting vanaf de linkerrand: 40, 40, 40, elk ±0,1. Worst case zit het derde gat op 120 ±0,3 van de rand. Dat gat moet op een pen van het tegenstuk passen, dus de ontwerper kiest parallelle maatvoering: 40, 80 en 120, elk ±0,1 vanaf de rand.',
-      },
       said: 'Wat engineers zeggen: “Zet die gaten niet in een ketting, maatvoer ze allemaal vanaf referentierand A. Anders loopt de laatste drie tiende weg.”',
       recall: [
         {
-          q: 'Een ongetolereerde maat van 45 mm op een tekening onder ISO 2768-m. Wat is de grootste toegestane maat, in mm?',
-          number: 45.3,
-          tolerance: 0.01,
-          unit: 'mm',
-          hint: 'Zoek de maatband waar 45 mm in valt voor klasse m, en tel die tolerantie op bij de nominale maat.',
-          why: '45 ligt boven 30 tot en met 120 mm, waar klasse m ±0,3 toestaat, dus hoogstens 45,3 mm.',
+          q: 'Op een tekening met klasse m staan een ongetolereerde maat van 20 mm en een van 200 mm. Wat geldt voor hun tolerantie?',
+          options: [
+            'Beide hebben dezelfde algemene tolerantie, want de klasse is één waarde',
+            'De kleine maat mag meer afwijken, want die is lastiger te meten',
+            'De grote maat mag meer afwijken dan de kleine',
+            'Voor een maat zonder tolerantie geldt geen limiet',
+          ],
+          answer: 'De grote maat mag meer afwijken dan de kleine',
+          why: 'Binnen een klasse groeit de toegestane afwijking met de maat: bij klasse m is dat ±0,2 voor 20 mm en ±0,5 voor 200 mm. Een maat zonder eigen tolerantie is dus niet onbegrensd.',
         },
         {
           q: 'Vier gaten staan in een ketting, elke stap 25 ±0,05. Wat doet dat in het slechtste geval met de tolerantie op de positie van het laatste gat vanaf de rand?',
-          options: ['Ze blijft ±0,05, want de stappen zijn los van elkaar getolereerd', 'Ze is groter dan ±0,05, omdat de stappen oplopen', 'Ze wordt kleiner, omdat de stappen elkaar deels opheffen', 'Ze volgt uit de algemene tolerantie in het tekeninghoofd'],
+          options: [
+            'Ze blijft ±0,05, want de stappen zijn los van elkaar getolereerd',
+            'Ze is groter dan ±0,05, omdat de stappen oplopen',
+            'Ze wordt kleiner, omdat de stappen elkaar deels opheffen',
+            'Ze volgt uit de algemene tolerantie in het tekeninghoofd',
+          ],
           answer: 'Ze is groter dan ±0,05, omdat de stappen oplopen',
           why: 'In een ketting lopen de toleranties van alle stappen op: vier stappen van ±0,05 geven bij het laatste gat ±0,2 worst case. Vanaf een basis houdt elk gat zijn eigen ±0,05.',
         },
         {
           q: 'Wat is de belangrijkste reden om gaten vanaf één basis te maatvoeren in plaats van in een ketting?',
-          options: ['Er zijn minder getallen op de tekening nodig', 'De gaten worden nauwkeuriger geboord', 'Elke tolerantie blijft los, telt niet op', 'ISO 2768 eist het voor alle gaten'],
+          options: [
+            'Er zijn minder getallen op de tekening nodig',
+            'De gaten worden nauwkeuriger geboord',
+            'Elke tolerantie blijft los, telt niet op',
+            'ISO 2768 eist het voor alle gaten',
+          ],
           answer: 'Elke tolerantie blijft los, telt niet op',
           why: 'Vanaf één basis draagt elke maat alleen zijn eigen tolerantie.',
         },
@@ -778,6 +850,34 @@ export default {
           options: ['Het is een astolerantie', 'Het is een ruwheidstolerantie', 'Het is een draadklasse', 'Het is een gattolerantie'],
           answer: 'Het is een gattolerantie',
           why: 'In ISO 286-passingscodes zijn hoofdletters gaten en kleine letters assen.',
+        },
+        {
+          q: 'Een maat staat twee keer op de tekening, met twee verschillende waarden. Wat is de beste eerste stap?',
+          kind: 'best',
+          options: [
+            'De tekenkamer vragen welke maat functioneel is en welke waarde klopt',
+            'De ruimste van de twee waarden aanhouden',
+            'Op de print meten en zelf een waarde kiezen',
+            'Het gemiddelde van de twee waarden nemen',
+          ],
+          answer: 'De tekenkamer vragen welke maat functioneel is en welke waarde klopt',
+          close: 'De ruimste van de twee waarden aanhouden',
+          why: 'Een dubbele maat met twee waarden is een tekenfout. Alleen de tekenkamer weet welke waarde de functie bedoelt; zelf kiezen is gokken, ook als je de ruimste neemt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke van deze maten staan met een eigen tolerantie op de tekening? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['(25)', 'Ø20 H7', '160', '50 ±0,1'],
+          answers: ['Ø20 H7', '50 ±0,1'],
+          why: 'Ø20 H7 heeft een passingscode en 50 ±0,1 een ±-tolerantie. Een maat tussen haakjes is een referentiemaat en 160 heeft geen eigen tolerantie, dus daarvoor geldt de algemene tolerantie.',
+        },
+        {
+          q: 'Zet de klassen van de algemene tolerantie van nauw naar ruim.',
+          kind: 'order',
+          items: ['Klasse f (fijn)', 'Klasse m (middel)', 'Klasse c (grof)', 'Klasse v (zeer grof)'],
+          why: 'Van nauw naar ruim: f, m, c, v. Hoe grover de klasse, hoe meer een maat mag afwijken.',
         },
       ],
       situation: {
@@ -811,36 +911,103 @@ export default {
           why: 'Positiezones zijn rond, en dat past bij hoe een bout echt in een gat valt: die kan in elke richting evenveel verschuiven.',
         },
       ],
-      teach: [
-        'Een ±-tolerantie, hoeveel een maat mag afwijken, bepaalt de maat. Niet de vorm (vlak, rond, recht), en ook niet waar kenmerken (features) ten opzichte van elkaar zitten.\n\nGD&T (vorm- en plaatstoleranties; ISO GPS in Europa, ASME Y14.5 in de VS) voegt dat toe, in een tolerantiekader: een vakje met een symbool, een tolerantie en de referenties waar het naar verwijst. Kwaliteit: de basis behandelt hetzelfde kader vanuit het meten.',
-        'Een referentievlak (datum) is een vlak of kenmerk waar het onderdeel op gepositioneerd wordt, aangeduid met een driehoekje en een letter. Denk aan de hoek van een kamer.\n\nPrimair A: het onderdeel ligt erop (drie punten). Secundair B: het wordt ertegenaan geduwd (twee punten). Tertiair C: één punt. De volgorde telt, want zo zit het onderdeel in de opspanning en op de CMM, de 3D-meetmachine die het onderdeel met een taster aftast en posities berekent.',
-        'De symbolen in gewone taal. Vlakheid: het vlak ligt tussen twee vlakken die 0,05 uit elkaar liggen. Haaksheid: haaks op een referentie. Evenwijdigheid: evenwijdig aan een referentie.\n\nEen positietolerantie: het hart van een gat binnen een ronde zone rond de exacte plek. Slag (runout): hoeveel een vlak slingert als het onderdeel om zijn as draait. Profiel: een vlak binnen een band rond de ideale vorm.',
-        'Een theoretisch exacte maat (basic dimension) staat in een kadertje: een exacte waarde zonder ±; de tolerantie staat in het tolerantiekader. Een ronde zone die precies om een vierkant van ±0,1 past (Ø0,28), heeft 57% meer oppervlak, dus meer delen die passen worden goedgekeurd.\n\nEen Ⓜ in het kader betekent maximum-materiaalvoorwaarde (MMC), de maat met het meeste materiaal: het kleinste gat. Naarmate het gat groter gemeten wordt, krijgt het bonustolerantie.',
-        'Engineers discussiëren over de standaardregels. Volgens ASME begrenst de maat ook de vorm (Rule #1: op de maximum-materiaalmaat moet de vorm perfect zijn); volgens ISO 8015 staan maat en vorm los van elkaar, tenzij de tekening iets anders zegt. Dezelfde tekening, twee lezingen.\n\nDe gebruikelijke fout: leverancier en klant meten vanaf verschillende referenties, en allebei hebben ze gelijk. Een scherpe vraag: naar welke norm verwijst deze tekening, en hebben we uitgelijnd op A, B en C in die volgorde?',
+      parts: [
+        {
+          id: 'frame',
+          title: 'Maat, vorm en plaats',
+          teach: [
+            'Een ±-tolerantie, hoeveel een maat mag afwijken, bepaalt de maat. Niet de vorm (vlak, rond, recht), en ook niet waar kenmerken (features) ten opzichte van elkaar zitten.\n\nGD&T (vorm- en plaatstoleranties; in Europa volgens ISO, in de VS volgens ASME) voegt dat toe, in een tolerantiekader: een vakje met een symbool, een tolerantie en de referenties waar het naar verwijst.',
+          ],
+          why: [
+            'Een ±-tolerantie meet alleen een afstand tussen twee punten. Vorm en plaats zijn geen afstand, dus daar hoort een eigen tolerantie bij, met een zone en een referentie om vanaf te meten.',
+          ],
+          simpler: [
+            'Denk aan een schilderij dat je ophangt. De lijst kan precies de goede maat hebben en toch scheef hangen of op de verkeerde plek. Een maattolerantie controleert alleen de lijst. GD&T controleert ook hoe recht het hangt en waar.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'datum',
+          title: 'Referentievlakken',
+          teach: [
+            'Een referentievlak (datum) is een vlak of kenmerk waar het onderdeel op gepositioneerd wordt, aangeduid met een driehoekje en een letter. Denk aan de hoek van een kamer.\n\nPrimair A: het onderdeel ligt erop (drie punten). Secundair B: het wordt ertegenaan geduwd (twee punten). Tertiair C: één punt. De volgorde telt, want zo zit het onderdeel in de opspanning en op de CMM, de 3D-meetmachine die het onderdeel met een taster aftast en posities berekent.',
+          ],
+          why: [
+            'Een onderdeel ligt pas vast als alle zes bewegingen weg zijn. Drie punten leggen het op een vlak, twee punten tegen een rand, een punt tegen een tweede rand. Een andere volgorde laat het anders liggen.',
+          ],
+          simpler: [
+            'Denk aan een boek dat je in de hoek van een kast schuift. Begin met het neerleggen op de plank, duw het dan tegen de ene wand en daarna tegen de andere. Pas dan ligt het vast. Draai je de volgorde om, dan ligt het anders.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'symbols',
+          title: 'Symbolen in gewone taal',
+          teach: [
+            'De symbolen in gewone taal. Vlakheid: het vlak ligt tussen twee vlakken die 0,05 uit elkaar liggen. Haaksheid: haaks op een referentie. Evenwijdigheid: evenwijdig aan een referentie.\n\nEen positietolerantie: het hart van een gat binnen een ronde zone rond de exacte plek. Slag (runout): hoeveel een vlak slingert als het onderdeel om zijn as draait. Profiel: een vlak binnen een band rond de ideale vorm.',
+          ],
+          why: [
+            'Elke tolerantie beschrijft een zone waarin het kenmerk moet liggen. Vlakheid is een band tussen twee vlakken, positie een ronde zone rond het exacte punt. Daarom heet het een zone en is het geen afstand tussen twee punten.',
+          ],
+          simpler: [
+            'Denk aan een weiland met een hek. De koe mag overal binnen het hek lopen, maar niet erbuiten. Een tolerantie is zo’n hek: een band, een cirkel of een tunnel waarbinnen het kenmerk moet blijven. Het symbool zegt welke vorm het hek heeft.',
+          ],
+          ask: ['r0', 'r3', 'c0'],
+        },
+        {
+          id: 'basic',
+          title: 'Exacte maten en Ⓜ',
+          teach: [
+            'Een theoretisch exacte maat (basic dimension) staat in een kadertje: een exacte waarde zonder ±; de tolerantie staat in het tolerantiekader. Een ronde zone die precies om een vierkant van ±0,1 past (Ø0,28), heeft 57% meer oppervlak, dus meer delen die passen worden goedgekeurd.\n\nEen Ⓜ in het kader betekent maximum-materiaalvoorwaarde (MMC), de maat met het meeste materiaal: het kleinste gat. Naarmate het gat groter gemeten wordt, krijgt het bonustolerantie.',
+            'De gebruikelijke fout: leverancier en klant meten vanaf verschillende referenties, en allebei hebben ze gelijk. Een kader met referenties in een andere volgorde geeft een ander onderdeel een andere uitkomst.\n\nEen scherpe vraag: waar liggen A, B en C op dit onderdeel, en hebben we in die volgorde uitgelijnd?',
+          ],
+          why: [
+            'Een tolerantie meet je vanaf een exacte plek, dus die staat als exacte maat in een kadertje. Een gat dat groter uitvalt heeft meer speling voor de bout, en mag bij Ⓜ dus verder van zijn plek zitten.',
+            'Een meting hangt af van hoe het onderdeel ligt. Beide partijen moeten dus op dezelfde referenties uitlijnen, in dezelfde volgorde, anders meet je een andere afwijking.',
+          ],
+          simpler: [
+            'Denk aan een parkeervak met een auto erin. Is het vak veel breder dan de auto, dan maakt het weinig uit of de auto precies in het midden staat. Zo krijgt een gat dat groter uitvalt meer ruimte voor een fout in de plaats.',
+            'Denk aan wandelaars die dezelfde afstand lopen, de ene gemeten vanaf de voordeur en de andere vanaf het hek. Allemaal meten ze goed en toch komen ze op een ander getal uit. Pas als ze afspreken waar ze beginnen, kunnen ze vergelijken.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een plaat heeft vier gaten Ø10,2 +0,1/0 voor M10-bouten, positie Ø0,3 Ⓜ ten opzichte van A B C. A is het ondervlak, B de lange zijkant, C de korte zijkant.\n\nEén gat staat theoretisch exact op 25 van B en 40 van C. De 3D-meetmachine meet het hart 0,12 ernaast in X en 0,09 in Y.\n\nSamengenomen is dat een positieafwijking van Ø0,30: precies op de grens. Maar het gat meet Ø10,25, 0,05 boven de kleinste maat, dus met Ⓜ krijgt het 0,05 bonus: toegestaan 0,35. Het onderdeel is goed.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een plaat heeft vier gaten Ø10,2 +0,1/0 voor M10-bouten, positie Ø0,3 Ⓜ ten opzichte van A B C. A is het ondervlak, B de lange zijkant, C de korte zijkant.\n\nEén gat staat theoretisch exact op 25 van B en 40 van C. De 3D-meetmachine meet het hart 0,12 ernaast in X en 0,09 in Y.\n\nAfstand = √(0,12² + 0,09²) = 0,15, dus als diameter 0,30: precies op de grens. Maar het gat meet Ø10,25, 0,05 boven de kleinste maat, dus met Ⓜ krijgt het 0,05 bonus: toegestaan 0,35. Het onderdeel is goed.',
-      },
       said: 'Wat engineers zeggen: “Positie is nul-komma-drie op MMC naar A-B-C. Heb je vanaf de referenties gemeten, of vanaf de kant waar je toevallig tegenaan spande?”',
       recall: [
         {
-          q: 'Het hart van een gat zit 0,06 mm naast de exacte positie in X en 0,08 mm in Y. Wat is de positieafwijking als diameter, in mm?',
-          number: 0.2,
-          tolerance: 0.005,
-          unit: 'mm',
-          hint: 'Combineer X en Y met Pythagoras en verdubbel dat, want positie geef je als diameter.',
-          why: 'Afstand √(0,06² + 0,08²) = 0,10 mm; positie geef je als diameter, dus 2 × 0,10 = 0,20 mm.',
+          q: 'Een CMM meldt dat een gatcentrum 0,06 mm naast zit in X en 0,08 mm in Y. Waarom vergelijk je die twee niet apart met de positietolerantie?',
+          options: [
+            'Omdat de CMM de twee richtingen niet apart kan meten',
+            'Omdat de grootste van de twee afwijkingen bepaalt',
+            'Omdat beide samen verder van het punt liggen en de zone rond is',
+            'Omdat de referenties A en B de richtingen al bepalen',
+          ],
+          answer: 'Omdat beide samen verder van het punt liggen en de zone rond is',
+          why: 'Het hart ligt op de diagonaal van de twee afwijkingen: verder van het exacte punt dan elk apart. De zone is rond, dus telt die afstand in elke richting.',
         },
         {
           q: 'Wat is referentie A in een tolerantiekader met A B C?',
-          options: ['De referentie met de nauwste tolerantie op het onderdeel', 'De primaire referentie waar het onderdeel eerst op ligt', 'Het kenmerk waar het kader zelf aan vastzit', 'De referentie die als laatste bewerkt is'],
+          options: [
+            'De referentie met de nauwste tolerantie op het onderdeel',
+            'De primaire referentie waar het onderdeel eerst op ligt',
+            'Het kenmerk waar het kader zelf aan vastzit',
+            'De referentie die als laatste bewerkt is',
+          ],
           answer: 'De primaire referentie waar het onderdeel eerst op ligt',
           why: 'De volgorde van de referenties is de volgorde waarin het onderdeel gepositioneerd wordt.',
         },
         {
           q: 'Een maat staat in een kader, zonder ± erbij. Wat betekent dat?',
-          options: ['Het is een referentiemaat; zijn tolerantie volgt uit andere maten', 'Hij is exact; de tolerantie staat in een tolerantiekader', 'De tolerantie is de algemene tolerantie uit de stempel', 'Hij is een richtmaat: de maker mag van de waarde afwijken'],
+          options: [
+            'Het is een referentiemaat; zijn tolerantie volgt uit andere maten',
+            'Hij is exact; de tolerantie staat in een tolerantiekader',
+            'De tolerantie is de algemene tolerantie uit de stempel',
+            'Hij is een richtmaat: de maker mag van de waarde afwijken',
+          ],
           answer: 'Hij is exact; de tolerantie staat in een tolerantiekader',
           why: 'Theoretisch exacte maten leggen de ideale positie of vorm vast; het kader geeft de tolerantie.',
         },
@@ -849,6 +1016,38 @@ export default {
           options: ['Positie', 'Haaksheid', 'Evenwijdigheid', 'Vlakheid'],
           answer: 'Vlakheid',
           why: 'Vlakheid vergelijkt een vlak alleen met zichzelf; de andere verwijzen naar een referentie.',
+        },
+        {
+          q: 'Twee gaten hebben allebei de juiste diameter, maar het tweede zit 1 mm te ver van het eerste. Welke tolerantie had dat moeten afvangen?',
+          options: [
+            'Een positietolerantie met referenties',
+            'Een ±-tolerantie op de diameter',
+            'Een vlakheidstolerantie op het oppervlak',
+            'Een tolerantie op de ruwheid van de wand',
+          ],
+          answer: 'Een positietolerantie met referenties',
+          why: 'Een ±-tolerantie op de diameter zegt niets over waar het gat zit. Daarvoor is een positietolerantie nodig, die vanaf referenties meet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke tolerantie aan wat hij begrenst.',
+          kind: 'match',
+          pairs: [
+            ['Vlakheid', 'Het vlak ligt tussen twee vlakken'],
+            ['Haaksheid', 'Haaks op een referentie'],
+            ['Positie', 'Het hart van een gat binnen een ronde zone'],
+            ['Slag', 'Hoeveel een vlak slingert als het deel draait'],
+          ],
+          why: 'Vlakheid is een band tussen twee vlakken, haaksheid verwijst naar een referentie, positie is een ronde zone en slag is het slingeren bij draaien.',
+        },
+        {
+          q: 'Maak de zin af.',
+          kind: 'gap',
+          text: 'Een gat dat groter uitvalt dan zijn kleinste maat, krijgt bij Ⓜ ___tolerantie.',
+          accept: ['bonus'],
+          choices: ['bonus', 'vlakheid', 'slag', 'profiel'],
+          why: 'Bij maximum-materiaalvoorwaarde levert elk beetje extra gatmaat bonustolerantie op.',
         },
       ],
       situation: {
@@ -878,51 +1077,176 @@ export default {
       pre: [
         {
           q: 'Een vlak heeft een vlakheidstolerantie van 0,05 mm. Hoeveel mag het vlak in totaal uit het vlak zijn?',
-          options: ['0,10 mm in totaal, want het is ±0,05', '0,025 mm aan beide kanten van het vlak', 'Zoveel als de tolerantie op de maat toestaat', '0,05 mm in totaal: de bandbreedte'],
+          options: [
+            '0,10 mm in totaal, want het is ±0,05',
+            '0,025 mm aan beide kanten van het vlak',
+            'Zoveel als de tolerantie op de maat toestaat',
+            '0,05 mm in totaal: de bandbreedte',
+          ],
           answer: '0,05 mm in totaal: de bandbreedte',
           why: 'Een geometrische tolerantie is de volle breedte van zijn zone, geen ±-waarde.',
         },
       ],
-      teach: [
-        'ISO 1101 deelt de symbolen in families. Vorm, zonder referentie: vlakheid, rechtheid, rondheid, cilindriciteit. Richting, met referentie: haaksheid, evenwijdigheid, hoekzuiverheid. Plaats: positie, en in ISO ook concentriciteit en symmetrie. Slag: rondloop en totale slag. Profiel, van een lijn of een vlak, kan als vorm, richting of plaats werken.\n\nASME Y14.5-2018 schrapte concentriciteit en symmetrie, zodat er 12 symbolen overblijven; ISO houdt ze. Oudere tekeningen dragen ze nog, en die lees je volgens de norm waarnaar ze getekend zijn.',
-        'De tolerantiezone (tolerance zone) is de ruimte waarin het kenmerk moet liggen. Een waarde met Ø ervoor betekent een cilinder, voor een as. Zonder Ø zijn het twee evenwijdige vlakken of lijnen. Rondheid ligt tussen twee cirkels met hetzelfde middelpunt; cilindriciteit tussen twee coaxiale cilinders.\n\nDe waarde is altijd de volle breedte: vlakheid 0,05 is een band van 0,05 breed, niet ±0,05.',
-        'Slag (runout) meet je met een meetklok, een meter met een wijzer, terwijl het deel om zijn referentie-as draait, vaak twee lagerzittingen samen A-B. Rondloop (circular runout) checkt elke doorsnede apart; totale slag (total runout) bestrijkt het hele vlak, en vangt dus ook een conus.\n\nDe uitkomst is de totale wijzeruitslag (full indicator movement, FIM): hoogste aflezing min laagste. Slag hangt direct samen met slingeren bij lagers en afdichtingen.',
-        'Profieltolerantie van een vlak (profile of a surface): het vlak moet in een band rond de exacte CAD-vorm liggen, vastgelegd met theoretisch exacte maten. Met referenties legt hij ook de plaats vast; zonder alleen de vorm. Veel gebruikt bij gietstukken, plaatwerk en kunststof delen.\n\nEen profieltolerantie van 0,4 is een band van 0,4 breed, standaard 0,2 aan elke kant van de ideale vorm. Een toevoeging kan de band naar één kant schuiven: UZ in ISO, U in ASME.',
-        'Toevoegingen (modifiers) veranderen de betekenis. Ⓜ geeft bonustolerantie op MMC; Ⓛ doet hetzelfde op minimum-materiaal (LMC), om een wanddikte te beschermen. Ⓔ is de ISO-enveloppe-eis. Ⓟ, de geprojecteerde tolerantiezone (projected tolerance zone), checkt de positie van een tapgat boven het oppervlak, waar de bout uitsteekt. Ⓕ betekent gemeten in vrije toestand, voor buigzame delen.\n\nEen scherpe vraag: hoe wordt dit kader gemeten, en is de opspanning op dezelfde referenties gebouwd?',
+      parts: [
+        {
+          id: 'families',
+          title: 'Families van symbolen',
+          teach: [
+            'ISO 1101 deelt de symbolen in families. Vorm, zonder referentie: vlakheid, rechtheid, rondheid, cilindriciteit. Richting, met referentie: haaksheid, evenwijdigheid, hoekzuiverheid. Plaats: positie, en in ISO ook concentriciteit en symmetrie. Slag: rondloop en totale slag. Profiel, van een lijn of een vlak, kan als vorm, richting of plaats werken.\n\nDe ASME-norm kent concentriciteit en symmetrie niet meer, zodat er 12 symbolen overblijven; ISO houdt ze. Oudere tekeningen dragen ze nog, en die lees je volgens de norm waarnaar ze getekend zijn.',
+          ],
+          why: [
+            'Een tolerantie begrenst één soort afwijking: vorm, richting, plaats of slingeren. Vorm kijkt naar het kenmerk zelf, de rest naar een referentie. Profiel past in meer families, afhankelijk van hoe je het gebruikt.',
+          ],
+          simpler: [
+            'Denk aan een gereedschapskist met laden. In een la ligt een soort gereedschap. Zo zijn de symbolen gegroepeerd per soort afwijking: de vorm van het kenmerk, de richting, de plaats en het slingeren. Wie de la kent, vindt het symbool.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'zones',
+          title: 'De tolerantiezone',
+          teach: [
+            'De tolerantiezone (tolerance zone) is de ruimte waarin het kenmerk moet liggen. Een waarde met Ø ervoor betekent een cilinder, voor een as. Zonder Ø zijn het twee evenwijdige vlakken of lijnen. Rondheid ligt tussen twee cirkels met hetzelfde middelpunt; cilindriciteit tussen twee coaxiale cilinders.\n\nDe waarde is altijd de volle breedte: vlakheid 0,05 is een band van 0,05 breed, niet ±0,05.',
+          ],
+          why: [
+            'Een tolerantie is een zone in de ruimte waarin het kenmerk moet blijven. Een as kan in elke richting afwijken, dus de zone is een cilinder; een vlak wijkt alleen opzij uit, dus de zone is een band.',
+          ],
+          simpler: [
+            'Denk aan een bowlingbaan met goten. De bal moet binnen de goten blijven. Een tolerantiezone is zo’n baan voor het kenmerk. Een as mag in alle richtingen uitwijken en krijgt een ronde buis, een vlak krijgt een plat bandje, en de waarde is de volle breedte.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'runout',
+          title: 'Slag meten',
+          teach: [
+            'Slag (runout) meet je met een meetklok, een meter met een wijzer, terwijl het deel om zijn referentie-as draait, vaak twee lagerzittingen samen A-B. Rondloop (circular runout) checkt elke doorsnede apart; totale slag (total runout) bestrijkt het hele vlak, en vangt dus ook een conus.\n\nDe uitkomst is de totale wijzeruitslag (full indicator movement, FIM): hoogste aflezing min laagste. Slag hangt direct samen met slingeren bij lagers en afdichtingen.',
+          ],
+          why: [
+            'Een slingerende as draait niet om zijn eigen hartlijn. De meetklok volgt het oppervlak terwijl het onderdeel draait. Rondloop kijkt per doorsnede, totale slag over het hele vlak, en alleen die laatste ziet een conus.',
+          ],
+          simpler: [
+            'Denk aan een fietswiel dat een beetje slingert. Hou je een vinger vlak bij de velg terwijl het wiel draait, dan voel je de speling. Een meetklok doet dat nauwkeurig. Kijk je alleen op die plek, dan mis je een wiel dat verderop slingert.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'profile',
+          title: 'Profiel van een vlak',
+          teach: [
+            'Profieltolerantie van een vlak (profile of a surface): het vlak moet in een band rond de exacte CAD-vorm liggen, vastgelegd met theoretisch exacte maten. Met referenties legt hij ook de plaats vast; zonder alleen de vorm. Veel gebruikt bij gietstukken, plaatwerk en kunststof delen.\n\nEen profieltolerantie van 0,4 is een band van 0,4 breed, standaard 0,2 aan elke kant van de ideale vorm. Een toevoeging kan de band naar één kant schuiven: UZ in ISO, U in ASME.',
+          ],
+          why: [
+            'Een gebogen vlak is niet met een lijn of afstand te beschrijven. Daarom geeft de tekening de ideale vorm en een band eromheen. Met referenties legt de band ook de plaats vast; zonder alleen de vorm.',
+          ],
+          simpler: [
+            'Denk aan een sjabloon waarmee je een vorm uit karton knipt. Je knipwerk mag een klein stukje buiten of binnen de lijn vallen. Die strook rond de lijn is de band van het profiel, en de lijn zelf is de exacte vorm uit het CAD-model.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'modifiers',
+          title: 'Toevoegingen',
+          teach: [
+            'Toevoegingen (modifiers) veranderen de betekenis. Ⓜ geeft bonustolerantie op MMC; Ⓛ doet hetzelfde op minimum-materiaal (LMC), om een wanddikte te beschermen. Ⓔ is de ISO-enveloppe-eis. Ⓟ, de geprojecteerde tolerantiezone (projected tolerance zone), checkt de positie van een tapgat boven het oppervlak, waar de bout uitsteekt. Ⓕ betekent gemeten in vrije toestand, voor buigzame delen.\n\nEen scherpe vraag: hoe wordt dit kader gemeten, en is de opspanning op dezelfde referenties gebouwd?',
+          ],
+          why: [
+            'Een tolerantie heeft een standaardbetekenis. Een toevoeging past die aan op het doel: Ⓜ geeft bonus voor een bout, Ⓛ beschermt een wand die niet te dun mag worden, Ⓟ checkt waar de bout het tegenstuk raakt.',
+          ],
+          simpler: [
+            'Denk aan een kleermaker. Een standaardpak past op de meeste mensen, maar met een kleine aanpassing aan de mouw of de pijp zit het precies. Een toevoeging bij een tolerantie is zo’n aanpassing: de standaardbetekenis wordt toegesneden op wat het onderdeel moet doen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een pompas heeft twee lagerzittingen, samen referentie A-B. Het afdichtingsvlak, Ø40 h7, heeft totale slag 0,03 A-B. De controleur draait de as in V-blokken en beweegt de meetklok langs het afdichtingsvlak. De uitslag, de FIM, is 0,033 mm. Per doorsnede laat geen enkele cirkel meer dan 0,018 mm zien.',
+            ask: 'Is de as goed, en waarom zou een check op rondloop hem hebben goedgekeurd?',
+            reveal: 'Nee: 0,033 is meer dan de toegestane 0,03, dus afkeur.\n\nElke losse doorsnede blijft binnen 0,018, dus rondloop van 0,03 zou goed zijn. Het extra komt uit de verandering over de lengte: het vlak loopt conisch of is krom tussen de doorsneden. Totale slag ziet dat; een afdichting die erop loopt, ziet het ook.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een pompas heeft twee lagerzittingen, samen referentie A-B. Het afdichtingsvlak, Ø40 h7, heeft totale slag 0,03 A-B. De controleur draait de as in V-blokken en beweegt de meetklok langs het afdichtingsvlak: laagste aflezing −0,012 mm, hoogste +0,021 mm. Per doorsnede laat geen enkele cirkel meer dan 0,018 mm zien.',
-        ask: 'Wat is de FIM, is de as goed, en waarom zou een check op rondloop hem hebben goedgekeurd?',
-        reveal: 'FIM = 0,021 − (−0,012) = 0,033 mm, meer dan 0,03: afkeur.\n\nElke losse doorsnede blijft op 0,018 of minder, dus rondloop van 0,03 zou goed zijn. Het extra komt uit de verandering over de lengte: het vlak loopt conisch of is krom tussen de doorsneden. Totale slag ziet dat; een afdichting die erop loopt, ziet het ook.',
-      },
       said: 'Wat controleurs zeggen: “Elke doorsnede is goed, maar strijk er van begin tot eind langs en je krijgt drieëndertig micron. Totale slag, geen rondloop. Hij is af.”',
       recall: [
         {
-          q: 'Bij een check op totale slag wijst de meetklok laagst −0,008 mm en hoogst +0,014 mm aan. Wat is de totale wijzeruitslag, in mm?',
-          number: 0.022,
-          tolerance: 0.0005,
-          unit: 'mm',
-          hint: 'De totale wijzeruitslag is de hoogste aflezing min de laagste.',
-          why: '0,014 − (−0,008) = 0,022 mm.',
+          q: 'Een slagmeting geeft een laagste en een hoogste aflezing. Welk getal vergelijk je met de tolerantie?',
+          options: [
+            'De hoogste aflezing, want die is het slechtst',
+            'Het gemiddelde van de laagste en de hoogste aflezing',
+            'Het verschil tussen de hoogste en de laagste aflezing',
+            'De laagste aflezing, want die ligt het dichtst bij nul',
+          ],
+          answer: 'Het verschil tussen de hoogste en de laagste aflezing',
+          why: 'Een slingerende as geeft een heen-en-weer beweging van de wijzer. De tolerantie gaat over de totale uitslag, dus het verschil tussen hoogste en laagste aflezing.',
         },
         {
           q: 'Op de tekening staat een vlakprofiel van 0,6, zonder modifier. Hoe ligt de tolerantieband rond de ideale vorm?',
-          options: ['Een band van 0,6 aan elke kant, dus 1,2 breed in totaal', 'Een band van 0,6 breed, helemaal aan de materiaalkant', 'Een cilinder van Ø0,6 rond de ideale as', 'Een band van 0,6 breed, 0,3 aan elke kant van de ideale vorm'],
+          options: [
+            'Een band van 0,6 aan elke kant, dus 1,2 breed in totaal',
+            'Een band van 0,6 breed, helemaal aan de materiaalkant',
+            'Een cilinder van Ø0,6 rond de ideale as',
+            'Een band van 0,6 breed, 0,3 aan elke kant van de ideale vorm',
+          ],
           answer: 'Een band van 0,6 breed, 0,3 aan elke kant van de ideale vorm',
           why: 'Een profielwaarde is de volle breedte van de band, standaard gelijk verdeeld over beide kanten van de ideale vorm: 0,6 breed is 0,3 aan elke kant.',
         },
         {
           q: 'Het hart van een gat moet binnen een cilindrische zone rond de ideale as vallen. Welke tolerantie is dat?',
-          options: ['Een positietolerantie met Ø ervoor', 'Vlakheid van een bewerkt vlak', 'Profiel van een vlak zonder referenties', 'Evenwijdigheid van een vlak aan referentie A'],
+          options: [
+            'Een positietolerantie met Ø ervoor',
+            'Vlakheid van een bewerkt vlak',
+            'Profiel van een vlak zonder referenties',
+            'Evenwijdigheid van een vlak aan referentie A',
+          ],
           answer: 'Een positietolerantie met Ø ervoor',
           why: 'De Ø voor de waarde maakt de zone een cilinder rond de ideale as.',
         },
         {
           q: 'Een tapgat krijgt op de tekening een Ⓟ achter de positietolerantie. Wat moet die Ⓟ daar doen?',
-          options: ['Een CMM de draad van het tapgat laten aftasten', 'De positie checken waar de bout het tegenstuk raakt', 'Het gat dieper boren dan getekend', 'Bonustolerantie geven, zoals MMC dat voor gaten doet'],
+          options: [
+            'Een CMM de draad van het tapgat laten aftasten',
+            'De positie checken waar de bout het tegenstuk raakt',
+            'Het gat dieper boren dan getekend',
+            'Bonustolerantie geven, zoals MMC dat voor gaten doet',
+          ],
           answer: 'De positie checken waar de bout het tegenstuk raakt',
           why: 'Een kleine scheefstand van het gat groeit op de hoogte van het tegenstuk; Ⓟ checkt de positie waar het ertoe doet.',
+        },
+        {
+          q: 'Op een oude tekening staat een symbool voor concentriciteit. Wat doe je?',
+          options: [
+            'Je negeert het, want dat symbool bestaat niet meer',
+            'Je vervangt het door positie, want ASME eist dat',
+            'Je vraagt om een nieuwe tekening, want oude symbolen zijn ongeldig',
+            'Je leest het volgens de norm waarnaar de tekening is gemaakt',
+          ],
+          answer: 'Je leest het volgens de norm waarnaar de tekening is gemaakt',
+          why: 'Een tekening wordt gelezen volgens de norm waarop hij is gemaakt. ISO kent concentriciteit nog, dus het symbool is niet fout of ongeldig.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Waarde met Ø ervoor', 'De zone is een cilinder'],
+            ['Waarde zonder Ø', 'De zone is twee evenwijdige vlakken of lijnen'],
+            ['Rondloop', 'Elke doorsnede wordt apart gecheckt'],
+            ['Totale slag', 'Het hele vlak wordt in een keer bestreken'],
+          ],
+          why: 'Ø maakt de zone een cilinder, zonder Ø is het een band. Rondloop checkt per doorsnede, totale slag het hele vlak.',
+        },
+        {
+          q: 'Welke toevoegingen aan een tolerantiekader kloppen met hun betekenis? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Ⓕ: gemeten met een kaliber',
+            'Ⓜ: bonustolerantie bij het meeste materiaal',
+            'Ⓟ: bonustolerantie voor het kleinste gat',
+            'Ⓛ: beschermt een wanddikte',
+            'Ⓔ: de ISO-enveloppe-eis',
+          ],
+          answers: ['Ⓜ: bonustolerantie bij het meeste materiaal', 'Ⓛ: beschermt een wanddikte', 'Ⓔ: de ISO-enveloppe-eis'],
+          why: 'Ⓜ geeft bonus op MMC, Ⓛ beschermt een wanddikte en Ⓔ is de ISO-enveloppe-eis. Ⓕ betekent gemeten in vrije toestand en Ⓟ is de geprojecteerde zone.',
         },
       ],
       situation: {
@@ -951,51 +1275,174 @@ export default {
       pre: [
         {
           q: 'Een pen Ø20 ±0,05 is iets krom, maar elke tweepuntsmeting eroverheen valt binnen de maat. Is hij goed volgens de standaardregels van ISO 8015, zonder Ⓔ op de tekening?',
-          options: ['Nee, een kromme pen keurt af, welke norm ook', 'Pas als een gaat-ring over de hele pen past', 'Ja: maat en vorm staan standaard los van elkaar', 'Pas als op de tekening staat dat de pen met een CMM gemeten wordt'],
+          options: [
+            'Nee, een kromme pen keurt af, welke norm ook',
+            'Pas als een gaat-ring over de hele pen past',
+            'Ja: maat en vorm staan standaard los van elkaar',
+            'Pas als op de tekening staat dat de pen met een CMM gemeten wordt',
+          ],
           answer: 'Ja: maat en vorm staan standaard los van elkaar',
           why: 'Het onafhankelijkheidsbeginsel van ISO checkt de maat lokaal; volgens ASME Rule #1 zou dezelfde pen op zijn enveloppe afkeuren.',
         },
       ],
-      teach: [
-        'Eerste vraag in elk geschil: welke regels gelden? De stempel hoort ISO 8015 te noemen (de ISO GPS-standaardregels) of ASME Y14.5 met de uitgave. Volgens ISO 8015:2011 roep je met één ISO GPS-norm het hele systeem aan.\n\nNoemt de tekening niets, dan gaan leverancier en klant elk uit van hun eigen regels, en daar begint het geschil.',
-        'Onafhankelijkheid tegenover enveloppe. ISO: maat en vorm staan los, tenzij Ⓔ, de enveloppe-eis (envelope requirement), is toegevoegd. ASME Rule #1: op de maximum-materiaalmaat moet de vorm perfect zijn.\n\nDezelfde kromme pen, twee oordelen. Een gaat-ring, een ring op de grootste toegestane maat, checkt de enveloppe; een micrometer checkt alleen de lokale maat. Het meetmiddel dat je kiest, bepaalt dus stilletjes welke regel je toepaste.',
-        'Algemene toleranties. ISO 2768-1, voor lengtes en hoeken, is nog geldig. ISO 2768-2, de algemene vorm- en plaatstoleranties achter de K in “ISO 2768-mK”, is in 2021 ingetrokken en vervangen door ISO 22081.\n\nVeel tekeningen zeggen nog mK, dus het contract moet vastleggen welke uitgave geldt. ASME heeft geen norm voor algemene toleranties; Amerikaanse stempels geven hun eigen, zoals “X.X ±0.1”.',
-        'Het kader meten. Een CMM moet uitlijnen in de volgorde van de referenties. Een functioneel kaliber (functional gauge), een vast blok met pennen, checkt positie op MMC in één keer: zijn pen is de virtuele maat (virtual condition), de kleinste gatmaat min de positietolerantie.\n\nEn een beslisregel (decision rule): volgens ISO 14253-1 bewijst een leverancier conformiteit alleen met een meting binnen de spec, versmald met de meetonzekerheid, de veiligheidsband uit Meten en SPC verdiept.',
-        'Een geschil beslechten: spreek de norm en uitgave af, de referenties in volgorde, het kaliber of CMM-programma, en de beslisregel. Meet dan dezelfde drie tot vijf delen op beide manieren en vergelijk.\n\nIs de tolerantie echt te krap, verander hem dan netjes: een deviatie voor deze partij of een ECN voor de tekening, nooit een informeel “we accepteren het”. Een scherpe vraag: welke norm, welke referenties, welke beslisregel gebruiken we allebei?',
+      parts: [
+        {
+          id: 'rules',
+          title: 'Welke regels gelden?',
+          teach: [
+            'Eerste vraag in elk geschil: welke regels gelden? De stempel hoort ISO 8015 te noemen (de ISO GPS-standaardregels) of ASME Y14.5 met de uitgave. Volgens ISO 8015:2011 roep je met één ISO GPS-norm het hele systeem aan.\n\nNoemt de tekening niets, dan gaan leverancier en klant elk uit van hun eigen regels, en daar begint het geschil.',
+          ],
+          why: [
+            'Een tekening is pas eenduidig als vaststaat welke regels hem lezen. ISO en ASME hebben verschillende standaardregels, dus dezelfde tekening kan twee uitkomsten geven. Daarom hoort de stempel de norm te noemen.',
+          ],
+          simpler: [
+            'Denk aan een bordspel dat je speelt met vrienden uit verschillende landen. Zonder afspraak speelt ieder volgens de eigen regels, en bij de eerste ruzie blijkt dat. Een goede tekening noemt daarom welke regels gelden.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'envelope',
+          title: 'Onafhankelijkheid of enveloppe',
+          teach: [
+            'Onafhankelijkheid tegenover enveloppe. ISO: maat en vorm staan los, tenzij Ⓔ, de enveloppe-eis (envelope requirement), is toegevoegd. ASME Rule #1: op de maximum-materiaalmaat moet de vorm perfect zijn.\n\nDezelfde kromme pen, twee oordelen. Een gaat-ring, een ring op de grootste toegestane maat, checkt de enveloppe; een micrometer checkt alleen de lokale maat. Het meetmiddel dat je kiest, bepaalt dus stilletjes welke regel je toepaste.',
+          ],
+          why: [
+            'Bij onafhankelijkheid meet je de maat op elk punt apart; bij de enveloppe moet het hele onderdeel in een denkbeeldige maat passen. Een kromme pen kan op elk punt de goede dikte hebben en toch niet door de ring.',
+          ],
+          simpler: [
+            'Denk aan een gebogen rietje dat je in een koker steekt. Meet je het rietje alleen op de dikte, dan is het goed. Moet het door de koker, dan past het niet. Hetzelfde rietje, twee regels, twee uitkomsten.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'general',
+          title: 'Algemene toleranties en uitgaven',
+          teach: [
+            'Algemene toleranties. ISO 2768-1, voor lengtes en hoeken, is nog geldig. ISO 2768-2, de algemene vorm- en plaatstoleranties achter de K in “ISO 2768-mK”, is in 2021 ingetrokken en vervangen door ISO 22081.\n\nVeel tekeningen zeggen nog mK, dus het contract moet vastleggen welke uitgave geldt. ASME heeft geen norm voor algemene toleranties; Amerikaanse stempels geven hun eigen, zoals “X.X ±0.1”.',
+          ],
+          why: [
+            'Algemene toleranties staan in een norm, en een norm krijgt nieuwe uitgaven. Wordt een deel ingetrokken, dan verwijst de oude code naar iets wat niet meer bestaat. Daarom moet het contract zeggen welke uitgave geldt.',
+          ],
+          simpler: [
+            'Denk aan een reisgids die al lang in de kast staat. De titel is hetzelfde, maar de adressen zijn veranderd. Een code als mK verwijst naar een uitgave van een norm. Staat niet vast welke, dan lees je misschien het oude boekje.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'measure',
+          title: 'Het kader meten',
+          teach: [
+            'Het kader meten. Een CMM moet uitlijnen in de volgorde van de referenties. Een functioneel kaliber (functional gauge), een vast blok met pennen, checkt positie op MMC in één keer: zijn pen is de virtuele maat (virtual condition), de kleinste gatmaat min de positietolerantie.\n\nEn een beslisregel (decision rule): volgens ISO 14253-1 bewijst een leverancier conformiteit alleen met een meting binnen de spec, versmald met de meetonzekerheid, de veiligheidsband (guard band).',
+          ],
+          why: [
+            'Een kaliber bootst het slechtst toegestane geval na: zijn pen heeft de virtuele maat. Past het deel erop, dan is het goed. Elke meting heeft onzekerheid, en een beslisregel zegt wat je doet met een uitkomst vlak bij de grens.',
+          ],
+          simpler: [
+            'Denk aan het metalen kader op een vliegveld waar je handbagage in moet passen. Past de tas erin, dan is die goed. Zit een tas er vlak op, dan twijfel je, want ook het kader is niet perfect. Daar helpt een afspraak over wat je dan doet.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'dispute',
+          title: 'Een geschil beslechten',
+          teach: [
+            'Een geschil beslechten: spreek de norm en uitgave af, de referenties in volgorde, het kaliber of CMM-programma, en de beslisregel. Meet dan dezelfde drie tot vijf delen op beide manieren en vergelijk.\n\nIs de tolerantie echt te krap, verander hem dan netjes: een deviatie voor deze partij of een ECN voor de tekening, nooit een informeel “we accepteren het”. Een scherpe vraag: welke norm, welke referenties, welke beslisregel gebruiken we allebei?',
+          ],
+          why: [
+            'Een geschil los je op door dezelfde meting te herhalen met gelijke regels. Blijft de tolerantie dan te krap, dan is dat een tekenprobleem, en dat los je op papier op, met een deviatie of een ECN.',
+          ],
+          simpler: [
+            'Denk aan buren die hun gewicht op een andere weegschaal meten en ruzie krijgen over het getal. Ze lossen dat niet op door te roepen, maar door zich op dezelfde weegschaal te laten wegen en daar te kijken.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een plaat heeft gaten Ø10,2 +0,1/0 met positie Ø0,3 Ⓜ naar A B C. De klant checkt met een functioneel kaliber met een pen van Ø9,9, de leverancier met een CMM. Deel 1: gat Ø10,20, positieafwijking Ø0,32. Deel 2: gat Ø10,28, positieafwijking Ø0,36.',
+            ask: 'Zijn de twee delen goed volgens de CMM, en volgens het kaliber?',
+            reveal: 'Deel 1 is af: op de kleinste gatmaat is er geen bonus en is 0,30 toegestaan, dus 0,32 is te veel. De pen zou er ook niet in gaan.\n\nDeel 2 is goed: het gat is 0,08 groter dan zijn kleinste maat, dus is 0,38 toegestaan en past 0,36. De pen gaat erin. CMM en kaliber zijn het eens zodra beide Ⓜ toepassen.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'De plaat uit de les over GD&T: gaten Ø10,2 +0,1/0, positie Ø0,3 Ⓜ naar A B C. De klant checkt met een functioneel kaliber, de leverancier met een CMM. Deel 1: gat Ø10,20, positieafwijking Ø0,32. Deel 2: gat Ø10,28, positieafwijking Ø0,36.',
-        ask: 'Welke penmaat heeft het functionele kaliber nodig, en zijn de twee delen goed, volgens CMM en volgens kaliber?',
-        reveal: 'Virtuele maat: 10,2 − 0,3 = Ø9,9, dus de kaliberpen is Ø9,9.\n\nDeel 1: op MMC, geen bonus, toegestaan 0,30; 0,32 is af. De vrije ruimte in het gat is 10,20 − 0,32 = 9,88, kleiner dan de pen: het kaliber gaat er ook niet op.\n\nDeel 2: bonus 0,08, toegestaan 0,38; 0,36 is goed. Vrije ruimte 10,28 − 0,36 = 9,92, de pen past. CMM en kaliber zijn het eens zodra beide Ⓜ toepassen.',
-      },
       said: 'Wat engineers zeggen: “Onze tekening zegt ISO 2768-mK, die van hen is ASME. Voordat we over microns ruziën: laten we eerst afspreken in welk regelboek we zitten.”',
       recall: [
         {
-          q: 'Een gat heeft een MMC-maat van Ø12,0 mm en een positietolerantie van Ø0,2 Ⓜ. Welke pendiameter heeft het functionele kaliber nodig, in mm?',
-          number: 11.8,
-          tolerance: 0.005,
-          unit: 'mm',
-          hint: 'Trek bij een gat de positietolerantie af van de kleinste gatmaat.',
-          why: 'Virtuele maat = 12,0 − 0,2 = Ø11,8 mm.',
+          q: 'Een kromme pen wordt door een gaat-ring afgekeurd en door een micrometer goedgekeurd. Welke regel past de gaat-ring toe?',
+          options: [
+            'De regel dat maat en vorm los van elkaar staan',
+            'De enveloppe-eis: de hele pen moet binnen zijn grootste maat passen',
+            'De regel dat de pen in vrije toestand gemeten wordt',
+            'De regel dat de afwijking van de pen naar een kant mag',
+          ],
+          answer: 'De enveloppe-eis: de hele pen moet binnen zijn grootste maat passen',
+          why: 'Een gaat-ring is een ring op de grootste toegestane maat: de hele pen moet erdoor. Dat is de enveloppe. Een micrometer meet alleen de lokale maat, dus de kromming ziet hij niet.',
         },
         {
           q: 'Een spec is 50,00 ±0,05 en de uitgebreide meetonzekerheid U is 0,01. Welke meting bewijst volgens ISO 14253-1 dat het deel van de leverancier conform is?',
-          options: ['Een meting waar dan ook binnen de spec zelf: 49,95 tot 50,05', 'Een meting binnen de spec versmald met U: 49,96 tot 50,04', 'Een meting binnen de spec verbreed met U: 49,94 tot 50,06', 'Een meting binnen de spec, mits het meetmiddel gekalibreerd was'],
+          options: [
+            'Een meting waar dan ook binnen de spec zelf: 49,95 tot 50,05',
+            'Een meting binnen de spec versmald met U: 49,96 tot 50,04',
+            'Een meting binnen de spec verbreed met U: 49,94 tot 50,06',
+            'Een meting binnen de spec, mits het meetmiddel gekalibreerd was',
+          ],
           answer: 'Een meting binnen de spec versmald met U: 49,96 tot 50,04',
           why: 'De beslisregel versmalt de spec met de onzekerheid aan beide grenzen, de beschermband: 50,05 − 0,01 = 50,04 en 49,95 + 0,01 = 49,96. Een meting daartussen bewijst conformiteit; een meting net binnen de spec niet.',
         },
         {
           q: 'Op een tekening staat “ISO 2768-mK”. Wat is het probleem met de K?',
-          options: ['K betekent dat het deel vóór de keuring gehard moet zijn', 'K is de grove klasse voor hoeken in ISO 2768-1', 'Het betekent dat de regels van ASME Y14.5 gelden', 'Hij verwijst naar ISO 2768-2, ingetrokken in 2021'],
+          options: [
+            'K betekent dat het deel vóór de keuring gehard moet zijn',
+            'K is de grove klasse voor hoeken in ISO 2768-1',
+            'Het betekent dat de regels van ASME Y14.5 gelden',
+            'Hij verwijst naar ISO 2768-2, ingetrokken in 2021',
+          ],
           answer: 'Hij verwijst naar ISO 2768-2, ingetrokken in 2021',
           why: 'De K-klasse komt uit het ingetrokken deel 2, dus het contract moet zeggen welke uitgave geldt.',
         },
         {
           q: 'Leverancier en klant zijn het oneens over een gatpositie. Wat spreek je eerst af?',
-          options: ['De norm, de referenties en de beslisregel', 'Wat er met de afgekeurde partij gebeurt', 'Een ruimere tolerantie op de volgende revisie', 'Wie van de twee het eerst een nieuw meetrapport maakt'],
+          options: [
+            'De norm, de referenties en de beslisregel',
+            'Wat er met de afgekeurde partij gebeurt',
+            'Een ruimere tolerantie op de volgende revisie',
+            'Wie van de twee het eerst een nieuw meetrapport maakt',
+          ],
           answer: 'De norm, de referenties en de beslisregel',
           why: 'Zonder dezelfde regels, referenties en beslisregel kunnen beide metingen kloppen en toch verschillen.',
+        },
+        {
+          q: 'Een tekening noemt in de stempel geen norm voor zijn toleranties. Wat gebeurt er meestal?',
+          options: [
+            'Een ISO-norm geldt automatisch, want die is wereldwijd de basis',
+            'De klant beslist per bestelling welke norm geldt',
+            'Leverancier en klant gaan elk uit van hun eigen regels, en daar begint het geschil',
+            'De algemene tolerantie in de stempel vervangt de norm',
+          ],
+          answer: 'Leverancier en klant gaan elk uit van hun eigen regels, en daar begint het geschil',
+          why: 'Zonder genoemde norm lezen beide partijen de tekening met hun eigen standaardregels. Dat levert twee oordelen over hetzelfde onderdeel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen om een geschil over een gatpositie te beslechten op volgorde.',
+          kind: 'order',
+          items: [
+            'Spreek de norm en de uitgave af',
+            'Spreek de referenties af, in volgorde',
+            'Kies het kaliber of CMM-programma en de beslisregel',
+            'Meet dezelfde delen op beide manieren en vergelijk',
+          ],
+          why: 'Eerst dezelfde regels en referenties, dan het meetmiddel en de beslisregel, en pas daarna meten en vergelijken.',
+        },
+        {
+          q: 'Koppel elk meetmiddel aan wat het checkt.',
+          kind: 'match',
+          pairs: [
+            ['Gaat-ring', 'De enveloppe van de pen'],
+            ['Micrometer', 'De lokale maat'],
+            ['Functioneel kaliber', 'De positie op MMC in een keer'],
+            ['CMM', 'Uitlijnen in de volgorde van de referenties'],
+          ],
+          why: 'De gaat-ring checkt de enveloppe, de micrometer de lokale maat, het functionele kaliber de positie op MMC en een CMM moet uitlijnen in referentievolgorde.',
         },
       ],
       situation: {

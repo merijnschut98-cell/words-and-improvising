@@ -729,41 +729,113 @@ export default {
       pre: [
         {
           q: 'A dimension on a drawing is written in brackets: (25). What does that mean?',
-          options: ['A reference dimension, for information only', 'The dimension is optional: the maker may adjust it', 'It is given in inches instead of millimetres', 'Its tolerance is twice the general tolerance'],
+          options: [
+            'A reference dimension, for information only',
+            'The dimension is optional: the maker may adjust it',
+            'It is given in inches instead of millimetres',
+            'Its tolerance is twice the general tolerance',
+          ],
           answer: 'A reference dimension, for information only',
           why: 'A reference dimension follows from other dimensions; it is not toleranced and not inspected.',
         },
       ],
-      teach: [
-        'A dimension is a number on a dimension line, in mm unless the drawing says otherwise. A symbol before it tells you what it measures: Ø a diameter, R a radius, SØ a sphere diameter, □ a square, M a thread.\n\nA number in brackets, such as (25), is a reference dimension: it follows from other dimensions and is for information only. A number in a box is a basic dimension, which the next lesson explains.',
-        'A tolerance can be written in four ways. Symmetric: 50 ±0.1. Unilateral or unequal: 10 +0.1/0, or 30 +0.2/−0.1. As limit dimensions, the largest over the smallest: 10.2 over 10.0. Or as a fit code such as Ø20 H7, from ISO 286.\n\nA dimension without any of these falls under the general tolerance in the title block. Quality basics explains nominal, tolerance and spec limits.',
-        'ISO 2768-1 sets general tolerances in classes: f (fine), m (medium), c (coarse) and v (very coarse). The value grows with the size.\n\nClass m: over 6 up to 30 mm ±0.2, over 30 up to 120 mm ±0.3, over 120 up to 400 mm ±0.5. Class f is tighter: ±0.1, ±0.15 and ±0.2 in the same bands. So an untoleranced 80 mm under class m may be 79.7 to 80.3 mm.',
-        'How dimensions are laid out matters. Chain dimensioning puts each dimension from the previous feature, so tolerances add up along the chain. Baseline dimensioning puts every dimension from one edge, so each stays independent.\n\nThree holes chained at 40 ±0.1 put the third hole 120 from the edge at ±0.3 worst case; from a baseline, ±0.1. Quality basics shows how such a tolerance stack-up is calculated.',
-        'Fit codes: a capital letter is a hole tolerance, a small one a shaft tolerance. H7/g6 slides; H7/p6 must be pressed in. What H7 means in microns and how it is made is in Machining.\n\nThe usual drawing failures are a missing dimension, so someone measures off the print, or a dimension given twice with different values. A sharp question: which dimension is functional, and is it toleranced from the right edge?',
+      parts: [
+        {
+          id: 'writing',
+          title: 'Reading dimensions and tolerances',
+          teach: [
+            'A dimension is a number on a dimension line, in mm unless the drawing says otherwise. A symbol before it tells you what it measures: Ø a diameter, R a radius, SØ a sphere diameter, □ a square, M a thread.\n\nA number in brackets, such as (25), is a reference dimension: it follows from other dimensions and is for information only. A number in a box is an exact value with no ± of its own: the tolerance is stated elsewhere.',
+            'A tolerance can be written in four ways. Symmetric: 50 ±0.1. Unilateral or unequal: 10 +0.1/0, or 30 +0.2/−0.1. As limit dimensions, the largest over the smallest: 10.2 over 10.0. Or as a fit code such as Ø20 H7.\n\nA dimension without any of these falls under the general tolerance in the title block. In a fit code a capital letter is a hole tolerance and a small letter a shaft tolerance.',
+          ],
+          why: [
+            'A drawing has only one spot per dimension, so each symbol must say what the number measures. A reference dimension is for reading only and follows from other dimensions. With a tolerance too, it could contradict the rest.',
+            'A dimension can never be made exactly, so the drawing says how far it may deviate. That can be symmetric, one-sided or as limit dimensions. A fit code is shorthand for a hole or shaft with a standard tolerance.',
+          ],
+          simpler: [
+            'Think of the size label in trousers with a number for the waist and a number for the length. Only the place tells you what a number measures. In the same way the symbol before a dimension says whether it is a diameter, a radius or a thread. A number in brackets is for information only.',
+            'Think of a key in a lock. The key does not have to match the lock exactly, but it must not be too thick or too thin. A tolerance says how much too thick or too thin is still fine. You write that with plus and minus, or with an upper limit and a lower limit.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'general',
+          title: 'The general tolerance',
+          teach: [
+            'A dimension without its own tolerance falls under a general tolerance, in classes: f (fine), m (medium), c (coarse) and v (very coarse). The standard is ISO 2768-1. The title block then reads, for example, “ISO 2768-m”: class m. The bigger the size, the wider the tolerance.\n\nUnder class m an untoleranced 80 mm dimension may be 79.7 to 80.3 mm. Class f is tighter, class c looser.',
+          ],
+          why: [
+            'A drawing has many dimensions, and not every dimension fits its own tolerance. One rule for all dimensions without a tolerance saves writing. It is wider for big sizes, because a big part is harder to make precisely.',
+          ],
+          simpler: [
+            'Think of the default setting of an app. Everything follows that setting, unless you set something else for one item. The general tolerance is such a default: it applies to every dimension without a tolerance of its own. Big sizes get more room, because a big part is harder to make precisely.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'chain',
+          title: 'Chain or baseline',
+          teach: [
+            'How dimensions are laid out matters. Chain dimensioning puts each dimension from the previous feature, so tolerances add up along the chain. Baseline dimensioning puts every dimension from one edge, so each stays independent.\n\nThree holes chained at 40 ±0.1 put the third hole 120 from the edge at ±0.3 worst case; from a baseline, ±0.1.',
+          ],
+          why: [
+            'In a chain each dimension starts at the previous hole, so the deviations of all steps add up at the last one. From one edge each hole deviates only by its own tolerance.',
+          ],
+          simpler: [
+            'Think of hanging shelves on a wall. If you measure each shelf from the previous one, every small error counts again for the next, and the last shelf ends up well off. If you measure from the corner every time, each shelf has only its own small error.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A steel plate, title block “ISO 2768-m”. The length is 160 with no tolerance: class m, over 120 up to 400, gives ±0.5, so 159.5 to 160.5 mm. A bore reads Ø30 +0.1/0: 30.0 to 30.1 mm.\n\nThree holes are chain dimensioned from the left edge: 40, 40, 40, each ±0.1. Worst case the third hole sits 120 ±0.3 from the edge. That hole lines up with a pin on the mating part, so the designer changes to baseline dimensioning: 40, 80 and 120, each ±0.1 from the edge.',
+          },
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'fits',
+          title: 'Fits and drawing errors',
+          teach: [
+            'A fit code has two parts, hole and shaft. With H7/g6 the shaft slides in the hole; with H7/p6 it must be pressed in.\n\nThe usual drawing failures are a missing dimension, so someone measures off the print, or a dimension given twice with different values. A sharp question: which dimension is functional, and is it toleranced from the right edge?',
+          ],
+          why: [
+            'A hole and a shaft fit through their tolerances. With H7/g6 the shaft is always a little smaller than the hole, with H7/p6 a little larger. Double or missing dimensions leave the maker guessing, or measuring on the print.',
+          ],
+          simpler: [
+            'Think of a puzzle piece that is slightly too big: it has to be pressed in. If it is slightly smaller, it drops in loosely. The tolerances of hole and shaft decide in the same way whether a shaft slides or sits tight. If a dimension is missing, someone starts measuring on the print.',
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A steel plate, title block “ISO 2768-m”. The length is 160 with no tolerance: class m, over 120 up to 400, gives ±0.5, so 159.5 to 160.5 mm. A bore reads Ø30 +0.1/0: 30.0 to 30.1 mm.\n\nThree holes are chain dimensioned from the left edge: 40, 40, 40, each ±0.1. Worst case the third hole sits 120 ±0.3 from the edge. That hole lines up with a pin on the mating part, so the designer changes to baseline dimensioning: 40, 80 and 120, each ±0.1 from the edge.',
-      },
       said: 'What engineers say: “Don’t chain those holes, dimension them all from datum edge A. Otherwise the last one wanders three tenths.”',
       recall: [
         {
-          q: 'An untoleranced dimension of 45 mm on a drawing under ISO 2768-m. What is the largest size allowed, in mm?',
-          number: 45.3,
-          tolerance: 0.01,
-          unit: 'mm',
-          hint: 'Find the size band 45 mm falls in for class m, then add that tolerance to the nominal.',
-          why: '45 lies over 30 up to 120 mm, where class m allows ±0.3, so at most 45.3 mm.',
+          q: 'On a drawing with class m, an untoleranced dimension of 20 mm and one of 200 mm appear. What applies to their tolerance?',
+          options: [
+            'Both have the same general tolerance, because the class is one value',
+            'The small dimension may deviate more, because it is harder to measure',
+            'The large dimension may deviate more than the small one',
+            'A dimension without a tolerance has no limit',
+          ],
+          answer: 'The large dimension may deviate more than the small one',
+          why: 'Within a class the allowed deviation grows with the size: for class m it is ±0.2 for 20 mm and ±0.5 for 200 mm. A dimension without its own tolerance is therefore not unlimited.',
         },
         {
           q: 'Four holes are chain dimensioned, each step 25 ±0.05. In the worst case, what does that do to the tolerance on the last hole’s position from the edge?',
-          options: ['It stays ±0.05, as the steps are toleranced on their own', 'It is larger than ±0.05, since the steps add up', 'It shrinks, as the tolerances of the steps partly cancel out', 'It is set by the general tolerance in the title block'],
+          options: [
+            'It stays ±0.05, as the steps are toleranced on their own',
+            'It is larger than ±0.05, since the steps add up',
+            'It shrinks, as the tolerances of the steps partly cancel out',
+            'It is set by the general tolerance in the title block',
+          ],
           answer: 'It is larger than ±0.05, since the steps add up',
           why: 'In a chain the tolerance of every step adds up: four steps of ±0.05 put the last hole at ±0.2 worst case. From a baseline each hole keeps its own ±0.05.',
         },
         {
           q: 'What is the main reason to dimension holes from one baseline instead of in a chain?',
-          options: ['It needs fewer numbers on the drawing', 'The holes get drilled more accurately', 'Each tolerance stays on its own, not adding up', 'It is required by ISO 2768 for all holes'],
+          options: [
+            'It needs fewer numbers on the drawing',
+            'The holes get drilled more accurately',
+            'Each tolerance stays on its own, not adding up',
+            'It is required by ISO 2768 for all holes',
+          ],
           answer: 'Each tolerance stays on its own, not adding up',
           why: 'From a baseline, every dimension carries only its own tolerance.',
         },
@@ -772,6 +844,34 @@ export default {
           options: ['It is a shaft tolerance', 'It is a roughness tolerance', 'It is a thread class', 'It is a hole tolerance'],
           answer: 'It is a hole tolerance',
           why: 'In ISO 286 fit codes, capitals are holes and small letters are shafts.',
+        },
+        {
+          q: 'A dimension appears twice on the drawing, with two different values. What is the best first step?',
+          kind: 'best',
+          options: [
+            'Ask the drawing office which dimension is functional and which value is right',
+            'Use the wider of the two values',
+            'Measure on the print and pick a value yourself',
+            'Take the average of the two values',
+          ],
+          answer: 'Ask the drawing office which dimension is functional and which value is right',
+          close: 'Use the wider of the two values',
+          why: 'A dimension given twice with two values is a drawing error. Only the drawing office knows which value the function needs; picking one yourself is guessing, even if you take the wider one.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which of these dimensions carry a tolerance of their own on the drawing? Select all that apply.',
+          kind: 'all',
+          options: ['(25)', 'Ø20 H7', '160', '50 ±0.1'],
+          answers: ['Ø20 H7', '50 ±0.1'],
+          why: 'Ø20 H7 has a fit code and 50 ±0.1 a ± tolerance. A bracketed number is a reference dimension and 160 has no tolerance of its own, so the general tolerance applies.',
+        },
+        {
+          q: 'Put the classes of the general tolerance in order, from tight to wide.',
+          kind: 'order',
+          items: ['Class f (fine)', 'Class m (medium)', 'Class c (coarse)', 'Class v (very coarse)'],
+          why: 'From tight to wide: f, m, c, v. The coarser the class, the more a dimension may deviate.',
         },
       ],
       situation: {
@@ -805,36 +905,103 @@ export default {
           why: 'Position zones are round, which matches how a bolt actually fits a hole: it can shift the same amount in every direction.',
         },
       ],
-      teach: [
-        'A ± tolerance, how much a size may deviate, controls size. It does not control form (flat, round, straight) or where features sit relative to each other.\n\nGD&T (geometric dimensioning and tolerancing; ISO GPS in Europe, ASME Y14.5 in the US) adds that, in a feature control frame: a small box with a symbol, a tolerance and the datums it refers to. Quality basics covers the same frame from the measuring side.',
-        'A datum is a reference feature the part is located on, marked with a triangle and a letter. Think of the corner of a room.\n\nPrimary A: the part rests on it (three points). Secondary B: it’s pushed against it (two points). Tertiary C: one point. The order matters, because that’s how the part sits in the fixture and on the CMM (coordinate measuring machine, a machine that touches the part with a probe and computes positions).',
-        'Symbols in plain words. Flatness: the surface lies between two planes 0.05 apart. Perpendicularity: square to a datum. Parallelism: parallel to a datum.\n\nA position tolerance: the centre of a hole within a round zone around its exact spot. Runout: how much a surface wobbles when the part turns on its axis. Profile: a surface within a band around its ideal shape.',
-        'A basic dimension is shown in a box: an exact theoretical value without ±; the tolerance sits in the frame. A round zone that just encloses a ±0.1 square (Ø0.28) has 57% more area, so more parts that will fit get accepted.\n\nAn Ⓜ in the frame means maximum material condition (MMC), the size with the most material: the smallest hole. As the hole measures bigger, it gets bonus tolerance.',
-        'Engineers argue about the default rules. Under ASME, size also limits form (Rule #1: at its maximum material size a feature must have perfect form); under ISO 8015, size and form are independent unless the drawing says otherwise. Same drawing, two readings.\n\nThe usual failure: supplier and customer measure from different datums, and both are right. A sharp question: which standard does this drawing invoke, and did we align on A, B and C in that order?',
+      parts: [
+        {
+          id: 'frame',
+          title: 'Size, form and location',
+          teach: [
+            'A ± tolerance, how much a size may deviate, controls size. It does not control form (flat, round, straight) or where features sit relative to each other.\n\nGD&T (geometric dimensioning and tolerancing; ISO in Europe, ASME in the US) adds that, in a feature control frame: a small box with a symbol, a tolerance and the datums it refers to.',
+          ],
+          why: [
+            'A ± tolerance measures only a distance between two points. Form and location are not a distance, so they need a tolerance of their own, with a zone and a datum to measure from.',
+          ],
+          simpler: [
+            'Think of a painting you hang up. The frame can have exactly the right size and still hang crooked or in the wrong spot. A size tolerance checks only the frame. GD&T also checks how straight it hangs and where.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'datum',
+          title: 'Datums',
+          teach: [
+            'A datum is a reference feature the part is located on, marked with a triangle and a letter. Think of the corner of a room.\n\nPrimary A: the part rests on it (three points). Secondary B: it’s pushed against it (two points). Tertiary C: one point. The order matters, because that’s how the part sits in the fixture and on the CMM (coordinate measuring machine, a machine that touches the part with a probe and computes positions).',
+          ],
+          why: [
+            'A part is only fixed when all six movements are gone. Three points put it on a surface, two points against an edge, one point against a second edge. A different order lets it sit differently.',
+          ],
+          simpler: [
+            'Think of a book you slide into the corner of a cupboard. Begin by laying it on the shelf, then push it against one wall and after that against the other. Only then does it sit fixed. Reverse the order and it sits differently.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'symbols',
+          title: 'Symbols in plain words',
+          teach: [
+            'Symbols in plain words. Flatness: the surface lies between two planes 0.05 apart. Perpendicularity: square to a datum. Parallelism: parallel to a datum.\n\nA position tolerance: the centre of a hole within a round zone around its exact spot. Runout: how much a surface wobbles when the part turns on its axis. Profile: a surface within a band around its ideal shape.',
+          ],
+          why: [
+            'Each tolerance describes a zone the feature must lie in. Flatness is a band between two planes, position a round zone around the exact point. That is why it is a zone and not a distance between two points.',
+          ],
+          simpler: [
+            'Think of a pasture with a fence. The cow may walk anywhere inside the fence, but not outside it. A tolerance is such a fence: a band, a circle or a tunnel the feature has to stay inside. The symbol says what shape the fence has.',
+          ],
+          ask: ['r0', 'r3', 'c0'],
+        },
+        {
+          id: 'basic',
+          title: 'Exact dimensions and Ⓜ',
+          teach: [
+            'A basic dimension is shown in a box: an exact theoretical value without ±; the tolerance sits in the frame. A round zone that just encloses a ±0.1 square (Ø0.28) has 57% more area, so more parts that will fit get accepted.\n\nAn Ⓜ in the frame means maximum material condition (MMC), the size with the most material: the smallest hole. As the hole measures bigger, it gets bonus tolerance.',
+            'The usual failure: supplier and customer measure from different datums, and both are right. A frame with its datums in a different order gives the same part a different result.\n\nA sharp question: where are A, B and C on this part, and did we align in that order?',
+          ],
+          why: [
+            'A tolerance is measured from an exact spot, so that spot is given as an exact value in a box. A hole that comes out bigger has more clearance for the bolt, and with Ⓜ may sit further off.',
+            'A measurement depends on how the part sits. Both sides must therefore align on the same datums, in the same order, or you measure a different deviation.',
+          ],
+          simpler: [
+            'Think of a parking bay with a car in it. If the bay is much wider than the car, it hardly matters whether the car is exactly in the middle. In the same way a hole that comes out bigger gets more room for an error in location.',
+            'Think of walkers covering the same distance, some measured from the front door and others from the gate. They all measure correctly and still end up with a different number. Only when they agree where to start can they compare.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A plate has four holes Ø10.2 +0.1/0 for M10 bolts, position Ø0.3 Ⓜ relative to A B C. A is the bottom face, B the long edge, C the short edge.\n\nOne hole sits at basic 25 from B and 40 from C. The CMM measures its centre 0.12 off in X and 0.09 off in Y.\n\nTaken together that is a position deviation of Ø0.30: right on the limit. But the hole measures Ø10.25, 0.05 above its smallest size, so with Ⓜ it gets 0.05 bonus: allowed 0.35. The part is good.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A plate has four holes Ø10.2 +0.1/0 for M10 bolts, position Ø0.3 Ⓜ relative to A B C. A is the bottom face, B the long edge, C the short edge.\n\nOne hole sits at basic 25 from B and 40 from C. The CMM measures its centre 0.12 off in X and 0.09 off in Y.\n\nDistance = √(0.12² + 0.09²) = 0.15, so as a diameter 0.30: right on the limit. But the hole measures Ø10.25, 0.05 above its smallest size, so with Ⓜ it gets 0.05 bonus: allowed 0.35. The part is good.',
-      },
       said: 'What engineers say: “Position is point-three at MMC to A-B-C. Did you measure it from the datums, or from the edge you happened to clamp on?”',
       recall: [
         {
-          q: 'A hole centre is 0.06 mm off in X and 0.08 mm off in Y from its true position. What is the position deviation as a diameter, in mm?',
-          number: 0.2,
-          tolerance: 0.005,
-          unit: 'mm',
-          hint: 'Combine X and Y with Pythagoras, then double it, because position is stated as a diameter.',
-          why: 'Distance √(0.06² + 0.08²) = 0.10 mm; position is stated as a diameter, so 2 × 0.10 = 0.20 mm.',
+          q: 'A CMM reports a hole centre 0.06 mm off in X and 0.08 mm off in Y. Why do you not compare those two separately with the position tolerance?',
+          options: [
+            'Because the CMM cannot measure the two directions separately',
+            'Because the larger of the two deviations decides',
+            'Because both together lie further from the point and the zone is round',
+            'Because datums A and B already fix the two directions',
+          ],
+          answer: 'Because both together lie further from the point and the zone is round',
+          why: 'The centre lies on the diagonal of the two deviations: further from the exact point than either alone. The zone is round, so that distance counts in every direction.',
         },
         {
           q: 'What is datum A in a feature control frame that reads A B C?',
-          options: ['The datum with the tightest tolerance on the part', 'The primary datum the part is located on first', 'The feature that the frame itself is attached to', 'The datum that is machined last'],
+          options: [
+            'The datum with the tightest tolerance on the part',
+            'The primary datum the part is located on first',
+            'The feature that the frame itself is attached to',
+            'The datum that is machined last',
+          ],
           answer: 'The primary datum the part is located on first',
           why: 'The order of datums is the order in which the part is located.',
         },
         {
           q: 'A dimension is shown in a box, with no ± next to it. What does that mean?',
-          options: ['It is a reference dimension; its tolerance follows from other dimensions', 'It is exact; its tolerance sits in a feature control frame', 'Its tolerance is the general tolerance from the title block', 'It is a guide value: the maker may deviate from it'],
+          options: [
+            'It is a reference dimension; its tolerance follows from other dimensions',
+            'It is exact; its tolerance sits in a feature control frame',
+            'Its tolerance is the general tolerance from the title block',
+            'It is a guide value: the maker may deviate from it',
+          ],
           answer: 'It is exact; its tolerance sits in a feature control frame',
           why: 'Basic dimensions define the true position or profile; the frame gives the tolerance.',
         },
@@ -843,6 +1010,38 @@ export default {
           options: ['Position', 'Perpendicularity', 'Parallelism', 'Flatness'],
           answer: 'Flatness',
           why: 'Flatness only compares a surface with itself; the others relate to a datum.',
+        },
+        {
+          q: 'Two holes both have the right diameter, but the second sits 1 mm too far from the first. Which tolerance should have caught that?',
+          options: [
+            'A position tolerance with datums',
+            'A ± tolerance on the diameter',
+            'A flatness tolerance on the surface',
+            'A tolerance on the roughness of the wall',
+          ],
+          answer: 'A position tolerance with datums',
+          why: 'A ± tolerance on the diameter says nothing about where the hole is. That needs a position tolerance, measured from datums.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each tolerance to what it limits.',
+          kind: 'match',
+          pairs: [
+            ['Flatness', 'The surface lies between two planes'],
+            ['Perpendicularity', 'Square to a datum'],
+            ['Position', 'The centre of a hole within a round zone'],
+            ['Runout', 'How much a surface wobbles as the part turns'],
+          ],
+          why: 'Flatness is a band between two planes, perpendicularity refers to a datum, position is a round zone and runout is the wobble when turning.',
+        },
+        {
+          q: 'Complete the sentence.',
+          kind: 'gap',
+          text: 'A hole that comes out larger than its smallest size gets ___ tolerance with Ⓜ.',
+          accept: ['bonus'],
+          choices: ['bonus', 'flatness', 'runout', 'profile'],
+          why: 'At maximum material condition every bit of extra hole size earns bonus tolerance.',
         },
       ],
       situation: {
@@ -872,51 +1071,176 @@ export default {
       pre: [
         {
           q: 'A face carries a flatness tolerance of 0.05 mm. How much may the face be out of flat in total?',
-          options: ['0.10 mm in total, because it is ±0.05', '0.025 mm on both sides of the face', 'As much as the size tolerance allows', '0.05 mm in total: the band width'],
+          options: [
+            '0.10 mm in total, because it is ±0.05',
+            '0.025 mm on both sides of the face',
+            'As much as the size tolerance allows',
+            '0.05 mm in total: the band width',
+          ],
           answer: '0.05 mm in total: the band width',
           why: 'A geometric tolerance is the full width of its zone, not a ± value.',
         },
       ],
-      teach: [
-        'ISO 1101 groups the symbols in families. Form, which needs no datum: flatness, straightness, roundness, cylindricity. Orientation, which needs one: perpendicularity, parallelism, angularity. Location: position, and in ISO also concentricity and symmetry. Runout: circular and total. Profile, of a line or a surface, can act as form, orientation or location.\n\nASME Y14.5-2018 dropped concentricity and symmetry, leaving 12 symbols; ISO keeps them. Older drawings still carry them, and they are read by the standard they were drawn to.',
-        'The tolerance zone is the space the feature must lie in. A value with Ø in front means a cylinder, used for an axis. Without Ø it is two parallel planes or lines. Roundness lies between two circles with the same centre; cylindricity between two coaxial cylinders.\n\nThe value is always the full width: flatness 0.05 is a band 0.05 wide, not ±0.05.',
-        'Runout is checked with a dial indicator, a gauge with a needle, while the part turns on its datum axis, often two bearing seats called A-B. Circular runout checks each cross-section on its own; total runout sweeps the whole surface, so it also catches a taper.\n\nThe result is the full indicator movement (FIM): highest reading minus lowest. Runout ties straight to wobble at bearings and seals.',
-        'Profile of a surface: the surface must lie in a band around the exact CAD shape, set by basic dimensions. With datums it controls location too; without, only shape. It is common on castings, sheet metal and plastic parts.\n\nA profile of 0.4 is a band 0.4 wide, by default 0.2 on each side of the true shape. A modifier can shift the band to one side: UZ in ISO, U in ASME.',
-        'Modifiers change the meaning. Ⓜ gives bonus tolerance at MMC; Ⓛ does the same at least material condition (LMC), to protect a wall thickness. Ⓔ is the ISO envelope requirement. Ⓟ, the projected tolerance zone, checks a threaded hole’s position above the surface, where the bolt sticks out. Ⓕ means measured in the free state, for flexible parts.\n\nA sharp question: how will this frame be measured, and is the fixture built on the same datums?',
+      parts: [
+        {
+          id: 'families',
+          title: 'Families of symbols',
+          teach: [
+            'ISO 1101 groups the symbols in families. Form, which needs no datum: flatness, straightness, roundness, cylindricity. Orientation, which needs one: perpendicularity, parallelism, angularity. Location: position, and in ISO also concentricity and symmetry. Runout: circular and total. Profile, of a line or a surface, can act as form, orientation or location.\n\nThe ASME standard no longer has concentricity and symmetry, leaving 12 symbols; ISO keeps them. Older drawings still carry them, and they are read by the standard they were drawn to.',
+          ],
+          why: [
+            'A tolerance limits one kind of deviation: form, orientation, location or runout. Form looks at the feature itself, the rest at a datum. Profile fits in more families, depending on how you use it.',
+          ],
+          simpler: [
+            'Think of a toolbox with drawers. A drawer holds a kind of tool. The symbols are grouped in the same way by kind of deviation: the form of the feature, the orientation, the location and the wobble. If you know the drawer, you find the symbol.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'zones',
+          title: 'The tolerance zone',
+          teach: [
+            'The tolerance zone is the space the feature must lie in. A value with Ø in front means a cylinder, used for an axis. Without Ø it is two parallel planes or lines. Roundness lies between two circles with the same centre; cylindricity between two coaxial cylinders.\n\nThe value is always the full width: flatness 0.05 is a band 0.05 wide, not ±0.05.',
+          ],
+          why: [
+            'A tolerance is a zone in space that the feature must stay inside. An axis can deviate in any direction, so the zone is a cylinder; a surface deviates sideways only, so the zone is a band.',
+          ],
+          simpler: [
+            'Think of a bowling lane with gutters. The ball must stay between the gutters. A tolerance zone is such a lane for the feature. An axis may stray in any direction and gets a round tube, a surface gets a flat strip, and the value is the full width.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'runout',
+          title: 'Measuring runout',
+          teach: [
+            'Runout is checked with a dial indicator, a gauge with a needle, while the part turns on its datum axis, often two bearing seats called A-B. Circular runout checks each cross-section on its own; total runout sweeps the whole surface, so it also catches a taper.\n\nThe result is the full indicator movement (FIM): highest reading minus lowest. Runout ties straight to wobble at bearings and seals.',
+          ],
+          why: [
+            'A wobbling shaft does not turn about its own centreline. The dial follows the surface while the part turns. Circular runout looks at each section, total runout over the whole surface, and only the latter sees a taper.',
+          ],
+          simpler: [
+            'Think of a bicycle wheel that wobbles a little. Hold a finger close to the rim while the wheel turns and you feel the play. A dial indicator does that accurately. If you look at that spot alone, you miss a wheel that wobbles further along.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'profile',
+          title: 'Profile of a surface',
+          teach: [
+            'Profile of a surface: the surface must lie in a band around the exact CAD shape, set by basic dimensions. With datums it controls location too; without, only shape. It is common on castings, sheet metal and plastic parts.\n\nA profile of 0.4 is a band 0.4 wide, by default 0.2 on each side of the true shape. A modifier can shift the band to one side: UZ in ISO, U in ASME.',
+          ],
+          why: [
+            'A curved surface cannot be described by a line or a distance. So the drawing gives the ideal shape and a band around it. With datums the band also fixes the location; without them only the shape.',
+          ],
+          simpler: [
+            'Think of a stencil you cut a shape out of card with. Your cut may fall a little outside or inside the line. That strip around the line is the band of the profile, and the line itself is the exact shape from the CAD model.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'modifiers',
+          title: 'Modifiers',
+          teach: [
+            'Modifiers change the meaning. Ⓜ gives bonus tolerance at MMC; Ⓛ does the same at least material condition (LMC), to protect a wall thickness. Ⓔ is the ISO envelope requirement. Ⓟ, the projected tolerance zone, checks a threaded hole’s position above the surface, where the bolt sticks out. Ⓕ means measured in the free state, for flexible parts.\n\nA sharp question: how will this frame be measured, and is the fixture built on the same datums?',
+          ],
+          why: [
+            'A tolerance has a default meaning. A modifier adapts it to the purpose: Ⓜ gives bonus for a bolt, Ⓛ protects a wall that must not get too thin, Ⓟ checks where the bolt meets the mating part.',
+          ],
+          simpler: [
+            'Think of a tailor. A standard suit fits most people, but with a small adjustment to the sleeve or the leg it fits exactly. A modifier on a tolerance is such an adjustment: the default meaning is tailored to what the part has to do.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A pump shaft has two bearing seats, together datum A-B. The seal surface, Ø40 h7, carries total runout 0.03 A-B. The inspector turns the shaft in V-blocks and sweeps the dial along the seal surface. The movement, the FIM, is 0.033 mm. Section by section, no single circle shows more than 0.018 mm.',
+            ask: 'Does the shaft pass, and why would a circular runout check have passed it?',
+            reveal: 'No: 0.033 is more than the 0.03 allowed, so reject.\n\nEach single section stays within 0.018, so circular runout of 0.03 would pass. The extra comes from the change along the length: the surface is tapered or bent between sections. Total runout sees that; a seal running on it would see it too.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A pump shaft has two bearing seats, together datum A-B. The seal surface, Ø40 h7, carries total runout 0.03 A-B. The inspector turns the shaft in V-blocks and sweeps the dial along the seal surface: lowest reading −0.012 mm, highest +0.021 mm. Section by section, no single circle shows more than 0.018 mm.',
-        ask: 'What is the FIM, does the shaft pass, and why would a circular runout check have passed it?',
-        reveal: 'FIM = 0.021 − (−0.012) = 0.033 mm, more than 0.03: reject.\n\nEach single section stays at 0.018 or less, so circular runout of 0.03 would pass. The extra comes from the change along the length: the surface is tapered or bent between sections. Total runout sees that; a seal running on it would see it too.',
-      },
       said: 'What inspectors say: “Every section’s fine, but sweep it end to end and you get thirty-three microns. Total runout, not circular. It’s out.”',
       recall: [
         {
-          q: 'During a total runout check the dial reads −0.008 mm at its lowest and +0.014 mm at its highest. What is the full indicator movement, in mm?',
-          number: 0.022,
-          tolerance: 0.0005,
-          unit: 'mm',
-          hint: 'Full indicator movement is the highest reading minus the lowest one.',
-          why: '0.014 − (−0.008) = 0.022 mm.',
+          q: 'A runout check gives a lowest and a highest reading. Which number do you compare with the tolerance?',
+          options: [
+            'The highest reading, because it is the worst',
+            'The average of the lowest and the highest reading',
+            'The difference between the highest and the lowest reading',
+            'The lowest reading, because it is closest to zero',
+          ],
+          answer: 'The difference between the highest and the lowest reading',
+          why: 'A wobbling shaft makes the needle swing to and fro. The tolerance is about the total movement, so the difference between highest and lowest reading.',
         },
         {
           q: 'A surface profile of 0.6 is on the drawing, with no modifier. How is the tolerance band laid out around the true shape?',
-          options: ['A band 0.6 on each side, so 1.2 wide in total', 'A band 0.6 wide, all on the material side', 'A cylinder of Ø0.6 around the true axis', 'A band 0.6 wide, 0.3 on each side of the true shape'],
+          options: [
+            'A band 0.6 on each side, so 1.2 wide in total',
+            'A band 0.6 wide, all on the material side',
+            'A cylinder of Ø0.6 around the true axis',
+            'A band 0.6 wide, 0.3 on each side of the true shape',
+          ],
           answer: 'A band 0.6 wide, 0.3 on each side of the true shape',
           why: 'A profile value is the full width of the band, by default split evenly over both sides of the true shape: 0.6 wide is 0.3 on each side.',
         },
         {
           q: 'The centre of a hole must stay inside a cylindrical zone around the true axis. Which control is that?',
-          options: ['A position tolerance written with Ø', 'Flatness of a machined face', 'Profile of a surface without datums', 'Parallelism of a face to datum A'],
+          options: [
+            'A position tolerance written with Ø',
+            'Flatness of a machined face',
+            'Profile of a surface without datums',
+            'Parallelism of a face to datum A',
+          ],
           answer: 'A position tolerance written with Ø',
           why: 'The Ø in front of the value makes the zone a cylinder around the true axis.',
         },
         {
           q: 'A tapped hole carries a Ⓟ after its position tolerance. What is that Ⓟ there to do?',
-          options: ['Let a CMM probe the thread of the tapped hole', 'Check position where the bolt meets the mating part', 'Drill the hole deeper than drawn', 'Give bonus tolerance, as MMC does for holes'],
+          options: [
+            'Let a CMM probe the thread of the tapped hole',
+            'Check position where the bolt meets the mating part',
+            'Drill the hole deeper than drawn',
+            'Give bonus tolerance, as MMC does for holes',
+          ],
           answer: 'Check position where the bolt meets the mating part',
           why: 'A small tilt in the hole grows at the height of the mating part; Ⓟ checks position where it matters.',
+        },
+        {
+          q: 'An old drawing carries a symbol for concentricity. What do you do?',
+          options: [
+            'You ignore it, because that symbol no longer exists',
+            'You replace it with position, because ASME requires that',
+            'You ask for a new drawing, because old symbols are invalid',
+            'You read it by the standard the drawing was made to',
+          ],
+          answer: 'You read it by the standard the drawing was made to',
+          why: 'A drawing is read by the standard it was made to. ISO still has concentricity, so the symbol is not wrong or invalid.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Value with Ø in front', 'The zone is a cylinder'],
+            ['Value without Ø', 'The zone is two parallel planes or lines'],
+            ['Circular runout', 'Each cross-section is checked on its own'],
+            ['Total runout', 'The whole surface is swept in one go'],
+          ],
+          why: 'Ø makes the zone a cylinder, without Ø it is a band. Circular runout checks per section, total runout the whole surface.',
+        },
+        {
+          q: 'Which modifiers added to a tolerance frame match their meaning? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Ⓕ: measured with a gauge',
+            'Ⓜ: bonus tolerance at most material',
+            'Ⓟ: bonus tolerance for the smallest hole',
+            'Ⓛ: protects a wall thickness',
+            'Ⓔ: the ISO envelope requirement',
+          ],
+          answers: ['Ⓜ: bonus tolerance at most material', 'Ⓛ: protects a wall thickness', 'Ⓔ: the ISO envelope requirement'],
+          why: 'Ⓜ gives bonus at MMC, Ⓛ protects a wall thickness and Ⓔ is the ISO envelope requirement. Ⓕ means measured in the free state and Ⓟ is the projected zone.',
         },
       ],
       situation: {
@@ -945,51 +1269,174 @@ export default {
       pre: [
         {
           q: 'A Ø20 ±0.05 pin is slightly bent, but every two-point measurement across it is within size. Under ISO 8015 defaults, with no Ⓔ on the drawing, is it good?',
-          options: ['No, a bent pin fails, whatever the standard', 'Not unless a go ring gauge fits over the whole pin', 'Yes: size and form are independent by default', 'Not unless the drawing states that the pin is measured on a CMM'],
+          options: [
+            'No, a bent pin fails, whatever the standard',
+            'Not unless a go ring gauge fits over the whole pin',
+            'Yes: size and form are independent by default',
+            'Not unless the drawing states that the pin is measured on a CMM',
+          ],
           answer: 'Yes: size and form are independent by default',
           why: 'ISO’s independency principle checks size locally; under ASME Rule #1 the same pin would fail its envelope.',
         },
       ],
-      teach: [
-        'First question in any dispute: which rules apply? The title block should name ISO 8015 (the ISO GPS default rules) or ASME Y14.5 with its edition. Under ISO 8015:2011, invoking one ISO GPS standard invokes the whole system.\n\nIf the drawing names nothing, supplier and customer each assume their own, and the dispute starts there.',
-        'Independency versus envelope. ISO: size and form are independent unless Ⓔ, the envelope requirement, is added. ASME Rule #1: at maximum material size the form must be perfect.\n\nSame bent pin, two verdicts. A go ring gauge, a ring at the largest allowed size, checks the envelope; a micrometer checks only local size. So the gauge you pick quietly decides which rule you applied.',
-        'General tolerances. ISO 2768-1, for lengths and angles, is still current. ISO 2768-2, the general geometric tolerances behind the K in “ISO 2768-mK”, was withdrawn in 2021 and replaced by ISO 22081.\n\nMany drawings still say mK, so the contract should state which edition applies. ASME has no general tolerance standard; US title blocks give their own, such as “X.X ±0.1”.',
-        'Measuring the frame. A CMM must align in datum order. A functional gauge, a fixed block with pins, checks position at MMC in one go: its pin is the virtual condition, the smallest hole size minus the position tolerance.\n\nAnd a decision rule: under ISO 14253-1, a supplier proves conformity only with a reading inside the spec narrowed by the measurement uncertainty, the guard band from Measurement and SPC in depth.',
-        'Settling a dispute: agree the standard and edition, the datums in order, the gauge or CMM program, and the decision rule. Then measure the same three to five parts both ways and compare.\n\nIf the tolerance is truly too tight, change it properly: a deviation for this batch or an ECN for the drawing, never an informal “we accept it”. A sharp question: which standard, which datums, which decision rule do we both use?',
+      parts: [
+        {
+          id: 'rules',
+          title: 'Which rules apply?',
+          teach: [
+            'First question in any dispute: which rules apply? The title block should name ISO 8015 (the ISO GPS default rules) or ASME Y14.5 with its edition. Under ISO 8015:2011, invoking one ISO GPS standard invokes the whole system.\n\nIf the drawing names nothing, supplier and customer each assume their own, and the dispute starts there.',
+          ],
+          why: [
+            'A drawing is only unambiguous when it is settled which rules read it. ISO and ASME have different default rules, so the same drawing can give two outcomes. That is why the title block should name the standard.',
+          ],
+          simpler: [
+            'Think of a board game you play with friends from different countries. Without an agreement everyone plays by their own rules, and the first argument shows it. A good drawing therefore names which rules apply.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'envelope',
+          title: 'Independency or envelope',
+          teach: [
+            'Independency versus envelope. ISO: size and form are independent unless Ⓔ, the envelope requirement, is added. ASME Rule #1: at maximum material size the form must be perfect.\n\nSame bent pin, two verdicts. A go ring gauge, a ring at the largest allowed size, checks the envelope; a micrometer checks only local size. So the gauge you pick quietly decides which rule you applied.',
+          ],
+          why: [
+            'With independency you measure the size at each point separately; with the envelope the whole part must fit an imaginary gauge. A bent pin can have the right thickness at every point and still not go through the ring.',
+          ],
+          simpler: [
+            'Think of a bent drinking straw you push into a tube. If you measure the straw only for thickness, it is fine. If it has to go through the tube, it does not fit. The same straw, two rules, two outcomes.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'general',
+          title: 'General tolerances and editions',
+          teach: [
+            'General tolerances. ISO 2768-1, for lengths and angles, is still current. ISO 2768-2, the general geometric tolerances behind the K in “ISO 2768-mK”, was withdrawn in 2021 and replaced by ISO 22081.\n\nMany drawings still say mK, so the contract should state which edition applies. ASME has no general tolerance standard; US title blocks give their own, such as “X.X ±0.1”.',
+          ],
+          why: [
+            'General tolerances sit in a standard, and a standard gets new editions. If a part is withdrawn, the old code points to something that no longer exists. That is why the contract must say which edition applies.',
+          ],
+          simpler: [
+            'Think of a travel guide that has stood in the cupboard for ages. The title is the same, but the addresses have changed. A code like mK points to an edition of a standard. If it is not settled which, you may be reading the old booklet.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'measure',
+          title: 'Measuring the frame',
+          teach: [
+            'Measuring the frame. A CMM must align in datum order. A functional gauge, a fixed block with pins, checks position at MMC in one go: its pin is the virtual condition, the smallest hole size minus the position tolerance.\n\nAnd a decision rule: under ISO 14253-1, a supplier proves conformity only with a reading inside the spec narrowed by the measurement uncertainty, the guard band.',
+          ],
+          why: [
+            'A gauge imitates the worst allowed case: its pin has the virtual size. If the part fits, it is good. Every measurement has uncertainty, and a decision rule says what you do with a result close to the limit.',
+          ],
+          simpler: [
+            'Think of the metal frame at an airport that your cabin bag has to fit in. If the bag fits, it is fine. If a bag is right on the edge, you hesitate, because the frame is not perfect either. An agreement on what to do then helps.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'dispute',
+          title: 'Settling a dispute',
+          teach: [
+            'Settling a dispute: agree the standard and edition, the datums in order, the gauge or CMM program, and the decision rule. Then measure the same three to five parts both ways and compare.\n\nIf the tolerance is truly too tight, change it properly: a deviation for this batch or an ECN for the drawing, never an informal “we accept it”. A sharp question: which standard, which datums, which decision rule do we both use?',
+          ],
+          why: [
+            'A dispute is settled by repeating the same measurement under equal rules. If the tolerance is then still too tight, that is a drawing problem, and you settle it on paper, with a deviation or an ECN.',
+          ],
+          simpler: [
+            'Think of neighbours who weigh themselves on different scales and argue about the number. They do not settle it by shouting, but by stepping on the same scale and looking there.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A plate has holes Ø10.2 +0.1/0 with position Ø0.3 Ⓜ to A B C. The customer checks with a functional gauge with a Ø9.9 pin, the supplier with a CMM. Part 1: hole Ø10.20, position deviation Ø0.32. Part 2: hole Ø10.28, position deviation Ø0.36.',
+            ask: 'Do the two parts pass by the CMM, and by the gauge?',
+            reveal: 'Part 1 is out: at the smallest hole size there is no bonus and 0.30 is allowed, so 0.32 is too much. The pin would not go in either.\n\nPart 2 is good: the hole is 0.08 larger than its smallest size, so 0.38 is allowed and 0.36 fits. The pin goes in. CMM and gauge agree once both apply Ⓜ.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The plate from the GD&T lesson: holes Ø10.2 +0.1/0, position Ø0.3 Ⓜ to A B C. The customer checks with a functional gauge, the supplier with a CMM. Part 1: hole Ø10.20, position deviation Ø0.32. Part 2: hole Ø10.28, position deviation Ø0.36.',
-        ask: 'What pin size does the functional gauge need, and do the two parts pass, by CMM and by gauge?',
-        reveal: 'Virtual condition: 10.2 − 0.3 = Ø9.9, so the gauge pin is Ø9.9.\n\nPart 1: at MMC, no bonus, allowed 0.30; 0.32 is out. The hole’s free space is 10.20 − 0.32 = 9.88, smaller than the pin: the gauge won’t go on either.\n\nPart 2: bonus 0.08, allowed 0.38; 0.36 passes. Free space 10.28 − 0.36 = 9.92, the pin fits. CMM and gauge agree once both apply Ⓜ.',
-      },
       said: 'What engineers say: “Our drawing says ISO 2768-mK, theirs is ASME. Before we argue about microns, let’s agree which rulebook we’re in.”',
       recall: [
         {
-          q: 'A hole has MMC size Ø12.0 mm and a position tolerance of Ø0.2 Ⓜ. What pin diameter does the functional gauge need, in mm?',
-          number: 11.8,
-          tolerance: 0.005,
-          unit: 'mm',
-          hint: 'For a hole, subtract the position tolerance from the smallest hole size.',
-          why: 'Virtual condition = 12.0 − 0.2 = Ø11.8 mm.',
+          q: 'A bent pin is rejected by a go ring gauge and accepted by a micrometer. Which rule does the ring gauge apply?',
+          options: [
+            'The rule that size and form are independent',
+            'The envelope requirement: the whole pin must fit within its largest size',
+            'The rule that the pin is measured in the free state',
+            'The rule that the pin’s deviation may go to one side',
+          ],
+          answer: 'The envelope requirement: the whole pin must fit within its largest size',
+          why: 'A go ring gauge is a ring at the largest allowed size: the whole pin must pass through. That is the envelope. A micrometer measures only the local size, so it does not see the bend.',
         },
         {
           q: 'A spec is 50.00 ±0.05 and the expanded measurement uncertainty U is 0.01. Under ISO 14253-1, which reading proves that a supplier’s part conforms?',
-          options: ['Any reading inside the spec itself: 49.95 to 50.05', 'A reading inside the spec narrowed by U: 49.96 to 50.04', 'A reading inside the spec widened by U: 49.94 to 50.06', 'A reading inside the spec, provided the gauge was calibrated'],
+          options: [
+            'Any reading inside the spec itself: 49.95 to 50.05',
+            'A reading inside the spec narrowed by U: 49.96 to 50.04',
+            'A reading inside the spec widened by U: 49.94 to 50.06',
+            'A reading inside the spec, provided the gauge was calibrated',
+          ],
           answer: 'A reading inside the spec narrowed by U: 49.96 to 50.04',
           why: 'The decision rule narrows the spec by the uncertainty at both limits, the guard band: 50.05 − 0.01 = 50.04 and 49.95 + 0.01 = 49.96. A reading in between proves conformity; one just inside the spec does not.',
         },
         {
           q: 'A drawing says “ISO 2768-mK”. What is the catch with the K?',
-          options: ['K means the part must be hardened before inspection', 'K is the coarse class for angles in ISO 2768-1', 'It means ASME Y14.5 rules apply to the part', 'It points to ISO 2768-2, withdrawn in 2021'],
+          options: [
+            'K means the part must be hardened before inspection',
+            'K is the coarse class for angles in ISO 2768-1',
+            'It means ASME Y14.5 rules apply to the part',
+            'It points to ISO 2768-2, withdrawn in 2021',
+          ],
           answer: 'It points to ISO 2768-2, withdrawn in 2021',
           why: 'The K class comes from the withdrawn part 2, so the contract should say which edition applies.',
         },
         {
           q: 'Supplier and customer disagree on a hole position. What do you agree first?',
-          options: ['The standard, the datums and the decision rule', 'What happens to the rejected batch', 'A wider tolerance on the next drawing revision', 'Which of the two is first to issue a new measurement report'],
+          options: [
+            'The standard, the datums and the decision rule',
+            'What happens to the rejected batch',
+            'A wider tolerance on the next drawing revision',
+            'Which of the two is first to issue a new measurement report',
+          ],
           answer: 'The standard, the datums and the decision rule',
           why: 'Without the same rules, datums and decision rule, both measurements can be right and still disagree.',
+        },
+        {
+          q: 'A drawing names no standard for its tolerances in the title block. What usually happens?',
+          options: [
+            'An ISO standard applies automatically, because it is the worldwide basis',
+            'The customer decides per order which standard applies',
+            'Supplier and customer each assume their own rules, and that is where the dispute starts',
+            'The general tolerance in the title block replaces the standard',
+          ],
+          answer: 'Supplier and customer each assume their own rules, and that is where the dispute starts',
+          why: 'Without a named standard both sides read the drawing with their own default rules. That gives two verdicts on the same part.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps for settling a dispute over a hole position in order.',
+          kind: 'order',
+          items: [
+            'Agree the standard and the edition',
+            'Agree the datums, in order',
+            'Choose the gauge or CMM program and the decision rule',
+            'Measure the same parts both ways and compare',
+          ],
+          why: 'First the same rules and datums, then the measuring means and decision rule, and only then measure and compare.',
+        },
+        {
+          q: 'Match each measuring means to what it checks.',
+          kind: 'match',
+          pairs: [
+            ['Go ring gauge', 'The envelope of the pin'],
+            ['Micrometer', 'The local size'],
+            ['Functional gauge', 'Position at MMC in one go'],
+            ['CMM', 'Aligning in the order of the datums'],
+          ],
+          why: 'The go ring checks the envelope, the micrometer the local size, the functional gauge position at MMC and a CMM must align in datum order.',
         },
       ],
       situation: {

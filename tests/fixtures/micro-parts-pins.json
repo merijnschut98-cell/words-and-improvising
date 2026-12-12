@@ -1959,6 +1959,32 @@
       "effectivity",
       "model",
       "default"
+    ],
+    "eng.drawings.dims": [
+      "writing",
+      "general",
+      "chain",
+      "fits"
+    ],
+    "eng.drawings.gdt": [
+      "frame",
+      "datum",
+      "symbols",
+      "basic"
+    ],
+    "eng.drawings.gdtsymbols": [
+      "families",
+      "zones",
+      "runout",
+      "profile",
+      "modifiers"
+    ],
+    "eng.drawings.gps": [
+      "rules",
+      "envelope",
+      "general",
+      "measure",
+      "dispute"
     ]
   }
 }
