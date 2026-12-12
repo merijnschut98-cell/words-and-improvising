@@ -551,3 +551,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Review pm.portfolio micro lessons | sonnet | 41 | 9 min | 208k | fixes: CD3 plumber picture pointed the wrong way, saturation picture, CD3 example date, pronouns |
 | 2026-12-12 | pm.approach as micro lessons (clarity, why, simpler) | sonnet | 93 | 46 min | 242k | done; review running |
 | 2026-12-12 | pm.intake as micro lessons (clarity, why, simpler) | sonnet | 96 | 44 min | 181k | done; review running |
+| 2026-12-12 | Review pm.intake micro lessons | sonnet | 32 | 8 min | 221k | 7 simpler pictures and 10 whys fixed, pronouns; MORE PIES wording not verifiable online (Merijn's source: Order Out of Chaos) |
+| 2026-12-12 | Review pm.approach micro lessons | sonnet | 39 | 10 min | 247k | 8 simpler pictures, 2 whys, 4 facts (PRINCE2 stages, Lean phases), pronouns |
