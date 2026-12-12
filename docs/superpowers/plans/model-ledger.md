@@ -547,3 +547,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Review gridbasics mechanism whys | sonnet | 20 | 7 min | 147k | 22 whys fixed (sea-cable capacitance, public ownership, hospital exemption); integrator softened teach 'are exempt' to 'can be exempt' |
 | 2026-12-12 | pm.consult as micro lessons (clarity, why, simpler) | sonnet | 76 | 34 min | 123k | done; review running |
 | 2026-12-12 | pm.portfolio as micro lessons (clarity, why, simpler) | sonnet | 78 | 36 min | 165k | done; review running |
+| 2026-12-12 | Review pm.consult micro lessons | sonnet | 39 | 11 min | 214k | fixes: 2 wrong answer keys, a wrong-way simpler, pronouns, distractors; integrator corrected the payment-term date to 1 July 2022 (older contracts 2023) |
+| 2026-12-12 | Review pm.portfolio micro lessons | sonnet | 41 | 9 min | 208k | fixes: CD3 plumber picture pointed the wrong way, saturation picture, CD3 example date, pronouns |
