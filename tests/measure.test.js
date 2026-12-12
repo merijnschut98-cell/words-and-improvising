@@ -30,7 +30,7 @@ test('pm.measure: a Projects module of level 2 on the project track, four topics
   assert.deepEqual(meta.lessons, LESSONS);
   assert.equal(new Set(meta.lessons).size, 16);
   for (const t of meta.topics) assert.equal(t.levels.length, 4);
-  for (const id of meta.lessons) assert.equal(meta.questions[id], 4, id);
+  for (const id of meta.lessons) assert.ok(meta.questions[id] >= 4, id);
   const ids = MODULES.map((m) => m.id);
   assert.equal(ids.indexOf('pm.measure'), ids.indexOf('pm.intake') + 1, 'the module after pm.intake in the index');
   const lc = FIELDS.find((f) => f.id === 'pm.field.lifecycle').modules;

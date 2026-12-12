@@ -1025,6 +1025,29 @@
       "concentration",
       "fake",
       "choice"
+    ],
+    "pm.measure.walk": [
+      "walk",
+      "eight",
+      "office",
+      "system"
+    ],
+    "pm.measure.map": [
+      "lanes",
+      "totals",
+      "source"
+    ],
+    "pm.measure.vsm": [
+      "choose",
+      "width",
+      "data",
+      "exceptions"
+    ],
+    "pm.measure.exposes": [
+      "political",
+      "owner",
+      "detail",
+      "signoff"
     ]
   }
 }
