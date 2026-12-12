@@ -51,7 +51,7 @@ export default {
           id: 'connection',
           title: 'What 3 × 25 A means',
           teach: [
-            'A common Dutch house connection is 3 × 25 A: three phases of at most 25 amperes each. The main fuse in the meter cupboard guards that maximum: if the house draws more, it switches off. Worked out, the house can draw about 17 kVA at once. Grid operators count in kVA (kilovolt-ampere) instead of kW; for a home it is almost the same number.\n\nOlder homes may have 1 × 35 A: one phase, so less room. Normally a house uses only a small part of its maximum.',
+            'A common Dutch house connection is 3 × 25 A: three phases of at most 25 amperes each. The main fuse in the meter cupboard guards that maximum: if the house draws more, it switches off.\n\nWorked out, the house can draw about 17 kVA at once. Grid operators count in kVA (kilovolt-ampere) instead of kW; for a home it is almost the same number.\n\nOlder homes may have 1 × 35 A: one phase, so less room. Normally a house uses only a small part of its maximum.',
             'Where does that power come from? Under the pavement runs a cable that feeds dozens of homes: the low-voltage cable, LV cable for short. It starts in the distribution substation, a small building in the neighbourhood with a transformer inside.\n\nThat transformer steps the medium voltage (MV) of about 10,000 V down to the voltage of your home. Engineers just say LV and MV.',
           ],
           ask: ['r1'],
@@ -61,7 +61,7 @@ export default {
           title: 'The evening peak',
           example: {
             kind: 'worked',
-            text: 'A family in Den Bosch uses 2,700 kWh a year, on average only about 0.31 kW. At 18:00 the oven (3 kW), the kettle (2 kW) and the dishwasher (2 kW) run together: 7 kW in all.\n\nAdd an electric car charging at 11 kW and the house draws 18 kW. That is more than the 17 kVA its 3 × 25 A connection allows, and the main fuse switches off.\n\nThe energy use over the year is modest; the peak is what the cables and fuses must carry.',
+            text: 'A family in Den Bosch uses 2,700 kWh a year, on average only about 0.31 kW. At 18:00 the oven, the kettle and the dishwasher run together: 7 kW in all.\n\nAdd an electric car charging at 11 kW and the house draws 18 kW. That is more than the 17 kVA its 3 × 25 A connection allows, and the main fuse switches off.\n\nThe energy use over the year is modest; the peak is what the cables and fuses must carry.',
           },
           ask: ['r5'],
         },
@@ -695,7 +695,7 @@ export default {
             'Get the quarter-hour values of a year',
             'Sort them from high to low',
             'Draw the station’s limit into the curve',
-            'Read the hours and the MWh above the limit',
+            'Read off how many hours and how far over',
           ],
           why: 'The curve is built from the quarter-hours, sorted. With the limit drawn in, the hours and the energy above it can be read off.',
         },
