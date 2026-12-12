@@ -32,7 +32,7 @@ export default {
           ],
           "simpler": [
             "Denk aan afvallen. Als je zegt dat je kilo’s kwijt bent, maar je weegt jezelf pas na het dieet, dan is het een gok. Met het gewicht van vóór het dieet kun je het verschil laten zien.",
-            "Denk aan twee keer hetzelfde rondje hardlopen. De eerste keer meet je met een horloge, de tweede keer schat je op het gevoel. Dan zegt het verschil niets. Gebruik je beide keren het horloge, dan wel."
+            "Denk aan een rondje hardlopen dat je op een dag met een horloge meet en op een andere dag op het gevoel schat. Dan zegt het verschil niets. Meet je op beide dagen met het horloge, dan wel."
           ],
           "ask": [
             "r4",
@@ -51,8 +51,8 @@ export default {
             "Wat in dezelfde weken ook op jouw lijn verandert, zit in je cijfers. Een vergelijkbare lijn maakt grotendeels hetzelfde seizoen en volume mee, dus het verschil tussen de twee is jouw effect."
           ],
           "simpler": [
-            "Denk aan je gewicht, dat van dag tot dag een kilo op en neer gaat door eten en drinken. Weeg je na een week een paar honderd gram minder, dan zegt dat niets: zo veel gaat het toch al op en neer.",
-            "Denk aan twee tuinen naast elkaar, waarvan je er één bemest. Is het een warme zomer, dan groeien beide goed. Groeit alleen de bemeste tuin harder, dan komt dat van de mest en niet van het weer."
+            "Denk aan je reistijd naar je werk, die van dag tot dag verschilt door verkeer en stoplichten. Kom je na een nieuwe route een dag iets eerder aan, dan zegt dat niets: zo veel schommelt het toch al.",
+            "Denk aan jouw tuin en die van de buren, waarvan alleen jouw tuin bemest wordt. Is het een warme zomer, dan groeien beide goed. Groeit alleen jouw tuin harder, dan komt dat van de mest en niet van het weer."
           ],
           "ask": [
             "r2"
@@ -280,8 +280,8 @@ export default {
             "De mediaan van de nulmeting is jouw gewone niveau. Door hem door te trekken zie je meteen of nieuwe punten steeds aan een andere kant van dat niveau terechtkomen."
           ],
           "simpler": [
-            "Denk aan vijf mensen op een rij, van klein naar groot, met een reuzenbasketballer helemaal aan het eind. De middelste persoon blijft even lang, hoe lang die ene ook is. De gemiddelde lengte van de groep wordt wel omhooggetrokken.",
-            "Denk aan een streep op de deurpost waar je kind in januari stond. Je laat de streep zitten en meet er later weer naast. Zo zie je meteen of het kind erboven uitgroeit, zonder alles opnieuw te rekenen."
+            "Denk aan een rij mensen op volgorde van lengte, met een reuzenbasketballer helemaal aan het eind. De persoon in het midden blijft even lang, hoe lang de reus ook is. De gemiddelde lengte van de groep wordt wel omhooggetrokken.",
+            "Denk aan een peilstok in een sloot met een markering voor het gewone waterpeil. Je laat de markering zitten en leest later het water ernaast af. Zo zie je meteen of het water erboven of eronder staat, zonder alles opnieuw te meten."
           ],
           "ask": [
             "r0"
@@ -536,14 +536,14 @@ export default {
           "title": "Verschil-in-verschillen",
           "teach": [
             "Op jouw lijn daalt de stilstand van 16 naar 12%. Op een vergelijkbare lijn zonder project daalt hij in dezelfde weken ook, van 15 naar 13%. Dan is niet alles jouw verdienste. Reken de verandering op jouw lijn uit, en de verandering op een vergelijkbare lijn zonder project. Het verschil tussen die twee is je geschatte effect: 4 punten min 2 punten, dus 2 procentpunt. Die methode heet verschil-in-verschillen (difference-in-differences).",
-            "Economen maakten de methode bekend. Een klassiek voorbeeld is het onderzoek van Card en Krueger (1994) naar het minimumloon in fastfoodrestaurants in twee Amerikaanse staten: in de ene staat ging het loon omhoog, in de andere niet. Bij een lijn of regio werkt het net zo."
+            "Economen gebruiken de methode veel. Een klassiek voorbeeld is het onderzoek van Card en Krueger (1994) naar het minimumloon in fastfoodrestaurants in twee Amerikaanse staten: in de ene staat ging het loon omhoog, in de andere niet. Bij een lijn of regio werkt het net zo."
           ],
           "why": [
             "De vergelijkingslijn laat zien wat er zonder jouw project met de stilstand gebeurde. Wat daar ook gebeurde, zou op jouw lijn ook zijn gebeurd, dus je trekt het eraf.",
-            "In dat onderzoek maakte de buurstaat dezelfde economie door, maar kreeg het nieuwe loon niet. Daardoor gaf het verschil tussen de staten het effect van het loon, los van wat beide staten trof."
+            "In dat onderzoek maakte de buurstaat grotendeels dezelfde economie door, maar kreeg het nieuwe loon niet. Daardoor gaf het verschil tussen de staten het effect van het loon, los van wat beide staten trof."
           ],
           "simpler": [
-            "Denk aan twee collega’s die in dezelfde week een loonsverhoging uit de cao krijgen. Eén krijgt daarbovenop een bonus. Het extra bedrag van die ene is de bonus; de cao-verhoging kreeg hij samen met de ander.",
+            "Denk aan twee collega’s die in dezelfde week een loonsverhoging uit de cao krijgen. Eén krijgt daarbovenop een bonus. Het extra bedrag van die ene is de bonus; de cao-verhoging kreeg die persoon samen met de ander.",
             "Denk aan twee buurtsupermarkten in dezelfde stad. Eén verlaagt de prijzen, de ander niet. Door te kijken hoe beide winkels draaien ten opzichte van een jaar eerder, zie je wat de prijsverlaging deed en wat de hele stad deed."
           ],
           "pictures": [
@@ -570,7 +570,7 @@ export default {
           ],
           "simpler": [
             "Denk aan twee auto’s die de hele rit achter elkaar over dezelfde weg rijden, de ene wat sneller. Remt de ene plotseling, dan kun je afleiden wat de ander zonder dat remmen had gedaan. Rijden ze al over verschillende wegen, dan zegt de ene niets over de andere.",
-            "Denk aan twee kapsalons: één in een drukke winkelstraat, één in een rustig dorp. Haalt de eerste meer klanten na een nieuwe lamp boven de deur, dan zegt het aantal klanten van de tweede weinig over wat de eerste zonder lamp had gehaald."
+            "Denk aan een kapsalon in een drukke winkelstraat en een in een rustig dorp. Haalt de salon in de winkelstraat meer klanten na een nieuwe lamp boven de deur, dan zegt het aantal klanten in het dorp weinig over wat de winkelstraat zonder lamp had gehaald."
           ],
           "example": {
             "kind": "faded",
@@ -595,8 +595,8 @@ export default {
             "Een eenheid die niet meeschaalt met de hoeveelheid werk corrigeert te veel of te weinig. De eenheid hoort in dezelfde definitie als de rest, anders verandert de teller tussen de metingen."
           ],
           "simpler": [
-            "Denk aan een bakker die dit jaar meer broden weggooit dan vorig jaar, omdat hij ook veel meer broden bakte. Kijk je naar weggegooide broden per honderd gebakken broden, dan zie je of hij echt slordiger werd.",
-            "Denk aan het benzineverbruik van een auto. Liter per honderd kilometer vergelijkt twee ritten eerlijk, liter per rit niet, want de ene rit is veel langer. Je kiest de maat die meeschaalt met wat je doet."
+            "Denk aan een bakker die dit jaar meer broden weggooit dan vorig jaar, omdat er ook veel meer broden werden gebakken. Kijk je naar weggegooide broden per honderd gebakken broden, dan zie je of er echt slordiger gewerkt werd.",
+            "Denk aan het benzineverbruik van een auto. Liter per honderd kilometer vergelijkt ritten eerlijk, liter per rit niet, want de ene rit is veel langer. Je kiest de maat die meeschaalt met wat je doet."
           ],
           "ask": [
             "r2",
@@ -615,8 +615,8 @@ export default {
             "Twee maatregelen tegelijk geven één gemeten resultaat, en dat is niet vanzelf op te splitsen. Een gevoelsmatige verdeling is aanvechtbaar, een verdeling met onderbouwing veel minder."
           ],
           "simpler": [
-            "Denk aan een bestuurder die langzamer rijdt zodra hij een politieauto in zijn spiegel ziet. Is de auto weg, dan rijdt hij weer zoals eerst. Wat blijft nadat de aandacht weg is, is het echte effect.",
-            "Denk aan twee collega’s die samen een omzetrecord halen. Wie zegt dat het zijn verdienste is, kan dat niet bewijzen zonder cijfers per persoon. Eerlijker is samen vieren, of de verdeling laten volgen uit wat je kunt meten."
+            "Denk aan een bestuurder die langzamer rijdt zodra een politieauto in de spiegel verschijnt. Is de auto weg, dan rijdt die weer zoals eerst. Wat blijft nadat de aandacht weg is, is het echte effect.",
+            "Denk aan twee collega’s die samen een omzetrecord halen. Wie zegt dat het de eigen verdienste is, kan dat niet bewijzen zonder cijfers per persoon. Eerlijker is samen vieren, of de verdeling laten volgen uit wat je kunt meten."
           ],
           "ask": [
             "r3",
@@ -828,7 +828,7 @@ export default {
             "Het effect van een maatregel hangt vaak af van hoeveel er te doen is. In een rustige periode is er minder om te verbeteren of te verkopen, dus de uitkomst verschilt per seizoen."
           ],
           "simpler": [
-            "Denk aan een wandelaar die uitrekent hoe ver hij in een jaar komt. Neemt hij zijn beste dag als maatstaf en telt hij ook de dagen mee dat hij thuisblijft, dan komt hij veel te ver uit. Rekenen met een gewone dag en echte wandeldagen is eerlijker.",
+            "Denk aan het uitrekenen van hoe ver je in een jaar komt met wandelen. Neem je je beste dag als maatstaf en tel je ook de dagen mee dat je thuisblijft, dan kom je veel te ver uit. Rekenen met een gewone dag en echte wandeldagen is eerlijker.",
             "Denk aan een ijscoman die in een regenachtige week weinig verkoopt. Zijn jaaromzet reken je niet uit door die ene week door te trekken. Zomer en winter zijn andere weken."
           ],
           "ask": [
@@ -892,7 +892,7 @@ export default {
           ],
           "simpler": [
             "Denk aan een routeplanner die een aankomsttijd met marge geeft, rond het middaguur met kans op file. Dat is eerlijker dan één exacte minuut, want files kun je niet voorspellen. De marge laat zien wat je niet weet.",
-            "Denk aan een nieuwe medewerker die voor een volle baan wordt betaald. In de eerste maanden levert hij nog niet het volle werk op, omdat hij moet leren. Reken je vanaf dag één met het volle werk, dan overschat je het eerste jaar."
+            "Denk aan een nieuwe medewerker die voor een volle baan wordt betaald. In de eerste maanden levert die nog niet het volle werk op, omdat er nog veel te leren valt. Reken je vanaf dag één met het volle werk, dan overschat je het eerste jaar."
           ],
           "ask": [
             "r2",
@@ -912,7 +912,7 @@ export default {
           ],
           "simpler": [
             "Denk aan een bruto- en een nettosalaris. De baas noemt het bruto bedrag, want dat klinkt groter. Wat je kunt uitgeven is het netto bedrag. De boekhouder kijkt naar wat er echt overblijft.",
-            "Denk aan iemand die zijn jaarinkomen uitrekent door één goede maand door te trekken, de vaste lasten te vergeten en een erfenis erbij op te tellen. Dat getal klopt aan het eind van het jaar niet met zijn bankrekening."
+            "Denk aan iemand die het jaarinkomen uitrekent door één goede maand door te trekken, de vaste lasten te vergeten en een erfenis erbij op te tellen. Dat getal klopt aan het eind van het jaar niet met de bankrekening."
           ],
           "ask": [
             "r4",
@@ -937,21 +937,21 @@ export default {
             "De mediaan van de beste vier weken maal 46, want die tonen wat de lijn kan",
             "De mediaan van alle acht weken maal 46, met een correctie voor het rustige seizoen",
             "Het gemiddelde van de acht weken maal 52, want zo krijg je een heel jaar",
-            "De mediaan van alle acht weken maal 46, met het seizoen als opmerking eronder"
+            "De mediaan van alle acht weken maal 46, zonder iets over het seizoen te zeggen"
           ],
           "answer": "De mediaan van alle acht weken maal 46, met een correctie voor het rustige seizoen",
-          "close": "De mediaan van alle acht weken maal 46, met het seizoen als opmerking eronder",
-          "why": "De mediaan van alle weken is eerlijk, 46 is het echte aantal draaiweken en de correctie haalt het zomerseizoen uit het bedrag. De laatste optie is ook verdedigbaar; hij wint als je geen cijfers hebt om voor het seizoen te corrigeren."
+          "close": "De mediaan van alle acht weken maal 46, zonder iets over het seizoen te zeggen",
+          "why": "De mediaan van alle weken is eerlijk, 46 is het echte aantal draaiweken en de correctie haalt het zomerseizoen uit het bedrag. De laatste optie rekent de rustige zomerweken ongecorrigeerd door, dus het jaarbedrag klopt niet."
         },
         {
-          "q": "De controller vraagt hoe zeker je jaarbedrag is. Het effect is gemeten op ongeveer 100.000 euro, maar het hangt af van het drukke najaar en de aanloop. Hoe presenteer je het?",
+          "q": "De controller vraagt hoe zeker je jaarbedrag is. Het effect is gemeten op ongeveer 60.000 euro, maar het hangt af van het drukke najaar en de aanloop. Hoe presenteer je het?",
           "options": [
-            "Als één bedrag van 100.000 euro, met de berekening in de bijlage",
+            "Als één bedrag van 60.000 euro, met de berekening in de bijlage",
             "Als het laagste bedrag dat je zeker weet, zonder de aannames erbij",
-            "Als een bandbreedte van 80.000 tot 110.000 euro, met de aannames erbij",
+            "Als een bandbreedte van 45.000 tot 70.000 euro, met de aannames erbij",
             "Als een percentage van de nulmeting, zodat de controller het zelf in euro zet"
           ],
-          "answer": "Als een bandbreedte van 80.000 tot 110.000 euro, met de aannames erbij",
+          "answer": "Als een bandbreedte van 45.000 tot 70.000 euro, met de aannames erbij",
           "why": "Een bandbreedte met aannames laat zien wat je weet en wat niet. De controller kan elke aanname zelf checken; een schijnzeker bedrag valt bij de eerste vraag om."
         },
         {
@@ -1147,7 +1147,7 @@ export default {
           ],
           "simpler": [
             "Denk aan de oplevering van een nieuwbouwwoning. Je loopt met de bouwer door het huis, punt voor punt, en tekent pas als de lijst klopt. Die handtekening is het formele ja.",
-            "Denk aan een kwitantie bij een aankoop. De verkoper weet dat hij betaald is, de koper weet wat hij heeft gekocht. Zonder kwitantie blijft het in de lucht hangen."
+            "Denk aan een kwitantie bij een aankoop. De verkoper weet dat er betaald is, de koper weet wat hij heeft gekocht. Zonder kwitantie blijft het in de lucht hangen."
           ],
           "ask": [
             "r3"
@@ -1192,7 +1192,7 @@ export default {
             "Een nieuwe wens bestond niet toen de criteria werden afgesproken. Neem je hem mee, dan schuift het einde op; zet je hem op een lijst, dan krijgt hij toch een eigenaar."
           ],
           "simpler": [
-            "Denk aan een fietsenmaker die een nieuwe ketting monteert. Dat de ketting erop zit, zie je meteen. Of hij na maanden nog goed loopt, weet je pas later. Het eerste is output, het tweede de uitkomst.",
+            "Denk aan een fietsenmaker die een nieuwe ketting monteert. Dat de ketting erop zit, zie je meteen: dat is output. Of hij na maanden nog goed loopt, weet je pas later: dat is de uitkomst.",
             "Denk aan een restaurant waar een gast bij de rekening nog een nagerecht bestelt. De kok zegt: de rekening is al klaar, het dessert komt op een nieuwe bon. De wens is welkom, maar de afgesproken maaltijd blijft wat hij was."
           ],
           "ask": [
@@ -1214,11 +1214,11 @@ export default {
           "why": "Het is meetbaar, heeft een periode en een plek, en laat geen ruimte voor discussie. De andere drie zijn gevoel of oordeel: je kunt niet afvinken of ze gehaald zijn."
         },
         {
-          "q": "Eén van de vier criteria is maar deels gehaald: het model is gedocumenteerd, maar nog niet uitgelegd aan de tweede planner. De sponsor wil tekenen. Wat doe je?",
+          "q": "Eén van de vier criteria is maar deels gehaald: de handleiding is geschreven, maar de nachtploeg is er nog niet in getraind. De sponsor wil tekenen. Wat doe je?",
           "options": [
-            "De acceptatie uitstellen tot het model aan beide planners is uitgelegd, zodat er niets blijft liggen",
+            "De acceptatie uitstellen tot de nachtploeg is getraind, zodat er niets blijft liggen",
             "Accepteren met een openpuntenlijst: het punt, een eigenaar in de lijn en een datum",
-            "Het criterium als gehaald afvinken, want het model is er en het meeste werk is gedaan",
+            "Het criterium als gehaald afvinken, want de handleiding is er en het meeste werk is gedaan",
             "Het criterium uit de acceptatie halen en apart als vervolgproject voorstellen"
           ],
           "answer": "Accepteren met een openpuntenlijst: het punt, een eigenaar in de lijn en een datum",
@@ -1255,12 +1255,12 @@ export default {
             "De planners zeggen dat ze meer grip hebben",
             "Afzeggingen onder de 8% gedurende zes weken op rij in de pilotregio",
             "Het project is goed gegaan volgens het team",
-            "Leverbetrouwbaarheid minstens 90% gedurende acht weken",
+            "Leverbetrouwbaarheid, het deel van de orders dat op tijd de deur uit gaat, minstens 90% gedurende acht weken",
             "De planningsmanager zit het wekelijkse planningsoverleg voor, sinds week 7"
           ],
           "answers": [
             "Afzeggingen onder de 8% gedurende zes weken op rij in de pilotregio",
-            "Leverbetrouwbaarheid minstens 90% gedurende acht weken",
+            "Leverbetrouwbaarheid, het deel van de orders dat op tijd de deur uit gaat, minstens 90% gedurende acht weken",
             "De planningsmanager zit het wekelijkse planningsoverleg voor, sinds week 7"
           ],
           "why": "Een goed criterium is meetbaar en heeft een periode of een duidelijk moment, zodat je het kunt afvinken. “Meer grip” en “goed gegaan” zijn gevoel en geven alleen discussie."
@@ -1423,7 +1423,7 @@ export default {
           ],
           "simpler": [
             "Denk aan de sleutel van een huis dat je hebt verhuurd. Als je vertrekt, geef je de sleutel terug. Laat je hem liggen, dan kan iemand later binnen zonder dat jij het weet.",
-            "Denk aan een toneelstuk waarvan alleen de regisseur de volgorde van de scènes kent. Als hij weggaat, weet niemand hoe het stuk loopt. Wat opgeschreven is, kan iemand anders overnemen."
+            "Denk aan een toneelstuk waarvan alleen de regisseur de volgorde van de scènes kent. Gaat de regisseur weg, dan weet niemand hoe het stuk loopt. Wat opgeschreven is, kan iemand anders overnemen."
           ],
           "example": {
             "kind": "worked",
@@ -1608,8 +1608,8 @@ export default {
             "Je kunt alleen kiezen wat te doen met half werk als je weet wat het is. De balans maakt zichtbaar wat af is, wat half af is en wat nooit begon."
           ],
           "simpler": [
-            "Denk aan een huis waar de verbouwing halverwege stopt omdat het geld op is. De bouwer kan niet zomaar weglopen: hij sluit af zoals bij een gewoon einde, met opruimen, een overdracht en een rekening.",
-            "Denk aan een verhuizer die vóór het vertrek de inventaris opneemt: dit is ingepakt, dit staat half in dozen, hieraan is nog niet begonnen. Pas dan weet hij wat er nog moet gebeuren."
+            "Denk aan een huis waar de verbouwing halverwege stopt omdat het geld op is. De bouwer kan niet zomaar weglopen: die sluit af zoals bij een gewoon einde, met opruimen, een overdracht en een rekening.",
+            "Denk aan een verhuizer die vóór het vertrek de inventaris opneemt: dit is ingepakt, dit staat half in dozen, hieraan is nog niet begonnen. Pas dan weet de verhuizer wat er nog moet gebeuren."
           ],
           "ask": [
             "r4",
@@ -1934,7 +1934,7 @@ export default {
           "why": "De projectleider bereidt de afsluiting voor en stelt hem voor; de stuurgroep, die het project ook ooit startte, besluit."
         },
         {
-          "q": "Bij de overdracht blijft één risico over: de nieuwe werkwijze werkt, maar er is nog maar één getrainde planner. Hoe behandel je dit bij de afsluiting?",
+          "q": "Bij de overdracht blijft één risico over: de nieuwe werkwijze werkt, maar alleen de dagploeg is erin getraind. Hoe behandel je dit bij de afsluiting?",
           "options": [
             "Als vervallen risico, want de maatregel, de training, is genomen",
             "Als issue in het issuelog, want het probleem speelt nu al",
@@ -1964,15 +1964,15 @@ export default {
           "hint": "Tel af wat vervalt, wat al op de openpuntenlijst staat en wat de lijn al in haar register heeft."
         },
         {
-          "q": "Je project houdt drie lijsten bij: een risicoregister, een issuelog en een besluitenlijst. Waar komt “de enige monteur die de nieuwe besturing kent, kan ziek worden” in?",
+          "q": "Je project houdt drie lijsten bij: een risicoregister, een issuelog en een besluitenlijst. Waar komt “de klant kan volgend jaar het budget voor nazorg schrappen” in?",
           "options": [
-            "In de issuelog, want het is een probleem rond de besturing",
+            "In de issuelog, want het is een probleem rond het budget",
             "In het risicoregister, want het kan nog gebeuren",
-            "In de besluitenlijst, want iemand heeft besloten één monteur te trainen",
+            "In de besluitenlijst, want iemand heeft besloten het budget vast te stellen",
             "In het eindrapport, want het hoort niet op een lijst"
           ],
           "answer": "In het risicoregister, want het kan nog gebeuren",
-          "why": "Een risico kan nog gebeuren; een issue speelt al. Ziek worden is een mogelijkheid, dus het is een risico, en de lijst met eigenaar en maatregel is het register."
+          "why": "Een risico kan nog gebeuren; een issue speelt al. Het schrappen van het budget is een mogelijkheid, dus het is een risico, en de lijst met eigenaar en maatregel is het register."
         }
       ],
       "practice": [
@@ -2103,7 +2103,7 @@ export default {
             "Wie het eerst praat, stuurt de rest. Eerst schrijven haalt ieders mening op voordat de groep naar één verhaal trekt, en een baas in de kamer laat mensen hun woorden wegen."
           ],
           "simpler": [
-            "Denk aan een klas waar de leraar zelf vertelt welke fout hij vorig jaar maakte. Daarna steken leerlingen sneller hun vinger op met wat zij niet snapten, want het is veilig om het te zeggen.",
+            "Denk aan een klas waar de leraar zelf vertelt welke fout er vorig jaar werd gemaakt. Daarna steken leerlingen sneller hun vinger op met wat zij niet snapten, want het is veilig om het te zeggen.",
             "Denk aan een vergadering waar de voorzitter eerst iedereen een briefje laat invullen over een voorstel. Zo spreekt niet alleen de luidste. Zit de baas erbij en wordt iedereen stil, dan praat je beter zonder hem."
           ],
           "ask": [
@@ -2125,7 +2125,7 @@ export default {
           ],
           "simpler": [
             "Denk aan goede voornemens. “Ik ga gezonder eten” gebeurt niet. “Elke woensdag kook ik groenten, en mijn partner houdt het bij” wel.",
-            "Denk aan een boodschappenlijstje. Met een paar dingen erop kom je thuis met wat je nodig had. Met een lijst van een hele pagina vergeet je de helft en leg je het briefje weg."
+            "Denk aan een boodschappenlijstje. Met een paar dingen erop kom je thuis met wat je nodig had. Met een lijst van een hele pagina vergeet je het meeste en leg je het briefje weg."
           ],
           "example": {
             "kind": "worked",
@@ -2149,7 +2149,7 @@ export default {
           ],
           "simpler": [
             "Denk aan de nabespreking na een bijna-ongeluk in de luchtvaart. Je neemt aan dat de piloot zijn best deed en kijkt naar het systeem. Soms zit het probleem wel bij één persoon, en dat zie je zo niet.",
-            "Denk aan twee huisgenoten die ruzie krijgen over wie de afwas liet staan. Vraag je wie het deed, dan verdedigen ze zich. Vraag je wat het moeilijk maakte, dan zoeken ze samen een oplossing."
+            "Denk aan huisgenoten die ruzie krijgen over wie de afwas liet staan. Vraag je wie het deed, dan verdedigen ze zich. Vraag je wat het moeilijk maakte, dan zoeken ze samen een oplossing."
           ],
           "ask": [
             "r3"
@@ -2163,11 +2163,11 @@ export default {
           "options": [
             "“De communicatie tussen de ploegen kan de volgende keer beter.”",
             "“We moeten de volgende keer bij zo’n project meer tijd voor IT plannen, dat duurt vaak langer.”",
-            "“IT-toegang wordt in week 1 van het volgende project aangevraagd; eigenaar: de PMO-lead.”",
+            "“De testomgeving wordt bij de volgende uitrol in week 1 geboekt; eigenaar: de teamleider test.”",
             "“De planners moeten de volgende keer eerder bij het ontwerp betrokken worden.”"
           ],
-          "answer": "“IT-toegang wordt in week 1 van het volgende project aangevraagd; eigenaar: de PMO-lead.”",
-          "why": "Hij is concreet, heeft een eigenaar (het hoofd van het projectbureau) en een moment waarop hij gebruikt wordt. De andere drie zijn wensen zonder eigenaar of moment."
+          "answer": "“De testomgeving wordt bij de volgende uitrol in week 1 geboekt; eigenaar: de teamleider test.”",
+          "why": "Hij is concreet, heeft een eigenaar en een moment waarop hij gebruikt wordt. De andere drie zijn wensen zonder eigenaar of moment."
         },
         {
           "q": "Je leidt een terugblik met het klantteam. Hoe maak je als leider de sessie veilig?",
@@ -2231,14 +2231,14 @@ export default {
           "kind": "all",
           "options": [
             "De communicatie moet de volgende keer beter",
-            "IT-toegang wordt in week 1 van een project aangevraagd; eigenaar: de PMO-lead",
-            "De teamleiders van de buitendienst zitten vanaf week 1 in het ontwerp; eigenaar: hoofd uitvoering",
+            "Vóór de kick-off van een project krijgt het team een kort inwerkdocument; eigenaar: de projectleider",
+            "De risicolijst wordt om de twee weken met de klant doorgenomen; eigenaar: de projectleider",
             "Er moet meer aandacht komen voor de planners",
             "We zouden dit eigenlijk vaker moeten doen"
           ],
           "answers": [
-            "IT-toegang wordt in week 1 van een project aangevraagd; eigenaar: de PMO-lead",
-            "De teamleiders van de buitendienst zitten vanaf week 1 in het ontwerp; eigenaar: hoofd uitvoering"
+            "Vóór de kick-off van een project krijgt het team een kort inwerkdocument; eigenaar: de projectleider",
+            "De risicolijst wordt om de twee weken met de klant doorgenomen; eigenaar: de projectleider"
           ],
           "why": "Een goede actie is concreet en heeft een eigenaar en een moment. De andere drie zijn wensen die niemand hoeft op te pakken."
         }
@@ -2317,7 +2317,7 @@ export default {
             "Wat je niet opschrijft, vergeet je of kleur je achteraf. Een lijst per project laat zien wat steeds terugkomt, en dat zie je in één project niet."
           ],
           "simpler": [
-            "Denk aan een hardloper die na elke training in een schrift noteert hoe het ging. Na een jaar ziet die dat hij altijd te snel begint. Dat patroon zie je niet na één rondje."
+            "Denk aan een hardloper die na elke training in een schrift noteert hoe het ging. Na een jaar ziet die dat het altijd te snel begint. Dat patroon zie je niet na één rondje."
           ],
           "ask": [
             "r2"
@@ -2335,7 +2335,7 @@ export default {
             "Verdedigen laat de ander merken dat feedback gedoe kost, en dan houdt hij op. Een vraag om een voorbeeld laat zien dat je het wilt begrijpen, en levert meer op."
           ],
           "simpler": [
-            "Denk aan een kapper die na het knippen vraagt: “Zit het zoals je wilt, of moet de zijkant korter?” Een concrete vraag in persoon levert een eerlijk antwoord. Een lijst met tien vragen krijgt beleefde antwoorden.",
+            "Denk aan een kapper die na het knippen vraagt: “Zit het zoals je wilt, of moet de zijkant korter?” Een concrete vraag in persoon levert een eerlijk antwoord. Een lang formulier krijgt beleefde antwoorden.",
             "Denk aan een kok die hoort dat de soep te zout is. Zegt hij “maar het recept klopt”, dan zegt de gast de volgende keer niets meer. Vraagt hij “bij welke hap merkte je het?”, dan weet hij wat hij moet doen."
           ],
           "ask": [
@@ -2629,11 +2629,11 @@ export default {
           ],
           "simpler": [
             "Denk aan een restaurant dat elke week een andere kaart maakt: de gasten blijven nieuwsgierig, maar de kok moet steeds opnieuw leren. Met een vast menu en wisselende gerechten krijg je beide.",
-            "Denk aan een buurtvergadering waar twee straten ruzie hebben. Laat je mensen eerst anoniem briefjes inleveren, dan zeggen ze wat ze echt vinden. De wethouder komt pas erbij als er gekozen wordt."
+            "Denk aan een buurtvergadering waar bewoners van verschillende straten ruzie hebben. Laat je mensen eerst anoniem briefjes inleveren, dan zeggen ze wat ze echt vinden. De wethouder komt pas erbij als er gekozen wordt."
           ],
           "example": {
             "kind": "faded",
-            "text": "Bij een verpakkingsbedrijf sluit je een project af waarin de dag- en de nachtploeg een nieuwe omstelstandaard invoerden. Je hebt 90 minuten met twaalf mensen: zes van elke ploeg, plus de teamleider. Er is spanning: de dagploeg vindt dat de nacht de standaard niet volgt.",
+            "text": "Bij een verpakkingsbedrijf sluit je een project af waarin de dag- en de nachtploeg een nieuwe omstelstandaard invoerden. Je hebt 90 minuten met dertien mensen: zes van elke ploeg, plus de teamleider. Er is spanning: de dagploeg vindt dat de nacht de standaard niet volgt.",
             "ask": "Hoe ontwerp je de 90 minuten, fase voor fase?",
             "reveal": "Toon zetten, 10 minuten: check-in met één woord, en de afspraak dat het over het proces gaat, niet over wie. Verzamelen, 25 minuten: 4L op post-its, eerst ieder voor zich en zonder naam, gemengd opgehangen in plaats van per ploeg.\n\nInzichten, 25 minuten: thema’s maken in gemengde duo’s van dag en nacht. Besluiten, 20 minuten: stippenstemmen, drie stippen per persoon, en twee acties met een eigenaar. Afsluiten, 10 minuten: ROTI en vragen wat de laagste scores misten."
           },
@@ -2665,7 +2665,7 @@ export default {
           "why": "Eerst iedereen erbij, dan feiten, dan begrijpen, dan pas kiezen. Wie eerder besluit, besluit op het eerste verhaal."
         },
         {
-          "q": "De dag- en de nachtploeg zijn het oneens over wat de belangrijkste les is, en de luidste stem wint vaak. Waarvoor gebruik je stippenstemmen?",
+          "q": "Verkoop en planning zijn het oneens over wat de belangrijkste les is, en de luidste stem wint vaak. Waarvoor gebruik je stippenstemmen?",
           "options": [
             "Om te meten hoe belangrijk de groep het project en het team vindt",
             "Om de groep de thema’s te laten kiezen, zodat niet de luidste stem bepaalt wat je aanpakt",
@@ -2687,10 +2687,10 @@ export default {
           "why": "In het Engels: liked, learned, lacked, longed for. Het format haalt op wat je wilt houden en wat je volgende keer wilt."
         },
         {
-          "q": "De dag- en de nachtploeg wantrouwen elkaar en jij leidt de terugblik. Wat doe je bij het verzamelen van gegevens?",
+          "q": "Verkoop en planning wantrouwen elkaar en jij leidt de terugblik. Wat doe je bij het verzamelen van gegevens?",
           "options": [
             "Eerst anoniem laten schrijven en de briefjes gemengd ophangen",
-            "Iedere ploeg apart laten presenteren, zodat de ander het hoort",
+            "Iedere afdeling apart laten presenteren, zodat de ander het hoort",
             "De teamleider de situatie laten samenvatten voor de groep",
             "Het verzamelen overslaan en direct stippenstemmen laten doen"
           ],
@@ -2922,16 +2922,16 @@ export default {
         },
         {
           "kind": "best",
-          "q": "Na een project heeft je team vijftien lessen op post-its. Het bureau heeft een kick-off-sjabloon, een standaardplanning en een maandelijkse kennissessie. Wat is de beste aanpak?",
+          "q": "Na een bouwproject heeft je team achttien lessen op post-its. Het bureau heeft een startsjabloon, een afsluitchecklist en een maandelijkse kennissessie. Wat is de beste aanpak?",
           "options": [
-            "Alle vijftien in het lessenrapport zetten, met per les twee zinnen uitleg",
-            "De vijftien ordenen op thema en per thema één verhaal vertellen in de kennissessie",
-            "Er drie kiezen, elk met een eigenaar en een plek in het sjabloon of de planning",
-            "Er zes kiezen, elk met een eigenaar, en de rest in het lessenrapport zetten"
+            "Alle achttien in het lessenrapport zetten, met per les twee zinnen uitleg",
+            "De achttien ordenen op thema en per thema één verhaal vertellen in de kennissessie",
+            "Er drie kiezen, elk met een eigenaar en een plek in het sjabloon of de checklist",
+            "Er zes kiezen en de rest in het lessenrapport zetten, zonder eigenaren"
           ],
-          "answer": "Er drie kiezen, elk met een eigenaar en een plek in het sjabloon of de planning",
-          "close": "Er zes kiezen, elk met een eigenaar, en de rest in het lessenrapport zetten",
-          "why": "Drie lessen die in het werk landen veranderen meer dan vijftien die in een rapport blijven staan. Zes met een eigenaar kan ook als de eigenaren er echt tijd voor hebben; dan wint die optie, maar elke les erbij maakt het opvolgen zwaarder."
+          "answer": "Er drie kiezen, elk met een eigenaar en een plek in het sjabloon of de checklist",
+          "close": "Er zes kiezen en de rest in het lessenrapport zetten, zonder eigenaren",
+          "why": "Drie lessen die in het werk landen veranderen meer dan achttien die in een rapport blijven staan. Zes lessen zonder eigenaar komen niet verder dan het rapport, en elke les erbij maakt het opvolgen zwaarder."
         }
       ],
       "practice": [
@@ -3079,7 +3079,7 @@ export default {
             "Een verhaal met een begin, een obstakel en een uitkomst blijft hangen, omdat de lezer oorzaak en gevolg ziet. Bij losse feiten moet hij zelf de verbinding leggen."
           ],
           "simpler": [
-            "Denk aan een krant. De kop zegt wat er gebeurde, de eerste alinea geeft de belangrijkste feiten en onderaan staan de details. Wie na de kop stopt, weet al het belangrijkste.",
+            "Denk aan een krant. De kop zegt wat er gebeurde, de openingsalinea geeft de belangrijkste feiten en onderaan staan de details. Wie na de kop stopt, weet al het belangrijkste.",
             "Denk aan een vakantieverhaal: we wilden naar het strand, de weg was afgesloten, we namen de trein en kwamen er toch. Dat onthoud je beter dan een lijstje met plaatsen en tijden."
           ],
           "pictures": [
@@ -3103,7 +3103,7 @@ export default {
             "Advies dat alleen naar meer werk voor jou wijst, klinkt als verkoop. Noem je ook wat de klant zonder jou kan doen, dan ziet hij dat het uit wat je zag komt."
           ],
           "simpler": [
-            "Denk aan een fietsenmaker die zegt: “Je ketting is nog goed, alleen de banden moeten vervangen; dat kun je zelf, anders doe ik het.” Daardoor geloof je hem ook als hij later een grotere reparatie adviseert."
+            "Denk aan een schilder die zegt: “Het schilderwerk binnen is nog goed, alleen de kozijnen buiten moeten opnieuw; dat kun je zelf, anders doe ik het.” Daardoor geloof je die schilder ook als die later een grotere klus adviseert."
           ],
           "ask": [
             "r2"
@@ -3121,7 +3121,7 @@ export default {
             "Een eigenaar die het resultaat zelf vertelt, laat zijn bazen zien dat het zijn werk is, en daarom blijft het van hem. Een gok die fout blijkt kost vertrouwen; eerlijk zeggen dat je het zoekt, niet."
           ],
           "simpler": [
-            "Denk aan twee manieren om een route uit te leggen: een geschreven routebeschrijving die je thuis rustig leest, of een kaart waar je samen naar wijst. De kaart is snel, de beschrijving nauwkeuriger.",
+            "Denk aan een route uitleggen: met een geschreven routebeschrijving die je thuis rustig leest, of met een kaart waar je samen naar wijst. De kaart is snel, de beschrijving nauwkeuriger.",
             "Denk aan een ceremoniemeester die het woord geeft aan de getuige. De getuige krijgt de eer en iedereen ziet dat hij erbij hoort. Weet hij een antwoord niet, dan zegt hij liever dat hij het uitzoekt dan dat hij iets verzint."
           ],
           "ask": [
@@ -3177,15 +3177,15 @@ export default {
           "why": "Eerlijk en betrouwbaar wint van een zeker klinkend fout antwoord."
         },
         {
-          "q": "Je opent het eindrapport. Wat zet je bovenaan?",
+          "q": "Je vertelt de afsluiting aan het management als verhaal. Welke opbouw past?",
           "options": [
-            "De conclusie: wat het project bereikte, in een zin",
-            "De projectgeschiedenis, zodat de lezer eerst de context kent",
-            "De gebruikte methode, zodat de lezer de aanpak kan beoordelen",
-            "De bijlagen, zodat het bewijs direct te zien is"
+            "Waar we stonden, wat in de weg zat, wat we deden, waar we nu staan",
+            "Wat we deden, waar we stonden, wat in de weg zat, waar we nu staan",
+            "Eerst de analyses, dan de conclusie, dan het doel van het project",
+            "De planning, het budget en de risico’s van het project, in die volgorde"
           ],
-          "answer": "De conclusie: wat het project bereikte, in een zin",
-          "why": "De lezer wil eerst het antwoord weten en leest daarna verder voor de onderbouwing. Wie met context begint, laat hem zoeken."
+          "answer": "Waar we stonden, wat in de weg zat, wat we deden, waar we nu staan",
+          "why": "Een verhaal begint bij de uitgangssituatie en eindigt bij het resultaat, zodat de luisteraar oorzaak en gevolg ziet. Dat blijft beter hangen dan losse feiten."
         }
       ],
       "practice": [
@@ -3527,8 +3527,8 @@ export default {
             "Vier vragen houden het gesprek kort en eerlijk. Meer vragen maken er een enquête van en dan geeft de sponsor beleefde antwoorden."
           ],
           "simpler": [
-            "Denk aan een aannemer die na de oplevering bij de bewoners langsgaat. Hij vraagt niet hoe hij het voelde, maar of het huis is wat is afgesproken en hoe de samenwerking ging.",
-            "Denk aan een kapper die na het knippen twee of drie gerichte vragen stelt. Een lange vragenlijst invullen voelt als werk, waardoor je alleen zegt dat het goed was."
+            "Denk aan een fotograaf die na de bruiloft het stel belt. De fotograaf vraagt niet naar het eigen gevoel, maar of de foto’s zijn zoals afgesproken en hoe de samenwerking ging.",
+            "Denk aan een monteur die na de reparatie belt en een paar gerichte vragen stelt. Een lange enquête invullen voelt als werk, waardoor je alleen zegt dat het goed was."
           ],
           "ask": [
             "r4"
@@ -3542,7 +3542,7 @@ export default {
             "Wie 9 of 10 geeft is een promotor (promoter); 7 of 8 is passief; 0 tot en met 6 is een criticus (detractor). De NPS is het percentage promotors min het percentage critici, dus een getal tussen −100 en +100."
           ],
           "why": [
-            "Een aanbeveling zegt iets over wat iemand echt zou doen. Je vraagt daarom naar gedrag in plaats van tevredenheid, wat mensen eerlijker beantwoorden.",
+            "Een aanbeveling zegt iets over wat iemand echt zou doen: wie iets aanraadt, staat er met de eigen naam voor in. Daarom vraagt de NPS naar gedrag in plaats van tevredenheid, al wordt betwist of dat beter voorspelt.",
             "Passieven zijn tevreden maar niet enthousiast, en geven een aanbeveling niet zomaar door. Alleen de uitersten tellen daarom mee in de aftreksom van promotors min critici."
           ],
           "simpler": [
@@ -3589,8 +3589,8 @@ export default {
             "Een score maakt klanten vergelijkbaar, open vragen laten zien waarom. Wie in de evaluatie verkoopt, maakt de feedback minder eerlijk, omdat de klant voelt dat hij nu iets moet kopen."
           ],
           "simpler": [
-            "Denk aan een restaurant dat zegt: “U zei dat de soep te zout was; vanaf vandaag proeven we vooraf.” Die gast komt terug. Een kok die niets terugzegt, krijgt de volgende keer geen eerlijke mening.",
-            "Denk aan een tevreden klant die zegt dat je zijn verhaal mag vertellen. Je stuurt hem de tekst; hij kan er iets aan veranderen voor het online komt. Een kapper die de naam van een klant zomaar op zijn raam zet, krijgt gedoe."
+            "Denk aan een hotel dat zegt: “U zei dat het ontbijt te laat begon; vanaf morgen staat het eerder klaar.” Die gast komt terug. Een hotel dat niets terugzegt, krijgt de volgende keer geen eerlijke mening.",
+            "Denk aan een tevreden klant die zegt dat je zijn verhaal mag vertellen. Je stuurt hem de tekst; hij kan er iets aan veranderen voor het online komt. Een winkel die de naam van een klant zomaar op de gevel zet, krijgt gedoe."
           ],
           "example": {
             "kind": "faded",
@@ -3794,7 +3794,7 @@ export default {
           ],
           "simpler": [
             "Denk aan een fietsenmaker die een band plakt voor een kind of die laat zien hoe je het zelf doet. De tweede zorgt dat het kind de volgende lekke band zelf oplost.",
-            "Denk aan een kok die het recept alleen zelf kan. Gaat hij weg, dan is het gerecht weg. Schrijft hij het op en leert hij het een collega, dan blijft het op de kaart."
+            "Denk aan een verkeersleider die voor een vakantie een collega inwerkt. De stappen worden opgeschreven en voorgedaan, zodat de collega de dienst alleen kan draaien. Zo loopt het werk door als de verkeersleider weg is."
           ],
           "ask": [
             "r4"
@@ -3849,7 +3849,7 @@ export default {
           ],
           "simpler": [
             "Denk aan een rijinstructeur die eerst naast je zit, dan op de achterbank en dan thuis blijft. Zo oefen je met hulp in de buurt tot je het alleen kunt.",
-            "Denk aan een ouder die een kind langzaam meer loslaat bij het fietsen naar school. De eerste week erachteraan, dan een stukje voor, tot het kind zelf gaat. Blijft hij elk jaar meefietsen, dan zegt dat iets over de overdracht."
+            "Denk aan een ouder die een kind langzaam meer loslaat bij het fietsen naar school. In het begin erachteraan, dan een stukje voor, tot het kind zelf gaat. Blijft hij elk jaar meefietsen, dan zegt dat iets over de overdracht."
           ],
           "example": {
             "kind": "faded",
@@ -3906,15 +3906,15 @@ export default {
           "hint": "Halveer de drie dagen telkens en tel hoe vaak tot je onder een halve dag zit."
         },
         {
-          "q": "Een collega vraagt wat het verschil is tussen procesadvies en een expert die het probleem oplost. Wat antwoord je?",
+          "q": "Je werk bij de klant loopt af en je wilt geen afhankelijkheid achterlaten. Welke vraag stel je bij elke taak die je nu doet?",
           "options": [
-            "De klant helpen zijn eigen probleem te zien en op te lossen",
-            "Een procesbeschrijving schrijven van de procedures van de klant",
-            "Het probleem oplossen en het aan het eind uitleggen",
-            "De klant laten kiezen welke expert het oplost"
+            "Wie kan dit na mij doen, en wat moet die persoon daarvoor kunnen?",
+            "Hoe leg ik dit zo vast dat de klant mij kan bellen als er iets misgaat?",
+            "Welke taak houd ik het langst zelf, zodat de kwaliteit gewaarborgd blijft?",
+            "Welke taak geef ik door aan een collega van mijn bureau?"
           ],
-          "answer": "De klant helpen zijn eigen probleem te zien en op te lossen",
-          "why": "Procesadvies laat het vermogen bij de klant. De expert die het probleem oplost, neemt het mee als hij vertrekt."
+          "answer": "Wie kan dit na mij doen, en wat moet die persoon daarvoor kunnen?",
+          "why": "Kennisoverdracht is een doel: vraag je bij elke taak wie het na jou kan, dan blijft het vermogen bij de klant. De andere vragen houden het werk bij jou of je bureau."
         }
       ],
       "practice": [

@@ -32,7 +32,7 @@ export default {
           ],
           "simpler": [
             "Think of losing weight. If you say you have lost a few kilos but only weigh yourself after the diet, it is a guess. With the weight from before the diet, you can show the difference.",
-            "Think of running the same lap twice. The first time you time it with a watch, the second time you guess by feel. The difference then says nothing. Use the watch both times, and it does."
+            "Think of a lap you run, timed with a watch one day and guessed by feel on another. The difference then says nothing. Time both days with the watch, and it does."
           ],
           "ask": [
             "r4",
@@ -51,8 +51,8 @@ export default {
             "Whatever else changes on your line in those weeks is in your numbers. A similar line lives through much the same season and volume, so the difference between the two is your effect."
           ],
           "simpler": [
-            "Think of your body weight, which goes up and down by a kilo from day to day with food and drink. If you are a few hundred grams lighter after a week, that says nothing: it moves that much anyway.",
-            "Think of two gardens side by side, where you fertilise only one. In a warm summer both grow well. If only the fertilised garden grows faster, that comes from the fertiliser and not from the weather."
+            "Think of your travel time to work, which differs from day to day with traffic and traffic lights. If you arrive a little earlier one day after taking a new route, that says nothing: it swings that much anyway.",
+            "Think of your garden and your neighbour’s, where only yours is fertilised. In a warm summer both grow well. If only your garden grows faster, that comes from the fertiliser and not from the weather."
           ],
           "ask": [
             "r2"
@@ -280,8 +280,8 @@ export default {
             "The median of the baseline is your normal level. By extending it you see at once whether new points keep landing on a different side of that level."
           ],
           "simpler": [
-            "Think of five people in a row, from short to tall, with a giant basketball player at the far end. The person in the middle stays just as tall, however tall that one is. The average height of the group does get pulled up.",
-            "Think of a pencil mark on the door frame where your child stood in January. You leave the mark and measure next to it later. That shows at once whether the child has grown above it, without recalculating anything."
+            "Think of a row of people in order of height, with a giant basketball player at the far end. The person in the middle stays just as tall, however tall the giant is. The average height of the group does get pulled up.",
+            "Think of a gauge in a ditch with a mark for the usual water level. You leave the mark and read the water against it later. That shows at once whether the water stands above or below it, without measuring everything again."
           ],
           "ask": [
             "r0"
@@ -536,11 +536,11 @@ export default {
           "title": "Difference-in-differences",
           "teach": [
             "On your line, downtime falls from 16 to 12%. On a comparable line without a project it also falls in the same weeks, from 15 to 13%. So not all of it is your doing. Work out the change on your line, and the change on a comparable line without the project. The difference between the two is your estimated effect: 4 points minus 2 points, so 2 percentage points. That method is called difference-in-differences.",
-            "Economists made the method well known. A classic example is the study by Card and Krueger (1994) of the minimum wage in fast-food restaurants in two American states: in one state the wage went up, in the other it did not. For a line or region it works the same way."
+            "Economists use the method a lot. A classic example is the study by Card and Krueger (1994) of the minimum wage in fast-food restaurants in two American states: in one state the wage went up, in the other it did not. For a line or region it works the same way."
           ],
           "why": [
             "The comparison line shows what happened to downtime without your project. Whatever happened there would also have happened on your line, so you subtract it.",
-            "In that study the neighbouring state lived through the same economy but did not get the new wage. So the difference between the states gave the effect of the wage, apart from what hit both states."
+            "In that study the neighbouring state lived through largely the same economy but did not get the new wage. So the difference between the states gave the effect of the wage, apart from what hit both states."
           ],
           "simpler": [
             "Think of two colleagues who get the same pay rise from the collective agreement in the same week. One also gets a bonus on top. That one’s extra amount is the bonus; the pay rise was shared with the other.",
@@ -570,7 +570,7 @@ export default {
           ],
           "simpler": [
             "Think of two cars that drive behind each other along the same road the whole trip, one a bit faster. If one brakes suddenly, you can tell what the other would have done without braking. If they drive on different roads, one tells you nothing about the other.",
-            "Think of two hair salons: one in a busy shopping street, one in a quiet village. If the first gets more customers after a new lamp above the door, the second’s customer count says little about what the first would have had without the lamp."
+            "Think of a hair salon in a busy shopping street and one in a quiet village. If the shopping-street salon gets more customers after a new lamp above the door, the village customer count says little about what the shopping street would have had without the lamp."
           ],
           "example": {
             "kind": "faded",
@@ -595,8 +595,8 @@ export default {
             "A unit that does not scale with the amount of work corrects too much or too little. The unit belongs in the same definition as the rest, otherwise the denominator changes between measurements."
           ],
           "simpler": [
-            "Think of a baker who throws away more loaves this year than last year, because he also baked many more loaves. Look at loaves thrown away per hundred baked, and you see whether he really got sloppier.",
-            "Think of a car’s fuel use. Litres per hundred kilometres compares two trips fairly, litres per trip does not, because one trip is much longer. You pick the measure that scales with what you do."
+            "Think of a baker who throws away more loaves this year than last year, because they also baked many more loaves. Look at loaves thrown away per hundred baked, and you see whether they really got sloppier.",
+            "Think of a car’s fuel use. Litres per hundred kilometres compares trips fairly, litres per trip does not, because one trip is much longer. You pick the measure that scales with what you do."
           ],
           "ask": [
             "r2",
@@ -937,21 +937,21 @@ export default {
             "The median of the best four weeks times 46, because they show what the line can do",
             "The median of all eight weeks times 46, with a correction for the quiet season",
             "The average of the eight weeks times 52, because that gives you a whole year",
-            "The median of all eight weeks times 46, with the season noted underneath"
+            "The median of all eight weeks times 46, without saying anything about the season"
           ],
           "answer": "The median of all eight weeks times 46, with a correction for the quiet season",
-          "close": "The median of all eight weeks times 46, with the season noted underneath",
-          "why": "The median of all weeks is honest, 46 is the real number of running weeks and the correction takes the summer season out of the amount. The last option is also defensible; it wins when you have no figures to correct for the season."
+          "close": "The median of all eight weeks times 46, without saying anything about the season",
+          "why": "The median of all weeks is honest, 46 is the real number of running weeks and the correction takes the summer season out of the amount. The last option stretches the quiet summer weeks without correction, so the yearly amount is off."
         },
         {
-          "q": "The controller asks how sure your yearly amount is. The effect is measured at about 100,000 euro, but it depends on the busy autumn and the ramp-up. How do you present it?",
+          "q": "The controller asks how sure your yearly amount is. The effect is measured at about 60,000 euro, but it depends on the busy autumn and the ramp-up. How do you present it?",
           "options": [
-            "As one amount of 100,000 euro, with the calculation in the appendix",
+            "As one amount of 60,000 euro, with the calculation in the appendix",
             "As the lowest amount you are sure of, without the assumptions",
-            "As a range of 80,000 to 110,000 euro, with the assumptions alongside",
+            "As a range of 45,000 to 70,000 euro, with the assumptions alongside",
             "As a percentage of the baseline, so the controller converts it to euro"
           ],
-          "answer": "As a range of 80,000 to 110,000 euro, with the assumptions alongside",
+          "answer": "As a range of 45,000 to 70,000 euro, with the assumptions alongside",
           "why": "A range with assumptions shows what you know and what you do not. The controller can check each assumption; a falsely certain amount falls at the first question."
         },
         {
@@ -1192,7 +1192,7 @@ export default {
             "A new wish did not exist when the criteria were agreed. Take it in and the end moves; put it on a list and it still gets an owner."
           ],
           "simpler": [
-            "Think of a bike mechanic who fits a new chain. That the chain is on, you see at once. Whether it still runs well after months, you only know later. The first is output, the second the outcome.",
+            "Think of a bike mechanic who fits a new chain. That the chain is on, you see at once: that is output. Whether it still runs well after months, you only know later: that is the outcome.",
             "Think of a restaurant where a guest orders a dessert when the bill is ready. The cook says: the bill is done, the dessert goes on a new slip. The wish is welcome, but the agreed meal stays what it was."
           ],
           "ask": [
@@ -1214,11 +1214,11 @@ export default {
           "why": "It is measurable, has a period and a place, and leaves no room for discussion. The other three are feeling or judgement: you cannot tick off whether they are met."
         },
         {
-          "q": "One of the four criteria is only partly met: the model is documented but not yet explained to the second planner. The sponsor wants to sign. What do you do?",
+          "q": "One of the four criteria is only partly met: the manual is written, but the night shift is not trained on it yet. The sponsor wants to sign. What do you do?",
           "options": [
-            "Postpone acceptance until the model is explained to both planners, so nothing is left over",
+            "Postpone acceptance until the night shift is trained, so nothing is left over",
             "Accept with an open-items list: the item, an owner in the line and a date",
-            "Tick the criterion as met, because the model exists and most of the work is done",
+            "Tick the criterion as met, because the manual exists and most of the work is done",
             "Take the criterion out of the acceptance and propose it separately as a follow-on project"
           ],
           "answer": "Accept with an open-items list: the item, an owner in the line and a date",
@@ -1233,17 +1233,17 @@ export default {
             "“Then I suggest we postpone the sign-off by a month and go through the criteria again with you and your team.”"
           ],
           "answer": "“Let’s test it against the agreed criteria; this wish goes on the list for the line or a follow-on.”",
-          "why": "You keep to the agreement and still take the wish seriously: it gets an owner on the list. Adding it moves the end date; rejecting it leaves the client with his wish."
+          "why": "You keep to the agreement and still take the wish seriously: it gets an owner on the list. Adding it moves the end date; rejecting it leaves the client with their wish."
         },
         {
           "q": "The sponsor asks why you insist on a formal sign-off. Why does formal acceptance protect both sides?",
           "options": [
-            "The client knows what he has received, and you can close the project and invoice",
+            "The client knows what they have received, and you can close the project and invoice",
             "What the client still wants after sign-off falls outside the project and is follow-on work",
             "The client gets the assurance that the open items will still be solved by the project",
             "The sponsor and the project manager then share the responsibility for the benefits"
           ],
-          "answer": "The client knows what he has received, and you can close the project and invoice",
+          "answer": "The client knows what they have received, and you can close the project and invoice",
           "why": "Clarity on what was delivered closes the project neatly for both. Open items go to the line, not back to the project."
         }
       ],
@@ -1255,12 +1255,12 @@ export default {
             "The planners say they have more grip",
             "Cancellations under 8% for six weeks in a row in the pilot region",
             "The project went well according to the team",
-            "On-time delivery at least 90% for eight weeks",
+            "On-time delivery, the share of orders that leaves on time, at least 90% for eight weeks",
             "The planning manager chairs the weekly planning meeting, since week 7"
           ],
           "answers": [
             "Cancellations under 8% for six weeks in a row in the pilot region",
-            "On-time delivery at least 90% for eight weeks",
+            "On-time delivery, the share of orders that leaves on time, at least 90% for eight weeks",
             "The planning manager chairs the weekly planning meeting, since week 7"
           ],
           "why": "A good criterion is measurable and has a period or a clear moment, so you can tick it off. “More grip” and “went well” are feelings and only give discussion."
@@ -1440,7 +1440,7 @@ export default {
         {
           "q": "The project is signed off and the client has agreed. Why do you close the project’s time code this week?",
           "options": [
-            "Because the client will not pay for hours that are booked after his sign-off",
+            "Because the client will not pay for hours that are booked after their sign-off",
             "Because the final invoice cannot go out before the time code is closed",
             "So nobody books hours on it for work the project no longer ordered",
             "Because the final report is ready when the team’s hours are fixed"
@@ -1463,7 +1463,7 @@ export default {
           "q": "You are finishing your analysis. Which retention rule applies to personal data, such as the names of fitters next to their breakdowns?",
           "options": [
             "Keep for seven years, like invoices and other financial documents in the archive",
-            "Keep until the client asks for it and then hand it over to him",
+            "Keep until the client asks for it and then hand it over to them",
             "Keep in the archive for as long as the line still uses the analysis",
             "Keep no longer than needed: delete or anonymise, the summed figures stay"
           ],
@@ -1819,7 +1819,7 @@ export default {
           "q": "At the close of a line move one risk is still open: the cleaning validation after an allergen changeover, the check that no traces of, say, nuts remain, has not been repeated at the new location. What do you do with it?",
           "options": [
             "Close it with the project, because the risk belongs to the move and the move is done",
-            "Mention it in the final report, so the sponsor knows if he reads it",
+            "Mention it in the final report, so the sponsor knows if they read it",
             "Hand it to the line’s risk register, with an owner and a date",
             "Keep the project open until the validation at the new location has been repeated"
           ],
@@ -1934,7 +1934,7 @@ export default {
           "why": "The project manager prepares the closure and proposes it; the steering group, which also once started the project, decides."
         },
         {
-          "q": "At handover one risk remains: the new way of working works, but only one planner is trained so far. How do you treat this at closing?",
+          "q": "At handover one risk remains: the new way of working works, but only the day shift is trained in it so far. How do you treat this at closing?",
           "options": [
             "As a closed risk, because the measure, the training, has been taken",
             "As an issue in the issue log, because the problem is already there",
@@ -1964,15 +1964,15 @@ export default {
           "hint": "Subtract what lapses, what is already on the open points list and what the line already has in its register."
         },
         {
-          "q": "Your project keeps three lists: a risk register, an issue log and a decision log. Where does “the only technician who knows the new control system may fall ill” go?",
+          "q": "Your project keeps three lists: a risk register, an issue log and a decision log. Where does “the client may cut the aftercare budget next year” go?",
           "options": [
-            "In the issue log, because it is a problem with the control system",
+            "In the issue log, because it is a problem with the budget",
             "In the risk register, because it may still happen",
-            "In the decision log, because someone decided to train a single technician",
+            "In the decision log, because someone decided to set the budget",
             "In the closing report, because it does not belong on a list"
           ],
           "answer": "In the risk register, because it may still happen",
-          "why": "A risk may still happen; an issue is already happening. Falling ill is a possibility, so it is a risk, and the list with owner and measure is the register."
+          "why": "A risk may still happen; an issue is already happening. Cutting the budget is a possibility, so it is a risk, and the list with owner and measure is the register."
         }
       ],
       "practice": [
@@ -2125,7 +2125,7 @@ export default {
           ],
           "simpler": [
             "Think of good resolutions. “I will eat healthier” does not happen. “Every Wednesday I cook vegetables, and my partner keeps track” does.",
-            "Think of a shopping list. With a few things on it you come home with what you needed. With a list of a whole page you forget half and put the note away."
+            "Think of a shopping list. With a few things on it you come home with what you needed. With a list of a whole page you forget most of it and put the note away."
           ],
           "example": {
             "kind": "worked",
@@ -2149,7 +2149,7 @@ export default {
           ],
           "simpler": [
             "Think of the review after a near miss in aviation. You assume the pilot did their best and look at the system. Sometimes the problem does lie with one person, and you miss that this way.",
-            "Think of two flatmates who fall out over who left the dishes. Ask who did it and they defend themselves. Ask what made it hard and they look for a fix together."
+            "Think of flatmates who fall out over who left the dishes. Ask who did it and they defend themselves. Ask what made it hard and they look for a fix together."
           ],
           "ask": [
             "r3"
@@ -2163,11 +2163,11 @@ export default {
           "options": [
             "“Communication between the shifts could be better next time.”",
             "“Next time we should plan more time for IT in a project like this, it often takes longer.”",
-            "“IT access is requested in week 1 of the next project; owner: the PMO lead.”",
+            "“The test environment is booked in week 1 of the next rollout; owner: the test team leader.”",
             "“The planners should be involved earlier in the design next time.”"
           ],
-          "answer": "“IT access is requested in week 1 of the next project; owner: the PMO lead.”",
-          "why": "It is concrete, has an owner (the head of the project office) and a moment when it is used. The other three are wishes without an owner or a moment."
+          "answer": "“The test environment is booked in week 1 of the next rollout; owner: the test team leader.”",
+          "why": "It is concrete, has an owner and a moment when it is used. The other three are wishes without an owner or a moment."
         },
         {
           "q": "You lead a retro with the client team. How, as leader, do you make the session safe?",
@@ -2231,14 +2231,14 @@ export default {
           "kind": "all",
           "options": [
             "Communication must be better next time",
-            "IT access is requested in week 1 of any project; owner: the PMO lead",
-            "Field team leaders are in the design from week 1; owner: head of execution",
+            "Before the kick-off of a project the team gets a short onboarding document; owner: the project manager",
+            "The risk list is reviewed with the client fortnightly; owner: the project manager",
             "There should be more attention for the planners",
             "We really ought to do this more often"
           ],
           "answers": [
-            "IT access is requested in week 1 of any project; owner: the PMO lead",
-            "Field team leaders are in the design from week 1; owner: head of execution"
+            "Before the kick-off of a project the team gets a short onboarding document; owner: the project manager",
+            "The risk list is reviewed with the client fortnightly; owner: the project manager"
           ],
           "why": "A good action is concrete and has an owner and a moment. The other three are wishes that nobody has to pick up."
         }
@@ -2335,7 +2335,7 @@ export default {
             "Defending tells the other person that feedback costs trouble, and they stop. Asking for an example shows you want to understand, and brings in more."
           ],
           "simpler": [
-            "Think of a hairdresser who asks after the cut: “Is it how you want it, or should the side be shorter?” A concrete question in person brings an honest answer. A list of ten questions brings polite replies.",
+            "Think of a hairdresser who asks after the cut: “Is it how you want it, or should the side be shorter?” A concrete question in person brings an honest answer. A long form brings polite replies.",
             "Think of a cook who hears the soup is too salty. If they say “but the recipe is right”, the guest says nothing next time. If they ask “at which spoonful did you notice?”, they know what to fix."
           ],
           "ask": [
@@ -2629,11 +2629,11 @@ export default {
           ],
           "simpler": [
             "Think of a restaurant that changes its whole menu every week: guests stay curious, but the cook has to learn again and again. With a fixed menu and changing dishes you get both.",
-            "Think of a neighbourhood meeting where two streets are quarrelling. If you first let people hand in slips anonymously, they say what they really think. The councillor joins only when it is time to choose."
+            "Think of a neighbourhood meeting where residents of different streets are quarrelling. If you first let people hand in slips anonymously, they say what they really think. The councillor joins only when it is time to choose."
           ],
           "example": {
             "kind": "faded",
-            "text": "At a packaging company you close a project in which the day and night shifts introduced a new changeover standard. You have 90 minutes with twelve people: six from each shift, plus the team leader. There is tension: the day shift thinks the night shift does not follow the standard.",
+            "text": "At a packaging company you close a project in which the day and night shifts introduced a new changeover standard. You have 90 minutes with thirteen people: six from each shift, plus the team leader. There is tension: the day shift thinks the night shift does not follow the standard.",
             "ask": "How do you design the 90 minutes, phase by phase?",
             "reveal": "Set the stage, 10 minutes: a one-word check-in, and the agreement that it is about the process, not about who. Gather, 25 minutes: 4Ls on sticky notes, first each on their own and without a name, hung mixed rather than by shift.\n\nInsights, 25 minutes: make themes in mixed pairs of day and night. Decide, 20 minutes: dot voting, three dots per person, and two actions with an owner. Close, 10 minutes: ROTI and ask what the lowest scores missed."
           },
@@ -2665,7 +2665,7 @@ export default {
           "why": "First everyone present, then facts, then understanding, and only then choosing. Whoever decides earlier decides on the first story."
         },
         {
-          "q": "The day and night shifts disagree about the most important lesson, and the loudest voice often wins. What do you use dot voting for?",
+          "q": "Sales and planning disagree about the most important lesson, and the loudest voice often wins. What do you use dot voting for?",
           "options": [
             "To measure how important the group finds the project and the team",
             "To let the group choose the themes, so the loudest voice does not decide what you tackle",
@@ -2687,10 +2687,10 @@ export default {
           "why": "Liked, learned, lacked, longed for. The format collects what you want to keep and what you want next time."
         },
         {
-          "q": "The day and night shifts distrust each other and you lead the retrospective. What do you do when gathering data?",
+          "q": "Sales and planning distrust each other and you lead the retrospective. What do you do when gathering data?",
           "options": [
             "Have people write anonymously first and hang the notes mixed together",
-            "Have the two shifts present separately, so the other hears it",
+            "Have the departments present separately, so the other hears it",
             "Have the team leader summarise the situation for the group",
             "Skip the gathering and go straight to dot voting"
           ],
@@ -2870,7 +2870,7 @@ export default {
             "With twenty lessons nobody knows where to start and nobody has one in their responsibility. Three lessons with an owner really end up in the work."
           ],
           "simpler": [
-            "Think of a firefighter who tells how a colleague was nearly trapped because he did not check his mask. That story sticks. The rule “check your mask” is easier to read past.",
+            "Think of a firefighter who tells how a colleague was nearly trapped because they did not check their mask. That story sticks. The rule “check your mask” is easier to read past.",
             "Think of a homeowner with a long list of jobs who finishes none. If they pick a few and ask a friend to help, they are done within a month."
           ],
           "example": {
@@ -2922,16 +2922,16 @@ export default {
         },
         {
           "kind": "best",
-          "q": "After a project your team has fifteen lessons on post-its. The firm has a kick-off template, a standard plan and a monthly knowledge session. What is the best approach?",
+          "q": "After a construction project your team has eighteen lessons on post-its. The firm has a start template, a closing checklist and a monthly knowledge session. What is the best approach?",
           "options": [
-            "Put all fifteen in the lessons report, with two sentences of explanation each",
-            "Group the fifteen by theme and tell one story per theme in the knowledge session",
-            "Pick three, each with an owner and a place in the template or the plan",
-            "Pick six, each with an owner, and put the rest in the lessons report"
+            "Put all eighteen in the lessons report, with two sentences of explanation each",
+            "Group the eighteen by theme and tell one story per theme in the knowledge session",
+            "Pick three, each with an owner and a place in the template or the checklist",
+            "Pick six and put the rest in the lessons report, without owners"
           ],
-          "answer": "Pick three, each with an owner and a place in the template or the plan",
-          "close": "Pick six, each with an owner, and put the rest in the lessons report",
-          "why": "Three lessons that land in the work change more than fifteen that stay in a report. Six with an owner can also work if the owners really have time for it; then that option wins, but every lesson added makes follow-up heavier."
+          "answer": "Pick three, each with an owner and a place in the template or the checklist",
+          "close": "Pick six and put the rest in the lessons report, without owners",
+          "why": "Three lessons that land in the work change more than eighteen that stay in a report. Six lessons without an owner get no further than the report, and every lesson added makes follow-up heavier."
         }
       ],
       "practice": [
@@ -3079,7 +3079,7 @@ export default {
             "A story with a beginning, an obstacle and an outcome sticks, because the reader sees cause and effect. With loose facts they must make the link themselves."
           ],
           "simpler": [
-            "Think of a newspaper. The headline says what happened, the first paragraph gives the key facts and the details are at the bottom. Whoever stops after the headline already knows the most important thing.",
+            "Think of a newspaper. The headline says what happened, the opening paragraph gives the key facts and the details are at the bottom. Whoever stops after the headline already knows the most important thing.",
             "Think of a holiday story: we wanted to go to the beach, the road was closed, we took the train and got there anyway. You remember that better than a list of places and times."
           ],
           "pictures": [
@@ -3103,7 +3103,7 @@ export default {
             "Advice that only points to more work for you sounds like selling. If you also say what the client can do without you, they see it comes from what you saw."
           ],
           "simpler": [
-            "Think of a bike mechanic who says: “Your chain is still good, only the tyres need replacing; you can do that yourself, or I will.” That makes you believe them when they later advise a bigger repair."
+            "Think of a painter who says: “The paintwork inside is still fine, only the outside window frames need redoing; you can do that yourself, or I will.” That makes you believe them when they later advise a bigger job."
           ],
           "ask": [
             "r2"
@@ -3121,7 +3121,7 @@ export default {
             "An owner who tells the result themselves shows their bosses it is their work, and so it stays theirs. A guess that proves wrong costs trust; honestly saying you will look it up does not."
           ],
           "simpler": [
-            "Think of two ways to explain a route: a written description you read calmly at home, or a map you point at together. The map is quick, the description more exact.",
+            "Think of explaining a route: with a written description you read calmly at home, or with a map you point at together. The map is quick, the description more exact.",
             "Think of a master of ceremonies who hands the floor to the best man. The best man gets the credit and everyone sees they belong. If they don’t know an answer, they would rather say they will find out than invent something."
           ],
           "ask": [
@@ -3148,10 +3148,10 @@ export default {
           "options": [
             "It saves you preparation time, and the owner gets to practise presenting",
             "It is a fixed rule in the final report that the client presents the result",
-            "It shows ownership and gives him the credit in front of his bosses",
-            "Difficult questions from the management team land with him instead of with you"
+            "It shows ownership and gives the owner the credit in front of their bosses",
+            "Difficult questions from the management team land with the owner instead of with you"
           ],
-          "answer": "It shows ownership and gives him the credit in front of his bosses",
+          "answer": "It shows ownership and gives the owner the credit in front of their bosses",
           "why": "Visible ownership makes the result stay and builds the relationship."
         },
         {
@@ -3177,15 +3177,15 @@ export default {
           "why": "Honest and reliable beats a confident-sounding wrong answer."
         },
         {
-          "q": "You open the closing report. What do you put at the top?",
+          "q": "You tell the closing to the management as a story. Which structure fits?",
           "options": [
-            "The conclusion: what the project achieved, in one sentence",
-            "The project history, so the reader knows the context first",
-            "The method used, so the reader can judge the approach",
-            "The appendices, so the evidence is visible straight away"
+            "Where we stood, what was in the way, what we did, where we are now",
+            "What we did, where we stood, what was in the way, where we are now",
+            "The analyses first, then the conclusion, then the goal of the project",
+            "The plan, the budget and the risks of the project, in that order"
           ],
-          "answer": "The conclusion: what the project achieved, in one sentence",
-          "why": "The reader wants the answer first and reads on for the support. Starting with context makes them search."
+          "answer": "Where we stood, what was in the way, what we did, where we are now",
+          "why": "A story starts at the situation you began with and ends at the result, so the listener sees cause and effect. That sticks better than loose facts."
         }
       ],
       "practice": [
@@ -3264,7 +3264,7 @@ export default {
     },
     {
       "id": "pm.close.followup",
-      "gist": "The next project grows out of this one: stay in touch with planned follow-ups, and help with a problem the client names himself.",
+      "gist": "The next project grows out of this one: stay in touch with planned follow-ups, and help with a problem the client raises themselves.",
       "title": "Follow-up and the next project",
       "pre": [
         {
@@ -3378,7 +3378,7 @@ export default {
           "options": [
             "Send a short sales e-mail about your firm’s services now and then, to stay visible",
             "Phone monthly to ask whether there is new work coming up that you can help with",
-            "Wait until the client calls you himself, so you do not seem pushy or needy",
+            "Wait until the client calls you themselves, so you do not seem pushy or needy",
             "Do the agreed follow-ups, plus now and then something useful for their problem"
           ],
           "answer": "Do the agreed follow-ups, plus now and then something useful for their problem",
@@ -3505,12 +3505,12 @@ export default {
         {
           "q": "In the evaluation talk the sponsor gives a 7 on the recommendation question and says the reports were too long. What do you do first?",
           "options": [
-            "Explain why the reports were so long, so he understands the context",
-            "Ask further: “What would have made it a 9?”, and write down what he says",
+            "Explain why the reports were so long, so they understand the context",
+            "Ask further: “What would have made it a 9?”, and write down what they say",
             "Say a 7 is a good score and wrap up the conversation",
-            "Ask whether the project can be used as a client case, now he is satisfied"
+            "Ask whether the project can be used as a client case, now they are satisfied"
           ],
-          "answer": "Ask further: “What would have made it a 9?”, and write down what he says",
+          "answer": "Ask further: “What would have made it a 9?”, and write down what they say",
           "why": "The why behind a score teaches you more than the score itself. Defending stops the feedback, and the client case comes later in the talk."
         }
       ],
@@ -3527,8 +3527,8 @@ export default {
             "Four questions keep the conversation short and honest. More questions turn it into a survey and the sponsor gives polite answers."
           ],
           "simpler": [
-            "Think of a builder who visits the residents after handover. They do not ask how they felt, but whether the house is what was agreed and how the collaboration went.",
-            "Think of a hairdresser who asks two or three targeted questions after the cut. Filling in a long questionnaire feels like work, so you just say it was fine."
+            "Think of a photographer who calls the couple after the wedding. The photographer does not ask about their own feelings, but whether the photos are as agreed and how the collaboration went.",
+            "Think of a repair technician who phones after a repair and asks a few targeted questions. Filling in a long survey feels like work, so you just say it was fine."
           ],
           "ask": [
             "r4"
@@ -3542,7 +3542,7 @@ export default {
             "Whoever gives 9 or 10 is a promoter; 7 or 8 is passive; 0 to 6 is a detractor. The NPS is the percentage of promoters minus the percentage of detractors, so a number between −100 and +100."
           ],
           "why": [
-            "A recommendation says something about what someone would really do. So you ask about behaviour instead of satisfaction, which people answer more honestly.",
+            "A recommendation says something about what someone would really do: whoever recommends something puts their own name behind it. That is why the NPS asks about behaviour rather than satisfaction, although it is disputed whether that predicts better.",
             "Passives are satisfied but not enthusiastic, and do not simply pass a recommendation on. Only the extremes therefore count in the subtraction of promoters minus detractors."
           ],
           "simpler": [
@@ -3589,8 +3589,8 @@ export default {
             "A score makes clients comparable, open questions show why. Selling in the evaluation makes the feedback less honest, because the client feels they now have to buy something."
           ],
           "simpler": [
-            "Think of a restaurant that says: “You said the soup was too salty; from today we taste it first.” That guest comes back. A cook who says nothing back gets no honest opinion next time.",
-            "Think of a happy client who says you may tell their story. You send them the text; they can change it before it goes online. A hairdresser who just puts a client’s name on the window gets into trouble."
+            "Think of a hotel that says: “You said breakfast started too late; from tomorrow it is ready earlier.” That guest comes back. A hotel that says nothing back gets no honest opinion next time.",
+            "Think of a happy client who says you may tell their story. You send them the text; they can change it before it goes online. A shop that just puts a client’s name on its front gets into trouble."
           ],
           "example": {
             "kind": "faded",
@@ -3615,14 +3615,14 @@ export default {
           "hint": "Work out what percentage are promoters and what percentage are detractors, and subtract."
         },
         {
-          "q": "A sponsor gives an 8 on the recommendation question and says the project went well. How does he count in the Net Promoter Score?",
+          "q": "A sponsor gives an 8 on the recommendation question and says the project went well. How do they count in the Net Promoter Score?",
           "options": [
             "As a promoter, because an 8 is well above pass and so a positive recommendation",
             "As a detractor, because an 8 is lower than the 9 that the NPS counts as a recommendation",
-            "As passive: he counts in the number of answers, but not in the subtraction",
+            "As passive: they count in the number of answers, but not in the subtraction",
             "Not counted, because the NPS looks at the extremes of the scale and not at the middle"
           ],
-          "answer": "As passive: he counts in the number of answers, but not in the subtraction",
+          "answer": "As passive: they count in the number of answers, but not in the subtraction",
           "why": "An 8 is passive: satisfied, but not enthusiastic. Passives count in the total and not in the subtraction of promoters minus detractors."
         },
         {
@@ -3749,7 +3749,7 @@ export default {
       "title": "Leaving without dependency",
       "pre": [
         {
-          "q": "A client wants you to solve the problem and deliver a report; you want his own planners to manage it after you leave. Which approach does Schein call process consultation?",
+          "q": "A client wants you to solve the problem and deliver a report; you want their own planners to manage it after you leave. Which approach does Schein call process consultation?",
           "options": [
             "You solve the problem and deliver a report with recommendations",
             "You stay present and lead the work yourself until the result is confirmed",
@@ -3757,7 +3757,7 @@ export default {
             "You help the planners see their own problem and solve it themselves"
           ],
           "answer": "You help the planners see their own problem and solve it themselves",
-          "why": "In process consultation the client builds the capability himself. After the project he can carry on without the adviser."
+          "why": "In process consultation the client builds the capability themselves. After the project they can carry on without the adviser."
         }
       ],
       "parts": [
@@ -3794,7 +3794,7 @@ export default {
           ],
           "simpler": [
             "Think of a bike mechanic who patches a tyre for a child or who shows how to do it yourself. The second makes sure the child fixes the next puncture alone.",
-            "Think of a cook who is the only one who can make the recipe. When they leave, the dish is gone. If they write it down and teach a colleague, it stays on the menu."
+            "Think of an air traffic controller who trains a colleague before going on holiday. The steps are written down and shown, so the colleague can run the shift alone. That way the work carries on when the controller is away."
           ],
           "ask": [
             "r4"
@@ -3849,7 +3849,7 @@ export default {
           ],
           "simpler": [
             "Think of a driving instructor who first sits next to you, then in the back and then stays home. That way you practise with help nearby until you can do it alone.",
-            "Think of a parent who gradually lets a child cycle to school alone. The first week behind them, then a little ahead, until the child goes alone. If they still ride along every year, that says something about the handover."
+            "Think of a parent who gradually lets a child cycle to school alone. At first behind them, then a little ahead, until the child goes alone. If they still ride along every year, that says something about the handover."
           ],
           "example": {
             "kind": "faded",
@@ -3880,10 +3880,10 @@ export default {
           "options": [
             "Don’t mention it, because the client knows you earn from it anyway",
             "Let a colleague give the advice instead, so the client does not hear it from you directly",
-            "Mention it and also give the options that the client does it himself or asks another firm",
+            "Mention it and also give the options that the client does it themselves or asks another firm",
             "Give a discount on the follow-on project, so your interest and the client’s are in balance"
           ],
-          "answer": "Mention it and also give the options that the client does it himself or asks another firm",
+          "answer": "Mention it and also give the options that the client does it themselves or asks another firm",
           "why": "Openness and real alternatives make your advice credible, even if it means more work for you."
         },
         {
@@ -3906,15 +3906,15 @@ export default {
           "hint": "Keep halving the three days and count how often until you are below half a day."
         },
         {
-          "q": "A colleague asks how process consultation differs from an expert who solves the problem. What do you answer?",
+          "q": "Your work with the client is coming to an end and you do not want to leave a dependency behind. Which question do you ask for each task you do now?",
           "options": [
-            "Helping the client see and solve their own problem",
-            "Writing a process description for the client’s procedures",
-            "Solving the problem and then explaining it at the end",
-            "Letting the client choose which expert solves it"
+            "Who can do this after me, and what do they need to be able to do it?",
+            "How do I record this so the client can call me if something goes wrong?",
+            "Which task do I keep myself the longest, so the quality is safeguarded?",
+            "Which task do I hand to a colleague at my firm?"
           ],
-          "answer": "Helping the client see and solve their own problem",
-          "why": "Process consultation leaves the capability with the client. The expert who solves the problem takes it along when leaving."
+          "answer": "Who can do this after me, and what do they need to be able to do it?",
+          "why": "Knowledge transfer is a goal: asking for each task who can do it after you leaves the capability with the client. The other questions keep the work with you or your firm."
         }
       ],
       "practice": [
@@ -3981,7 +3981,7 @@ export default {
       "terms": [
         {
           "term": "Process consultation",
-          "def": "Advising by helping the client see and solve his own problem, so he can do it himself afterwards."
+          "def": "Advising by helping the client see and solve their own problem, so they can do it themselves afterwards."
         },
         {
           "term": "Knowledge transfer",
