@@ -1054,17 +1054,97 @@ export default {
           why: 'Slack is exactly the room to slip without moving the end. Only when the slip is bigger than the slack does the end date move.',
         },
       ],
-      teach: [
-        'A dependency means some work can only start when other work is finished. You can’t pilot the new readiness check before the planners agree on it.\n\nList them by asking each owner: “What do you need from someone else before you can start?” Most dependencies at clients are about people and decisions, not tasks: a sign-off, the works council (elected staff with a legal say in big changes), a production stop.',
-        'The critical path is the longest chain of dependent work from start to finish. It sets the end date. The method dates from 1957, from DuPont and Remington Rand.\n\nTasks off that path have slack: they can slip a bit without moving the end. So you watch the critical path closely and don’t panic about everything else. If you need to go faster, only shortening the critical path helps. Shorten it too much and another chain becomes critical.',
-        'A milestone is a moment, not an activity: “readiness check agreed”, “pilot starts”. The most important kind is a go/no-go: the decision to continue or roll out (introduce everywhere), or to stop.\n\nGood milestones are decisions or visible results, about every three to six weeks. They give the steering group (the sponsor’s regular decision meeting) something to check and the team something to aim at.',
-        'Put the plan on one page as a Gantt chart, named after Henry Gantt, who drew such charts in the 1910s: deliverables as rows, weeks as columns, bars for work, milestones as diamonds, an owner per row. Check it against the client’s calendar: shutdowns, holidays, peak season, steering group dates.\n\nHang it on the wall where the team works. A plan people see every day gets corrected; a plan in a file gets forgotten.',
-        'Typical failure: the plan shows only tasks the team controls, and the slow outside steps are missing, like IT access, a supplier or a permit. These often turn out to be the critical path.\n\nExperts argue about software: big tools like MS Project (Microsoft’s planning software) calculate paths for you, but a wall plan gets more corrections from the floor. A sharp question at every review: “What has to happen this month for the end date to hold?”',
+      parts: [
+        {
+          id: 'depend',
+          title: 'What waits for what',
+          teach: [
+            'At a grid operator (the company that runs the electricity grid) five tasks are on the board: the baseline, designing the readiness check, training the planners, arranging system access and the pilot. You cannot test the check before the planners agree with it. That is called a dependency: a dependency means some work can only start when other work is finished.',
+            'Map them by asking each owner: “What do you need from someone else before you can start?” With clients most dependencies are about people and decisions, not tasks: a signature, the works council (the elected group of employees that has a say in decisions), a production stop. Put those on the board just the same.',
+          ],
+          why: [
+            'A task that waits for another cannot go faster than that other one. So the order decides how fast the whole can go, not only how hard everyone works.',
+            'Only the owner of a task knows what they need in order to start. If you ask them, the dependencies come up that are in no schedule or document.',
+          ],
+          simpler: [
+            'Think of making dinner: the sauce cannot go in the pan before the onion is chopped. Each step waits for another, and such a waiting relationship is a dependency.',
+            'Think of a building site: the plumber asks the carpenter when the floor will be done. That one question reveals that they are waiting for a floor nobody had in their plan.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'path',
+          title: 'The critical path on the board',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'A planning project at a grid operator. The baseline (A) takes 3 weeks. Then two chains: designing the readiness check (B, 4 weeks) followed by training the planners (D, 2 weeks); and arranging system access for the pilot region (C, 6 weeks). The pilot (E, 6 weeks) needs both D and C.\n\nAdd up each chain, from start to finish. Chain A-B-D-E = 3 + 4 + 2 + 6 = 15 weeks. Chain A-C-E = 3 + 6 + 6 = 15 weeks. The longest chain decides the end date: here there are two, both 15 weeks.\n\nYou ask IT whether the access request can start in week 1 instead of after the baseline: then C runs next to A. The end date stays 15 weeks, but the access chain now has 3 weeks of float: how much it may slip without moving the end. A delay at IT no longer moves the end date.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'slack',
+          title: 'Critical path and float',
+          teach: [
+            'The critical path is the longest chain of dependent work from start to finish. It decides the end date. The method dates from 1957, from DuPont and Remington Rand. Tasks off that path have float (slack): they may slip a little without moving the end. So you keep a sharp eye on the critical path and do not panic about the rest.',
+            'If it has to go faster, only shortening the critical path helps. Shorten it too far and another chain becomes critical. A known pitfall: the schedule shows only tasks the team controls itself, and the slow steps outside the team are missing, such as IT access, a supplier or a permit. Those often turn out to be the critical path.',
+          ],
+          why: [
+            'The longest chain decides the end date because all the other chains finish earlier and then have to wait. A shorter chain can therefore slip until it is as long as the longest, without anything changing.',
+            'What you shorten off the critical path gains nothing: the longest chain stays the longest. Make that one shorter and a second chain catches up and decides the end.',
+          ],
+          simpler: [
+            'Think of a group of hikers who arrive together. The time is set by the slowest hiker. The others can stop for a coffee without the group being later: that is their float.',
+            'Think of two queues at the checkout. The longest queue decides when everyone is done. Add an extra till to the short queue and you gain nothing: the longest queue stays long.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'mile',
+          title: 'Milestones and go/no-go',
+          teach: [
+            'A milestone is a moment, not an activity: “readiness check approved”, “pilot starts”. The most important kind is a go/no-go: the decision to continue or roll out (introduce everywhere), or to stop.',
+            'Good milestones are decisions or visible results, about every three to six weeks. They give the steering group (the standing decision meeting with the sponsor) something to check and the team something to aim at.',
+          ],
+          why: [
+            'A moment can be ticked off on one day, an activity cannot: it lasts. That is why you can only say “met” or “missed” of a milestone, and see progress or delay.',
+            'A steering group meets now and then. A milestone every few weeks gives it a fixed moment to steer, while the team does not work blind for weeks.',
+          ],
+          simpler: [
+            'Think of a marathon. “Reached the twentieth kilometre” is a milestone: you see the sign. “Running” is the activity, which is not over until you finish.',
+            'Think of a renovation with an inspection at every stage. The inspection is a moment when someone says: continue or adjust. Such a decision prevents you from building on for months on something that is wrong.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'gantt',
+          title: 'The schedule on one page',
+          teach: [
+            'Put the schedule on one page as a Gantt chart, named after Henry Gantt, who drew such schedules in the 1910s: deliverables as rows, weeks as columns, bars for the work, milestones as diamonds, an owner per row. Lay it next to the client’s calendar: shutdowns, holidays, peak season, steering group dates. Hang it where the team works.',
+            'A schedule people see every day gets corrected; a schedule in a folder gets forgotten. On software experts differ: big tools such as MS Project (Microsoft’s planning software) work out the paths for you, but a schedule on the wall gets more corrections from the floor. A sharp question at every review: “What has to happen this month to hit the end date?”',
+          ],
+          why: [
+            'One page with time running left to right shows at a glance what happens when and what runs at the same time. Next to the client’s calendar you see at once when nobody is there.',
+            'Whoever sees a schedule also sees what is wrong, for example that a shutdown was forgotten. The more eyes, the more corrections, and only a visible schedule gets those eyes.',
+          ],
+          simpler: [
+            'Think of a weekly timetable on the fridge with the whole family. You see at a glance who is where and when, and where it clashes. A schedule on one page does the same for a project.',
+            'Think of a notice at the bus stop: everyone passing can see the bus has changed and report it. A timetable in a drawer nobody sees.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A planning project at a grid operator.\n\nBaseline analysis (A) takes 3 weeks. Then two chains: designing the readiness check (B, 4 weeks) and training the planners (D, 2 weeks) after it; and arranging system access for the pilot region (C, 6 weeks), also before the pilot. Pilot (E, 6 weeks) needs D and C.\n\nChain A-B-D-E = 3 + 4 + 2 + 6 = 15 weeks. Chain A-C-E = 3 + 6 + 6 = 15 weeks. Both are critical.\n\nYou ask IT whether the access request can start in week 1 instead of after the baseline: then C runs alongside A. The end date stays at 15 weeks, but the access chain now has 3 weeks of slack, so an IT delay no longer moves the end.',
-      },
       said: 'What you hear in projects: “That date’s fine, as long as IT delivers on time. Has anyone actually asked IT?”',
       recall: [
         {
@@ -1107,6 +1187,47 @@ export default {
           ],
           answer: '“What do you need from someone else before you can start?”',
           why: 'A dependency is what you need from someone else to be able to start. The other questions are about duration, progress and staffing; they help with other parts of the schedule.',
+        },
+        {
+          q: 'You make a Gantt chart for the client. What goes on it? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Deliverables as rows, with an owner per row',
+            'Milestones as diamonds',
+            'The weeks as columns',
+            'The budget per task in euros and the chance that it goes wrong',
+            'Bars for the work',
+          ],
+          answers: [
+            'Deliverables as rows, with an owner per row',
+            'Milestones as diamonds',
+            'The weeks as columns',
+            'Bars for the work',
+          ],
+          why: 'A Gantt chart shows time running left to right: rows with an owner, weeks, bars and diamonds for milestones. Budget and likelihood belong on other lists, otherwise the page fills up.',
+        },
+        {
+          q: 'Match each situation to what happens to the end date.',
+          kind: 'match',
+          pairs: [
+            [
+              'A task on the critical path slips a week',
+              'The end date moves a week',
+            ],
+            [
+              'A task with three weeks of float slips a week',
+              'The end date stays the same',
+            ],
+            [
+              'Two chains are equally long',
+              'Both are critical',
+            ],
+            [
+              'You shorten the critical chain too far',
+              'Another chain becomes critical',
+            ],
+          ],
+          why: 'Only the longest chain decides the end, and slipping within the float changes nothing. Shorten the longest chain below the number two and number two takes over.',
         },
       ],
       situation: {
@@ -1176,17 +1297,105 @@ export default {
           why: 'The solution is unknown, so short rounds; the plant manager wants certainty, so milestones and an end date: hybrid. Waterfall designs with knowledge you don’t have yet; pure agile gives the plant manager no date, and a pilot before the schedule puts the date off.',
         },
       ],
-      teach: [
-        'Waterfall: phases in order, analyse, design, build, implement, with a fixed scope (what the project covers). It fits work that is predictable and hard to change later, like installing a new MS station (a medium-voltage substation in a neighbourhood) or moving a production line.\n\nYou plan once in detail and manage deviations. Each phase is signed off before the next one starts.',
-        'Agile: work in short rounds, each ending with something working that users see and react to. Scope adjusts as you learn. The term comes from the Agile Manifesto, written by seventeen software developers in 2001.\n\nIt fits work where the solution is unclear and the users’ reaction matters, like a new planning meeting or a new dashboard (a screen of key figures) for shift leads.',
-        'Scrum is the best-known agile method. Its rounds are called sprints: a fixed period of at most a month, often two weeks. Each sprint starts with a short planning and ends with a review, where users see the result, and a look back at how the team worked, the retrospective.\n\nIn a factory you rarely need the full method. The core is enough: short rounds, something real at the end of each, and feedback from the floor.',
-        'Most improvement projects are hybrid: fixed milestones, budget and end date for the steering group, and short rounds inside. The steering group sees “pilot live in week 10”; the team works in two-week rounds towards it.\n\nA pilot is a small, bounded trial in one area, with an end date and a way back. Experts argue whether pilots prove much: a pilot with extra attention often does better than the rollout will.',
-        'The people side: don’t sell jargon. A plant manager who hears “scrum” may think of software and chaos. Say: “We work in two-week rounds, and every round you’ll see something working on the floor.”\n\nResistance: “The board wants a full plan.” Give them the milestone plan; the rounds are how the team gets there. If you’re unsure which approach fits, ask: “How sure are we about what the solution looks like?”',
+      parts: [
+        {
+          id: 'plan',
+          title: 'Work that is fixed up front',
+          teach: [
+            'A grid operator replaces an MV station (medium-voltage station): the small building in the neighbourhood that converts the higher-voltage grid to the voltage for homes. The design is fixed and changing after the build is expensive. You tackle such a job with waterfall: phases in order, analyse, design, build, introduce, with a fixed scope, what the project covers.',
+            'You plan once in detail and steer on deviations. Every phase is signed off before the next begins. That suits work that is predictable and hard to change later, like moving a production line.',
+          ],
+          why: [
+            'If the outcome is fixed beforehand, a plan up front costs little and saves a lot. Changing afterwards is expensive because work already built has to be redone.',
+            'Every phase builds on the previous one. A mistake in the design that only shows up during the build costs a lot. That is why someone signs off each phase before the next begins.',
+          ],
+          simpler: [
+            'Think of building a house to a fixed drawing. You only lay the foundation once the design is done, because moving a wall after the bricklaying costs a lot.',
+            'Think of a wedding: the hall, the guests and the menu are fixed. Each step is ticked off before the next begins, because switching halls halfway is no longer possible.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'rounds',
+          title: 'Working in short rounds',
+          teach: [
+            'A team builds a new dashboard (a screen with key figures) for shift leaders, but nobody knows exactly which figures they want to see. Then you work agile: in short rounds that each end with something working that users react to. The scope moves along with what you learn. It fits work where the solution is unclear and the users’ reaction matters.',
+            'Scrum is the best-known agile method. The rounds are called sprints: a fixed period of at most a month, often two weeks. Each sprint starts with a short planning and ends with a review, in which users see the result, and a look back at how the team worked, the retrospective. In a factory the core is enough: short rounds, something real at the end, and feedback from the floor.',
+          ],
+          why: [
+            'You only know what users want when they see something. Short rounds let them react early, so a wrong direction costs weeks instead of months.',
+            'Every sprint closes with a look back, so the team learns from its own way of working while the project is still running. That yields more than an evaluation afterwards.',
+          ],
+          simpler: [
+            'Think of a cook inventing a new dish: they let the guests taste a small plate each time and adjust it. A full menu fixed up front would have been guesswork.',
+            'Think of football training in short drills: after each drill the coach looks at what went well and adjusts the next. The team improves during the season, not only afterwards.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'hybrid',
+          title: 'A fixed frame, rounds inside',
+          teach: [
+            'Most improvement projects are hybrid: fixed milestones, budget and end date for the steering group, and short rounds inside. The steering group, the standing meeting with the sponsor, sees “pilot live in week 10”; the team works towards it in rounds of two weeks.',
+          ],
+          why: [
+            'A board must be able to plan and watch the budget, so it wants fixed points. The team cannot know everything up front, so it needs room to learn. Milestones and rounds give each what it needs.',
+          ],
+          simpler: [
+            'Think of a trip with a fixed arrival time. The arrival is fixed, but along the way you choose the route afresh each day. The planner at home sees the arrival time, the traveller the daily route.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a grid operator you lead a project to introduce a readiness check (a check that permits, materials and crew are arranged) before jobs enter the weekly schedule. Nobody knows exactly which checks matter.\n\nSchedule for the steering group: baseline ready week 4, pilot live week 8, go/no-go for rollout (the decision to continue or stop) week 16. Inside that: rounds of two weeks.\n\nRound 1: a paper checklist with five checks, used by two planners. Review: “check 4 takes too much time and never drops anything”, so it goes. Round 2: the switching plan check added, which the operations control centre (the control room that runs the grid remotely) asked for.\n\nBy week 8 the checklist has been tested on 60 real jobs, and the planners helped shape it, so they defend it.',
+          },
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'pilot',
+          title: 'A pilot as a trial',
+          teach: [
+            'A pilot is a small, bounded trial in one place, with an end date and a way back. At the grid operator that is, for example, one region that works with the new checklist for six weeks.',
+            'Experts doubt whether pilots prove much: a pilot with extra attention often scores better than the rollout will. So use the same people and conditions in the pilot as later, or say that the result is probably too rosy.',
+          ],
+          why: [
+            'A small, bounded start keeps the damage of a mistake small, and a way back makes stopping possible. That way you learn before you set up everything for it.',
+            'A pilot team often gets extra support and is motivated. So it performs better than the ordinary organisation will later, and the result looks better than it will be in the rollout.',
+          ],
+          simpler: [
+            'Think of a test drive in a car: short, on a chosen route, and you can turn back. You do not rent it for a year, you first get a feel.',
+            'Think of a trial lesson at a gym where the trainer makes extra effort. You love it, but the ordinary class is less personal.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'choose',
+          title: 'Choosing and selling',
+          teach: [
+            'Unsure whether a project should run in phases or in rounds? Ask: “How sure are we of what the solution looks like?” If it is certain, you plan up front. If it is uncertain, you learn in rounds.',
+            'The people side: do not sell jargon. A plant manager who hears “scrum” may think of software and chaos. Say: “We work in rounds of two weeks, and every round you see something working on the floor.” If the board wants a complete plan, give them the milestone plan; the rounds are how the team gets there.',
+          ],
+          why: [
+            'The less you know about the solution, the less a plan up front is worth, because you will have to redo it later anyway. Certainty about the solution is therefore the yardstick.',
+            'A word such as scrum calls up the field it comes from. A description of what you will see fits the listener’s own work and makes the method understandable by itself.',
+          ],
+          simpler: [
+            'Think of a trip: if you know exactly where you are going, you plan every step. If you do not, you choose a direction and keep checking where you end up.',
+            'Think of explaining a recipe to someone who does not cook: do not say “julienne”, say “cut into thin strips”. Then they get it at once.',
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a grid operator you lead a project to introduce a new readiness check (a check that permits, materials and crew are in place) before jobs enter the week plan. Nobody knows exactly which checks will matter.\n\nPlan for the steering group: baseline done week 4, pilot live week 8, go/no-go for rollout week 16. Inside: two-week rounds.\n\nRound 1: a paper checklist with five checks used by two planners. Review: “check 4 takes too long and never fails”, so you drop it. Round 2: add the switching plan check the control room asked for.\n\nBy week 8 the checklist has been tested on 60 real jobs, and the planners helped shape it, so they defend it.',
-      },
       said: 'What you hear in projects: “Agile? We’re not a software company. We just need a plan with dates.”',
       recall: [
         {
@@ -1234,6 +1443,45 @@ export default {
           answer: '“How sure are we about what the solution looks like?”',
           close: '“What does the sponsor expect from the approach?”',
           why: 'Certainty about the solution decides whether planning up front works or whether you must learn in rounds. The sponsor’s expectation decides how you report (milestones), but not whether phases or rounds work; that question wins once the choice is made and what remains is how to present the approach.',
+        },
+        {
+          q: 'A colleague describes what a pilot is. Which statements are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'It is a small trial in one place',
+            'It is the first rollout, with no way back',
+            'It has an end date',
+            'It has a way back if it does not work',
+          ],
+          answers: [
+            'It is a small trial in one place',
+            'It has an end date',
+            'It has a way back if it does not work',
+          ],
+          why: 'A pilot is small and bounded and has an end date and a way back. A rollout with no way back is no longer a trial.',
+        },
+        {
+          q: 'Match each situation to the method that fits best.',
+          kind: 'match',
+          pairs: [
+            [
+              'Replacing an MV station to a fixed design',
+              'Waterfall',
+            ],
+            [
+              'A dashboard for shift leaders whose figures are still unknown',
+              'Agile in short rounds',
+            ],
+            [
+              'A fixed end date for the steering group and an open solution',
+              'Hybrid',
+            ],
+            [
+              'Try first on one line, with a way back',
+              'Pilot',
+            ],
+          ],
+          why: 'Fixed, predictable things fit waterfall, an open solution fits rounds. Hybrid combines a fixed date with rounds, a pilot is a small trial with a way out.',
         },
       ],
       situation: {
@@ -1303,19 +1551,111 @@ export default {
           why: 'D only starts when both predecessors are done, so at the largest early finish: 7. Add D’s duration: 7 + 2 = 9.',
         },
       ],
-      teach: [
-        'A network diagram shows each activity as a box, with arrows for the dependencies. The most common link is finish-to-start: B starts when A is done. There are also start-to-start and finish-to-finish links, and sometimes a waiting time in between (a lag), such as three days for concrete to cure.\n\nWith such a network you calculate the critical path instead of guessing it.',
-        'The forward pass runs left to right. The early start of the first activity is 0; early finish is early start plus duration. If an activity has several predecessors, it takes the largest of their early finishes.\n\nThe early finish of the last activity is the shortest possible project duration. Counting in whole weeks from 0 keeps it simple: “finish 7” means after 7 weeks of work.',
-        'The backward pass runs right to left. The late finish of the last activity is the project duration; late start is late finish minus duration. With several successors you take the smallest late start.\n\nTotal float is late start minus early start: how much an activity may slip without moving the end date. Activities with zero total float form the critical path.',
-        'Free float is stricter: how much an activity may slip without delaying the start of the next activity. Total float is often shared along a whole chain; if the first task uses it up, the rest has none left.\n\nSo don’t tell an owner “you have three weeks of float” if those three weeks also belong to the task after them.',
-        'In practice software such as MS Project calculates this for you. Your job is to check the logic: tasks without a predecessor or successor (dangling tasks), fixed dates that override the logic, and forgotten steps outside the team.\n\nExperts disagree on how much detail makes sense: hundreds of tasks give false precision. A sharp question for the planner: “Which three tasks off the critical path have the least float?”',
+      parts: [
+        {
+          id: 'diagram',
+          title: 'Drawing the network',
+          teach: [
+            'A metalworking company puts three machines together in a cell, a small group of machines through which an order flows in one stream. You draw such a job as a network diagram: each activity a box, with arrows for the dependencies.',
+            'The most common relation is finish-to-start: B starts when A is finished. There are also start-to-start (B starts when A starts) and finish-to-finish (B can only finish when A has finished), and sometimes a waiting time in between (a lag), such as three days for concrete to cure. With such a network you calculate the critical path instead of guessing it.',
+          ],
+          why: [
+            'Arrows fix the order that otherwise sits in people’s heads. That way you cannot forget a task that waits for another, and you can work out the effect of a delay.',
+            'Not all work hangs on other work the same way: sometimes it may start together, sometimes you wait for nature, as with concrete. With the right relation the network works out the real order.',
+          ],
+          simpler: [
+            'Think of a step plan for a three-course dinner, with arrows to what must be ready before the next. You see at a glance what waits for what.',
+            'Think of paint on a wall: you must wait for the coat to dry, even though the brushes are ready. Such a waiting time between two jobs you write down explicitly.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'forward',
+          title: 'Forward pass: how early?',
+          teach: [
+            'The forward pass goes from left to right. The earliest start of the first activity is 0; the earliest finish is the earliest start plus the duration. If an activity has more predecessors, it takes the largest earliest finish among them, because it can only start when the last one is done.',
+            'The earliest finish of the last activity is the shortest possible project duration. Counting in whole weeks from 0 keeps it simple: “finish 7” means after 7 weeks of work.',
+          ],
+          why: [
+            'An activity with several predecessors waits for the slowest. That is why the largest finish counts, not the average: the fastest predecessor does not help while the other is still busy.',
+            'You add up the durations along each route. The longest route is the shortest possible time for the whole project, because nothing can go faster than its dependencies allow.',
+          ],
+          simpler: [
+            'Think of a cake that only goes on the table when both the base and the cream are ready. If the base is done after half an hour but the cream only after an hour, the cake is there after an hour.',
+            'Think of a group trip with several cars: the group can only continue when the last car has arrived. The total travel time is that of the slowest route.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
+        {
+          id: 'backward',
+          title: 'Backward pass and total float',
+          teach: [
+            'The backward pass goes from right to left. The latest finish of the last activity is the project duration; the latest start is the latest finish minus the duration. If an activity has more successors, you take the smallest latest start.',
+            'Total float is the latest start minus the earliest start: how much an activity may slip without moving the end date. Activities with zero total float form the critical path.',
+          ],
+          why: [
+            'Working back you ask: when must this be finished at the latest, so the successors can still start in time? The strictest successor sets the limit, so the smallest latest start counts.',
+            'The difference between the first and the last moment is the room you have. If it is zero, no day of delay can be added without the end moving: that is exactly what critical means.',
+          ],
+          simpler: [
+            'Think of a flight that leaves at a fixed time. You work back: when must I be at the station, when leave home? The last time at which you can still leave is the latest start.',
+            'Think of a train: if you can be on the platform a quarter of an hour earlier than needed, you have a quarter of an hour of float. If you are there exactly on time, you have nothing left.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A metalworking company puts three machines together in a cell. Activities: A cell design, 2 weeks; B move machines, 3 weeks, after A; C train operators, 2 weeks, after A; D trial production, 1 week, after B and C.\n\nForward pass: A from 0 to 2, B from 2 to 5, C from 2 to 4; D starts at 5 and ends at 6.',
+            ask: 'What does the backward pass give, what is the total float of C, and what is the critical path?',
+            reveal: 'Back from 6: D latest start 5. B latest finish 5, latest start 2. C latest finish 5, latest start 3. A latest finish 2, latest start 0.\n\nTotal float of C = 3 − 2 = 1 week; the free float is also 1, because D only starts at 5. The critical path is A-B-D, 6 weeks. So the trainer may slip a week, the movers may not.',
+          },
+          ask: [
+            'r0',
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'free',
+          title: 'Free and shared float',
+          teach: [
+            'Free float is stricter: how much an activity may slip without delaying the start of the next activity. Total float is often shared by a whole chain; if the first task uses it up, the rest has none left.',
+            'That is why you do not tell an owner “you have three weeks of float” when those three weeks are also the next task’s.',
+          ],
+          why: [
+            'Total float measures the room until the end date, free float the room until the neighbour. Tasks in a chain have the same room until the end, and whoever uses it leaves less.',
+            'Whoever hears they have float plans less carefully. A colleague further along the chain needs the same weeks, and then the chain suddenly has no room left.',
+          ],
+          simpler: [
+            'Think of two colleagues who share one pot of reserve money. If the first takes from it, the second has less. Tasks in a chain share one pot of float in the same way.',
+            'Think of a parking space for two cars: if the first parks wide, the second does not fit. Whoever uses float takes room away from the next.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'check',
+          title: 'Checking the software',
+          teach: [
+            'In practice software such as MS Project (Microsoft’s planning software) calculates this for you. Your job is to check that the logic is right: tasks with no predecessor or successor (dangling tasks), fixed dates that override the logic, and forgotten steps outside the team.',
+            'Experts differ on how much detail makes sense: hundreds of tasks give false precision. A sharp question to the planner: “Which three tasks off the critical path have the least float?”',
+          ],
+          why: [
+            'Software only calculates with what you enter. A task with no arrow or with a fixed date gives a nice-looking path that is wrong, and the program does not warn about it.',
+            'The more tasks, the more places where something can be missing and the less anyone sees the whole. Tasks that are nearly critical slide into the path with a small delay.',
+          ],
+          simpler: [
+            'Think of a route planner: it calculates precisely, but if you enter the wrong place, it takes you exactly to the wrong place. The sum is right, the input is not.',
+            'Think of a stack of plates on a tray: not only the top one is about to fall, the plates just below it are almost at the edge too.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A metalworking company puts three machines together in a cell (a small group of machines, so an order flows through in one stream). Activities: A cell design, 2 weeks; B move machines, 3 weeks, after A; C train operators, 2 weeks, after A; D trial production, 1 week, after B and C.\n\nForward pass: A from 0 to 2, B from 2 to 5, C from 2 to 4; D starts at 5 and finishes at 6.',
-        ask: 'What does the backward pass give, what is C’s total float, and what is the critical path?',
-        reveal: 'Back from 6: D late start 5. B late finish 5, late start 2. C late finish 5, late start 3. A late finish 2, late start 0.\n\nTotal float of C = 3 − 2 = 1 week; free float is also 1, because D only starts at 5. The critical path is A-B-D, 6 weeks. So the trainer may slip a week, the movers may not.',
-      },
       said: 'What you hear in projects: “According to MS Project we still have two weeks of float. On which task, actually?”',
       recall: [
         {
@@ -1358,6 +1698,57 @@ export default {
           ],
           answer: 'Whether it contains tasks without predecessor or successor, and fixed dates',
           why: 'The software calculates the path; your job is to check the logic. Tasks without predecessor or successor and fixed dates that override the logic give a critical path that looks nice but is wrong. Three-point estimates and owners improve the schedule, but they leave an error in the logic in place.',
+        },
+        {
+          q: 'Match each relation between two activities to what it means.',
+          kind: 'match',
+          pairs: [
+            [
+              'Finish-to-start',
+              'B starts when A is finished',
+            ],
+            [
+              'Start-to-start',
+              'B starts when A starts',
+            ],
+            [
+              'Finish-to-finish',
+              'B can only finish when A has finished',
+            ],
+            [
+              'Waiting time (lag)',
+              'Time has to pass between A and B first, such as concrete curing',
+            ],
+          ],
+          why: 'Finish-to-start is the ordinary order. With start-to-start two tasks run together, with finish-to-finish the second cannot finish earlier. A lag is time in which nobody works, as when curing.',
+        },
+        {
+          q: 'In a network activity C has a total float of 3 weeks. Which statements are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'C may slip 3 weeks without the end date moving',
+            'C is on the critical path',
+            'The latest start of C is 3 weeks after its earliest start',
+            'Activities with total float 0 are on the critical path, C is not',
+            'The earliest start of C equals its latest start',
+          ],
+          answers: [
+            'C may slip 3 weeks without the end date moving',
+            'The latest start of C is 3 weeks after its earliest start',
+            'Activities with total float 0 are on the critical path, C is not',
+          ],
+          why: 'Total float is latest start minus earliest start, so 3 weeks of room before the end moves. Only float 0 means critical; C has room, so it is not on the path and does not start at a single moment.',
+        },
+        {
+          q: 'Activity E has two predecessors: F is finished after 6 weeks at the earliest and G after 8 weeks. E takes 3 weeks. When is E finished at the earliest?',
+          options: [
+            'After 9 weeks',
+            'After 11 weeks',
+            'After 14 weeks',
+            'After 17 weeks',
+          ],
+          answer: 'After 11 weeks',
+          why: 'E only starts when the last predecessor is done, after 8 weeks, and then takes 3 weeks: 11. After 9 weeks counts the shortest predecessor, after 14 weeks adds both predecessors.',
         },
       ],
       situation: {
@@ -1423,19 +1814,93 @@ export default {
           why: 'Overlapping is called fast-tracking and mainly costs risk: if the machine still changes, part of the training must be redone. Extra money belongs to crashing.',
         },
       ],
-      teach: [
-        'If the project must finish earlier, you have two classic levers, both only useful on the critical path. Crashing: adding people, overtime or money to make an activity shorter. Fast-tracking: doing activities that were planned one after the other partly at the same time.\n\nCrashing mainly costs money. Fast-tracking mainly costs risk, because you start something before its input is final.',
-        'When crashing, pick the activity that costs least per week gained, and watch for the moment another chain becomes critical. After that you must gain on two chains at once, so every week gets more expensive.\n\nBrooks’s law (Fred Brooks, The Mythical Man-Month, 1975) warns: adding people to a late software project makes it later, because of training and coordination. He wrote it about software, but many see the same effect in other knowledge work.',
-        'Fast-tracking in a factory: training the operators while the last machine changes are still under way, or ordering a part before the drawing is fully fixed. It works when the chance of a change is small.\n\nSo always ask: “What has to be redone if the input still changes, and what does that cost?” If the answer is “almost everything”, overlapping is a gamble.',
-        'The schedule baseline is the approved schedule against which you measure deviations. You don’t move it at every setback; you show the difference and change it only after a decision, such as an approved change.\n\nA milestone trend analysis makes the trend visible: at each reporting date you plot the expected date of every milestone. A line that keeps rising is an early alarm, even if nobody reports “red”.',
-        'Experts disagree on speeding up. Some say: better to move the date honestly than to wear out the team. Others: a fixed date, such as a production shutdown or the season, justifies a lot.\n\nPeople forget the third lever: cutting scope. A sharp question for the sponsor: “What matters most: the date, the full scope or the budget? We can hold two.”',
+      parts: [
+        {
+          id: 'two',
+          title: 'Two ways to speed up',
+          teach: [
+            'The preparation for moving a packing line takes 20 weeks, but the summer shutdown already starts in 17. You have to win three weeks. You then have two classic levers, both only useful on the critical path. Crashing: putting extra people, overtime or money into making an activity shorter. Fast-tracking: doing activities that were planned one after the other partly at the same time.',
+            'Crashing costs mostly money. Fast-tracking mainly costs risk, because you start something before its input is final. For example training the operators while the last changes to the machine are still going on, or ordering a part before the drawing is fixed. So always ask: “What has to be redone if the input still changes, and what does that cost?”',
+          ],
+          why: [
+            'Gaining on the critical path can happen in two ways: working faster or starting earlier. Working faster costs people and money; starting earlier costs certainty, because you build on something that can still change.',
+            'If the input changes after you began, the work built on it is wasted and has to be redone. The more likely a change, the greater the chance that the gain disappears.',
+          ],
+          simpler: [
+            'Think of a move you want to speed up. You can hire extra people, which costs money. Or you carry boxes already while you do not yet know which furniture comes along, which risks doing the work twice.',
+            'Think of painting before the plaster is dry: it can be done, but if the plaster cracks you redo everything. Starting earlier only works if the surface no longer changes.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'cheapest',
+          title: 'Picking the cheapest week',
+          teach: [
+            'With crashing you pick the activity that costs least per week gained, and you watch for the moment another chain becomes critical. After that you have to gain on two chains at once, so every week gets more expensive.',
+            'Brooks’s law (Fred Brooks, The Mythical Man-Month, 1975) warns: adding people to a software project that is behind makes it later, through onboarding and coordination. He wrote it about software, but many see the same effect in other knowledge work.',
+          ],
+          why: [
+            'Gains on the critical path make other chains relatively longer. Once a second chain becomes as long, shortening one chain no longer helps: both have to get shorter.',
+            'A new colleague first has to learn how the work runs and asks attention from the people who are already busy. That costs time before they deliver anything, and more people means more coordination.',
+          ],
+          simpler: [
+            'Think of two roads to the same city. Make one faster and the other becomes the longest route. You only gain further if you shorten both.',
+            'Think of a restaurant kitchen that is behind. Bring in an extra cook who does not know the menu and the first hours actually cost time: they have to learn where everything is and get in the way.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A food factory moves a packing line during the summer shutdown. All the preparation (drawings, ordering, pre-assembly) must be ready when the shutdown starts, in 17 weeks, but the critical path of that preparation is 20 weeks. A parallel chain, the electrics, has 2 weeks of float.\n\nOptions: expand the installation crew, 2 weeks gained for € 12,000; an extra trainer, 1 week gained for € 3,000; order the conveyor before the last drawing revision, 2 weeks gained at no extra cost, but if there is a change the conveyor has to be modified.',
+            ask: 'Which combination wins 3 weeks, and what do you watch for?',
+            reveal: 'First the cheapest week: the trainer, 1 week for € 3,000. Then 2 more weeks: the installation crew (€ 12,000) or ordering ahead (no money, but risk).\n\nWatch the electrics: that chain takes 20 − 2 = 18 weeks. If the critical path becomes 17 weeks, the electrics at 18 weeks become the new critical path, so they must also lose a week. Ask the engineer how likely a drawing change is before you order ahead.',
+          },
+          ask: [
+            'r1',
+            'r2',
+            'r6',
+          ],
+        },
+        {
+          id: 'baseline',
+          title: 'Watching the schedule',
+          teach: [
+            'The schedule baseline is the approved schedule against which you measure deviations. You do not shift it with every setback; you show the difference and only change it after a decision, such as an approved change.',
+            'A milestone trend analysis makes the course visible: for each reporting date you plot the expected date of each milestone. A line that keeps rising is an early alarm, even if nobody reports “red”.',
+          ],
+          why: [
+            'Without a fixed reference point you can plan delay away: if you shift the schedule along each time, everything seems on schedule. The baseline shows how much it really moved.',
+            'A deviation of a week seems small, but four times in a row points to a cause that does not go away. The trend shows such a pattern, a single report does not.',
+          ],
+          simpler: [
+            'Think of a route planner that keeps showing a later arrival time while you say “still fine”. You only see it if you keep the first forecast and compare it with each new one.',
+            'Think of a scale showing a kilo more every week. One week is noise; a line that rises every week tells you something structural is going on.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'scope',
+          title: 'The third lever',
+          teach: [
+            'Experts differ on speeding up. Some say: better to shift the date honestly than to exhaust a team. Others: a fixed date, such as a production shutdown or the season, justifies a lot.',
+            'People forget the third lever: reducing the scope. A sharp question to the sponsor: “What matters more: the date, the full scope or the budget? We can hold two.”',
+          ],
+          why: [
+            'An exhausted team makes more mistakes and leaves more often, so a gain on the schedule is paid back later. A date that cannot move, such as a shutdown, has a fixed price if you miss it.',
+            'Time, scope and budget are tied together: fix two and the third has to move. Whoever thinks only of time and money forgets that less work is also a way out.',
+          ],
+          simpler: [
+            'Think of a move with a fixed date: you can pay for more movers, or take less. Whoever thinks only of “pay more” forgets that fewer boxes also helps.',
+            'Think of buying a car: fast, good, cheap. You can pick two, never all three. Time, scope and budget work the same way.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A food plant moves a packaging line during the summer shutdown. All preparation (drawings, ordering, pre-assembly) must be ready when the shutdown starts, in 17 weeks, but the critical path of that preparation is 20 weeks. A parallel chain, the electrics, has 2 weeks of float.\n\nOptions: enlarge the installation crew, 2 weeks gained for €12,000; an extra trainer, 1 week gained for €3,000; order the conveyor before the last drawing revision, 2 weeks gained at no extra cost, but if anything changes the conveyor must be modified.',
-        ask: 'Which combination gains 3 weeks, and what do you watch out for?',
-        reveal: 'First the cheapest week: the trainer, 1 week for €3,000. Then 2 more weeks: the installation crew (€12,000) or ordering early (no money, but risk).\n\nWatch the electrics: that chain takes 20 − 2 = 18 weeks. If the critical path becomes 17 weeks, the electrics at 18 weeks become the new critical path, so they must also lose a week. Ask the engineer how likely a drawing change is before you order early.',
-      },
       said: 'What you hear in projects: “Just put two more people on it and we’ll be done in no time.”',
       recall: [
         {
@@ -1478,6 +1943,57 @@ export default {
           ],
           answer: 'An early alarm: the milestone slips structurally, even with nobody reporting red',
           why: 'A line that keeps rising is an early alarm, even if nobody reports “red”. You don’t move the baseline at every setback; you show the difference and discuss the cause. Waiting until the end date is at risk wastes the very time the alarm gives you.',
+        },
+        {
+          q: 'A sponsor wants a fixed date and the full scope and the original budget, while the schedule is three weeks too long. What is the best response?',
+          options: [
+            'You ask which of the three matters least, because holding all three is not possible',
+            'You promise all three and have the team work overtime until it is done',
+            'You move the baseline three weeks and report that later',
+            'You ask for extra people and promise that it will then work',
+          ],
+          answer: 'You ask which of the three matters least, because holding all three is not possible',
+          why: 'Time, scope and budget are tied together: you can hold two, the third has to move. Overtime and extra people buy time for money or risk, but do not settle the choice.',
+        },
+        {
+          q: 'You want to gain a week with crashing. What do you watch for? Select all that apply.',
+          kind: 'all',
+          options: [
+            'That the activity is on the critical path',
+            'That you take the cheapest week, even off the critical path',
+            'That you pick the activity that costs least per week gained',
+            'That extra people on a late knowledge-work project make it faster at once',
+            'Whether a parallel chain becomes critical through the gain',
+          ],
+          answers: [
+            'That the activity is on the critical path',
+            'That you pick the activity that costs least per week gained',
+            'Whether a parallel chain becomes critical through the gain',
+          ],
+          why: 'Only gains on the critical path move the end, and there you pick the cheapest week; watch for a second chain becoming critical. Cheap gains off the path yield nothing, and adding people can slow things down.',
+        },
+        {
+          q: 'Match each measure to the lever it belongs to.',
+          kind: 'match',
+          pairs: [
+            [
+              'Putting two extra fitters on the critical path',
+              'Crashing',
+            ],
+            [
+              'Ordering the conveyor before the drawing is final',
+              'Fast-tracking',
+            ],
+            [
+              'Moving part of the scope to a follow-up',
+              'Reducing scope',
+            ],
+            [
+              'Plotting the expected date of a milestone at each report',
+              'Trend analysis',
+            ],
+          ],
+          why: 'Extra people or money on the critical path is crashing. Overlapping before the input is fixed is fast-tracking. Reducing scope is the third lever, and the trend measures whether you are on course.',
         },
       ],
       situation: {

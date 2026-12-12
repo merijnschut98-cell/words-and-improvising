@@ -1286,6 +1286,33 @@
       "change",
       "rolling",
       "detail"
+    ],
+    "pm.plan.schedule": [
+      "depend",
+      "path",
+      "slack",
+      "mile",
+      "gantt"
+    ],
+    "pm.plan.method": [
+      "plan",
+      "rounds",
+      "hybrid",
+      "pilot",
+      "choose"
+    ],
+    "pm.plan.network": [
+      "diagram",
+      "forward",
+      "backward",
+      "free",
+      "check"
+    ],
+    "pm.plan.compress": [
+      "two",
+      "cheapest",
+      "baseline",
+      "scope"
     ]
   }
 }

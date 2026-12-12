@@ -1054,17 +1054,97 @@ export default {
           why: 'Speling is precies de ruimte om uit te lopen zonder dat het eind verschuift. Pas als de uitloop groter is dan de speling, schuift de einddatum.',
         },
       ],
-      teach: [
-        'Een afhankelijkheid betekent dat sommig werk pas kan beginnen als ander werk af is. Je kunt de nieuwe gereedheidscheck niet testen voordat de planners ermee akkoord zijn.\n\nBreng ze in kaart door elke eigenaar te vragen: “Wat heb je van een ander nodig voordat je kunt beginnen?” Bij klanten gaan de meeste afhankelijkheden over mensen en besluiten, niet over taken: een handtekening, de OR (ondernemingsraad, works council), een productiestop.',
-        'Een kritiek pad (critical path) is de langste keten van afhankelijk werk van start tot eind. Die bepaalt de einddatum. De methode stamt uit 1957, van DuPont en Remington Rand.\n\nTaken buiten dat pad hebben speling: ze mogen een beetje uitlopen zonder dat het eind verschuift. Dus je houdt het kritieke pad scherp in de gaten en raakt niet in paniek over de rest. Moet het sneller, dan helpt alleen het kritieke pad korter maken. Maak je het te kort, dan wordt een andere keten kritiek.',
-        'Een mijlpaal is een moment, geen activiteit: “gereedheidscheck vastgesteld”, “pilot start”. De belangrijkste soort is een go/no-go: het besluit om door te gaan of uit te rollen (overal in te voeren), of te stoppen.\n\nGoede mijlpalen zijn besluiten of zichtbare resultaten, ongeveer elke drie tot zes weken. Ze geven de stuurgroep (steering group, het vaste besluitoverleg met de sponsor) iets om te checken en het team iets om op te mikken.',
-        'Zet de planning op één A4 als Gantt-chart, genoemd naar Henry Gantt, die zulke schema’s in de jaren 1910 tekende: resultaten als rijen, weken als kolommen, balken voor het werk, mijlpalen als ruitjes, een eigenaar per rij. Leg hem naast de kalender van de klant: stops, vakanties, piekseizoen, stuurgroepdatums.\n\nHang hem op waar het team werkt. Een planning die mensen elke dag zien, wordt gecorrigeerd; een planning in een map wordt vergeten.',
-        'Bekende valkuil: de planning toont alleen taken die het team zelf in de hand heeft, en de trage stappen buiten het team ontbreken, zoals IT-toegang, een leverancier of een vergunning. Juist die blijken vaak het kritieke pad.\n\nOver software verschillen experts: grote tools als MS Project (planningssoftware van Microsoft) rekenen de paden voor je uit, maar een planning aan de muur krijgt meer correcties van de vloer. Scherpe vraag bij elke review: “Wat moet er deze maand gebeuren om de einddatum te halen?”',
+      parts: [
+        {
+          id: 'depend',
+          title: 'Wat waarop wacht',
+          teach: [
+            'Bij een netbeheerder (het bedrijf dat het stroomnet beheert) staan vijf taken op het bord: de nulmeting, de gereedheidscheck ontwerpen, de planners trainen, systeemtoegang regelen en de pilot. Je kunt de check niet testen voordat de planners ermee akkoord zijn. Dat heet een afhankelijkheid (dependency): een afhankelijkheid betekent dat sommig werk pas kan beginnen als ander werk af is.',
+            'Breng ze in kaart door elke eigenaar te vragen: “Wat heb je van een ander nodig voordat je kunt beginnen?” Bij klanten gaan de meeste afhankelijkheden over mensen en besluiten, niet over taken: een handtekening, de ondernemingsraad (de groep werknemers die meebeslist, works council), een productiestop. Zet die net zo goed op het bord.',
+          ],
+          why: [
+            'Een taak die wacht op een andere, kan niet sneller dan die andere. Daarom bepaalt de volgorde hoe snel het geheel kan, niet alleen hoe hard iedereen werkt.',
+            'Alleen de eigenaar van een taak weet wat hij nodig heeft om te beginnen. Vraag je het hem, dan komen ook de afhankelijkheden boven die in geen planning of document staan.',
+          ],
+          simpler: [
+            'Denk aan het eten klaarmaken: de saus kan niet in de pan voordat de ui gesneden is. Elke stap wacht op een andere, en zo’n wacht-relatie is een afhankelijkheid.',
+            'Denk aan een bouwplaats: de loodgieter vraagt de timmerman wanneer de vloer klaar is. Die ene vraag brengt aan het licht dat hij op een vloer wacht die niemand in zijn planning had.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'path',
+          title: 'Het kritieke pad op het bord',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een planningsproject bij een netbeheerder. De nulmeting (A) duurt 3 weken. Dan twee ketens: de gereedheidscheck ontwerpen (B, 4 weken) met daarna de planners trainen (D, 2 weken); en systeemtoegang regelen voor de pilotregio (C, 6 weken). De pilot (E, 6 weken) heeft D en C allebei nodig.\n\nTel elke keten op, van start tot eind. Keten A-B-D-E = 3 + 4 + 2 + 6 = 15 weken. Keten A-C-E = 3 + 6 + 6 = 15 weken. De langste keten bepaalt de einddatum: hier zijn er twee, allebei 15 weken.\n\nJe vraagt IT of de toegangsaanvraag in week 1 kan starten in plaats van na de nulmeting: dan loopt C naast A. De einddatum blijft 15 weken, maar de toegangsketen heeft nu 3 weken speling: zoveel mag hij uitlopen zonder dat het eind verschuift. Vertraging bij IT schuift de einddatum dus niet meer op.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'slack',
+          title: 'Kritiek pad en speling',
+          teach: [
+            'Een kritiek pad (critical path) is de langste keten van afhankelijk werk van start tot eind. Die bepaalt de einddatum. De methode stamt uit 1957, van DuPont en Remington Rand. Taken buiten dat pad hebben speling (slack): ze mogen een beetje uitlopen zonder dat het eind verschuift. Dus je houdt het kritieke pad scherp in de gaten en raakt niet in paniek over de rest.',
+            'Moet het sneller, dan helpt alleen het kritieke pad korter maken. Maak je het te kort, dan wordt een andere keten kritiek. Een bekende valkuil: de planning toont alleen taken die het team zelf in de hand heeft, en de trage stappen buiten het team ontbreken, zoals IT-toegang, een leverancier of een vergunning. Juist die blijken vaak het kritieke pad.',
+          ],
+          why: [
+            'De langste keten bepaalt de einddatum omdat alle andere ketens eerder klaar zijn en dan moeten wachten. Een kortere keten kan dus uitlopen tot hij even lang is als de langste, zonder dat iets verandert.',
+            'Wat je korter maakt buiten het kritieke pad, wint niets: de langste keten blijft de langste. Maak je die korter, dan haalt een tweede keten hem in en bepaalt die het eind.',
+          ],
+          simpler: [
+            'Denk aan een groep wandelaars die samen aankomt. De tijd wordt bepaald door de traagste wandelaar. De anderen kunnen een bakkie doen zonder dat de groep later is: dat is hun speling.',
+            'Denk aan twee rijen bij de kassa. Wie de langste rij kiest, bepaalt wanneer iedereen klaar is. Zet je een extra kassa bij de korte rij, dan win je niets: de langste rij blijft de lange.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'mile',
+          title: 'Mijlpalen en go/no-go',
+          teach: [
+            'Een mijlpaal is een moment, geen activiteit: “gereedheidscheck vastgesteld”, “pilot start”. De belangrijkste soort is een go/no-go: het besluit om door te gaan of uit te rollen (overal in te voeren), of te stoppen.',
+            'Goede mijlpalen zijn besluiten of zichtbare resultaten, ongeveer elke drie tot zes weken. Ze geven de stuurgroep (steering group, het vaste besluitoverleg met de sponsor) iets om te checken en het team iets om op te mikken.',
+          ],
+          why: [
+            'Een moment kun je op één dag afvinken, een activiteit niet: die duurt. Daarom kun je pas van een mijlpaal zeggen “gehaald” of “gemist”, en zie je vooruitgang of achterstand.',
+            'Een stuurgroep komt af en toe bij elkaar. Een mijlpaal elke paar weken geeft haar een vast moment om bij te sturen, terwijl het team niet weken blind werkt.',
+          ],
+          simpler: [
+            'Denk aan een marathon. “Kilometer twintig bereikt” is een mijlpaal: je ziet het bord. “Hardlopen” is de activiteit, die niet voorbij is tot je finisht.',
+            'Denk aan een verbouwing met een inspectie bij elke fase. De inspectie is een moment waarop iemand zegt: doorgaan of aanpassen. Zo’n besluit voorkomt dat je maanden doorbouwt op iets wat niet klopt.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'gantt',
+          title: 'Planning op één A4',
+          teach: [
+            'Zet de planning op één A4 als Gantt-chart, genoemd naar Henry Gantt, die zulke schema’s in de jaren 1910 tekende: resultaten als rijen, weken als kolommen, balken voor het werk, mijlpalen als ruitjes, een eigenaar per rij. Leg hem naast de kalender van de klant: stops, vakanties, piekseizoen, stuurgroepdatums. Hang hem op waar het team werkt.',
+            'Een planning die mensen elke dag zien, wordt gecorrigeerd; een planning in een map wordt vergeten. Over software verschillen experts: grote tools als MS Project (planningssoftware van Microsoft) rekenen de paden voor je uit, maar een planning aan de muur krijgt meer correcties van de vloer. Scherpe vraag bij elke review: “Wat moet er deze maand gebeuren om de einddatum te halen?”',
+          ],
+          why: [
+            'Eén pagina met tijd van links naar rechts laat in één blik zien wat wanneer gebeurt en wat tegelijk loopt. Naast de kalender van de klant zie je meteen wanneer er niemand is.',
+            'Wie een planning ziet, ziet ook wat niet klopt, bijvoorbeeld dat een stop is vergeten. Hoe meer ogen, hoe meer correcties, en alleen een zichtbare planning krijgt die ogen.',
+          ],
+          simpler: [
+            'Denk aan een weekrooster op de koelkast met alle gezinsleden. Je ziet in één blik wie wanneer waar is en waar het botst. Hetzelfde doet een planning op één A4 voor een project.',
+            'Denk aan een bord bij de bushalte: iedereen die langskomt kan zien dat de bus is gewijzigd en het melden. Een rooster in een la ziet niemand.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een planningsproject bij een netbeheerder.\n\nDe nulmeting (A) duurt 3 weken. Dan twee ketens: de gereedheidscheck ontwerpen (B, 4 weken) met daarna de planners trainen (D, 2 weken); en systeemtoegang regelen voor de pilotregio (C, 6 weken), ook voor de pilot. De pilot (E, 6 weken) heeft D en C nodig.\n\nKeten A-B-D-E = 3 + 4 + 2 + 6 = 15 weken. Keten A-C-E = 3 + 6 + 6 = 15 weken. Allebei kritiek.\n\nJe vraagt IT of de toegangsaanvraag in week 1 kan starten in plaats van na de nulmeting: dan loopt C naast A. De einddatum blijft 15 weken, maar de toegangsketen heeft nu 3 weken speling, dus vertraging bij IT schuift het eind niet meer op.',
-      },
       said: 'Wat je hoort in projecten: “Die datum is prima, als IT op tijd levert. Heeft iemand IT eigenlijk al gevraagd?”',
       recall: [
         {
@@ -1107,6 +1187,47 @@ export default {
           ],
           answer: '“Wat heb je van iemand anders nodig voordat je kunt beginnen?”',
           why: 'Een afhankelijkheid is wat je van een ander nodig hebt om te kunnen beginnen. De andere vragen gaan over duur, voortgang en bezetting; die helpen bij andere delen van de planning.',
+        },
+        {
+          q: 'Je maakt een Gantt-chart voor de klant. Wat zet je erop? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Resultaten als rijen, met een eigenaar per rij',
+            'Mijlpalen als ruitjes',
+            'De weken als kolommen',
+            'Het budget per taak in euro’s en de kans dat het misgaat',
+            'Balken voor het werk',
+          ],
+          answers: [
+            'Resultaten als rijen, met een eigenaar per rij',
+            'Mijlpalen als ruitjes',
+            'De weken als kolommen',
+            'Balken voor het werk',
+          ],
+          why: 'Een Gantt-chart toont tijd van links naar rechts: rijen met een eigenaar, weken, balken en ruitjes voor mijlpalen. Budget en kans horen op andere lijsten, anders raakt de A4 vol.',
+        },
+        {
+          q: 'Koppel elke situatie aan wat er met de einddatum gebeurt.',
+          kind: 'match',
+          pairs: [
+            [
+              'Een taak op het kritieke pad loopt een week uit',
+              'De einddatum schuift een week op',
+            ],
+            [
+              'Een taak met drie weken speling loopt een week uit',
+              'De einddatum blijft gelijk',
+            ],
+            [
+              'Twee ketens zijn even lang',
+              'Allebei zijn ze kritiek',
+            ],
+            [
+              'Je maakt de kritieke keten te kort',
+              'Een andere keten wordt kritiek',
+            ],
+          ],
+          why: 'Alleen de langste keten bepaalt het eind, en uitloop binnen de speling verandert niets. Maak je de langste keten korter dan de nummer twee, dan neemt de nummer twee het over.',
         },
       ],
       situation: {
@@ -1176,17 +1297,105 @@ export default {
           why: 'De oplossing is onbekend, dus korte rondes; de plantmanager wil zekerheid, dus mijlpalen en een einddatum: hybride. Waterval ontwerpt met kennis die je nog niet hebt; puur agile geeft de plantmanager geen datum, en een pilot vóór de planning stelt de datum juist uit.',
         },
       ],
-      teach: [
-        'Waterval (waterfall): fases op volgorde, analyseren, ontwerpen, bouwen, invoeren, met een vaste scope (wat het project omvat). Dat past bij werk dat voorspelbaar is en later moeilijk te veranderen, zoals een nieuw MS-station (middenspanningsstation in de wijk) plaatsen of een productielijn verhuizen.\n\nJe plant één keer in detail en stuurt op afwijkingen. Elke fase wordt afgetekend voordat de volgende begint.',
-        'Agile: werken in korte rondes die elk eindigen met iets werkends waar gebruikers op reageren. De scope beweegt mee met wat je leert. Het woord komt uit het Agile Manifesto, in 2001 geschreven door zeventien softwareontwikkelaars.\n\nDat past bij werk waar de oplossing onduidelijk is en de reactie van gebruikers telt, zoals een nieuw planningsoverleg of een nieuw dashboard (een scherm met kerncijfers) voor ploegleiders.',
-        'Scrum is de bekendste agile methode. De rondes heten sprints: een vaste periode van hooguit een maand, vaak twee weken. Elke sprint begint met een korte planning en eindigt met een review, waarin gebruikers het resultaat zien, en een terugblik op hoe het team werkte (retrospective).\n\nIn een fabriek heb je de volledige methode zelden nodig. De kern is genoeg: korte rondes, aan het eind iets echts, en feedback van de vloer.',
-        'De meeste verbeterprojecten zijn hybride: vaste mijlpalen (milestones), budget en einddatum voor de stuurgroep, en korte rondes daarbinnen. De stuurgroep ziet “pilot live in week 10”; het team werkt daar in rondes van twee weken naartoe.\n\nEen pilot is een kleine, afgebakende proef op één plek, met een einddatum en een weg terug. Experts twijfelen of pilots veel bewijzen: een pilot met extra aandacht scoort vaak beter dan de uitrol straks.',
-        'De mensenkant: verkoop geen jargon. Een plantmanager die “scrum” hoort, denkt misschien aan software en chaos. Zeg: “We werken in rondes van twee weken, en elke ronde zie je iets werken op de vloer.”\n\nWeerstand: “De directie wil een volledig plan.” Geef ze de mijlpalenplanning; de rondes zijn hoe het team er komt. Twijfel je welke aanpak past, vraag dan: “Hoe zeker zijn we van hoe de oplossing eruitziet?”',
+      parts: [
+        {
+          id: 'plan',
+          title: 'Werk dat vooraf vastligt',
+          teach: [
+            'Een netbeheerder vervangt een MS-station (middenspanningsstation): het gebouwtje in de wijk dat het hogere spanningsnet omzet naar de spanning voor huizen. Het ontwerp ligt vast en wijzigen na de bouw is duur. Zo’n klus pak je aan met waterval (waterfall): fases op volgorde, analyseren, ontwerpen, bouwen, invoeren, met een vaste scope, wat het project omvat.',
+            'Je plant één keer in detail en stuurt op afwijkingen. Elke fase wordt afgetekend voordat de volgende begint. Dat past bij werk dat voorspelbaar is en later moeilijk te veranderen, zoals ook een productielijn verhuizen.',
+          ],
+          why: [
+            'Als de uitkomst vooraf vaststaat, kost een plan vooraf weinig en spaart het veel. Wijzigen achteraf is duur omdat al gebouwd werk weer moet worden aangepast.',
+            'Elke fase bouwt op de vorige. Een fout in het ontwerp die pas bij de bouw opduikt, kost veel. Daarom tekent iemand elke fase af voordat de volgende begint.',
+          ],
+          simpler: [
+            'Denk aan een huis bouwen met een vaste tekening. Het fundament leg je pas als het ontwerp af is, want een muur verplaatsen na het metselen kost veel.',
+            'Denk aan een bruiloft: de zaal, de gasten en het menu staan vast. Elke stap wordt afgevinkt voor de volgende begint, want halverwege van zaal wisselen kan niet meer.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'rounds',
+          title: 'Werken in korte rondes',
+          teach: [
+            'Een team bouwt een nieuw dashboard (een scherm met kerncijfers) voor ploegleiders, maar niemand weet precies welke cijfers ze willen zien. Dan werk je agile: in korte rondes die elk eindigen met iets werkends waar gebruikers op reageren. De scope beweegt mee met wat je leert. Dat past bij werk waar de oplossing onduidelijk is en de reactie van gebruikers telt.',
+            'Scrum is de bekendste agile methode. De rondes heten sprints: een vaste periode van hooguit een maand, vaak twee weken. Elke sprint begint met een korte planning en eindigt met een review, waarin gebruikers het resultaat zien, en een terugblik op hoe het team werkte (retrospective). In een fabriek is de kern genoeg: korte rondes, aan het eind iets echts, en feedback van de vloer.',
+          ],
+          why: [
+            'Je weet pas wat gebruikers willen als ze iets zien. Korte rondes laten ze vroeg reageren, dus een verkeerde richting kost weken in plaats van maanden.',
+            'Elke sprint sluit af met een terugblik, dus het team leert van de eigen werkwijze terwijl het project nog loopt. Dat levert meer op dan een evaluatie achteraf.',
+          ],
+          simpler: [
+            'Denk aan een kok die een nieuw gerecht bedenkt: hij laat de gasten telkens een klein bordje proeven en past het aan. Een volledig menu vooraf zou gokken zijn geweest.',
+            'Denk aan een voetbaltraining in korte oefeningen: na elke oefening kijkt de trainer wat goed ging en past de volgende aan. Het team verbetert tijdens het seizoen, niet pas na afloop.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'hybrid',
+          title: 'Vast kader, rondes erbinnen',
+          teach: [
+            'De meeste verbeterprojecten zijn hybride: vaste mijlpalen (milestones), budget en einddatum voor de stuurgroep, en korte rondes daarbinnen. De stuurgroep, het vaste overleg met de sponsor, ziet “pilot live in week 10”; het team werkt daar in rondes van twee weken naartoe.',
+          ],
+          why: [
+            'Een directie moet kunnen plannen en budget bewaken, dus ze wil vaste punten. Het team kan niet alles vooraf weten, dus het heeft ruimte nodig om te leren. Mijlpalen en rondes geven allebei wat ze nodig hebben.',
+          ],
+          simpler: [
+            'Denk aan een reis met een vaste aankomsttijd. De aankomst staat vast, maar onderweg kies je elke dag opnieuw de route. De planner thuis ziet de aankomsttijd, de reiziger de dagroute.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een netbeheerder leid je een project om een gereedheidscheck (controle dat vergunningen, materiaal en ploeg geregeld zijn) in te voeren voordat klussen in de weekplanning komen. Niemand weet precies welke checks ertoe doen.\n\nPlanning voor de stuurgroep: nulmeting klaar week 4, pilot live week 8, go/no-go voor uitrol (het besluit om door te gaan of te stoppen) week 16. Daarbinnen: rondes van twee weken.\n\nRonde 1: een papieren checklist met vijf checks, gebruikt door twee planners. Review: “check 4 kost te veel tijd en valt nooit af”, dus die gaat eruit. Ronde 2: de schakelplancheck erbij waar het bedrijfsvoeringscentrum (de meldkamer die het net op afstand bedient) om vroeg.\n\nIn week 8 is de checklist op 60 echte klussen getest, en de planners hebben hem mee vormgegeven, dus ze verdedigen hem.',
+          },
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'pilot',
+          title: 'Een pilot als proef',
+          teach: [
+            'Een pilot is een kleine, afgebakende proef op één plek, met een einddatum en een weg terug. Bij de netbeheerder is dat bijvoorbeeld één regio die zes weken met de nieuwe checklist werkt.',
+            'Experts twijfelen of pilots veel bewijzen: een pilot met extra aandacht scoort vaak beter dan de uitrol straks. Zet daarom in de pilot dezelfde mensen en omstandigheden als later, of zeg erbij dat de uitkomst waarschijnlijk te mooi is.',
+          ],
+          why: [
+            'Een klein, afgebakend begin houdt de schade van een fout klein, en een weg terug maakt stoppen mogelijk. Zo leer je voordat je alles ervoor inricht.',
+            'Een pilotteam krijgt vaak extra begeleiding en is gemotiveerd. Daardoor presteert het beter dan de gewone organisatie straks, en lijkt de uitkomst mooier dan hij in de uitrol zal zijn.',
+          ],
+          simpler: [
+            'Denk aan een proefrit in een auto: kort, op een gekozen route, en je kunt terugkeren. Je huurt hem niet voor een jaar, je voelt eerst even.',
+            'Denk aan een proefles bij een sportschool waar de trainer extra zijn best doet. Je vindt het geweldig, maar de gewone les is minder persoonlijk.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'choose',
+          title: 'Kiezen en verkopen',
+          teach: [
+            'Twijfel je of een project in fases of in rondes moet? Vraag: “Hoe zeker zijn we van hoe de oplossing eruitziet?” Is die zeker, dan plan je vooraf. Is die onzeker, dan leer je in rondes.',
+            'De mensenkant: verkoop geen jargon. Een plantmanager die “scrum” hoort, denkt misschien aan software en chaos. Zeg: “We werken in rondes van twee weken, en elke ronde zie je iets werken op de vloer.” Wil de directie een volledig plan, geef dan de mijlpalenplanning; de rondes zijn hoe het team erheen werkt.',
+          ],
+          why: [
+            'Hoe minder je weet over de oplossing, hoe minder een plan vooraf waard is, want je moet het later toch omgooien. Zekerheid over de oplossing is dus de graadmeter.',
+            'Een woord als scrum roept het beeld op van het vakgebied waar het vandaan komt. Een beschrijving van wat je gaat zien past bij het werk van de luisteraar en maakt de werkwijze vanzelf begrijpelijk.',
+          ],
+          simpler: [
+            'Denk aan een reis: weet je precies waar je heen gaat, dan plan je elke stap. Weet je het niet, dan kies je een richting en kijk je steeds waar je uitkomt.',
+            'Denk aan een recept uitleggen aan iemand die niet kookt: zeg niet “julienne”, zeg “in dunne reepjes snijden”. Dan snapt hij het meteen.',
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een netbeheerder leid je een project om een gereedheidscheck (controle dat vergunningen, materiaal en ploeg geregeld zijn) in te voeren voordat klussen in de weekplanning komen. Niemand weet precies welke checks ertoe doen.\n\nPlanning voor de stuurgroep: nulmeting klaar week 4, pilot live week 8, go/no-go voor uitrol week 16. Daarbinnen: rondes van twee weken.\n\nRonde 1: een papieren checklist met vijf checks, gebruikt door twee planners. Review: “check 4 kost te veel tijd en valt nooit af”, dus die gaat eruit. Ronde 2: de schakelplancheck erbij waar het bedrijfsvoeringscentrum om vroeg.\n\nIn week 8 is de checklist op 60 echte klussen getest, en de planners hebben hem mee vormgegeven, dus ze verdedigen hem.',
-      },
       said: 'Wat je hoort in projecten: “Agile? We zijn geen softwarebedrijf. We hebben gewoon een planning met datums nodig.”',
       recall: [
         {
@@ -1234,6 +1443,45 @@ export default {
           answer: '“Hoe zeker zijn we van hoe de oplossing eruitziet?”',
           close: '“Wat verwacht de sponsor van de aanpak?”',
           why: 'De zekerheid over de oplossing bepaalt of vooraf plannen werkt of dat je moet leren in rondes. De verwachting van de sponsor bepaalt hoe je rapporteert (mijlpalen), maar niet of fases of rondes werken; die vraag wint als de keuze al vastligt en het nog gaat om hoe je de aanpak verkoopt.',
+        },
+        {
+          q: 'Een collega beschrijft wat een pilot is. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het is een kleine proef op één plek',
+            'Het is de eerste uitrol, zonder weg terug',
+            'Het heeft een einddatum',
+            'Het heeft een weg terug als het niet werkt',
+          ],
+          answers: [
+            'Het is een kleine proef op één plek',
+            'Het heeft een einddatum',
+            'Het heeft een weg terug als het niet werkt',
+          ],
+          why: 'Een pilot is klein, afgebakend en heeft een einddatum en een weg terug. Een uitrol zonder weg terug is geen proef meer.',
+        },
+        {
+          q: 'Koppel elke situatie aan de werkwijze die het best past.',
+          kind: 'match',
+          pairs: [
+            [
+              'Een MS-station vervangen volgens een vast ontwerp',
+              'Waterval',
+            ],
+            [
+              'Een dashboard voor ploegleiders waarvan de cijfers nog onbekend zijn',
+              'Agile in korte rondes',
+            ],
+            [
+              'Een vaste einddatum voor de stuurgroep en een open oplossing',
+              'Hybride',
+            ],
+            [
+              'Eerst proberen op één lijn, met een weg terug',
+              'Pilot',
+            ],
+          ],
+          why: 'Vaste en voorspelbare dingen passen bij waterval, een open oplossing bij rondes. Hybride combineert een vaste datum met rondes, een pilot is een kleine proef met een uitweg.',
         },
       ],
       situation: {
@@ -1303,19 +1551,111 @@ export default {
           why: 'D begint pas als beide voorgangers klaar zijn, dus bij het grootste vroegste einde: 7. Daar komt de duur van D bij: 7 + 2 = 9.',
         },
       ],
-      teach: [
-        'Een netwerkplanning (network diagram) zet elke activiteit als blokje neer, met pijlen voor de afhankelijkheden. De gewoonste relatie is einde-begin (finish-to-start): B begint als A af is. Er zijn ook begin-begin en einde-einde, en soms een wachttijd ertussen (lag), zoals drie dagen uitharden van beton.\n\nMet zo’n netwerk reken je het kritieke pad uit, in plaats van het te raden.',
-        'De heenrekening (forward pass) gaat van links naar rechts. De vroegste start van de eerste activiteit is 0; vroegste einde is vroegste start plus duur. Heeft een activiteit meer voorgangers, dan neemt ze het grootste vroegste einde ervan.\n\nHet vroegste einde van de laatste activiteit is de kortst mogelijke projectduur. Rekenen in hele weken vanaf 0 houdt het simpel: “eind 7” betekent na 7 weken werk.',
-        'De terugrekening (backward pass) gaat van rechts naar links. Het laatste einde van de laatste activiteit is de projectduur; laatste start is laatste einde min duur. Bij meer opvolgers neem je de kleinste laatste start.\n\nDe totale speling (total float) is laatste start min vroegste start: zoveel mag een activiteit uitlopen zonder dat de einddatum schuift. Activiteiten met totale speling 0 vormen het kritieke pad.',
-        'Vrije speling (free float) is strenger: zoveel mag een activiteit uitlopen zonder dat de volgende activiteit later kan beginnen. Totale speling wordt vaak gedeeld door een hele keten; gebruikt de eerste taak hem op, dan heeft de rest niets meer.\n\nDaarom zeg je tegen een eigenaar niet “je hebt drie weken speling” als die drie weken ook van de taak na hem zijn.',
-        'In de praktijk rekent software als MS Project dit voor je uit. Jouw werk is controleren of de logica klopt: taken zonder voorganger of opvolger (bungelende taken), vaste datums die de logica overschrijven, en vergeten stappen buiten het team.\n\nExperts verschillen over hoeveel detail zinvol is: honderden taken geven schijnprecisie. Scherpe vraag aan de planner: “Welke drie taken buiten het kritieke pad hebben de minste speling?”',
+      parts: [
+        {
+          id: 'diagram',
+          title: 'Het netwerk tekenen',
+          teach: [
+            'Een metaalbewerker zet drie machines samen in een cel, een groepje machines waar een order in één stroom doorheen gaat. Zo’n klus teken je als netwerkplanning (network diagram): elke activiteit een blokje, met pijlen voor de afhankelijkheden.',
+            'De gewoonste relatie is einde-begin (finish-to-start): B begint als A af is. Er zijn ook begin-begin (B begint als A begint) en einde-einde (B kan pas klaar zijn als A klaar is), en soms een wachttijd ertussen (lag), zoals drie dagen uitharden van beton. Met zo’n netwerk reken je het kritieke pad uit, in plaats van het te raden.',
+          ],
+          why: [
+            'Pijlen leggen de volgorde vast die anders in hoofden zit. Zo kun je geen taak vergeten die op een andere wacht, en reken je de gevolgen van een vertraging na.',
+            'Niet elk werk hangt op dezelfde manier aan ander werk: soms mag het gelijk starten, soms moet je op de natuur wachten, zoals bij beton. Met de juiste relatie rekent het netwerk de echte volgorde uit.',
+          ],
+          simpler: [
+            'Denk aan een stappenplan voor een driegangendiner, met pijlen naar wat klaar moet zijn voor het volgende. Je ziet in één blik wat waarop wacht.',
+            'Denk aan verf op een muur: je moet wachten tot de laag droog is, ook al staan de kwasten klaar. Zo’n wachttijd tussen twee klussen schrijf je expliciet op.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'forward',
+          title: 'Heenrekening: hoe vroeg kan het?',
+          teach: [
+            'De heenrekening (forward pass) gaat van links naar rechts. De vroegste start van de eerste activiteit is 0; het vroegste einde is de vroegste start plus de duur. Heeft een activiteit meer voorgangers, dan neemt ze het grootste vroegste einde ervan, want ze kan pas beginnen als de laatste klaar is.',
+            'Het vroegste einde van de laatste activiteit is de kortst mogelijke projectduur. Rekenen in hele weken vanaf 0 houdt het simpel: “eind 7” betekent na 7 weken werk.',
+          ],
+          why: [
+            'Een activiteit met meer voorgangers wacht op de traagste. Daarom telt het grootste einde, niet het gemiddelde: de snelste voorganger helpt niet als de andere nog bezig is.',
+            'Je telt de duren langs elke route op. De langste route is de kortst mogelijke tijd voor het hele project, want niets kan sneller dan zijn afhankelijkheden toelaten.',
+          ],
+          simpler: [
+            'Denk aan een taart die pas op tafel komt als zowel de bodem als de room klaar is. Is de bodem na een half uur klaar maar de room pas na een uur, dan staat de taart er na een uur.',
+            'Denk aan een groepsreis met meerdere auto’s: de groep kan pas verder als de laatste auto er is. De totale reistijd is die van de traagste route.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
+        {
+          id: 'backward',
+          title: 'Terugrekening en totale speling',
+          teach: [
+            'De terugrekening (backward pass) gaat van rechts naar links. Het laatste einde van de laatste activiteit is de projectduur; de laatste start is het laatste einde min de duur. Heeft een activiteit meer opvolgers, dan neem je de kleinste laatste start.',
+            'De totale speling (total float) is de laatste start min de vroegste start: zoveel mag een activiteit uitlopen zonder dat de einddatum schuift. Activiteiten met totale speling 0 vormen het kritieke pad.',
+          ],
+          why: [
+            'Van achter naar voren vraag je: wanneer moet dit uiterlijk klaar zijn, zodat de opvolgers nog op tijd starten? De strengste opvolger bepaalt de grens, dus de kleinste laatste start telt.',
+            'Het verschil tussen eerste en laatste moment is de ruimte die je hebt. Is die nul, dan kan er geen dag vertraging bij zonder dat het eind opschuift: dat is precies wat kritiek betekent.',
+          ],
+          simpler: [
+            'Denk aan een vlucht die op een vaste tijd vertrekt. Je rekent terug: wanneer moet ik op het station zijn, wanneer van huis? De laatste tijd waarop je nog kunt vertrekken is de laatste start.',
+            'Denk aan een trein: kun je een kwartier eerder op het perron zijn dan nodig, dan heb je een kwartier speling. Sta je er precies op tijd, dan heb je niets meer over.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een metaalbewerker zet drie machines bij elkaar in een cel. Activiteiten: A celontwerp, 2 weken; B machines verplaatsen, 3 weken, na A; C operators trainen, 2 weken, na A; D proefproductie, 1 week, na B en C.\n\nHeenrekening: A van 0 tot 2, B van 2 tot 5, C van 2 tot 4; D begint op 5 en eindigt op 6.',
+            ask: 'Wat geeft de terugrekening, wat is de totale speling van C, en wat is het kritieke pad?',
+            reveal: 'Terug vanaf 6: D laatste start 5. B laatste einde 5, laatste start 2. C laatste einde 5, laatste start 3. A laatste einde 2, laatste start 0.\n\nTotale speling van C = 3 − 2 = 1 week; de vrije speling is ook 1, want D begint pas op 5. Het kritieke pad is A-B-D, 6 weken. De trainer mag dus een week uitlopen, de verhuizers niet.',
+          },
+          ask: [
+            'r0',
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'free',
+          title: 'Vrije en gedeelde speling',
+          teach: [
+            'Vrije speling (free float) is strenger: zoveel mag een activiteit uitlopen zonder dat de volgende activiteit later kan beginnen. Totale speling wordt vaak gedeeld door een hele keten; gebruikt de eerste taak hem op, dan heeft de rest niets meer.',
+            'Daarom zeg je tegen een eigenaar niet “je hebt drie weken speling” als die drie weken ook van de taak na hem zijn.',
+          ],
+          why: [
+            'Totale speling meet de ruimte tot de einddatum, vrije speling de ruimte tot de buurman. Taken in een keten hebben dezelfde ruimte tot het eind, en wie die gebruikt, laat minder over.',
+            'Wie hoort dat hij speling heeft, plant minder zorgvuldig. Een collega verderop in de keten heeft dezelfde weken nodig, en dan heeft de keten opeens geen ruimte meer.',
+          ],
+          simpler: [
+            'Denk aan twee collega’s die één pot reservegeld delen. Pakt de eerste ervan, dan heeft de tweede minder. Zo delen taken in een keten één pot speling.',
+            'Denk aan een parkeerplek voor twee auto’s: parkeert de eerste breed, dan past de tweede niet. Wie speling gebruikt, haalt ruimte weg bij de volgende.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'check',
+          title: 'De software controleren',
+          teach: [
+            'In de praktijk rekent software als MS Project (planningssoftware van Microsoft) dit voor je uit. Jouw werk is controleren of de logica klopt: taken zonder voorganger of opvolger (bungelende taken), vaste datums die de logica overschrijven, en vergeten stappen buiten het team.',
+            'Experts verschillen over hoeveel detail zinvol is: honderden taken geven schijnprecisie. Scherpe vraag aan de planner: “Welke drie taken buiten het kritieke pad hebben de minste speling?”',
+          ],
+          why: [
+            'Software rekent alleen met wat je invoert. Een taak zonder pijl of met een vaste datum levert een mooi pad op dat niet klopt, en daar waarschuwt het programma niet voor.',
+            'Hoe meer taken, hoe meer plekken waar iets kan ontbreken en hoe minder iemand het geheel overziet. Taken die bijna kritiek zijn, schuiven bij een kleine vertraging zo mee in het pad.',
+          ],
+          simpler: [
+            'Denk aan een routeplanner: hij rekent nauwkeurig, maar voer je een verkeerde plaats in, dan brengt hij je precies naar de verkeerde plek. De som klopt, de invoer niet.',
+            'Denk aan een stapel borden op een dienblad: niet alleen het bovenste dreigt te vallen, ook de borden net eronder staan bijna op de rand.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een metaalbewerker zet drie machines bij elkaar in een cel (een groepje machines, zodat een order er in één stroom doorheen gaat). Activiteiten: A celontwerp, 2 weken; B machines verplaatsen, 3 weken, na A; C operators trainen, 2 weken, na A; D proefproductie, 1 week, na B en C.\n\nHeenrekening: A van 0 tot 2, B van 2 tot 5, C van 2 tot 4; D begint op 5 en eindigt op 6.',
-        ask: 'Wat geeft de terugrekening, wat is de totale speling van C, en wat is het kritieke pad?',
-        reveal: 'Terug vanaf 6: D laatste start 5. B laatste einde 5, laatste start 2. C laatste einde 5, laatste start 3. A laatste einde 2, laatste start 0.\n\nTotale speling van C = 3 − 2 = 1 week; de vrije speling is ook 1, want D begint pas op 5. Het kritieke pad is A-B-D, 6 weken. De trainer mag dus een week uitlopen, de verhuizers niet.',
-      },
       said: 'Wat je hoort in projecten: “Volgens MS Project hebben we nog twee weken speling. Welke taak eigenlijk?”',
       recall: [
         {
@@ -1358,6 +1698,57 @@ export default {
           ],
           answer: 'Of er taken zonder voorganger of opvolger en vaste datums in zitten',
           why: 'De software rekent het pad uit; jouw werk is de logica controleren. Taken zonder voorganger of opvolger en vaste datums die de logica overschrijven geven een kritiek pad dat er mooi uitziet maar niet klopt. Driepuntsschattingen en eigenaren maken de planning beter, maar een fout in de logica blijft dan staan.',
+        },
+        {
+          q: 'Koppel elke relatie tussen twee activiteiten aan wat ze betekent.',
+          kind: 'match',
+          pairs: [
+            [
+              'Einde-begin',
+              'B begint als A af is',
+            ],
+            [
+              'Begin-begin',
+              'B begint als A begint',
+            ],
+            [
+              'Einde-einde',
+              'B kan pas klaar zijn als A klaar is',
+            ],
+            [
+              'Wachttijd (lag)',
+              'Tussen A en B moet eerst tijd verstrijken, zoals beton dat uithardt',
+            ],
+          ],
+          why: 'Einde-begin is de gewone volgorde. Bij begin-begin lopen twee taken samen op, bij einde-einde kan de tweede niet eerder af. Een wachttijd is tijd waarin niemand werkt, zoals bij uitharden.',
+        },
+        {
+          q: 'In een netwerk heeft activiteit C een totale speling van 3 weken. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'C mag 3 weken uitlopen zonder dat de einddatum schuift',
+            'C ligt op het kritieke pad',
+            'De laatste start van C ligt 3 weken na de vroegste start',
+            'Activiteiten met totale speling 0 liggen op het kritieke pad, C niet',
+            'De vroegste start van C is gelijk aan de laatste start',
+          ],
+          answers: [
+            'C mag 3 weken uitlopen zonder dat de einddatum schuift',
+            'De laatste start van C ligt 3 weken na de vroegste start',
+            'Activiteiten met totale speling 0 liggen op het kritieke pad, C niet',
+          ],
+          why: 'Totale speling is laatste start min vroegste start, dus 3 weken ruimte voordat het eind schuift. Alleen speling 0 betekent kritiek; C heeft ruimte, dus ligt er niet op en start niet op één moment.',
+        },
+        {
+          q: 'Activiteit E heeft twee voorgangers: F is op zijn vroegst na 6 weken klaar en G na 8 weken. E duurt 3 weken. Wanneer is E op zijn vroegst klaar?',
+          options: [
+            'Na 9 weken',
+            'Na 11 weken',
+            'Na 14 weken',
+            'Na 17 weken',
+          ],
+          answer: 'Na 11 weken',
+          why: 'E begint pas als de laatste voorganger klaar is, na 8 weken, en duurt dan 3 weken: 11. Na 9 weken tel je de kortste voorganger mee, na 14 weken beide voorgangers bij elkaar.',
         },
       ],
       situation: {
@@ -1423,19 +1814,93 @@ export default {
           why: 'Overlappen heet fast-tracking en kost vooral risico: verandert de machine nog, dan moet je de training deels overdoen. Extra geld hoort bij crashing.',
         },
       ],
-      teach: [
-        'Moet het project eerder klaar, dan heb je twee klassieke knoppen, allebei alleen zinvol op het kritieke pad. Crashing: extra mensen, overwerk of geld inzetten om een activiteit korter te maken. Fast-tracking: activiteiten die na elkaar gepland stonden deels tegelijk doen.\n\nCrashing kost vooral geld. Fast-tracking kost vooral risico, want je begint aan iets voordat de input definitief is.',
-        'Bij crashing kies je de activiteit die per gewonnen week het minst kost, en je let op het moment dat een andere keten kritiek wordt. Daarna moet je op twee ketens tegelijk winnen, dus wordt elke week duurder.\n\nDe wet van Brooks (Fred Brooks, The Mythical Man-Month, 1975) waarschuwt: mensen toevoegen aan een softwareproject dat achterloopt, maakt het later, door inwerken en afstemmen. Hij schreef het over software, maar velen zien hetzelfde effect bij ander kenniswerk.',
-        'Fast-tracking in een fabriek: de operators al trainen terwijl de laatste aanpassingen aan de machine nog lopen, of een onderdeel bestellen voordat de tekening helemaal vastligt. Het werkt als de kans op wijziging klein is.\n\nVraag daarom altijd: “Wat moet er opnieuw als de input nog verandert, en wat kost dat?” Is het antwoord “bijna alles”, dan is overlappen een gok.',
-        'De basisplanning (schedule baseline) is de goedgekeurde planning waartegen je afwijkingen meet. Je verschuift haar niet bij elke tegenvaller; je laat het verschil zien en past haar alleen aan na een besluit, zoals een goedgekeurde wijziging.\n\nEen mijlpaaltrendanalyse (milestone trend analysis) maakt het verloop zichtbaar: per rapportagedatum zet je de verwachte datum van elke mijlpaal uit. Een lijn die steeds stijgt, is een vroeg alarm, ook als niemand “rood” meldt.',
-        'Experts verschillen over versnellen. Sommigen zeggen: liever eerlijk de datum verschuiven dan een uitgeput team. Anderen: een vaste datum, zoals een productiestop of het seizoen, rechtvaardigt veel.\n\nDe derde knop vergeten mensen: scope verkleinen. Scherpe vraag aan de sponsor: “Wat is belangrijker: de datum, de volledige scope of het budget? Twee kunnen we vasthouden.”',
+      parts: [
+        {
+          id: 'two',
+          title: 'Twee manieren om te versnellen',
+          teach: [
+            'De voorbereiding van een verhuizing van een verpakkingslijn duurt 20 weken, maar de zomerstop begint al over 17. Je moet drie weken winnen. Je hebt dan twee klassieke knoppen, allebei alleen zinvol op het kritieke pad. Crashing: extra mensen, overwerk of geld inzetten om een activiteit korter te maken. Fast-tracking: activiteiten die na elkaar gepland stonden deels tegelijk doen.',
+            'Crashing kost vooral geld. Fast-tracking kost vooral risico, want je begint aan iets voordat de input definitief is. Bijvoorbeeld de operators al trainen terwijl de laatste aanpassingen aan de machine nog lopen, of een onderdeel bestellen voordat de tekening vastligt. Vraag daarom altijd: “Wat moet er opnieuw als de input nog verandert, en wat kost dat?”',
+          ],
+          why: [
+            'Winst op het kritieke pad kan op twee manieren: sneller werken of eerder beginnen. Sneller werken kost mensen en geld; eerder beginnen kost zekerheid, omdat je bouwt op iets wat nog kan veranderen.',
+            'Verandert de input nadat je begon, dan is het werk dat erop gebouwd is voor niets en moet het opnieuw. Hoe waarschijnlijker een wijziging, hoe groter de kans dat de winst verdwijnt.',
+          ],
+          simpler: [
+            'Denk aan een verhuizing die je wilt versnellen. Je kunt extra mensen inhuren, dat kost geld. Of je sjouwt al dozen terwijl je nog niet weet welke meubels mee mogen, dat kost risico op dubbel werk.',
+            'Denk aan schilderen voordat het stucwerk droog is: het kan, maar scheurt het stucwerk, dan doe je alles opnieuw. Eerder beginnen werkt alleen als de ondergrond niet meer verandert.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'cheapest',
+          title: 'De goedkoopste week kiezen',
+          teach: [
+            'Bij crashing kies je de activiteit die per gewonnen week het minst kost, en je let op het moment dat een andere keten kritiek wordt. Daarna moet je op twee ketens tegelijk winnen, dus wordt elke week duurder.',
+            'De wet van Brooks (Fred Brooks, The Mythical Man-Month, 1975) waarschuwt: mensen toevoegen aan een softwareproject dat achterloopt, maakt het later, door inwerken en afstemmen. Hij schreef het over software, maar velen zien hetzelfde effect bij ander kenniswerk.',
+          ],
+          why: [
+            'Winst op het kritieke pad maakt andere ketens relatief langer. Zodra een tweede keten even lang wordt, helpt korter maken van één keten niet meer: beide moeten korter.',
+            'Een nieuwe collega moet eerst leren hoe het werk loopt en vraagt aandacht van de mensen die al bezig zijn. Dat kost tijd voordat hij iets oplevert, en meer mensen betekent meer afstemming.',
+          ],
+          simpler: [
+            'Denk aan twee wegen naar dezelfde stad. Maak je de ene sneller, dan wordt de andere de langste route. Je wint pas verder als je allebei verkort.',
+            'Denk aan een restaurantkeuken die achterloopt. Haal je er een extra kok bij die het menu niet kent, dan kosten de eerste uren juist tijd: hij moet leren waar alles staat en loopt in de weg.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een levensmiddelenfabriek verhuist een verpakkingslijn tijdens de zomerstop. Alle voorbereiding (tekeningen, bestellen, voormontage) moet klaar zijn als de stop begint, over 17 weken, maar het kritieke pad van die voorbereiding is 20 weken. Een parallelle keten, de elektra, heeft 2 weken speling.\n\nOpties: de installatieploeg uitbreiden, 2 weken winst voor € 12.000; een extra trainer, 1 week winst voor € 3.000; de transportband bestellen vóór de laatste tekeningrevisie, 2 weken winst zonder extra geld, maar bij een wijziging moet de band worden aangepast.',
+            ask: 'Welke combinatie haalt 3 weken, en waar let je op?',
+            reveal: 'Eerst de goedkoopste week: de trainer, 1 week voor € 3.000. Dan nog 2 weken: de installatieploeg (€ 12.000) of vooruit bestellen (geen geld, wel risico).\n\nLet op de elektra: die keten duurt 20 − 2 = 18 weken. Is het kritieke pad 17 weken, dan wordt de elektra met 18 weken het nieuwe kritieke pad, dus ook die moet een week korter. Vraag de engineer hoe groot de kans op een tekeningwijziging is voordat je vooruit bestelt.',
+          },
+          ask: [
+            'r1',
+            'r2',
+            'r6',
+          ],
+        },
+        {
+          id: 'baseline',
+          title: 'De planning bewaken',
+          teach: [
+            'De basisplanning (schedule baseline) is de goedgekeurde planning waartegen je afwijkingen meet. Je verschuift haar niet bij elke tegenvaller; je laat het verschil zien en past haar alleen aan na een besluit, zoals een goedgekeurde wijziging.',
+            'Een mijlpaaltrendanalyse (milestone trend analysis) maakt het verloop zichtbaar: per rapportagedatum zet je de verwachte datum van elke mijlpaal uit. Een lijn die steeds stijgt, is een vroeg alarm, ook als niemand “rood” meldt.',
+          ],
+          why: [
+            'Zonder vast referentiepunt kun je vertraging wegplannen: schuif je de planning elke keer mee, dan lijkt alles op schema. De basisplanning laat zien hoeveel het echt is geschoven.',
+            'Een afwijking van een week lijkt klein, maar vier keer achter elkaar wijst op een oorzaak die niet verdwijnt. De trend toont zo’n patroon, een losse rapportage niet.',
+          ],
+          simpler: [
+            'Denk aan een routeplanner die steeds een latere aankomsttijd toont terwijl jij “nog goed” zegt. Je ziet het pas als je de eerste voorspelling bewaart en met elke nieuwe vergelijkt.',
+            'Denk aan een weegschaal waar elke week een kilo bij komt. Eén week is ruis; een lijn die elke week stijgt, vertelt je dat er iets structureels speelt.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'scope',
+          title: 'De derde knop',
+          teach: [
+            'Experts verschillen over versnellen. Sommigen zeggen: liever eerlijk de datum verschuiven dan een uitgeput team. Anderen: een vaste datum, zoals een productiestop of het seizoen, rechtvaardigt veel.',
+            'De derde knop vergeten mensen: scope verkleinen. Scherpe vraag aan de sponsor: “Wat is belangrijker: de datum, de volledige scope of het budget? Twee kunnen we vasthouden.”',
+          ],
+          why: [
+            'Een uitgeput team maakt meer fouten en gaat vaker weg, dus winst op de planning betaal je later terug. Een datum die niet kan schuiven, zoals een stop, heeft een vaste prijs als je hem mist.',
+            'Tijd, scope en budget hangen aan elkaar: zet je er twee vast, dan moet de derde meebewegen. Wie alleen aan tijd en geld denkt, vergeet dat minder werk ook een uitweg is.',
+          ],
+          simpler: [
+            'Denk aan een verhuizing met een vaste datum: je kunt meer verhuizers betalen, of minder meenemen. Wie alleen aan “meer betalen” denkt, vergeet dat minder dozen ook helpt.',
+            'Denk aan een auto kopen: snel, goed, goedkoop. Je kunt er twee kiezen, nooit alle drie. Tijd, scope en budget werken net zo.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een levensmiddelenfabriek verhuist een verpakkingslijn tijdens de zomerstop. Alle voorbereiding (tekeningen, bestellen, voormontage) moet klaar zijn als de stop begint, over 17 weken, maar het kritieke pad van die voorbereiding is 20 weken. Een parallelle keten, de elektra, heeft 2 weken speling.\n\nOpties: de installatieploeg uitbreiden, 2 weken winst voor € 12.000; een extra trainer, 1 week winst voor € 3.000; de transportband bestellen vóór de laatste tekeningrevisie, 2 weken winst zonder extra geld, maar bij een wijziging moet de band worden aangepast.',
-        ask: 'Welke combinatie haalt 3 weken, en waar let je op?',
-        reveal: 'Eerst de goedkoopste week: de trainer, 1 week voor € 3.000. Dan nog 2 weken: de installatieploeg (€ 12.000) of vooruit bestellen (geen geld, wel risico).\n\nLet op de elektra: die keten duurt 20 − 2 = 18 weken. Is het kritieke pad 17 weken, dan wordt de elektra met 18 weken het nieuwe kritieke pad, dus ook die moet een week korter. Vraag de engineer hoe groot de kans op een tekeningwijziging is voordat je vooruit bestelt.',
-      },
       said: 'Wat je hoort in projecten: “Zet er gewoon twee man extra op, dan zijn we zo klaar.”',
       recall: [
         {
@@ -1478,6 +1943,57 @@ export default {
           ],
           answer: 'Een vroeg alarm: de mijlpaal schuift structureel, ook al meldt niemand rood',
           why: 'Een lijn die steeds stijgt is een vroeg alarm, ook als niemand “rood” meldt. De basisplanning verschuif je niet bij elke tegenvaller; je laat het verschil zien en bespreekt de oorzaak. Wachten tot de einddatum in gevaar is, verspilt juist de tijd die het alarm je geeft.',
+        },
+        {
+          q: 'Een sponsor wil een vaste datum én de volledige scope én het oorspronkelijke budget, terwijl de planning drie weken te lang is. Wat is de beste reactie?',
+          options: [
+            'Je vraagt welke van de drie het minst belangrijk is, want alle drie vasthouden lukt niet',
+            'Je belooft alle drie en laat het team overwerken tot het klaar is',
+            'Je verschuift de basisplanning drie weken en meldt dat later',
+            'Je vraagt extra mensen en belooft dat het dan lukt',
+          ],
+          answer: 'Je vraagt welke van de drie het minst belangrijk is, want alle drie vasthouden lukt niet',
+          why: 'Tijd, scope en budget hangen aan elkaar: twee kun je vasthouden, de derde moet bewegen. Overwerk en extra mensen kopen tijd voor geld of risico, maar lossen de keuze niet op.',
+        },
+        {
+          q: 'Je wilt een week winnen met crashing. Waar let je op? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Dat de activiteit op het kritieke pad ligt',
+            'Dat je de goedkoopste week pakt, ook buiten het kritieke pad',
+            'Dat je de activiteit kiest die per gewonnen week het minst kost',
+            'Dat extra mensen op een achterlopend kenniswerkproject het direct sneller maken',
+            'Of een parallelle keten door de winst kritiek wordt',
+          ],
+          answers: [
+            'Dat de activiteit op het kritieke pad ligt',
+            'Dat je de activiteit kiest die per gewonnen week het minst kost',
+            'Of een parallelle keten door de winst kritiek wordt',
+          ],
+          why: 'Alleen winst op het kritieke pad schuift het eind, en daar kies je de goedkoopste week; let op een tweede keten die kritiek wordt. Goedkoop buiten het pad levert niets op, en mensen toevoegen kan juist vertragen.',
+        },
+        {
+          q: 'Koppel elke maatregel aan de knop waar hij bij hoort.',
+          kind: 'match',
+          pairs: [
+            [
+              'Twee extra monteurs op het kritieke pad zetten',
+              'Crashing',
+            ],
+            [
+              'De band bestellen voordat de tekening definitief is',
+              'Fast-tracking',
+            ],
+            [
+              'Een deel van de scope naar een vervolg schuiven',
+              'Scope verkleinen',
+            ],
+            [
+              'Elke rapportage de verwachte datum van een mijlpaal uitzetten',
+              'Trendanalyse',
+            ],
+          ],
+          why: 'Extra mensen of geld op het kritieke pad is crashing. Overlappen voordat de input vastligt is fast-tracking. Scope verkleinen is de derde knop, en de trend meet of je er al goed aan zit.',
         },
       ],
       situation: {
